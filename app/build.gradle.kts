@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.zcode.sensorlogger"
     compileSdk = 36
-    buildToolsVersion = "34.0.0"
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
         applicationId = "com.zcode.sensorlogger"
