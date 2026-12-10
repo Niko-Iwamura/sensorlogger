@@ -77,13 +77,13 @@ class RecordingsFragment : Fragment() {
                 R.id.sort_shortest -> sort(SortMode.SHORTEST)
                 R.id.sort_name_az -> sort(SortMode.NAME_AZ)
                 R.id.sort_name_za -> sort(SortMode.NAME_ZA)
-                R.id.action_clear_cache -> info(R.string.clear_export_cache, R.string.clear_cache_not_available)
+                R.id.action_clear_cache -> clearExportCache()
             }
             true
         }
         view.findViewById<ImageButton>(R.id.cab_export).setOnClickListener { exportSelected() }
         view.findViewById<ImageButton>(R.id.cab_delete).setOnClickListener { deleteSelected() }
-        clearCache.setOnClickListener { info(R.string.clear_export_cache, R.string.clear_cache_not_available) }
+        clearCache.setOnClickListener { clearExportCache() }
         reload()
     }
     override fun onResume() { super.onResume(); reload() }
@@ -143,6 +143,13 @@ class RecordingsFragment : Fragment() {
                 }
             }.setNegativeButton(android.R.string.cancel, null).show()
     }
+    private fun clearExportCache() {
+        lifecycleScope.launch {
+            val removed = withContext(Dispatchers.IO) { ExportUtils.clearCache(requireContext()) }
+            Snackbar.make(requireView(), getString(R.string.cache_cleared, removed), Snackbar.LENGTH_LONG).show()
+        }
+    }
+
     private fun info(title: Int, message: Int) =
         MaterialAlertDialogBuilder(requireContext()).setTitle(title).setMessage(message)
             .setPositiveButton(android.R.string.ok, null).show()
