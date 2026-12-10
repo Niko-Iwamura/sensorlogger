@@ -14,5 +14,4 @@
             <item android:id="@+id/sort_name_za" android:title="@string/sort_name_za" />
         </menu>
     </item>
-    <item android:id="@+id/action_clear_cache" android:title="@string/clear_export_cache" app:showAsAction="never" />
 </menu>
