@@ -4,7 +4,7 @@ Reference target: Sensor Logger 1.71 (`com.kelvin.sensorapp`), using the capture
 
 ## Implementation added
 
-The branch now contains `ui-tree-parity-overlay.zip`, a source overlay for the Android project archived in this repository. It includes Kotlin replacements and Android layouts/resources for:
+The branch contains `ui-tree-parity-overlay.zip`, a source overlay for the Android project archived in this repository. It includes Kotlin replacements and Android layouts/resources for:
 
 - **Logger:** seven reference groups (Inertial, Non-inertial, Vision, Watch, Other, Device Properties and Bluetooth Beacons), separate warning/switch/eye row controls, a pinned settings/recording bar, and a configuration warning.
 - **View Sensor:** live sample-history chart, expand action, warning, Description, Important Notes, Setting Shortcuts, Units and reference placeholder.
@@ -13,11 +13,14 @@ The branch now contains `ui-tree-parity-overlay.zip`, a source overlay for the A
 - **Studies and Stories:** participant/investigator and stories/recordings toggles with empty-state layouts.
 - **About:** app/version/quote header and the Customise, Upgrades, Resources, References, Support and Info sections.
 
-The overlay is applied by extracting the archived Android project, then copying the overlay's `app/src/main/` directory over the extracted project's matching directory. See the overlay README.
+## Apply the overlay
 
-## Compatibility patch
+1. Extract `sensorlogger-rebuild-src.zip.7z.tar.gz.rar.xz.wim.7z` into a working directory.
+2. Extract `ui-tree-parity-overlay.zip` and copy the contents of its `sensorlogger-ui-tree-parity/` folder over the extracted Android project root.
+3. From that extracted Android project root, apply the top-level repository file `ui-tree-parity-compat.patch` (for example: `patch -p1 < /path/to/ui-tree-parity-compat.patch`).
+4. Build from the extracted project root using its Gradle wrapper, then compare the screens on-device against the captured reference.
 
-After applying the ZIP, apply [ui-tree-parity-compat.patch](ui-tree-parity-compat.patch) from the repository root to retain the legacy `SensorCatalog.GROUP_ROOT`, `GROUP_SENSORS` and `GROUP_ADDITIONAL` names referenced by other Kotlin source files.
+The source archive in the repository is retained unchanged; the overlay is intended to be applied to a working extraction.
 
 ## Deliberate scope limits
 
@@ -25,4 +28,4 @@ Cloud, WearOS, camera, microphone, activity and Bluetooth beacon functionality i
 
 ## Verification
 
-The source overlay and its file tree are committed. A Gradle/Android build has **not** been run in this environment, so this PR remains a draft pending an Android Studio build and device-side visual comparison.
+The source overlay and compatibility patch are committed. A Gradle/Android build has **not** been run in this environment, so this PR remains a draft pending an Android Studio build and device-side visual comparison.
