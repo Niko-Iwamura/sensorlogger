@@ -19,7 +19,7 @@ object SensorCatalog {
     const val BATTERY = "battery"
     const val BRIGHTNESS = "brightness"
 
-    // 8 Groups matching the original app's UI tree exactly
+    // Seven Logger groups matching the original app's UI tree exactly
     const val GROUP_INERTIAL = "inertial"
     const val GROUP_NON_INERTIAL = "non_inertial"
     const val GROUP_VISION = "vision"
@@ -27,7 +27,7 @@ object SensorCatalog {
     const val GROUP_OTHER = "other"
     const val GROUP_DEVICE = "device"
     const val GROUP_BLUETOOTH = "bluetooth"
-    const val GROUP_ROOT = "root" // Required by RootChannels.kt
+    const val GROUP_ROOT = GROUP_DEVICE // Root channels live within Device Properties
     const val GROUP_SENSORS = GROUP_INERTIAL
     const val GROUP_ADDITIONAL = GROUP_DEVICE
 
@@ -38,16 +38,16 @@ object SensorCatalog {
 
         val ALL: List<SensorDef> = listOf(
             // Inertial
-            SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("z", "x", "y"), Sensor.TYPE_ACCELEROMETER, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
-                                          SensorDef("gravity", "Gravity", "Gravity.csv", listOf("z", "x", "y"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
-                                          SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("z", "x", "y"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
-                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("z", "x", "y"), Sensor.TYPE_ORIENTATION, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
+            SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("x", "y", "z"), Sensor.TYPE_LINEAR_ACCELERATION, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
+                                          SensorDef("gravity", "Gravity", "Gravity.csv", listOf("x", "y", "z"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
+                                          SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("x", "y", "z"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
+                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("azimuth", "pitch", "roll"), Sensor.TYPE_ORIENTATION, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
 
                                           // Non-inertial
-                                          SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("z", "x", "y"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
+                                          SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
                                           placeholder("compass", "Compass", "Magnetic Bearing · preview only", GROUP_NON_INERTIAL),
                                           SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
-                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "speed", "bearing", "horizontalAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates", warning = true),
+                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "speed", "bearing", "horizontalAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
                                           // Vision
                                           placeholder("camera", "Camera", "Images or Video · unavailable in this rebuild", GROUP_VISION),
@@ -109,7 +109,6 @@ object SensorCatalog {
                                Triple(GROUP_OTHER, R.string.section_other, R.string.subtitle_other),
                                Triple(GROUP_DEVICE, R.string.section_device, R.string.subtitle_device),
                                Triple(GROUP_BLUETOOTH, R.string.section_bluetooth, R.string.subtitle_bluetooth),
-                               Triple(GROUP_ROOT, R.string.section_root, R.string.subtitle_root),
             )
             return order.mapNotNull { (id, title, subtitle) ->
                 val defs = avail.filter { it.group == id }
@@ -118,9 +117,9 @@ object SensorCatalog {
         }
 
         fun units(def: SensorDef): String = when (def.key) {
-            "accelerometer", "gravity", "linear_acceleration" -> "m/s² (z, x, y)"
-            "gyroscope" -> "rad/s (z, x, y)"
-            "magnetometer" -> "µT (z, x, y)"
+            "accelerometer", "gravity", "linear_acceleration" -> "m/s² (x, y, z)"
+            "gyroscope" -> "rad/s (x, y, z)"
+            "magnetometer" -> "µT (x, y, z)"
             "orientation" -> "degrees (azimuth, pitch, roll)"
             "barometer" -> "hPa"
             "proximity" -> "cm"
