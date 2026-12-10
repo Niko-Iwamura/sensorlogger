@@ -44,11 +44,34 @@ jobs:
           set -euo pipefail
           cp work/original-xapk/xapk/com.kelvin.sensorapp.apk inspection/focused/sensorlogger-1.71-base.apk
           unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk > inspection/focused/base-apk-filelist.txt
-          if unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk | grep -q '^assets/index.android.bundle$'; then
-            unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
-            strings -n 5 inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
-          fi
+          unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
+          strings -n 5 inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
+
+      - name: Download Hermes decompiler and reconstruct JavaScript bundle
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, urllib.request
+          release = json.load(urllib.request.urlopen("https://api.github.com/repos/SymbioticSec/hermes-decomp/releases/latest"))
+          expected = "hermes-decomp-" + release["tag_name"] + "-linux-x86_64.tar.gz"
+          assets = [a for a in release["assets"] if a["name"] == expected]
+          if not assets:
+              raise SystemExit("Missing Hermes decompiler asset: " + expected)
+          urllib.request.urlretrieve(assets[0]["browser_download_url"], "/tmp/hermes-decomp.tar.gz")
+          PY
+          mkdir -p /tmp/hermes-decomp
+          tar -xzf /tmp/hermes-decomp.tar.gz -C /tmp/hermes-decomp
+          chmod +x /tmp/hermes-decomp/hermes-decomp
+          /tmp/hermes-decomp/hermes-decomp info inspection/focused/index.android.bundle \
+            > inspection/focused/hermes-info.txt
+          timeout 600 /tmp/hermes-decomp/hermes-decomp decompile \
+            inspection/focused/index.android.bundle -o inspection/focused/original-app.js
+          gzip -1 inspection/focused/original-app.js
+          # Build a compact index of the actual local recording/settings implementation.
+          zcat inspection/focused/original-app.js.gz | \
+            grep -n -i -E 'writePerSegmentFiles|getRecordingSamplingOptions|computeAcquisitionMode|seconds_elapsed|recordingMechanism|locationCloak|standardisation|standardization|samplingFrequency|filter.*recording|recording.*filter|checkpoint|smartName|autoFilter|ruleEngine|SensorSections|timestamp|Tags.csv|Metadata.csv|Manifest.csv' \
+            > inspection/focused/recording-filter-index.txt || true
           cd inspection
           zip -qr original-sensorlogger-inspection.zip focused
 
