@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -42,6 +43,8 @@ class LoggerFragment : Fragment(), SensorEventListener {
     private lateinit var toolbar: MaterialToolbar
     private val handler = Handler(Looper.getMainLooper())
     private var pendingStart = false
+    private var serviceStartPending = false
+    private var serviceStartDeadline = 0L
     private val live = HashMap<String, String>()
     private var lastLivePush = 0L
 
@@ -54,8 +57,13 @@ class LoggerFragment : Fragment(), SensorEventListener {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { maybeStart() }
     private val uiRefresher = object : Runnable {
         override fun run() {
+            if (RecordingState.running) serviceStartPending = false
+            if (serviceStartPending && System.currentTimeMillis() >= serviceStartDeadline) {
+                serviceStartPending = false
+                Toast.makeText(requireContext(), R.string.record_start_failed, Toast.LENGTH_LONG).show()
+            }
             refreshRecordingUi()
-            if (RecordingState.running) handler.postDelayed(this, 1000)
+            if (RecordingState.running || serviceStartPending) handler.postDelayed(this, 500)
         }
     }
 
@@ -158,16 +166,27 @@ class LoggerFragment : Fragment(), SensorEventListener {
         maybeStart()
     }
     private fun maybeStart() {
-        if (!pendingStart || RecordingState.running) { pendingStart = false; return }
+        if (!pendingStart || RecordingState.running || serviceStartPending) {
+            pendingStart = false
+            return
+        }
         if (SelectionStore.selected(requireContext()).isNotEmpty()) {
-            ContextCompat.startForegroundService(
-                requireContext(), Intent(requireContext(), RecordingService::class.java)
-                    .setAction(RecordingService.ACTION_START)
-            )
-            RecordingState.running = true
-            RecordingState.startedAt = System.currentTimeMillis()
+            serviceStartPending = true
+            serviceStartDeadline = System.currentTimeMillis() + 15_000L
             refreshRecordingUi()
-            handler.postDelayed(uiRefresher, 1000)
+            try {
+                ContextCompat.startForegroundService(
+                    requireContext(), Intent(requireContext(), RecordingService::class.java)
+                        .setAction(RecordingService.ACTION_START)
+                )
+                handler.removeCallbacks(uiRefresher)
+                handler.post(uiRefresher)
+            } catch (error: Exception) {
+                serviceStartPending = false
+                refreshRecordingUi()
+                Toast.makeText(requireContext(), R.string.record_start_failed, Toast.LENGTH_LONG).show()
+                android.util.Log.e("LoggerFragment", "Could not start recording service", error)
+            }
         }
         pendingStart = false
     }
@@ -175,11 +194,13 @@ class LoggerFragment : Fragment(), SensorEventListener {
         requireContext().startService(
             Intent(requireContext(), RecordingService::class.java).setAction(RecordingService.ACTION_STOP)
         )
-        RecordingState.running = false
+        // RecordingService clears the shared state after flushing and closing files.
         refreshRecordingUi()
     }
     private fun refreshRecordingUi() {
+        if (RecordingState.running) serviceStartPending = false
         toolbar.menu.findItem(R.id.action_annotate)?.isVisible = RecordingState.running
+        button.isEnabled = !serviceStartPending
         if (RecordingState.running) {
             banner.visibility = View.VISIBLE
             val rows = RecordingState.rows.values.sum()
@@ -192,7 +213,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
             button.setIconResource(R.drawable.ic_stop)
         } else {
             banner.visibility = View.GONE
-            button.setText(R.string.record_start)
+            button.setText(if (serviceStartPending) R.string.record_starting else R.string.record_start)
             button.setIconResource(R.drawable.ic_record_dot)
         }
     }
