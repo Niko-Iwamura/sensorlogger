@@ -427,6 +427,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             "recording started at,${RecordingWriter.iso(startedAt)}",
             "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
             "recording duration (s),$durationS",
+            "sensor count,${writers.keys.count { it != TAGS }}",
             "sampling rate preset,${ratePresetName()}",
             "sensors,${writers.keys.filter { it != TAGS }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
         )

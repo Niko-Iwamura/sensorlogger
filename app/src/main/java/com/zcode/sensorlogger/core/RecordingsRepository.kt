@@ -50,6 +50,7 @@ object RecordingsRepository {
                     when (key) {
                         "recording duration (s)" -> duration = value.toLongOrNull() ?: 0L
                         "recording name" -> if (value.isNotEmpty()) displayName = value
+                        "sensor count" -> sensors = value.toIntOrNull() ?: sensors
                         "sensors" -> sensors = value.split(' ').size
                     }
                 }

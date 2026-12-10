@@ -26,7 +26,7 @@ object ExportUtils {
 
     fun exportZip(context: Context, recording: Recording): File {
         val out = File(cacheDir(context), recording.name + ".zip")
-        if (out.isFile) return out
+        if (isFresh(out, recording)) return out
         ZipOutputStream(FileOutputStream(out)).use { zip ->
             recording.dir.listFiles()
                 ?.filter { it.isFile && it.name.endsWith(".csv") }
@@ -42,7 +42,7 @@ object ExportUtils {
 
     fun exportJson(context: Context, recording: Recording): File {
         val out = File(cacheDir(context), recording.name + ".json")
-        if (out.isFile) return out
+        if (isFresh(out, recording)) return out
         val root = JSONObject()
         recording.dir.listFiles()
             ?.filter { it.isFile && it.name.endsWith(".csv") && it.name != "Metadata.csv" && it.name != "Tags.csv" && it.name != "Manifest.csv" }
@@ -66,6 +66,13 @@ object ExportUtils {
             }
         FileOutputStream(out).use { it.write(root.toString(2).toByteArray(Charsets.UTF_8)) }
         return out
+    }
+
+    /** A recording can be finalized after its detail screen has been opened. */
+    private fun isFresh(export: File, recording: Recording): Boolean {
+        if (!export.isFile) return false
+        val latestInput = recording.dir.listFiles()?.maxOfOrNull { it.lastModified() } ?: return false
+        return export.lastModified() >= latestInput
     }
 
     /** Offer an exported file through the system share sheet. */
