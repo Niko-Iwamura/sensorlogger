@@ -11,6 +11,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Check out reference archives
         uses: actions/checkout@v7
@@ -35,15 +36,14 @@ jobs:
           import os, subprocess
           roots = ["work/original-xapk", "work/other-apks"]
           seen = set()
-          for depth in range(4):
+          for _ in range(4):
               candidates = []
               for root in roots:
                   for current, dirs, files in os.walk(root):
                       dirs[:] = [d for d in dirs if not d.startswith(".")]
                       for name in files:
                           path = os.path.join(current, name)
-                          ext = os.path.splitext(name)[1].lower()
-                          if ext in {".xapk", ".zip", ".7z", ".rar"} and path not in seen:
+                          if os.path.splitext(name)[1].lower() in {".xapk", ".zip", ".7z", ".rar"} and path not in seen:
                               candidates.append(path)
               if not candidates:
                   break
@@ -56,7 +56,7 @@ jobs:
           PY
           find work -type f \( -iname '*.apk' -o -iname '*.xapk' \) -printf '%p\t%s bytes\n' | sort | tee inspection/apk-inventory.txt
 
-      - name: Download JADX
+      - name: Download JADX CLI
         run: |
           python3 - <<'PY'
           import json, urllib.request
@@ -65,15 +65,13 @@ jobs:
           assets = [a for a in release["assets"] if a["name"] == expected]
           if not assets:
               raise SystemExit("No platform-neutral JADX CLI ZIP: " + expected)
-          asset = assets[0]
-          print(asset["browser_download_url"])
-          urllib.request.urlretrieve(asset["browser_download_url"], "/tmp/jadx.zip")
+          urllib.request.urlretrieve(assets[0]["browser_download_url"], "/tmp/jadx.zip")
           PY
           mkdir -p /tmp/jadx
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
 
-      - name: Decompile original app APKs and decode resources
+      - name: Decompile app code and resources
         run: |
           set -uo pipefail
           mkdir -p inspection/jadx inspection/apktool
@@ -84,17 +82,16 @@ jobs:
               continue
             fi
             safe="$(printf '%s' "$name" | tr -c 'A-Za-z0-9._-' '_')"
-            echo "DECOMPILE $apk ($dex_count dex files)"
-            /tmp/jadx/bin/jadx --threads-count 2 --show-bad-code -d "inspection/jadx/$safe" "$apk" >"inspection/jadx-$safe.log" 2>&1 || true
+            echo "DECOMPILE $apk ($dex_count DEX files)"
+            JAVA_OPTS="-Xmx5g" /tmp/jadx/bin/jadx --threads-count 2 --show-bad-code -d "inspection/jadx/$safe" "$apk" >"inspection/jadx-$safe.log" 2>&1 || true
             apktool d -f -s -o "inspection/apktool/$safe" "$apk" >"inspection/apktool-$safe.log" 2>&1 || true
           done < <(find work/original-xapk work/other-apks -type f -iname '*.apk' -print0 | sort -z)
 
-      - name: Create focused source/resource inspection bundle
+      - name: Package original base APK, Hermes bundle and decoded resources
         run: |
           set -euo pipefail
           mkdir -p inspection/focused
-          find inspection/jadx -type f \\( -name '*.java' -o -name '*.kt' \\) -print0 | \\
-            tar --null -T - -czf inspection/focused/decompiled-sources.tar.gz
+          find inspection/jadx -type f \( -name '*.java' -o -name '*.kt' \) -print0 | tar --null -T - -czf inspection/focused/decompiled-sources.tar.gz
           for root in inspection/apktool/*; do
             [ -d "$root" ] || continue
             safe="$(basename "$root")"
@@ -104,35 +101,11 @@ jobs:
               [ -d "$root/$part" ] && cp -a "$root/$part" "inspection/focused/$safe/" || true
             done
           done
-          cp "work/original-xapk/com.kelvin.sensorapp_1.71.xapk.contents/com.kelvin.sensorapp.apk" \\
-             inspection/focused/sensorlogger-1.71-base.apk
+          cp "work/original-xapk/com.kelvin.sensorapp_1.71.xapk.contents/com.kelvin.sensorapp.apk" inspection/focused/sensorlogger-1.71-base.apk
           unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk > inspection/focused/base-apk-filelist.txt
           if unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk | grep -q '^assets/index.android.bundle$'; then
             unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
-            python3 - <<'PY'
-          import re
-          data = open("inspection/focused/index.android.bundle", "rb").read()
-          strings = re.findall(rb"[\\x20-\\x7e]{5,}", data)
-          with open("inspection/focused/index.android.bundle.strings.txt", "w", encoding="utf-8") as out:
-              for item in strings:
-                  out.write(item.decode("ascii", "replace") + "\\n")
-          PY
-          fi
-          cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
-          cp inspection/*.log inspection/focused/ 2>/dev/null || true
-          cd inspection
-          zip -qr original-sensorlogger-inspection.zip focused
-
-      - name: Upload inspection bundle
-        uses: actions/upload-artifact@v4
-        with:
-          name: original-sensorlogger-inspection
-          path: inspection/original-sensorlogger-inspection.zip
-          if-no-files-found: error
-          retention-days: 7
-; then
-            unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
-            strings inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
+            strings -n 5 inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
           fi
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
           cp inspection/*.log inspection/focused/ 2>/dev/null || true
