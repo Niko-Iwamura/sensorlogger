@@ -114,23 +114,46 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         when (intent?.action) {
             ACTION_STOP -> {
                 stopRecording()
-                stopSelf()
+                stopSelf(startId)
                 return START_NOT_STICKY
             }
-            ACTION_ANNOTATE -> annotate(intent.getStringExtra(EXTRA_TAG))
-            else -> if (!RecordingState.running) startRecording()
+            ACTION_ANNOTATE -> {
+                if (dir != null) annotate(intent.getStringExtra(EXTRA_TAG))
+                else stopSelf(startId)
+            }
+            ACTION_START -> {
+                // The service, not the Activity, owns the recording state.
+                // Promote immediately before doing any sensor/file setup.
+                if (dir == null) {
+                    val wantsLocation = SensorCatalog.LOCATION in SelectionStore.selected(this)
+                    try {
+                        startInForeground(wantsLocation)
+                        if (!startRecording()) {
+                            stopRecording()
+                            stopSelf(startId)
+                            return START_NOT_STICKY
+                        }
+                    } catch (error: Exception) {
+                        android.util.Log.e("RecordingService", "Could not start recording", error)
+                        try { stopRecording() } catch (_: Exception) {}
+                        stopSelf(startId)
+                        return START_NOT_STICKY
+                    }
+                }
+            }
+            else -> {
+                stopSelf(startId)
+                return START_NOT_STICKY
+            }
         }
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
-    private fun startRecording() {
+    private fun startRecording(): Boolean {
         val selected = SelectionStore.selected(this)
             .mapNotNull { SensorCatalog.byKey(it) }
             .filter { it in SensorCatalog.available(this) }
-        if (selected.isEmpty()) {
-            stopSelf()
-            return
-        }
+        if (selected.isEmpty()) return false
         rate = SelectionStore.rate(this)
 
         // Folder named by UTC start time, like the original.
@@ -141,7 +164,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         root.mkdirs()
         dir = File(root, stamp).apply { mkdirs() }
         startedAt = System.currentTimeMillis()
-        RecordingState.running = true
         RecordingState.startedAt = startedAt
         RecordingState.folderName = stamp
         RecordingState.rootDenied = false
@@ -189,13 +211,17 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sensorlogger:recording")
             .apply { acquire(6 * 60 * 60 * 1000L) }
 
-        startInForeground()
-        handler.postDelayed(flusher, 1000)
-
         if (pollDefKeys.isNotEmpty() || rootDefKeys.isNotEmpty()) {
             pollThread = HandlerThread("recording-poller").apply { start() }
             pollHandler = Handler(pollThread!!.looper).apply { post(poller) }
         }
+
+        // Publish the active state only after the foreground service and
+        // all selected writers/listeners have been initialized successfully.
+        RecordingState.running = true
+        updateNotification()
+        handler.postDelayed(flusher, 1000)
+        return true
     }
 
     /** Timestamped annotation row in Tags.csv, like the original's pencil tool. */
@@ -205,7 +231,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         tagsWriter?.writeRow(listOf(t.replace(',', ' ')))
     }
 
-    private fun startInForeground() {
+    private fun startInForeground(wantsLocation: Boolean) {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(
@@ -217,11 +243,18 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             )
         }
         val notif = buildNotification()
-        val type = if (locationDef != null && Build.VERSION.SDK_INT >= 30)
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-        else
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-        if (Build.VERSION.SDK_INT >= 29) {
+        val type = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE or
+                    (if (wantsLocation) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
+                if (wantsLocation) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            }
+            else -> 0
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && type != 0) {
             ServiceCompat.startForeground(this, NOTIF_ID, notif, type)
         } else {
             startForeground(NOTIF_ID, notif)
@@ -241,12 +274,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_tab_logger)
             .setContentTitle(getString(R.string.notif_title))
-            .setContentText(notifText())
+            .setContentText(if (startedAt > 0L) notifText() else getString(R.string.notif_preparing))
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setUsesChronometer(true)
-            .setWhen(startedAt)
+            .setUsesChronometer(startedAt > 0L)
+            .setWhen(if (startedAt > 0L) startedAt else System.currentTimeMillis())
             .addAction(0, getString(R.string.action_stop), stop)
             .build()
     }
@@ -360,6 +393,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         rootChecked = false
         tagsWriter = null
         RecordingState.running = false
+        dir = null
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
         else @Suppress("DEPRECATION") stopForeground(true)
     }
@@ -398,8 +432,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         File(dir, "Manifest.csv").writeText(sb.toString())
     }
 
+    @Suppress("DEPRECATION")
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        // Defensive cleanup for any legacy dataSync start on Android 15+.
+        stopRecording()
+        stopSelf(startId)
+    }
+
     override fun onDestroy() {
-        if (RecordingState.running) stopRecording()
+        if (dir != null || RecordingState.running) stopRecording()
         super.onDestroy()
     }
 
@@ -412,7 +453,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     override fun onSensorChanged(event: SensorEvent) {
         val def = defs.values.firstOrNull { it.sensorType == event.sensor.type } ?: return
         val writer = writers[def.key] ?: return
-        // The original logs z,x,y order for the tri-axis sensors.
+        // SensorEvent values are supplied in x,y,z order; CSV headers use
+        // the same order so each value remains attached to its true axis.
         val values = event.values.map { it.toDouble() }
         writer.write(values)
         row(def.key)
