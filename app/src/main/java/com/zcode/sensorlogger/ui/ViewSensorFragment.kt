@@ -106,9 +106,12 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
     private fun startLive(type: Int) {
         val sm = requireContext().getSystemService(android.content.Context.SENSOR_SERVICE) as SensorManager
         sm.getDefaultSensor(type)?.let {
-            sm.registerListener(this, it, SelectionStore.rate(requireContext()))
-            registered = true
-            status.setText(R.string.live_readings_hint)
+            try {
+                registered = sm.registerListener(this, it, SelectionStore.rate(requireContext()))
+                status.setText(if (registered) R.string.live_readings_hint else R.string.no_sensor)
+            } catch (_: SecurityException) {
+                status.setText(R.string.activity_recognition_needed)
+            }
         } ?: status.setText(R.string.no_sensor)
     }
     private fun showBattery() {
