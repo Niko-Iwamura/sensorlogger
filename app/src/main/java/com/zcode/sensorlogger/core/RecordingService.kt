@@ -251,7 +251,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private fun annotate(tag: String?) {
         val t = tag?.trim().orEmpty()
         if (t.isEmpty()) return
-        tagsWriter?.writeRow(listOf(t.replace(',', ' ')))
+        tagsWriter?.writeRow(listOf(t.replace('\n', ' ').replace('\r', ' ')))
     }
 
     private fun startInForeground(wantsLocation: Boolean) {
@@ -519,12 +519,21 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     override fun onLocationChanged(location: Location) {
         val def = locationDef ?: return
         val writer = writers[def.key] ?: return
-        val vAcc = if (Build.VERSION.SDK_INT >= 26) location.verticalAccuracyMeters.toDouble() else 0.0
+        val vAcc = if (Build.VERSION.SDK_INT >= 26 && location.hasVerticalAccuracy()) {
+            location.verticalAccuracyMeters.toDouble()
+        } else 0.0
         val hAcc = location.accuracy.toDouble()
+        val sAcc = if (Build.VERSION.SDK_INT >= 26 && location.hasSpeedAccuracy()) {
+            location.speedAccuracyMetersPerSecond.toDouble()
+        } else 0.0
+        val bAcc = if (Build.VERSION.SDK_INT >= 26 && location.hasBearingAccuracy()) {
+            location.bearingAccuracyDegrees.toDouble()
+        } else 0.0
         writer.write(
             listOf(
                 location.latitude, location.longitude, location.altitude,
-                vAcc, location.speed.toDouble(), location.bearing.toDouble(), hAcc,
+                vAcc, hAcc, location.speed.toDouble(), sAcc,
+                location.bearing.toDouble(), bAcc,
             ),
             location.elapsedRealtimeNanos,
         )
