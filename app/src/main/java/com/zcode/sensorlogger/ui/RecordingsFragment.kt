@@ -77,7 +77,6 @@ class RecordingsFragment : Fragment() {
                 R.id.sort_shortest -> sort(SortMode.SHORTEST)
                 R.id.sort_name_az -> sort(SortMode.NAME_AZ)
                 R.id.sort_name_za -> sort(SortMode.NAME_ZA)
-                R.id.action_clear_cache -> clearExportCache()
             }
             true
         }
@@ -94,7 +93,7 @@ class RecordingsFragment : Fragment() {
         emptyView.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         list.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
         footer.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
-        clearCache.visibility = footer.visibility
+        clearCache.visibility = View.VISIBLE
         footer.text = if (items.size == 1) getString(R.string.showing_one)
             else getString(R.string.showing_count, items.size, items.size)
         if (selected.isNotEmpty() && items.none { selected.contains(it.dir.absolutePath) }) {
