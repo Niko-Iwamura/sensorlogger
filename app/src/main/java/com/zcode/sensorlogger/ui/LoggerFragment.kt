@@ -301,7 +301,16 @@ class LoggerFragment : Fragment(), SensorEventListener {
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null || !isAdded) return
         val def = SensorCatalog.available(requireContext()).firstOrNull { it.sensorType == event.sensor.type } ?: return
-        live[def.key] = event.values.joinToString(", ") { String.format(Locale.US, "%.2f", it) }
+        val displayValues = if (def.key == "compass" && event.values.size >= 3) {
+            val rotation = FloatArray(9)
+            val orientation = FloatArray(3)
+            SensorManager.getRotationMatrixFromVector(rotation, event.values)
+            SensorManager.getOrientation(rotation, orientation)
+            listOf((Math.toDegrees(orientation[0].toDouble()) + 360.0) % 360.0)
+        } else {
+            event.values.map { it.toDouble() }
+        }
+        live[def.key] = displayValues.joinToString(", ") { String.format(Locale.US, "%.2f", it) }
         val now = System.currentTimeMillis()
         if (now - lastLivePush > 300) {
             lastLivePush = now
