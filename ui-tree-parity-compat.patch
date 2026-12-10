@@ -1,6 +1,6 @@
 --- a/app/src/main/java/com/zcode/sensorlogger/core/SensorCatalog.kt
 +++ b/app/src/main/java/com/zcode/sensorlogger/core/SensorCatalog.kt
-@@ -24,4 +24,7 @@ object SensorCatalog {
+@@ -23,4 +23,7 @@ object SensorCatalog {
      const val GROUP_WATCH = "watch"
      const val GROUP_OTHER = "other"
      const val GROUP_DEVICE = "device"
