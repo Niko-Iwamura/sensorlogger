@@ -51,14 +51,20 @@ class LoggerFragment : Fragment(), SensorEventListener {
     private val locationPermission =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
             if (grants.values.any { it }) maybeStart()
-            else dialog(R.string.problematic_permission, R.string.location_permission_needed)
+            else {
+                pendingStart = false
+                dialog(R.string.problematic_permission, R.string.location_permission_needed)
+            }
         }
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { maybeStart() }
     private val activityRecognitionPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) maybeStart()
-            else dialog(R.string.problematic_permission, R.string.activity_recognition_needed)
+            else {
+                pendingStart = false
+                dialog(R.string.problematic_permission, R.string.activity_recognition_needed)
+            }
         }
     private val uiRefresher = object : Runnable {
         override fun run() {
@@ -86,7 +92,10 @@ class LoggerFragment : Fragment(), SensorEventListener {
         adapter = SensorAdapter(
             SensorCatalog.sections(requireContext()),
             SelectionStore.selected(requireContext()),
-            { key, on -> SelectionStore.toggle(requireContext(), key, on) },
+            { key, on ->
+                SelectionStore.toggle(requireContext(), key, on)
+                refreshConfigurationWarning()
+            },
             { def -> (activity as? MainActivity)?.push(ViewSensorFragment.newInstance(def.key), "sensor") },
         )
         view.findViewById<RecyclerView>(R.id.sensor_list).apply {
