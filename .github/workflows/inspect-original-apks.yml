@@ -91,9 +91,10 @@ jobs:
 
       - name: Create focused source/resource inspection bundle
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p inspection/focused
-          find inspection/jadx -type f \( -name '*.java' -o -name '*.kt' \) -print0 |             tar --null -T - -czf inspection/focused/decompiled-sources.tar.gz
+          find inspection/jadx -type f \\( -name '*.java' -o -name '*.kt' \\) -print0 | \\
+            tar --null -T - -czf inspection/focused/decompiled-sources.tar.gz
           for root in inspection/apktool/*; do
             [ -d "$root" ] || continue
             safe="$(basename "$root")"
@@ -103,12 +104,22 @@ jobs:
               [ -d "$root/$part" ] && cp -a "$root/$part" "inspection/focused/$safe/" || true
             done
           done
-          # Include the exact original base APK as a reference binary. This makes
-          # the Hermes JS bundle and resource table available for local analysis.
-          cp "work/original-xapk/com.kelvin.sensorapp_1.71.xapk.contents/com.kelvin.sensorapp.apk" \
+          cp "work/original-xapk/com.kelvin.sensorapp_1.71.xapk.contents/com.kelvin.sensorapp.apk" \\
              inspection/focused/sensorlogger-1.71-base.apk
           unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk > inspection/focused/base-apk-filelist.txt
-          if unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk | grep -q '^assets/index.android.bundle          cp inspection/*.log inspection/focused/ 2>/dev/null || true
+          if unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk | grep -q '^assets/index.android.bundle$'; then
+            unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
+            python3 - <<'PY'
+          import re
+          data = open("inspection/focused/index.android.bundle", "rb").read()
+          strings = re.findall(rb"[\\x20-\\x7e]{5,}", data)
+          with open("inspection/focused/index.android.bundle.strings.txt", "w", encoding="utf-8") as out:
+              for item in strings:
+                  out.write(item.decode("ascii", "replace") + "\\n")
+          PY
+          fi
+          cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
+          cp inspection/*.log inspection/focused/ 2>/dev/null || true
           cd inspection
           zip -qr original-sensorlogger-inspection.zip focused
 
