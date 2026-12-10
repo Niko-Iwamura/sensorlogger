@@ -87,6 +87,7 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
         when {
             def.sensorType != null -> startLive(def.sensorType!!)
             def.key == SensorCatalog.BATTERY -> showBattery()
+            def.key == SensorCatalog.BATTERY_TEMP -> showBatteryTemperature()
             def.key == SensorCatalog.BRIGHTNESS -> showBrightness()
             def.key == SensorCatalog.LOCATION -> showLocationProviders()
             def.isRoot -> sampleRoot()
@@ -123,6 +124,16 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
             status.setText(R.string.live_readings_hint)
         } else status.setText(R.string.waiting_for_data_subtitle)
     }
+    private fun showBatteryTemperature() {
+        val intent = requireContext().registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val temperatureTenthsC = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+            ?: Int.MIN_VALUE
+        if (temperatureTenthsC != Int.MIN_VALUE) {
+            readings.text = String.format(Locale.US, "%.1f °C", temperatureTenthsC / 10.0)
+            status.setText(R.string.live_readings_hint)
+        } else status.setText(R.string.waiting_for_data_subtitle)
+    }
+
     private fun showBrightness() {
         try {
             val value = Settings.System.getInt(requireContext().contentResolver, Settings.System.SCREEN_BRIGHTNESS)
@@ -154,9 +165,10 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
     }
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null || !isAdded) return
-        chart.addSample(event.values)
-        readings.text = event.values.mapIndexed { i, value ->
-            "${listOf("X", "Y", "Z").getOrElse(i) { "V$i" }}: ${String.format(Locale.US, "%.3f", value)}"
+        val values = SensorCatalog.eventValues(def, event.values)
+        chart.addSample(values.map { it.toFloat() }.toFloatArray())
+        readings.text = values.mapIndexed { i, value ->
+            "${def.columns.getOrElse(i) { "V$i" }}: ${String.format(Locale.US, "%.3f", value)}"
         }.joinToString("\n")
     }
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
