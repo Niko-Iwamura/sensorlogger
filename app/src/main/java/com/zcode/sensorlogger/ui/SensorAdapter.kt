@@ -31,6 +31,12 @@ class SensorAdapter(
     }
     private var live: Map<String, String> = emptyMap()
     private var waitingKeys: Set<String> = emptySet()
+    private var warningKeys: Set<String> = emptySet()
+
+    fun setWarnings(keys: Set<String>) {
+        warningKeys = keys
+        notifyDataSetChanged()
+    }
 
     fun setLive(values: Map<String, String>, waiting: Set<String>) {
         live = values
@@ -71,7 +77,7 @@ class SensorAdapter(
                     if (waiting) h.itemView.context.getString(R.string.waiting_for_data_subtitle)
                     else def.columns.joinToString(", ")
                 }
-                h.warning.visibility = if (def.warning) View.VISIBLE else View.GONE
+                h.warning.visibility = if (def.warning || def.key in warningKeys) View.VISIBLE else View.GONE
                 h.sw.visibility = if (def.selectable) View.VISIBLE else View.GONE
                 h.sw.setOnCheckedChangeListener(null)
                 h.sw.isChecked = def.key in selected
