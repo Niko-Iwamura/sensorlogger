@@ -162,8 +162,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         // Folder named by UTC start time, like the original. If the user
         // stops and restarts within the same second, wait for the next stamp
         // rather than truncating the previous recording's CSV files.
+        // Match the original: local-time folder names, with UTC epoch and
+        // timezone preserved in Metadata.csv for deterministic sorting.
         val stampFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
-            .apply { timeZone = TimeZone.getTimeZone("UTC") }
         val root = File(getExternalFilesDir(null) ?: filesDir, "Recordings")
         root.mkdirs()
         var stamp = stampFormat.format(Date())
@@ -438,12 +439,18 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val f = File(dir, "Metadata.csv")
         val durationS = (System.currentTimeMillis() - startedAt) / 1000
         val lines = listOf(
-            "app name,Sensor Logger Rebuild",
-            "app version,3.1",
+            "app name,Sensor Logger",
+            "appVersion,3.1",
             "device name,${Build.MODEL}",
             "device manufacturer,${Build.MANUFACTURER}",
             "device system name,Android",
             "device system version,${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})",
+            "platform,android",
+            "platform version,${Build.VERSION.RELEASE}",
+            "recording time,${RecordingWriter.iso(startedAt)}",
+            "recording epoch time,$startedAt",
+            "recording timezone,${TimeZone.getDefault().id}",
+            "standardisation,false",
             "recording started at,${RecordingWriter.iso(startedAt)}",
             "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
             "recording duration (s),$durationS",
