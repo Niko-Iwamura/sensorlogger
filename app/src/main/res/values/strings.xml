@@ -87,6 +87,8 @@
     <string name="showing_count">Showing %1$d of %2$d Recordings</string>
     <string name="export_zip">Export (Zipped CSV)</string>
     <string name="export_json">Export (JSON)</string>
+    <string name="export_sqlite">Export (SQLite)</string>
+    <string name="export_kml">Export (KML)</string>
     <string name="delete">Delete</string>
     <string name="confirm_deletion">Confirm Deletion</string>
     <string name="delete_confirmation">Are you sure you want to delete %1$d recordings?</string>

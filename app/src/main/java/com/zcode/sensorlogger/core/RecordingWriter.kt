@@ -13,7 +13,8 @@ import java.util.TimeZone
 
 /**
  * One per-sensor CSV writer, faithful to the original layout:
- * header `time,seconds_elapsed,<fields>`, ISO-8601 time column,
+ * header `time,seconds_elapsed,<fields>`, Unix epoch nanoseconds in the
+ * time column,
  * buffered appends with a periodic flush (the original flushes about
  * once a second).
  */
@@ -32,9 +33,10 @@ class RecordingWriter private constructor(
     /** String row (root-interface channels, annotations). Thread-safe. */
     @Synchronized
     fun writeRow(values: List<String>) {
+        val now = System.currentTimeMillis()
         val sb = StringBuilder(128)
-        sb.append(iso(System.currentTimeMillis())).append(',')
-            .append(String.format(Locale.US, "%.3f", (System.currentTimeMillis() - startedAt) / 1000.0))
+        sb.append(epochNanos(now)).append(',')
+            .append(String.format(Locale.US, "%.3f", (now - startedAt) / 1000.0))
         for (v in values) {
             sb.append(',').append(v)
         }
@@ -71,6 +73,9 @@ class RecordingWriter private constructor(
         }
 
         fun iso(millis: Long): String = synchronized(ISO) { ISO.format(Date(millis)) }
+
+        /** Sensor Logger's exported `time` column is UTC epoch nanoseconds. */
+        fun epochNanos(millis: Long): Long = millis * 1_000_000L
 
         private fun fmt(v: Double): String = when {
             v.isNaN() -> ""
