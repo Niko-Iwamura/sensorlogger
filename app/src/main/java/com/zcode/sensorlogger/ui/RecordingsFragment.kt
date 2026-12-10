@@ -177,7 +177,7 @@ class RecordingsAdapter(
         val rec = items[position]
         val ctx = holder.itemView.context
         holder.name.text = rec.name
-        holder.time.text = SimpleDateFormat("HH:mm · yyyy-MM-dd", Locale.getDefault()).format(Date(rec.dir.lastModified()))
+        holder.time.text = SimpleDateFormat("HH:mm · yyyy-MM-dd", Locale.getDefault()).format(Date(rec.startedAt))
         holder.meta.text = buildString {
             append(Fmt.duration(rec.durationSec)); append(" · ")
             append(ctx.resources.getQuantityString(R.plurals.sensors_count, rec.sensorsCount, rec.sensorsCount))
