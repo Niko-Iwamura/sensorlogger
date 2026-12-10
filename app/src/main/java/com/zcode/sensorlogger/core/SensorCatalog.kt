@@ -45,7 +45,7 @@ object SensorCatalog {
 
                                           // Non-inertial
                                           SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
-                                          placeholder("compass", "Compass", "Magnetic Bearing · preview only", GROUP_NON_INERTIAL),
+                                          SensorDef("compass", "Compass", "Compass.csv", listOf("bearing"), Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing"),
                                           SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
                                           SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "speed", "bearing", "horizontalAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
@@ -68,7 +68,7 @@ object SensorCatalog {
 
                                           // Device Properties
                                           SensorDef(BATTERY, "Battery", "Battery.csv", listOf("battery_level"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Level"),
-                                          placeholder("battery_temp", "Battery Temp", "Battery Temperature · preview only", GROUP_DEVICE),
+                                          SensorDef("battery_temp", "Battery Temp", "BatteryTemp.csv", listOf("temperature"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Temperature"),
                                           SensorDef(BRIGHTNESS, "Brightness", "Brightness.csv", listOf("brightness"), isPolled = true, group = GROUP_DEVICE, subtitle = "Screen Brightness"),
                                           placeholder("network", "Network", "Type & Quality · preview only", GROUP_DEVICE),
                                           placeholder("wifi", "WiFi", "Nearby Networks · preview only", GROUP_DEVICE),
@@ -124,6 +124,7 @@ object SensorCatalog {
             "barometer" -> "hPa"
             "proximity" -> "cm"
             "battery" -> "%"
+            "battery_temp" -> "°C"
             "brightness" -> "0–255"
             "location" -> "deg, deg, m, m, m/s, deg, m"
             "light" -> "lx"
