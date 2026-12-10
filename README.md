@@ -18,13 +18,21 @@ Root-interface channels are retained for rooted devices and appear within **Devi
 
 ## Recording implementation
 
-The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use local-time names in `yyyy-MM-dd_HH-mm-ss` format. Metadata stores the exact UTC epoch, UTC recording time, and recording timezone so sorting remains stable even if the device's timezone later changes. Hardware sensor event values are recorded in Android's documented `x,y,z` order; Orientation uses `azimuth,pitch,roll`.
+The currently implemented local sources are linear acceleration, gravity, gyroscope, orientation, magnetic field, compass, barometer, location, ambient light, step counter, battery level and temperature, screen brightness, and the optional root-interface channels. Camera, microphone, activity classification, watch transport, and Bluetooth beacon scanning remain unavailable placeholders.
+
+The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use local-time names in `yyyy-MM-dd_HH-mm-ss` format. Metadata stores the UTC epoch in milliseconds, UTC recording time, timezone, platform, and app version so sorting remains stable even if the device's timezone later changes. Sensor rows preserve Android's measurement timestamp by converting its monotonic event clock into Unix epoch nanoseconds; `seconds_elapsed` is measured from the recording start and can be negative for buffered samples received after the Start tap.
 
 The service promotes itself to the foreground before initializing writers or sensor listeners. The service owns the active-recording state and finalizes writers when recording stops. On Android 14 and later, it declares the `specialUse` foreground-service type for continuous on-device sensor recording, adding the `location` type when location is selected. Android 10–13 use the applicable `dataSync` or `location` type fallback.
 
 **Distribution note:** `specialUse` is intended for ongoing use cases that do not fit a more specific foreground-service category. Google Play distribution may require a foreground-service declaration and review; the manifest subtype describes the sensor-recording use case. Do not remove the subtype or relabel this work as data sync merely to bypass platform limits.
 
 The app requests the Android 10+ Physical Activity permission when the Step Counter is selected, and requests location/notification permissions when needed.
+
+## Exports
+
+The recording detail screen exposes the original-style format picker for CSV in ZIP, JSON, Excel Sheets, KML, and SQLite. JSON is a flat array of sensor-tagged rows, grouped by source and sorted by measurement time. SQLite uses one table per sensor plus recording metadata. Excel Sheets writes one worksheet per source, splitting each at 10,000 rows. JSON, SQLite, KML, and Excel exports are streamed or processed in bounded chunks where practical; cached exports are keyed to the source recording and can be cleared from the Recordings footer.
+
+Combined CSV export is not implemented. The original combines different sensor rates using configurable resampling, upsampling, and downsampling strategies; silently substituting a simplistic timestamp join would produce misleading data. The ZIP contains all files this rebuild actually records, but cannot include camera images or microphone audio because those sources are not implemented.
 
 ## Deliberate limitations
 
