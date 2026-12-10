@@ -123,7 +123,6 @@ class LoggerFragment : Fragment(), SensorEventListener {
         toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.action_annotate -> openAnnotationPanel()
-                R.id.action_settings -> (activity as? MainActivity)?.push(SettingsFragment(), "settings")
             }
             true
         }
