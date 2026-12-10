@@ -23,6 +23,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
@@ -172,7 +173,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         if (!recordingDir.mkdirs()) throw java.io.IOException("Could not create recording folder: $recordingDir")
         dir = recordingDir
+        // Calibrate Android's monotonic measurement clock against UTC at start.
+        // SensorEvent.timestamp and Location.elapsedRealtimeNanos share this time base.
+        val elapsedBefore = SystemClock.elapsedRealtimeNanos()
         startedAt = System.currentTimeMillis()
+        val elapsedAfter = SystemClock.elapsedRealtimeNanos()
+        startedElapsedNs = elapsedBefore + (elapsedAfter - elapsedBefore) / 2L
+        epochOffsetNs = RecordingWriter.epochNanos(startedAt) - startedElapsedNs
         RecordingState.startedAt = startedAt
         RecordingState.folderName = stamp
         RecordingState.rootDenied = false
@@ -181,7 +188,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         // One writer per enabled source; root channels and polled values
         // are sampled by the background poll thread.
         for (def in selected) {
-            writers[def.key] = RecordingWriter.create(dir!!, def.csvName, def.columns, startedAt)
+            writers[def.key] = RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs)
             when {
                 def.sensorType != null -> defs[def.key] = def
                 def.isLocation -> locationDef = def
@@ -320,6 +327,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     val scale = intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
                     if (level >= 0 && scale > 0) {
                         writers[key]?.write(listOf(level * 100.0 / scale))
+                        row(key)
+                    }
+                }
+                SensorCatalog.BATTERY_TEMP -> {
+                    val intent = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+                    val temperatureTenthsC = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+                        ?: Int.MIN_VALUE
+                    if (temperatureTenthsC != Int.MIN_VALUE) {
+                        writers[key]?.write(listOf(temperatureTenthsC / 10.0))
                         row(key)
                     }
                 }
@@ -474,8 +490,16 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val writer = writers[def.key] ?: return
         // SensorEvent values are supplied in x,y,z order; CSV headers use
         // the same order so each value remains attached to its true axis.
-        val values = event.values.map { it.toDouble() }
-        writer.write(values)
+        val values = if (def.key == "compass" && event.values.size >= 3) {
+            val rotation = FloatArray(9)
+            val orientation = FloatArray(3)
+            SensorManager.getRotationMatrixFromVector(rotation, event.values)
+            SensorManager.getOrientation(rotation, orientation)
+            listOf((Math.toDegrees(orientation[0].toDouble()) + 360.0) % 360.0)
+        } else {
+            event.values.map { it.toDouble() }
+        }
+        writer.write(values, event.timestamp)
         row(def.key)
     }
 
