@@ -82,6 +82,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var rootChecked = false                    // su grant checked once per recording
     private var tagsWriter: RecordingWriter? = null
     private var startedAt = 0L
+    private var startedElapsedNs = 0L
+    private var epochOffsetNs = 0L
     private var rate = SensorCatalog.RATE_NORMAL
     private val handler = Handler(Looper.getMainLooper())
     private var pollThread: HandlerThread? = null
