@@ -60,7 +60,7 @@ object RecordingsRepository {
             }
         }
         if (explicitSensorCount != null) {
-            sensors = explicitSensorCount
+            sensors = explicitSensorCount ?: 0
         } else {
             sensors = dir.listFiles()?.count {
                 it.isFile && it.extension.equals("csv", ignoreCase = true) &&
