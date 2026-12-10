@@ -187,8 +187,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         // Hardware sensors.
         for ((key, def) in defs) {
             val sensor = sensorManager.getDefaultSensor(def.sensorType!!)
-            if (sensor != null) sensorManager.registerListener(this, sensor, rate)
-            else writers.remove(key)
+            val registered = try {
+                sensor != null && sensorManager.registerListener(this, sensor, rate)
+            } catch (_: SecurityException) {
+                false
+            }
+            if (!registered) writers.remove(key)
         }
 
         // Location.
