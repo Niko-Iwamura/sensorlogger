@@ -70,16 +70,12 @@ object ExportUtils {
             var first = true
             measurementFiles(recording).forEach { file ->
                 val header = readHeader(file) ?: return@forEach
-                val records = ArrayList<CsvRecord>()
-                forEachDataRow(file) { cells ->
-                    if (cells.size >= 2) {
-                        records += CsvRecord(cells[0].toLongOrNull() ?: Long.MIN_VALUE, cells)
-                    }
-                }
-                records.sortBy { it.time }
                 val sensorName = file.name.removeSuffix(".csv")
-                records.forEach { record ->
-                    val cells = record.cells
+                // Each source CSV is already written in measurement-time order.
+                // Stream it directly so long, high-rate recordings do not need
+                // to be loaded into memory before JSON export.
+                forEachDataRow(file) { cells ->
+                    if (cells.size < 2) return@forEachDataRow
                     val obj = JSONObject()
                         .put("sensor", sensorName)
                         .put("time", cells.getOrNull(0).orEmpty())
