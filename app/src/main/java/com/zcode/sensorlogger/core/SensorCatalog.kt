@@ -48,7 +48,7 @@ object SensorCatalog {
                                           SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
                                           SensorDef("compass", "Compass", "Compass.csv", listOf("bearing"), Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing"),
                                           SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
-                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "speed", "bearing", "horizontalAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
+                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "horizontalAccuracy", "speed", "speedAccuracy", "bearing", "bearingAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
                                           // Vision
                                           placeholder("camera", "Camera", "Images or Video · unavailable in this rebuild", GROUP_VISION),
@@ -127,7 +127,7 @@ object SensorCatalog {
             "battery" -> "%"
             "battery_temp" -> "°C"
             "brightness" -> "0–255"
-            "location" -> "deg, deg, m, m, m/s, deg, m"
+            "location" -> "deg, deg, m, m, m, m/s, m/s, deg, deg"
             "light" -> "lx"
             "pedometer" -> "steps"
             RootChannels.CELLULAR -> "dBm, asu, -, -"
