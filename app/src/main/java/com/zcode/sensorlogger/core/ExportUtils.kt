@@ -108,7 +108,6 @@ object ExportUtils {
         try {
             db.beginTransaction()
             db.execSQL("CREATE TABLE \"Metadata\" (\"key\" TEXT PRIMARY KEY, \"value\" TEXT)")
-            db.execSQL("CREATE TABLE \"Tags\" (\"tag\" TEXT NOT NULL)")
             val metadata = File(recording.dir, "Metadata.csv")
             if (metadata.isFile) {
                 metadata.forEachLine { line ->
