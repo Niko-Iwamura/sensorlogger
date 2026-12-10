@@ -27,9 +27,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * The Details screen of a recording, like the original's: the file list
- * ("Found N files for this recording"), Rename, Delete and the free-tier
- * export formats (Zipped CSV / JSON / SQLite / KML).
+ * The Details screen of a recording: manifest, Rename, Delete, and local
+ * exports in the original's ZIP, JSON, Excel Sheets, SQLite and KML families.
  */
 class RecordingDetailFragment : Fragment() {
 
@@ -78,6 +77,8 @@ class RecordingDetailFragment : Fragment() {
             .setOnClickListener { export { ExportUtils.exportSqlite(requireContext(), it) } }
         view.findViewById<MaterialButton>(R.id.export_kml)
             .setOnClickListener { export { ExportUtils.exportKml(requireContext(), it) } }
+        view.findViewById<MaterialButton>(R.id.export_excel)
+            .setOnClickListener { export { ExportUtils.exportExcel(requireContext(), it) } }
 
         reload(rec)
     }
