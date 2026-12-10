@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:title="@string/tab_about" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+                android:text="@string/app_name" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+            <TextView android:id="@+id/about_version" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:paddingTop="4dp" android:textAppearance="?attr/textAppearanceBodySmall" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+                android:paddingTop="18dp" android:text="@string/kelvin_quote" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <TextView android:id="@+id/about_more_inspiration" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:padding="10dp" android:text="@string/more_inspiration" android:textColor="?attr/colorPrimary" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/about_customise" />
+            <TextView android:id="@+id/about_theme" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/theme" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_app_icon" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/app_icon" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_language" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/language" android:background="?attr/selectableItemBackground" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/about_upgrades" />
+            <TextView android:id="@+id/about_subscribe" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/subscribe" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_cloud" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/cloud_title" android:background="?attr/selectableItemBackground" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/resources" />
+            <TextView android:id="@+id/about_whats_new" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/whats_new" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_help" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/help_me" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_health" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/health_check" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/about_resources" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/resources" android:background="?attr/selectableItemBackground" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/references" />
+            <TextView android:id="@+id/about_units" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/units" />
+            <TextView android:id="@+id/about_coordinates" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/coordinates" />
+            <TextView android:id="@+id/about_sampling" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/sampling" />
+            <TextView android:id="@+id/about_deep_link" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/deep_link" />
+            <TextView android:id="@+id/about_skills" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/skills" />
+            <TextView android:id="@+id/about_sandbox" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/sandbox" />
+            <TextView android:id="@+id/about_sensor_zoo" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/sensor_zoo" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/section_support" />
+            <TextView android:id="@+id/about_feedback" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:text="@string/feedback" />
+            <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/section_info" />
+            <TextView android:id="@+id/about_website" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/website" />
+            <TextView android:id="@+id/about_privacy" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/privacy" />
+            <TextView android:id="@+id/about_terms" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/terms" />
+            <TextView android:id="@+id/about_labs" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="@string/logger_labs" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

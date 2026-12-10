@@ -1,0 +1,445 @@
+package com.zcode.sensorlogger.core
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ServiceInfo
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.BatteryManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.IBinder
+import android.os.Looper
+import android.os.PowerManager
+import android.provider.Settings
+import android.widget.Toast
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import com.zcode.sensorlogger.MainActivity
+import com.zcode.sensorlogger.R
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import java.util.concurrent.ConcurrentHashMap
+
+/** Live state the UI polls, like the original's logger screen. */
+object RecordingState {
+    @Volatile var running = false
+    @Volatile var folderName: String? = null
+    @Volatile var startedAt = 0L
+    @Volatile var rootDenied = false
+    val rows = ConcurrentHashMap<String, Long>()
+}
+
+/**
+ * Foreground service that reproduces the original's write path:
+ * a folder named by UTC start time, one CSV per enabled sensor with the
+ * header time,seconds_elapsed,fields, written through buffered streams
+ * flushed about once a second, and finalised with Metadata.csv,
+ * Manifest.csv and Tags.csv when the recording stops.
+ *
+ * Root-interface channels (cellular / Wi-Fi / Bluetooth / thermal) are
+ * sampled through su on a background poll thread, not on the UI thread,
+ * and written to their own CSVs like any other source.
+ */
+class RecordingService : Service(), SensorEventListener, LocationListener {
+
+    companion object {
+        const val ACTION_START = "com.zcode.sensorlogger.START"
+        const val ACTION_STOP = "com.zcode.sensorlogger.STOP"
+        const val ACTION_ANNOTATE = "com.zcode.sensorlogger.ANNOTATE"
+        const val EXTRA_TAG = "tag"
+        private const val TAGS = "tags"
+        private const val CHANNEL_ID = "recording"
+        private const val NOTIF_ID = 1
+    }
+
+    private lateinit var sensorManager: SensorManager
+    private lateinit var locationManager: LocationManager
+    private var wakeLock: PowerManager.WakeLock? = null
+
+    private var dir: File? = null
+    private val writers = ConcurrentHashMap<String, RecordingWriter>()
+    private val defs = HashMap<String, SensorDef>()   // sensorType -> def
+    private var locationDef: SensorDef? = null
+    private var pollDefKeys = listOf<String>()        // battery, brightness
+    private var rootDefKeys = listOf<String>()        // su-sampled channels
+    private var rootChecked = false                    // su grant checked once per recording
+    private var tagsWriter: RecordingWriter? = null
+    private var startedAt = 0L
+    private var rate = SensorCatalog.RATE_NORMAL
+    private val handler = Handler(Looper.getMainLooper())
+    private var pollThread: HandlerThread? = null
+    private var pollHandler: Handler? = null
+    private val rowTotal: Long get() = RecordingState.rows.values.sum()
+
+    private val flusher = object : Runnable {
+        override fun run() {
+            writers.values.forEach { it.flush() }
+            updateNotification()
+            handler.postDelayed(this, 1000)
+        }
+    }
+
+    /** Runs on the background poll thread: system values + root channels. */
+    private val poller = object : Runnable {
+        override fun run() {
+            pollPolledSensors()
+            pollRootChannels()
+            pollHandler?.postDelayed(this, 2000)
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -> {
+                stopRecording()
+                stopSelf()
+                return START_NOT_STICKY
+            }
+            ACTION_ANNOTATE -> annotate(intent.getStringExtra(EXTRA_TAG))
+            else -> if (!RecordingState.running) startRecording()
+        }
+        return START_STICKY
+    }
+
+    private fun startRecording() {
+        val selected = SelectionStore.selected(this)
+            .mapNotNull { SensorCatalog.byKey(it) }
+            .filter { it in SensorCatalog.available(this) }
+        if (selected.isEmpty()) {
+            stopSelf()
+            return
+        }
+        rate = SelectionStore.rate(this)
+
+        // Folder named by UTC start time, like the original.
+        val stamp = SimpleDateFormat("yyyy-MM-dd_HH-MM-SS", Locale.US)
+            .apply { timeZone = TimeZone.getTimeZone("UTC") }
+            .format(Date())
+        val root = File(getExternalFilesDir(null) ?: filesDir, "Recordings")
+        root.mkdirs()
+        dir = File(root, stamp).apply { mkdirs() }
+        startedAt = System.currentTimeMillis()
+        RecordingState.running = true
+        RecordingState.startedAt = startedAt
+        RecordingState.folderName = stamp
+        RecordingState.rootDenied = false
+        RecordingState.rows.clear()
+
+        // One writer per enabled source; root channels and polled values
+        // are sampled by the background poll thread.
+        for (def in selected) {
+            writers[def.key] = RecordingWriter.create(dir!!, def.csvName, def.columns, startedAt)
+            when {
+                def.sensorType != null -> defs[def.key] = def
+                def.isLocation -> locationDef = def
+                def.isRoot -> rootDefKeys = rootDefKeys + def.key
+                def.isPolled -> pollDefKeys = pollDefKeys + def.key
+            }
+        }
+        // Tags.csv is part of every original recording folder.
+        writers[TAGS] = RecordingWriter.create(dir!!, "Tags.csv", listOf("tag"), startedAt)
+            .also { tagsWriter = it }
+
+        // Hardware sensors.
+        for ((key, def) in defs) {
+            val sensor = sensorManager.getDefaultSensor(def.sensorType!!)
+            if (sensor != null) sensorManager.registerListener(this, sensor, rate)
+            else writers.remove(key)
+        }
+
+        // Location.
+        val locDef = locationDef
+        if (locDef != null) {
+            try {
+                locationManager.getProvider(LocationManager.GPS_PROVIDER)?.let {
+                    locationManager.requestLocationUpdates(it.name, 1000, 0f, this)
+                }
+                locationManager.getProvider(LocationManager.NETWORK_PROVIDER)?.let {
+                    locationManager.requestLocationUpdates(it.name, 1000, 0f, this)
+                }
+            } catch (_: SecurityException) {
+                // permission revoked mid-flight; drop the location writer
+                writers.remove(locDef.key)
+            }
+        }
+
+        wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sensorlogger:recording")
+            .apply { acquire(6 * 60 * 60 * 1000L) }
+
+        startInForeground()
+        handler.postDelayed(flusher, 1000)
+
+        if (pollDefKeys.isNotEmpty() || rootDefKeys.isNotEmpty()) {
+            pollThread = HandlerThread("recording-poller").apply { start() }
+            pollHandler = Handler(pollThread!!.looper).apply { post(poller) }
+        }
+    }
+
+    /** Timestamped annotation row in Tags.csv, like the original's pencil tool. */
+    private fun annotate(tag: String?) {
+        val t = tag?.trim().orEmpty()
+        if (t.isEmpty()) return
+        tagsWriter?.writeRow(listOf(t.replace(',', ' ')))
+    }
+
+    private fun startInForeground() {
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.notif_title),
+                    NotificationManager.IMPORTANCE_LOW,
+                )
+            )
+        }
+        val notif = buildNotification()
+        val type = if (locationDef != null && Build.VERSION.SDK_INT >= 30)
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        else
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        if (Build.VERSION.SDK_INT >= 29) {
+            ServiceCompat.startForeground(this, NOTIF_ID, notif, type)
+        } else {
+            startForeground(NOTIF_ID, notif)
+        }
+    }
+
+    private fun buildNotification(): Notification {
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stop = PendingIntent.getService(
+            this, 1,
+            Intent(this, RecordingService::class.java).setAction(ACTION_STOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_tab_logger)
+            .setContentTitle(getString(R.string.notif_title))
+            .setContentText(notifText())
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setUsesChronometer(true)
+            .setWhen(startedAt)
+            .addAction(0, getString(R.string.action_stop), stop)
+            .build()
+    }
+
+    private fun notifText(): String =
+        getString(R.string.notif_text, writers.size - 1, rowTotal, durationText())
+
+    private fun durationText(): String {
+        val s = (System.currentTimeMillis() - startedAt) / 1000
+        return String.format(Locale.US, "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60)
+    }
+
+    private fun updateNotification() {
+        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        nm.notify(NOTIF_ID, buildNotification())
+    }
+
+    private fun pollPolledSensors() {
+        val now = System.currentTimeMillis()
+        for (key in pollDefKeys) {
+            when (key) {
+                SensorCatalog.BATTERY -> {
+                    val intent = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+                    val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+                    val scale = intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
+                    if (level >= 0 && scale > 0) {
+                        writers[key]?.write(listOf(level * 100.0 / scale))
+                        row(key)
+                    }
+                }
+                SensorCatalog.BRIGHTNESS -> {
+                    try {
+                        val b = Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS)
+                        writers[key]?.write(listOf(b.toDouble()))
+                        row(key)
+                    } catch (_: Settings.SettingNotFoundException) {
+                    } catch (_: SecurityException) {
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Root-interface sampling: one su check at the start, then every
+     * enabled channel is read via su and written to its CSV.
+     */
+    private fun pollRootChannels() {
+        if (rootDefKeys.isEmpty()) return
+        if (!rootChecked) {
+            rootChecked = true
+            if (Su.checkRoot(4000) != Su.ROOT_GRANTED) {
+                RecordingState.rootDenied = true
+                for (key in rootDefKeys) {
+                    writers.remove(key)
+                    RecordingState.rows.remove(key)
+                }
+                rootDefKeys = emptyList()
+                handler.post {
+                    Toast.makeText(this, R.string.root_denied_recording, Toast.LENGTH_LONG).show()
+                }
+                return
+            }
+        }
+        for (key in rootDefKeys) {
+            val values = try {
+                RootChannels.sample(key)
+            } catch (_: Throwable) {
+                null
+            }
+            if (values != null) {
+                writers[key]?.writeRow(values)
+                row(key)
+            }
+        }
+    }
+
+    private fun row(key: String) {
+        RecordingState.rows[key] = (RecordingState.rows[key] ?: 0L) + 1
+    }
+
+    private fun stopRecording() {
+        handler.removeCallbacksAndMessages(null)
+        val pt = pollThread
+        if (pt != null) {
+            pollHandler?.removeCallbacksAndMessages(null)
+            pt.quitSafely()
+            try {
+                pt.join(1500)
+            } catch (_: InterruptedException) {
+            }
+            pollThread = null
+            pollHandler = null
+        }
+        try { sensorManager.unregisterListener(this) } catch (_: Exception) {}
+        try { locationManager.removeUpdates(this) } catch (_: Exception) {}
+        if (wakeLock?.isHeld == true) wakeLock?.release()
+
+        val d = dir
+        if (d != null) {
+            writers.values.forEach { it.flush() }
+            writeMetadata(d)
+            writeManifest(d)
+            writers.values.forEach { it.close() }
+        }
+        writers.clear()
+        defs.clear()
+        locationDef = null
+        pollDefKeys = emptyList()
+        rootDefKeys = emptyList()
+        rootChecked = false
+        tagsWriter = null
+        RecordingState.running = false
+        if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
+        else @Suppress("DEPRECATION") stopForeground(true)
+    }
+
+    private fun writeMetadata(dir: File) {
+        val f = File(dir, "Metadata.csv")
+        val durationS = (System.currentTimeMillis() - startedAt) / 1000
+        val lines = listOf(
+            "app name,Sensor Logger Rebuild",
+            "app version,3.1",
+            "device name,${Build.MODEL}",
+            "device manufacturer,${Build.MANUFACTURER}",
+            "device system name,Android",
+            "device system version,${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})",
+            "recording started at,${RecordingWriter.iso(startedAt)}",
+            "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
+            "recording duration (s),$durationS",
+            "sampling rate preset,${ratePresetName()}",
+            "sensors,${writers.keys.filter { it != TAGS }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
+        )
+        f.writeText(lines.joinToString("\n") + "\n")
+    }
+
+    private fun ratePresetName(): String = when (rate) {
+        SensorCatalog.RATE_UI -> "ui"
+        SensorCatalog.RATE_GAME -> "game"
+        SensorCatalog.RATE_FASTEST -> "fastest"
+        else -> "normal"
+    }
+
+    private fun writeManifest(dir: File) {
+        val sb = StringBuilder("file,rows,bytes\n")
+        writers.values.sortedBy { it.file.name }.forEach {
+            sb.append(it.file.name).append(',').append(it.rows).append(',').append(it.bytes).append('\n')
+        }
+        File(dir, "Manifest.csv").writeText(sb.toString())
+    }
+
+    override fun onDestroy() {
+        if (RecordingState.running) stopRecording()
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent): IBinder? {
+        return null
+    }
+
+    // ---- SensorEventListener ----
+
+    override fun onSensorChanged(event: SensorEvent) {
+        val def = defs.values.firstOrNull { it.sensorType == event.sensor.type } ?: return
+        val writer = writers[def.key] ?: return
+        // The original logs z,x,y order for the tri-axis sensors.
+        val values = event.values.map { it.toDouble() }
+        writer.write(values)
+        row(def.key)
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+    // ---- LocationListener ----
+
+    override fun onLocationChanged(location: Location) {
+        val def = locationDef ?: return
+        val writer = writers[def.key] ?: return
+        val vAcc = if (Build.VERSION.SDK_INT >= 26) location.verticalAccuracyMeters.toDouble() else 0.0
+        val hAcc = location.accuracy.toDouble()
+        writer.write(
+            listOf(
+                location.latitude, location.longitude, location.altitude,
+                vAcc, location.speed.toDouble(), location.bearing.toDouble(), hAcc,
+            )
+        )
+        row(def.key)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+
+    override fun onProviderEnabled(provider: String) {}
+
+    override fun onProviderDisabled(provider: String) {}
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_inertial">Inertial Sensors</string><string name="subtitle_inertial">Motion and orientation</string>
+    <string name="section_non_inertial">Non-inertial Sensors</string><string name="subtitle_non_inertial">Magnetic field, pressure and location</string>
+    <string name="section_vision">Vision</string><string name="subtitle_vision">Camera input</string>
+    <string name="section_watch">Watch</string><string name="subtitle_watch">Install WearOS App to use watch sensors</string>
+    <string name="section_other">Other Sensors</string><string name="subtitle_other">Audio, light, steps and activity</string>
+    <string name="section_device">Device Properties</string><string name="subtitle_device">Battery, display, network and root interface</string>
+    <string name="section_bluetooth">Bluetooth Beacons</string><string name="subtitle_bluetooth">Clear, scan and inspect nearby devices</string>
+    <string name="view_sensor_action">View %1$s</string><string name="view_sensor_label">View sensor</string>
+    <string name="all_settings">All Settings</string>
+    <string name="settings_recording_workflow">Recording Workflow</string><string name="settings_rule_engine">Rule Engine</string>
+    <string name="settings_data_streaming">Data Streaming</string><string name="settings_sensor_configuration">Sensor Configuration</string>
+    <string name="settings_standardisation">Standardisation</string><string name="settings_sensor_zoo">Sensor Zoo</string>
+    <string name="settings_sampling_frequencies">Sampling Frequencies</string><string name="settings_timestamps">Timestamps</string>
+    <string name="settings_sensor_sections">Sensor Sections</string><string name="settings_annotations">Annotations</string>
+    <string name="settings_device_settings">Device Settings</string><string name="settings_export">Export, Share &amp; Restore</string>
+    <string name="settings_not_implemented">This rebuild mirrors the original settings tree, but this setting\'s service/backend is not implemented here.</string>
+    <string name="setting_change_sampling">Change Sampling Frequency</string><string name="setting_log_additional_data">Log Additional Data</string>
+    <string name="placeholder_sensor_status">This source is shown for UI parity; its original service or hardware integration is not included in this rebuild.</string>
+    <string name="description">Description</string><string name="important_notes">Important Notes</string><string name="setting_shortcuts">Setting Shortcuts</string>
+    <string name="expand_chart">Expand chart</string><string name="reference_sensor">Sensor reference</string>
+    <string name="reference_not_available">The original reference page is not bundled with this rebuild.</string>
+    <string name="description_accelerometer">Measures linear acceleration along the device\'s X, Y and Z axes.</string>
+    <string name="description_gravity">Reports the direction and magnitude of gravity relative to the device.</string>
+    <string name="description_gyroscope">Measures the device\'s rate of rotation around its three axes.</string>
+    <string name="description_magnetometer">Measures the ambient magnetic field along the device\'s three axes.</string>
+    <string name="description_barometer">Measures atmospheric pressure, which can be used to estimate relative altitude.</string>
+    <string name="description_location">Reports geographic coordinates and movement from enabled location providers.</string>
+    <string name="description_generic">Sensor information and recent measurements.</string>
+    <string name="notes_generic">Measurements depend on the device hardware, permissions and Android sensor implementation.</string>
+    <string name="warning_location_background">Location logging may stop in the background. Review background location access in Health Check.</string>
+    <string name="stories_mode_stories">Stories</string><string name="stories_mode_recordings">Recordings</string>
+    <string name="stories_empty_title">Tell Stories with Data</string><string name="stories_empty_body">Create a story from your recordings and share the results with others.</string>
+    <string name="stories_recordings_empty_title">No Recordings</string><string name="stories_recordings_empty_body">Uploaded recordings will appear here.</string>
+    <string name="select">Select</string><string name="cancel">Cancel</string><string name="cloud_title">Cloud</string>
+    <string name="cloud_not_available">Cloud sync requires the Sensor Logger Cloud service, which is not included in this rebuild.</string>
+    <string name="wifi_title">WiFi</string><string name="wifi_not_available">WiFi sharing is not implemented in this rebuild.</string>
+    <string name="clear_export_cache">Clear Export Cache</string><string name="clear_cache_not_available">This rebuild does not maintain a separate export cache.</string>
+    <string name="about_customise">Customise</string><string name="about_upgrades">Upgrades</string><string name="resources">Resources</string><string name="references">References</string>
+    <string name="app_icon">App Icon</string><string name="subscribe">Subscribe</string><string name="coordinates">Coordinates</string>
+    <string name="deep_link">Deep Link</string><string name="sandbox">Sandbox</string><string name="sensor_zoo">Sensor Zoo</string>
+    <string name="website">Website</string><string name="logger_labs">Logger Labs</string>
+    <string name="about_theme">Theme</string><string name="about_not_available">This original-app feature is not implemented in the rebuild.</string>
+    <string name="kelvin_quote">“I often say that when you can measure what you are speaking about, and express it in numbers, you know something about it.” — Lord Kelvin</string>
+    <string name="more_inspiration">More Inspiration</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/latest_readings" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                <ImageButton android:id="@+id/chart_expand" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/expand_chart"
+                    android:src="@drawable/ic_expand" />
+            </LinearLayout>
+            <com.zcode.sensorlogger.ui.SensorChartView android:id="@+id/sensor_chart"
+                android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="8dp"
+                android:background="?attr/colorSurfaceVariant" />
+            <TextView android:id="@+id/latest_values" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="monospace" android:paddingTop="8dp" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <TextView android:id="@+id/latest_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="4dp" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?android:attr/textColorSecondary" />
+            <com.google.android.material.card.MaterialCardView android:id="@+id/sensor_warning"
+                style="?attr/materialCardViewFilledStyle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp"
+                    android:text="@string/warning_location_background" android:drawableStart="@drawable/ic_warning" android:drawablePadding="12dp" />
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="18dp"
+                android:text="@string/description" android:textAppearance="?attr/textAppearanceTitleMedium" />
+            <TextView android:id="@+id/sensor_description" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="4dp" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="18dp"
+                android:text="@string/important_notes" android:textAppearance="?attr/textAppearanceTitleMedium" />
+            <TextView android:id="@+id/sensor_notes" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="4dp" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="18dp"
+                android:text="@string/setting_shortcuts" android:textAppearance="?attr/textAppearanceTitleMedium" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/change_sampling"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/setting_change_sampling" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/log_additional_data"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/setting_log_additional_data" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/units" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sensor_enabled"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <TextView android:id="@+id/units_value" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="4dp" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <TextView android:id="@+id/sensor_reference" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp" android:text="@string/reference_sensor" android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

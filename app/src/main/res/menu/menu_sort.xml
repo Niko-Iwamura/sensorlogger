@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_select" android:title="@string/select" app:showAsAction="always" />
+    <item android:id="@+id/action_cloud" android:title="@string/cloud_title" android:icon="@drawable/ic_web" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_wifi" android:title="@string/wifi_title" android:icon="@drawable/ic_info" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_sort" android:title="@string/sort_newest" android:icon="@drawable/ic_sort" app:showAsAction="ifRoom">
+        <menu>
+            <item android:id="@+id/sort_newest" android:title="@string/sort_newest" />
+            <item android:id="@+id/sort_oldest" android:title="@string/sort_oldest" />
+            <item android:id="@+id/sort_longest" android:title="@string/sort_longest" />
+            <item android:id="@+id/sort_shortest" android:title="@string/sort_shortest" />
+            <item android:id="@+id/sort_name_az" android:title="@string/sort_name_az" />
+            <item android:id="@+id/sort_name_za" android:title="@string/sort_name_za" />
+        </menu>
+    </item>
+    <item android:id="@+id/action_clear_cache" android:title="@string/clear_export_cache" app:showAsAction="never" />
+</menu>

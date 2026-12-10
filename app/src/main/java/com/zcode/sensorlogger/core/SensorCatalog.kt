@@ -1,0 +1,143 @@
+package com.zcode.sensorlogger.core
+
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorManager
+import android.location.LocationManager
+import com.zcode.sensorlogger.R
+
+data class SensorDef(
+    val key: String, val title: String, val csvName: String, val columns: List<String>,
+    val sensorType: Int? = null, val isLocation: Boolean = false, val isPolled: Boolean = false,
+    val isRoot: Boolean = false, val needsLocationPermission: Boolean = false,
+    val group: String = SensorCatalog.GROUP_INERTIAL, val subtitle: String = "",
+    val selectable: Boolean = true, val isPlaceholder: Boolean = false, val warning: Boolean = false,
+)
+
+object SensorCatalog {
+    const val LOCATION = "location"
+    const val BATTERY = "battery"
+    const val BRIGHTNESS = "brightness"
+
+    // 8 Groups matching the original app's UI tree exactly
+    const val GROUP_INERTIAL = "inertial"
+    const val GROUP_NON_INERTIAL = "non_inertial"
+    const val GROUP_VISION = "vision"
+    const val GROUP_WATCH = "watch"
+    const val GROUP_OTHER = "other"
+    const val GROUP_DEVICE = "device"
+    const val GROUP_BLUETOOTH = "bluetooth"
+    const val GROUP_ROOT = "root" // Required by RootChannels.kt
+    const val GROUP_SENSORS = GROUP_INERTIAL
+    const val GROUP_ADDITIONAL = GROUP_DEVICE
+
+    private fun placeholder(key: String, title: String, subtitle: String, group: String) = SensorDef(
+        key, title, "${key.replaceFirstChar { it.uppercase() }}.csv", emptyList(),
+                                                                                                     group = group, subtitle = subtitle, selectable = false, isPlaceholder = true,
+    )
+
+        val ALL: List<SensorDef> = listOf(
+            // Inertial
+            SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("z", "x", "y"), Sensor.TYPE_ACCELEROMETER, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
+                                          SensorDef("gravity", "Gravity", "Gravity.csv", listOf("z", "x", "y"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
+                                          SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("z", "x", "y"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
+                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("z", "x", "y"), Sensor.TYPE_ORIENTATION, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
+
+                                          // Non-inertial
+                                          SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("z", "x", "y"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
+                                          placeholder("compass", "Compass", "Magnetic Bearing · preview only", GROUP_NON_INERTIAL),
+                                          SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
+                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "speed", "bearing", "horizontalAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates", warning = true),
+
+                                          // Vision
+                                          placeholder("camera", "Camera", "Images or Video · unavailable in this rebuild", GROUP_VISION),
+
+                                          // Watch
+                                          placeholder("watch_heart_rate", "Heart Rate", "Install WearOS App", GROUP_WATCH),
+                                          placeholder("watch_wrist_motion", "Wrist Motion", "Install WearOS App", GROUP_WATCH),
+                                          placeholder("watch_location", "Location", "Install WearOS App", GROUP_WATCH),
+                                          placeholder("watch_barometer", "Barometer", "Install WearOS App", GROUP_WATCH),
+                                          placeholder("watch_magnetometer", "Magnetometer", "Install WearOS App", GROUP_WATCH),
+                                          placeholder("watch_microphone", "Microphone", "Install WearOS App", GROUP_WATCH),
+
+                                          // Other
+                                          placeholder("microphone", "Microphone", "Audio & Level · unavailable in this rebuild", GROUP_OTHER),
+                                          SensorDef("light", "Light", "Light.csv", listOf("illuminance"), Sensor.TYPE_LIGHT, group = GROUP_OTHER, subtitle = "Ambient Brightness"),
+                                          SensorDef("pedometer", "Pedometer", "Pedometer.csv", listOf("steps"), Sensor.TYPE_STEP_COUNTER, group = GROUP_OTHER, subtitle = "Step Count"),
+                                          placeholder("activity", "Activity", "Walk, Run, Drive · unavailable in this rebuild", GROUP_OTHER),
+
+                                          // Device Properties
+                                          SensorDef(BATTERY, "Battery", "Battery.csv", listOf("battery_level"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Level"),
+                                          placeholder("battery_temp", "Battery Temp", "Battery Temperature · preview only", GROUP_DEVICE),
+                                          SensorDef(BRIGHTNESS, "Brightness", "Brightness.csv", listOf("brightness"), isPolled = true, group = GROUP_DEVICE, subtitle = "Screen Brightness"),
+                                          placeholder("network", "Network", "Type & Quality · preview only", GROUP_DEVICE),
+                                          placeholder("wifi", "WiFi", "Nearby Networks · preview only", GROUP_DEVICE),
+
+                                          // Bluetooth Beacons
+                                          placeholder("bluetooth_clear", "Clear", "Clear the nearby-device list", GROUP_BLUETOOTH),
+                                          placeholder("bluetooth_scan", "Scan", "Scan for nearby Bluetooth beacons", GROUP_BLUETOOTH),
+                                          placeholder("bluetooth", "Bluetooth", "All Nearby Devices · scan backend unavailable", GROUP_BLUETOOTH),
+        ) + RootChannels.defs().map {
+            it.copy(group = GROUP_ROOT, subtitle = "Root interface · sampled via su")
+        }
+
+        fun byKey(key: String): SensorDef? = ALL.firstOrNull { it.key == key }
+
+        fun available(context: Context): List<SensorDef> {
+            val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+            val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            return ALL.filter { def ->
+                when {
+                    def.isRoot -> Su.hasSuBinary()
+                    def.isPlaceholder -> true
+                    def.sensorType != null -> sm.getDefaultSensor(def.sensorType) != null
+                    def.isLocation -> lm.allProviders.any { it == LocationManager.GPS_PROVIDER || it == LocationManager.NETWORK_PROVIDER }
+                    else -> true
+                }
+            }
+        }
+
+        data class Section(val groupId: String, val titleRes: Int, val subtitleRes: Int, val defs: List<SensorDef>)
+
+        fun sections(context: Context): List<Section> {
+            val avail = available(context)
+            val order = listOf(
+                Triple(GROUP_INERTIAL, R.string.section_inertial, R.string.subtitle_inertial),
+                               Triple(GROUP_NON_INERTIAL, R.string.section_non_inertial, R.string.subtitle_non_inertial),
+                               Triple(GROUP_VISION, R.string.section_vision, R.string.subtitle_vision),
+                               Triple(GROUP_WATCH, R.string.section_watch, R.string.subtitle_watch),
+                               Triple(GROUP_OTHER, R.string.section_other, R.string.subtitle_other),
+                               Triple(GROUP_DEVICE, R.string.section_device, R.string.subtitle_device),
+                               Triple(GROUP_BLUETOOTH, R.string.section_bluetooth, R.string.subtitle_bluetooth),
+                               Triple(GROUP_ROOT, R.string.section_root, R.string.subtitle_root),
+            )
+            return order.mapNotNull { (id, title, subtitle) ->
+                val defs = avail.filter { it.group == id }
+                if (defs.isEmpty()) null else Section(id, title, subtitle, defs)
+            }
+        }
+
+        fun units(def: SensorDef): String = when (def.key) {
+            "accelerometer", "gravity", "linear_acceleration" -> "m/s² (z, x, y)"
+            "gyroscope" -> "rad/s (z, x, y)"
+            "magnetometer" -> "µT (z, x, y)"
+            "orientation" -> "degrees (azimuth, pitch, roll)"
+            "barometer" -> "hPa"
+            "proximity" -> "cm"
+            "battery" -> "%"
+            "brightness" -> "0–255"
+            "location" -> "deg, deg, m, m, m/s, deg, m"
+            "light" -> "lx"
+            "pedometer" -> "steps"
+            RootChannels.CELLULAR -> "dBm, asu, -, -"
+            RootChannels.WIFI -> "link, dBm, dBm, -"
+            RootChannels.BLUETOOTH -> "0/1, count, state"
+            RootChannels.THERMAL -> "°C, °C"
+            else -> "Not available in this rebuild"
+        }
+
+        const val RATE_NORMAL = SensorManager.SENSOR_DELAY_NORMAL
+        const val RATE_UI = SensorManager.SENSOR_DELAY_UI
+        const val RATE_GAME = SensorManager.SENSOR_DELAY_GAME
+        const val RATE_FASTEST = SensorManager.SENSOR_DELAY_FASTEST
+        }

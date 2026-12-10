@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_logger"
+        android:icon="@drawable/ic_tab_logger"
+        android:title="@string/tab_logger" />
+    <item
+        android:id="@+id/nav_recordings"
+        android:icon="@drawable/ic_tab_recordings"
+        android:title="@string/tab_recordings" />
+    <item
+        android:id="@+id/nav_studies"
+        android:icon="@drawable/ic_tab_studies"
+        android:title="@string/tab_studies" />
+    <item
+        android:id="@+id/nav_stories"
+        android:icon="@drawable/ic_tab_stories"
+        android:title="@string/tab_stories" />
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@drawable/ic_tab_about"
+        android:title="@string/tab_about" />
+</menu>

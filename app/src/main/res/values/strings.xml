@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sensor Logger</string>
+
+    <!-- tabs, same five destinations as the original -->
+    <string name="tab_logger">Logger</string>
+    <string name="tab_recordings">Recordings</string>
+    <string name="tab_studies">Studies</string>
+    <string name="tab_stories">Stories</string>
+    <string name="tab_about">About</string>
+
+    <!-- logger checklist sections -->
+    <string name="section_sensors">Sensors</string>
+    <string name="subtitle_sensors">Hardware sensors with live values</string>
+    <string name="section_additional">Log Additional Data</string>
+    <string name="subtitle_additional">Location, battery and screen, polled slowly</string>
+    <string name="section_root">Root Interface</string>
+    <string name="subtitle_root">Cellular, Wi-Fi, Bluetooth and thermal via su</string>
+    <string name="sensor_subtitle">%1$s · %2$s</string>
+    <string name="waiting_for_data_subtitle">Waiting for values to be reported by the sensors.</string>
+
+    <!-- sampling rate presets -->
+    <string name="sampling_rate">Sampling rate</string>
+    <string name="rate_normal">Normal (~5 Hz)</string>
+    <string name="rate_ui">UI (~16 Hz)</string>
+    <string name="rate_game">Game (~50 Hz)</string>
+    <string name="rate_fastest">Fastest</string>
+    <string name="battery_warning_title">Battery Warning</string>
+    <string name="battery_warning">High sampling frequency may drain battery quickly.</string>
+
+    <!-- record button, original wording -->
+    <string name="record_start">Start Recording</string>
+    <string name="record_stop">End Recording</string>
+    <string name="end_recording_title">End Recording</string>
+    <string name="end_recording_confirm">Are you sure you want to end this recording session?</string>
+    <string name="continue_recording">Continue Recording</string>
+    <string name="action_stop">Stop</string>
+    <string name="notif_title">Sensor Logger recording</string>
+    <string name="notif_text">%1$d sensors · %2$d rows · %3$s</string>
+
+    <!-- pre-flight alerts, original wording -->
+    <string name="no_sensors_enabled">No Sensors Enabled</string>
+    <string name="no_sensors_message">No sensors are toggled for this recording. Switch on the sensors you want to log data from.</string>
+    <string name="problematic_permission">Problematic Permission</string>
+    <string name="location_permission_needed">Location access should be set to Always for continuous background measurements, or at least While Using the App.</string>
+    <string name="notification_permission_needed">Sensor Logger needs notification permission to show the recording notification</string>
+    <string name="root_denied_recording">Root access denied — root channels skipped</string>
+
+    <!-- annotations (pencil tool), original wording -->
+    <string name="annotation_title">Annotation</string>
+    <string name="annotation_not_recording">No active recording. Start a recording before annotating.</string>
+    <string name="annotation_hint">Tap a preset to log a timestamped annotation, or enter a custom one.</string>
+    <string name="add_custom_annotation">Add Custom Annotation</string>
+    <string name="required_field">This field is required and cannot be empty.</string>
+    <string-array name="annotation_presets">
+        <item>Start</item>
+        <item>Stop</item>
+        <item>Milestone</item>
+        <item>Break</item>
+        <item>Note</item>
+    </string-array>
+
+    <!-- view sensor screen, original wording -->
+    <string name="latest_readings">Latest Readings</string>
+    <string name="live_readings_hint">Live readings from this sensor are shown below.</string>
+    <string name="units">Units</string>
+    <string name="sampling">Sampling</string>
+    <string name="enable_logging">Enable logging</string>
+    <string name="no_sensor">This sensor is not available on this device.</string>
+    <string name="location_providers_hint">Providers enabled on this device:</string>
+    <string name="sampling_root">Sampling via su…</string>
+    <string name="sampled_via_su">Sampled via su (root):</string>
+    <string name="no_root_sample">No values were returned by the su command.</string>
+    <string name="root_not_available">Root is not available on this device.</string>
+
+    <!-- recordings tab, original wording -->
+    <string name="recordings_title">Recordings</string>
+    <string name="no_recordings">No Recordings</string>
+    <string name="create_recordings">Create recordings using the logger.</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_longest">Longest first</string>
+    <string name="sort_shortest">Shortest first</string>
+    <string name="sort_name_az">Name A-Z</string>
+    <string name="sort_name_za">Name Z-A</string>
+    <string name="showing_one">Showing 1 of 1 Recording</string>
+    <string name="showing_count">Showing %1$d of %2$d Recordings</string>
+    <string name="export_zip">Export (Zipped CSV)</string>
+    <string name="export_json">Export (JSON)</string>
+    <string name="delete">Delete</string>
+    <string name="confirm_deletion">Confirm Deletion</string>
+    <string name="delete_confirmation">Are you sure you want to delete %1$d recordings?</string>
+    <string name="n_selected">%1$d selected</string>
+    <string name="exporting">Exporting…</string>
+    <string name="export_done">Export ready</string>
+    <string name="files_in_recording">Files in this recording</string>
+    <string name="file_count">Found %1$d files for this recording</string>
+    <string name="rename_recording">Rename Recording</string>
+    <string name="done">Done</string>
+
+    <!-- studies tab, original wording -->
+    <string name="as_participant">As Participant</string>
+    <string name="as_investigator">As Investigator</string>
+    <string name="study_instruction">Ask your Study investigator for an eight-digit or QR code to join a Study.</string>
+    <string name="by_code">By Code</string>
+    <string name="by_qr">By QR</string>
+    <string name="join_study">Join Study</string>
+    <string name="study_code_hint">Eight-digit code, e.g. 12345678</string>
+    <string name="create_study">Create Study</string>
+    <string name="investigator_intro">As the investigator you create Studies, invite participants with a code or QR, and collect their recordings through the cloud.</string>
+    <string name="study_code_title">Join by Code</string>
+    <string name="study_code_wrong">Enter the eight-digit study code (e.g. 12345678).</string>
+    <string name="study_join_title">Join Study</string>
+    <string name="study_cloud_needed">Joining Studies runs through the Sensor Logger Cloud, which is not part of this rebuild. The original app joins with an eight-digit or QR code provided by the investigator.</string>
+
+    <!-- stories tab, original wording -->
+    <string name="stories_intro">Create dashboard-style notebooks using your Sensor Logger recordings to tell data-driven stories, hosted on the cloud.</string>
+    <string name="template_title">Start from a Template</string>
+    <string name="template_subtitle">Start with a pre-made template and customize it to fit your needs.</string>
+    <string name="template_1_name">Roller Coaster Ride</string>
+    <string name="template_2_name">Physics Classroom</string>
+    <string name="template_3_name">Fitness Session</string>
+    <string name="upload">Upload</string>
+    <string name="stories_upload_instruction">Tap to upload a recording to the cloud. Once uploaded, they can be used for Stories and shared with others.</string>
+    <string name="story_cloud_needed">The template “%1$s” is created and hosted on the Sensor Logger Cloud, which is not part of this rebuild.</string>
+    <string name="create_story">Create Story</string>
+    <string name="story_upload_cloud_needed">Recording uploads run through the Sensor Logger Cloud, which is not part of this rebuild.</string>
+
+    <!-- about tab as settings list, original section and row wording -->
+    <string name="about_title">About</string>
+    <string name="section_customise">Customise</string>
+    <string name="section_root_interface">Root Interface</string>
+    <string name="section_support">Support</string>
+    <string name="section_resources">Resources</string>
+    <string name="section_info">Info</string>
+    <string name="theme">Theme</string>
+    <string name="theme_sub">Light, dark or follow system</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="language_sub">English</string>
+    <string name="language_note">The rebuild ships with English only. The original offers many languages in its Language settings.</string>
+    <string name="console">Console</string>
+    <string name="root_subtitle">Read cellular, Wi-Fi and Bluetooth parameters via su</string>
+    <string name="root_status">Root Access</string>
+    <string name="root_status_checking">Checking…</string>
+    <string name="root_status_note">Recording via the root interface samples cellular, Wi-Fi, Bluetooth and thermal channels through su. When root is denied the commands fall back to the shell user and usually return nothing.</string>
+    <string name="root_granted">Granted</string>
+    <string name="root_denied">Denied</string>
+    <string name="root_no_su">No su binary</string>
+    <string name="root_granted_full">Root: granted (commands will run as root)</string>
+    <string name="root_denied_full">Root: denied (commands will run as shell user)</string>
+    <string name="root_no_su_full">Root: no su binary found (commands will run as shell user)</string>
+    <string name="root_cellular">Cellular</string>
+    <string name="root_wifi">Wi-Fi</string>
+    <string name="root_bt">Bluetooth</string>
+    <string name="root_props">Properties</string>
+    <string name="copy_output">Copy output</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="help_me">Help Me!</string>
+    <string name="help_sub">Useful documentation</string>
+    <string name="health_check">Health Check</string>
+    <string name="health_check_sub">Diagnose Recording Issues</string>
+    <string name="whats_new">What\'s New</string>
+    <string name="whats_new_sub">Release notes</string>
+    <string name="whats_new_body">Rebuild 3.1 — stack navigation with the original\'s five tabs and child screens (View Sensor, recording Details, Console, Health Check), the sensor checklist grouped into sections, root-interface recording channels (cellular / Wi-Fi / Bluetooth / thermal via su) and timestamped annotations in Tags.csv.</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_sub">Help improve Sensor Logger</string>
+    <string name="feedback_note">Feedback for the original app goes to the developer through tszheichoi.com. This rebuild is a local parity exercise — no data leaves the device.</string>
+    <string name="skills">Skills</string>
+    <string name="skills_sub">For AI &amp; coding agents</string>
+    <string name="skills_note">Skills teach AI coding agents how to get and read your Sensor Logger data, run Studies and write Bluetooth definitions. They are part of the original\'s resources, not this rebuild.</string>
+    <string name="about_item">About</string>
+    <string name="about_sub">Sensor Logger website</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_sub">tldr: Your data stays private</string>
+    <string name="privacy_body">Recordings stay on this device in the app\'s private storage. Exports only leave through the share sheet you open yourself.</string>
+    <string name="terms">Terms of Service</string>
+    <string name="terms_sub">tldr: The fine print</string>
+    <string name="terms_body">This rebuild is for personal experimentation: record, export and inspect your own sensor data on your own device.</string>
+    <string name="rebuild_info">Rebuild Info</string>
+    <string name="rebuild_info_sub">Stack and data format</string>
+    <string name="about_stack">Stack parity: Kotlin, View-based UI with Material Components 3, coroutines and Flow — the same stack as the reference app. minSdk 24 / targetSdk 36, matching the original Sensor Logger 1.71 manifest.\n\nData parity: recordings are stored as folders named by UTC start time, one CSV per sensor with the header time,seconds_elapsed,fields, plus Metadata.csv, Manifest.csv and Tags.csv in every folder.</string>
+    <string name="version_build">Version %1$s Build %2$s</string>
+    <string name="blank"></string>
+    <string name="no_browser">No browser app found</string>
+
+    <!-- health check, original wording -->
+    <string name="status_granted">Granted</string>
+    <string name="status_warning">Warning</string>
+    <string name="check_background_location">Background Location</string>
+    <string name="location_always">Set to Always for continuous background measurements</string>
+    <string name="location_while_use">Location access should be set to Always, or at least While Using the App</string>
+    <string name="check_notifications_title">Notifications</string>
+    <string name="notif_note_ok">Recording notifications can be shown</string>
+    <string name="notif_note_missing">Grant notification permission in the Settings app</string>
+    <string name="check_storage_title">Storage Space</string>
+    <string name="storage_free">%1$d MB free</string>
+    <string name="storage_note_ok">Plenty of space for recordings</string>
+    <string name="storage_note_low">This device has limited storage space remaining, you may wish to free up space.</string>
+    <string name="check_battery_title">Battery Level</string>
+    <string name="battery_level">%1$d%%</string>
+    <string name="battery_note_ok">Battery is fine for a recording session</string>
+    <string name="battery_note_low">Sensor Logger may consume high power during recording. Consider charging first.</string>
+    <string name="check_sensors_title">Sensors</string>
+    <string name="sensors_available">%1$d sources available on this device</string>
+    <string name="check_root_title">Root Access</string>
+
+    <plurals name="sensors_count">
+        <item quantity="one">%d sensor</item>
+        <item quantity="other">%d sensors</item>
+    </plurals>
+</resources>
