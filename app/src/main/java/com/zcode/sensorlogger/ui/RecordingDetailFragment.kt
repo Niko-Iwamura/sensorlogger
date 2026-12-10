@@ -69,16 +69,8 @@ class RecordingDetailFragment : Fragment() {
         statsText = view.findViewById(R.id.recording_stats)
         list = view.findViewById(R.id.file_list)
 
-        view.findViewById<MaterialButton>(R.id.export_zip)
-            .setOnClickListener { export { ExportUtils.exportZip(requireContext(), it) } }
-        view.findViewById<MaterialButton>(R.id.export_json)
-            .setOnClickListener { export { ExportUtils.exportJson(requireContext(), it) } }
-        view.findViewById<MaterialButton>(R.id.export_sqlite)
-            .setOnClickListener { export { ExportUtils.exportSqlite(requireContext(), it) } }
-        view.findViewById<MaterialButton>(R.id.export_kml)
-            .setOnClickListener { export { ExportUtils.exportKml(requireContext(), it) } }
-        view.findViewById<MaterialButton>(R.id.export_excel)
-            .setOnClickListener { export { ExportUtils.exportExcel(requireContext(), it) } }
+        view.findViewById<MaterialButton>(R.id.export_recording)
+            .setOnClickListener { showExportOptions() }
 
         reload(rec)
     }
@@ -97,12 +89,35 @@ class RecordingDetailFragment : Fragment() {
         list.adapter = FileAdapter(files)
     }
 
-    private fun export(maker: (Recording) -> File) {
+    private fun showExportOptions() {
+        val labels = arrayOf(
+            getString(R.string.export_zip),
+            getString(R.string.export_json),
+            getString(R.string.export_excel),
+            getString(R.string.export_sqlite),
+            getString(R.string.export_kml),
+        )
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.export_recording)
+            .setItems(labels) { _, which ->
+                when (which) {
+                    0 -> export { context, rec -> ExportUtils.exportZip(context, rec) }
+                    1 -> export { context, rec -> ExportUtils.exportJson(context, rec) }
+                    2 -> export { context, rec -> ExportUtils.exportExcel(context, rec) }
+                    3 -> export { context, rec -> ExportUtils.exportSqlite(context, rec) }
+                    4 -> export { context, rec -> ExportUtils.exportKml(context, rec) }
+                }
+            }
+            .show()
+    }
+
+    private fun export(maker: (android.content.Context, Recording) -> File) {
         val rec = recording ?: return
+        val context = requireContext()
         Snackbar.make(requireView(), R.string.exporting, Snackbar.LENGTH_SHORT).show()
         lifecycleScope.launch {
-            val file = withContext(Dispatchers.IO) { maker(rec) }
-            ExportUtils.share(requireContext(), file)
+            val file = withContext(Dispatchers.IO) { maker(context.applicationContext, rec) }
+            ExportUtils.share(context, file)
         }
     }
 
