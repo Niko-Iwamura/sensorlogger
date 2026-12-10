@@ -4,4 +4,5 @@
     <color name="accent_dark">#B02A2A</color>
     <color name="on_accent">#FFFFFF</color>
     <color name="record_green">#3DAA57</color>
+    <color name="record_warning">#E89A32</color>
 </resources>
