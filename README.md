@@ -1,64 +1,55 @@
-# Sensor Logger — parity rebuild
+# Sensor Logger — v3.1 parity rebuild
 
-Kotlin + View-based UI with Material Components 3, coroutines — the same stack
-as the reference app (`CardNest Offline` sample: Kotlin 1.9, classic Views,
-no Compose, no native code). minSdk 24 / targetSdk 36, matching the original
-Sensor Logger 1.71 manifest. One APK runs on ARMv7 (32-bit) and ARM64 alike.
+A Kotlin + Android Views rebuild of Sensor Logger 1.71's primary UI and local recording workflow. The app package is `com.zcode.sensorlogger`; it is not the original `com.kelvin.sensorapp` package and does not include every original cloud or sensor integration.
 
-## What is implemented (parity core loop + navigation)
-- Five-tab shell with stack navigation: Logger / Recordings / Studies /
-  Stories / About, and child screens pushed on top of the tab root like
-  the original's native stack navigator (View Sensor, recording Details,
-  Console, Health Check), with slide-in transitions and the tab bar kept
-  visible underneath.
-- Logger: the sensor checklist grouped into sections like the original
-  (Sensors / Log Additional Data / Root Interface), switches, live values
-  with a Waiting-for-Data state, sampling-rate presets, the big record
-  button with the original's pre-flight alerts ("No Sensors Enabled",
-  "Are you sure you want to end this recording session?"), the battery
-  warning on Fastest, the annotation pencil (presets + custom, rows land
-  in Tags.csv) and the settings gear.
-- Recording foreground service: partial wake lock, notification with
-  elapsed time and stop action, location FGS type when Location is logged.
-- Recording via the root interface: the Root Interface section of the
-  checklist (visible only when a su binary exists) offers Cellular
-  (dumpsys telephony.registry), Wi-Fi (/proc/net/wireless + wpa_cli),
-  Bluetooth (dumpsys bluetooth_manager) and Thermal (sysfs zones)
-  channels; each is sampled through `su` every 2 s on a background poll
-  thread and writes its own CSV (CellularRadio.csv, WifiRadio.csv,
-  BluetoothRadio.csv, Thermal.csv) exactly like any other sensor. A
-  denied su grant drops the root writers with a toast, non-root installs
-  just don't show the section.
-- Data format parity: folder per recording named by UTC start time
-  (yyyy-MM-dd_HH-mm-ss), one CSV per sensor with header
-  time,seconds_elapsed,<fields>, plus Metadata.csv, Manifest.csv,
-  Tags.csv (timestamped annotations).
-- Recordings tab: six sort orders, "Showing X of Y Recordings" footer,
-  details screen (file list, rename via Metadata.csv display name,
-  delete, export), multi-select with bulk delete and bulk export.
-- Exports (free-tier formats of the original): Zipped CSV and JSON,
-  cached and reused, shared via the system share sheet.
-- Studies tab: As Participant / As Investigator, join by eight-digit
-  code or QR — cloud flows explain themselves (no backend in rebuild).
-- Stories tab: the original's intro, template gallery and upload card.
-- About tab as the original's settings list: Customise (Theme
-  Light/Dark/System, Language), Root Interface (Console, Root status),
-  Support (Help Me!, Health Check, What's New, Feedback), Resources
-  (Skills, website), Info (Privacy, Terms, Rebuild Info, Version Build).
-- Console screen: su diagnostics (cellular / Wi-Fi / Bluetooth /
-  properties) — the "diag" view of the root interface.
-- Health Check screen: background location, notifications, storage,
-  battery, sensors and root access with Granted / Warning statuses.
+## UI structure
 
-## Not yet in the rebuild
-Studies and Stories cloud flows, microphone, camera, rule engine, plots,
-sensor zoo, Bluetooth beacons, the other four export formats (Combined
-CSV, Excel, KML, SQLite — paid tier in the original).
+The five bottom tabs follow the reference app:
+
+- **Logger** — seven groups: Inertial Sensors, Non-inertial Sensors, Vision, Watch, Other Sensors, Device Properties, and Bluetooth Beacons. Sensor rows expose a switch when the source is implemented, a preview/eye action, and a warning indicator when configuration requires attention. The gear and Start/End Recording controls remain pinned at the bottom.
+- **View Sensor** — chart-first detail view with live values, Description, Important Notes, Setting Shortcuts, units, and a reference action.
+- **All Settings** — a separate destination opened from the Logger gear. The settings hierarchy is represented; individual settings without their original backend are explicitly shown as unavailable.
+- **Recordings** — Select, Cloud, WiFi, and Sort actions, timestamped recording folders, selection actions, a count footer, and recording details.
+- **Studies** — As Participant / As Investigator modes. Cloud join/create actions are placeholders.
+- **Stories** — Stories / Recordings modes and the reference-style empty states.
+- **About** — app identity, version, Lord Kelvin quote, Customise, Upgrades, Resources, References, Support, and Info.
+
+Root-interface channels are retained for rooted devices and appear within **Device Properties**, rather than introducing an eighth Logger section.
+
+## Recording implementation
+
+The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use UTC names in `yyyy-MM-dd_HH-mm-ss` format. Hardware sensor event values are recorded in Android's documented `x,y,z` order; Orientation uses `azimuth,pitch,roll`.
+
+The service promotes itself to the foreground before initializing writers or sensor listeners. The service owns the active-recording state and finalizes writers when recording stops. On Android 14 and later, it declares the `specialUse` foreground-service type for continuous on-device sensor recording, adding the `location` type when location is selected. Android 10–13 use the applicable `dataSync` or `location` type fallback.
+
+**Distribution note:** `specialUse` is intended for ongoing use cases that do not fit a more specific foreground-service category. Google Play distribution may require a foreground-service declaration and review; the manifest subtype describes the sensor-recording use case. Do not remove the subtype or relabel this work as data sync merely to bypass platform limits.
+
+The app requests the Android 10+ Physical Activity permission when the Step Counter is selected, and requests location/notification permissions when needed.
+
+## Deliberate limitations
+
+The following integrations are not implemented and are shown as disabled placeholders or explanatory actions: camera capture, microphone capture, activity recognition beyond the platform step counter, Wear OS transport, Bluetooth beacon scanning/decoding, cloud sync, WiFi sharing, studies backend, Stories cloud publishing, and several paid/reference subpages. A placeholder being visible does not mean that its data source is functional.
+
+The rebuild is not a binary-compatible replacement for the original app. It has a different application ID, its own local recording format implementation, and no access to the original service's cloud account.
 
 ## Build
-Android Studio, or from the command line:
 
-    gradle assembleDebug
+Requirements: JDK 17, Android SDK Platform 36, and Android Build Tools 34.0.0 (as configured in `app/build.gradle.kts`).
 
-JDK 17 required; Android SDK with platforms;android-36.
-Point local.properties at your SDK if needed.
+Linux/macOS:
+
+```bash
+./gradlew --no-daemon clean assembleDebug
+```
+
+Windows:
+
+```powershell
+.\gradlew.bat --no-daemon clean assembleDebug
+```
+
+The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always rebuild from the current source before installing; an APK already committed to this branch predates the fixes described above.
+
+## Reference material
+
+The repository's `UI_tree.txt` and `UI_LAYOUT_original.md` document the observed Sensor Logger 1.71 hierarchy and screen structure. This rebuild aims for UI-tree parity while keeping unavailable integrations visibly non-functional rather than fabricating backend behaviour.
