@@ -1,0 +1,116 @@
+name: Inspect original Sensor Logger APKs
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out reference archives
+        uses: actions/checkout@v7
+
+      - name: Install Android inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip apktool curl python3
+
+      - name: List and extract original archives
+        run: |
+          set -euxo pipefail
+          mkdir -p work/original-xapk work/other-apks inspection
+          7z l "com.kelvin.sensorapp_1.71.xapk.7z.001" | tee inspection/original-xapk-archive-list.txt
+          7z x "com.kelvin.sensorapp_1.71.xapk.7z.001" -owork/original-xapk -y
+          7z l "sensor-logger-apks.7z.001" | tee inspection/other-apks-archive-list.txt
+          7z x "sensor-logger-apks.7z.001" -owork/other-apks -y
+
+      - name: Expand nested APK containers
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          roots = ["work/original-xapk", "work/other-apks"]
+          seen = set()
+          for depth in range(4):
+              candidates = []
+              for root in roots:
+                  for current, dirs, files in os.walk(root):
+                      dirs[:] = [d for d in dirs if not d.startswith(".")]
+                      for name in files:
+                          path = os.path.join(current, name)
+                          ext = os.path.splitext(name)[1].lower()
+                          if ext in {".xapk", ".zip", ".7z", ".rar"} and path not in seen:
+                              candidates.append(path)
+              if not candidates:
+                  break
+              for path in candidates:
+                  seen.add(path)
+                  out = path + ".contents"
+                  os.makedirs(out, exist_ok=True)
+                  print("EXPAND", path, "->", out)
+                  subprocess.run(["7z", "x", path, "-o" + out, "-y"], check=False)
+          PY
+          find work -type f \( -iname '*.apk' -o -iname '*.xapk' \) -printf '%p\t%s bytes\n' | sort | tee inspection/apk-inventory.txt
+
+      - name: Download JADX
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          release = json.load(urllib.request.urlopen("https://api.github.com/repos/skylot/jadx/releases/latest"))
+          assets = [a for a in release["assets"] if a["name"].startswith("jadx-") and a["name"].endswith(".zip")]
+          if not assets:
+              raise SystemExit("No JADX ZIP release asset found")
+          asset = max(assets, key=lambda a: a["size"])
+          print(asset["browser_download_url"])
+          urllib.request.urlretrieve(asset["browser_download_url"], "/tmp/jadx.zip")
+          PY
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+
+      - name: Decompile original app APKs and decode resources
+        run: |
+          set -uo pipefail
+          mkdir -p inspection/jadx inspection/apktool
+          while IFS= read -r -d '' apk; do
+            name="$(basename "$apk" .apk)"
+            dex_count="$(unzip -Z1 "$apk" 2>/dev/null | grep -Ec '^classes([0-9]+)?\.dex$' || true)"
+            if [ "$dex_count" -eq 0 ]; then
+              continue
+            fi
+            safe="$(printf '%s' "$name" | tr -c 'A-Za-z0-9._-' '_')"
+            echo "DECOMPILE $apk ($dex_count dex files)"
+            /tmp/jadx/bin/jadx --threads-count 2 --show-bad-code -d "inspection/jadx/$safe" "$apk" >"inspection/jadx-$safe.log" 2>&1 || true
+            apktool d -f -s -o "inspection/apktool/$safe" "$apk" >"inspection/apktool-$safe.log" 2>&1 || true
+          done < <(find work/original-xapk work/other-apks -type f -iname '*.apk' -print0 | sort -z)
+
+      - name: Create focused source/resource inspection bundle
+        run: |
+          set -e
+          mkdir -p inspection/focused
+          find inspection/jadx -type f \( -name '*.java' -o -name '*.kt' \) -print0 |             tar --null -T - -czf inspection/focused/decompiled-sources.tar.gz
+          for root in inspection/apktool/*; do
+            [ -d "$root" ] || continue
+            safe="$(basename "$root")"
+            mkdir -p "inspection/focused/$safe"
+            cp -a "$root/AndroidManifest.xml" "inspection/focused/$safe/" 2>/dev/null || true
+            for part in res/assets original; do
+              [ -d "$root/$part" ] && cp -a "$root/$part" "inspection/focused/$safe/" || true
+            done
+          done
+          cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
+          cp inspection/*.log inspection/focused/ 2>/dev/null || true
+          cd inspection
+          zip -qr original-sensorlogger-inspection.zip focused
+
+      - name: Upload inspection bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-sensorlogger-inspection
+          path: inspection/original-sensorlogger-inspection.zip
+          if-no-files-found: error
+          retention-days: 7
