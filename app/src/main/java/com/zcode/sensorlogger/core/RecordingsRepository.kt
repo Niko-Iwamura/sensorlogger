@@ -39,6 +39,7 @@ object RecordingsRepository {
         var duration = 0L
         var sensors = 0
         var explicitSensorCount: Int? = null
+        var recordedEpochMs: Long? = null
         var displayName: String? = null
         val meta = File(dir, "Metadata.csv")
         if (meta.isFile) {
@@ -52,6 +53,9 @@ object RecordingsRepository {
                         "recording duration (s)" -> duration = value.toLongOrNull() ?: 0L
                         "recording name" -> if (value.isNotEmpty()) displayName = value
                         "sensor count" -> explicitSensorCount = value.toIntOrNull()
+                        "recording epoch time" -> recordedEpochMs = value.toLongOrNull()
+                        "recording time" -> recordedEpochMs = parseIsoUtc(value) ?: recordedEpochMs
+                        "recording started at" -> recordedEpochMs = parseIsoUtc(value) ?: recordedEpochMs
                         // The original's display list contains titles with spaces;
                         // count actual per-sensor CSV files instead of splitting it.
                     }
@@ -68,7 +72,7 @@ object RecordingsRepository {
             } ?: 0
         }
         val size = dir.listFiles()?.sumOf { it.length() } ?: 0L
-        val started = parseStamp(dir.name) ?: dir.lastModified()
+        val started = recordedEpochMs ?: parseStampLocal(dir.name) ?: dir.lastModified()
         return Recording(dir, displayName ?: dir.name, started, duration, sensors, size)
     }
 
@@ -92,11 +96,18 @@ object RecordingsRepository {
         }
     }
 
-    /** Folder names are UTC stamps yyyy-MM-dd_HH-mm-ss. */
-    private fun parseStamp(name: String): Long? = try {
+    /** Local folder stamp; new recordings carry an explicit UTC epoch in metadata. */
+    private fun parseStampLocal(name: String): Long? = try {
         java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US)
-            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
             .parse(name)?.time
+    } catch (_: Exception) {
+        null
+    }
+
+    private fun parseIsoUtc(value: String): Long? = try {
+        java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+            .parse(value)?.time
     } catch (_: Exception) {
         null
     }
