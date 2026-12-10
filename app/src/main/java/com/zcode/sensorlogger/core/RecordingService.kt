@@ -157,7 +157,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         rate = SelectionStore.rate(this)
 
         // Folder named by UTC start time, like the original.
-        val stamp = SimpleDateFormat("yyyy-MM-dd_HH-MM-SS", Locale.US)
+        val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
             .apply { timeZone = TimeZone.getTimeZone("UTC") }
             .format(Date())
         val root = File(getExternalFilesDir(null) ?: filesDir, "Recordings")
