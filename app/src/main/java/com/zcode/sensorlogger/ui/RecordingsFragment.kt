@@ -125,9 +125,12 @@ class RecordingsFragment : Fragment() {
         val chosen = allSelected()
         if (chosen.isEmpty()) return
         Snackbar.make(requireView(), R.string.exporting, Snackbar.LENGTH_SHORT).show()
+        val context = requireContext()
         lifecycleScope.launch {
-            val files = withContext(Dispatchers.IO) { chosen.map { ExportUtils.exportZip(requireContext(), it) } }
-            files.forEach { ExportUtils.share(requireContext(), it) }
+            val files = withContext(Dispatchers.IO) {
+                chosen.map { ExportUtils.exportZip(context.applicationContext, it) }
+            }
+            files.forEach { ExportUtils.share(context, it) }
         }
     }
     private fun deleteSelected() {
@@ -144,9 +147,11 @@ class RecordingsFragment : Fragment() {
             }.setNegativeButton(android.R.string.cancel, null).show()
     }
     private fun clearExportCache() {
+        val context = requireContext()
+        val rootView = requireView()
         lifecycleScope.launch {
-            val removed = withContext(Dispatchers.IO) { ExportUtils.clearCache(requireContext()) }
-            Snackbar.make(requireView(), getString(R.string.cache_cleared, removed), Snackbar.LENGTH_LONG).show()
+            val removed = withContext(Dispatchers.IO) { ExportUtils.clearCache(context.applicationContext) }
+            Snackbar.make(rootView, getString(R.string.cache_cleared, removed), Snackbar.LENGTH_LONG).show()
         }
     }
 
