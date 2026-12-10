@@ -34,7 +34,7 @@ The rebuild is not a binary-compatible replacement for the original app. It has 
 
 ## Build
 
-Requirements: JDK 17, Android SDK Platform 36, and Android Build Tools 34.0.0 (as configured in `app/build.gradle.kts`).
+Requirements: JDK 17, Android SDK Platform 36, and Android Build Tools 35.0.0 (as configured in `app/build.gradle.kts`).
 
 Linux/macOS:
 
