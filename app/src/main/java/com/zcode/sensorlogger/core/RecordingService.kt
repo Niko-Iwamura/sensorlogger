@@ -499,15 +499,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val writer = writers[def.key] ?: return
         // SensorEvent values are supplied in x,y,z order; CSV headers use
         // the same order so each value remains attached to its true axis.
-        val values = if (def.key == "compass" && event.values.size >= 3) {
-            val rotation = FloatArray(9)
-            val orientation = FloatArray(3)
-            SensorManager.getRotationMatrixFromVector(rotation, event.values)
-            SensorManager.getOrientation(rotation, orientation)
-            listOf((Math.toDegrees(orientation[0].toDouble()) + 360.0) % 360.0)
-        } else {
-            event.values.map { it.toDouble() }
-        }
+        val values = SensorCatalog.eventValues(def, event.values)
         writer.write(values, event.timestamp)
         row(def.key)
     }
