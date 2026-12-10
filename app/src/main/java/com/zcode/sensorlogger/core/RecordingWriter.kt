@@ -1,5 +1,6 @@
 package com.zcode.sensorlogger.core
 
+import android.os.SystemClock
 import java.io.BufferedWriter
 import java.io.Closeable
 import java.io.File
@@ -12,33 +13,39 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * One per-sensor CSV writer, faithful to the original layout:
- * header `time,seconds_elapsed,<fields>`, Unix epoch nanoseconds in the
- * time column,
- * buffered appends with a periodic flush (the original flushes about
- * once a second).
+ * One per-sensor CSV writer. The time column is Unix epoch nanoseconds,
+ * reconstructed from Android's monotonic measurement clock. The elapsed
+ * column is measured from the instant Start Recording was tapped.
  */
 class RecordingWriter private constructor(
     val file: File,
     private val writer: BufferedWriter,
-    private val startedAt: Long,
+    private val startedElapsedNs: Long,
+    private val epochOffsetNs: Long,
 ) : Closeable {
 
     @Volatile var rows: Long = 0
         private set
 
-    /** Numeric row (hardware sensors, polled values). */
-    fun write(values: List<Double>) = writeRow(values.map { fmt(it) })
+    /** Hardware sensor values; pass SensorEvent.timestamp to retain sample time. */
+    fun write(
+        values: List<Double>,
+        measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
+    ) = writeRow(values.map { fmt(it) }, measurementElapsedNs)
 
-    /** String row (root-interface channels, annotations). Thread-safe. */
+    /** String rows for root channels and annotations. Thread-safe. */
     @Synchronized
-    fun writeRow(values: List<String>) {
-        val now = System.currentTimeMillis()
+    fun writeRow(
+        values: List<String>,
+        measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
+    ) {
+        val epochNs = measurementElapsedNs + epochOffsetNs
+        val elapsedSeconds = (measurementElapsedNs - startedElapsedNs) / 1_000_000_000.0
         val sb = StringBuilder(128)
-        sb.append(epochNanos(now)).append(',')
-            .append(String.format(Locale.US, "%.3f", (now - startedAt) / 1000.0))
-        for (v in values) {
-            sb.append(',').append(v)
+        sb.append(epochNs).append(',')
+            .append(String.format(Locale.US, "%.9f", elapsedSeconds))
+        for (value in values) {
+            sb.append(',').append(csvCell(value))
         }
         sb.append('\n')
         try {
@@ -74,22 +81,37 @@ class RecordingWriter private constructor(
 
         fun iso(millis: Long): String = synchronized(ISO) { ISO.format(Date(millis)) }
 
-        /** Sensor Logger's exported `time` column is UTC epoch nanoseconds. */
+        /** Useful for converting wall-clock milliseconds (for metadata/KML). */
         fun epochNanos(millis: Long): Long = millis * 1_000_000L
 
-        private fun fmt(v: Double): String = when {
-            v.isNaN() -> ""
-            v == v.toLong().toDouble() && kotlin.math.abs(v) < 1e15 -> v.toLong().toString()
-            else -> String.format(Locale.US, "%.6f", v).trimEnd('0').trimEnd('.')
+        private fun fmt(value: Double): String = when {
+            value.isNaN() -> ""
+            value == value.toLong().toDouble() && kotlin.math.abs(value) < 1e15 -> value.toLong().toString()
+            else -> String.format(Locale.US, "%.9f", value).trimEnd('0').trimEnd('.')
         }
 
-        fun create(dir: File, csvName: String, columns: List<String>, startedAt: Long): RecordingWriter {
-            val f = File(dir, csvName)
-            val w = BufferedWriter(OutputStreamWriter(FileOutputStream(f), Charsets.UTF_8), 1 shl 16)
-            w.write("time,seconds_elapsed")
-            for (c in columns) w.write(",$c")
-            w.write("\n")
-            return RecordingWriter(f, w, startedAt)
+        /** CSV quoting keeps arbitrary text annotations and BLE values parseable. */
+        private fun csvCell(value: String): String {
+            if (value.none { it == ',' || it == '"' || it == '\n' || it == '\r' }) return value
+            return "\"" + value.replace("\"", "\"\"") + "\""
+        }
+
+        fun create(
+            dir: File,
+            csvName: String,
+            columns: List<String>,
+            startedElapsedNs: Long,
+            epochOffsetNs: Long,
+        ): RecordingWriter {
+            val file = File(dir, csvName)
+            val stream = BufferedWriter(
+                OutputStreamWriter(FileOutputStream(file), Charsets.UTF_8),
+                1 shl 16,
+            )
+            stream.write("time,seconds_elapsed")
+            columns.forEach { stream.write(",${csvCell(it)}") }
+            stream.write("\n")
+            return RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
         }
     }
 }
