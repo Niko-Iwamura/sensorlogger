@@ -42,7 +42,7 @@
     <string name="no_sensors_enabled">No Sensors Enabled</string>
     <string name="no_sensors_message">No sensors are toggled for this recording. Switch on the sensors you want to log data from.</string>
     <string name="problematic_permission">Problematic Permission</string>
-    <string name="location_permission_needed">Location access should be set to Always for continuous background measurements, or at least While Using the App.</string>
+    <string name="location_permission_needed">Grant location access while using the app before starting a location recording.</string>
     <string name="notification_permission_needed">Sensor Logger needs notification permission to show the recording notification</string>
     <string name="root_denied_recording">Root access denied — root channels skipped</string>
 
@@ -188,10 +188,10 @@
 
     <!-- health check, original wording -->
     <string name="status_granted">Granted</string>
-    <string name="status_warning">Warning</string>
-    <string name="check_background_location">Background Location</string>
-    <string name="location_always">Set to Always for continuous background measurements</string>
-    <string name="location_while_use">Location access should be set to Always, or at least While Using the App</string>
+    <string name="status_warning">Permission needed</string>
+    <string name="check_background_location">Location Access</string>
+    <string name="location_always">Location permission is granted; a recording started from Logger can continue as a location foreground service.</string>
+    <string name="location_while_use">Grant Allow while using the app before starting a location recording.</string>
     <string name="check_notifications_title">Notifications</string>
     <string name="notif_note_ok">Recording notifications can be shown</string>
     <string name="notif_note_missing">Grant notification permission in the Settings app</string>
@@ -211,4 +211,5 @@
         <item quantity="one">%d sensor</item>
         <item quantity="other">%d sensors</item>
     </plurals>
+    <string name="activity_recognition_needed">Allow Physical Activity access to record the step counter.</string>
 </resources>
