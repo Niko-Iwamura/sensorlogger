@@ -22,7 +22,7 @@ import com.zcode.sensorlogger.core.Su
 import java.util.concurrent.Executors
 
 /**
- * The Health Check screen of the original: background location,
+ * The Health Check screen of the original: location access,
  * notifications, storage, battery, sampling rate and root access, each
  * with a Granted / Warning status.
  */
@@ -44,14 +44,17 @@ class HealthCheckFragment : Fragment() {
         val granted = getString(R.string.status_granted)
         val warning = getString(R.string.status_warning)
 
-        // Background location
-        val fine = ContextCompat.checkSelfPermission(
-            requireContext(), Manifest.permission.ACCESS_FINE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED
+        // Foreground location is sufficient when the user starts a location
+        // foreground service from the visible Logger screen.
+        val locationGranted =
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED
         view.findViewById<TextView>(R.id.check_location).text =
-            if (fine) granted else warning
+            if (locationGranted) granted else warning
         view.findViewById<TextView>(R.id.check_location_note).setText(
-            if (fine) R.string.location_always else R.string.location_while_use
+            if (locationGranted) R.string.location_always else R.string.location_while_use
         )
 
         // Notifications (Android 13+)
