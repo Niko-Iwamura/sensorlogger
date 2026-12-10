@@ -2,6 +2,7 @@ package com.zcode.sensorlogger.ui
 
 import android.Manifest
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -135,6 +136,19 @@ class LoggerFragment : Fragment(), SensorEventListener {
         val locationPermissionMissing = SensorCatalog.LOCATION in selected && !hasLocationPermission()
         configurationWarning.visibility = if (locationPermissionMissing) View.VISIBLE else View.GONE
         adapter.setWarnings(if (locationPermissionMissing) setOf(SensorCatalog.LOCATION) else emptySet())
+        updateRecordButtonColor()
+    }
+
+    /** Original app uses green for a ready logger and orange when setup needs attention. */
+    private fun updateRecordButtonColor() {
+        val color = when {
+            RecordingState.running -> R.color.accent
+            configurationWarning.visibility == View.VISIBLE -> R.color.record_warning
+            else -> R.color.record_green
+        }
+        button.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(requireContext(), color)
+        )
     }
     private fun openAnnotationPanel() {
         if (!RecordingState.running) {
@@ -237,6 +251,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
         if (RecordingState.running) serviceStartPending = false
         toolbar.menu.findItem(R.id.action_annotate)?.isVisible = RecordingState.running
         button.isEnabled = !serviceStartPending
+        updateRecordButtonColor()
         if (RecordingState.running) {
             banner.visibility = View.VISIBLE
             val rows = RecordingState.rows.values.sum()
