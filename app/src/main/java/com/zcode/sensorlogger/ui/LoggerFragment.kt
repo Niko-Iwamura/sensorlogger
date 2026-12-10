@@ -45,6 +45,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
     private var pendingStart = false
     private var serviceStartPending = false
     private var serviceStartDeadline = 0L
+    private var notificationPermissionResolved = false
     private val live = HashMap<String, String>()
     private var lastLivePush = 0L
 
@@ -57,7 +58,12 @@ class LoggerFragment : Fragment(), SensorEventListener {
             }
         }
     private val notificationPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { maybeStart() }
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            // Android permits foreground services when notifications are denied;
+            // it simply limits where the FGS notification is shown.
+            notificationPermissionResolved = true
+            maybeStart()
+        }
     private val activityRecognitionPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) maybeStart()
@@ -161,6 +167,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
             dialog(R.string.no_sensors_enabled, R.string.no_sensors_message)
             return
         }
+        notificationPermissionResolved = false
         pendingStart = true
         maybeStart()
     }
@@ -192,7 +199,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
             ))
             return
         }
-        if (Build.VERSION.SDK_INT >= 33 &&
+        if (Build.VERSION.SDK_INT >= 33 && !notificationPermissionResolved &&
             ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
         ) {
