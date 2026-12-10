@@ -99,10 +99,30 @@ jobs:
             safe="$(basename "$root")"
             mkdir -p "inspection/focused/$safe"
             cp -a "$root/AndroidManifest.xml" "inspection/focused/$safe/" 2>/dev/null || true
-            for part in res/assets original; do
+            for part in res assets original; do
               [ -d "$root/$part" ] && cp -a "$root/$part" "inspection/focused/$safe/" || true
             done
           done
+          # Include the exact original base APK as a reference binary. This makes
+          # the Hermes JS bundle and resource table available for local analysis.
+          cp "work/original-xapk/com.kelvin.sensorapp_1.71.xapk.contents/com.kelvin.sensorapp.apk" \
+             inspection/focused/sensorlogger-1.71-base.apk
+          unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk > inspection/focused/base-apk-filelist.txt
+          if unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk | grep -q '^assets/index.android.bundle          cp inspection/*.log inspection/focused/ 2>/dev/null || true
+          cd inspection
+          zip -qr original-sensorlogger-inspection.zip focused
+
+      - name: Upload inspection bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-sensorlogger-inspection
+          path: inspection/original-sensorlogger-inspection.zip
+          if-no-files-found: error
+          retention-days: 7
+; then
+            unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
+            strings inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
+          fi
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
           cp inspection/*.log inspection/focused/ 2>/dev/null || true
           cd inspection
