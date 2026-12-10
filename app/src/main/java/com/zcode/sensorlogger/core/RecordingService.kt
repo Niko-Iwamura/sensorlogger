@@ -190,7 +190,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
         }
         // Tags.csv is part of every original recording folder.
-        writers[TAGS] = RecordingWriter.create(dir!!, "Tags.csv", listOf("tag"), startedAt)
+        writers[TAGS] = RecordingWriter.create(dir!!, "Tags.csv", listOf("tag"), startedElapsedNs, epochOffsetNs)
             .also { tagsWriter = it }
 
         // Hardware sensors.
@@ -410,6 +410,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.folderName = null
         dir = null
         startedAt = 0L
+        startedElapsedNs = 0L
+        epochOffsetNs = 0L
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
         else @Suppress("DEPRECATION") stopForeground(true)
     }
@@ -490,7 +492,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             listOf(
                 location.latitude, location.longitude, location.altitude,
                 vAcc, location.speed.toDouble(), location.bearing.toDouble(), hAcc,
-            )
+            ),
+            location.elapsedRealtimeNanos,
         )
         row(def.key)
     }
