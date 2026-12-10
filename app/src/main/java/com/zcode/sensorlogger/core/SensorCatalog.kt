@@ -117,11 +117,22 @@ object SensorCatalog {
             }
         }
 
+        /** Converts the geomagnetic rotation vector into a clockwise bearing from magnetic north. */
+        fun eventValues(def: SensorDef, values: FloatArray): List<Double> {
+            if (def.key != "compass" || values.size < 3) return values.map { it.toDouble() }
+            val rotation = FloatArray(9)
+            val orientation = FloatArray(3)
+            SensorManager.getRotationMatrixFromVector(rotation, values)
+            SensorManager.getOrientation(rotation, orientation)
+            return listOf((Math.toDegrees(orientation[0].toDouble()) + 360.0) % 360.0)
+        }
+
         fun units(def: SensorDef): String = when (def.key) {
             "accelerometer", "gravity", "linear_acceleration" -> "m/s² (x, y, z)"
             "gyroscope" -> "rad/s (x, y, z)"
             "magnetometer" -> "µT (x, y, z)"
             "orientation" -> "degrees (azimuth, pitch, roll)"
+            "compass" -> "° from magnetic north"
             "barometer" -> "hPa"
             "proximity" -> "cm"
             "battery" -> "%"
