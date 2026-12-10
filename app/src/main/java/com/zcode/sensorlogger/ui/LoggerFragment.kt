@@ -161,30 +161,6 @@ class LoggerFragment : Fragment(), SensorEventListener {
             dialog(R.string.no_sensors_enabled, R.string.no_sensors_message)
             return
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            "pedometer" in selected &&
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACTIVITY_RECOGNITION) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            pendingStart = true
-            activityRecognitionPermission.launch(Manifest.permission.ACTIVITY_RECOGNITION)
-            return
-        }
-        if (SensorCatalog.LOCATION in selected && !hasLocationPermission()) {
-            pendingStart = true
-            locationPermission.launch(arrayOf(
-                Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION,
-            ))
-            return
-        }
-        if (Build.VERSION.SDK_INT >= 33 &&
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            pendingStart = true
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            return
-        }
         pendingStart = true
         maybeStart()
     }
@@ -194,7 +170,36 @@ class LoggerFragment : Fragment(), SensorEventListener {
             pendingStart = false
             return
         }
-        if (SelectionStore.selected(requireContext()).isNotEmpty()) {
+        val selected = SelectionStore.selected(requireContext())
+        if (selected.isEmpty()) {
+            pendingStart = false
+            dialog(R.string.no_sensors_enabled, R.string.no_sensors_message)
+            return
+        }
+        // Re-evaluate the whole permission chain after each Android permission
+        // result; combined selections must not skip the next required grant.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            "pedometer" in selected &&
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACTIVITY_RECOGNITION) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            activityRecognitionPermission.launch(Manifest.permission.ACTIVITY_RECOGNITION)
+            return
+        }
+        if (SensorCatalog.LOCATION in selected && !hasLocationPermission()) {
+            locationPermission.launch(arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION,
+            ))
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        if (selected.isNotEmpty()) {
             serviceStartPending = true
             serviceStartDeadline = System.currentTimeMillis() + 15_000L
             refreshRecordingUi()
