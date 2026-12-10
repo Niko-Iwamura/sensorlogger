@@ -94,6 +94,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
             SelectionStore.selected(requireContext()),
             { key, on ->
                 SelectionStore.toggle(requireContext(), key, on)
+                adapter.setSelected(SelectionStore.selected(requireContext()))
                 refreshConfigurationWarning()
             },
             { def -> (activity as? MainActivity)?.push(ViewSensorFragment.newInstance(def.key), "sensor") },
@@ -248,6 +249,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+        adapter.setSelected(SelectionStore.selected(requireContext()))
         refreshConfigurationWarning()
         val sm = requireContext().getSystemService(android.content.Context.SENSOR_SERVICE) as SensorManager
         SensorCatalog.available(requireContext()).forEach { def ->
