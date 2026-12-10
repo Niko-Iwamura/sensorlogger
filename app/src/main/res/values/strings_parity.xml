@@ -29,7 +29,10 @@
     <string name="description_location">Reports geographic coordinates and movement from enabled location providers.</string>
     <string name="description_generic">Sensor information and recent measurements.</string>
     <string name="notes_generic">Measurements depend on the device hardware, permissions and Android sensor implementation.</string>
-    <string name="warning_location_background">Location logging may stop in the background. Review background location access in Health Check.</string>
+    <string name="warning_location_background">Location is selected but location permission is not granted. Grant access while using the app before recording.</string>
+    <string name="record_starting">Starting Recording…</string>
+    <string name="record_start_failed">Recording could not be started. Check permissions and service availability.</string>
+    <string name="notif_preparing">Preparing sensor recording…</string>
     <string name="stories_mode_stories">Stories</string><string name="stories_mode_recordings">Recordings</string>
     <string name="stories_empty_title">Tell Stories with Data</string><string name="stories_empty_body">Create a story from your recordings and share the results with others.</string>
     <string name="stories_recordings_empty_title">No Recordings</string><string name="stories_recordings_empty_body">Uploaded recordings will appear here.</string>
