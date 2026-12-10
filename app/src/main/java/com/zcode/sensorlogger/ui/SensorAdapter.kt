@@ -1,11 +1,13 @@
 package com.zcode.sensorlogger.ui
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.zcode.sensorlogger.R
@@ -54,6 +56,7 @@ class SensorAdapter(
         val subtitle: TextView = v.findViewById(R.id.section_subtitle)
     }
     class SensorHolder(v: View) : RecyclerView.ViewHolder(v) {
+        val icon: ImageView = v.findViewById(R.id.sensor_icon)
         val name: TextView = v.findViewById(R.id.sensor_name)
         val value: TextView = v.findViewById(R.id.sensor_value)
         val warning: ImageView = v.findViewById(R.id.sensor_warning)
@@ -66,6 +69,19 @@ class SensorAdapter(
         return if (viewType == 0) HeaderHolder(inflater.inflate(R.layout.item_section_header, parent, false))
         else SensorHolder(inflater.inflate(R.layout.item_sensor, parent, false))
     }
+    private fun iconFor(def: SensorDef): Int = when {
+        def.isRoot -> R.drawable.ic_terminal
+        def.key.contains("location") -> R.drawable.ic_globe
+        def.key.contains("bluetooth") -> R.drawable.ic_share
+        def.key.contains("battery") -> R.drawable.ic_root_key
+        def.key == "brightness" || def.key == "light" -> R.drawable.ic_palette
+        def.key == "camera" -> R.drawable.ic_info
+        def.key.contains("microphone") || def.key.contains("heart") ||
+            def.key.contains("activity") || def.key.contains("wrist") -> R.drawable.ic_health
+        def.key == "network" || def.key == "wifi" -> R.drawable.ic_web
+        else -> R.drawable.ic_tab_logger
+    }
+
     override fun getItemCount() = rows.size
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val row = rows[position]) {
@@ -77,6 +93,10 @@ class SensorAdapter(
             is Row.SensorRow -> {
                 val h = holder as SensorHolder
                 val def = row.def
+                h.icon.setImageResource(iconFor(def))
+                h.icon.imageTintList = ColorStateList.valueOf(
+                    ContextCompat.getColor(h.itemView.context, R.color.accent)
+                )
                 h.name.text = def.title
                 val waiting = def.key in waitingKeys && live[def.key] == null
                 h.value.text = live[def.key] ?: def.subtitle.ifBlank {
