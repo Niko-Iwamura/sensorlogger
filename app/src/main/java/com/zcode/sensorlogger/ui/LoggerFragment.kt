@@ -68,6 +68,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
         }
     private val uiRefresher = object : Runnable {
         override fun run() {
+            if (!isAdded || view == null) return
             if (RecordingState.running) serviceStartPending = false
             if (serviceStartPending && System.currentTimeMillis() >= serviceStartDeadline) {
                 serviceStartPending = false
@@ -188,6 +189,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
         maybeStart()
     }
     private fun maybeStart() {
+        refreshConfigurationWarning()
         if (!pendingStart || RecordingState.running || serviceStartPending) {
             pendingStart = false
             return
