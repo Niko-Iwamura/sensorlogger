@@ -17,6 +17,7 @@ data class SensorDef(
 object SensorCatalog {
     const val LOCATION = "location"
     const val BATTERY = "battery"
+    const val BATTERY_TEMP = "battery_temp"
     const val BRIGHTNESS = "brightness"
 
     // Seven Logger groups matching the original app's UI tree exactly
