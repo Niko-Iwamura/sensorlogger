@@ -9,9 +9,4 @@
         android:visible="false"
         app:showAsAction="always" />
 
-    <item
-        android:id="@+id/action_settings"
-        android:icon="@drawable/ic_settings"
-        android:title="@string/about_title"
-        app:showAsAction="always" />
 </menu>
