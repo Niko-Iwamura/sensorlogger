@@ -48,31 +48,37 @@ jobs:
           strings -n 5 inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
 
-      - name: Download Hermes decompiler and dump parser-level structures
+      - name: Install Hermes parser and disassembler fallbacks
+        run: |
+          python3 -m pip install --break-system-packages "hermes-dec==0.1.8"
+
+      - name: Extract Hermes metadata, functions and targeted pseudo-source
         shell: bash
         run: |
-          set -uo pipefail
-          python3 - <<'PY'
-          import json, urllib.request
-          release = json.load(urllib.request.urlopen("https://api.github.com/repos/SymbioticSec/hermes-decomp/releases/latest"))
-          expected = "hermes-decomp-" + release["tag_name"] + "-linux-x86_64.tar.gz"
-          assets = [a for a in release["assets"] if a["name"] == expected]
-          if not assets:
-              raise SystemExit("Missing Hermes decompiler asset: " + expected)
-          urllib.request.urlretrieve(assets[0]["browser_download_url"], "/tmp/hermes-decomp.tar.gz")
-          PY
-          mkdir -p /tmp/hermes-decomp
-          tar -xzf /tmp/hermes-decomp.tar.gz -C /tmp/hermes-decomp
-          chmod +x /tmp/hermes-decomp/hermes-decomp
-          HERMES=/tmp/hermes-decomp/hermes-decomp
+          set +e
           BUNDLE=inspection/focused/index.android.bundle
+          hbc-file-parser "$BUNDLE" > inspection/focused/hbc-file-parser.txt 2> inspection/focused/hbc-file-parser.log
+          echo "$?" > inspection/focused/hbc-file-parser.exit
+          hbc-disassembler "$BUNDLE" inspection/focused/original-app.hasm > inspection/focused/hbc-disassembler.log 2>&1
+          echo "$?" > inspection/focused/hbc-disassembler.exit
+          hbc-decompiler "$BUNDLE" inspection/focused/original-app-pseudo.js > inspection/focused/hbc-decompiler.log 2>&1
+          echo "$?" > inspection/focused/hbc-decompiler.exit
+          if [ -f inspection/focused/original-app-pseudo.js ]; then
+            gzip -1 inspection/focused/original-app-pseudo.js
+            zcat inspection/focused/original-app-pseudo.js.gz | \
+              grep -n -i -E 'writePerSegmentFiles|getRecordingSamplingOptions|computeAcquisitionMode|seconds_elapsed|recordingMechanism|locationCloak|standardisation|standardization|samplingFrequency|filter.*recording|recording.*filter|checkpoint|smartName|autoFilter|ruleEngine|sensorSections|timestamp|Tags.csv|Metadata.csv|Manifest.csv' \
+              > inspection/focused/recording-filter-index.txt
+          fi
+          # Run the newer HBC-aware parser/decompiler commands where possible.
+          HERMES=/tmp/hermes-decomp/hermes-decomp
           "$HERMES" info "$BUNDLE" > inspection/focused/hermes-info.txt 2> inspection/focused/hermes-info.log
+          echo "$?" > inspection/focused/hermes-info.exit
           for kind in strings functions function-sources string-kinds cjs-modules obj-shapes; do
             "$HERMES" dump "$BUNDLE" --kind "$kind" --json \
               > "inspection/focused/dump-$kind.json" 2> "inspection/focused/dump-$kind.log"
             echo "$?" > "inspection/focused/dump-$kind.exit"
           done
-          for query in writePerSegmentFiles getRecordingSamplingOptions computeAcquisitionMode getLocPrecisionOption getWorkflowOptions getHandleRecordingEmit getExportOptions getRecordingSamplingOptions; do
+          for query in writePerSegmentFiles getRecordingSamplingOptions computeAcquisitionMode getLocPrecisionOption getWorkflowOptions getHandleRecordingEmit getExportOptions; do
             "$HERMES" xref "$BUNDLE" --query "$query" \
               > "inspection/focused/xref-$query.txt" 2> "inspection/focused/xref-$query.log"
             echo "$?" > "inspection/focused/xref-$query.exit"
@@ -80,9 +86,6 @@ jobs:
           "$HERMES" modules "$BUNDLE" --limit 50000 \
             > inspection/focused/hermes-modules.txt 2> inspection/focused/hermes-modules.log
           echo "$?" > inspection/focused/hermes-modules.exit
-          "$HERMES" decompile "$BUNDLE" --function 0 \
-            > inspection/focused/function-0.js 2> inspection/focused/function-0.log
-          echo "$?" > inspection/focused/function-0.exit
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
           cd inspection
           zip -qr original-sensorlogger-inspection.zip focused
