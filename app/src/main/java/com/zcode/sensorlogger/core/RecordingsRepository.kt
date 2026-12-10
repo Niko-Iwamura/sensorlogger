@@ -38,6 +38,7 @@ object RecordingsRepository {
     fun load(dir: File): Recording {
         var duration = 0L
         var sensors = 0
+        var explicitSensorCount: Int? = null
         var displayName: String? = null
         val meta = File(dir, "Metadata.csv")
         if (meta.isFile) {
@@ -50,12 +51,21 @@ object RecordingsRepository {
                     when (key) {
                         "recording duration (s)" -> duration = value.toLongOrNull() ?: 0L
                         "recording name" -> if (value.isNotEmpty()) displayName = value
-                        "sensor count" -> sensors = value.toIntOrNull() ?: sensors
-                        "sensors" -> sensors = value.split(' ').size
+                        "sensor count" -> explicitSensorCount = value.toIntOrNull()
+                        // The original's display list contains titles with spaces;
+                        // count actual per-sensor CSV files instead of splitting it.
                     }
                 }
             } catch (_: Exception) {
             }
+        }
+        if (explicitSensorCount != null) {
+            sensors = explicitSensorCount
+        } else {
+            sensors = dir.listFiles()?.count {
+                it.isFile && it.extension.equals("csv", ignoreCase = true) &&
+                    it.name !in setOf("Metadata.csv", "Manifest.csv", "Tags.csv")
+            } ?: 0
         }
         val size = dir.listFiles()?.sumOf { it.length() } ?: 0L
         val started = parseStamp(dir.name) ?: dir.lastModified()
