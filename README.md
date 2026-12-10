@@ -18,7 +18,7 @@ Root-interface channels are retained for rooted devices and appear within **Devi
 
 ## Recording implementation
 
-The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use UTC names in `yyyy-MM-dd_HH-mm-ss` format. Hardware sensor event values are recorded in Android's documented `x,y,z` order; Orientation uses `azimuth,pitch,roll`.
+The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use local-time names in `yyyy-MM-dd_HH-mm-ss` format. Metadata stores the exact UTC epoch, UTC recording time, and recording timezone so sorting remains stable even if the device's timezone later changes. Hardware sensor event values are recorded in Android's documented `x,y,z` order; Orientation uses `azimuth,pitch,roll`.
 
 The service promotes itself to the foreground before initializing writers or sensor listeners. The service owns the active-recording state and finalizes writers when recording stops. On Android 14 and later, it declares the `specialUse` foreground-service type for continuous on-device sensor recording, adding the `location` type when location is selected. Android 10–13 use the applicable `dataSync` or `location` type fallback.
 
