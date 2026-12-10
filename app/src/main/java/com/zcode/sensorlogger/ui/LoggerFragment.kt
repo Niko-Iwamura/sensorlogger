@@ -55,6 +55,11 @@ class LoggerFragment : Fragment(), SensorEventListener {
         }
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { maybeStart() }
+    private val activityRecognitionPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) maybeStart()
+            else dialog(R.string.problematic_permission, R.string.activity_recognition_needed)
+        }
     private val uiRefresher = object : Runnable {
         override fun run() {
             if (RecordingState.running) serviceStartPending = false
@@ -110,11 +115,9 @@ class LoggerFragment : Fragment(), SensorEventListener {
 
     private fun refreshConfigurationWarning() {
         val selected = SelectionStore.selected(requireContext())
-        val backgroundMissing = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_BACKGROUND_LOCATION) !=
-            PackageManager.PERMISSION_GRANTED
-        configurationWarning.visibility =
-            if (SensorCatalog.LOCATION in selected && backgroundMissing) View.VISIBLE else View.GONE
+        val locationPermissionMissing = SensorCatalog.LOCATION in selected && !hasLocationPermission()
+        configurationWarning.visibility = if (locationPermissionMissing) View.VISIBLE else View.GONE
+        adapter.setWarnings(if (locationPermissionMissing) setOf(SensorCatalog.LOCATION) else emptySet())
     }
     private fun openAnnotationPanel() {
         if (!RecordingState.running) {
@@ -145,6 +148,15 @@ class LoggerFragment : Fragment(), SensorEventListener {
         val selected = SelectionStore.selected(requireContext())
         if (selected.isEmpty()) {
             dialog(R.string.no_sensors_enabled, R.string.no_sensors_message)
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            "pedometer" in selected &&
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACTIVITY_RECOGNITION) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            pendingStart = true
+            activityRecognitionPermission.launch(Manifest.permission.ACTIVITY_RECOGNITION)
             return
         }
         if (SensorCatalog.LOCATION in selected && !hasLocationPermission()) {
@@ -231,7 +243,11 @@ class LoggerFragment : Fragment(), SensorEventListener {
         val sm = requireContext().getSystemService(android.content.Context.SENSOR_SERVICE) as SensorManager
         SensorCatalog.available(requireContext()).forEach { def ->
             def.sensorType?.let { type -> sm.getDefaultSensor(type)?.let {
-                sm.registerListener(this, it, SensorCatalog.RATE_NORMAL)
+                try {
+                    sm.registerListener(this, it, SensorCatalog.RATE_NORMAL)
+                } catch (_: SecurityException) {
+                    // Runtime-gated sensors (such as the step counter) may be unavailable.
+                }
             } }
         }
         handler.post(uiRefresher)
