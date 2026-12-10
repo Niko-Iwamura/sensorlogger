@@ -397,6 +397,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         rootChecked = false
         tagsWriter = null
         RecordingState.running = false
+        RecordingState.startedAt = 0L
+        RecordingState.folderName = null
         dir = null
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
         else @Suppress("DEPRECATION") stopForeground(true)
