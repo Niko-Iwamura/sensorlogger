@@ -15,7 +15,7 @@ import com.zcode.sensorlogger.core.SensorDef
 /** Seven-section Logger list with separate warning, switch and preview controls. */
 class SensorAdapter(
     sections: List<SensorCatalog.Section>,
-    private val selected: Set<String>,
+    selected: Set<String>,
     private val onToggle: (key: String, on: Boolean) -> Unit,
     private val onOpen: (def: SensorDef) -> Unit,
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -32,6 +32,12 @@ class SensorAdapter(
     private var live: Map<String, String> = emptyMap()
     private var waitingKeys: Set<String> = emptySet()
     private var warningKeys: Set<String> = emptySet()
+    private var selectedKeys: Set<String> = selected.toSet()
+
+    fun setSelected(keys: Set<String>) {
+        selectedKeys = keys.toSet()
+        notifyDataSetChanged()
+    }
 
     fun setWarnings(keys: Set<String>) {
         warningKeys = keys
@@ -80,7 +86,7 @@ class SensorAdapter(
                 h.warning.visibility = if (def.warning || def.key in warningKeys) View.VISIBLE else View.GONE
                 h.sw.visibility = if (def.selectable) View.VISIBLE else View.GONE
                 h.sw.setOnCheckedChangeListener(null)
-                h.sw.isChecked = def.key in selected
+                h.sw.isChecked = def.key in selectedKeys
                 h.sw.setOnCheckedChangeListener { _, checked -> if (def.selectable) onToggle(def.key, checked) }
                 h.preview.contentDescription = h.itemView.context.getString(R.string.view_sensor_action, def.title)
                 h.preview.setOnClickListener { onOpen(def) }
