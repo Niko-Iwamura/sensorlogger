@@ -38,6 +38,6 @@
         <com.google.android.material.button.MaterialButton android:id="@+id/record_button"
             android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:layout_marginStart="12dp"
             android:text="@string/record_start" android:textAllCaps="false" android:textColor="@color/on_accent"
-            app:icon="@drawable/ic_record_dot" app:iconGravity="textStart" app:backgroundTint="@color/accent" />
+            app:icon="@drawable/ic_record_dot" app:iconGravity="textStart" app:backgroundTint="@color/record_green" />
     </LinearLayout>
 </LinearLayout>
