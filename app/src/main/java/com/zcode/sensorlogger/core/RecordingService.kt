@@ -156,13 +156,22 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (selected.isEmpty()) return false
         rate = SelectionStore.rate(this)
 
-        // Folder named by UTC start time, like the original.
-        val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
+        // Folder named by UTC start time, like the original. If the user
+        // stops and restarts within the same second, wait for the next stamp
+        // rather than truncating the previous recording's CSV files.
+        val stampFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
             .apply { timeZone = TimeZone.getTimeZone("UTC") }
-            .format(Date())
         val root = File(getExternalFilesDir(null) ?: filesDir, "Recordings")
         root.mkdirs()
-        dir = File(root, stamp).apply { mkdirs() }
+        var stamp = stampFormat.format(Date())
+        var recordingDir = File(root, stamp)
+        while (recordingDir.exists()) {
+            Thread.sleep(50L)
+            stamp = stampFormat.format(Date())
+            recordingDir = File(root, stamp)
+        }
+        if (!recordingDir.mkdirs()) throw java.io.IOException("Could not create recording folder: $recordingDir")
+        dir = recordingDir
         startedAt = System.currentTimeMillis()
         RecordingState.startedAt = startedAt
         RecordingState.folderName = stamp
@@ -400,6 +409,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.startedAt = 0L
         RecordingState.folderName = null
         dir = null
+        startedAt = 0L
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
         else @Suppress("DEPRECATION") stopForeground(true)
     }
