@@ -38,7 +38,11 @@ object ExportUtils {
         val digest = MessageDigest.getInstance("SHA-256").digest(path.toByteArray(Charsets.UTF_8))
             .take(6).joinToString("") { "%02x".format(it.toInt() and 0xff) }
         val safeName = recording.name.replace(Regex("[^A-Za-z0-9._-]+"), "_").trim('_').ifBlank { "recording" }
-        return File(cacheDir(context), "$safeName-$digest.$extension")
+        val utc = metadata(recording)["recording epoch time"]?.toLongOrNull()?.let {
+            java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
+                .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(it))
+        }
+        return File(cacheDir(context), "${utc ?: "$safeName-$digest"}.$extension")
     }
 
     /** The original ZIP export is the lossless option: include all files, not only CSV. */
@@ -50,7 +54,15 @@ object ExportUtils {
                 .forEach { file ->
                     val entryName = file.relativeTo(recording.dir).invariantSeparatorsPath
                     zip.putNextEntry(ZipEntry(entryName))
-                    file.inputStream().buffered().use { it.copyTo(zip) }
+                    if (entryName == "Metadata.csv") {
+                        val row = originalMetadata(context, recording, extension = "zip")
+                        val text = listOf(row.keys, row.values).joinToString("\n", postfix = "\n") { cells ->
+                            cells.joinToString(",") { c ->
+                                if (c.any { it == ',' || it == '"' }) "\"" + c.replace("\"", "\"\"") + "\"" else c
+                            }
+                        }
+                        zip.write(text.toByteArray(Charsets.UTF_8))
+                    } else file.inputStream().buffered().use { it.copyTo(zip) }
                     zip.closeEntry()
                 }
         }
@@ -89,8 +101,11 @@ object ExportUtils {
                     first = false
                 }
             }
-            if (!first) writer.write("\n")
-            writer.write("]")
+            val meta = JSONObject().put("sensor", "Metadata")
+            originalMetadata(context, recording, "json").forEach { (k, v) -> meta.put(k, v) }
+            writer.write(if (first) "\n" else ",\n")
+            writer.write(meta.toString())
+            writer.write("\n]")
         }
         return out
     }
@@ -265,6 +280,44 @@ object ExportUtils {
         }
         walk(root)
         return result
+    }
+
+    private fun metadata(recording: Recording): Map<String, String> {
+        val file = File(recording.dir, "Metadata.csv")
+        if (!file.isFile) return emptyMap()
+        return file.readLines().filter { ',' in it }
+            .associate { it.substringBefore(',') to it.substringAfter(',') }
+    }
+
+    /** Column order of the original's version 3 Metadata.csv; device id is left blank. */
+    private fun originalMetadata(context: Context, recording: Recording, extension: String): LinkedHashMap<String, String> {
+        val m = metadata(recording)
+        val sensors = m["sensors"].orEmpty().split(' ').filter { it.isNotBlank() }
+        val overrides = m["sampling rate overrides"].orEmpty().split('|').filter { '=' in it }
+            .associate { it.substringBefore('=').lowercase(Locale.US) to it.substringAfter('=') }
+        val periods = sensors.joinToString("|") {
+            when (overrides[it.lowercase(Locale.US)] ?: m["sampling rate preset"]) {
+                "fastest" -> "0"
+                "game" -> "20"
+                "ui" -> "67"
+                else -> "200"
+            }
+        }
+        val utcName = cacheFile(context, recording, extension).nameWithoutExtension
+        return linkedMapOf(
+            "version" to "3",
+            "device name" to m["device name"].orEmpty(),
+            "recording epoch time" to m["recording epoch time"].orEmpty(),
+            "recording time" to utcName,
+            "recording timezone" to m["recording timezone"].orEmpty(),
+            "platform" to "android",
+            "appVersion" to m["appVersion"].orEmpty(),
+            "device id" to "",
+            "sensors" to sensors.joinToString("|"),
+            "sampleRateMs" to periods,
+            "standardisation" to m["standardisation"].orEmpty(),
+            "platform version" to android.os.Build.VERSION.SDK_INT.toString(),
+        )
     }
 
     private fun measurementFiles(recording: Recording): List<File> =
