@@ -28,7 +28,7 @@ import java.io.File
 
 /**
  * The Details screen of a recording: manifest, Rename, Delete, and local
- * exports in the original's ZIP, JSON, Excel Sheets, SQLite and KML families.
+ * exports in the original's ZIP, JSON and SQLite families.
  */
 class RecordingDetailFragment : Fragment() {
 
@@ -93,9 +93,7 @@ class RecordingDetailFragment : Fragment() {
         val labels = arrayOf(
             getString(R.string.export_zip),
             getString(R.string.export_json),
-            getString(R.string.export_excel),
             getString(R.string.export_sqlite),
-            getString(R.string.export_kml),
         )
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.export_recording)
@@ -103,9 +101,7 @@ class RecordingDetailFragment : Fragment() {
                 when (which) {
                     0 -> export { context, rec -> ExportUtils.exportZip(context, rec) }
                     1 -> export { context, rec -> ExportUtils.exportJson(context, rec) }
-                    2 -> export { context, rec -> ExportUtils.exportExcel(context, rec) }
-                    3 -> export { context, rec -> ExportUtils.exportSqlite(context, rec) }
-                    4 -> export { context, rec -> ExportUtils.exportKml(context, rec) }
+                    2 -> export { context, rec -> ExportUtils.exportSqlite(context, rec) }
                 }
             }
             .show()
