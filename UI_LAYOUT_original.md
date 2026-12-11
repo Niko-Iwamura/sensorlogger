@@ -98,3 +98,12 @@ streaming subpages, other sensors' View Sensor pages, dialogs.
 - Other Sensors: Microphone (Audio & Level), Light (Ambient Brightness), Pedometer (Step Count), Activity (Walk, Run, Drive)
 - Device Properties: Battery (Battery Level), Battery Temp (Battery Temperature), Brightness (Screen Brightness), Network (Type & Quality), WiFi (Nearby Networks)
 - Bluetooth Beacons [Clear] [Scan]: Bluetooth (All Nearby Devices), "Tap to scan for individual devices"
+
+## Recording > Export (observed 2026-12-11)
+Header: back, "Export", Help. Pinned button: Export Recording.
+- File Format (radio): CSV in Zip (default; one CSV per sensor), JSON (single file, no audio/images),
+  Combined CSV [Paid] (Resample 1s, Downsample avg & mode, Upsample null), Excel .xlsx [Paid]
+  (max 10K rows per sensor), KML [Paid] (location only), SQLite [Paid] (table per sensor, metadata, tags).
+- Naming Pattern [Paid]: Name+Local, Name+UTC (selected), Name+UTC+Device, Name+UTC+Platform,
+  Name+Epoch, Local+Name, UTC+Name.
+- Not checked: anything below the naming list, Combined CSV sub-options.
