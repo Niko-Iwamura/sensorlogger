@@ -137,11 +137,14 @@ jobs:
           if [ -d inspection/focused/original-apktool ]; then
             mkdir -p "$OUT/apktool-text"
             while IFS= read -r -d '' file; do
-              rel="${file#inspection/focused/original-apktool/}"
-              mkdir -p "$OUT/apktool-text/$(dirname "$rel")"
-              cp "$file" "$OUT/apktool-text/$rel"
-            done < <(find inspection/focused/original-apktool -type f \\( \
-              -name 'AndroidManifest.xml' -o -name 'apktool.yml' -o -path '*/res/values*/*.xml' \\) -print0)
+              case "$file" in
+                */AndroidManifest.xml|*/apktool.yml|*/res/values*/*.xml)
+                  rel="${file#inspection/focused/original-apktool/}"
+                  mkdir -p "$OUT/apktool-text/$(dirname "$rel")"
+                  cp "$file" "$OUT/apktool-text/$rel"
+                  ;;
+              esac
+            done < <(find inspection/focused/original-apktool -type f -print0)
           fi
 
           {
