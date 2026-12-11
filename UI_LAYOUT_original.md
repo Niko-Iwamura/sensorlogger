@@ -107,3 +107,14 @@ Header: back, "Export", Help. Pinned button: Export Recording.
 - Naming Pattern [Paid]: Name+Local, Name+UTC (selected), Name+UTC+Device, Name+UTC+Platform,
   Name+Epoch, Local+Name, UTC+Name.
 - Not checked: anything below the naming list, Combined CSV sub-options.
+
+## Export formats wanted: CSV Zip, JSON, SQLite (original output observed 2026-12-11)
+- File name: UTC start time, e.g. 2026-12-10_06-14-37.zip / .json
+- Zip: one CSV per sensor plus Metadata.csv and Annotation.csv (empty file when unused).
+- Sensor CSV starts: time (epoch ns), seconds_elapsed, then sensor columns.
+  WiFi: level,capabilities,frequency,BSSID,SSID
+- Metadata.csv header: version,device name,recording epoch time,recording time,recording timezone,
+  platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version (version = 3)
+- JSON: one flat array; each row has "sensor" plus that CSV's columns, all values as strings;
+  Metadata is a row too.
+- SQLite: paid in the original, not observed.
