@@ -168,6 +168,10 @@ class LoggerFragment : Fragment(), SensorEventListener {
         }
     }
     private fun onRecordClicked() {
+        if (RecordingState.running && !SelectionStore.flag(requireContext(), "confirm_end", true)) {
+            stopService()
+            return
+        }
         if (RecordingState.running) {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.end_recording_title).setMessage(R.string.end_recording_confirm)
@@ -250,6 +254,8 @@ class LoggerFragment : Fragment(), SensorEventListener {
         if (RecordingState.running) serviceStartPending = false
         toolbar.menu.findItem(R.id.action_annotate)?.isVisible = RecordingState.running
         button.isEnabled = !serviceStartPending
+        button.keepScreenOn = RecordingState.running &&
+            SelectionStore.flag(requireContext(), "keep_awake", false)
         updateRecordButtonColor()
         if (RecordingState.running) {
             banner.visibility = View.VISIBLE

@@ -1,0 +1,42 @@
+Sensor Logger 1.71 (com.kelvin.sensorapp), sensor list as on Galaxy S21
+├── Logger
+│   ├── Inertial: Accelerometer, Gravity, Gyroscope, Orientation
+│   ├── Non-inertial: Magnetometer, Compass, Barometer, Location
+│   ├── Vision: Camera
+│   ├── Watch: Heart Rate, Wrist Motion, Location, Barometer, Magnetometer, Microphone
+│   ├── Other: Microphone, Light, Pedometer, Activity
+│   ├── Device: Battery, Battery Temp, Brightness, Network, WiFi
+│   ├── Bluetooth Beacons: Clear, Scan, Bluetooth (all nearby devices)
+│   ├── Configuration warning → Health Check (seen on DRA-LX5)
+│   ├── [eye] → View Sensor: chart, notes, shortcuts, units
+│   ├── [Start Recording]
+│   └── [gear] → All Settings
+│       ├── Recording Workflow
+│       ├── Rule Engine → Add Rule
+│       ├── Data Streaming: HTTP, MQTT, Stream, Meshtastic
+│       ├── Sensor Configuration: Mic, Location, Bluetooth, Data, Camera
+│       ├── Standardisation
+│       ├── Sensor Zoo: AHRS, Steps, Compass, Location
+│       ├── Sampling Frequencies
+│       ├── Timestamps
+│       ├── Sensor Sections
+│       ├── Annotations
+│       ├── Device Settings
+│       ├── Language
+│       └── Export, Share & Restore
+├── Recordings
+│   ├── Select, Sort, Clear Export Cache
+│   └── Recording → Details: Rename, Tags, Export, Delete, Metadata
+├── Studies
+│   ├── Create / Join
+│   └── As Participant | As Investigator
+├── Stories
+│   ├── Create
+│   └── Stories | Recordings
+└── About
+    ├── Customise: Theme, App Icon, Language
+    ├── Upgrades: Subscribe, Cloud
+    ├── Resources: What's New, Help, Health Check, Resources
+    ├── References: Units, Coordinates, Sampling, Deep Link, Skills, Sandbox, Sensor Zoo
+    ├── Support: Feedback
+    └── Info: Website, Privacy, Terms, Logger Labs

@@ -37,6 +37,13 @@ object SelectionStore {
         prefs(context).edit().putInt(KEY_RATE, rate).apply()
     }
 
+    fun flag(context: Context, key: String, default: Boolean): Boolean =
+        prefs(context).getBoolean(key, default)
+
+    fun setFlag(context: Context, key: String, on: Boolean) {
+        prefs(context).edit().putBoolean(key, on).apply()
+    }
+
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }

@@ -36,8 +36,16 @@ class SettingsFragment : Fragment() {
                 .setOnCheckedChangeListener { _, checked -> if (checked) SelectionStore.setRate(requireContext(), rate) }
         }
         chips.check(choices.firstOrNull { it.first == SelectionStore.rate(requireContext()) }?.second ?: R.id.rate_normal)
+        view.findViewById<View>(R.id.settings_recording_workflow).setOnClickListener {
+            val keys = listOf("confirm_end" to true, "keep_awake" to false)
+            val state = keys.map { SelectionStore.flag(requireContext(), it.first, it.second) }.toBooleanArray()
+            MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.settings_recording_workflow)
+                .setMultiChoiceItems(arrayOf("Confirm before ending", "Keep awake (Logger screen)"), state) { _, i, on ->
+                    SelectionStore.setFlag(requireContext(), keys[i].first, on)
+                }
+                .setPositiveButton(android.R.string.ok, null).show()
+        }
         val items = listOf(
-            R.id.settings_recording_workflow to R.string.settings_recording_workflow,
             R.id.settings_rule_engine to R.string.settings_rule_engine,
             R.id.settings_data_streaming to R.string.settings_data_streaming,
             R.id.settings_sensor_configuration to R.string.settings_sensor_configuration,
