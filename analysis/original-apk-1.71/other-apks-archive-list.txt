@@ -1,0 +1,43 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 25165824 bytes (24 MiB)
+
+Listing archive: sensor-logger-apks.7z.001
+
+--
+Path = sensor-logger-apks.7z.001
+Type = Split
+Physical Size = 25165824
+Volumes = 2
+Total Physical Size = 32520870
+----
+Path = sensor-logger-apks.7z
+Size = 32520870
+--
+Path = sensor-logger-apks.7z
+Type = 7z
+Physical Size = 32520870
+Headers Size = 292
+Method = LZMA2:26
+Solid = +
+Blocks = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 08:45:01 D....            0            0  sensor-logger-apks
+2026-12-10 08:43:57 ....A     29514828     32520578  sensor-logger-apks/base.apk
+2026-12-10 08:44:59 ....A     34942435               sensor-logger-apks/split_config.armeabi_v7a.apk
+2026-12-10 08:45:01 ....A        41170               sensor-logger-apks/split_config.ru.apk
+2026-12-10 08:45:03 ....A       488519               sensor-logger-apks/split_config.xhdpi.apk
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 08:45:03           64986952     32520578  4 files, 1 folders
+
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 08:45:03           64986952     32520578  4 files, 1 folders
+
+Archives: 1
+Volumes: 2
+Total archives size: 32520870

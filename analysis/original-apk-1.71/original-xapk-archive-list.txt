@@ -1,0 +1,39 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 25165824 bytes (24 MiB)
+
+Listing archive: com.kelvin.sensorapp_1.71.xapk.7z.001
+
+--
+Path = com.kelvin.sensorapp_1.71.xapk.7z.001
+Type = Split
+Physical Size = 25165824
+Volumes = 2
+Total Physical Size = 33794766
+----
+Path = com.kelvin.sensorapp_1.71.xapk.7z
+Size = 33794766
+--
+Path = com.kelvin.sensorapp_1.71.xapk.7z
+Type = 7z
+Physical Size = 33794766
+Headers Size = 170
+Method = LZMA2:96m
+Solid = -
+Blocks = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 06:16:44 ....A     83982237     33794596  com.kelvin.sensorapp_1.71.xapk
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 06:16:44           83982237     33794596  1 files
+
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 06:16:44           83982237     33794596  1 files
+
+Archives: 1
+Volumes: 2
+Total archives size: 33794766
