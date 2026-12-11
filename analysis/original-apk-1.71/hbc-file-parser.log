@@ -1,0 +1,14 @@
+WARNING:root:Bytecode version 99 corresponds to a development or recent version of the Hermes bytecode and is not formally supported by the current tool.
+Traceback (most recent call last):
+  File "/home/runner/.local/bin/hbc-file-parser", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/hermes_dec/parsers/hbc_file_parser.py", line 1151, in main
+    decompiled = decompile_regex(
+        parse_regex(hbc_reader.header.version, BytesIO(regexp_data))
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/hermes_dec/parsers/regexp_bytecode_parser.py", line 707, in decompile_regex
+    raise NotImplementedError(
+        'Please disassemble opcode: %r' % instruction
+    )
+NotImplementedError: Please disassemble opcode: <hermes_dec.parsers.regexp_bytecode_parser.U16BracketInsn object at 0x751200fa6f70>
