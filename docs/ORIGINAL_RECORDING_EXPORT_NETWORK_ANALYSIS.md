@@ -1,0 +1,307 @@
+# Sensor Logger 1.71 — recording, export, settings and network analysis
+
+Reference APK: Sensor Logger 1.71 (com.kelvin.sensorapp)
+Rebuild: Sensor Logger 3.1 (com.zcode.sensorlogger)
+
+**Active scope:** recordings and their catalogue, exports, sensor configuration, recording-time filters, naming, and ordinary Network/WiFi/Bluetooth capture.
+
+**Parked:** Rule Engine, cloud/study services, external sharing, camera/audio capture, and unrelated UI-tree parity. These are not requirements for this pass.
+
+Evidence is from the extracted HBC99 pseudo-source and the session notes in the original APK analysis archive. [H] means explicit fields, settings or arithmetic; [M] means control-flow reconstruction requiring a fixture; [L] means a name/UI lead only.
+
+## 1. Recording files and lifecycle
+
+### Folder and segment layout
+
+The original stores a recording under app-private:
+
+    files/<UTC YYYY-MM-DD_HH-mm-ss>/
+
+The UTC folder timestamp is also the Metadata.csv recording-time value. Without checkpointing, the recording's files are directly in this folder. With checkpointing, numbered segment directories are created underneath it:
+
+    001 - <date or custom name>/
+    002 - <date or custom name>/
+
+The segment writer creates files for each segment rather than appending to the previous segment. Checkpoint intervals are 1, 3, 12 and 24 hours; there is no 6-hour preset. Modes are Relative and Time of Day. Time-of-Day schedules include At Midnight, At Midnight and Noon, On the Hour, and Every N Hours Starting at Midnight.
+
+An incomplete-recording discovery helper exists, but its complete recovery behavior is not established by the current analysis. Do not claim crash recovery until testing interrupted original recordings.
+
+### Per-sensor CSV structure
+
+Every sensor CSV begins:
+
+    time,seconds_elapsed,<sensor-specific fields...>
+
+The first column is Unix epoch nanoseconds. The second is seconds since recording start, calculated from the source event timestamp. Source event timestamps should be preserved; do not replace them with the time when a delayed callback happens to be written.
+
+The generic event writer derives columns from the first event for each source name, preserves the source's field order, and writes null/undefined fields as empty cells. The generic in-memory buffer has a 50 MB limit per source name; data beyond that cap is dropped with a warning. Several fast hardware streams use native fast paths instead of the generic JavaScript buffer.
+
+### Metadata.csv v3
+
+The exact header is:
+
+    version,device name,recording epoch time,recording time,recording timezone,platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version
+
+There is one data row after the header and no trailing newline after that row.
+
+- version: 3.
+- device name: device model; commas are replaced by hyphens.
+- recording epoch time: recording-start epoch milliseconds.
+- recording time: UTC folder timestamp.
+- recording timezone: resolved IANA timezone at recording time.
+- platform: android.
+- appVersion: native app version.
+- device id: supplied by the original caller; provenance is not established, so do not substitute Android_ID without evidence.
+- sensors: ordered enabled sensor names joined with the pipe character.
+- sampleRateMs: corresponding sample periods joined with the pipe character, in exactly the same order.
+- standardisation: enabled/disabled value.
+- platform version: Android platform version.
+
+Sensor names and periods are positional pairs. Never sort these independently or split display labels by spaces.
+
+### Annotation.csv and recording tags
+
+Annotation.csv is always present, even when unused. Its header is:
+
+    time,seconds_elapsed,text,millisecond_press_duration
+
+Annotations are timestamped events, not recording-level tags. The original annotation panel supports presets, custom text and press duration; empty/bookmark events and the automatic “Orientation has been reset.” event are also visible in the source.
+
+Recording-level tags are stored in the local recording catalogue, duplicate tags are ignored, and tags are used to filter the Recordings screen. They must remain separate from Annotation.csv.
+
+## 2. Recording catalogue and naming
+
+### Recordings list
+
+The six sort choices are Newest, Oldest, Longest Duration, Shortest Duration, Name A-Z and Name Z-A. Recording display names can be changed without changing the UTC directory. Recording tags belong to the catalogue and provide a tag filter.
+
+### Smart Name and cached names
+
+Smart Name is enabled by default. Its stated purpose is to name recordings from location when Location is enabled. The stored priority defaults to default; the UI exposes priority choices described as Default / Street / City. The complete address-to-name resolution path is not yet traced, so exact behavior should be validated with original fixtures before claiming parity.
+
+Cached Names is disabled by default. When enabled, the name history retains at most 20 entries. Commas in user-entered names are normalized because the original uses comma-delimited CSV structures.
+
+These are two different mechanisms:
+- Smart Name generates the recording's display name from location.
+- Cached Names remembers previously used display names for selection/reuse.
+
+### Export filename pattern
+
+The original has a separate export filename pattern, independent of the recording's display name.
+
+Supported tokens:
+
+- RECORDING_NAME
+- DATETIME_LOCAL_FORMATTED
+- DATETIME_UTC_FORMATTED
+- DEVICE_ID
+- PLATFORM
+- DATETIME_UTC_EPOCH
+- AGGREGATION_OPTION
+
+Default pattern:
+
+    RECORDING_NAME-DATETIME_UTC_FORMATTED
+
+There are 18 built-in token sequences. They include recording-name/date combinations in local or UTC time, recording-name-only, date-only, device/platform suffixes, UTC epoch forms, and two patterns containing AGGREGATION_OPTION.
+
+AGGREGATION_OPTION is valid only for Combined CSV. It expands to the selected aggregation configuration (interval, numeric aggregator, categorical aggregator, upsampling, plus an optional abs suffix). When a non-aggregating export format is selected, a pattern containing this token is reset to the default. Local date tokens are evaluated at export time, not recording time.
+
+The local rebuild should expose the useful filename tokens without reproducing the original commercial/subscription restrictions.
+
+## 3. Sensor settings and acquisition rates
+
+The original passes one descriptor per enabled sensor to native acquisition:
+
+    { name, sampleFrequencyMs }
+
+The separate native data flush interval is 20 ms in foreground and 100 ms in background. That is a batching/flush interval, not a sensor's sampling period.
+
+The UI exposes per-sensor or per-group choices:
+- Max.
+- Up to N Hz.
+- Up to every N seconds or minutes.
+- Custom, entered as Frequency (Hz) or Period (ms), with per-sensor min/max validation.
+
+Confirmed default periods:
+
+| Source | Default sampleFrequencyMs |
+|---|---:|
+| Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer, Compass | null (native default; recommended inertial setup is 100 Hz) |
+| Barometer, Location, Light, Hinge, Activity | 0 (Max) |
+| Battery, Battery Temp, Brightness, Bluetooth | 1000 ms |
+| Network | 2000 ms |
+| WiFi | 40000 ms |
+| Camera | 10000 ms |
+| Heart Rate, Wrist Motion, Watch sensors | 10 ms |
+| Microphone | lossy (quality mode, not a period) |
+
+Compass shares Magnetometer's sampling speed; Watch Compass shares Watch Magnetometer's speed. Bluetooth peripheral keys share the Bluetooth sampling configuration. Enabling Wrist Motion expands into Watch Orientation, Watch Accelerometer, Watch Gravity, Watch Gyroscope and Watch TotalAcceleration at the same period.
+
+Additional sensor settings:
+- Uncalibrated Values: Calibrated Only / Both / Uncalibrated Only. Default Both. Affects Accelerometer, Gyroscope and Magnetometer families; fused Gravity and Orientation are unaffected.
+- Additional Location Data: default off. When enabled with Location, add LocationGps and LocationNetwork using Location's sampling period.
+- Bluetooth Scanning Duration: observed choices 2 / 4 / 10 / 15 seconds.
+- RSSI Threshold: No Limit / greater than -70 dBm / greater than -60 dBm; default greater than -70 dBm.
+- Decode Values: default on. Expands supported decoded advertised/streamed payload fields.
+- Custom Bluetooth Decoders: Sensor-BLE compatible JavaScript decoder files; add, refresh, delete, and detect name conflicts.
+- Standardise Units & Frames: default off. Native conversions cover supported external watch/headphone streams (watch acceleration/gravity g to m/s2, watch pressure kPa to mbar, and quaternion convention); do not apply these watch conversions blindly to phone sensors.
+
+## 4. Ordinary Network and WiFi capture
+
+The original records **Network** and **WiFi** as separate ordinary sensor sources. Neither requires root access. These sources must not be confused with optional root-shell radio diagnostics.
+
+### Network.csv — current connection state
+
+Default sample period: 2000 ms. The original configures the native connectivity module with shouldFetchWiFiSSID=true, performs an initial fetch and listens for state changes.
+
+Exact CSV field order:
+
+    type,isConnected,isInternetReachable,isWifiEnabled,isConnectionExpensive,ssid,bssid,strength,ipAddress,frequency,cellularGeneration,carrier
+
+Field meaning:
+- type: none, unknown, cellular, wifi, bluetooth, ethernet, wimax, vpn or other.
+- isConnected: connection state.
+- isInternetReachable: reachability state; can be unknown.
+- isWifiEnabled: WiFi enabled state.
+- isConnectionExpensive: metered/expensive-connection state.
+- ssid and bssid: active WiFi identifiers where Android permits access.
+- strength: normalized signal strength (0-100).
+- ipAddress: address exposed by the native connectivity module.
+- frequency: channel frequency in MHz.
+- cellularGeneration: 2G/3G/4G/5G or null.
+- carrier: carrier name where available.
+
+The source is change/event driven, with the per-source two-second sampling configuration. Missing/unknown values should stay null/empty; do not derive them from unrelated root command output.
+
+### WiFi.csv — nearby scan results
+
+Default scan period: 40000 ms. The original invokes the native WifiManager helper reScanAndLoadWifiList(). The update path removes the scan timestamp from each result, normalizes/encodes SSID, then emits each scan result as a row.
+
+Exact CSV field order:
+
+    level,capabilities,frequency,BSSID,SSID
+
+- level: received signal level in dBm.
+- capabilities: capabilities/security string.
+- frequency: MHz.
+- BSSID: access-point MAC.
+- SSID: network name.
+
+Each result in a scan is recorded with the scan's event time. The native scan helper enforces a lower bound of approximately 31000 ms even if the configured interval is faster. This reflects Android WiFi scan throttling; the effective scan rate is not guaranteed to match the requested period.
+
+Network.csv is the current active connection. WiFi.csv is the list of nearby scan results. They are separate streams with separate periods.
+
+### Bluetooth capture is a separate radio source
+
+Bluetooth beacons are not Network.csv or WiFi.csv. The original has a Bluetooth peripheral model, a shared Bluetooth sampling speed (default 1000 ms), scan duration, RSSI threshold, and optional decoded payload expansion. Individual enabled peripherals can produce their own event streams. A root dumpsys snapshot is not a substitute for beacon scanning and decoded payloads.
+
+### Android constraints
+
+The original manifest includes network and WiFi state/change permissions, location permissions, Bluetooth scan/connect permissions and foreground-service support. SSID/BSSID and scan access are restricted by Android version and permission/privacy rules. The rebuild needs explicit permission-denied and unavailable states. Ordinary Network/WiFi recording must not depend on su/root.
+
+## 5. Recording-time filters and Sensor Zoo
+
+The original filter chain has three distinct levels:
+
+1. Recording-time transforms before per-sensor CSV writing.
+2. Optional Sensor Zoo processors that replace or append derived streams.
+3. Export-time aggregation for Combined CSV only.
+
+Recording-time behavior:
+- Location Cloaking: Precise (off), To 0.001°, To 0.1°, Drop; affects fused Location, LocationGps, LocationNetwork and watch Location.
+- System Compass transform: derives magneticBearing from the magnetic-field vector. It is not tilt compensated.
+- Bluetooth Decode: expands the decoded payload when enabled (default on).
+- RSSI Threshold: filters weak Bluetooth scan results (default > -70 dBm).
+- Uncalibrated selection: default Both.
+- Additional Location streams: default off.
+- Standardise Units & Frames: supported external accessory conversions; default off.
+- JS sample throttle: period is configured sampleFrequencyMs multiplied by 0.95; separate from native sample timing and flush cadence.
+
+Sensor Zoo is optional per sensor and System Default is the default:
+- Orientation (AHRS): Complementary, Madgwick, Mahony, EKF and VQF. Replaces Gravity, Orientation and Accelerometer outputs with estimated gravity, orientation and user acceleration.
+- Step Counter: system pedometer default; optional Adaptive and Windowed Peak algorithms replace Pedometer.
+- Compass: optional tilt-compensated compass, separate from the system magnetic bearing.
+- Location: optional Linear Referencing appends alongTrack, crossTrack and routeValue.
+
+The algorithm details and evidence confidence are documented in docs/ORIGINAL_FILTER_ANALYSIS.md and the archived session-8 analysis.
+
+## 6. Export formats and aggregation
+
+Original export choices:
+
+| Format | Extension | Aggregates/resamples? |
+|---|---|---|
+| CSV in Zip File | .zip | No |
+| JSON | .json | No |
+| Combined CSV | .csv | Yes |
+| Excel Sheets | .xlsx | No |
+| KML | .kml | No |
+| SQLite | .sqlite | No |
+
+Combined CSV, Excel, KML and SQLite have an original subscription gate; that restriction is not required for this local rebuild.
+
+Aggregation applies only to Combined CSV:
+- Interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s.
+- Numeric: avg / median / min / max; default avg.
+- Absolute before numeric downsampling: yes/no; default no.
+- Non-numeric: mode / first / last; default mode.
+- Upsampling: null / forward fill; default null.
+- Bins are left-closed, right-open [t, t + interval), labelled by their left edge.
+
+The original Combined CSV aggregator is native, not implemented in the inspected Hermes JavaScript. Numeric tie behavior, empty-bin behavior and forward-fill boundaries must be validated against original export fixtures.
+
+Other export observations:
+- ZIP preserves all original recording files.
+- JSON, SQLite and XLSX are generated separately from the native ZIP path.
+- KML uses location data.
+- Exports are cached; there is a Clear Export Cache action.
+- Filename patterns may include aggregation settings only for Combined CSV.
+- The current rebuild contains ZIP/JSON/SQLite/XLSX/KML code, but the Details export chooser exposes only ZIP/JSON/SQLite. Combined CSV is missing.
+- The current rebuild uses ACTION_SEND for export; the local-only target should save through Android's document picker (ACTION_CREATE_DOCUMENT / SAF), not an external share chooser.
+- Current KML code reads only Location.csv; support canonical location streams when GPS/network streams are enabled.
+
+## 7. Root diagnostics are not normal network capture
+
+The rebuild currently has optional su-only diagnostic files:
+- CellularRadio.csv
+- WifiRadio.csv
+- BluetoothRadio.csv
+- Thermal.csv
+
+These come from dumpsys/sysfs/iw commands. They are additional experimental diagnostics, not the original Network.csv / WiFi.csv / Bluetooth beacon event streams. Keep them clearly separate if retained. They must not be shown as completing Network/WiFi parity.
+
+## 8. Current rebuild assessment
+
+| Feature | Rebuild state | Gap |
+|---|---|---|
+| Recording folders | Partial | UTC private folder exists; checkpoint segments and recovery are absent. |
+| Metadata.csv | Partial | V3 row is written; device ID intentionally blank pending provenance; exact fixture compare still needed. |
+| Annotation.csv | Partial | Created and used, but press duration/pending/bookmark/automatic sources are incomplete. |
+| Recording-level tags | Implemented | Local sidecar, dedupe, edit and list filter exist. |
+| Smart Name | Missing | Current rename is manual only; location-derived name and priority are absent. |
+| Cached Names | Missing | 20-entry history and reuse UI are absent. |
+| Export filename pattern | Missing | Tokens, 18 presets, custom sequence and CSV-only aggregation token are absent. |
+| ZIP/JSON/SQLite/XLSX/KML | Partial | Code exists; UI exposes only ZIP/JSON/SQLite; fixture parity/large-file checks remain. |
+| Combined CSV | Missing | Native-style alignment/resampling/aggregation not implemented. |
+| Local save | Missing | ACTION_SEND still used instead of SAF. |
+| Per-sensor rates | Partial | Overrides/throttle exist, but Max/preset/custom Hz-or-ms UI and full defaults are not complete. |
+| Uncalibrated selection | Missing | No calibrated/both/uncalibrated stream selection. |
+| Additional Location | Missing | GPS and network providers are currently merged into Location.csv; separate extra streams absent. |
+| Network.csv | Missing | Current Network is a placeholder; normal connectivity-state capture absent. |
+| WiFi.csv | Missing | Current WiFi is a placeholder; native scan list capture absent. |
+| Bluetooth beacons | Missing | Scan/peripheral/decoder backend absent. Root BluetoothRadio.csv is not equivalent. |
+| Recording-time filters | Partial | Location Cloaking and system Compass exist; decode/RSSI/uncalibrated/additional location remain. |
+| Sensor Zoo | Missing | No processor implementation present in rebuild tree. |
+
+## 9. Priority order for this scoped pass
+
+1. Implement ordinary Network.csv and WiFi.csv with exact headers, independent periods, permission states and normal Android APIs; do not use su.
+2. Implement Bluetooth beacon discovery, per-peripheral recording, RSSI threshold, scan duration and decoded values.
+3. Complete per-sensor sampling choices and sensor defaults.
+4. Implement uncalibrated selection and separate LocationGps/LocationNetwork.
+5. Complete Smart Name, cached names and export filename pattern.
+6. Implement Sensor Zoo processors and validate transforms with fixtures.
+7. Implement Combined CSV aggregation and expose all local export formats.
+8. Replace ACTION_SEND with local SAF save; validate reopen of exported ZIP and format fixtures.
+9. Add fixture parity tests for folder layout, CSV headers/rows, metadata bytes, Network, WiFi, Bluetooth, naming and every export format.
