@@ -257,7 +257,7 @@ Other export observations:
 - KML uses location data.
 - Exports are cached; there is a Clear Export Cache action.
 - Filename patterns may include aggregation settings only for Combined CSV.
-- The current rebuild contains ZIP/JSON/SQLite/XLSX/KML code, but the Details export chooser exposes only ZIP/JSON/SQLite. Combined CSV is missing.
+- The current rebuild contains ZIP/JSON/SQLite/KML code plus a SpreadsheetML XML writer that emits .xls. That is not the original .xlsx workbook format. The Details export chooser exposes only ZIP/JSON/SQLite. Combined CSV and true .xlsx are missing.
 - The current rebuild uses ACTION_SEND for export; the local-only target should save through Android's document picker (ACTION_CREATE_DOCUMENT / SAF), not an external share chooser.
 - Current KML code reads only Location.csv; support canonical location streams when GPS/network streams are enabled.
 
@@ -282,7 +282,8 @@ These come from dumpsys/sysfs/iw commands. They are additional experimental diag
 | Smart Name | Missing | Current rename is manual only; location-derived name and priority are absent. |
 | Cached Names | Missing | 20-entry history and reuse UI are absent. |
 | Export filename pattern | Missing | Tokens, 18 presets, custom sequence and CSV-only aggregation token are absent. |
-| ZIP/JSON/SQLite/XLSX/KML | Partial | Code exists; UI exposes only ZIP/JSON/SQLite; fixture parity/large-file checks remain. |
+| ZIP/JSON/SQLite/KML | Partial | Code exists; UI exposes only ZIP/JSON/SQLite; fixture parity/large-file checks remain. |
+| Excel workbook | Missing parity | Existing helper writes SpreadsheetML XML with .xls extension; original export is .xlsx. |
 | Combined CSV | Missing | Native-style alignment/resampling/aggregation not implemented. |
 | Local save | Missing | ACTION_SEND still used instead of SAF. |
 | Per-sensor rates | Partial | Overrides/throttle exist, but Max/preset/custom Hz-or-ms UI and full defaults are not complete. |
@@ -302,6 +303,6 @@ These come from dumpsys/sysfs/iw commands. They are additional experimental diag
 4. Implement uncalibrated selection and separate LocationGps/LocationNetwork.
 5. Complete Smart Name, cached names and export filename pattern.
 6. Implement Sensor Zoo processors and validate transforms with fixtures.
-7. Implement Combined CSV aggregation and expose all local export formats.
+7. Implement Combined CSV aggregation, a genuine .xlsx workbook writer, and expose all local export formats.
 8. Replace ACTION_SEND with local SAF save; validate reopen of exported ZIP and format fixtures.
 9. Add fixture parity tests for folder layout, CSV headers/rows, metadata bytes, Network, WiFi, Bluetooth, naming and every export format.
