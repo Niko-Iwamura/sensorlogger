@@ -68,9 +68,10 @@ def main():
             out += ["No matching Original name marker found.", ""]
             continue
         for n, index in enumerate(hits[:3], 1):
+            after = 240 if name == "getNetworkUpdates" else 190 if name in ("getUpdates", "startScan") else 92
             out += [
                 f"#### Occurrence {n}: line {index+1}", "",
-                "~~~text", clip(lines, index+1, 8, 92), "~~~", "",
+                "~~~text", clip(lines, index+1, 8, after), "~~~", "",
             ]
 
     out += ["## String / operation anchors", ""]
