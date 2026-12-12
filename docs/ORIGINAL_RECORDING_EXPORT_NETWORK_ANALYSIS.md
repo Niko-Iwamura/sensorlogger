@@ -24,7 +24,7 @@ The UTC folder timestamp is also the Metadata.csv recording-time value. Without 
 
 The segment writer creates files for each segment rather than appending to the previous segment. Checkpoint intervals are 1, 3, 12 and 24 hours; there is no 6-hour preset. Modes are Relative and Time of Day. Time-of-Day schedules include At Midnight, At Midnight and Noon, On the Hour, and Every N Hours Starting at Midnight.
 
-An incomplete-recording discovery helper exists, but its complete recovery behavior is not established by the current analysis. Do not claim crash recovery until testing interrupted original recordings.
+`recoverMissingRecordings` is now traced: it discovers unindexed recording directories, requires at least one .csv file, parses the folder name into a date, and reconstructs a minimal catalogue entry. It does not repair CSV contents, partial rows, missing timestamps, or stitch segments. A companion interrupted-recording reporter logs last-exit reasons. See [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md). Actual writer durability after process death still needs interrupted-recording fixtures.
 
 ### Per-sensor CSV structure
 
@@ -427,3 +427,18 @@ These come from dumpsys/sysfs/iw commands. They are additional experimental diag
 7. Implement Combined CSV aggregation, a genuine .xlsx workbook writer, and expose all local export formats.
 8. Replace ACTION_SEND with local SAF save; validate reopen of exported ZIP and format fixtures.
 9. Add fixture parity tests for folder layout, CSV headers/rows, metadata bytes, Network, WiFi, Bluetooth, naming and every export format.
+
+
+## 9. Additional original-code trace: checkpoint, recovery, annotation and BLE
+
+The unresolved source paths have now been mapped in [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md), with line-numbered excerpts available in the original-analysis branch.
+
+Key corrections/additions:
+- Relative checkpoint mode uses an elapsed interval measured from recording start; Time of Day calculates the next local wall-clock multiple-of-hours boundary and reschedules after each split.
+- A checkpoint closes active per-sensor writers, registers the segment, creates a new directory and starts writing the next segment. This is segment rotation, not merely a metadata snapshot.
+- Recovery is catalogue discovery only; a recovered directory needs at least one CSV, but its content is not repaired or integrity-checked.
+- Annotation press duration is measured from UI press-in/out timestamps. Empty custom text is a bookmark; the original strips commas from annotation text before recording.
+- Orientation Set Zero captures the next Orientation sample as baseline, writes an automatic reset annotation, subtracts Euler angles and applies the inverse baseline quaternion to later Orientation events.
+- Bluetooth has raw per-device, BluetoothMetadata and optional decoder-specific streams. Device timestamps are aligned to wall-clock time; the RSSI threshold has an exception for already configured peripherals; GATT Device Info and decoder connection are separate.
+
+These are static-source findings. Physical-device/fixture checks remain necessary for file durability, timing and BLE hardware behavior.
