@@ -32,12 +32,12 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 - [x] **[H] Stop swallowing storage failures.** RecordingWriter retains the first write/flush/close IOException. RecordingService checks on its periodic flush, stops the session and attempts to write RECORDING_INCOMPLETE.txt; the original failure is also retained in RecordingState.outputError.
 - [ ] **[H/M] Implement checkpoint rotation.** 1 h / 3 h / 12 h / 24 h presets and Relative / Time of Day modes. Close active per-sensor streams and start NNN - <date or name>/ segment folders. Verify exact schedule boundaries against the original.
 - [ ] **[M] Implement incomplete-recording discovery and recovery.** Trace recoverMissingRecordings and checkpoint metadata before asserting crash-recovery guarantees. Recover only files whose structure/metadata validates; never silently mark partial data as complete.
-- [ ] **[H] Validate timestamp contract.** CSV time is epoch nanoseconds; seconds_elapsed is relative to recording start. Keep monotonic source timestamps and the monotonic→epoch calibration; test hardware and location callbacks together.
+- [ ] **[H] Validate timestamp contract.** CSV time is epoch nanoseconds; seconds_elapsed is relative to recording start. The service calibrates monotonic time against UTC and uses monotonic sensor/location timestamps; add fixture tests for drift and cross-source alignment.
 
 ## P1 — Acquisition and sensor configuration
 
-- [ ] **[H] Per-sensor sample periods end-to-end.** Persist each sensor's enabled state and period independently; pass its own sampleFrequencyMs into acquisition. Add the original per-sensor Max / preset / Custom choices. A global Android delay selector is not a substitute.
-- [ ] **[H] Preserve original defaults.** Inertial sensors use native/default sampling (recommended 100 Hz); Barometer, Location, Light and Activity default to Max (0 ms); Battery, Battery Temp, Brightness and Bluetooth 1000 ms; Network 2000 ms; WiFi 40000 ms. Do not confuse the native 20 ms event flush interval with sensor sampling.
+- [ ] **[H] Complete per-sensor sample periods end-to-end.** Hardware and Location streams now have independent stored periods and 5%-early throttling; Compass can inherit the Magnetometer driver period. Add the original per-sensor Max / preset / Custom UI and finish polled/root source scheduling. A global Android delay selector is not a substitute.
+- [ ] **[H] Verify and complete original defaults.** Hardware / Location defaults and the poller periods are only partly wired; validate every stream against the original defaults: inertial ~100 Hz; Barometer, Location, Light and Activity Max (0 ms); Battery, Battery Temp, Brightness and Bluetooth 1000 ms; Network 2000 ms; WiFi 40000 ms. Do not confuse the native 20 ms event flush interval with sensor sampling.
 - [ ] **[H] TotalAcceleration companion.** When linear acceleration and gravity are available, record their vector sum in TotalAcceleration.csv. Distinguish this OS-derived stream from Sensor Zoo's AHRS-derived User Acceleration. Surface the original warning when linear acceleration is unavailable.
 - [ ] **[H] Separate location streams.** Preserve default/fused location behavior and the optional additional LocationGps / LocationNetwork streams. The current implementation sends GPS and network provider callbacks into one Location.csv.
 - [ ] **[H] Implement Network and WiFi acquisition.** Network fields: type enum, connectivity flags, strength 0–100, SSID/BSSID, frequency in MHz, cellular generation and carrier; 2 Hz. WiFi scan rows: level, capabilities, frequency, BSSID, SSID; 40 s cadence. Respect Android permissions and scan throttling.
@@ -103,8 +103,8 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 | Foreground recording service | Partial | Starts/stops; detects and marks writer failures; not yet segmented or recoverable. |
 | SensorEvent capture | Partial | Per-sensor hardware throttling and shared Compass/Magnetometer fan-out are implemented; custom-rate UI, other event families and fixture parity remain. |
 | Location | Gap | GPS and network providers merged into one stream. |
-| Polled device sensors | Partial | Battery, temperature and brightness; some mapping/unit details differ. |
-| Metadata.csv | Partial | New recordings write v3 layout; repository/export readers understand v3 plus prior rebuild key/value files. No byte-fixture parity test yet. |
+| Polled device sensors | Partial | Battery, temperature and brightness; brightness is now normalized to 0–1, while full source/units and per-sensor scheduling still need parity checks. |
+| Metadata.csv | Partial | New recordings write v3 layout; repository/export readers understand v3 plus prior rebuild key/value files. Device ID is intentionally blank pending caller provenance; no byte-fixture parity test yet. |
 | Annotation | Partial | Annotation.csv is created and used; manual UI annotations currently carry zero press duration. Pending/bookmark and automatic sources remain. |
 | Recording-level tags | Implemented | Sidecar storage, deduplication, editing and list filtering are wired. |
 | Recording catalogue | Partial | Six sort modes, sidecar-backed rename/tags, tag filter and recursive file sizes; original smart-name history and full duration recovery remain. |
