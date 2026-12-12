@@ -21,7 +21,8 @@ FUNCTIONS = [
     "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
     "RecordingsScreen", "SortByView", "TagsScreen", "calculateAllTags",
-    "onToggleTag",
+    "onToggleTag", "gotData", "ExportScreen", "RenderSection",
+    "NamingPatternToken", "getSubscription", "isPaidSubscriber",
 ]
 ANCHORS = [
     "enableSmartName", "getEnableSmartName", "setEnableSmartName",
@@ -37,6 +38,9 @@ ANCHORS = [
     "tagsScreen.enterNewTag", "tagsScreen.tagTooLong",
     "tagsScreen.invalidTag", "tagsScreen.deleteTag",
     "MAX_TAG_LENGTH", "checkReserved", "selectedTags",
+    "locationPriorityTemplates", "reverseGeocodeAsync",
+    "exportScreen.customFileNames", "exportScreen.customFileNamesMessage",
+    "exportScreen.incompatibleNamingPattern",
 ]
 
 def clip(lines, line_no, before, after):
@@ -81,6 +85,11 @@ def main():
                 900 if name == "RecordingsScreen" else
                 680 if name == "SortByView" else
                 740 if name == "TagsScreen" else
+                820 if name == "gotData" else
+                520 if name == "ExportScreen" else
+                310 if name == "RenderSection" else
+                150 if name == "NamingPatternToken" else
+                85 if name in ("getSubscription", "isPaidSubscriber") else
                 280 if name == "onToggleTag" else
                 70 if name == "calculateAllTags" else
                 240 if name == "getNetworkUpdates" else
