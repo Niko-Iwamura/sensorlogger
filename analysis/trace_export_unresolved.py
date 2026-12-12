@@ -6,7 +6,9 @@ from pathlib import Path
 SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
 OUT = Path("analysis/CONTINUED_EXPORT_TRACE.md")
 FUNCTIONS = [
+    ("processQueue", 240),
     ("queueExportTask", 150),
+    ("zip", 180),
     ("writeTagsCsv", 260),
     ("prepareExport", 420),
     ("sqlite", 760),
