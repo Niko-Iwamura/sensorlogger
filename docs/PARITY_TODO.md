@@ -54,12 +54,12 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 - [ ] Replace the global-only sampling UX with per-sensor/group Max, Up-to-N-Hz, Up-to-every-N-seconds/minutes and Custom Hz/ms.
 - [ ] Persist each source's enabled state and effective sampleFrequencyMs independently.
-- [ ] Trace Logger sensorState initialization and final enabled-descriptor assembly before freezing per-sensor defaults. getSensorSpeed (671733–671862) returns stored speeds when set and otherwise has a fallback; the health check expects Accelerometer 10 ms. The separate rate map at 1478376 belongs to buildNativeSensorList inside SandboxScreen and is not proven to drive the main Logger. Keep the two paths separate.
+- [x] Trace main Logger descriptor assembly. toggleRecording builds active descriptors from getDATA plus enabled Bluetooth peripherals, filters through getSensorEnabled, and supplies sampleFrequencyMs via getSensorSpeed. getSensorSpeed reads stored sensorState speed first, then its fallback table; the separate map at 1478376 belongs to SandboxScreen and is not Logger's recording default. Keep the two paths separate.
 - [ ] Keep native event flush interval (20 ms foreground / 100 ms background) distinct from sensor sampling periods and the 0.95 JS event throttle.
 - [x] System Compass uses magnetic-field vector bearing; Compass can share the Magnetometer event source.
 - [ ] Implement uncalibrated selection: Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer; preserve fallback warnings.
-- [ ] Implement Additional Location Data (off by default): separate LocationGps and LocationNetwork streams at Location's configured rate.
-- [ ] Add TotalAcceleration as the sum of linear acceleration and gravity when supported; keep it distinct from Sensor Zoo User Acceleration.
+- [ ] Implement Additional Location Data (off by default): the main Logger appends LocationGps and LocationNetwork when Location is enabled and this setting is on; both inherit Location's configured rate.
+- [ ] Implement the native TotalAcceleration companion. The main Logger auto-adds its descriptor whenever Accelerometer is enabled and copies Accelerometer's sampling period; the stream is linear acceleration + gravity and is distinct from Sensor Zoo User Acceleration.
 - [ ] Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
 - [ ] Add Barometer relativeAltitude in metres from recording start; the current stream writes pressure only. Confirm the original relative-altitude baseline against fixtures.
 - [ ] Normalize Pedometer to steps since recording start; current TYPE_STEP_COUNTER value is cumulative from device boot and needs a baseline.
