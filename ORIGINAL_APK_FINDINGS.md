@@ -237,3 +237,42 @@ Key findings:
 - Export generation stages to .tmp and moves successful output into place, with a preflight disk-space estimate ×1.5. Tags.csv is separate from Annotation.csv and Metadata.csv.
 
 Static source does not establish every malformed-file corner case, XLSX duplicate-sheet handling, ZIP ordering or physical-storage atomicity. Those are fixture tests, not claims to infer from a function name.
+
+
+## 11. Continued source trace: catalogue, naming and network capture
+
+The detailed continuation is [analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md](analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md); generated line-numbered evidence is in [analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md](analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md).
+
+### Recording catalogue and rename
+
+- Catalogue lookup, update and deletion use the recording `path` as identity, not its title (570366–570437, 570441–570522, 570563–570587).
+- `addRecording` rejects a duplicate path (570523–570561).
+- Local title/tag edits invalidate `metadataSynced` for ordinary local recordings; backed-up/imported records skip that invalidation path (570391–570423, 570471–570503).
+- Renaming updates the title on the existing path. It is not evidence of a folder/file rename.
+
+### Smart Name and cached-name suggestions
+
+- Smart Name defaults enabled; priority defaults to `default` (571176–571233).
+- Cached-name suggestions are disabled by default; when enabled, the lookup returns the stored list (573054–573148).
+- The cache retains at most 20 entries, newest appended last (573083–573119).
+- The rename submit path stores `{name, latitude, longitude}` when a location object is available, then updates the selected recording's title by path (1448393–1448416).
+- The full Smart Name geocoding/priority resolution and picker UI flow remain open for further tracing.
+
+### Export naming
+
+- Default filename pattern: `RECORDING_NAME-DATETIME_UTC_FORMATTED` (569238–569255).
+- The format list contains ZIP CSV and JSON as non-pro formats; Combined CSV, Excel Sheets, KML and SQLite are marked pro-only (1065603–1065648).
+- The filename-pattern list contains 18 entries, built from recording-name, local/UTC date, epoch, device ID, platform and aggregation tokens (1065651–1065723).
+- `AGGREGATION_OPTION` includes resampling interval, numerical/categorical grouping, upsampling and an optional absolute-value suffix (1059249–1059323).
+- The preset whose ID says `DEVICE_ID-PLATFORM` has a token sequence that omits `PLATFORM` (1065660–1065667). This discrepancy should be preserved as an observation until verified against runtime behavior.
+- The separate Custom File Names editor is still not fully traced; the localized string establishes a paid-feature gate, not the editor's complete model or validation semantics (565327).
+
+### Network and Wi-Fi are distinct sensor streams
+
+- Network emits connection type/status, internet reachability, Wi-Fi enabled/expensive flags, SSID/BSSID, signal strength, IP address, frequency, cellular generation and carrier (1457579–1457695).
+- The Network dispatcher configures NetInfo with `shouldFetchWiFiSSID: true` (1457858–1457865); default NetInfo configuration starts with it false (647766).
+- Wi-Fi is a separate access-point scan stream that calls `reScanAndLoadWifiList()` (1456966). The generic JS dispatcher clamps its interval to at least 31,000 ms (1457844–1457857); this is not evidence that native Android imposes the same interval.
+- The nearby `startScan` function is BLE scanning, not Wi-Fi; its error text explicitly identifies BLE (651861–651903).
+- The original APK workflow has been extended to extract native Wi-Fi/connectivity Smali into `analysis/original-apk-1.71/native-network-smali-trace.txt`. Native API usage and permission/error behavior should only be called confirmed after inspecting that generated output.
+
+Static source does not establish physical-device scan interoperability, Android-version permission behavior, or runtime export parity. Those remain runtime/fixture checks.
