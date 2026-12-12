@@ -103,7 +103,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 ## P1 — Export, aggregation and local save
 
 - [x] ZIP export copies source recording files unchanged and excludes rebuild-private catalogue sidecar/manifest.
-- [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils; original paths traced: JSON flat row array with sensor filename and serviceUUIDs/_decoded conversions; SQLite stream tables plus StudyMetadata/Tags; SheetJS one-sheet-per-CSV XLSX (original silently caps at 10k rows per sheet); native KML only consumes names ending in exact case-sensitive Location.csv.
+- [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils; original paths traced: JSON flat row array with sensor filename and serviceUUIDs/_decoded conversions; SQLite stream tables plus StudyMetadata/Tags; SheetJS one-sheet-per-CSV XLSX (original silently caps at 10,000 total worksheet rows including the header); native KML only consumes names ending in exact case-sensitive Location.csv.
 - [ ] Add Combined CSV (.csv) export; this is the only format that resamples/aggregates. Keep numeric vs categorical handling separate; numeric min/max/avg/median and categorical first/mode/last; null or forwardFill when no samples occur in a bucket.
 - [ ] Replace the current SpreadsheetML XML .xls helper with a genuine .xlsx workbook export; original uses SheetJS, one worksheet per CSV, sorted in reverse lexical filename order. Original silently caps each sheet at 10,000 total worksheet rows including the header (up to 9,999 data rows in the normal case); rebuild should not silently truncate.
 - [ ] Combined CSV interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s; use BigDecimal stepping from zero and left-closed/right-open bins labelled by left edge.
@@ -162,7 +162,7 @@ See [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOIN
 See [ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md](ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md) and the original DEX excerpts in [native-export-smali-trace.txt](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/original-apk-1.71/native-export-smali-trace.txt). Confirmed details include:
 - JSON flat row-array mapping and BLE special fields;
 - SQLite dynamic tables, StudyMetadata/Tags and Metadata.csv exclusion;
-- SheetJS XLSX with 10,000-row-per-sheet original cap;
+- SheetJS XLSX with 10,000-total-worksheet-row per-sheet original cap (header included);
 - native Combined CSV binning, grouping and upsampling behavior;
 - KML's case-sensitive Location.csv-only filter;
 - staged temporary export and separate Tags.csv generation.
