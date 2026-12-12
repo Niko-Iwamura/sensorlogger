@@ -27,7 +27,8 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 
 - [ ] **[H] Write the original Metadata.csv schema.** One header row and one data row, schema version 3, exactly the twelve fields: version, device name, recording epoch time, recording time, recording timezone, platform, appVersion, device id, sensors, sampleRateMs, standardisation, platform version. Epoch is milliseconds; recording time is the same UTC YYYY-MM-DD_HH-mm-ss value used by the folder name. The current key/value metadata file is incompatible.
 - [ ] **[H] Use the original private recording layout.** files/<UTC YYYY-MM-DD_HH-mm-ss>/, not a local-time folder inside an added Recordings/ directory. Preserve the UTC epoch/folder-name relationship.
-- [ ] **[H] Separate annotations from recording tags.** Always create Annotation.csv, with time,seconds_elapsed,text,millisecond_press_duration. Annotation events are time-stamped data events. Tags.csv is not the annotation stream; recording-level tags belong to the local catalogue and power the Recordings filter.
+- [x] **[H] Separate the annotation event stream.** RecordingService now creates Annotation.csv on every recording with time,seconds_elapsed,text,millisecond_press_duration; the current manual annotation action writes the event text and a zero press-duration value.
+- [ ] **[H] Implement recording-level tags independently.** Tags must be stored in the local catalogue, duplicate tags ignored, and tags must power the Recordings filter. Do not recreate Tags.csv as an annotation stream.
 - [ ] **[H] Stop swallowing storage failures.** RecordingWriter currently catches and discards IOException from write/flush/close. Surface the first write failure, stop cleanly, and leave an explicit incomplete/error marker. Do not silently report successful samples after a disk-full or I/O error.
 - [ ] **[H/M] Implement checkpoint rotation.** 1 h / 3 h / 12 h / 24 h presets and Relative / Time of Day modes. Close active per-sensor streams and start NNN - <date or name>/ segment folders. Verify exact schedule boundaries against the original.
 - [ ] **[M] Implement incomplete-recording discovery and recovery.** Trace recoverMissingRecordings and checkpoint metadata before asserting crash-recovery guarantees. Recover only files whose structure/metadata validates; never silently mark partial data as complete.
@@ -104,7 +105,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 | Location | Gap | GPS and network providers merged into one stream. |
 | Polled device sensors | Partial | Battery, temperature and brightness; some mapping/unit details differ. |
 | Metadata.csv | Gap | Current key/value layout is not original version-3 two-row CSV. |
-| Annotation | Gap | Current pencil event is written to Tags.csv, not Annotation.csv. |
+| Annotation | Partial | Annotation.csv is now created and used; press-duration capture, pending/bookmark events and other annotation sources remain. |
 | Recording-level tags | Gap | No independent catalogue tag model or filter. |
 | Recording catalogue | Partial | Six sort modes, rename/delete, but no tag filtering and duration metadata is incomplete. |
 | Checkpoint / recovery | Gap | No rotation or validated crash recovery. |
