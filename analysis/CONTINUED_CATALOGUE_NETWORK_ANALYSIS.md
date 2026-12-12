@@ -28,6 +28,13 @@ The settings store supplies these defaults:
 
 - `getEnableSmartName` returns `true` when `enableSmartName` is absent/null; setter is `setEnableSmartName`. Source: lines 571176–571204.
 - `getSmartNamePriority` defaults to `"default"`; setter is `setSmartNamePriority`. Source: lines 571205–571233.
+- The Settings UI exposes both the Smart Name toggle and a priority picker. Its three templates are:
+  - **Default:** `name → street → postalCode → district → city → subregion`.
+  - **Prefer Street:** `street → district → city → subregion`.
+  - **Prefer City:** `city → district → subregion`.
+  The template objects store both a display name and the ordered field list. Source: lines 1185254–1185269; UI construction and `setSmartNamePriority` callback around lines 1184911–1184990.
+- In the recording data callback, a valid `location` event (both coordinates present and non-NaN) enters a name-resolution path. When its closure guards permit, it calls Expo `Location.reverseGeocodeAsync({latitude, longitude})`, obtains the list of result objects and checks the chosen priority-template fields. It skips null/missing values, values in an exclusion list, strings matching only digits, and empty strings; the first usable candidate is retained. Source: lines 1436080–1436216.
+- There is an earlier injected lookup helper before the reverse-geocode branch, apparently intended to reuse a location-associated value. The decompiled closure wiring does not identify that helper with enough certainty to claim exactly when cached-name suggestions win over reverse geocoding. The location/Smart Name guards also need runtime confirmation before assuming every GPS fix triggers a geocode request.
 - Cached-name lookup is disabled by default: `getCachedNamesEnabled` returns false when `cachedNames` is absent/null. Source: lines 573120–573148.
 - `getCachedNames` returns an empty list while caching is disabled, otherwise it returns `cachedNamesValues` (or an empty list if no values exist). Source: lines 573054–573082.
 - `addCachedNamesValue` appends one value and bounds the stored list to the newest 20: when the old list is already 20 or more, it first keeps the last 19, then appends the new value. Source: lines 573083–573119.
@@ -36,7 +43,7 @@ The rename submit path writes a cache entry only when its location object is ava
 
 **Parity implication:** keep the title, cached-name suggestion and storage path separate. Cache entries are names associated with coordinates, not alternate recording IDs. Preserve the 20-entry newest-first-insertion cap; the code appends new entries after retaining the last 19.
 
-**Still open:** the complete Smart Name geocoding/field-priority selection path and the UI behavior for selecting/deleting/reusing cached names need a dedicated component trace. The stored priority key and defaults are confirmed, but the priority choices alone do not prove the full fallback order.
+**Still open:** the UI behavior for selecting, deleting and reusing cached names, the exact closure/setting guards for automatic naming, and how the selected candidate is finally applied to the recording's display title need a focused component/runtime trace. The reverse-geocode field ordering and validation are visible in the HBC pseudo-source, but the closure wiring is not fully reconstructed.
 
 ## 3. Export filename selection
 
@@ -47,9 +54,13 @@ The rename submit path writes a cache entry only when its location object is ava
 - `AGGREGATION_OPTION` is composed from the resampling interval, numerical grouping, categorical grouping and upsampling values, with an optional `-abs` suffix. Source: `makePath`, lines 1059249–1059323.
 - Local date rendering is evaluated in the export path at export time, not frozen at recording time (also stated in the export-screen resource text at line 565327).
 
-The localized export strings label **Custom File Names** as a paid feature. That is a UI/paywall clue, not proof of the custom editor's data model or token-validation logic. Source: line 565327.
+The Export screen renders the 18 `namingOptions` as selectable token-sequence presets. The `RenderSection` tap handler checks aggregation presets against the currently selected format: if an option ID contains `AGGREGATION_OPTION` and the format is not `.csv`, it shows `exportScreen.incompatibleNamingPattern` instead of selecting the option (lines 1372139–1372303). On the non-entitled/null-subscription path it calls `subscriptionNag` with `exportScreen.customFileNames` and `exportScreen.customFileNamesMessage`; the localized copy says Custom File Names is only available to paying subscribers (resource string around line 565327). The traced ExportScreen presents preset rows and token labels; it does **not** show a free-form token editor or arbitrary sequence composer. Therefore the evidence supports a paid naming-pattern selection/upgrade path, not a separately implemented editor in this screen.
 
-**Still open:** trace the custom-name editor separately from the 18 preset picker entries, including how arbitrary sequences are validated, persisted and applied to every export format. Also preserve the existing discovered preset sequence mismatch: the preset ID containing `DEVICE_ID-PLATFORM` has a token sequence that omits `PLATFORM` (lines 1065660–1065667).
+The shared store helper `isPaidSubscriber` returns true only when the subscription is non-null and not the literal `"free"` (lines 573191–573214), while the option-row callback's immediate gate checks only whether its subscription value is non-null (1372247–1372286). Those tests are not identical: verify how the store normalizes a free-tier subscription before treating the callback as a complete paid-entitlement check.
+
+Also preserve the existing discovered preset sequence mismatch: the preset ID containing `DEVICE_ID-PLATFORM` has a token sequence that omits `PLATFORM` (lines 1065660–1065667).
+
+**Still open:** trace the cached-name suggestion picker and how Smart Name candidates are ultimately committed to the catalogue title; validate subscription states and the aggregation-format alert against runtime fixtures.
 
 ## 4. Network and Wi-Fi collection are separate streams
 
@@ -141,8 +152,8 @@ The bounded extractor is `analysis/trace_catalogue_network_unresolved.py`. Its g
 
 The outstanding highest-value source work is now:
 
-1. Trace the Smart Name geocoding/priority algorithm and the cached-name suggestion UI (the rename/cache write path is known, but picker selection/reuse behavior remains open).
-2. Trace the Custom File Names editor and validate all 18 preset sequences (including the ID/sequence mismatch) against actual export path generation.
+1. Trace cached-name suggestion selection/reuse and the final hand-off from the Smart Name candidate to the recording catalogue title; validate the reverse-geocode guards with fixtures.
+2. Validate all 18 naming presets against actual export paths, including the `DEVICE_ID-PLATFORM` ID/sequence mismatch and the subscription-state gate discrepancy.
 3. Check the apparent reversed duration-sort labels against runtime behavior; also test tag edge cases such as reserved names, max length, stale selections and mixed bulk states.
 4. Validate Wi-Fi scan success, rate-limit and permission-denied paths on runtime fixtures/physical Android versions; static Smali does not establish real-device behavior.
 5. Continue remaining sensor-specific filters and settings only where needed for the local recording parity scope.
