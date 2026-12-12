@@ -330,7 +330,31 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
                     val scale = intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
                     if (level >= 0 && scale > 0) {
-                        writers[key]?.write(listOf(level * 100.0 / scale))
+                        val status = intent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
+                        val state = when (status) {
+                            BatteryManager.BATTERY_STATUS_CHARGING -> "charging"
+                            BatteryManager.BATTERY_STATUS_FULL -> "full"
+                            BatteryManager.BATTERY_STATUS_DISCHARGING, BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "unplugged"
+                            else -> "unknown"
+                        }
+                        val health = when (intent?.getIntExtra(BatteryManager.EXTRA_HEALTH, -1)) {
+                            BatteryManager.BATTERY_HEALTH_GOOD -> "good"
+                            BatteryManager.BATTERY_HEALTH_OVERHEAT -> "overheat"
+                            BatteryManager.BATTERY_HEALTH_DEAD -> "dead"
+                            BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "overVoltage"
+                            BatteryManager.BATTERY_HEALTH_COLD -> "cold"
+                            BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> "failure"
+                            else -> "unknown"
+                        }
+                        val voltageMv = intent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) ?: 0
+                        val bm = getSystemService(BATTERY_SERVICE) as BatteryManager
+                        val currentUa = bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+                        val powerSave = (getSystemService(POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode
+                        writers[key]?.writeRow(listOf(
+                            (level.toDouble() / scale).toString(), state, powerSave.toString(),
+                            String.format(java.util.Locale.US, "%.3f", voltageMv / 1000.0),
+                            if (currentUa == Long.MIN_VALUE) "" else String.format(java.util.Locale.US, "%.3f", currentUa / 1_000_000.0),
+                            health))
                         row(key)
                     }
                 }

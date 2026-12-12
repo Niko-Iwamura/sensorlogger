@@ -63,12 +63,12 @@ object SensorCatalog {
 
                                           // Other
                                           placeholder("microphone", "Microphone", "Audio & Level · unavailable in this rebuild", GROUP_OTHER),
-                                          SensorDef("light", "Light", "Light.csv", listOf("illuminance"), Sensor.TYPE_LIGHT, group = GROUP_OTHER, subtitle = "Ambient Brightness"),
+                                          SensorDef("light", "Light", "Light.csv", listOf("lux"), Sensor.TYPE_LIGHT, group = GROUP_OTHER, subtitle = "Ambient Brightness"),
                                           SensorDef("pedometer", "Pedometer", "Pedometer.csv", listOf("steps"), Sensor.TYPE_STEP_COUNTER, group = GROUP_OTHER, subtitle = "Step Count"),
                                           placeholder("activity", "Activity", "Walk, Run, Drive · unavailable in this rebuild", GROUP_OTHER),
 
                                           // Device Properties
-                                          SensorDef(BATTERY, "Battery", "Battery.csv", listOf("battery_level"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Level"),
+                                          SensorDef(BATTERY, "Battery", "Battery.csv", listOf("batteryLevel", "batteryState", "lowPowerMode", "voltage", "chargingCurrent", "health"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Level"),
                                           SensorDef("battery_temp", "Battery Temp", "BatteryTemp.csv", listOf("temperature"), isPolled = true, group = GROUP_DEVICE, subtitle = "Battery Temperature"),
                                           SensorDef(BRIGHTNESS, "Brightness", "Brightness.csv", listOf("brightness"), isPolled = true, group = GROUP_DEVICE, subtitle = "Screen Brightness"),
                                           placeholder("network", "Network", "Type & Quality · preview only", GROUP_DEVICE),
