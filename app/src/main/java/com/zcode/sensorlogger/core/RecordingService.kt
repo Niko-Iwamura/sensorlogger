@@ -30,6 +30,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.zcode.sensorlogger.MainActivity
 import com.zcode.sensorlogger.R
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -183,7 +185,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         selected.sortBy { SensorCatalog.ALL.indexOf(it) }
         if (selected.isEmpty()) return false
-        rate = SelectionStore.rate(this)
         defs.clear()
         sampleRatesUs.clear()
         samplePeriodsNs.clear()
@@ -534,41 +535,74 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun writeMetadata(dir: File) {
-        val f = File(dir, "Metadata.csv")
         val sensorDefs = SensorCatalog.ALL.filter { it.key in writers.keys }
-        val durationS = (System.currentTimeMillis() - startedAt) / 1000
-        val lines = listOf(
-            "app name,Sensor Logger",
-            "appVersion,3.1",
-            "device name,${Build.MODEL}",
-            "device manufacturer,${Build.MANUFACTURER}",
-            "device system name,Android",
-            "device system version,${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})",
-            "platform,android",
-            "platform version,${Build.VERSION.RELEASE}",
-            "recording time,${RecordingWriter.iso(startedAt)}",
-            "recording epoch time,$startedAt",
-            "recording timezone,${TimeZone.getDefault().id}",
-            "standardisation,false",
-            "recording started at,${RecordingWriter.iso(startedAt)}",
-            "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
-            "recording duration (s),$durationS",
-            "sensor count,${sensorDefs.size}",
-            "sampling rate preset,${if (SelectionStore.hasGlobalRate(this)) ratePresetName() else "default"}",
-            "sampling rate overrides," + sensorDefs.joinToString("|") {
-                    "${it.key}=" + if (it.isPolled) "1000ms" else ratePresetName(sampleRatesUs[it.key] ?: SelectionStore.rate(this, it.key))
-                },
-            "sensors,${sensorDefs.joinToString(" ") { it.title }}",
-        )
-        f.writeText(lines.joinToString("\n") + "\n")
+        val appVersion = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "3.1"
+        } catch (_: Exception) {
+            "3.1"
+        }
+        val deviceId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID).orEmpty()
+        val header = listOf(
+            "version", "device name", "recording epoch time", "recording time",
+            "recording timezone", "platform", "appVersion", "device id",
+            "sensors", "sampleRateMs", "standardisation", "platform version",
+        ).joinToString(",")
+        val row = listOf(
+            "3",
+            Build.MODEL.replace(',', '-'),
+            startedAt.toString(),
+            dir.name,
+            TimeZone.getDefault().id,
+            "android",
+            appVersion,
+            deviceId,
+            sensorDefs.joinToString("|") { it.title },
+            sensorDefs.joinToString("|") { sampleFrequencyMs(it) },
+            SelectionStore.flag(this, "standardise", false).toString(),
+            Build.VERSION.SDK_INT.toString(),
+        ).joinToString(",") { metadataCsvCell(it) }
+
+        // Match the original byte layout: header + one data row, no final newline.
+        File(dir, "Metadata.csv").writeText(header + "\n" + row, Charsets.UTF_8)
+
+        // Catalogue-only fields are kept separate from the original recording metadata.
+        val durationSeconds = (System.currentTimeMillis() - startedAt) / 1000
+        try {
+            val localFile = File(dir, ".sensorlogger-local.json")
+            val localInfo = try {
+                if (localFile.isFile) JSONObject(localFile.readText(Charsets.UTF_8)) else JSONObject()
+            } catch (_: Exception) {
+                JSONObject()
+            }
+            if (!localInfo.has("name")) localInfo.put("name", dir.name)
+            localInfo.put("durationSec", durationSeconds)
+            localInfo.put("sensorCount", sensorDefs.size)
+            if (!localInfo.has("tags")) localInfo.put("tags", JSONArray())
+            localFile.writeText(localInfo.toString(), Charsets.UTF_8)
+        } catch (error: Exception) {
+            android.util.Log.w("RecordingService", "Could not update local recording index", error)
+        }
     }
 
-    private fun ratePresetName(value: Int = rate): String = when (value) {
-        SensorCatalog.RATE_UI -> "ui"
-        SensorCatalog.RATE_GAME -> "game"
-        SensorCatalog.RATE_FASTEST -> "fastest"
-        SensorCatalog.RATE_100HZ -> "100hz"
-        else -> "normal"
+    private fun sampleFrequencyMs(def: SensorDef): String {
+        val periodUs = when {
+            def.isPolled -> 1_000_000L
+            def.isRoot -> 2_000_000L
+            def.key == "network" -> 2_000_000L
+            def.key == "wifi" -> 40_000_000L
+            else -> SelectionStore.periodUs(sampleRatesUs[def.key] ?: SelectionStore.rate(this, def.key))
+        }
+        val milliseconds = periodUs / 1000.0
+        return if (milliseconds == milliseconds.toLong().toDouble()) {
+            milliseconds.toLong().toString()
+        } else {
+            String.format(Locale.US, "%.3f", milliseconds).trimEnd('0').trimEnd('.')
+        }
+    }
+
+    private fun metadataCsvCell(value: String): String {
+        if (value.none { it == ',' || it == '"' || it == '\n' || it == '\r' }) return value
+        return "\"" + value.replace("\"", "\"\"") + "\""
     }
 
     private fun writeManifest(dir: File) {
