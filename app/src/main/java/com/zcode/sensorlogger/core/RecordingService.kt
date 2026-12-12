@@ -173,8 +173,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val selectedKeys = SelectionStore.selected(this)
         val available = SensorCatalog.available(this).toSet()
         val compassNeedsMagDriver = "compass" in selectedKeys && "magnetometer" !in selectedKeys
-        val selected = selectedKeys.mapNotNull { SensorCatalog.byKey(it) }
-            .filter { it in available }.toMutableList()
+        val selected = SensorCatalog.ALL.filter { it.key in selectedKeys && it in available }.toMutableList()
         // The original automatically adds a magnetometer driver when Compass is
         // selected by itself; the driver also produces Magnetometer.csv.
         if (compassNeedsMagDriver) {
@@ -182,6 +181,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 if (driver in available && selected.none { it.key == driver.key }) selected.add(driver)
             }
         }
+        selected.sortBy { SensorCatalog.ALL.indexOf(it) }
         if (selected.isEmpty()) return false
         rate = SelectionStore.rate(this)
         defs.clear()
@@ -535,6 +535,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private fun writeMetadata(dir: File) {
         val f = File(dir, "Metadata.csv")
+        val sensorDefs = SensorCatalog.ALL.filter { it.key in writers.keys }
         val durationS = (System.currentTimeMillis() - startedAt) / 1000
         val lines = listOf(
             "app name,Sensor Logger",
@@ -552,13 +553,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             "recording started at,${RecordingWriter.iso(startedAt)}",
             "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
             "recording duration (s),$durationS",
-            "sensor count,${writers.keys.count { it != ANNOTATION }}",
+            "sensor count,${sensorDefs.size}",
             "sampling rate preset,${if (SelectionStore.hasGlobalRate(this)) ratePresetName() else "default"}",
-            "sampling rate overrides," + SensorCatalog.available(this).filter { it.key in writers.keys }
-                .joinToString("|") {
-                    "${it.key}=" + if (it.isPolled) "1000ms" else ratePresetName(SelectionStore.rate(this, it.key))
+            "sampling rate overrides," + sensorDefs.joinToString("|") {
+                    "${it.key}=" + if (it.isPolled) "1000ms" else ratePresetName(sampleRatesUs[it.key] ?: SelectionStore.rate(this, it.key))
                 },
-            "sensors,${writers.keys.filter { it != ANNOTATION }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
+            "sensors,${sensorDefs.joinToString(" ") { it.title }}",
         )
         f.writeText(lines.joinToString("\n") + "\n")
     }
