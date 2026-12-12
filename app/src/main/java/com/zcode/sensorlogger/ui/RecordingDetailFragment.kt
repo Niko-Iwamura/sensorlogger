@@ -60,6 +60,7 @@ class RecordingDetailFragment : Fragment() {
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.action_rename -> confirmRename()
+                    R.id.action_tags -> manageTags()
                     R.id.action_delete -> confirmDelete()
                 }
                 true
@@ -115,6 +116,32 @@ class RecordingDetailFragment : Fragment() {
             val file = withContext(Dispatchers.IO) { maker(context.applicationContext, rec) }
             ExportUtils.share(context, file)
         }
+    }
+
+    private fun manageTags() {
+        val rec = recording ?: return
+        val input = EditText(requireContext()).apply {
+            setText(rec.tags.sorted().joinToString(", "))
+            hint = getString(R.string.tags_comma_separated)
+            inputType = InputType.TYPE_CLASS_TEXT
+            setSingleLine()
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.recording_tags)
+            .setMessage(R.string.recording_tags_hint)
+            .setView(input)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val tags = input.text.toString().split(',')
+                if (RecordingsRepository.setTags(rec, tags)) {
+                    recording = RecordingsRepository.load(rec.dir)
+                    Toast.makeText(context, R.string.tags_saved, Toast.LENGTH_SHORT).show()
+                    recording?.let(::reload)
+                } else {
+                    Toast.makeText(context, R.string.tags_save_failed, Toast.LENGTH_LONG).show()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun confirmRename() {
