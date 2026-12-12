@@ -71,10 +71,10 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 - [ ] **Network.csv:** implement the normal connectivity-state source through Android connectivity APIs, with exact field order: type,isConnected,isInternetReachable,isWifiEnabled,isConnectionExpensive,ssid,bssid,strength,ipAddress,frequency,cellularGeneration,carrier.
 - [ ] Network default period is 2000 ms; perform an initial state fetch and monitor connectivity changes. Unknown/unavailable values must remain null/empty, not be synthesized.
-- [ ] **WiFi.csv:** implement native WiFi scan results, exact field order: level,capabilities,frequency,BSSID,SSID.
-- [ ] WiFi default period is 40000 ms; enforce/handle Android's approximately 31-second minimum scan interval and permission/scan-throttle failures.
+- [ ] **WiFi.csv:** implement native WiFi scan results, exact field order: level,capabilities,frequency,BSSID,SSID. Modern Android startScan/getScanResults require fine-location permission and enabled location services; NEARBY_WIFI_DEVICES does not replace fine location for these APIs.
+- [ ] WiFi default period is 40000 ms; handle the original ~31-second request floor, but also report Android scan throttling. On Android 9+ foreground apps get up to four scans/two minutes; background apps share one scan/30 minutes, so the original 40-second period is not a background guarantee.
 - [ ] Implement Bluetooth peripheral discovery and per-peripheral recording; Bluetooth default period 1000 ms.
-- [ ] Implement Bluetooth scan duration (2 / 4 / 10 / 15 seconds), RSSI threshold (No Limit / > -70 / > -60 dBm), Decode Values and custom Sensor-BLE decoders.
+- [ ] Implement Bluetooth scan duration (2 / 4 / 10 / 15 seconds), RSSI threshold (No Limit / > -70 / > -60 dBm), Decode Values and custom Sensor-BLE decoders. Do not set neverForLocation casually: Android warns it can filter some BLE beacons.
 - [ ] Add manifest/runtime permissions missing from the rebuild: ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, Bluetooth scan/connect and legacy Bluetooth declarations; handle fine-location/location-services requirements for WiFi scans, Android 13+ nearby-WiFi permission as applicable, and target-SDK version gates. Ordinary sources must not require root.
 - [ ] Keep CellularRadio.csv / WifiRadio.csv / BluetoothRadio.csv / Thermal.csv root-shell diagnostics separate from ordinary Network.csv / WiFi.csv / Bluetooth beacon streams.
 - [ ] Validate output rows and timing against original 1.71 Network/WiFi/Bluetooth fixtures, including unavailable permissions and disabled radios.
