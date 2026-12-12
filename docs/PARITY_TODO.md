@@ -94,6 +94,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [x] ZIP export copies source recording files unchanged and excludes rebuild-private catalogue sidecar/manifest.
 - [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils.
 - [ ] Add Combined CSV (.csv) export; this is the only format that resamples/aggregates.
+- [ ] Replace the current SpreadsheetML XML .xls helper with a genuine .xlsx workbook export; the current helper is not the original workbook format.
 - [ ] Combined CSV interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s.
 - [ ] Numeric aggregator: avg / median / min / max; default avg.
 - [ ] Absolute-before-numeric-downsampling: no by default.
@@ -117,6 +118,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Add fixtures for Network.csv, WiFi.csv and Bluetooth output, permission denial and Android scan throttling.
 - [ ] Add export fixtures for ZIP/JSON/Combined CSV/XLSX/KML/SQLite, filename patterns, aggregation bins and local SAF save.
 - [ ] Test imported original recordings and rebuild-created recordings in the same catalogue.
+- [ ] Verify Excel output is a valid .xlsx workbook, not SpreadsheetML XML renamed as .xls.
 - [ ] Run clean JVM tests and Android assemble; verify on a physical Android device with WiFi, cellular and Bluetooth, plus permission-denied and radio-disabled states.
 - [ ] Publish APK and test reports from GitHub Actions.
 
