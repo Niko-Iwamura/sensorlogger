@@ -11,19 +11,23 @@ FUNCTIONS = [
     "updateRecording", "updateRecordingName", "addRecording",
     "removeRecordings", "getRecording",
     "getCachedNames", "addCachedNamesValue", "getCachedNamesEnabled",
-    "setCachedNamesEnabled", "getSmartNameEnabled", "setSmartNameEnabled",
+    "setCachedNamesEnabled", "getEnableSmartName", "setEnableSmartName",
     "getSmartNamePriority", "setSmartNamePriority",
-    "setFileFormat", "setFileName", "prepareExport",
+    "getFileName", "setFileFormat", "setFileName", "getFormatOptions",
+    "makePath", "prepareExport",
     "getNetworkUpdates", "getWifiUpdates", "getNetworkData", "getWifiData",
-    "getWiFiData", "getNetworkState", "getUpdates",
+    "getWiFiData", "getNetworkState", "getUpdates", "useNetInfo",
+    "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
 ]
 ANCHORS = [
-    "enableSmartName", "smartNamePriority", "cachedNames",
-    "Custom File Names", "DATETIME_UTC_FORMATTED", "AGGREGATION_OPTION",
+    "enableSmartName", "getEnableSmartName", "setEnableSmartName",
+    "smartNamePriority", "cachedNames", "cachedNamesValues",
+    "addCachedNamesValue", "Custom File Names",
+    "DATETIME_LOCAL_FORMATTED", "DATETIME_UTC_FORMATTED", "AGGREGATION_OPTION",
     "isInternetReachable", "shouldFetchWiFiSSID", "cellularGeneration",
-    "Network.csv", "WiFi.csv", "getScanResults", "startScan",
-    "BSSID", "SSID", "capabilities",
+    "Network.csv", "WiFi.csv", "reScanAndLoadWifiList",
+    "getScanResults", "startScan", "BSSID", "SSID", "capabilities",
 ]
 
 def clip(lines, line_no, before, after):
