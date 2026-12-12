@@ -215,9 +215,20 @@ Network.csv is the current active connection. WiFi.csv is the list of nearby sca
 
 Bluetooth beacons are not Network.csv or WiFi.csv. The original has a Bluetooth peripheral model, a shared Bluetooth sampling speed (default 1000 ms), scan duration, RSSI threshold, and optional decoded payload expansion. Individual enabled peripherals can produce their own event streams. A root dumpsys snapshot is not a substitute for beacon scanning and decoded payloads.
 
-### Android constraints
+### Android constraints and permission gap
 
-The original manifest includes network and WiFi state/change permissions, location permissions, Bluetooth scan/connect permissions and foreground-service support. SSID/BSSID and scan access are restricted by Android version and permission/privacy rules. The rebuild needs explicit permission-denied and unavailable states. Ordinary Network/WiFi recording must not depend on su/root.
+The original 1.71 manifest declares INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_NETWORK_STATE, CHANGE_WIFI_STATE, CHANGE_WIFI_MULTICAST_STATE, ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION, BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN and BLUETOOTH_CONNECT (alongside recording/foreground-service permissions).
+
+The current rebuild manifest does not declare the network-state, WiFi-state/change, or Bluetooth permissions. It already declares coarse/fine location, but not background location. This is a package-level gap as well as a missing acquisition implementation.
+
+For a modern target SDK, permissions must be version-gated and requested at runtime where required:
+- Android's WiFi guidance says getScanResults() and startScan() require ACCESS_FINE_LOCATION (plus ACCESS_WIFI_STATE or CHANGE_WIFI_STATE as applicable) and location services enabled; on Android 13+, NEARBY_WIFI_DEVICES is also relevant to WiFi-management APIs, but does not replace fine-location permission for those scan methods. See [WiFi permissions](https://developer.android.com/develop/connectivity/wifi/wifi-permissions) and [WiFi scanning](https://developer.android.com/develop/connectivity/wifi/wifi-scan).
+- WiFi scanning is throttled: Android 9+ foreground apps are limited to four scans in two minutes; background apps are subject to a much stricter shared limit. The original ~31-second minimum fits just under four scans per two-minute window, but background recording may still be throttled. See [WiFi scanning restrictions](https://developer.android.com/develop/connectivity/wifi/wifi-scan).
+- Android 12+ Bluetooth discovery uses runtime BLUETOOTH_SCAN; talking to already-paired peripherals uses BLUETOOTH_CONNECT. Legacy BLUETOOTH / BLUETOOTH_ADMIN declarations should be limited to API 30 and below. See [Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions).
+
+The original NetInfo defaults include a Google 204 HEAD reachability fallback and useNativeReachability=true; getNetworkUpdates additionally configures shouldFetchWiFiSSID=true. For this local rebuild, prefer Android's system NetworkCapabilities with NET_CAPABILITY_INTERNET / NET_CAPABILITY_VALIDATED for reachability, rather than adding an app-specific external probe. Android documents VALIDATED as the system's last-known successful public-internet validation: [NetworkCapabilities](https://developer.android.com/reference/android/net/NetworkCapabilities).
+
+SSID/BSSID and scan access remain permission/privacy-sensitive. The rebuild needs explicit permission-denied, location-services-off, scan-throttled and radio-disabled states. Ordinary Network/WiFi recording must not depend on su/root.
 
 ## 5. Recording-time filters and Sensor Zoo
 
