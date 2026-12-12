@@ -122,7 +122,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Keep KML input to canonical Location.csv for original parity; DEX FileFilter is case-sensitive endsWith("Location.csv"), so LocationGps.csv and LocationNetwork.csv are not included.
 - [ ] SQLite parity: per-stream tables plus StudyMetadata(title, description, asked, optional, value) and Tags(tag); original excludes Metadata.csv, Tags.csv and manifest.csv from dynamic tables, but includes Annotation.csv. Decide explicitly whether to add a Metadata table as a documented improvement.
 - [ ] JSON/SQLite/XLSX/Combined CSV use comma splitting in the original; use quote-aware parsing in rebuild and test commas/quotes in annotation and decoded text.
-- [ ] Preserve export staging: write to .tmp, preflight estimated free space ×1.5, move only completed output into final name, clean temporary output on failure. Tags.csv is written separately after export and filters studyName:* plus To Upload/Uploaded/Story/Stream/Result.
+- [ ] Preserve export staging and scheduling: one shared FIFO queue with a single worker awaits each export task before starting the next; write to .tmp, preflight estimated free space ×1.5, move only completed output into final name, clean temporary output on failure. Tags.csv is written separately after export and filters studyName:* plus To Upload/Uploaded/Story/Stream/Result.
 - [ ] Validate exports by reopening them; test large recordings, segment folders, duplicate names, caching and Clear Export Cache.
 
 ## P0 — Tests and release gates
