@@ -73,7 +73,26 @@ The generic `getUpdates` dispatcher raises a requested Wi-Fi period to at least 
 
 **Important naming trap:** the nearby JavaScript `startScan` function at line 651861 is the Bluetooth LE scanner; its error message explicitly says `[startScan] ble error thrown` (line 651903). It is not the Wi-Fi scanner. The Wi-Fi call is `reScanAndLoadWifiList()`.
 
-**Native follow-up:** the APK inspection workflow has been extended to extract Smali references to Wi-Fi and connectivity APIs into `native-network-smali-trace.txt`. Until that job completes and the output is checked, the native helper's exact Android API calls, permission handling, scan-result mapping and failure behavior remain unconfirmed.
+### Native Android Wi-Fi implementation (DEX/Smali confirmed)
+
+The generated evidence is `analysis/original-apk-1.71/native-network-smali-trace.txt`:
+
+- `com/reactlibrary/rnwifi/RNWifiModule.assertLocationPermissionGranted` checks `android.permission.ACCESS_FINE_LOCATION`. If granted, it reads `Settings.Secure.location_mode`; a zero value rejects with `locationServicesOff` / `Location service is turned off`. Missing permission rejects with `locationPermissionMissing` / `Location permission (ACCESS_FINE_LOCATION) is not granted`. It only checks; this method does not request the permission. Smali lines 125–217.
+- `reScanAndLoadWifiList(Promise)` invokes that guard, then calls `WifiManager.startScan()`. If it returns true, the module constructs the callback receiver with switch discriminator 2 and registers it for `android.net.wifi.SCAN_RESULTS`. Smali lines 8655–8770; the receiver switch table maps discriminator 2 to the result-handling branch (receiver lines 940–945).
+- On the matching broadcast branch, the receiver unregisters itself, calls `WifiManager.getScanResults()`, converts the list, and resolves the Promise. If conversion throws, it rejects with code `exception` and the exception message. Smali lines 344–415.
+- If `startScan()` returns false, it logs `Wifi scan rejected` and **resolves a string**, not an empty array and not a rejected Promise: `Starting Android 9, it's only allowed to scan 4 times per 2 minuts in a foreground app.` Smali lines 8677–8791. Treat this as the plugin's own explanatory message; it is not an independent statement of current Android platform policy.
+- The converter maps each Android `ScanResult` to a bridge object containing `SSID`, `BSSID`, `capabilities`, `frequency`, `level` and `timestamp`. Empty SSID becomes `(hidden SSID)`. Frequency and level are integers; timestamp is copied from `ScanResult.timestamp` as a double without a conversion in this method. Smali lines 2154–2328.
+- The separate `loadWifiList(Promise)` method does not start a new scan; it checks the same permission gate, reads the currently available `getScanResults()`, converts them and resolves. Smali lines 8495–8565.
+- The bridge's current-connection getters use `WifiManager.getConnectionInfo()`: BSSID (uppercased), signal RSSI, frequency and IP address are returned separately from the nearby-access-point scan list. Smali lines 8082–8350.
+- The decoded manifest declares `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE` and `CHANGE_NETWORK_STATE`; it does not declare `NEARBY_WIFI_DEVICES`. This is a manifest observation for this particular APK, not a recommendation to copy permissions blindly into a new target SDK.
+- NetInfo is a separate active-network path. Its Android module calls `ConnectivityManager.getActiveNetwork()`, then `registerDefaultNetworkCallback()`, catching `SecurityException`. Smali lines 229–277 in `NetInfoModule.smali`. This supports the HBC finding that Network and Wi-Fi are distinct collection paths.
+
+A sequencing detail worth preserving during parity checks: this native bridge calls `startScan()` before registering the scan-results receiver (the receiver is registered only when `startScan()` returns true). Static code establishes that order; whether it can cause a missed broadcast on a particular device/timing should be tested rather than assumed.
+
+The JavaScript 31,000 ms minimum and the native plugin's “four scans per two minutes” message are separate observations. The first is a confirmed HBC guard; the second is the plugin's failure message. Their similarity is consistent with a rate-limit safeguard but does not prove that the JavaScript clamp was derived from the Android message.
+
+**Important naming trap:** the nearby JavaScript `startScan` function at line 651861 is the Bluetooth LE scanner; its error message explicitly says `[startScan] ble error thrown` (line 651903). It is not the Wi-Fi scanner. The Wi-Fi path calls `reScanAndLoadWifiList()`, which reaches Android `WifiManager.startScan()`.
+
 
 ## 5. Sensor setting accessors
 
@@ -85,9 +104,10 @@ The bounded extractor is `analysis/trace_catalogue_network_unresolved.py`. Its g
 
 The outstanding highest-value source work is now:
 
-1. Finish native Wi-Fi helper Smali trace and map scan results to the emitted WiFi stream schema, including permission/error paths and Android-version conditions.
-2. Trace the Smart Name geocoding/priority algorithm, cached-name suggestion UI, and the complete rename/tag interaction path.
-3. Trace the Custom File Names editor and validate all 18 preset sequences (including the ID/sequence mismatch) against actual export path generation.
-4. Continue remaining sensor-specific filters and settings only where needed for the local recording parity scope.
+1. Trace the Smart Name geocoding/priority algorithm, cached-name suggestion UI, and the complete rename/tag interaction path.
+2. Trace the Custom File Names editor and validate all 18 preset sequences (including the ID/sequence mismatch) against actual export path generation.
+3. Trace the Recordings screen tag-filter interaction and verify whether tag selection, search and sorting have additional persistence semantics.
+4. Validate Wi-Fi scan success, rate-limit and permission-denied paths on runtime fixtures/physical Android versions; static Smali does not establish real-device behavior.
+5. Continue remaining sensor-specific filters and settings only where needed for the local recording parity scope.
 
 This report is static source analysis. It does not claim that scans work on a physical device or that export/capture behavior has been validated by runtime fixtures.
