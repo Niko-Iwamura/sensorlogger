@@ -196,7 +196,13 @@ These indices are approximate navigation aids; always verify the surrounding ins
   per-sensor sampleFrequencyMs joined by "|", standardisation, Platform.Version).
 - Sensor file names: Accelerometer, AccelerometerUncalibrated, Gyroscope, Gravity, Orientation, Magnetometer,
   TotalAcceleration, LocationGps, LocationNetwork, GameOrientation, GeomagneticOrientation, BluetoothMetadata.
-- Inertial sensors default to sampleFrequencyMs 0 (maximum rate). The rebuild defaults to ~5 Hz.
+- Correction (docs/deep-dive-2026-12-11.md section 11b): inertial sensors have no stored period
+  (native default, recommended 100 Hz); Barometer, Location, Light and Activity default to 0 (max);
+  Battery, Battery Temp, Brightness and Bluetooth 1000 ms; Network 2000; WiFi 40000. The rebuild
+  defaults to ~5 Hz for sensors.
+- File names: the rebuild's names already match for Accelerometer, Gyroscope, Gravity, Orientation,
+  Magnetometer, Battery and Tags. LocationGps/LocationNetwork are extra streams that "Additional Location"
+  adds, so Location.csv does not need renaming.
 - No JS writer found for SQLite or Annotation.csv; they are probably produced natively. The SQLite
   layout (tables per sensor, metadata and tags) is only described in the UI text.
 - Export UI text: local times are decided at export time, exports are cached, naming patterns that
