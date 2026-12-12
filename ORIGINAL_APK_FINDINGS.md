@@ -276,3 +276,20 @@ The detailed continuation is [analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md](
 - Native Wi-Fi scan implementation is now verified in `analysis/original-apk-1.71/native-network-smali-trace.txt`: `RNWifiModule` checks `ACCESS_FINE_LOCATION` and system `location_mode`, calls `WifiManager.startScan()`, registers for `android.net.wifi.SCAN_RESULTS` on successful start, then maps the results to `SSID`, `BSSID`, `capabilities`, `frequency`, `level` and `timestamp`. Empty SSID becomes `(hidden SSID)`. The plugin's startScan-false path resolves a rate-limit explanation string; the native callback rejects only on an exception while reading/converting results (Smali RNWifiModule lines 125–217, 8655–8798; receiver 344–415; converter 2154–2328). The native permission helper checks rather than requests the location permission. The decoded manifest has fine/coarse/background location and Wi-Fi/network state/change permissions, but no `NEARBY_WIFI_DEVICES` declaration.
 
 Static source does not establish physical-device scan interoperability, Android-version permission behavior, or runtime export parity. Those remain runtime/fixture checks.
+
+
+## 12. Continued source trace: Recording list filters and tag management
+
+The full analysis is [analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md](analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md); generated source windows are [analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md](analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md).
+
+- The actual local list is `RecordingsScreen` (HBC 1155426 onward). A separate component named `Recordings` around 1359049 belongs to a cloud-upload flow and should not be mistaken for this local catalogue.
+- Available tag chips are computed from the tags attached to recording records. The selected tag filter uses `every()`: a recording must contain **all** selected tags (AND semantics), not just any one. No selected tags means no tag restriction (1155611–1155713).
+- Tag chips toggle selected-tag membership. Show All clears the selected-tag list (SortByView 1157987–1158124). The empty-list UI distinguishes no recordings from no matches for the selected tags; the count text receives filtered and total counts (1155902–1155924, 1156236–1156243).
+- Six sort labels are exposed: newest, oldest, longest duration, shortest duration, name A–Z and name Z–A. The date and name comparators match their labels. The reconstructed HBC's duration branches appear reversed: “Longest” uses ascending duration while “Shortest” uses descending duration (1155714–1155899). Runtime verification is required before deciding whether this is an original-app defect or a decompilation/control-flow artifact.
+- Multi-select deletion warns about unbacked-up selected recordings when backup is enabled, then deletes by recording path. The Tags action navigates with selected paths; Export navigates with selected recording objects (1155980–1156209).
+- TagsScreen takes one path or a list of paths; multiple paths activate bulk mode. Tag state is derived as full/partial/none depending on how many selected recordings contain a tag (1158811–1159020).
+- Adding a tag trims it, ignores empty input, enforces `MAX_TAG_LENGTH`, rejects reserved names via `checkReserved`, and appends it to each selected record only when absent (1159143–1159260).
+- In bulk mode, tapping a partial or absent tag adds it to all selected recordings; tapping a full tag removes it from all selected recordings (1159413–1159515). In single-record mode, removal is confirmed with Keep Tag / Delete Tag actions (1159291–1159412).
+- There is no global tag registry shown in this flow: tag names and counts are derived from the tags arrays stored on individual recording records.
+
+These findings are static HBC pseudo-source observations. The duration-sort discrepancy, tag edge cases and backup-warning interaction should be validated against original-app runtime fixtures before claiming byte-for-byte behavioral parity.
