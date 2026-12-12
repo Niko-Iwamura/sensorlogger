@@ -207,3 +207,16 @@ These indices are approximate navigation aids; always verify the surrounding ins
   layout (tables per sensor, metadata and tags) is only described in the UI text.
 - Export UI text: local times are decided at export time, exports are cached, naming patterns that
   include aggregation are reset for non-aggregating formats.
+
+## Addendum 2: observed CSV layouts and recording folder (original 1.71, DRA-LX5, 2026-12-12)
+- Recordings live in the app's private `files/<UTC start>/` (no segment folders unless Checkpoint is on).
+  Every recording has Metadata.csv and Annotation.csv (empty if unused) plus one CSV per sensor.
+- All sensor CSVs begin: `time` (epoch ns), `seconds_elapsed`.
+- Light.csv: lux
+- Battery.csv: batteryLevel (0-1 fraction), batteryState, lowPowerMode, voltage, chargingCurrent, health
+- BatteryTemp.csv: temperature
+- Network.csv: type,isConnected,isInternetReachable,isWifiEnabled,isConnectionExpensive,ssid,bssid,strength,ipAddress,frequency,cellularGeneration,carrier
+- WiFi.csv: level,capabilities,frequency,BSSID,SSID (one row per scan result, same time for a scan)
+- Recordings sort options: Newest, Oldest, Longest Duration, Shortest Duration, Name (A-Z), Name (Z-A).
+- Checkpoint: presets 1/3/12/24 h; segment folder title `NNN - <date or name>` (see docs/deep-dive-2026-12-11.md).
+- Rebuild differences: Battery is one column in percent, Light column is `illuminance`, Network and WiFi are not recorded.
