@@ -488,7 +488,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 .joinToString("|") {
                     "${it.key}=" + if (it.isPolled) "1000ms" else ratePresetName(SelectionStore.rate(this, it.key))
                 },
-            "sensors,${writers.keys.filter { it != TAGS }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
+            "sensors,${writers.keys.filter { it != ANNOTATION }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
         )
         f.writeText(lines.joinToString("\n") + "\n")
     }
