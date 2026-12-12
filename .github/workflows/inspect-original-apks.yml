@@ -10,7 +10,7 @@ on:
       - '.github/workflows/inspect-original-apks.yml'
 
 concurrency:
-  group: original-apk-analysis-${{ github.ref }}
+  group: original-apk-deep-inspection-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
