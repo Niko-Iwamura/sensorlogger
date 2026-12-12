@@ -64,7 +64,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         const val ACTION_STOP = "com.zcode.sensorlogger.STOP"
         const val ACTION_ANNOTATE = "com.zcode.sensorlogger.ANNOTATE"
         const val EXTRA_TAG = "tag"
-        private const val TAGS = "tags"
+        private const val ANNOTATION = "annotation"
         private const val CHANNEL_ID = "recording"
         private const val NOTIF_ID = 1
     }
@@ -80,7 +80,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var pollDefKeys = listOf<String>()        // battery, brightness
     private var rootDefKeys = listOf<String>()        // su-sampled channels
     private var rootChecked = false                    // su grant checked once per recording
-    private var tagsWriter: RecordingWriter? = null
+    private var annotationWriter: RecordingWriter? = null
     private var startedAt = 0L
     private var startedElapsedNs = 0L
     private var epochOffsetNs = 0L
@@ -200,9 +200,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 def.isPolled -> pollDefKeys = pollDefKeys + def.key
             }
         }
-        // Tags.csv is part of every original recording folder.
-        writers[TAGS] = RecordingWriter.create(dir!!, "Tags.csv", listOf("tag"), startedElapsedNs, epochOffsetNs)
-            .also { tagsWriter = it }
+        // Annotation.csv is present in every original recording, even when empty.
+        // It is a timestamped event stream, separate from recording-level tags.
+        writers[ANNOTATION] = RecordingWriter.create(
+            dir!!, "Annotation.csv", listOf("text", "millisecond_press_duration"),
+            startedElapsedNs, epochOffsetNs,
+        ).also { annotationWriter = it }
 
         // Hardware sensors.
         for ((key, def) in defs) {
@@ -248,11 +251,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         return true
     }
 
-    /** Timestamped annotation row in Tags.csv, like the original's pencil tool. */
+    /** Timestamped annotation event; recording-level tags live in the catalogue. */
     private fun annotate(tag: String?) {
-        val t = tag?.trim().orEmpty()
-        if (t.isEmpty()) return
-        tagsWriter?.writeRow(listOf(t.replace('\n', ' ').replace('\r', ' ')))
+        val text = tag?.trim().orEmpty()
+        if (text.isEmpty()) return
+        annotationWriter?.writeRow(listOf(text.replace('\n', ' ').replace('\r', ' '), "0"))
     }
 
     private fun startInForeground(wantsLocation: Boolean) {
@@ -448,7 +451,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         pollDefKeys = emptyList()
         rootDefKeys = emptyList()
         rootChecked = false
-        tagsWriter = null
+        annotationWriter = null
         RecordingState.running = false
         RecordingState.startedAt = 0L
         RecordingState.folderName = null
@@ -479,7 +482,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             "recording started at,${RecordingWriter.iso(startedAt)}",
             "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
             "recording duration (s),$durationS",
-            "sensor count,${writers.keys.count { it != TAGS }}",
+            "sensor count,${writers.keys.count { it != ANNOTATION }}",
             "sampling rate preset,${if (SelectionStore.hasGlobalRate(this)) ratePresetName() else "default"}",
             "sampling rate overrides," + SensorCatalog.available(this).filter { it.key in writers.keys }
                 .joinToString("|") {
