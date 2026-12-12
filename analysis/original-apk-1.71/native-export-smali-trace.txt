@@ -12977,3 +12977,56 @@ Matching lines: 67, 427, 3768, 6827
    8192: .end method
 ~~~
 
+## KML FileFilter class: smali/bm1.smali
+
+### smali/bm1.smali:10-56
+~~~smali
+     10: .method public final accept(Ljava/io/File;)Z
+     11:     .locals 1
+     12: 
+     13:     .line 1
+     14:     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+     15: 
+     16:     .line 2
+     17:     .line 3
+     18:     .line 4
+     19:     move-result-object p0
+     20: 
+     21:     .line 5
+     22:     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+     23: 
+     24:     .line 6
+     25:     .line 7
+     26:     .line 8
+     27:     const-string p1, "Location.csv"
+     28: 
+     29:     .line 9
+     30:     .line 10
+     31:     const/4 v0, 0x0
+     32: 
+     33:     .line 11
+     34:     invoke-static {p0, p1, v0}, Lxj8;->k(Ljava/lang/String;Ljava/lang/String;Z)Z
+     35: 
+     36:     .line 12
+     37:     .line 13
+     38:     .line 14
+     39:     move-result p0
+     40: 
+     41:     .line 15
+     42:     return p0
+     43:     .line 16
+     44:     .line 17
+     45:     .line 18
+     46:     .line 19
+     47:     .line 20
+     48:     .line 21
+     49:     .line 22
+     50:     .line 23
+     51:     .line 24
+     52:     .line 25
+     53:     .line 26
+     54:     .line 27
+     55:     .line 28
+     56: .end method
+~~~
+
