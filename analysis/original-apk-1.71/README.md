@@ -8,7 +8,7 @@ Their SHA-256 digests are recorded in `SHA256SUMS.txt`.
 |---|---|
 | `original-app-pseudo.js.gz` | Full reconstructed Hermes pseudo-source (not original JavaScript). |
 | `original-app.hasm.gz` | Full Hermes disassembly. |
-| `native-export-smali-trace.txt` | Targeted Android DEX/Smali excerpts for native export and recording bridge methods. |
+| `native-export-smali-trace.txt` | Targeted Android DEX/Smali excerpts for native export and recording bridge methods. |\n          | `native-network-smali-trace.txt` | Targeted Android DEX/Smali excerpts for native Wi-Fi and connectivity APIs. |
 | `recording-filter-index.txt` | Search index of recording/sensor/processing symbols. |
 | `index.android.bundle.strings.txt` | Strings extracted from the original HBC bundle. |
 | `hbc-file-parser.*`, `hermes-*` | Parser/decompiler output, logs, status codes and metadata. |
