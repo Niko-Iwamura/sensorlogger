@@ -90,7 +90,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [x] Location Cloaking: Precise, To 0.001°, To 0.1°, Drop; JavaScript rounding semantics are covered by JVM tests.
 - [x] System Compass transform: magnetic-vector bearing, no tilt compensation.
 - [ ] Bluetooth Decode Values: expand decoded payload fields when supported; parse failures must not stop recording.
-- [ ] RSSI threshold filtering: strict greater-than threshold, applied to scan results before writing.
+- [ ] RSSI threshold filtering: strict greater-than threshold when selecting discovered peripherals; already configured peripherals remain selectable below threshold. Do not blanket-drop their recorder rows.
 - [ ] Implement Standardise Units & Frames for supported external watch/headphone sources only; do not apply those conversions blindly to phone-native sensors.
 - [ ] Implement Orientation Set Zero: arm one-shot offset, capture the next Orientation sample, append zero-duration reset annotation, subtract Euler baseline and multiply by the conjugate baseline quaternion. Validate quaternion order and angle wrap.
 - [ ] Implement Sensor Zoo Orientation AHRS (Complementary, Madgwick, Mahony, EKF, VQF) with driver selection, output replacement semantics, parameter validation and numerical fixtures.
