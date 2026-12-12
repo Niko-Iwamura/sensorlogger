@@ -220,3 +220,20 @@ Bluetooth capture is not just a discovery list:
 The Bluetooth defaults are RSSI > -70 dBm, scan duration 4 s, Decode Values on and GATT Device Info Off (getters 572627, 572656, 573642 and 573671). The UI explains GATT lookup can briefly connect and interrupt some peripherals (resource 565222). The scan wrapper uses Sticky match mode, Balanced scan mode, AllMatches callback, all supported PHYs and non-legacy scanning (652361–652385).
 
 Static source evidence does not establish physical-device BLE interoperability, battery impact, permissions behavior or complete crash durability. Those remain fixture/device checks.
+
+
+## 10. Continued source trace: export implementation
+
+The detailed report is [analysis/CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md](analysis/CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md). The machine-readable source excerpts are in [analysis/original-apk-1.71/native-export-smali-trace.txt](analysis/original-apk-1.71/native-export-smali-trace.txt).
+
+The export screen formats do not share one writer. ZIP uses RNZipArchive; JSON, Combined CSV and KML enter the native Android export bridge; XLSX and SQLite are generated in JavaScript. The dispatcher writes a temporary output, checks estimated free space with a 1.5 multiplier, moves completed output to its final path, then writes a separate Tags.csv.
+
+Key findings:
+- JSON is one flat array of objects, one per CSV data row, with the source filename as sensor. Normal values stay strings; serviceUUIDs becomes an array and _decoded content is expanded into row properties when it parses. The parser splits literal commas, so quoted commas are unsafe.
+- SQLite creates StudyMetadata and Tags tables and one table per stream CSV; Metadata.csv, Tags.csv and manifest.csv are excluded from the dynamic table pass. Annotation.csv is included. Column types come from the first data row; mismatched row widths are skipped.
+- XLSX is a genuine SheetJS workbook with one worksheet per CSV, ordered by reverse lexical filename. It silently limits each sheet to 10,000 rows.
+- Combined CSV is native time-grid aggregation, not concatenation. It excludes Metadata.csv/Tags.csv/manifest.csv but includes Annotation.csv; its header starts with seconds_elapsed and flattens the data columns after each source's first two time columns. It uses left-closed/right-open BigDecimal bins. Absolute values are taken before aggregation. Numeric policies are min/max/avg/median; categorical policies are first/mode/last. Even-count median chooses the upper central value; mode ties use first encounter. forwardFill carries the previous value.
+- KML's native FileFilter uses case-sensitive endsWith("Location.csv"); GPS/network optional location files are not included. The route writer emits a KML 2.2 Route.
+- Export generation stages to .tmp and moves successful output into place, with a preflight disk-space estimate ×1.5. Tags.csv is separate from Annotation.csv and Metadata.csv.
+
+Static source does not establish every malformed-file corner case, XLSX duplicate-sheet handling, ZIP ordering or physical-storage atomicity. Those are fixture tests, not claims to infer from a function name.
