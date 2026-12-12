@@ -25,10 +25,10 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 
 ## P0 — Recording integrity and file-format parity
 
-- [ ] **[H] Write the original Metadata.csv schema.** One header row and one data row, schema version 3, exactly the twelve fields: version, device name, recording epoch time, recording time, recording timezone, platform, appVersion, device id, sensors, sampleRateMs, standardisation, platform version. Epoch is milliseconds; recording time is the same UTC YYYY-MM-DD_HH-mm-ss value used by the folder name. The current key/value metadata file is incompatible.
+- [x] **[H] Write the original Metadata.csv schema.** New recordings now use the version-3 two-row/twelve-field schema with UTC folder time and no trailing newline. Local catalogue data is kept separately in .sensorlogger-local.json. The reader retains compatibility with earlier key/value recordings.
 - [x] **[H] Use the original private recording layout.** New recordings now go directly under app-private files/<UTC YYYY-MM-DD_HH-mm-ss>/. The repository also scans the prior external-files/Recordings location so earlier rebuild data remains visible.
 - [x] **[H] Separate the annotation event stream.** RecordingService now creates Annotation.csv on every recording with time,seconds_elapsed,text,millisecond_press_duration; the current manual annotation action writes the event text and a zero press-duration value.
-- [ ] **[H] Implement recording-level tags independently.** Tags must be stored in the local catalogue, duplicate tags ignored, and tags must power the Recordings filter. Do not recreate Tags.csv as an annotation stream.
+- [x] **[H] Implement recording-level tags independently.** Recording-level tags are stored in the local sidecar, deduplicated and editable from recording Details; the Recordings tab can filter by tag. These are separate from Annotation.csv.
 - [x] **[H] Stop swallowing storage failures.** RecordingWriter retains the first write/flush/close IOException. RecordingService checks on its periodic flush, stops the session and attempts to write RECORDING_INCOMPLETE.txt; the original failure is also retained in RecordingState.outputError.
 - [ ] **[H/M] Implement checkpoint rotation.** 1 h / 3 h / 12 h / 24 h presets and Relative / Time of Day modes. Close active per-sensor streams and start NNN - <date or name>/ segment folders. Verify exact schedule boundaries against the original.
 - [ ] **[M] Implement incomplete-recording discovery and recovery.** Trace recoverMissingRecordings and checkpoint metadata before asserting crash-recovery guarantees. Recover only files whose structure/metadata validates; never silently mark partial data as complete.
@@ -46,7 +46,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 
 ## P1 — Processing and filters
 
-- [ ] **[H] Location cloaking.** Precise (off), coordinate rounding and Drop. Drop sets latitude/longitude null; rounded modes use round(coord × factor) / factor. Recheck UI-option → factor mapping before implementing.
+- [x] **[H] Location cloaking.** Precise (off), To 0.001°, To 0.1°, and Drop are selectable; transforms are applied before writing. Rounding matches JavaScript Math.round, including negative half-step behavior.
 - [x] **[H] System Compass bearing transform.** Compass now derives from TYPE_MAGNETIC_FIELD using the original x/y magnetic bearing formula and remains distinct from the optional tilt-compensated Sensor Zoo compass.
 - [ ] **[H/M] Standardise Units & Frames.** Implement native-equivalent conversions: watch accel/gravity in g → m/s² (×9.80665), watch pressure kPa → mbar (×10), and the documented quaternion convention. Do not infer this from the identity JS hook.
 - [ ] **[H] Sensor Zoo AHRS family.** Implement Complementary, Madgwick, Mahony, EKF and VQF with the recovered constructor defaults and shared math. Keep the 10-input update contract, quaternion normalization, magnetometer gate (10–200 µT), and 9.807 / 9.81 / 9.80665 constant distinctions where observed.
@@ -60,9 +60,9 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 
 ## P1 — Local catalogue and recording workflow
 
-- [ ] **[H] Recording-level tags.** Persist tag arrays independently from annotation events; ignore duplicates; add a tag filter to the Recordings screen.
+- [x] **[H] Recording-level tags.** Tag arrays are persisted independently, duplicate tags are ignored, tags are editable from Details and the Recordings list supports tag filtering.
 - [ ] **[H] Annotations.** Support presets, custom text, press duration, empty/bookmark rows, pending annotations if needed, and automatic orientation-reset annotation. Store rows in Annotation.csv.
-- [ ] **[H] Recording names.** Support rename without renaming the UTC folder; cache/smart-name history (20-value cap) and comma-to-dash normalization.
+- [x] **[H] Recording names (basic).** Rename writes the local sidecar without changing the UTC directory or original Metadata.csv; comma and newline characters are normalized. The original 20-value smart-name history is still outstanding.
 - [ ] **[H] Recording list.** Keep all six sort modes (newest, oldest, longest, shortest, name A–Z, name Z–A); include local tag filter, stable duration calculation and correct size across segment subfolders.
 - [ ] **[H/M] Sensor section order.** Persist user order locally and restore it in the Logger.
 - [ ] **[H/M] Device controls.** Implement Keep Awake (Off / On / On & Dim / On & Black), Proximity Lock, Start on Boot and preview-history length (50 / 100 / 200), subject to Android background/permission restrictions.
@@ -70,9 +70,9 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 ## P1 — Export and reopen
 
 - [ ] **[H] Add combined CSV export.** This is the original format that performs resampling/aggregation. It is currently missing from the rebuild.
-- [ ] **[H] Preserve source ZIP bytes.** ZIP export must contain the original recording files unchanged. Current export rewrites Metadata.csv and substitutes/derives fields, so it is not lossless.
+- [x] **[H] Preserve source ZIP bytes.** ZIP export now copies the original Metadata.csv and all recording files unchanged, excluding only rebuild-private .sensorlogger-local.json and the rebuild-generated Manifest.csv.
 - [ ] **[H] Save locally through SAF.** Replace the current ACTION_SEND chooser path with ACTION_CREATE_DOCUMENT / a local destination flow. External sharing integrations are outside scope.
-- [ ] **[H] Correct original Metadata.csv export.** No fabricated default sample periods; sensor names and periods must preserve the same order and correspond one-to-one.
+- [x] **[H] Correct original Metadata.csv export.** Version-3 metadata exports preserve the stored sensor names, sample periods, timezone and device fields directly; legacy key/value files use a separate compatibility path.
 - [ ] **[H/M] Reopen and verify exports.** Validate CSV / JSON / SQLite / XLSX / KML / ZIP contents against original recordings; test large recordings and nested checkpoint directories.
 - [ ] **[H] Fix KML source selection.** Handle the canonical location stream(s), not only the current single Location.csv assumption.
 
@@ -90,7 +90,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 
 ## P0 — Verification and release gates
 
-- [ ] Add JVM tests for CSV quoting, Metadata.csv exact bytes, UTC naming, timestamp conversion, sampling-period mapping, location cloaking, aggregation bins, route projection and sensor-filter math.
+- [ ] Add JVM tests for CSV quoting, Metadata.csv exact bytes, UTC naming, timestamp conversion, sampling-period mapping, aggregation bins, route projection and sensor-filter math. **Partial:** JUnit is configured and LocationCloaking has deterministic edge-case tests.
 - [ ] Add instrumentation tests for sensor permission denial, service start/stop, process death, checkpoint recovery and SAF document save.
 - [ ] Add fixture-based parity tests using original 1.71 recordings / exports. Record expected-vs-actual diffs; do not call a feature parity-complete based only on build success.
 - [ ] Verify on a physical Android device with sensors and on a restricted device/emulator where sensors / permissions are missing.
@@ -104,17 +104,17 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 | SensorEvent capture | Partial | Per-sensor hardware throttling and shared Compass/Magnetometer fan-out are implemented; custom-rate UI, other event families and fixture parity remain. |
 | Location | Gap | GPS and network providers merged into one stream. |
 | Polled device sensors | Partial | Battery, temperature and brightness; some mapping/unit details differ. |
-| Metadata.csv | Gap | Current key/value layout is not original version-3 two-row CSV. |
+| Metadata.csv | Partial | New recordings write v3 layout; repository/export readers understand v3 plus prior rebuild key/value files. No byte-fixture parity test yet. |
 | Annotation | Partial | Annotation.csv is created and used; manual UI annotations currently carry zero press duration. Pending/bookmark and automatic sources remain. |
-| Recording-level tags | Gap | No independent catalogue tag model or filter. |
-| Recording catalogue | Partial | Six sort modes, rename/delete, but no tag filtering and duration metadata is incomplete. |
+| Recording-level tags | Implemented | Sidecar storage, deduplication, editing and list filtering are wired. |
+| Recording catalogue | Partial | Six sort modes, sidecar-backed rename/tags, tag filter and recursive file sizes; original smart-name history and full duration recovery remain. |
 | Checkpoint / recovery | Gap | No rotation or validated crash recovery. |
 | Sensor Zoo / filters | Gap | No processing package present in the branch tree. |
 | Aggregation / combined CSV | Gap | No combined CSV aggregation export. |
-| Other export formats | Partial | ZIP/JSON/SQLite/SpreadsheetML/KML exist; ZIP rewrites metadata. |
+| Other export formats | Partial | ZIP preserves recording source files; JSON/SQLite/SpreadsheetML parse v3 metadata. Combined CSV and SAF destination saving remain absent. |
 | Local save | Gap | Export uses ACTION_SEND chooser rather than SAF destination. |
 | Settings | Gap | Most setting rows still display not-implemented dialogs. |
-| Tests | Gap | No test source tree was present in the branch tree at review time. |
+| Tests | Partial | JVM tests now cover coordinate cloaking; more core/parity fixtures and instrumentation tests remain. |
 
 ## Suggested execution order
 
