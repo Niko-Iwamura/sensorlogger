@@ -43,6 +43,7 @@ object RecordingState {
     @Volatile var folderName: String? = null
     @Volatile var startedAt = 0L
     @Volatile var rootDenied = false
+    @Volatile var outputError: String? = null
     val rows = ConcurrentHashMap<String, Long>()
 }
 
@@ -93,6 +94,18 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private val flusher = object : Runnable {
         override fun run() {
             writers.values.forEach { it.flush() }
+            val failed = writers.values.firstNotNullOfOrNull { it.ioFailure }
+            if (failed != null) {
+                android.util.Log.e("RecordingService", "Stopping recording after a CSV write failure", failed)
+                Toast.makeText(
+                    this@RecordingService,
+                    "Recording stopped: storage write failed (${failed.message ?: failed.javaClass.simpleName}).",
+                    Toast.LENGTH_LONG,
+                ).show()
+                stopRecording()
+                stopSelf()
+                return
+            }
             updateNotification()
             handler.postDelayed(this, 1000)
         }
@@ -187,6 +200,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.startedAt = startedAt
         RecordingState.folderName = stamp
         RecordingState.rootDenied = false
+        RecordingState.outputError = null
         RecordingState.rows.clear()
 
         // One writer per enabled source; root channels and polled values
@@ -441,9 +455,27 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val d = dir
         if (d != null) {
             writers.values.forEach { it.flush() }
-            writeMetadata(d)
-            writeManifest(d)
-            writers.values.forEach { it.close() }
+            var finalizationFailure: Exception? = null
+            try {
+                writeMetadata(d)
+                writeManifest(d)
+            } catch (error: Exception) {
+                finalizationFailure = error
+                android.util.Log.e("RecordingService", "Could not finalize recording metadata", error)
+            } finally {
+                writers.values.forEach { it.close() }
+            }
+            val writerFailure = writers.values.firstNotNullOfOrNull { it.ioFailure }
+            val failure = writerFailure ?: finalizationFailure
+            if (failure != null) {
+                val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
+                RecordingState.outputError = detail
+                try {
+                    File(d, "RECORDING_INCOMPLETE.txt").writeText(detail + "\\n")
+                } catch (markerError: Exception) {
+                    android.util.Log.e("RecordingService", "Could not write incomplete-recording marker", markerError)
+                }
+            }
         }
         writers.clear()
         defs.clear()
