@@ -102,13 +102,21 @@ The six sort choices are Newest, Oldest, Longest Duration, Shortest Duration, Na
 
 ### Smart Name and cached names
 
-Smart Name is enabled by default. Its stated purpose is to name recordings from location when Location is enabled. The stored priority defaults to default; the UI exposes priority choices described as Default / Street / City. The complete address-to-name resolution path is not yet traced, so exact behavior should be validated with original fixtures before claiming parity.
+Smart Name is enabled by default. Its stated purpose is to name recordings from location when Location is enabled. Priority defaults to default and the exact option order is:
 
-Cached Names is disabled by default. When enabled, the history retains at most 20 entries. The cached entry shape recovered from the recording path is {name, latitude, longitude}; it is not merely a string list. Commas in user-entered names are normalized because the original uses comma-delimited CSV structures. Smart Name and its priority are read when the recording engine is initialized and passed into the recording start path; the final resolver is not fully reconstructable from the JavaScript bundle, so the exact address/priority algorithm remains unverified.
+| UI choice | Stored value | Preferred location fields, in order |
+|---|---|---|
+| Default | default | name, street, postalCode, district, city, subregion |
+| Prefer Street | preferStreet | street, district, city, subregion |
+| Prefer City | preferCity | city, district, subregion |
+
+These are fallback-priority lists for available location/geocoding fields, not separate geocoding providers. The app passes Smart Name enabled state and selected priority into the recording-start/native path; exact native reverse-geocoding resolution is not reconstructed from Hermes JavaScript.
+
+Cached Names is disabled by default. When enabled, it offers previously used recording names for selection. New entries are stored as {name, latitude, longitude} when a location is available at the time of renaming; the cache retains at most 20 entries, dropping the oldest entries when full. It is not just a list of strings. Commas in user-entered names are normalized because the original uses comma-delimited CSV structures.
 
 These are two different mechanisms:
-- Smart Name generates the recording's display name from location.
-- Cached Names remembers previously used display names for selection/reuse.
+- Smart Name proposes a display name from the current location and the selected field-priority list.
+- Cached Names remembers manual names together with the location coordinates where they were used, so those names can be selected again.
 
 ### Export filename pattern
 
@@ -128,11 +136,11 @@ Default pattern:
 
     RECORDING_NAME-DATETIME_UTC_FORMATTED
 
-The 18 built-in token sequences recovered from the source are:
+The 18 built-in sequences recovered from the source are:
 
 1. RECORDING_NAME-DATETIME_LOCAL_FORMATTED
 2. RECORDING_NAME-DATETIME_UTC_FORMATTED
-3. RECORDING_NAME-DATETIME_UTC_FORMATTED-DEVICE_ID
+3. RECORDING_NAME-DATETIME_UTC_FORMATTED-DEVICE_ID (preset ID says ...-DEVICE_ID-PLATFORM, but its actual sequence omits PLATFORM)
 4. RECORDING_NAME-DATETIME_UTC_FORMATTED-PLATFORM
 5. RECORDING_NAME-DATETIME_UTC_EPOCH
 6. DATETIME_LOCAL_FORMATTED-RECORDING_NAME
@@ -148,6 +156,8 @@ The 18 built-in token sequences recovered from the source are:
 16. DATETIME_UTC_EPOCH
 17. DATETIME_UTC_FORMATTED-AGGREGATION_OPTION
 18. RECORDING_NAME-AGGREGATION_OPTION
+
+The source contains a small internal inconsistency: preset 3's human-readable ID includes both DEVICE_ID and PLATFORM, but its actual sequence array contains RECORDING_NAME, DATETIME_UTC_FORMATTED and DEVICE_ID only. The sequence array drives filename assembly, so PLATFORM is not included by that preset.
 
 AGGREGATION_OPTION is valid only for Combined CSV. It expands to the selected aggregation configuration (interval, numeric aggregator, categorical aggregator, upsampling, plus an optional abs suffix). When a non-aggregating export format is selected, a pattern containing this token is reset to the default. Local date tokens are evaluated at export time, not recording time.
 
@@ -165,7 +175,25 @@ The UI exposes per-sensor or per-group choices:
 - Max.
 - Up to N Hz.
 - Up to every N seconds or minutes.
-- Custom, entered as Frequency (Hz) or Period (ms), with per-sensor min/max validation.
+- Custom, entered as Frequency (Hz) or Period (ms), with per-group min/max validation.
+
+### Exact sampling controls recovered from SamplingFrequencyView
+
+| Group | Applies to | Minimum period | Maximum period | Quick choices (ms) | Displayed quick choices |
+|---|---|---:|---:|---|---|
+| Inertial/magnetic | Accelerometer, Gravity, Gyroscope, Orientation, Compass, Magnetometer | 2 ms | 1,800,000 ms (30 min) | 10, 50 | Max, 100 Hz, 20 Hz, Custom |
+| Barometer | Barometer | 50 ms | 1,800,000 ms | 1,000, 10,000 | Max, every 1 s, every 10 s, Custom |
+| Location | Location | 50 ms | 1,800,000 ms | 1,000, 10,000 | Max, every 1 s, every 10 s, Custom |
+| Camera | Camera | 500 ms | 1,800,000 ms | 1,000, 10,000 | Max, every 1 s, every 10 s, Custom |
+| Bluetooth | Bluetooth / bluetooth-* peripherals | 100 ms | 10,000 ms | 200, 1,000 | Max, 5 Hz, every 1 s, Custom |
+
+The quick-choice values are periods in milliseconds. The selector formats 0 as Max; periods below 1,000 ms as Hz; periods of 1,000–59,999 ms as seconds; and longer periods as minutes. Preset labels are rounded to whole values (for example 10 ms → 100 Hz, 50 ms → 20 Hz, 200 ms → 5 Hz); the currently selected value is shown to one decimal place.
+
+Custom input has two paths:
+- Frequency (Hz): minimum frequency = 1,000 / maximum period; maximum frequency = 1,000 / minimum period. The accepted range is inclusive. A valid frequency is converted to period as 1,000 / frequency ms.
+- Period (ms): the entered period is accepted when it is inclusively between the group's minimum and maximum period.
+
+The UI uses a numeric decimal keypad. The original shows short labels such as Max, Frequency, Period, Custom, and “Up to N Hz / Up to every N sec / Up to every N min”. Those concise labels carry the function; the rebuild does not need to reproduce the original long explanatory paragraphs.
 
 Confirmed default periods:
 
