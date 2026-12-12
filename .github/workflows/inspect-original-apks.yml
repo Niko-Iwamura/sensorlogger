@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - inspect-original-apks
+    paths:
+      - 'com.kelvin.sensorapp_1.71.xapk.7z.*'
+      - 'sensor-logger-apks.7z.*'
+      - '.github/workflows/inspect-original-apks.yml'
+
+concurrency:
+  group: original-apk-analysis-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -163,26 +171,26 @@ jobs:
             done
           } > "$OUT/SHA256SUMS.txt"
 
-          {
-            echo "# Evidence inventory"
-            echo
-            echo "This folder contains the full text-based outputs produced by the APK inspection workflow."
-            echo "The original base APK and raw Hermes bundle are not duplicated; they are embedded in the checked-in source archive."
-            echo "Their SHA-256 digests are recorded in `SHA256SUMS.txt`."
-            echo
-            echo "| File | Description |"
-            echo "|---|---|"
-            echo "| `original-app-pseudo.js.gz` | Full reconstructed Hermes pseudo-source (not original JavaScript). |"
-            echo "| `original-app.hasm.gz` | Full Hermes disassembly. |"
-            echo "| `recording-filter-index.txt` | Search index of recording/sensor/processing symbols. |"
-            echo "| `index.android.bundle.strings.txt` | Strings extracted from the original HBC bundle. |"
-            echo "| `hbc-file-parser.*`, `hermes-*` | Parser/decompiler output, logs, status codes and metadata. |"
-            echo "| `dump-*`, `xref-*` | Structured Hermes dumps and selected cross-reference outputs, when supported by installed tools. |"
-            echo "| `apktool-text/` | Decoded manifest and text resource XML only. |"
-            echo "| `*-archive-list.txt`, `apk-inventory.txt`, `base-apk-filelist.txt` | Source archive and APK inventories. |"
-            echo
-            echo "See `../README.md`, `../HERMES_FUNCTION_NOTES.md`, and the repository-root `ORIGINAL_APK_FINDINGS.md` for interpretation and confidence caveats."
-          } > "$OUT/README.md"
+          cat > "$OUT/README.md" <<'EOF'
+          # Evidence inventory
+
+          This folder contains the full text-based outputs produced by the APK inspection workflow.
+          The original base APK and raw Hermes bundle are not duplicated; they are embedded in the checked-in source archive.
+          Their SHA-256 digests are recorded in `SHA256SUMS.txt`.
+
+          | File | Description |
+          |---|---|
+          | `original-app-pseudo.js.gz` | Full reconstructed Hermes pseudo-source (not original JavaScript). |
+          | `original-app.hasm.gz` | Full Hermes disassembly. |
+          | `recording-filter-index.txt` | Search index of recording/sensor/processing symbols. |
+          | `index.android.bundle.strings.txt` | Strings extracted from the original HBC bundle. |
+          | `hbc-file-parser.*`, `hermes-*` | Parser/decompiler output, logs, status codes and metadata. |
+          | `dump-*`, `xref-*` | Structured Hermes dumps and selected cross-reference outputs, when supported by installed tools. |
+          | `apktool-text/` | Decoded manifest and text resource XML only. |
+          | `*-archive-list.txt`, `apk-inventory.txt`, `base-apk-filelist.txt` | Source archive and APK inventories. |
+
+          See `../README.md`, `../HERMES_FUNCTION_NOTES.md`, and the repository-root `ORIGINAL_APK_FINDINGS.md` for interpretation and confidence caveats.
+          EOF
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -190,6 +198,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Publish full original Sensor Logger APK analysis evidence"
           fi
+          git fetch origin inspect-original-apks
+          git rebase origin/inspect-original-apks
           git push origin HEAD:refs/heads/inspect-original-apks
 
           # Mirror the findings and evidence package onto main without copying the
@@ -205,4 +215,6 @@ jobs:
           if ! git -C /tmp/sensorlogger-main diff --cached --quiet; then
             git -C /tmp/sensorlogger-main commit -m "Publish full original Sensor Logger APK analysis evidence"
           fi
+          git -C /tmp/sensorlogger-main fetch origin main
+          git -C /tmp/sensorlogger-main rebase origin/main
           git -C /tmp/sensorlogger-main push origin HEAD:refs/heads/main
