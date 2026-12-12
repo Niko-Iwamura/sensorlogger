@@ -424,8 +424,8 @@ These come from dumpsys/sysfs/iw commands. They are additional experimental diag
 4. Implement uncalibrated selection and separate LocationGps/LocationNetwork.
 5. Complete Smart Name, cached names and export filename pattern.
 6. Implement Sensor Zoo processors and validate transforms with fixtures.
-7. Implement Combined CSV aggregation, a genuine .xlsx workbook writer, and expose all local export formats.
-8. Replace ACTION_SEND with local SAF save; validate reopen of exported ZIP and format fixtures.
+7. Implement Combined CSV aggregation from the traced DEX semantics, a genuine .xlsx workbook writer without silent truncation, match JSON/SQLite serialization deliberately, and expose all local export formats.
+8. Keep KML sourced from canonical Location.csv only (the original DEX FileFilter confirms this); replace ACTION_SEND with local SAF save and validate reopened format fixtures.
 9. Add fixture parity tests for folder layout, CSV headers/rows, metadata bytes, Network, WiFi, Bluetooth, naming and every export format.
 
 
@@ -442,3 +442,16 @@ Key corrections/additions:
 - Bluetooth has raw per-device, BluetoothMetadata and optional decoder-specific streams. Device timestamps are aligned to wall-clock time; the RSSI threshold has an exception for already configured peripherals; GATT Device Info and decoder connection are separate.
 
 These are static-source findings. Physical-device/fixture checks remain necessary for file durability, timing and BLE hardware behavior.
+
+
+## 10. Export implementation details traced in original source/DEX
+
+See [ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md](ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md) for the full source-backed breakdown. It corrects the earlier UI-only export analysis:
+- JSON/Combined CSV/KML use the native Android bridge; XLSX/SQLite are JS helpers; ZIP uses RNZipArchive.
+- Combined CSV's actual BigDecimal time bins, field flattening, exclusions, grouping and fill behavior are now traced in DEX.
+- XLSX is a real SheetJS workbook but has a 10,000-row-per-sheet silent cap in the original.
+- SQLite creates StudyMetadata and Tags plus stream tables; the dynamic import excludes Metadata.csv, Tags.csv and manifest.csv, and includes Annotation.csv.
+- KML's FileFilter includes filenames ending in exact case-sensitive Location.csv only; optional LocationGps/LocationNetwork are not merged.
+- Export uses a temporary .tmp output, 1.5× disk-space estimate and final move after success; Tags.csv is emitted separately after export.
+
+The original's CSV exporters split literal commas. The rebuild should use a proper CSV parser and treat that as an intentional correctness improvement.
