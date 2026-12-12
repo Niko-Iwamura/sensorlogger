@@ -57,6 +57,8 @@ Additional unit contract from the original sensor-info panels:
 - Battery level is a 0–1 fraction; voltage is volts and chargingCurrent is milliamps.
 - Brightness is a 0–1 fraction; Light is lux.
 - Pedometer is steps since recording start; OS computation can introduce delay.
+- TotalAcceleration is a separate companion stream: the OS linear-acceleration vector plus the gravity vector, when the device exposes the required sensors.
+- Network strength is normalized 0–100; Network frequency is MHz. WiFi level is dBm and WiFi frequency is MHz.
 
 
 ### Metadata.csv v3
@@ -191,6 +193,22 @@ Additional sensor settings:
 - Decode Values: default on. Expands supported decoded advertised/streamed payload fields.
 - Custom Bluetooth Decoders: Sensor-BLE compatible JavaScript decoder files; add, refresh, delete, and detect name conflicts.
 - Standardise Units & Frames: default off. Native conversions cover supported external watch/headphone streams (watch acceleration/gravity g to m/s2, watch pressure kPa to mbar, and quaternion convention); do not apply these watch conversions blindly to phone sensors.
+
+### Device-value gaps found in the current rebuild
+
+The inspected rebuild source contains several data-contract differences that matter even when the sensor list looks present:
+
+| Stream | Original 1.71 contract | Current rebuild |
+|---|---|---|
+| Orientation.csv | Pitch/roll/yaw in radians plus quaternion qx/qy/qz/qw. | Uses deprecated TYPE_ORIENTATION, columns azimuth/pitch/roll in degrees; this is not parity. |
+| Barometer.csv | Pressure in mbar and relative altitude in metres from recording start. | Writes only pressure; relativeAltitude is missing. |
+| Pedometer.csv | Cumulative steps since the start of this recording. | TYPE_STEP_COUNTER exposes a device cumulative count; no recording-start baseline subtraction is present. |
+| TotalAcceleration.csv | Separate file for OS linear acceleration + gravity vector when available. | Not implemented. Keep it separate from AHRS-derived User Acceleration. |
+| Battery.csv | batteryLevel as 0–1, batteryState, lowPowerMode, voltage in V, chargingCurrent in mA, health. | batteryLevel fraction and voltage conversion are aligned; chargingCurrent currently divides microamps by 1,000,000 (A), not by 1,000 (mA). |
+| Brightness.csv | brightness fraction 0–1. | Current code normalizes Android's 0–255 value to 0–1; this is aligned. |
+| Light.csv | lux. | Current schema is aligned. |
+
+The exact native formula/state used for Barometer relativeAltitude should be tested against a recording fixture before porting.
 
 ## 4. Ordinary Network and WiFi capture
 
