@@ -173,19 +173,18 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (selected.isEmpty()) return false
         rate = SelectionStore.rate(this)
 
-        // Folder named by UTC start time, like the original. If the user
-        // stops and restarts within the same second, wait for the next stamp
-        // rather than truncating the previous recording's CSV files.
-        // Match the original: local-time folder names, with UTC epoch and
-        // timezone preserved in Metadata.csv for deterministic sorting.
-        val stampFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
-        val root = File(getExternalFilesDir(null) ?: filesDir, "Recordings")
-        root.mkdirs()
-        var stamp = stampFormat.format(Date())
+        // Original recordings live directly under the app-private files/ directory
+        // and use a UTC timestamp as the folder name. If a second collides, wait
+        // for the next UTC stamp rather than truncating the previous CSV files.
+        fun utcRecordingStamp(): String = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US)
+            .apply { timeZone = TimeZone.getTimeZone("UTC") }
+            .format(Date())
+        val root = filesDir
+        var stamp = utcRecordingStamp()
         var recordingDir = File(root, stamp)
         while (recordingDir.exists()) {
             Thread.sleep(50L)
-            stamp = stampFormat.format(Date())
+            stamp = utcRecordingStamp()
             recordingDir = File(root, stamp)
         }
         if (!recordingDir.mkdirs()) throw java.io.IOException("Could not create recording folder: $recordingDir")
