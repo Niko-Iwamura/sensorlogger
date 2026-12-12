@@ -47,7 +47,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 ## P1 — Processing and filters
 
 - [ ] **[H] Location cloaking.** Precise (off), coordinate rounding and Drop. Drop sets latitude/longitude null; rounded modes use round(coord × factor) / factor. Recheck UI-option → factor mapping before implementing.
-- [ ] **[H] Compass bearing transform.** Apply the original bearing normalization and event transformation; distinguish system bearing from the optional tilt-compensated Sensor Zoo compass.
+- [x] **[H] System Compass bearing transform.** Compass now derives from TYPE_MAGNETIC_FIELD using the original x/y magnetic bearing formula and remains distinct from the optional tilt-compensated Sensor Zoo compass.
 - [ ] **[H/M] Standardise Units & Frames.** Implement native-equivalent conversions: watch accel/gravity in g → m/s² (×9.80665), watch pressure kPa → mbar (×10), and the documented quaternion convention. Do not infer this from the identity JS hook.
 - [ ] **[H] Sensor Zoo AHRS family.** Implement Complementary, Madgwick, Mahony, EKF and VQF with the recovered constructor defaults and shared math. Keep the 10-input update contract, quaternion normalization, magnetometer gate (10–200 µT), and 9.807 / 9.81 / 9.80665 constant distinctions where observed.
 - [ ] **[M] EKF details.** Validate init covariance and Kalman update masks against HASM before claiming numeric parity. Preserve the recovered adaptive measurement-noise behavior.
@@ -55,7 +55,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 - [ ] **[H] Step counters.** Implement AdaptiveStepCounter and WindowedPeakStepCounter with recovered window, cooldown, amplitude/prominence and warm-up behavior. Verify WindowedPeak neighbor comparison order.
 - [ ] **[H/M] Tilt-compensated compass.** Implement Basic Bearing default and smoothing parameter; validate the tilt compensation math and magnetic reference.
 - [ ] **[H/M] RoutePositionFilter.** Parse GeoJSON route lines and marker points; nearest-segment projection in local metric coordinates, cumulative along-track distance and marker interpolation; enforce max offset / speed gates.
-- [ ] **[H] JS sample throttle.** Preserve the original event throttling and avoid conflating it with native per-sensor sampling or the native flush interval.
+- [ ] **[H] Complete JS sample throttle coverage.** Hardware sensor streams now use independent per-stream 5%-early throttling and a shared physical sensor registration. Extend/verify the same contract for location, polled and future JS-originated streams; keep it distinct from native sampling and the native flush interval.
 - [ ] **[H/M] Combined CSV aggregation.** Implement left-closed bins [t, t + interval); intervals 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; numeric avg / median / min / max; absolute-before-downsampling yes/no; categorical mode / first / last; upsampling null / forward-fill. Native original implementation is not present in the JS bundle, so byte-level parity must be measured against original exports.
 
 ## P1 — Local catalogue and recording workflow
@@ -101,7 +101,7 @@ Reference documents in the inspect-original-apks branch / Архив (2).7z evid
 | Area | State | Code review note |
 |---|---|---|
 | Foreground recording service | Partial | Starts/stops; detects and marks writer failures; not yet segmented or recoverable. |
-| SensorEvent capture | Partial | Basic Android hardware stream; no original per-sensor settings UI. |
+| SensorEvent capture | Partial | Per-sensor hardware throttling and shared Compass/Magnetometer fan-out are implemented; custom-rate UI, other event families and fixture parity remain. |
 | Location | Gap | GPS and network providers merged into one stream. |
 | Polled device sensors | Partial | Battery, temperature and brightness; some mapping/unit details differ. |
 | Metadata.csv | Gap | Current key/value layout is not original version-3 two-row CSV. |
