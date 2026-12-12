@@ -143,7 +143,7 @@ object SensorCatalog {
             "proximity" -> "cm"
             "battery" -> "%"
             "battery_temp" -> "°C"
-            "brightness" -> "0–255"
+            "brightness" -> "0–1 (fraction)
             "location" -> "deg, deg, m, m, m, m/s, m/s, deg, deg"
             "light" -> "lx"
             "pedometer" -> "steps"
