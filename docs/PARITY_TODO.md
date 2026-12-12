@@ -60,6 +60,10 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Implement uncalibrated selection: Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer; preserve fallback warnings.
 - [ ] Implement Additional Location Data (off by default): separate LocationGps and LocationNetwork streams at Location's configured rate.
 - [ ] Add TotalAcceleration as the sum of linear acceleration and gravity when supported; keep it distinct from Sensor Zoo User Acceleration.
+- [ ] Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
+- [ ] Add Barometer relativeAltitude in metres from recording start; the current stream writes pressure only. Confirm the original relative-altitude baseline against fixtures.
+- [ ] Normalize Pedometer to steps since recording start; current TYPE_STEP_COUNTER value is cumulative from device boot and needs a baseline.
+- [ ] Correct Battery chargingCurrent units: original is milliamps; current conversion from Android microamps divides by 1,000,000 (amperes) and should be /1,000 for mA.
 - [ ] Expand applicable hardware source descriptors and availability checks without presenting unsupported hardware as available.
 - [ ] Preserve sensor group/section order and per-sensor units when editing configuration.
 
