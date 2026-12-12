@@ -31,9 +31,9 @@ The dispatcher uses a queue helper (queueExportTask, pseudo **684411–684438**)
 
 ### A second CSV file is written after the selected export
 
-After the selected output is generated, the app calls writeTagsCsv (pseudo **684485–684667**, called from **1060349–1060353**) to create a Tags.csv alongside the recording/export context. Its header is tag, followed by one tag per line. It excludes tags prefixed studyName: and the exact values To Upload, Uploaded, Story, Stream, and Result.
+After the selected output is generated and finalized, the app calls writeTagsCsv (pseudo **684485–684667**, called from **1060349–1060353**) to write Tags.csv into the source recording directory. The source directory is assembled as the root recording directory plus recording.path (pseudo **1059908–1059912**); it is not the selected export output path. Its header is tag, followed by one tag per line. It excludes tags prefixed studyName: and the exact values To Upload, Uploaded, Story, Stream, and Result.
 
-This is not Annotation.csv, not Metadata.csv, and not the recording catalogue's private tag sidecar. Keep all four concepts separate.
+This is not Annotation.csv, not Metadata.csv, and not the recording catalogue's private tag sidecar. It is a persistent source-folder CSV sidecar created after the export operation. Therefore the first export occurs before Tags.csv is created, while later exports can encounter it. The input filters differ: Combined CSV and SQLite explicitly exclude tags.csv; the native JSON filter only excludes manifest.csv, and the XLSX helper selects CSV files. Whether the generated sidecar is included in each repeat-export output depends on that format's source enumeration and should be checked with a repeated-export fixture.
 
 ## 2. JSON: flattened event array, not a copy of the recording folder
 
@@ -159,7 +159,7 @@ The exact archive entry ordering, compression settings and treatment of hidden f
 5. **KML:** consume only canonical Location.csv for direct parity; do not silently substitute GPS/network files.
 6. **Export safety:** preserve the temporary output then final move pattern, disk-space guard and queue semantics. Keep cleanup robust, ensure incomplete outputs are never presented as finished.
 7. **Tags:** preserve the separate tag export and original filtering rules, distinct from Annotation.csv and catalogue tag sidecar.
-8. **Fixtures:** compare outputs of all six formats with original app fixtures; include text containing commas/quotes, empty cells, duplicate headers, missing files, multi-segment recordings, 10k+ rows, and Combined CSV boundary samples.
+8. **Fixtures:** compare outputs of all six formats with original app fixtures; include text containing commas/quotes, empty cells, duplicate headers, missing files, multi-segment recordings, 10k+ rows, Combined CSV boundary samples, and first-versus-repeat export after Tags.csv has been written back to the source recording directory.
 
 ## 9. Remaining uncertainties
 
