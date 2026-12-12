@@ -4,6 +4,7 @@
     <item android:id="@+id/action_select" android:title="@string/select" app:showAsAction="always" />
     <item android:id="@+id/action_cloud" android:title="@string/cloud_title" android:icon="@drawable/ic_web" app:showAsAction="ifRoom" />
     <item android:id="@+id/action_wifi" android:title="@string/wifi_title" android:icon="@drawable/ic_info" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_filter_tags" android:title="@string/filter_by_tag" app:showAsAction="never" />
     <item android:id="@+id/action_sort" android:title="@string/sort_newest" android:icon="@drawable/ic_sort" app:showAsAction="ifRoom">
         <menu>
             <item android:id="@+id/sort_newest" android:title="@string/sort_newest" />
