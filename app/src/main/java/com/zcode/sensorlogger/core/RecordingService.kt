@@ -471,7 +471,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
                 RecordingState.outputError = detail
                 try {
-                    File(d, "RECORDING_INCOMPLETE.txt").writeText(detail + "\\n")
+                    File(d, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n")
                 } catch (markerError: Exception) {
                     android.util.Log.e("RecordingService", "Could not write incomplete-recording marker", markerError)
                 }
