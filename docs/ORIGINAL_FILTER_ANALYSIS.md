@@ -26,7 +26,7 @@ Do not apply export aggregation to the live recording writer, and do not confuse
 | Location Cloaking | Settings → Location → Coordinates; Precise (off) | Drop sets latitude/longitude to null for location, GPS, network and watch-location events. To 0.001° uses round(v × 1000) / 1000; To 0.1° uses round(v × 10) / 10. |
 | Compass Bearing | Automatic when Compass is enabled | Uses magnetic-field vector x/y/z. If the magnitude is invalid/zero, emits magneticBearing=0. Otherwise bearing = atan2(x/magnitude, y/magnitude) × 180/π, normalized to [0,360). It is not tilt compensated; hold device flat. |
 | Bluetooth Decoded Payload | Settings → Bluetooth → Decode Values; on | Parses the _decoded payload as JSON after replacing commas with pipes, then merges decoded fields into the event values. Parse errors are ignored. |
-| RSSI Threshold | Settings → Bluetooth → RSSI Threshold; > -70 dBm | Scan-level filter retains results with RSSI strictly greater than the threshold. Options include No Limit, > -70 dBm and > -60 dBm. This is native enumeration behavior, not a JS event transform. |
+| RSSI Threshold | Settings → Bluetooth → RSSI Threshold; > -70 dBm | Peripheral-discovery filter retains RSSI strictly greater than the threshold, with one important exception: an already configured peripheral remains selectable even below threshold. Options include No Limit, > -70 dBm and > -60 dBm. This is native enumeration/selection behavior, not a universal per-row recording transform. |
 | Uncalibrated Streams | Settings → Additional Data → Uncalibrated Values; Both | Calibrated Only / Both / Uncalibrated Only. Applies to accelerometer, gyroscope and magnetometer stream families; uncalibrated variants are separate descriptors. |
 | Additional Location Streams | Settings → Additional Data; off | When enabled alongside Location, adds LocationGps and LocationNetwork streams using Location's sampling period. |
 | JS Sample Throttle | Automatic | Per-name period is sampleFrequencyMs × 1,000,000 × 0.95 ns. Compass selected without Magnetometer auto-adds Magnetometer at the Compass period and duplicates its events as Compass. |
@@ -109,3 +109,12 @@ Build this as staged, deterministic processing modules with explicit types and t
 3. Apply per-event recording transforms (cloaking, compass conversion, Bluetooth decode) only to the appropriate stream names.
 4. Run an enabled Sensor Zoo processor as a replacement/derived stream, not as a global export transform.
 5. Keep live recording and stored raw CSV data separate from combined-CSV export resampling/aggregation.
+
+
+## Orientation Set Zero (recording-scoped)
+
+The Orientation screen's Set Zero action does not calibrate the device's physical sensors and does not rewrite earlier samples. It arms a one-shot flag; the first subsequent Orientation event becomes the baseline. The app writes an automatic annotation `Orientation has been reset.` with `millisecond_press_duration: 0`, then transforms subsequent Orientation events only.
+
+The transform subtracts baseline yaw, pitch and roll from the current Euler values. It also multiplies the current quaternion by the conjugate of the baseline quaternion, producing an orientation relative to the captured baseline. Source anchors: `captureOrientationOffset` 1433159–1433176; `applyOrientationOffset` 1433179–1433221 and following quaternion multiplication code; user action/pending flag 1433958–1433993; next-event capture and annotation 1436486–1436511.
+
+The baseline is captured on the next Orientation sample, not the exact UI tap timestamp. It lasts for the recording session and does not affect other sensors or prior events. See [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md) for the full source trace.
