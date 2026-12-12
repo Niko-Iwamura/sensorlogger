@@ -233,7 +233,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     // Original JS throttle releases samples 5% before the configured period.
                     samplePeriodsNs[def.key] = SelectionStore.periodUs(configuredRate) * 950L
                 }
-                def.isLocation -> locationDef = def
+                def.isLocation -> {
+                    locationDef = def
+                    val configuredRate = SelectionStore.rate(this, def.key)
+                    sampleRatesUs[def.key] = configuredRate
+                    samplePeriodsNs[def.key] = SelectionStore.periodUs(configuredRate) * 950L
+                }
                 def.isRoot -> rootDefKeys = rootDefKeys + def.key
                 def.isPolled -> pollDefKeys = pollDefKeys + def.key
             }
@@ -656,6 +661,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     override fun onLocationChanged(location: Location) {
         val def = locationDef ?: return
         val writer = writers[def.key] ?: return
+        val periodNs = samplePeriodsNs[def.key] ?: 0L
+        val previous = lastSampleElapsedNs[def.key]
+        if (periodNs > 0L && previous != null &&
+            location.elapsedRealtimeNanos - previous < periodNs) return
+        lastSampleElapsedNs[def.key] = location.elapsedRealtimeNanos
         val vAcc = if (Build.VERSION.SDK_INT >= 26 && location.hasVerticalAccuracy()) {
             location.verticalAccuracyMeters.toDouble()
         } else 0.0
