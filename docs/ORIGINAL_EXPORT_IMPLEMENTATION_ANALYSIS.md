@@ -23,7 +23,7 @@ Original export dispatcher: reconstructed pseudo-source 1059597–1060366. Nativ
 
 The original uses a shared FIFO task queue with a single-running-worker guard: processQueue shifts and awaits one job before advancing to the next (pseudo-source 681307–681487; queueExportTask 684411–684438). The outer UI may use Promise.all, but export file generation is serialized. Each task writes to a temporary output ending in .tmp, checks available space against an estimate multiplied by 1.5, then moves successfully generated output to the final name. On failure it cleans up the temporary path. A separate Tags.csv is written after the selected export completes (pseudo-source 1059908–1059915, 1060117–1060128, 1060210–1060224, 1060349–1060353 and writeTagsCsv 684485–684667).
 
-Tags.csv has one column named tag and one tag per line. It excludes tags prefixed studyName: and exact tags To Upload, Uploaded, Story, Stream and Result. It must not be conflated with Annotation.csv, Metadata.csv or the rebuild's private catalogue tag sidecar.
+Tags.csv has one column named tag and one tag per line. It excludes tags prefixed studyName: and exact tags To Upload, Uploaded, Story, Stream and Result. It must not be conflated with Annotation.csv, Metadata.csv or the rebuild's private catalogue tag sidecar. It is persistent and created after an export: the first export is generated before Tags.csv exists, but repeat exports may see it. Combined CSV and SQLite explicitly filter it; the native JSON filter only excludes manifest.csv and the XLSX helper selects CSVs, so repeat-export behavior should be checked by fixture for each format.
 
 ## 3. JSON behavior
 
