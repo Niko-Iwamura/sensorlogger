@@ -1,3 +1,5 @@
+> **Active scope note:** This filter analysis is retained for the recording-time filters and Sensor Zoo algorithms in the scoped rebuild. Ordinary Network.csv and WiFi.csv capture, Bluetooth beacon recording, sensor-rate settings, filenames and export behavior are documented in [ORIGINAL_RECORDING_EXPORT_NETWORK_ANALYSIS.md](ORIGINAL_RECORDING_EXPORT_NETWORK_ANALYSIS.md). Rule Engine and remote integrations are parked.
+
 # Original Sensor Logger 1.71 — filter and processing analysis
 
 **Reference build:** com.kelvin.sensorapp 1.71, Hermes/HBC99  
