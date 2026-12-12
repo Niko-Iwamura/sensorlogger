@@ -11,6 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.zcode.sensorlogger.R
 import com.zcode.sensorlogger.core.SensorCatalog
 import com.zcode.sensorlogger.core.SelectionStore
+import com.zcode.sensorlogger.core.LocationCloakingMode
 
 /** Separate gear destination matching the original's All Settings hierarchy. */
 class SettingsFragment : Fragment() {
@@ -48,6 +49,7 @@ class SettingsFragment : Fragment() {
         val items = listOf(
             R.id.settings_rule_engine to R.string.settings_rule_engine,
             R.id.settings_data_streaming to R.string.settings_data_streaming,
+            R.id.settings_location_cloaking to R.string.settings_location_cloaking,
             R.id.settings_sensor_configuration to R.string.settings_sensor_configuration,
             R.id.settings_standardisation to R.string.settings_standardisation,
             R.id.settings_sensor_zoo to R.string.settings_sensor_zoo,
@@ -60,10 +62,38 @@ class SettingsFragment : Fragment() {
         )
         items.forEach { (id, title) ->
             view.findViewById<View>(id).setOnClickListener {
-                MaterialAlertDialogBuilder(requireContext()).setTitle(title)
-                    .setMessage(R.string.settings_not_implemented)
-                    .setPositiveButton(android.R.string.ok, null).show()
+                if (id == R.id.settings_location_cloaking) {
+                    showLocationCloakingDialog()
+                } else {
+                    MaterialAlertDialogBuilder(requireContext()).setTitle(title)
+                        .setMessage(R.string.settings_not_implemented)
+                        .setPositiveButton(android.R.string.ok, null).show()
+                }
             }
         }
+    }
+
+    private fun showLocationCloakingDialog() {
+        val modes = listOf(
+            LocationCloakingMode.PRECISE,
+            LocationCloakingMode.DEGREE_001,
+            LocationCloakingMode.DEGREE_01,
+            LocationCloakingMode.DROP,
+        )
+        val labels = arrayOf(
+            getString(R.string.location_cloak_precise),
+            getString(R.string.location_cloak_001),
+            getString(R.string.location_cloak_01),
+            getString(R.string.location_cloak_drop),
+        )
+        val current = SelectionStore.locationCloakingMode(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_location_cloaking)
+            .setSingleChoiceItems(labels, modes.indexOf(current)) { dialog, which ->
+                SelectionStore.setLocationCloakingMode(requireContext(), modes[which])
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }
