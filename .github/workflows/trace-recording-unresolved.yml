@@ -1,0 +1,46 @@
+name: Trace unresolved original recording paths
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - analysis/trace_recording_unresolved.py
+      - .github/workflows/trace-recording-unresolved.yml
+
+permissions:
+  contents: write
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out original analysis branch
+        uses: actions/checkout@v7
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 0
+
+      - name: Extract unresolved source paths
+        run: |
+          set -euo pipefail
+          python3 analysis/trace_recording_unresolved.py
+
+      - name: Publish extracted source windows
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/CONTINUED_RECORDING_TRACE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Add continued original recording source trace"
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
+
+      - name: Upload trace report
+        uses: actions/upload-artifact@v4
+        with:
+          name: continued-original-recording-trace
+          path: analysis/CONTINUED_RECORDING_TRACE.md
+          if-no-files-found: error
+          retention-days: 30
