@@ -10,6 +10,7 @@ on:
       - inspect-original-apks
     paths:
       - analysis/trace_recording_unresolved.py
+      - analysis/trace_export_unresolved.py
       - .github/workflows/trace-recording-unresolved.yml
 
 permissions:
@@ -29,13 +30,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 analysis/trace_recording_unresolved.py
+          python3 analysis/trace_export_unresolved.py
 
       - name: Publish extracted source windows
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/CONTINUED_RECORDING_TRACE.md
+          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_EXPORT_TRACE.md
           if ! git diff --cached --quiet; then
             git commit -m "Add continued original recording source trace"
             git fetch origin inspect-original-apks
@@ -46,7 +48,9 @@ jobs:
       - name: Upload trace report
         uses: actions/upload-artifact@v4
         with:
-          name: continued-original-recording-trace
-          path: analysis/CONTINUED_RECORDING_TRACE.md
+          name: continued-original-source-traces
+          path: |
+            analysis/CONTINUED_RECORDING_TRACE.md
+            analysis/CONTINUED_EXPORT_TRACE.md
           if-no-files-found: error
           retention-days: 30
