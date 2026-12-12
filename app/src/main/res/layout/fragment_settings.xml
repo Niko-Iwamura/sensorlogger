@@ -20,6 +20,9 @@
             <TextView android:id="@+id/settings_data_streaming" style="?attr/textAppearanceBodyLarge"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"
                 android:text="@string/settings_data_streaming" android:background="?attr/selectableItemBackground" />
+            <TextView android:id="@+id/settings_location_cloaking" style="?attr/textAppearanceBodyLarge"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"
+                android:text="@string/settings_location_cloaking" android:background="?attr/selectableItemBackground" />
             <TextView style="?attr/textAppearanceTitleMedium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingTop="12dp" android:text="@string/settings_sensor_configuration" />
             <TextView android:id="@+id/settings_sensor_configuration" style="?attr/textAppearanceBodyLarge"
