@@ -187,6 +187,18 @@ jobs:
               report += ["## Export helper class", "",
                          "Descriptor Likb; was not found in decoded Smali files.", ""]
 
+          # The KML path constructs bm1 as a FileFilter. Include the filter's
+          # actual class body so the report records which location files it accepts.
+          filter_path = descriptor_to_file.get("Lbm1;")
+          if filter_path:
+              report += [f"## KML FileFilter class: {filter_path.relative_to(root)}", ""]
+              filter_lines = contents[filter_path]
+              for lo, hi in method_ranges(filter_lines):
+                  report += render(filter_path, lo, hi)
+          else:
+              report += ["## KML FileFilter class", "",
+                         "Descriptor Lbm1; was not found in decoded Smali files.", ""]
+
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text("\n".join(report) + "\n", encoding="utf-8")
           print(f"Native Smali report: {out} ({out.stat().st_size} bytes)")
