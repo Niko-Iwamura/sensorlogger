@@ -72,7 +72,24 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
             }
         }
         view.findViewById<View>(R.id.change_sampling).setOnClickListener {
-            (activity as? MainActivity)?.push(SettingsFragment(), "settings")
+            val type = def.sensorType
+            if (type == null) {
+                (activity as? MainActivity)?.push(SettingsFragment(), "settings")
+                return@setOnClickListener
+            }
+            val values = listOf(null, SensorCatalog.RATE_NORMAL, SensorCatalog.RATE_UI,
+                SensorCatalog.RATE_GAME, SensorCatalog.RATE_FASTEST)
+            val current = if (SelectionStore.hasRate(requireContext(), def.key))
+                SelectionStore.rate(requireContext(), def.key) else null
+            MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.setting_change_sampling)
+                .setSingleChoiceItems(arrayOf("Use global", "Normal (~5 Hz)", "UI (~16 Hz)", "Game (~50 Hz)", "Fastest"),
+                    values.indexOf(current)) { dialog, i ->
+                    SelectionStore.setRate(requireContext(), def.key, values[i])
+                    (requireContext().getSystemService(android.content.Context.SENSOR_SERVICE) as SensorManager)
+                        .unregisterListener(this)
+                    startLive(type)
+                    dialog.dismiss()
+                }.show()
         }
         view.findViewById<View>(R.id.log_additional_data).setOnClickListener {
             MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.setting_log_additional_data)
@@ -108,7 +125,7 @@ class ViewSensorFragment : Fragment(), SensorEventListener {
         val sm = requireContext().getSystemService(android.content.Context.SENSOR_SERVICE) as SensorManager
         sm.getDefaultSensor(type)?.let {
             try {
-                registered = sm.registerListener(this, it, SelectionStore.rate(requireContext()))
+                registered = sm.registerListener(this, it, SelectionStore.rate(requireContext(), def.key))
                 status.setText(if (registered) R.string.live_readings_hint else R.string.no_sensor)
             } catch (_: SecurityException) {
                 status.setText(R.string.activity_recognition_needed)

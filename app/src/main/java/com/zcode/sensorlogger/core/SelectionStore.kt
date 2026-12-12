@@ -37,6 +37,28 @@ object SelectionStore {
         prefs(context).edit().putInt(KEY_RATE, rate).apply()
     }
 
+    /** Per-sensor override; falls back to the global preset. */
+    fun rate(context: Context, key: String): Int {
+        val p = prefs(context)
+        return when {
+            p.contains("rate_$key") -> p.getInt("rate_$key", RATE_UNSET)
+            p.contains(KEY_RATE) -> p.getInt(KEY_RATE, SensorCatalog.RATE_NORMAL)
+            else -> SensorCatalog.byKey(key)?.let { SensorCatalog.defaultRate(it) } ?: SensorCatalog.RATE_NORMAL
+        }
+    }
+
+    fun hasGlobalRate(context: Context): Boolean = prefs(context).contains(KEY_RATE)
+
+    private const val RATE_UNSET = -1
+
+    fun hasRate(context: Context, key: String): Boolean = prefs(context).contains("rate_$key")
+
+    fun setRate(context: Context, key: String, rate: Int?) {
+        val edit = prefs(context).edit()
+        if (rate == null) edit.remove("rate_$key") else edit.putInt("rate_$key", rate)
+        edit.apply()
+    }
+
     fun flag(context: Context, key: String, default: Boolean): Boolean =
         prefs(context).getBoolean(key, default)
 

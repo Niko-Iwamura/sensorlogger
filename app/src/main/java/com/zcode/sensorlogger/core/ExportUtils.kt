@@ -296,10 +296,14 @@ object ExportUtils {
         val overrides = m["sampling rate overrides"].orEmpty().split('|').filter { '=' in it }
             .associate { it.substringBefore('=').lowercase(Locale.US) to it.substringAfter('=') }
         val periods = sensors.joinToString("|") {
-            when (overrides[it.lowercase(Locale.US)] ?: m["sampling rate preset"]) {
-                "fastest" -> "0"
-                "game" -> "20"
-                "ui" -> "67"
+            val name = overrides[it.lowercase(Locale.US)] ?: m["sampling rate preset"]
+            when {
+                name == null -> "200"
+                name.endsWith("ms") -> name.removeSuffix("ms")
+                name == "fastest" -> "0"
+                name == "100hz" -> "10"
+                name == "game" -> "20"
+                name == "ui" -> "67"
                 else -> "200"
             }
         }

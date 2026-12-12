@@ -148,6 +148,14 @@ object SensorCatalog {
             else -> "Not available in this rebuild"
         }
 
+        /** Original defaults: inertial and magnetic about 100 Hz, other hardware at the maximum rate. */
+        const val RATE_100HZ = 10_000
+
+        fun defaultRate(def: SensorDef): Int = when {
+            def.group == GROUP_INERTIAL || def.key == "magnetometer" || def.key == "compass" -> RATE_100HZ
+            else -> SensorManager.SENSOR_DELAY_FASTEST
+        }
+
         const val RATE_NORMAL = SensorManager.SENSOR_DELAY_NORMAL
         const val RATE_UI = SensorManager.SENSOR_DELAY_UI
         const val RATE_GAME = SensorManager.SENSOR_DELAY_GAME

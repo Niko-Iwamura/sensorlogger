@@ -99,11 +99,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     /** Runs on the background poll thread: system values + root channels. */
+    private var tick = 0
     private val poller = object : Runnable {
         override fun run() {
             pollPolledSensors()
-            pollRootChannels()
-            pollHandler?.postDelayed(this, 2000)
+            if (tick++ % 2 == 0) pollRootChannels()
+            pollHandler?.postDelayed(this, 1000)
         }
     }
 
@@ -207,7 +208,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         for ((key, def) in defs) {
             val sensor = sensorManager.getDefaultSensor(def.sensorType!!)
             val registered = try {
-                sensor != null && sensorManager.registerListener(this, sensor, rate)
+                sensor != null && sensorManager.registerListener(this, sensor, SelectionStore.rate(this, key))
             } catch (_: SecurityException) {
                 false
             }
@@ -219,10 +220,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (locDef != null) {
             try {
                 locationManager.getProvider(LocationManager.GPS_PROVIDER)?.let {
-                    locationManager.requestLocationUpdates(it.name, 1000, 0f, this)
+                    locationManager.requestLocationUpdates(it.name, 0, 0f, this)
                 }
                 locationManager.getProvider(LocationManager.NETWORK_PROVIDER)?.let {
-                    locationManager.requestLocationUpdates(it.name, 1000, 0f, this)
+                    locationManager.requestLocationUpdates(it.name, 0, 0f, this)
                 }
             } catch (_: SecurityException) {
                 // permission revoked mid-flight; drop the location writer
@@ -455,16 +456,21 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             "recording ended at,${RecordingWriter.iso(System.currentTimeMillis())}",
             "recording duration (s),$durationS",
             "sensor count,${writers.keys.count { it != TAGS }}",
-            "sampling rate preset,${ratePresetName()}",
+            "sampling rate preset,${if (SelectionStore.hasGlobalRate(this)) ratePresetName() else "default"}",
+            "sampling rate overrides," + SensorCatalog.available(this).filter { it.key in writers.keys }
+                .joinToString("|") {
+                    "${it.key}=" + if (it.isPolled) "1000ms" else ratePresetName(SelectionStore.rate(this, it.key))
+                },
             "sensors,${writers.keys.filter { it != TAGS }.joinToString(" ") { SensorCatalog.byKey(it)?.title ?: it }}",
         )
         f.writeText(lines.joinToString("\n") + "\n")
     }
 
-    private fun ratePresetName(): String = when (rate) {
+    private fun ratePresetName(value: Int = rate): String = when (value) {
         SensorCatalog.RATE_UI -> "ui"
         SensorCatalog.RATE_GAME -> "game"
         SensorCatalog.RATE_FASTEST -> "fastest"
+        SensorCatalog.RATE_100HZ -> "100hz"
         else -> "normal"
     }
 
