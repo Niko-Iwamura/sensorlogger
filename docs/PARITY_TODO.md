@@ -71,7 +71,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] WiFi default period is 40000 ms; enforce/handle Android's approximately 31-second minimum scan interval and permission/scan-throttle failures.
 - [ ] Implement Bluetooth peripheral discovery and per-peripheral recording; Bluetooth default period 1000 ms.
 - [ ] Implement Bluetooth scan duration (2 / 4 / 10 / 15 seconds), RSSI threshold (No Limit / > -70 / > -60 dBm), Decode Values and custom Sensor-BLE decoders.
-- [ ] Add Android-version-aware permission handling for location, WiFi state/SSID and Bluetooth scan/connect. Ordinary sources must not require root.
+- [ ] Add manifest/runtime permissions missing from the rebuild: ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, Bluetooth scan/connect and legacy Bluetooth declarations; handle fine-location/location-services requirements for WiFi scans, Android 13+ nearby-WiFi permission as applicable, and target-SDK version gates. Ordinary sources must not require root.
 - [ ] Keep CellularRadio.csv / WifiRadio.csv / BluetoothRadio.csv / Thermal.csv root-shell diagnostics separate from ordinary Network.csv / WiFi.csv / Bluetooth beacon streams.
 - [ ] Validate output rows and timing against original 1.71 Network/WiFi/Bluetooth fixtures, including unavailable permissions and disabled radios.
 
