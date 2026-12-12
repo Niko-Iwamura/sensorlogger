@@ -54,15 +54,11 @@ object ExportUtils {
                 .forEach { file ->
                     val entryName = file.relativeTo(recording.dir).invariantSeparatorsPath
                     zip.putNextEntry(ZipEntry(entryName))
-                    if (entryName == "Metadata.csv") {
-                        val row = originalMetadata(context, recording, extension = "zip")
-                        val text = listOf(row.keys, row.values).joinToString("\n", postfix = "\n") { cells ->
-                            cells.joinToString(",") { c ->
-                                if (c.any { it == ',' || it == '"' }) "\"" + c.replace("\"", "\"\"") + "\"" else c
-                            }
-                        }
-                        zip.write(text.toByteArray(Charsets.UTF_8))
-                    } else file.inputStream().buffered().use { it.copyTo(zip) }
+                    // Internal rebuild-only catalogue state must never leak into exports.
+                    if (entryName != ".sensorlogger-local.json" &&
+                        entryName != "Manifest.csv") {
+                        file.inputStream().buffered().use { it.copyTo(zip) }
+                    }
                     zip.closeEntry()
                 }
         }
@@ -119,18 +115,12 @@ object ExportUtils {
         try {
             db.beginTransaction()
             db.execSQL("CREATE TABLE \"Metadata\" (\"key\" TEXT PRIMARY KEY, \"value\" TEXT)")
-            val metadata = File(recording.dir, "Metadata.csv")
-            if (metadata.isFile) {
-                metadata.forEachLine { line ->
-                    val split = line.indexOf(',')
-                    if (split > 0) {
-                        val values = ContentValues().apply {
-                            put("key", line.substring(0, split))
-                            put("value", line.substring(split + 1))
-                        }
-                        db.insertWithOnConflict("Metadata", null, values, SQLiteDatabase.CONFLICT_REPLACE)
-                    }
+            RecordingsRepository.readMetadata(recording.dir).forEach { (key, value) ->
+                val values = ContentValues().apply {
+                    put("key", key)
+                    put("value", value)
                 }
+                db.insertWithOnConflict("Metadata", null, values, SQLiteDatabase.CONFLICT_REPLACE)
             }
 
             measurementFiles(recording).forEach { file ->
@@ -203,18 +193,12 @@ object ExportUtils {
                 }
                 if (rows.isNotEmpty() || part == 1) flushSheet()
             }
-            val metadata = File(recording.dir, "Metadata.csv")
-            if (metadata.isFile) {
-                val rows = metadata.readLines().mapNotNull { line ->
-                    val split = line.indexOf(',')
-                    if (split > 0) listOf(line.substring(0, split), line.substring(split + 1)) else null
-                }
-                if (rows.isNotEmpty()) {
-                    writeWorksheetStart(writer, uniqueSheetName("Metadata", usedNames))
-                    writeExcelRow(writer, listOf("key", "value"), true)
-                    rows.forEach { writeExcelRow(writer, it, false) }
-                    writer.write("</Table></Worksheet>")
-                }
+            val metadataRows = RecordingsRepository.readMetadata(recording.dir).toList()
+            if (metadataRows.isNotEmpty()) {
+                writeWorksheetStart(writer, uniqueSheetName("Metadata", usedNames))
+                writeExcelRow(writer, listOf("key", "value"), true)
+                metadataRows.forEach { (key, value) -> writeExcelRow(writer, listOf(key, value), false) }
+                writer.write("</Table></Worksheet>")
             }
             writer.write("</Workbook>")
         }
@@ -282,46 +266,67 @@ object ExportUtils {
         return result
     }
 
-    private fun metadata(recording: Recording): Map<String, String> {
-        val file = File(recording.dir, "Metadata.csv")
-        if (!file.isFile) return emptyMap()
-        return file.readLines().filter { ',' in it }
-            .associate { it.substringBefore(',') to it.substringAfter(',') }
-    }
+    private fun metadata(recording: Recording): Map<String, String> =
+        RecordingsRepository.readMetadata(recording.dir)
 
-    /** Column order of the original's version 3 Metadata.csv; device id is left blank. */
-    private fun originalMetadata(context: Context, recording: Recording, extension: String): LinkedHashMap<String, String> {
+    /** Preserve original v3 metadata values and ordering; never infer v3 sensor names from spaces. */
+    private fun originalMetadata(
+        context: Context,
+        recording: Recording,
+        extension: String,
+    ): LinkedHashMap<String, String> {
         val m = metadata(recording)
-        val sensors = m["sensors"].orEmpty().split(' ').filter { it.isNotBlank() }
-        val overrides = m["sampling rate overrides"].orEmpty().split('|').filter { '=' in it }
-            .associate { it.substringBefore('=').lowercase(Locale.US) to it.substringAfter('=') }
-        val periods = sensors.joinToString("|") {
-            val name = overrides[it.lowercase(Locale.US)] ?: m["sampling rate preset"]
-            when {
-                name == null -> "200"
-                name.endsWith("ms") -> name.removeSuffix("ms")
-                name == "fastest" -> "0"
-                name == "100hz" -> "10"
-                name == "game" -> "20"
-                name == "ui" -> "67"
-                else -> "200"
+        val keys = listOf(
+            "version", "device name", "recording epoch time", "recording time",
+            "recording timezone", "platform", "appVersion", "device id",
+            "sensors", "sampleRateMs", "standardisation", "platform version",
+        )
+        if (m["version"] == "3" && m["sampleRateMs"] != null) {
+            return linkedMapOf<String, String>().apply {
+                keys.forEach { key -> put(key, m[key].orEmpty()) }
             }
         }
-        val utcName = cacheFile(context, recording, extension).nameWithoutExtension
+
+        // Compatibility path for recordings created by earlier rebuild commits.
+        // Sensor names were space-delimited and ambiguous; derive names from the
+        // actual CSV files instead of splitting multi-word display labels.
+        val sensorFiles = measurementFiles(recording)
+        val sensorNames = sensorFiles.map { it.nameWithoutExtension }
+        val periods = sensorFiles.joinToString("|") { file ->
+            val sensorKey = sensorFilesKey(file.nameWithoutExtension)
+            val preset = m["sampling rate overrides"].orEmpty().split('|')
+                .firstOrNull { it.substringBefore('=').equals(sensorKey, ignoreCase = true) }
+                ?.substringAfter('=', "")
+                ?: m["sampling rate preset"].orEmpty()
+            when {
+                preset.endsWith("ms") -> preset.removeSuffix("ms")
+                preset == "fastest" -> "0"
+                preset == "100hz" -> "10"
+                preset == "game" -> "20"
+                preset == "ui" -> "67"
+                else -> ""
+            }
+        }
         return linkedMapOf(
             "version" to "3",
             "device name" to m["device name"].orEmpty(),
             "recording epoch time" to m["recording epoch time"].orEmpty(),
-            "recording time" to utcName,
+            "recording time" to m["recording time"].orEmpty().ifBlank { recording.dir.name },
             "recording timezone" to m["recording timezone"].orEmpty(),
             "platform" to "android",
             "appVersion" to m["appVersion"].orEmpty(),
-            "device id" to "",
-            "sensors" to sensors.joinToString("|"),
+            "device id" to m["device id"].orEmpty(),
+            "sensors" to sensorNames.joinToString("|"),
             "sampleRateMs" to periods,
             "standardisation" to m["standardisation"].orEmpty(),
-            "platform version" to android.os.Build.VERSION.SDK_INT.toString(),
+            "platform version" to m["platform version"].orEmpty(),
         )
+    }
+
+    private fun sensorFilesKey(name: String): String = when (name) {
+        "BatteryTemp" -> "battery_temp"
+        "Location" -> "location"
+        else -> name.replace(Regex("([a-z])([A-Z])"), "$1_$2").lowercase(Locale.US)
     }
 
     private fun measurementFiles(recording: Recording): List<File> =
