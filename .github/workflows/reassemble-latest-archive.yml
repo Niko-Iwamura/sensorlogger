@@ -1,0 +1,132 @@
+name: Reassemble latest split 7z archive
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/reassemble-latest-archive.yml
+      - 'Архив (2).7z.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reassemble-and-extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out archive parts
+        uses: actions/checkout@v4
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 1
+
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Validate volume sequence and reassemble
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          parts=( "Архив (2).7z".[0-9][0-9][0-9] )
+          if (( ${#parts[@]} < 2 )); then
+            echo "Expected at least two numbered volumes for Архив (2).7z" >&2
+            exit 1
+          fi
+
+          python3 - "${parts[@]}" <<'PY'
+          import os
+          import re
+          import sys
+
+          paths = sys.argv[1:]
+          numbered = []
+          for path in paths:
+              match = re.fullmatch(r"Архив \(2\)\.7z\.(\d{3})", os.path.basename(path))
+              if not match:
+                  raise SystemExit(f"Unexpected volume filename: {path}")
+              numbered.append((int(match.group(1)), path))
+
+          numbered.sort()
+          expected = list(range(1, len(numbered) + 1))
+          actual = [number for number, _ in numbered]
+          if actual != expected:
+              raise SystemExit(f"Volume sequence is incomplete: found {actual}, expected {expected}")
+
+          with open("volume-manifest.txt", "w", encoding="utf-8") as manifest:
+              manifest.write("Archive: Архив (2).7z\n")
+              manifest.write("Volumes (in concatenation order):\n")
+              total = 0
+              for number, path in numbered:
+                  size = os.path.getsize(path)
+                  total += size
+                  manifest.write(f"{number:03d}\t{size}\t{path}\n")
+              manifest.write(f"TOTAL_BYTES\t{total}\n")
+
+          with open("reassembled/Архив (2).7z", "wb") as target:
+              for _, path in numbered:
+                  with open(path, "rb") as source:
+                      while chunk := source.read(1024 * 1024):
+                          target.write(chunk)
+          PY
+
+          mkdir -p reassembled/extracted
+          sha256sum "reassembled/Архив (2).7z" > reassembled/archive-SHA256SUM.txt
+          cp volume-manifest.txt reassembled/
+          cat volume-manifest.txt
+
+      - name: Test joined archive (with native-volume fallback)
+        id: archive-test
+        shell: bash
+        run: |
+          set -euo pipefail
+          if 7z t "reassembled/Архив (2).7z" 2>&1 | tee reassembled/archive-test.log; then
+            echo "input=reassembled/Архив (2).7z" >> "$GITHUB_OUTPUT"
+            echo "mode=concatenated" >> "$GITHUB_OUTPUT"
+          else
+            echo "Concatenated stream did not test as a standalone archive; checking whether these are native 7-Zip volumes."
+            if 7z t "Архив (2).7z.001" 2>&1 | tee reassembled/native-volume-test.log; then
+              echo "input=Архив (2).7z.001" >> "$GITHUB_OUTPUT"
+              echo "mode=native-multivolume" >> "$GITHUB_OUTPUT"
+            else
+              echo "Neither the concatenated stream nor the native volume set passed 7z test." >&2
+              exit 1
+            fi
+          fi
+
+      - name: List and extract archive
+        env:
+          ARCHIVE_INPUT: ${{ steps.archive-test.outputs.input }}
+          ARCHIVE_MODE: ${{ steps.archive-test.outputs.mode }}
+        run: |
+          set -euo pipefail
+          7z l -slt "$ARCHIVE_INPUT" | tee reassembled/archive-listing.txt
+          7z x "$ARCHIVE_INPUT" -oreassembled/extracted -y -bd | tee reassembled/extraction.log
+          find reassembled/extracted -type f -printf '%P\t%s bytes\n' | sort \
+            > reassembled/extracted-file-list.txt
+          find reassembled/extracted -type f -print0 \
+            | sort -z \
+            | xargs -0 -r sha256sum \
+            > reassembled/extracted-SHA256SUMS.txt
+          {
+            echo "Archive: Архив (2).7z"
+            echo "Input mode: $ARCHIVE_MODE"
+            echo "Tested input: $ARCHIVE_INPUT"
+            echo "Extracted files: $(find reassembled/extracted -type f | wc -l)"
+            echo "Extracted directories: $(find reassembled/extracted -type d | wc -l)"
+            echo "Extracted bytes: $(du -sb reassembled/extracted | cut -f1)"
+          } | tee reassembled/RESULT.txt
+
+      - name: Upload joined archive, extracted files and inspection manifests
+        uses: actions/upload-artifact@v4
+        with:
+          name: arkhiv-2-reassembled-and-extracted
+          path: reassembled/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
