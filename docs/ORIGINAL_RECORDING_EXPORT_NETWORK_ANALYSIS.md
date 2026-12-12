@@ -169,7 +169,7 @@ The UI exposes per-sensor or per-group choices:
 
 Confirmed default periods:
 
-| Source | Default sampleFrequencyMs |
+| Source | getSensorSpeed fallback when no stored sensorState speed exists |
 |---|---:|
 | Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer, Compass | 10 ms (100 Hz) |
 | Barometer, Location, Light, Hinge, Activity | 0 ms (Max) |
@@ -181,7 +181,7 @@ Confirmed default periods:
 | Heart Rate, Wrist Motion, Watch Location/Barometer/Magnetometer/Microphone | 10 ms |
 | Microphone | lossy (quality mode, not a period) |
 
-**Default-rate source of truth:** the runtime getter getSensorSpeed (pseudo-source 671733–671862) explicitly returns 10 for ordinary inertial/magnetic sources (the health check separately requires Accelerometer speed = 10 ms), 0 for Barometer/Location/Light/Hinge/Activity, 1000 for Battery/Battery Temp/Brightness/Bluetooth, 2000 for Network, 40000 for WiFi, 10000 for Camera, and 10 for the listed watch sources. The Microphone special value is lossy. A different map at pseudo-source 1478376 disagrees for Barometer and Light; its purpose is not established as the native descriptor getter. Do not substitute that map for getSensorSpeed without tracing its consumer.
+**Sampling-source distinction:** getSensorSpeed (pseudo-source 671733–671862) returns a stored sensorState[name].speed when present, otherwise the fallback table above. getAllSensorSpeeds iterates the enabled state and calls that getter (around 570164). The health check explicitly expects Accelerometer speed = 10 ms. Separately, a map at pseudo-source 1478376 is used by buildNativeSensorList inside a SandboxScreen component, not proven to be the main Logger's recording descriptor defaults; it differs for Barometer (10), Light (100), and some other streams. Do not merge the SandboxScreen map with Logger sampling defaults. The exact sensorState initialisation path and the final enabled-descriptor assembly still need to be traced against the Logger start action.
 
 Compass shares Magnetometer's sampling speed; Watch Compass shares Watch Magnetometer's speed. Bluetooth peripheral keys share the Bluetooth sampling configuration. Enabling Wrist Motion expands into Watch Orientation, Watch Accelerometer, Watch Gravity, Watch Gyroscope and Watch TotalAcceleration at the same period.
 
