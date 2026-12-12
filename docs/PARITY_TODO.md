@@ -46,13 +46,18 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [x] Tags are editable, duplicate tags are ignored, and tag filtering exists.
 - [ ] Confirm Longest/Shortest duration behavior and recover durations for imported/original recordings.
 - [ ] Implement Smart Name (enabled by default): derive a display name from Location when enabled.
-- [ ] Trace and implement Smart Name priority (default / street / city); validate geocoding fallback and offline behavior before claiming exact parity.
-- [ ] Implement Cached Names toggle and 20-entry history with selection/reuse.
+- [ ] Implement Smart Name priority exactly: Default [name, street, postalCode, district, city, subregion], Prefer Street [street, district, city, subregion], Prefer City [city, district, subregion]. Native reverse-geocoding resolution still requires device/fixture validation.
+- [ ] Implement Cached Names toggle (default off) and 20-entry reusable-name history; entries are {name, latitude, longitude} when location is available and oldest entries are discarded when full.
 - [ ] Preserve comma normalization and all naming state independently of the UTC folder and version-3 Metadata.csv.
 
 ## P1 — Sensor settings and acquisition
 
-- [ ] Replace the global-only sampling UX with per-sensor/group Max, Up-to-N-Hz, Up-to-every-N-seconds/minutes and Custom Hz/ms.
+- [ ] Replace the global-only sampling UX with the original sensor-group selectors:
+  - Inertial/magnetic: min 2 ms, max 1,800,000 ms; quick choices 10 / 50 ms (100 / 20 Hz).
+  - Barometer and Location: min 50 ms, max 1,800,000 ms; quick choices 1,000 / 10,000 ms.
+  - Camera: min 500 ms, max 1,800,000 ms; quick choices 1,000 / 10,000 ms.
+  - Bluetooth: min 100 ms, max 10,000 ms; quick choices 200 / 1,000 ms.
+  - Each selector must provide Max, Custom, and period/frequency labels; Custom Frequency validates against 1,000/maxPeriod through 1,000/minPeriod and converts to 1,000/Hz ms. Custom Period validates the group's inclusive ms bounds.
 - [ ] Persist each source's enabled state and effective sampleFrequencyMs independently.
 - [x] Trace main Logger descriptor assembly. toggleRecording builds active descriptors from getDATA plus enabled Bluetooth peripherals, filters through getSensorEnabled, and supplies sampleFrequencyMs via getSensorSpeed. getSensorSpeed reads stored sensorState speed first, then its fallback table; the separate map at 1478376 belongs to SandboxScreen and is not Logger's recording default. Keep the two paths separate.
 - [ ] Keep native event flush interval (20 ms foreground / 100 ms background) distinct from sensor sampling periods and the 0.95 JS event throttle.
@@ -108,7 +113,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Compare Combined CSV output to original fixtures; the original aggregation loop is native and must not be inferred solely from Hermes JS.
 - [ ] Expose all local formats in the Details export UI: ZIP, JSON, Combined CSV, XLSX, KML and SQLite.
 - [ ] Implement export filename tokens: RECORDING_NAME, DATETIME_LOCAL_FORMATTED, DATETIME_UTC_FORMATTED, DEVICE_ID, PLATFORM, DATETIME_UTC_EPOCH, AGGREGATION_OPTION.
-- [ ] Add the 18 original filename presets and custom token ordering; default RECORDING_NAME-DATETIME_UTC_FORMATTED.
+- [ ] Add the 18 original filename presets and a token editor that can compose/reorder the token sequence; default RECORDING_NAME-DATETIME_UTC_FORMATTED. Preserve the observed preset-3 ID/sequence mismatch by following the actual sequence, not its label.
 - [ ] Allow AGGREGATION_OPTION only for Combined CSV; reset patterns containing it for non-aggregating formats.
 - [ ] Compute local-time filename tokens at export time.
 - [ ] Replace ACTION_SEND with local SAF document creation/save; keep the external share sheet out of the active local-only target.
