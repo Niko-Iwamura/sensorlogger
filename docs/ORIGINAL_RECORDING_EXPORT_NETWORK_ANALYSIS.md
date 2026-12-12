@@ -191,6 +191,16 @@ Compass shares Magnetometer's sampling speed; Watch Compass shares Watch Magneto
 
 **How the actual Logger applies these settings:** at recording start it enumerates the main Logger catalogue from getDATA(), appends the enabled Bluetooth peripheral entries, flattens the groups, removes sensors whose sensorState entry is not enabled, then maps each remaining item to the native descriptor {name, sampleFrequencyMs} using getSensorSpeed. Thus a setting is not active merely because a sensor is listed in the catalogue; its enabled state is checked before descriptor creation.
 
+The main Logger's start path also makes several deliberate descriptor adjustments before calling the native bridge:
+
+- Always append an Annotation descriptor.
+- If Accelerometer is enabled, append TotalAcceleration with the same sampleFrequencyMs as Accelerometer. If the device supports the required linear-acceleration and gravity inputs, the native path can produce the companion stream.
+- If Location is enabled and Additional Location Data is on, append LocationNetwork and LocationGps, both using the Location speed.
+- If Additional Orientation Data is enabled and Orientation is selected, append GameOrientation and GeomagneticOrientation using the respective getSensorSpeed fallback/state.
+- Add Rules/Mqtt descriptors only when those separate features are enabled; they remain parked for this rebuild's scope.
+- Battery, Battery Temp, Brightness, Network and WiFi are started through the generic getUpdates polling adapter using each descriptor's sampleFrequencyMs. Activity is emitted via its own recordActivityData callback.
+- For Bluetooth peripherals, the main Logger adds a BluetoothMetadata stream at 0 ms; peripherals have separate descriptor identities, and custom decoders can generate additional bluetooth-data-* event names.
+
 Additional sensor settings:
 - Uncalibrated Values: Calibrated Only / Both / Uncalibrated Only. Default Both. Affects Accelerometer, Gyroscope and Magnetometer families; fused Gravity and Orientation are unaffected.
 - Additional Location Data: default off. When enabled with Location, add LocationGps and LocationNetwork using Location's sampling period.
@@ -265,7 +275,7 @@ Network.csv is the current active connection. WiFi.csv is the list of nearby sca
 
 Bluetooth beacons are not Network.csv or WiFi.csv. The original builds a set of enabled peripheral descriptors, reads the Bluetooth RSSI threshold, parses the scan duration, and applies the Decode Values and GATT lookup settings. Individual peripherals use their own sensor keys (bluetooth-<lowercase MAC without colons>) and share the Bluetooth sampling speed (default 1000 ms). The original also adds a BluetoothMetadata descriptor at sampleFrequencyMs 0 for scan/device metadata. If a custom decoder is associated with a peripheral, decoded values are emitted under bluetooth-data-<decoder name>; the raw peripheral event and its decoder metadata are handled separately. Device metadata fields (name, localName, isConnectable, serviceUUIDs, manufacturer, model, hasDeviceInfo) are removed from the measurement-value object rather than repeated as ordinary numeric sensor fields.
 
-The GATT lookup setting has Off / During Scan / Always modes. Individual enabled peripherals can produce their own event streams; this is not a single generic Bluetooth snapshot. A root dumpsys snapshot is not a substitute for beacon scanning, per-peripheral identity, or decoded payloads.
+The GATT lookup setting has Off / During Scan / Always modes. The recording path adds BluetoothMetadata at 0 ms and records each enabled peripheral separately. Bluetooth decoded values can be emitted as bluetooth-data-<decoder name>; device metadata is stored separately from measurement values. Individual enabled peripherals can produce their own event streams; this is not a single generic Bluetooth snapshot. A root dumpsys snapshot is not a substitute for beacon scanning, per-peripheral identity, or decoded payloads.
 
 ### Android constraints and permission gap
 
