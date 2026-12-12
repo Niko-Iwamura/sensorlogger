@@ -21,6 +21,8 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CONTINUED_RECORDING_TRACE.md` | Generated line-numbered source windows for checkpoint scheduling/rotation, recovery, annotation, Orientation reset and Bluetooth paths. |
 | `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable checkpoint/recovery/annotation/BLE report with source-line citations. |
 | `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` | Human-readable export routing, JSON/SQLite/XLSX/Combined CSV/KML/ZIP implementation analysis. |
+| `CONTINUED_EXPORT_TRACE.md` | Generated line-numbered Hermes source excerpts for export queue, routing, tags, SQLite, XLSX and file reading. |
+| `trace_export_unresolved.py` | Reproducible extractor for the original JS export function source windows. |
 | `original-apk-1.71/native-export-smali-trace.txt` | Targeted DEX/Smali excerpts for export bridge, helpers, CSV aggregation and the KML Location.csv FileFilter. |
 | `trace_recording_unresolved.py` | Reproducible bounded extractor for the above source windows. |
 | `hbc-file-parser.*`, `hermes-*.{txt,log,exit}` | Bytecode parser output, logs, status codes, metadata and tool diagnostics. |
