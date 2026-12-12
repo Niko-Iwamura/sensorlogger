@@ -27,6 +27,14 @@ class RecordingWriter private constructor(
     @Volatile var rows: Long = 0
         private set
 
+    /** First storage error; retained so the service can stop rather than silently lose rows. */
+    @Volatile var ioFailure: IOException? = null
+        private set
+
+    private fun rememberFailure(error: IOException) {
+        if (ioFailure == null) ioFailure = error
+    }
+
     /** Hardware sensor values; pass SensorEvent.timestamp to retain sample time. */
     fun write(
         values: List<Double>,
@@ -39,6 +47,7 @@ class RecordingWriter private constructor(
         values: List<String>,
         measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
     ) {
+        if (ioFailure != null) return
         val epochNs = measurementElapsedNs + epochOffsetNs
         val elapsedSeconds = (measurementElapsedNs - startedElapsedNs) / 1_000_000_000.0
         val sb = StringBuilder(128)
@@ -51,7 +60,8 @@ class RecordingWriter private constructor(
         try {
             writer.write(sb.toString())
             rows++
-        } catch (_: IOException) {
+        } catch (error: IOException) {
+            rememberFailure(error)
         }
     }
 
@@ -59,7 +69,8 @@ class RecordingWriter private constructor(
     fun flush() {
         try {
             writer.flush()
-        } catch (_: IOException) {
+        } catch (error: IOException) {
+            rememberFailure(error)
         }
     }
 
@@ -68,7 +79,8 @@ class RecordingWriter private constructor(
         flush()
         try {
             writer.close()
-        } catch (_: IOException) {
+        } catch (error: IOException) {
+            rememberFailure(error)
         }
     }
 
