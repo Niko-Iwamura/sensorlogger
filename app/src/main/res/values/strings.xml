@@ -83,6 +83,13 @@
     <string name="sort_shortest">Shortest first</string>
     <string name="sort_name_az">Name A-Z</string>
     <string name="sort_name_za">Name Z-A</string>
+    <string name="filter_by_tag">Filter by Tag</string>
+    <string name="all_recordings">All recordings</string>
+    <string name="recording_tags">Recording Tags</string>
+    <string name="recording_tags_hint">Enter comma-separated tags. These tags are local catalogue metadata and are separate from timestamped annotations.</string>
+    <string name="tags_comma_separated">e.g. walking, indoors, test</string>
+    <string name="tags_saved">Recording tags saved</string>
+    <string name="tags_save_failed">Could not save recording tags</string>
     <string name="showing_one">Showing 1 of 1 Recording</string>
     <string name="showing_count">Showing %1$d of %2$d Recordings</string>
     <string name="export_recording">Export</string>
@@ -169,7 +176,7 @@
     <string name="health_check_sub">Diagnose Recording Issues</string>
     <string name="whats_new">What\'s New</string>
     <string name="whats_new_sub">Release notes</string>
-    <string name="whats_new_body">Rebuild 3.1 — stack navigation with the original\'s five tabs and child screens (View Sensor, recording Details, Console, Health Check), the sensor checklist grouped into sections, root-interface recording channels (cellular / Wi-Fi / Bluetooth / thermal via su) and timestamped annotations in Tags.csv.</string>
+    <string name="whats_new_body">Rebuild 3.1 — stack navigation with the original\'s five tabs and child screens (View Sensor, recording Details, Console, Health Check), the sensor checklist grouped into sections, root-interface recording channels (cellular / Wi-Fi / Bluetooth / thermal via su) and timestamped annotations in Annotation.csv.</string>
     <string name="feedback">Feedback</string>
     <string name="feedback_sub">Help improve Sensor Logger</string>
     <string name="feedback_note">Feedback for the original app goes to the developer through tszheichoi.com. This rebuild is a local parity exercise — no data leaves the device.</string>
@@ -186,7 +193,7 @@
     <string name="terms_body">This rebuild is for personal experimentation: record, export and inspect your own sensor data on your own device.</string>
     <string name="rebuild_info">Rebuild Info</string>
     <string name="rebuild_info_sub">Stack and data format</string>
-    <string name="about_stack">Stack parity: Kotlin, View-based UI with Material Components 3, coroutines and Flow — the same stack as the reference app. minSdk 24 / targetSdk 36, matching the original Sensor Logger 1.71 manifest.\n\nData parity: recordings are stored as folders named by UTC start time, one CSV per sensor with the header time,seconds_elapsed,fields, plus Metadata.csv, Manifest.csv and Tags.csv in every folder.</string>
+    <string name="about_stack">Stack parity: Kotlin, View-based UI with Material Components 3, coroutines and Flow — the same stack as the reference app. minSdk 24 / targetSdk 36, matching the original Sensor Logger 1.71 manifest.\n\nData parity: recordings are stored as folders named by UTC start time, one CSV per sensor with the header time,seconds_elapsed,fields, plus version-3 Metadata.csv, Annotation.csv and a rebuild inventory manifest.</string>
     <string name="version_build">Version %1$s Build %2$s</string>
     <string name="blank"></string>
     <string name="no_browser">No browser app found</string>
