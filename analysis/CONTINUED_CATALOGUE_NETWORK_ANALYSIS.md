@@ -102,6 +102,10 @@ A sequencing detail worth preserving during parity checks: this native bridge ca
 
 The JavaScript 31,000 ms minimum and the native plugin's “four scans per two minutes” message are separate observations. The first is a confirmed HBC guard; the second is the plugin's failure message. Their similarity is consistent with a rate-limit safeguard but does not prove that the JavaScript clamp was derived from the Android message.
 
+**JavaScript-to-recording normalization:** once the native promise returns a list, `getWiFiUpdates` maps each entry, explicitly deletes the native `timestamp`, and runs `encodeSsid` on its `SSID`; the other ScanResult fields remain on the object (1456883–1456937). The common `getUpdates` event wrapper recognizes array results and calls the recorder once per array element, attaching a generated event time based on `Date.now() * 1,000,000` (1457883–1458008). Thus one successful scan produces separate `WiFi` records for the APs observed in that scan, with a shared event-time basis; the Android ScanResult's own timestamp is not retained in the recorded values.
+
+**Potential rate-limit type mismatch:** when Android `startScan()` returns false, the native module resolves the explanatory string described above. The HBC `getWiFiUpdates` wrapper expects a non-boolean result to expose `.map()` and maps it as an array (1456912–1456937). A string does not satisfy that contract, so the rate-limit message appears likely to trigger a JS type error instead of becoming a structured Wi-Fi row. This is a source-level compatibility issue to verify in a runtime fixture, not a confirmed observed crash.
+
 **Important naming trap:** the nearby JavaScript `startScan` function at line 651861 is the Bluetooth LE scanner; its error message explicitly says `[startScan] ble error thrown` (line 651903). It is not the Wi-Fi scanner. The Wi-Fi path calls `reScanAndLoadWifiList()`, which reaches Android `WifiManager.startScan()`.
 
 
