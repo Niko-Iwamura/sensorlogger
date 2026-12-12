@@ -36,6 +36,20 @@ The first column is Unix epoch nanoseconds. The second is seconds since recordin
 
 The generic event writer derives columns from the first event for each source name, preserves the source's field order, and writes null/undefined fields as empty cells. The generic in-memory buffer has a 50 MB limit per source name; data beyond that cap is dropped with a warning. Several fast hardware streams use native fast paths instead of the generic JavaScript buffer.
 
+### Other periodic data fields
+
+The recovered recording fixtures show these exact data columns for common non-hardware sources:
+
+| File | Fields | Notes |
+|---|---|---|
+| Light.csv | lux | Ambient illuminance. |
+| Battery.csv | batteryLevel,batteryState,lowPowerMode,voltage,chargingCurrent,health | batteryLevel is a 0-1 fraction, not 0-100. |
+| BatteryTemp.csv | temperature | Battery temperature. |
+| Brightness.csv | brightness | 0-1 fraction; the UI converts it to a percentage for display. |
+| Network.csv | See Network section below | Active connection state, separate from WiFi scan results. |
+| WiFi.csv | See WiFi section below | One row per nearby AP result. |
+
+
 ### Metadata.csv v3
 
 The exact header is:
