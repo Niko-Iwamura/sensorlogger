@@ -5,7 +5,7 @@ from pathlib import Path
 
 SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
 OUT = Path("analysis/CONTINUED_RECORDING_TRACE.md")
-FUNCTIONS = ["checkpointRecording", "writePerSegmentFiles", "checkpoint", "recoverMissingRecordings", "toggleRecording"]
+FUNCTIONS = ["runRecordingStart", "checkpointRecording", "writePerSegmentFiles", "segmentTitle", "checkpoint", "splitRecording", "recoverMissingRecordings", "reportInterruptedRecordings", "captureOrientationOffset", "applyOrientationOffset", "getBluetoothSensors", "bleScan"]
 ANCHORS = ["millisecond_press_duration", "Annotation.csv", "orientationOffset", "setZero", "bookmark", "getBluetoothSensors", "decodeValues", "bluetooth-data-", "BluetoothMetadata"]
 
 def clip(lines, line_no, before, after):
