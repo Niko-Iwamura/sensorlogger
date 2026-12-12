@@ -122,6 +122,61 @@ jobs:
             echo "Extracted bytes: $(du -sb reassembled/extracted | cut -f1)"
           } | tee reassembled/RESULT.txt
 
+      - name: Expand nested evidence bundles for deeper review
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reassembled/bundles/original-apk-analysis reassembled/bundles/filters-round
+          original="reassembled/extracted/sensor-logger-original-apk-analysis-1.71.tar.gz"
+          filters="reassembled/extracted/sensorlogger-filters-round-2026-12-12.tar.gz"
+          test -s "$original"
+          test -s "$filters"
+          tar -tzf "$original" | sort > reassembled/bundles/original-apk-analysis-file-list.txt
+          tar -tzf "$filters" | sort > reassembled/bundles/filters-round-file-list.txt
+          tar -xzf "$original" -C reassembled/bundles/original-apk-analysis
+          tar -xzf "$filters" -C reassembled/bundles/filters-round
+          find reassembled/bundles -type f -printf '%P\t%s bytes\n' | sort \
+            > reassembled/nested-bundle-file-list.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("reassembled/bundles")
+          terms = re.compile(
+              r"network|wifi|wi-fi|bluetooth|recording|export|sampling|sensor|filter|"
+              r"metadata|annotation|checkpoint|resampl|aggregate|filename|smart.?name|"
+              r"locationgps|locationnetwork|csv|zip|sqlite|kml|json|excel",
+              re.I,
+          )
+          out = []
+          extensions = {".txt", ".md", ".js", ".json", ".xml", ".csv", ".log"}
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or path.suffix.lower() not in extensions:
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8", errors="replace")
+              except OSError:
+                  continue
+              lines = text.splitlines()
+              hits = [i for i, line in enumerate(lines) if terms.search(line)]
+              if not hits:
+                  continue
+              out.append(f"\n===== {path.relative_to(root)} ({len(lines)} lines; {len(hits)} matching lines) =====")
+              selected = set()
+              for i in hits:
+                  selected.update(range(max(0, i-2), min(len(lines), i+3)))
+              last = -2
+              for i in sorted(selected):
+                  if i > last + 1:
+                      out.append("...")
+                  out.append(f"{i+1}: {lines[i]}")
+                  last = i
+          Path("reassembled/RELEVANT-EVIDENCE-EXCERPTS.txt").write_text("\n".join(out), encoding="utf-8")
+          print(f"Scanned {len(list(root.rglob('*')))} nested paths; wrote {len(out)} evidence lines.")
+          PY
+          cat reassembled/bundles/original-apk-analysis-file-list.txt
+          cat reassembled/bundles/filters-round-file-list.txt
+
       - name: Upload joined archive, extracted files and inspection manifests
         uses: actions/upload-artifact@v4
         with:
