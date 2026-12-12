@@ -213,7 +213,9 @@ Network.csv is the current active connection. WiFi.csv is the list of nearby sca
 
 ### Bluetooth capture is a separate radio source
 
-Bluetooth beacons are not Network.csv or WiFi.csv. The original has a Bluetooth peripheral model, a shared Bluetooth sampling speed (default 1000 ms), scan duration, RSSI threshold, and optional decoded payload expansion. Individual enabled peripherals can produce their own event streams. A root dumpsys snapshot is not a substitute for beacon scanning and decoded payloads.
+Bluetooth beacons are not Network.csv or WiFi.csv. The original builds a set of enabled peripheral descriptors, reads the Bluetooth RSSI threshold, parses the scan duration, and applies the Decode Values and GATT lookup settings. Individual peripherals use their own sensor keys (bluetooth-<lowercase MAC without colons>) and share the Bluetooth sampling speed (default 1000 ms). The original also adds a BluetoothMetadata descriptor at sampleFrequencyMs 0 for scan/device metadata. If a custom decoder is associated with a peripheral, decoded values are emitted under bluetooth-data-<decoder name>; the raw peripheral event and its decoder metadata are handled separately. Device metadata fields (name, localName, isConnectable, serviceUUIDs, manufacturer, model, hasDeviceInfo) are removed from the measurement-value object rather than repeated as ordinary numeric sensor fields.
+
+The GATT lookup setting has Off / During Scan / Always modes. Individual enabled peripherals can produce their own event streams; this is not a single generic Bluetooth snapshot. A root dumpsys snapshot is not a substitute for beacon scanning, per-peripheral identity, or decoded payloads.
 
 ### Android constraints and permission gap
 
