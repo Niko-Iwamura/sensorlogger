@@ -293,3 +293,30 @@ The full analysis is [analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md](analysis
 - There is no global tag registry shown in this flow: tag names and counts are derived from the tags arrays stored on individual recording records.
 
 These findings are static HBC pseudo-source observations. The duration-sort discrepancy, tag edge cases and backup-warning interaction should be validated against original-app runtime fixtures before claiming byte-for-byte behavioral parity.
+
+
+## 13. Continued source trace: Smart Name priority and export naming gate
+
+The detailed report is [analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md](analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md), with generated line-numbered evidence in [analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md](analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md).
+
+### Smart Name
+
+- The Settings UI exposes a Smart Name toggle and a priority picker; the toggle defaults to enabled and the priority defaults to `default` (571176–571233; UI around 1184911–1184990).
+- The three priority field orders are explicit:
+  - Default: `name, street, postalCode, district, city, subregion`.
+  - Prefer Street: `street, district, city, subregion`.
+  - Prefer City: `city, district, subregion`.
+  (1185254–1185269).
+- In `gotData`, valid GPS location events (coordinates present and non-NaN) enter a name-resolution branch. Under its closure guards, the app calls `Location.reverseGeocodeAsync` and tests the selected priority fields. Null/missing values, excluded strings, numeric-only strings and empty strings are skipped; a usable candidate is retained (1436080–1436216).
+- The preceding injected lookup helper and final application of the selected candidate are not fully resolved from the decompiled closure map. Do not claim that every location fix causes a network geocode or that the candidate is immediately committed as the final title.
+- Cached-name entries are written during manual rename as `{name, latitude, longitude}` and the cache is capped at 20; the picker reuse/selection UI remains open for tracing.
+
+### Custom File Names and subscription state
+
+- ExportScreen presents the 18 token-sequence naming presets and token labels; the traced component does not show a free-form token editor.
+- If an aggregation token preset is selected with a non-CSV export format, the handler shows an incompatible-naming-pattern alert (1372139–1372303).
+- The no-subscription/null-entitlement branch invokes `subscriptionNag` using the Custom File Names title/message; the localized copy says the feature is only available to paying subscribers (resource string around 565327).
+- The generic `isPaidSubscriber` helper treats null and literal `free` as unpaid (573191–573214), while the option-row handler checks only for a non-null subscription value (1372247–1372286). Confirm the actual free-tier store representation before treating those gates as equivalent.
+- The preset ID `RECORDING_NAME-DATETIME_UTC_FORMATTED-DEVICE_ID-PLATFORM` maps to a token sequence that omits `PLATFORM` (1065660–1065667). Preserve this discrepancy as an observed source inconsistency until runtime verification.
+
+The HBC pseudo-source supports the above selection and field-validation observations. Cached-name UI reuse, actual subscription-state normalization and physical export-path results still require runtime/fixture confirmation.
