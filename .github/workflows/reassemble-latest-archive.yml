@@ -39,6 +39,7 @@ jobs:
             exit 1
           fi
 
+          mkdir -p reassembled/extracted
           python3 - "${parts[@]}" <<'PY'
           import os
           import re
@@ -75,7 +76,6 @@ jobs:
                           target.write(chunk)
           PY
 
-          mkdir -p reassembled/extracted
           sha256sum "reassembled/Архив (2).7z" > reassembled/archive-SHA256SUM.txt
           cp volume-manifest.txt reassembled/
           cat volume-manifest.txt
