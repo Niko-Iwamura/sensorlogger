@@ -78,6 +78,18 @@ object SelectionStore {
         prefs(context).edit().putBoolean(key, on).apply()
     }
 
+    fun locationCloakingMode(context: Context): LocationCloakingMode =
+        runCatching {
+            LocationCloakingMode.valueOf(
+                prefs(context).getString("location_cloak_mode", LocationCloakingMode.PRECISE.name)
+                    ?: LocationCloakingMode.PRECISE.name
+            )
+        }.getOrDefault(LocationCloakingMode.PRECISE)
+
+    fun setLocationCloakingMode(context: Context, mode: LocationCloakingMode) {
+        prefs(context).edit().putString("location_cloak_mode", mode.name).apply()
+    }
+
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }
