@@ -21,7 +21,14 @@ object RecordingsRepository {
         File(context.getExternalFilesDir(null) ?: context.filesDir, "Recordings")
 
     fun list(context: Context, mode: SortMode = SortMode.NEWEST): List<Recording> {
-        val dirs = root(context).listFiles { f -> f.isDirectory } ?: return emptyList()
+        // New parity recordings are stored directly in app-private files/.
+        // Also scan the previous external-files/Recordings location so upgrades
+        // do not make recordings created by earlier rebuilds disappear.
+        val roots = listOf(context.filesDir, root(context), File(context.filesDir, "Recordings"))
+        val dirs = roots.flatMap { base ->
+            base.listFiles { child -> child.isDirectory && File(child, "Metadata.csv").isFile }?.toList().orEmpty()
+        }.distinctBy { dir -> try { dir.canonicalPath } catch (_: Exception) { dir.absolutePath } }
+        if (dirs.isEmpty()) return emptyList()
         return dirs.map { load(it) }
             .sortedWith(
                 when (mode) {
@@ -71,7 +78,7 @@ object RecordingsRepository {
                     it.name !in setOf("Metadata.csv", "Manifest.csv", "Tags.csv")
             } ?: 0
         }
-        val size = dir.listFiles()?.sumOf { it.length() } ?: 0L
+        val size = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
         val started = recordedEpochMs ?: parseStampLocal(dir.name) ?: dir.lastModified()
         return Recording(dir, displayName ?: dir.name, started, duration, sensors, size)
     }
@@ -96,9 +103,10 @@ object RecordingsRepository {
         }
     }
 
-    /** Local folder stamp; new recordings carry an explicit UTC epoch in metadata. */
+    /** Original folder stamp is UTC; metadata epoch takes precedence when present. */
     private fun parseStampLocal(name: String): Long? = try {
         java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
             .parse(name)?.time
     } catch (_: Exception) {
         null
