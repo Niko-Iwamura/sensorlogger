@@ -30,5 +30,5 @@ object LocationCloaking {
     }
 
     private fun roundFinite(value: Double, factor: Double): Double =
-        if (value.isFinite()) kotlin.math.round(value * factor) / factor else value
+        if (value.isFinite()) kotlin.math.floor(value * factor + 0.5) / factor else value
 }
