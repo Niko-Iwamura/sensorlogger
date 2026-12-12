@@ -18,6 +18,9 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `original-app-pseudo.js.gz` | Full reconstructed pseudo-source output from `hermes-decompiler`; compressed because it is large. It is not original JavaScript and must be treated as an imperfect reconstruction. |
 | `original-app.hasm.gz` | Full Hermes disassembly produced by `hbc-disassembler`, compressed for Git storage. |
 | `recording-filter-index.txt` | Grep index of recording, sensor, sampling, metadata, checkpoint, and processing-related identifiers in the reconstructed source. |
+| `CONTINUED_RECORDING_TRACE.md` | Generated line-numbered source windows for checkpoint scheduling/rotation, recovery, annotation, Orientation reset and Bluetooth paths. |
+| `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable continuation report with source-line citations, confidence notes and rebuild implications. |
+| `trace_recording_unresolved.py` | Reproducible bounded extractor for the above source windows. |
 | `hbc-file-parser.*`, `hermes-*.{txt,log,exit}` | Bytecode parser output, logs, status codes, metadata and tool diagnostics. |
 | `dump-*` | Hermes structured dumps (strings, functions, function sources, string kinds, CommonJS modules and object shapes) when the installed parser supports them. |
 | `xref-*` | Cross-reference query output and diagnostics for selected function names. |
@@ -38,6 +41,6 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 
 ## Reproduce
 
-Run the GitHub Actions workflow `.github/workflows/inspect-original-apks.yml` on branch `inspect-original-apks`. It regenerates the analysis outputs from the checked-in source archives and republishes the evidence to both `inspect-original-apks` and `main`.
+Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to regenerate the original evidence bundle. Run `.github/workflows/trace-recording-unresolved.yml` to regenerate the targeted source windows in `CONTINUED_RECORDING_TRACE.md` and its Actions artifact. The human-readable continuation report is maintained alongside the evidence.
 
 Tool versions, exit codes, logs and source inventories are retained so later reviewers can distinguish successful outputs from failed or unsupported decompiler passes.
