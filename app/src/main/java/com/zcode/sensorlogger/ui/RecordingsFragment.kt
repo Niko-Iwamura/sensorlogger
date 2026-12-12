@@ -32,6 +32,7 @@ import java.util.Locale
 /** Recording folders with Select / Cloud / WiFi / Sort toolbar actions and the count footer. */
 class RecordingsFragment : Fragment() {
     private var sortMode = SortMode.NEWEST
+    private var tagFilter: String? = null
     private val selected = HashSet<String>()
     private var selecting = false
     private lateinit var adapter: RecordingsAdapter
@@ -71,6 +72,7 @@ class RecordingsFragment : Fragment() {
                 }
                 R.id.action_cloud -> info(R.string.cloud_title, R.string.cloud_not_available)
                 R.id.action_wifi -> info(R.string.wifi_title, R.string.wifi_not_available)
+                R.id.action_filter_tags -> showTagFilter()
                 R.id.sort_newest -> sort(SortMode.NEWEST)
                 R.id.sort_oldest -> sort(SortMode.OLDEST)
                 R.id.sort_longest -> sort(SortMode.LONGEST)
@@ -87,8 +89,26 @@ class RecordingsFragment : Fragment() {
     }
     override fun onResume() { super.onResume(); reload() }
     private fun sort(mode: SortMode) { sortMode = mode; reload() }
+
+    private fun showTagFilter() {
+        val tags = RecordingsRepository.list(requireContext())
+            .flatMap { it.tags }
+            .distinct()
+            .sorted()
+        val labels = listOf(getString(R.string.all_recordings)) + tags
+        val selectedIndex = tagFilter?.let { tags.indexOf(it) + 1 }?.takeIf { it > 0 } ?: 0
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.filter_by_tag)
+            .setSingleChoiceItems(labels.toTypedArray(), selectedIndex) { dialog, which ->
+                tagFilter = if (which == 0) null else tags[which - 1]
+                dialog.dismiss()
+                reload()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
     private fun reload() {
-        val items = RecordingsRepository.list(requireContext(), sortMode)
+        val items = RecordingsRepository.list(requireContext(), sortMode, tagFilter)
         adapter.submit(items)
         emptyView.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         list.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
