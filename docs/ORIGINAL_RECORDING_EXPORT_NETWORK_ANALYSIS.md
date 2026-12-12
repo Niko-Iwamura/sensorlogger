@@ -120,7 +120,7 @@ These are two different mechanisms:
 
 ### Export filename pattern
 
-The original has a separate export filename pattern, independent of the recording's display name.
+The original has a separate export filename pattern, independent of the recording's display name. The Export screen contains a File Format section and a Naming Pattern section. Naming Pattern is a list of preset rows; the selected row is shown with a checkmark, and each row displays its token sequence visually (token pills separated by plus signs). The source does not show drag-to-reorder behavior in this component. The separate “Custom File Names” option is gated by the original subscription flow; its editor is not reconstructed here. For the local rebuild, make all 18 useful presets available without the original subscription restriction, but do not assume arbitrary token reordering until the custom-name editor is traced.
 
 Supported tokens:
 
@@ -161,7 +161,7 @@ The source contains a small internal inconsistency: preset 3's human-readable ID
 
 AGGREGATION_OPTION is valid only for Combined CSV. It expands to the selected aggregation configuration (interval, numeric aggregator, categorical aggregator, upsampling, plus an optional abs suffix). When a non-aggregating export format is selected, a pattern containing this token is reset to the default. Local date tokens are evaluated at export time, not recording time.
 
-The local rebuild should expose the useful filename tokens without reproducing the original commercial/subscription restrictions.
+The local rebuild should expose the 18 preset choices without reproducing the original commercial/subscription restrictions. The custom-name editor is a separate feature and remains an open trace item.
 
 ## 3. Sensor settings and acquisition rates
 
