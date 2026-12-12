@@ -20,6 +20,8 @@ FUNCTIONS = [
     "getUpdates", "useNetInfo",
     "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
+    "RecordingsScreen", "SortByView", "TagsScreen", "calculateAllTags",
+    "onToggleTag",
 ]
 ANCHORS = [
     "enableSmartName", "getEnableSmartName", "setEnableSmartName",
@@ -29,6 +31,12 @@ ANCHORS = [
     "isInternetReachable", "shouldFetchWiFiSSID", "cellularGeneration",
     "Network.csv", "WiFi.csv", "reScanAndLoadWifiList",
     "getScanResults", "startScan", "BSSID", "SSID", "capabilities",
+    "recordings.noMatchingTags", "recordings.showingCount",
+    "recordings.sortOptions.longestDuration",
+    "recordings.sortOptions.shortestDuration", "recordings.showAll",
+    "tagsScreen.enterNewTag", "tagsScreen.tagTooLong",
+    "tagsScreen.invalidTag", "tagsScreen.deleteTag",
+    "MAX_TAG_LENGTH", "checkReserved", "selectedTags",
 ]
 
 def clip(lines, line_no, before, after):
@@ -69,7 +77,16 @@ def main():
             out += ["No matching Original name marker found.", ""]
             continue
         for n, index in enumerate(hits[:3], 1):
-            after = 240 if name == "getNetworkUpdates" else 220 if name in ("getUpdates", "getFormatOptions", "?anon_2_getWiFiUpdates") else 190 if name == "startScan" else 92
+            after = (
+                900 if name == "RecordingsScreen" else
+                680 if name == "SortByView" else
+                740 if name == "TagsScreen" else
+                280 if name == "onToggleTag" else
+                70 if name == "calculateAllTags" else
+                240 if name == "getNetworkUpdates" else
+                220 if name in ("getUpdates", "getFormatOptions", "?anon_2_getWiFiUpdates") else
+                190 if name == "startScan" else 92
+            )
             out += [
                 f"#### Occurrence {n}: line {index+1}", "",
                 "~~~text", clip(lines, index+1, 8, after), "~~~", "",
@@ -87,7 +104,12 @@ def main():
             "",
         ]
         for n, index in enumerate(hits[:5], 1):
-            after = 100 if term in ("reScanAndLoadWifiList", "addCachedNamesValue") else 26
+            after = (
+                120 if term in ("reScanAndLoadWifiList", "addCachedNamesValue",
+                                "MAX_TAG_LENGTH", "checkReserved") else
+                80 if term.startswith("recordings.sortOptions.") or term.startswith("tagsScreen.") else
+                26
+            )
             out += [
                 f"#### Match {n}: line {index+1} (near {owner_marker(lines, index)})", "",
                 "~~~text", clip(lines, index+1, 6, after), "~~~", "",
