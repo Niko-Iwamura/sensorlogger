@@ -1,4 +1,5 @@
 name: Trace unresolved original recording paths
+# Bump this workflow revision when the source extractor changes.
 
 on:
   push:
