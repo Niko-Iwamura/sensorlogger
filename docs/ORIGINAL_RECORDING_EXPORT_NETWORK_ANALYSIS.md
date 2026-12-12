@@ -452,6 +452,9 @@ See [ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md](ORIGINAL_EXPORT_IMPLEMENTATION_
 - XLSX is a real SheetJS workbook but has a 10,000-row-per-sheet silent cap in the original.
 - SQLite creates StudyMetadata and Tags plus stream tables; the dynamic import excludes Metadata.csv, Tags.csv and manifest.csv, and includes Annotation.csv.
 - KML's FileFilter includes filenames ending in exact case-sensitive Location.csv only; optional LocationGps/LocationNetwork are not merged.
-- Export uses a temporary .tmp output, 1.5× disk-space estimate and final move after success; Tags.csv is emitted separately after export.
+- Export uses a temporary .tmp output, 1.5× disk-space estimate and final move after success; Tags.csv is written back into the source recording directory after export (not inside the chosen export file). A first export happens before this sidecar exists; repeat exports may see it, depending on each format's file filter.
 
 The original's CSV exporters split literal commas. The rebuild should use a proper CSV parser and treat that as an intentional correctness improvement.
+
+
+The reproducible JS source windows for export queueing and the SQLite/XLSX/ZIP helpers are available in [CONTINUED_EXPORT_TRACE.md](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/CONTINUED_EXPORT_TRACE.md).
