@@ -103,7 +103,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 ## P1 — Export, aggregation and local save
 
 - [x] ZIP export copies source recording files unchanged and excludes rebuild-private catalogue sidecar/manifest.
-- [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils.
+- [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils; original paths traced: JSON flat row array with sensor filename and serviceUUIDs/_decoded conversions; SQLite stream tables plus StudyMetadata/Tags; SheetJS one-sheet-per-CSV XLSX (original silently caps at 10k rows per sheet); native KML only consumes names ending in exact case-sensitive Location.csv.
 - [ ] Add Combined CSV (.csv) export; this is the only format that resamples/aggregates. Keep numeric vs categorical handling separate; numeric min/max/avg/median and categorical first/mode/last; null or forwardFill when no samples occur in a bucket.
 - [ ] Replace the current SpreadsheetML XML .xls helper with a genuine .xlsx workbook export; original uses SheetJS, one worksheet per CSV, sorted in reverse lexical filename order. Original silently caps each sheet at 10,000 rows; rebuild should not silently truncate.
 - [ ] Combined CSV interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s; use BigDecimal stepping from zero and left-closed/right-open bins labelled by left edge.
@@ -130,7 +130,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Add fixture tests for recording folder paths, Metadata.csv exact bytes, all CSV headers/order, timestamps, segment rotation and Annotation.csv press duration/bookmark/reset event semantics.
 - [ ] Add deterministic tests for per-sensor defaults, custom Hz/ms validation, throttle timing, compass, cloaking and stream selection.
 - [ ] Add fixtures for Network.csv, WiFi.csv and Bluetooth output, permission denial and Android scan throttling, including raw peripheral, metadata and custom-decoder streams.
-- [ ] Add export fixtures for ZIP/JSON/Combined CSV/XLSX/KML/SQLite, filename patterns, aggregation bins and local SAF save.
+- [ ] Add export fixtures for ZIP/JSON/Combined CSV/XLSX/KML/SQLite, filename patterns, aggregation bins and local SAF save; include duplicate headers/sheet names, 10k+ rows, quoted commas, missing Location.csv, and multi-segment folders.
 - [ ] Test imported original recordings and rebuild-created recordings in the same catalogue.
 - [ ] Verify Excel output is a valid .xlsx workbook, not SpreadsheetML XML renamed as .xls.
 - [ ] Run clean JVM tests and Android assemble; verify on a physical Android device with WiFi, cellular and Bluetooth, plus permission-denied and radio-disabled states.
