@@ -10,7 +10,12 @@
     <string name="view_sensor_action">View %1$s</string><string name="view_sensor_label">View sensor</string>
     <string name="all_settings">All Settings</string>
     <string name="settings_recording_workflow">Recording Workflow</string><string name="settings_rule_engine">Rule Engine</string>
-    <string name="settings_data_streaming">Data Streaming</string><string name="settings_sensor_configuration">Sensor Configuration</string>
+    <string name="settings_data_streaming">Data Streaming</string>
+    <string name="settings_location_cloaking">Location Cloaking</string>
+    <string name="location_cloak_precise">Precise (off)</string>
+    <string name="location_cloak_001">To 0.001°</string>
+    <string name="location_cloak_01">To 0.1°</string>
+    <string name="location_cloak_drop">Drop Coordinates</string><string name="settings_sensor_configuration">Sensor Configuration</string>
     <string name="settings_standardisation">Standardisation</string><string name="settings_sensor_zoo">Sensor Zoo</string>
     <string name="settings_sampling_frequencies">Sampling Frequencies</string><string name="settings_timestamps">Timestamps</string>
     <string name="settings_sensor_sections">Sensor Sections</string><string name="settings_annotations">Annotations</string>
