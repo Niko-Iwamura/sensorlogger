@@ -94,6 +94,43 @@ The JavaScript 31,000 ms minimum and the native plugin's “four scans per two m
 **Important naming trap:** the nearby JavaScript `startScan` function at line 651861 is the Bluetooth LE scanner; its error message explicitly says `[startScan] ble error thrown` (line 651903). It is not the Wi-Fi scanner. The Wi-Fi path calls `reScanAndLoadWifiList()`, which reaches Android `WifiManager.startScan()`.
 
 
+## 5. Recording-list filters, sorting and tag editor
+
+The local list is `RecordingsScreen` (HBC lines 1155426 onward). Do not confuse it with another component also named `Recordings` around line 1359049: that one belongs to a cloud-upload flow, and its `getTags` helper only reads `item.tags ?? []`.
+
+### Recording-list filter semantics
+
+- `RecordingsScreen` derives the available tag names from `Object.keys(calculateAllTags(recordings)).sort()` (1155611–1155631). The source helper walks all recordings and counts occurrences of each tag (1158893–1158933 in the Tags screen's inline equivalent; the exported `calculateAllTags` delegates to this same counter callback at 1159840–1159849).
+- The selected-tag state is filtered against the current available tag names. Stale selections for tags no longer present are dropped (1155633–1155658).
+- A recording passes the filter only when **every** selected tag is present in its `tags` array. It is an AND filter, not an OR filter. Missing/null `tags` are treated as an empty list (1155668–1155713).
+- With no selected tags, the list is not restricted by tag. The Show All chip clears the selected-tag array, and each tag chip toggles membership in that array (SortByView, 1157987–1158124).
+- The zero-state component receives two distinct messages: `recordings.noRecordings` and `recordings.noMatchingTags`. The list also renders `recordings.showingCount` with the filtered and total counts (1155902–1155924 and 1156236–1156243).
+
+### Sort choices and a likely duration-label mismatch
+
+The six displayed action-sheet options are Newest, Oldest, Longest Duration, Shortest Duration, Name A–Z and Name Z–A. The action-sheet callback writes the selected index directly into sort state; Cancel is index 6 (SortByView, 1157820–1157977).
+
+The list comparator dispatch at 1155714–1155899 maps the first two, last two labels as expected:
+- index 0: descending date (newest first);
+- index 1: ascending date (oldest first);
+- index 4: ascending title comparison (A–Z);
+- index 5: descending title comparison (Z–A).
+
+**Potential original-app bug:** the duration comparator branches appear reversed relative to their labels. Index 2 (labelled Longest Duration) sorts by `a0.duration - a1.duration`, which is ascending/shortest-first. Index 3 (labelled Shortest Duration) sorts by `a1.duration - a0.duration`, which is descending/longest-first (1155779–1155873). The index is passed directly from the action sheet (1157820–1157977), so there is no intervening label-to-index remapping in this component. This is strong static evidence of a mismatch in the reconstructed HBC control flow, but a runtime fixture is still needed before treating it as a user-visible defect; retain the observation rather than silently “correcting” it in the rebuild.
+
+### Bulk selection and tag editing
+
+- List selection is index-based over the currently filtered/sorted `items`; opening Details maps the selected row to its recording `path` (1155951–1155969).
+- Delete maps selected indexes back to records, checks whether any selected item is not backed up while backup is enabled, warns about possible data loss, and after confirmation calls `deletePaths` with each selected record's path (1155980–1156091).
+- Tags navigates to `Tags` with the selected recording paths; Export navigates to `Export` with the selected recording objects. Both exit selection mode before navigation (1156110–1156209).
+- `TagsScreen` accepts either one `path` or multiple `paths`. It enters bulk mode only when `paths.length > 1`; otherwise it wraps the single path into a one-element list (1158811–1158880).
+- Tag names are not stored in a separate global registry. The screen counts the tags currently present on all recording records, sorts the resulting names, and derives each bulk selection's state as `full` (all selected recordings have the tag), `partial` (some have it) or `none` (none have it) (1158893–1159020).
+- Adding a tag trims the input, ignores empty input, rejects names longer than `MAX_TAG_LENGTH`, rejects values for which `checkReserved(tag)` is true, and then appends the tag to every selected recording where it is not already present. Each update is written through `updateRecording(path, {...record, tags})`; the input is cleared afterward (1159143–1159260).
+- In bulk mode, tapping a `full` tag removes it from every selected recording; tapping a `partial` or `none` tag adds it to every selected recording that lacks it (1159413–1159515). This is a useful parity detail: partial state is normalized to “all selected have it” on the first tap.
+- In single-record mode, tapping an existing tag opens a confirmation with Keep Tag / Delete Tag; confirming removes the tag from that recording. Tapping a missing tag adds it. This is record-local removal, not deletion from a global tag registry (1159291–1159412).
+
+**Parity implication:** implement tag filters as conjunctions, compute tag availability from the local recording catalogue, and keep the tag editor path-based. Bulk tag actions should normalize a partial selection to all-on, while removal should remove from all selected records. Preserve the delete warning's dependence on backup state.
+
 ## 5. Sensor setting accessors
 
 The settings accessors confirm that absent sensor-enable state is treated as disabled: `getSensorEnabled` reads `sensorState[name].enabled` and returns false when the value is absent/null (lines 671711–671731). `getSensorSpeed` performs name aliasing before looking up the stored `speed`: names beginning with `bluetooth` map to `Bluetooth`, `Compass` maps to `Magnetometer`, and `Watch Compass` maps to `Watch Magnetometer` (lines 671733 onward). Use the existing sensor-settings analysis for the per-sensor fallback values and UI validators.
@@ -104,9 +141,9 @@ The bounded extractor is `analysis/trace_catalogue_network_unresolved.py`. Its g
 
 The outstanding highest-value source work is now:
 
-1. Trace the Smart Name geocoding/priority algorithm, cached-name suggestion UI, and the complete rename/tag interaction path.
+1. Trace the Smart Name geocoding/priority algorithm and the cached-name suggestion UI (the rename/cache write path is known, but picker selection/reuse behavior remains open).
 2. Trace the Custom File Names editor and validate all 18 preset sequences (including the ID/sequence mismatch) against actual export path generation.
-3. Trace the Recordings screen tag-filter interaction and verify whether tag selection, search and sorting have additional persistence semantics.
+3. Check the apparent reversed duration-sort labels against runtime behavior; also test tag edge cases such as reserved names, max length, stale selections and mixed bulk states.
 4. Validate Wi-Fi scan success, rate-limit and permission-denied paths on runtime fixtures/physical Android versions; static Smali does not establish real-device behavior.
 5. Continue remaining sensor-specific filters and settings only where needed for the local recording parity scope.
 
