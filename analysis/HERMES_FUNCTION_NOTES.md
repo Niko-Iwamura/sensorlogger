@@ -107,3 +107,17 @@ The function named `standardiseData` near **1437011** returns an identity transf
 - `recoverMissingRecordings` **1462225**
 
 The function indices are approximate, bundle-specific offsets in the decompiler's output. Always inspect the emitted instruction body and call sites before implementing behavior.
+
+
+## Continued trace — checkpoint, recovery, annotation and BLE
+
+The later source pass resolves several earlier open questions. See `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` for line-by-line detail and `CONTINUED_RECORDING_TRACE.md` for generated source windows.
+
+- `runRecordingStart` at 1438578 reads checkpoint settings. Relative mode uses an interval of hours × 3,600,000 ms; Time of Day computes the next local wall-clock multiple-of-hours boundary and reschedules after firing (1440555–1440712).
+- `checkpoint` at 1441752 only splits while recording. `splitRecording` at 1441907 registers the segment, creates a new directory and calls `checkpointRecording`; that function closes current per-sensor writers. `writePerSegmentFiles` creates the segment's UTF-8 files.
+- `recoverMissingRecordings` at 1462225 discovers unindexed directories containing at least one CSV and rebuilds minimal catalogue entries. It does not repair/truncate/validate CSV contents or stitch segments. `reportInterruptedRecordings` at 1462804 logs last-exit reasons.
+- Annotation press duration is measured from press-in/out timestamp differences. Both presets and custom entries record `text` and `millisecond_press_duration`; empty text bookmarks the timestamp. Original text handling removes commas before recordNewData. See 1444038–1444232 and 1448720–1448744.
+- Orientation Set Zero captures the next Orientation event as baseline, logs `Orientation has been reset.`, subtracts Euler angles and applies inverse-baseline quaternion multiplication to subsequent readings. See 1433159–1433221, 1433958–1433993 and 1436486–1436511.
+- Bluetooth recording comprises raw per-device streams, event-driven `BluetoothMetadata`, and optional decoder-specific streams. Peripheral timestamps are aligned to wall time; variable-format decoder output is JSON in `_decoded`. Configured peripherals survive the RSSI discovery threshold. GATT Device Info lookup is distinct from decoder connections. See 651483–651853, 652361–652385 and 1439822–1440252.
+
+Static code trace does not establish real crash durability, exact native FS flush ordering, all BLE device behavior or timezone/DST correctness. Those remain fixture/device validation tasks.

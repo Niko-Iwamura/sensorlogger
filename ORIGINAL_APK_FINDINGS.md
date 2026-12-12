@@ -93,7 +93,7 @@ The original writes local recording data in segments, rather than relying solely
 - A segment-title helper formats the segment index with three digits and appends a date-derived title.
 - The recording settings UI exposes checkpoint intervals of 1 h / 3 h / 12 h / 24 h and Relative / Time of Day modes.
 
-This supports implementing a local segmented writer with periodic checkpointing. The exact crash-recovery guarantees and every segment filename convention have not yet been fully traced; they should not be inferred solely from the presence of the checkpoint functions.
+Checkpoint scheduling is now traced: Relative mode uses an elapsed interval measured from recording start; Time of Day computes the next local wall-clock multiple-of-hours boundary and reschedules after each split (pseudo-source 1440555–1440712). A split registers the segment, creates a new directory, closes current per-sensor writers through `checkpointRecording`, and writes new UTF-8 per-segment files (1441680–1441751, 1441752–1441845, 1441907–1442156, and 932949–933023). This is a true writer/segment boundary. Filesystem ordering and crash durability still require interrupted-session fixtures.
 
 ### Local recording catalogue
 
@@ -158,7 +158,7 @@ The original UI and bundle resources expose several local workflow features rele
 - **Rule Engine:** the UI/resources include an option to save rule-evaluation history in the recording; enabling it can enlarge recordings.
 - **Sensor section order:** a local getter/setter pair (`getSensorSectionOrder`, `setSensorSectionOrder`) stores the user's section order.
 
-The bundle also includes a function named `recoverMissingRecordings` (around index 1462225). Its full implementation and recovery conditions have not yet been mapped. Treat it as a lead for further analysis, not proof of a particular recovery algorithm.
+The `recoverMissingRecordings` implementation is now mapped (around 1462225): it finds unindexed directories, lists their contents, requires at least one `.csv` file, derives a date from the folder name and appends a minimal catalogue entry. Per-directory errors are caught independently. A companion `reportInterruptedRecordings` helper logs recovered paths and last-exit reasons (around 1462804). This is catalogue discovery only; it does not repair partial CSV rows, reconstruct missing samples or stitch segments. Do not equate catalogue recovery with data integrity.
 
 ## 7. Local-only implementation priorities
 
@@ -171,7 +171,7 @@ For the rebuild's local feature set, the original evidence supports this order:
 5. **Processing:** implement the separate resampling and aggregation settings, then validate their exact algorithms against original outputs.
 6. **Privacy and units:** implement location cloaking and investigate the real standardisation conversion path.
 7. **Workflow controls:** annotations, cached/smart names, Keep Awake, Proximity Lock, recording-on-boot, and sensor-section ordering.
-8. **Recovery:** trace `recoverMissingRecordings` and checkpoint behavior before claiming crash-recovery parity.
+8. **Recovery:** reproduce conservative catalogue discovery separately from writer durability; validate CSV tails, partial-line behavior and segment state after killing the process. The original source scan does not prove that the CSV contents are repaired.
 
 ### Explicitly outside this local scope
 
@@ -189,3 +189,34 @@ The following names are useful search anchors in the HBC99 bundle:
 - Recording engine / file output: `checkpointRecording` (932803), `writeMetadata` (931755), `stopRecording` (933229), `standardiseData` (1437011), `writePerSegmentFiles` (1441680), `checkpoint` (1441752), `recoverMissingRecordings` (1462225).
 
 These indices are approximate navigation aids; always verify the surrounding instructions and call sites before porting behavior.
+
+
+## 9. Continued source trace: annotation, Orientation reset and Bluetooth
+
+The full continuation with line-numbered evidence is in [analysis/CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md](analysis/CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md); generated source windows are in [analysis/CONTINUED_RECORDING_TRACE.md](analysis/CONTINUED_RECORDING_TRACE.md).
+
+### Annotation events
+
+- The Annotation button records press-in and press-out event timestamps; duration is their difference in milliseconds (1444038–1444207).
+- Preset and custom actions record the same `annotation` event schema with `text` and `millisecond_press_duration`, with event time converted to nanoseconds (1444214–1444232, 1448720–1448744).
+- Empty custom text is explicitly supported as a timestamp-only bookmark (resource string 565189; prompt path 1448691–1448719).
+- Both preset and custom text paths remove commas before `recordNewData`. This is lossy text normalization, not CSV escaping (1444224–1444231, 1448735–1448743).
+- A rebuild should preserve bookmark and press-duration semantics while making an explicit compatibility decision about comma removal and still escaping CSV fields correctly.
+
+### Orientation Set Zero
+
+The action arms a one-shot flag. The first subsequent Orientation event supplies the baseline, and the app emits `Orientation has been reset.` as a zero-duration annotation (1433958–1433993, 1436486–1436498). Later Orientation values subtract the baseline yaw/pitch/roll and multiply the current quaternion by the conjugate of the baseline quaternion (1433159–1433221 and following quaternion multiplication code). It does not physically calibrate the device or alter other sensors/prior samples.
+
+### Bluetooth recording
+
+Bluetooth capture is not just a discovery list:
+- Raw per-peripheral value source: `bluetooth-<lowercase MAC without colons>` (1440235–1440252).
+- Device metadata source: `BluetoothMetadata`, event-driven descriptor with `sampleFrequencyMs: 0` (1439836–1439900); metadata contains id/name/localName/isConnectable/serviceUUIDs/manufacturer/model (1440094–1440118).
+- Optional decoder source: `bluetooth-data-<decoderName>-<lowercase MAC without colons>` (1439822–1439832, 1439981–1440002, 1440202–1440217).
+- Decoder event timestamps are aligned to wall time using a per-device offset; missing timestamps fall back to Date.now (1439947–1440002).
+- Variable-format decoder output is JSON under `_decoded`, with commas replaced by pipes (1440002–1440012, 1440190–1440207).
+- RSSI threshold filtering applies while selecting discovered peripherals, but already configured peripherals remain selectable below that threshold (651492–651529). GATT Device Info lookup and a custom decoder's connection/start callback are separate operations.
+
+The Bluetooth defaults are RSSI > -70 dBm, scan duration 4 s, Decode Values on and GATT Device Info Off (getters 572627, 572656, 573642 and 573671). The UI explains GATT lookup can briefly connect and interrupt some peripherals (resource 565222). The scan wrapper uses Sticky match mode, Balanced scan mode, AllMatches callback, all supported PHYs and non-legacy scanning (652361–652385).
+
+Static source evidence does not establish physical-device BLE interoperability, battery impact, permissions behavior or complete crash durability. Those remain fixture/device checks.

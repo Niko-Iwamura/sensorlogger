@@ -5,8 +5,17 @@ from pathlib import Path
 
 SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
 OUT = Path("analysis/CONTINUED_RECORDING_TRACE.md")
-FUNCTIONS = ["checkpointRecording", "writePerSegmentFiles", "checkpoint", "recoverMissingRecordings", "toggleRecording"]
-ANCHORS = ["millisecond_press_duration", "Annotation.csv", "orientationOffset", "setZero", "bookmark", "getBluetoothSensors", "decodeValues", "bluetooth-data-", "BluetoothMetadata"]
+FUNCTIONS = [
+    "runRecordingStart", "checkpointRecording", "writePerSegmentFiles",
+    "segmentTitle", "checkpoint", "splitRecording", "recoverMissingRecordings",
+    "reportInterruptedRecordings", "captureOrientationOffset",
+    "applyOrientationOffset", "getBluetoothSensors", "bleScan",
+]
+ANCHORS = [
+    "millisecond_press_duration", "Annotation.csv", "orientationOffset",
+    "getBluetoothScanningDuration", "getRssiThreshold", "BluetoothMetadata",
+    "bluetooth-data-", "setZero",
+]
 
 def clip(lines, line_no, before, after):
     lo = max(0, line_no - before - 1)
@@ -16,23 +25,28 @@ def clip(lines, line_no, before, after):
 def main():
     if not SOURCE.is_file():
         raise SystemExit(f"missing source archive: {SOURCE}")
-    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as f:
-        lines = f.read().splitlines()
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
     out = [
-        "# Continued original recording trace (Sensor Logger 1.71)", "",
+        "# Continued original recording source trace (Sensor Logger 1.71)", "",
         "Generated from analysis/original-apk-1.71/original-app-pseudo.js.gz.",
-        "This is decompiler pseudo-source, not original JavaScript. Offsets and closure/register names must be verified before porting.",
-        "", f"Source lines: {len(lines)}", ""
+        "This is reconstructed Hermes pseudo-source, not original JavaScript. Closure/register names may be imperfect.",
+        "", f"Source lines: {len(lines)}", "",
     ]
+
     for name in FUNCTIONS:
         hits = [i for i, line in enumerate(lines) if ("Original name: " + name) in line]
         out += [f"## Function: {name}", ""]
         if not hits:
-            out += ["No Original name marker found in the reconstructed source.", ""]
+            out += ["No matching Original name marker found.", ""]
             continue
-        out += [f"Occurrences: {', '.join(str(i+1) for i in hits)}", ""]
-        for n, i in enumerate(hits[:3], 1):
-            out += [f"### Occurrence {n} (source line {i+1})", "", "```text", clip(lines, i+1, 8, 130), "```", ""]
+        out += [f"Occurrences: {', '.join(str(i + 1) for i in hits)}", ""]
+        for number, index in enumerate(hits[:3], 1):
+            out += [
+                f"### Occurrence {number} (source line {index + 1})", "",
+                "SOURCE EXCERPT", clip(lines, index + 1, 8, 130), "END SOURCE EXCERPT", "",
+            ]
 
     for term in ANCHORS:
         hits = [i for i, line in enumerate(lines) if term.lower() in line.lower()]
@@ -40,14 +54,21 @@ def main():
         if not hits:
             out += ["No literal occurrence found.", ""]
             continue
-        out += [f"Occurrences: {len(hits)}; source lines: {', '.join(str(i+1) for i in hits[:30])}", ""]
-        for n, i in enumerate(hits[:6], 1):
-            out += [f"### Match {n} (source line {i+1})", "", "```text", clip(lines, i+1, 5, 24), "```", ""]
+        out += [
+            f"Occurrences: {len(hits)}; source lines: {', '.join(str(i + 1) for i in hits[:30])}",
+            "",
+        ]
+        for number, index in enumerate(hits[:6], 1):
+            out += [
+                f"### Match {number} (source line {index + 1})", "",
+                "SOURCE EXCERPT", clip(lines, index + 1, 5, 24), "END SOURCE EXCERPT", "",
+            ]
 
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
     for name in FUNCTIONS:
-        print(f"{name}: {sum((\"Original name: \" + name) in line for line in lines)} marker(s)")
+        count = sum(("Original name: " + name) in line for line in lines)
+        print(f"{name}: {count} marker(s)")
 
 if __name__ == "__main__":
     main()
