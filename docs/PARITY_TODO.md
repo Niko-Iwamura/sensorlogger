@@ -113,7 +113,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Compare Combined CSV output to original fixtures; the original aggregation loop is native and must not be inferred solely from Hermes JS.
 - [ ] Expose all local formats in the Details export UI: ZIP, JSON, Combined CSV, XLSX, KML and SQLite.
 - [ ] Implement export filename tokens: RECORDING_NAME, DATETIME_LOCAL_FORMATTED, DATETIME_UTC_FORMATTED, DEVICE_ID, PLATFORM, DATETIME_UTC_EPOCH, AGGREGATION_OPTION.
-- [ ] Add the 18 original filename presets and a token editor that can compose/reorder the token sequence; default RECORDING_NAME-DATETIME_UTC_FORMATTED. Preserve the observed preset-3 ID/sequence mismatch by following the actual sequence, not its label.
+- [ ] Add the 18 original filename preset choices; show each preset's ordered token sequence and the selected-state checkmark. Default RECORDING_NAME-DATETIME_UTC_FORMATTED. The recovered screen is a preset picker, not a drag-to-reorder token editor. The original Custom File Names feature is separate and subscription-gated; trace its editor before deciding whether to reproduce it. Preserve the observed preset-3 ID/sequence mismatch by following the actual sequence, not its label.
 - [ ] Allow AGGREGATION_OPTION only for Combined CSV; reset patterns containing it for non-aggregating formats.
 - [ ] Compute local-time filename tokens at export time.
 - [ ] Replace ACTION_SEND with local SAF document creation/save; keep the external share sheet out of the active local-only target.
