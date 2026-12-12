@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Extract focused original-HBC evidence for catalogue, naming, and network capture."""
+import gzip
+import re
+from pathlib import Path
+
+SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
+OUT = Path("analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md")
+
+FUNCTIONS = [
+    "updateRecording", "updateRecordingName", "addRecording",
+    "removeRecordings", "getRecording",
+    "getCachedNames", "addCachedNamesValue", "getCachedNamesEnabled",
+    "setCachedNamesEnabled", "getEnableSmartName", "setEnableSmartName",
+    "getSmartNamePriority", "setSmartNamePriority",
+    "getFileName", "setFileFormat", "setFileName", "getFormatOptions",
+    "makePath", "prepareExport",
+    "getNetworkUpdates", "getWifiUpdates", "getWiFiUpdates", "?anon_2_getWiFiUpdates",
+    "getNetworkData", "getWifiData", "getWiFiData", "getNetworkState",
+    "getUpdates", "useNetInfo",
+    "reScanAndLoadWifiList", "startScan",
+    "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
+]
+ANCHORS = [
+    "enableSmartName", "getEnableSmartName", "setEnableSmartName",
+    "smartNamePriority", "cachedNames", "cachedNamesValues",
+    "addCachedNamesValue", "Custom File Names",
+    "DATETIME_LOCAL_FORMATTED", "DATETIME_UTC_FORMATTED", "AGGREGATION_OPTION",
+    "isInternetReachable", "shouldFetchWiFiSSID", "cellularGeneration",
+    "Network.csv", "WiFi.csv", "reScanAndLoadWifiList",
+    "getScanResults", "startScan", "BSSID", "SSID", "capabilities",
+]
+
+def clip(lines, line_no, before, after):
+    lo = max(0, line_no - before - 1)
+    hi = min(len(lines), line_no + after)
+    return "\n".join(f"{i+1:>8}: {lines[i]}" for i in range(lo, hi))
+
+def owner_marker(lines, index, lookback=600):
+    lo = max(0, index - lookback)
+    for i in range(index, lo - 1, -1):
+        m = re.search(r"Original name: ([^,}]+)", lines[i])
+        if m:
+            return f"{m.group(1).strip()} (line {i+1})"
+    return "no nearby Original name marker"
+
+def main():
+    if not SOURCE.is_file():
+        raise SystemExit(f"missing source archive: {SOURCE}")
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    out = [
+        "# Continued original-source trace — catalogue, naming and network",
+        "",
+        "Generated from original-app-pseudo.js.gz (Hermes HBC99 reconstructed pseudo-source).",
+        "This is navigation evidence, not original JavaScript; decompiler closure/register names may be imperfect.",
+        f"Source lines: {len(lines)}",
+        "",
+        "## Function marker search",
+        "",
+    ]
+
+    for name in FUNCTIONS:
+        marker = "Original name: " + name
+        hits = [i for i, line in enumerate(lines) if marker in line]
+        out += [f"### Function: {name}", f"Occurrences: {len(hits)}", ""]
+        if not hits:
+            out += ["No matching Original name marker found.", ""]
+            continue
+        for n, index in enumerate(hits[:3], 1):
+            after = 240 if name == "getNetworkUpdates" else 220 if name in ("getUpdates", "getFormatOptions", "?anon_2_getWiFiUpdates") else 190 if name == "startScan" else 92
+            out += [
+                f"#### Occurrence {n}: line {index+1}", "",
+                "~~~text", clip(lines, index+1, 8, after), "~~~", "",
+            ]
+
+    out += ["## String / operation anchors", ""]
+    for term in ANCHORS:
+        hits = [i for i, line in enumerate(lines) if term.casefold() in line.casefold()]
+        out += [f"### Anchor: {term}", f"Occurrences: {len(hits)}", ""]
+        if not hits:
+            out += ["No literal occurrence found.", ""]
+            continue
+        out += [
+            "First source locations: " + ", ".join(str(i+1) for i in hits[:30]),
+            "",
+        ]
+        for n, index in enumerate(hits[:5], 1):
+            after = 100 if term in ("reScanAndLoadWifiList", "addCachedNamesValue") else 26
+            out += [
+                f"#### Match {n}: line {index+1} (near {owner_marker(lines, index)})", "",
+                "~~~text", clip(lines, index+1, 6, after), "~~~", "",
+            ]
+
+    OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
+    for name in FUNCTIONS:
+        print(f"{name}: {sum(('Original name: ' + name) in line for line in lines)} marker(s)")
+
+if __name__ == "__main__":
+    main()
