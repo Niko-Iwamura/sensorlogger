@@ -121,3 +121,18 @@ The later source pass resolves several earlier open questions. See `CONTINUED_RE
 - Bluetooth recording comprises raw per-device streams, event-driven `BluetoothMetadata`, and optional decoder-specific streams. Peripheral timestamps are aligned to wall time; variable-format decoder output is JSON in `_decoded`. Configured peripherals survive the RSSI discovery threshold. GATT Device Info lookup is distinct from decoder connections. See 651483–651853, 652361–652385 and 1439822–1440252.
 
 Static code trace does not establish real crash durability, exact native FS flush ordering, all BLE device behavior or timezone/DST correctness. Those remain fixture/device validation tasks.
+
+
+## Continued trace — actual export implementations
+
+See `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` for line-by-line export routing and behavior, and `original-apk-1.71/native-export-smali-trace.txt` for native DEX excerpts.
+
+- The export dispatcher routes ZIP through RNZipArchive, JSON/Combined CSV/KML through the native Android export bridge, and XLSX/SQLite through JS helpers (prepareExport 1059597–1060366).
+- Export writes to a .tmp destination, checks estimated required space ×1.5, then moves the successful temporary file to the final name (1059908–1059915, 1060117–1060128, 1060210–1060224). A separate Tags.csv is written afterward; it is not Annotation.csv (684485–684667).
+- JSON is a flat array of row objects with a sensor filename property; serviceUUIDs is pipe-split to an array and _decoded JSON is unpacked as top-level fields. The DEX writer uses simple comma splitting (jkb.smali 2010–2452).
+- SQLite creates StudyMetadata and Tags plus a table per stream CSV; it excludes Metadata.csv, Tags.csv and manifest.csv from the stream-table import. It uses first-row type inference and skips field-count-mismatched rows (sqlite helper 1061651–1062732).
+- XLSX is a real SheetJS workbook with one sheet per CSV, sorted in reverse filename order, but it silently stops appending after 10,000 rows per sheet (xlsx helper 1062732–1063165).
+- Combined CSV is native DEX aggregation: excludes Metadata.csv, Tags.csv and manifest.csv; includes Annotation.csv; builds a flattened seconds_elapsed header; uses BigDecimal left-closed/right-open bins; supports numeric min/max/avg/median and categorical first/mode/last; even-count median chooses the upper middle; mode ties resolve by first encountered; absolute applies before grouping; forwardFill carries previous values (ikb.smali 1058–1895; cm1.smali 627–2452).
+- KML accepts filenames ending in exact case-sensitive Location.csv; optional LocationGps.csv and LocationNetwork.csv are not included (bm1.smali 10–56). The output is KML 2.2 Route Placemarks (ikb.smali 447–970).
+
+Static reverse engineering does not establish exact output fixtures, all malformed CSV behavior, ZIP archive ordering or failure atomicity on every storage provider. Those remain validation items.
