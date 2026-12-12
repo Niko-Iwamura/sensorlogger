@@ -172,7 +172,7 @@ The original records **Network** and **WiFi** as separate ordinary sensor source
 
 ### Network.csv — current connection state
 
-Default sample period: 2000 ms. The original configures the native connectivity module with shouldFetchWiFiSSID=true, performs an initial fetch and listens for state changes.
+Default sample period: 2000 ms. The source is routed through the generic getUpdates adapter with that period; the Network getter configures the connectivity module with shouldFetchWiFiSSID=true and fetches the current state.
 
 Exact CSV field order:
 
@@ -191,7 +191,7 @@ Field meaning:
 - cellularGeneration: 2G/3G/4G/5G or null.
 - carrier: carrier name where available.
 
-The source is change/event driven, with the per-source two-second sampling configuration. Missing/unknown values should stay null/empty; do not derive them from unrelated root command output.
+The source uses the per-source two-second getUpdates sampling path. Do not model it as only a change listener. Missing/unknown values should stay null/empty; do not derive them from unrelated root command output.
 
 ### WiFi.csv — nearby scan results
 
