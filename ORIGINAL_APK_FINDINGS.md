@@ -189,3 +189,15 @@ The following names are useful search anchors in the HBC99 bundle:
 - Recording engine / file output: `checkpointRecording` (932803), `writeMetadata` (931755), `stopRecording` (933229), `standardiseData` (1437011), `writePerSegmentFiles` (1441680), `checkpoint` (1441752), `recoverMissingRecordings` (1462225).
 
 These indices are approximate navigation aids; always verify the surrounding instructions and call sites before porting behavior.
+
+## Addendum 2026-12-11: from decompiled JS (analysis/original-apk-1.71, original-app-pseudo.js.gz)
+- Metadata.csv is written by `writeMetadata`: header + one row (version 3, model name, start epoch ms,
+  time zone, "android", app version of the original app, device id, sensor names joined by "|",
+  per-sensor sampleFrequencyMs joined by "|", standardisation, Platform.Version).
+- Sensor file names: Accelerometer, AccelerometerUncalibrated, Gyroscope, Gravity, Orientation, Magnetometer,
+  TotalAcceleration, LocationGps, LocationNetwork, GameOrientation, GeomagneticOrientation, BluetoothMetadata.
+- Inertial sensors default to sampleFrequencyMs 0 (maximum rate). The rebuild defaults to ~5 Hz.
+- No JS writer found for SQLite or Annotation.csv; they are probably produced natively. The SQLite
+  layout (tables per sensor, metadata and tags) is only described in the UI text.
+- Export UI text: local times are decided at export time, exports are cached, naming patterns that
+  include aggregation are reset for non-aggregating formats.
