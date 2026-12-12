@@ -19,7 +19,9 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `original-app.hasm.gz` | Full Hermes disassembly produced by `hbc-disassembler`, compressed for Git storage. |
 | `recording-filter-index.txt` | Grep index of recording, sensor, sampling, metadata, checkpoint, and processing-related identifiers in the reconstructed source. |
 | `CONTINUED_RECORDING_TRACE.md` | Generated line-numbered source windows for checkpoint scheduling/rotation, recovery, annotation, Orientation reset and Bluetooth paths. |
-| `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable continuation report with source-line citations, confidence notes and rebuild implications. |
+| `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable checkpoint/recovery/annotation/BLE report with source-line citations. |
+| `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` | Human-readable export routing, JSON/SQLite/XLSX/Combined CSV/KML/ZIP implementation analysis. |
+| `original-apk-1.71/native-export-smali-trace.txt` | Targeted DEX/Smali excerpts for export bridge, helpers, CSV aggregation and the KML Location.csv FileFilter. |
 | `trace_recording_unresolved.py` | Reproducible bounded extractor for the above source windows. |
 | `hbc-file-parser.*`, `hermes-*.{txt,log,exit}` | Bytecode parser output, logs, status codes, metadata and tool diagnostics. |
 | `dump-*` | Hermes structured dumps (strings, functions, function sources, string kinds, CommonJS modules and object shapes) when the installed parser supports them. |
