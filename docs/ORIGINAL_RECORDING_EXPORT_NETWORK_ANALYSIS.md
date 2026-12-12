@@ -333,7 +333,7 @@ Recording-time behavior:
 - Location Cloaking: Precise (off), To 0.001°, To 0.1°, Drop; affects fused Location, LocationGps, LocationNetwork and watch Location.
 - System Compass transform: derives magneticBearing from the magnetic-field vector. It is not tilt compensated.
 - Bluetooth Decode: expands the decoded payload when enabled (default on).
-- RSSI Threshold: filters weak Bluetooth scan results (default > -70 dBm).
+- RSSI Threshold: filters weak discovered peripherals during selection (default > -70 dBm); already configured peripherals remain selectable even below the threshold. This is not a blanket recorder row filter.
 - Uncalibrated selection: default Both.
 - Additional Location streams: default off.
 - Standardise Units & Frames: supported external accessory conversions; default off.
