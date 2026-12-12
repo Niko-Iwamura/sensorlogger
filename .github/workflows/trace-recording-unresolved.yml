@@ -1,5 +1,8 @@
 name: Trace unresolved original recording paths
-# Bump this workflow revision when the source extractor changes.
+
+concurrency:
+  group: original-apk-analysis-${{ github.ref }}
+  cancel-in-progress: false
 
 on:
   push:
@@ -35,6 +38,8 @@ jobs:
           git add analysis/CONTINUED_RECORDING_TRACE.md
           if ! git diff --cached --quiet; then
             git commit -m "Add continued original recording source trace"
+            git fetch origin inspect-original-apks
+            git rebase origin/inspect-original-apks
             git push origin HEAD:refs/heads/inspect-original-apks
           fi
 
