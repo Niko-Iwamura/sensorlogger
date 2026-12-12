@@ -423,7 +423,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 SensorCatalog.BRIGHTNESS -> {
                     try {
                         val b = Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS)
-                        writers[key]?.write(listOf(b.toDouble()))
+                        writers[key]?.write(listOf((b / 255.0).coerceIn(0.0, 1.0)))
                         row(key)
                     } catch (_: Settings.SettingNotFoundException) {
                     } catch (_: SecurityException) {
@@ -664,11 +664,22 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val bAcc = if (Build.VERSION.SDK_INT >= 26 && location.hasBearingAccuracy()) {
             location.bearingAccuracyDegrees.toDouble()
         } else 0.0
-        writer.write(
+        val coordinates = LocationCloaking.apply(
+            location.latitude,
+            location.longitude,
+            SelectionStore.locationCloakingMode(this),
+        )
+        writer.writeRow(
             listOf(
-                location.latitude, location.longitude, location.altitude,
-                vAcc, hAcc, location.speed.toDouble(), sAcc,
-                location.bearing.toDouble(), bAcc,
+                coordinates.latitude?.toString().orEmpty(),
+                coordinates.longitude?.toString().orEmpty(),
+                location.altitude.toString(),
+                vAcc.toString(),
+                hAcc.toString(),
+                location.speed.toString(),
+                sAcc.toString(),
+                location.bearing.toString(),
+                bAcc.toString(),
             ),
             location.elapsedRealtimeNanos,
         )
