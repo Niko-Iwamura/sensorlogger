@@ -1,3 +1,5 @@
+> **Parked / out of active scope.** The current parity work is limited to recordings, exports, sensor configuration, recording-time filters, naming, and ordinary Network/WiFi/Bluetooth capture. This Rule Engine analysis is retained as reference material only; do not implement it as part of the active TODO unless the scope changes.
+
 # Original Sensor Logger 1.71 — Rule Engine analysis
 
 **Reference:** com.kelvin.sensorapp 1.71, Hermes HBC99  
