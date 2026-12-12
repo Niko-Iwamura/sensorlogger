@@ -196,13 +196,14 @@ These indices are approximate navigation aids; always verify the surrounding ins
   per-sensor sampleFrequencyMs joined by "|", standardisation, Platform.Version).
 - Sensor file names: Accelerometer, AccelerometerUncalibrated, Gyroscope, Gravity, Orientation, Magnetometer,
   TotalAcceleration, LocationGps, LocationNetwork, GameOrientation, GeomagneticOrientation, BluetoothMetadata.
-- Runtime-default correction (pseudo.js getSensorSpeed, 671733–671862): Accelerometer, Gravity,
-  Gyroscope, Orientation, Magnetometer and Compass return 10 ms (100 Hz); Barometer, Location,
-  Light, Hinge and Activity return 0 (Max); Battery, Battery Temp, Brightness and Bluetooth return
-  1000 ms; Network 2000; WiFi 40000; Camera 10000; listed Watch sources 10 ms; Microphone is
-  "lossy". Health-check logic explicitly requires Accelerometer speed = 10 ms. An auxiliary map at
-  pseudo.js 1478376 disagrees for Barometer/Light and has not been proven to feed native descriptors.
-  Prefer getSensorSpeed for sampleFrequencyMs.
+- Sampling-source clarification: getSensorSpeed (pseudo.js 671733–671862) returns a stored
+  sensorState[name].speed first, and only then uses its own fallback values (Accelerometer and
+  inertial/magnetic names 10 ms; Barometer/Location/Light/Hinge/Activity 0; Battery/Battery Temp/
+  Brightness/Bluetooth 1000; Network 2000; WiFi 40000; Camera 10000; listed Watch sources 10;
+  Microphone lossy). The health check explicitly expects Accelerometer speed = 10 ms.
+  A separate map at pseudo.js 1478376 is consumed by buildNativeSensorList inside SandboxScreen
+  and differs for Barometer/Light; it is not proven to drive the main Logger. Main Logger
+  sensorState initialization and final descriptor assembly still need tracing.
 - File names: the rebuild's names already match for Accelerometer, Gyroscope, Gravity, Orientation,
   Magnetometer, Battery and Tags. LocationGps/LocationNetwork are extra streams that "Additional Location"
   adds, so Location.csv does not need renaming.
