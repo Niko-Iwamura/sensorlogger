@@ -54,7 +54,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 - [ ] Replace the global-only sampling UX with per-sensor/group Max, Up-to-N-Hz, Up-to-every-N-seconds/minutes and Custom Hz/ms.
 - [ ] Persist each source's enabled state and effective sampleFrequencyMs independently.
-- [ ] Verify defaults against runtime getSensorSpeed (pseudo-source 671733–671862): inertial/magnetic 10 ms (100 Hz); Barometer/Location/Light/Hinge/Activity 0 ms; Battery/Battery Temp/Brightness/Bluetooth 1000 ms; Network 2000 ms; WiFi 40000 ms; Camera 10000 ms; Watch sensors 10 ms; Microphone lossy quality mode. An apparently different rate map at 1478376 disagrees for Barometer/Light and needs source-context tracing before use.
+- [ ] Trace Logger sensorState initialization and final enabled-descriptor assembly before freezing per-sensor defaults. getSensorSpeed (671733–671862) returns stored speeds when set and otherwise has a fallback; the health check expects Accelerometer 10 ms. The separate rate map at 1478376 belongs to buildNativeSensorList inside SandboxScreen and is not proven to drive the main Logger. Keep the two paths separate.
 - [ ] Keep native event flush interval (20 ms foreground / 100 ms background) distinct from sensor sampling periods and the 0.95 JS event throttle.
 - [x] System Compass uses magnetic-field vector bearing; Compass can share the Magnetometer event source.
 - [ ] Implement uncalibrated selection: Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer; preserve fallback warnings.
