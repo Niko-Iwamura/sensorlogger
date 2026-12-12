@@ -33,9 +33,10 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [x] The Recordings screen filters by local recording tags.
 - [x] Writer I/O errors are retained; the service stops and attempts to mark an incomplete recording.
 - [ ] Verify Metadata.csv bytes and values against original 1.71 fixtures, including sensor ordering, sampleRateMs, timezone, appVersion and device-id provenance.
-- [ ] Complete Annotation.csv parity: press duration, pending annotations, bookmark-only events and automatic orientation-reset annotation.
-- [ ] Add checkpoint segments: 1 / 3 / 12 / 24 hour presets; Relative and Time of Day modes; midnight/on-hour schedules; NNN - <date or name> segment directories.
-- [ ] Trace and validate incomplete-recording discovery/recovery using interrupted recording fixtures.
+- [ ] Complete Annotation.csv parity: measure press duration from press-in/out timestamps; support empty-text bookmark events; preserve the automatic `Orientation has been reset.` annotation with zero duration. Original removes commas from annotation text before recording; make and test an explicit compatibility decision, then CSV-escape fields correctly.
+- [ ] Add checkpoint segments: 1 / 3 / 12 / 24 hour presets; Relative uses elapsed interval from recording start, while Time of Day schedules the next local wall-clock multiple-of-hours boundary; retain midnight/on-hour schedules and NNN - <date or name> segment directories. Checkpoints close current per-sensor writers and rotate to a new segment.
+- [x] Trace static incomplete-recording discovery: recoverMissingRecordings indexes unlisted directories with at least one `.csv`, reconstructs a date from the folder name and restores a minimal catalogue entry; per-directory errors are isolated. This is catalogue recovery, not CSV repair or segment stitching.
+- [ ] Validate actual interrupted-process durability and recovered CSV tails using kill-during-recording fixtures; do not assume indexed files are complete.
 - [ ] Verify monotonic timestamp conversion and cross-source alignment using original recordings.
 - [ ] Verify per-segment file creation, ordering and complete manifest/count/size accounting.
 
@@ -78,11 +79,11 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Network default period is 2000 ms; perform an initial state fetch and monitor connectivity changes. Unknown/unavailable values must remain null/empty, not be synthesized.
 - [ ] **WiFi.csv:** implement native WiFi scan results, exact field order: level,capabilities,frequency,BSSID,SSID. Modern Android startScan/getScanResults require fine-location permission and enabled location services; NEARBY_WIFI_DEVICES does not replace fine location for these APIs.
 - [ ] WiFi default period is 40000 ms; handle the original ~31-second request floor, but also report Android scan throttling. On Android 9+ foreground apps get up to four scans/two minutes; background apps share one scan/30 minutes, so the original 40-second period is not a background guarantee.
-- [ ] Implement Bluetooth peripheral discovery and per-peripheral recording; Bluetooth default period 1000 ms.
-- [ ] Implement Bluetooth scan duration (2 / 4 / 10 / 15 seconds), RSSI threshold (No Limit / > -70 / > -60 dBm), Decode Values and custom Sensor-BLE decoders. Do not set neverForLocation casually: Android warns it can filter some BLE beacons.
+- [ ] Implement Bluetooth peripheral discovery and per-peripheral recording; Bluetooth default period 1000 ms. Record separate `bluetooth-<MAC>` raw, `BluetoothMetadata` event-driven (`sampleFrequencyMs: 0`) and optional `bluetooth-data-<decoder>-<MAC>` streams; align peripheral event timestamps to the recorder wall clock.
+- [ ] Implement Bluetooth scan duration (2 / 4 / 10 / 15 seconds), RSSI threshold (No Limit / > -70 / > -60 dBm), Decode Values and custom Sensor-BLE decoders. Preserve configured peripherals even when current RSSI is below the scan-selection threshold. Keep GATT Device Info lookup distinct from decoder-start connections. Do not set neverForLocation casually: Android warns it can filter some BLE beacons.
 - [ ] Add manifest/runtime permissions missing from the rebuild: ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, Bluetooth scan/connect and legacy Bluetooth declarations; handle fine-location/location-services requirements for WiFi scans, Android 13+ nearby-WiFi permission as applicable, and target-SDK version gates. Ordinary sources must not require root.
 - [ ] Keep CellularRadio.csv / WifiRadio.csv / BluetoothRadio.csv / Thermal.csv root-shell diagnostics separate from ordinary Network.csv / WiFi.csv / Bluetooth beacon streams.
-- [ ] Validate output rows and timing against original 1.71 Network/WiFi/Bluetooth fixtures, including unavailable permissions and disabled radios.
+- [ ] Validate output rows and timing against original 1.71 Network/WiFi/Bluetooth fixtures, including unavailable permissions and disabled radios, configured peripherals below RSSI threshold, raw/metadata/decoded stream names, and peripheral timestamp alignment.
 
 ## P1 — Recording-time filters and Sensor Zoo
 
@@ -91,6 +92,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Bluetooth Decode Values: expand decoded payload fields when supported; parse failures must not stop recording.
 - [ ] RSSI threshold filtering: strict greater-than threshold, applied to scan results before writing.
 - [ ] Implement Standardise Units & Frames for supported external watch/headphone sources only; do not apply those conversions blindly to phone-native sensors.
+- [ ] Implement Orientation Set Zero: arm one-shot offset, capture the next Orientation sample, append zero-duration reset annotation, subtract Euler baseline and multiply by the conjugate baseline quaternion. Validate quaternion order and angle wrap.
 - [ ] Implement Sensor Zoo Orientation AHRS (Complementary, Madgwick, Mahony, EKF, VQF) with driver selection, output replacement semantics, parameter validation and numerical fixtures.
 - [ ] Implement Sensor Zoo Step Counter (Adaptive and Windowed Peak), replacing Pedometer output.
 - [ ] Implement Sensor Zoo Tilt-Compensated Compass, separate from system magnetic bearing.
@@ -122,9 +124,9 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 ## P0 — Tests and release gates
 
-- [ ] Add fixture tests for recording folder paths, Metadata.csv exact bytes, all CSV headers/order, timestamps, segment rotation and Annotation.csv.
+- [ ] Add fixture tests for recording folder paths, Metadata.csv exact bytes, all CSV headers/order, timestamps, segment rotation and Annotation.csv press duration/bookmark/reset event semantics.
 - [ ] Add deterministic tests for per-sensor defaults, custom Hz/ms validation, throttle timing, compass, cloaking and stream selection.
-- [ ] Add fixtures for Network.csv, WiFi.csv and Bluetooth output, permission denial and Android scan throttling.
+- [ ] Add fixtures for Network.csv, WiFi.csv and Bluetooth output, permission denial and Android scan throttling, including raw peripheral, metadata and custom-decoder streams.
 - [ ] Add export fixtures for ZIP/JSON/Combined CSV/XLSX/KML/SQLite, filename patterns, aggregation bins and local SAF save.
 - [ ] Test imported original recordings and rebuild-created recordings in the same catalogue.
 - [ ] Verify Excel output is a valid .xlsx workbook, not SpreadsheetML XML renamed as .xls.
@@ -140,3 +142,13 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - UI-tree-only parity and long translated help text.
 
 These may remain documented for reference, but they should not displace the active recording/export/sensor/network work above.
+
+
+## Additional static-source analysis
+
+See [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md) for exact source anchors and caveats covering:
+- elapsed versus local wall-clock checkpoint scheduling;
+- writer close/segment rotation and catalogue-only recovery;
+- annotation press duration, bookmark events and comma normalization;
+- Orientation Set Zero's Euler/quaternion transform and automatic annotation;
+- Bluetooth raw/metadata/decoded streams, discovery RSSI exception, and timestamp alignment.
