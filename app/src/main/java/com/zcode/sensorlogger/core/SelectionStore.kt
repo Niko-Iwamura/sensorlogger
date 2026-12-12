@@ -49,6 +49,18 @@ object SelectionStore {
 
     fun hasGlobalRate(context: Context): Boolean = prefs(context).contains(KEY_RATE)
 
+    /** Converts Android's named sampling-delay constants to their documented periods. */
+    fun periodUs(context: Context, key: String): Long = periodUs(rate(context, key))
+
+    /** SensorManager's named delay values are enum-like constants, not literal microseconds. */
+    fun periodUs(rateUsOrDelay: Int): Long = when (rateUsOrDelay) {
+        SensorCatalog.RATE_FASTEST -> 0L
+        SensorCatalog.RATE_UI -> 66_667L
+        SensorCatalog.RATE_GAME -> 20_000L
+        SensorCatalog.RATE_NORMAL -> 200_000L
+        else -> rateUsOrDelay.toLong().coerceAtLeast(0L)
+    }
+
     private const val RATE_UNSET = -1
 
     fun hasRate(context: Context, key: String): Boolean = prefs(context).contains("rate_$key")
