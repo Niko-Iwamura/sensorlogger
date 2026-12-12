@@ -49,6 +49,15 @@ The recovered recording fixtures show these exact data columns for common non-ha
 | Network.csv | See Network section below | Active connection state, separate from WiFi scan results. |
 | WiFi.csv | See WiFi section below | One row per nearby AP result. |
 
+Additional unit contract from the original sensor-info panels:
+- Accelerometer is OS linear acceleration in m/s²; Gravity is m/s²; Gyroscope is rad/s; Magnetometer is µT.
+- Orientation pitch/roll/yaw are radians; quaternion components are qx/qy/qz/qw.
+- System Compass is degrees from magnetic north and is not tilt compensated.
+- Barometer pressure is mbar; relative altitude is metres from recording start.
+- Battery level is a 0–1 fraction; voltage is volts and chargingCurrent is milliamps.
+- Brightness is a 0–1 fraction; Light is lux.
+- Pedometer is steps since recording start; OS computation can introduce delay.
+
 
 ### Metadata.csv v3
 
@@ -160,14 +169,17 @@ Confirmed default periods:
 
 | Source | Default sampleFrequencyMs |
 |---|---:|
-| Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer, Compass | null (native default; recommended inertial setup is 100 Hz) |
-| Barometer, Location, Light, Hinge, Activity | 0 (Max) |
-| Battery, Battery Temp, Brightness, Bluetooth | 1000 ms |
+| Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer, Compass | 10 ms (100 Hz) |
+| Barometer, Location, Light, Hinge, Activity | 0 ms (Max) |
+| Battery, Battery Temp, Brightness | 1000 ms |
+| Bluetooth and bluetooth-* peripherals | 1000 ms |
 | Network | 2000 ms |
 | WiFi | 40000 ms |
 | Camera | 10000 ms |
-| Heart Rate, Wrist Motion, Watch sensors | 10 ms |
+| Heart Rate, Wrist Motion, Watch Location/Barometer/Magnetometer/Microphone | 10 ms |
 | Microphone | lossy (quality mode, not a period) |
+
+**Default-rate source of truth:** the runtime getter getSensorSpeed (pseudo-source 671733–671862) explicitly returns 10 for ordinary inertial/magnetic sources (the health check separately requires Accelerometer speed = 10 ms), 0 for Barometer/Location/Light/Hinge/Activity, 1000 for Battery/Battery Temp/Brightness/Bluetooth, 2000 for Network, 40000 for WiFi, 10000 for Camera, and 10 for the listed watch sources. The Microphone special value is lossy. A different map at pseudo-source 1478376 disagrees for Barometer and Light; its purpose is not established as the native descriptor getter. Do not substitute that map for getSensorSpeed without tracing its consumer.
 
 Compass shares Magnetometer's sampling speed; Watch Compass shares Watch Magnetometer's speed. Bluetooth peripheral keys share the Bluetooth sampling configuration. Enabling Wrist Motion expands into Watch Orientation, Watch Accelerometer, Watch Gravity, Watch Gyroscope and Watch TotalAcceleration at the same period.
 
