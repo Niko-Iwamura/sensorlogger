@@ -104,22 +104,25 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 - [x] ZIP export copies source recording files unchanged and excludes rebuild-private catalogue sidecar/manifest.
 - [x] JSON, SQLite, XLSX and KML builders exist in ExportUtils.
-- [ ] Add Combined CSV (.csv) export; this is the only format that resamples/aggregates.
-- [ ] Replace the current SpreadsheetML XML .xls helper with a genuine .xlsx workbook export; the current helper is not the original workbook format.
-- [ ] Combined CSV interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s.
-- [ ] Numeric aggregator: avg / median / min / max; default avg.
-- [ ] Absolute-before-numeric-downsampling: no by default.
-- [ ] Non-numeric aggregator: mode / first / last; default mode.
-- [ ] Upsampling: null / forward fill; default null.
-- [ ] Preserve left-closed, right-open bins [t, t + interval), labelled by their left edge.
-- [ ] Compare Combined CSV output to original fixtures; the original aggregation loop is native and must not be inferred solely from Hermes JS.
+- [ ] Add Combined CSV (.csv) export; this is the only format that resamples/aggregates. Keep numeric vs categorical handling separate; numeric min/max/avg/median and categorical first/mode/last; null or forwardFill when no samples occur in a bucket.
+- [ ] Replace the current SpreadsheetML XML .xls helper with a genuine .xlsx workbook export; original uses SheetJS, one worksheet per CSV, sorted in reverse lexical filename order. Original silently caps each sheet at 10,000 rows; rebuild should not silently truncate.
+- [ ] Combined CSV interval: 0.01 s / 0.1 s / 1 s / 10 s / 1 min / 10 min; default 1 s; use BigDecimal stepping from zero and left-closed/right-open bins labelled by left edge.
+- [ ] Numeric aggregator: avg / median / min / max; default avg. Original even-count median chooses the upper middle value (sorted[size / 2]), not the mean of the two middle values.
+- [ ] Absolute-before-numeric-downsampling: no by default; when enabled, Math.abs applies to each numeric sample before grouping.
+- [ ] Non-numeric aggregator: mode / first / last; default mode; ties in mode select the first encountered value.
+- [ ] Upsampling: null / forward fill; default null; forwardFill carries the preceding grouped value into a bucket with no source sample.
+- [ ] Per source CSV, skip its first two columns (time and seconds_elapsed) for flattened data columns; output header is seconds_elapsed plus the flattened field list. Exclude Metadata.csv, Tags.csv and manifest.csv; include Annotation.csv.
+- [ ] Compare Combined CSV output to original fixtures; native DEX aggregation is now traced (ikb/cm1). The parser splits literal commas, so use a quote-aware CSV parser in the rebuild and treat that as a correctness improvement.
 - [ ] Expose all local formats in the Details export UI: ZIP, JSON, Combined CSV, XLSX, KML and SQLite.
 - [ ] Implement export filename tokens: RECORDING_NAME, DATETIME_LOCAL_FORMATTED, DATETIME_UTC_FORMATTED, DEVICE_ID, PLATFORM, DATETIME_UTC_EPOCH, AGGREGATION_OPTION.
 - [ ] Add the 18 original filename preset choices; show each preset's ordered token sequence and the selected-state checkmark. Default RECORDING_NAME-DATETIME_UTC_FORMATTED. The recovered screen is a preset picker, not a drag-to-reorder token editor. The original Custom File Names feature is separate and subscription-gated; trace its editor before deciding whether to reproduce it. Preserve the observed preset-3 ID/sequence mismatch by following the actual sequence, not its label.
 - [ ] Allow AGGREGATION_OPTION only for Combined CSV; reset patterns containing it for non-aggregating formats.
 - [ ] Compute local-time filename tokens at export time.
 - [ ] Replace ACTION_SEND with local SAF document creation/save; keep the external share sheet out of the active local-only target.
-- [ ] Make KML handle the canonical Location stream and optional LocationGps/LocationNetwork sources.
+- [ ] Keep KML input to canonical Location.csv for original parity; DEX FileFilter is case-sensitive endsWith("Location.csv"), so LocationGps.csv and LocationNetwork.csv are not included.
+- [ ] SQLite parity: per-stream tables plus StudyMetadata(title, description, asked, optional, value) and Tags(tag); original excludes Metadata.csv, Tags.csv and manifest.csv from dynamic tables, but includes Annotation.csv. Decide explicitly whether to add a Metadata table as a documented improvement.
+- [ ] JSON/SQLite/XLSX/Combined CSV use comma splitting in the original; use quote-aware parsing in rebuild and test commas/quotes in annotation and decoded text.
+- [ ] Preserve export staging: write to .tmp, preflight estimated free space ×1.5, move only completed output into final name, clean temporary output on failure. Tags.csv is written separately after export and filters studyName:* plus To Upload/Uploaded/Story/Stream/Result.
 - [ ] Validate exports by reopening them; test large recordings, segment folders, duplicate names, caching and Clear Export Cache.
 
 ## P0 — Tests and release gates
@@ -152,3 +155,14 @@ See [ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md](ORIGINAL_CHECKPOIN
 - annotation press duration, bookmark events and comma normalization;
 - Orientation Set Zero's Euler/quaternion transform and automatic annotation;
 - Bluetooth raw/metadata/decoded streams, discovery RSSI exception, and timestamp alignment.
+
+
+## Additional export implementation evidence
+
+See [ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md](ORIGINAL_EXPORT_IMPLEMENTATION_ANALYSIS.md) and the original DEX excerpts in [native-export-smali-trace.txt](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/original-apk-1.71/native-export-smali-trace.txt). Confirmed details include:
+- JSON flat row-array mapping and BLE special fields;
+- SQLite dynamic tables, StudyMetadata/Tags and Metadata.csv exclusion;
+- SheetJS XLSX with 10,000-row-per-sheet original cap;
+- native Combined CSV binning, grouping and upsampling behavior;
+- KML's case-sensitive Location.csv-only filter;
+- staged temporary export and separate Tags.csv generation.
