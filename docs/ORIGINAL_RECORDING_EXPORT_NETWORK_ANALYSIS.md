@@ -79,7 +79,7 @@ The six sort choices are Newest, Oldest, Longest Duration, Shortest Duration, Na
 
 Smart Name is enabled by default. Its stated purpose is to name recordings from location when Location is enabled. The stored priority defaults to default; the UI exposes priority choices described as Default / Street / City. The complete address-to-name resolution path is not yet traced, so exact behavior should be validated with original fixtures before claiming parity.
 
-Cached Names is disabled by default. When enabled, the name history retains at most 20 entries. Commas in user-entered names are normalized because the original uses comma-delimited CSV structures.
+Cached Names is disabled by default. When enabled, the history retains at most 20 entries. The cached entry shape recovered from the recording path is {name, latitude, longitude}; it is not merely a string list. Commas in user-entered names are normalized because the original uses comma-delimited CSV structures. Smart Name and its priority are read when the recording engine is initialized and passed into the recording start path; the final resolver is not fully reconstructable from the JavaScript bundle, so the exact address/priority algorithm remains unverified.
 
 These are two different mechanisms:
 - Smart Name generates the recording's display name from location.
@@ -103,7 +103,26 @@ Default pattern:
 
     RECORDING_NAME-DATETIME_UTC_FORMATTED
 
-There are 18 built-in token sequences. They include recording-name/date combinations in local or UTC time, recording-name-only, date-only, device/platform suffixes, UTC epoch forms, and two patterns containing AGGREGATION_OPTION.
+The 18 built-in token sequences recovered from the source are:
+
+1. RECORDING_NAME-DATETIME_LOCAL_FORMATTED
+2. RECORDING_NAME-DATETIME_UTC_FORMATTED
+3. RECORDING_NAME-DATETIME_UTC_FORMATTED-DEVICE_ID
+4. RECORDING_NAME-DATETIME_UTC_FORMATTED-PLATFORM
+5. RECORDING_NAME-DATETIME_UTC_EPOCH
+6. DATETIME_LOCAL_FORMATTED-RECORDING_NAME
+7. DATETIME_UTC_FORMATTED-RECORDING_NAME
+8. DATETIME_UTC_FORMATTED-RECORDING_NAME-DEVICE_ID
+9. DATETIME_UTC_FORMATTED-RECORDING_NAME-PLATFORM
+10. DATETIME_UTC_EPOCH-RECORDING_NAME
+11. RECORDING_NAME
+12. RECORDING_NAME-DEVICE_ID
+13. DEVICE_ID-RECORDING_NAME
+14. DATETIME_LOCAL_FORMATTED
+15. DATETIME_UTC_FORMATTED
+16. DATETIME_UTC_EPOCH
+17. DATETIME_UTC_FORMATTED-AGGREGATION_OPTION
+18. RECORDING_NAME-AGGREGATION_OPTION
 
 AGGREGATION_OPTION is valid only for Combined CSV. It expands to the selected aggregation configuration (interval, numeric aggregator, categorical aggregator, upsampling, plus an optional abs suffix). When a non-aggregating export format is selected, a pattern containing this token is reset to the default. Local date tokens are evaluated at export time, not recording time.
 
