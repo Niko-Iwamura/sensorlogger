@@ -76,7 +76,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private var dir: File? = null
     private val writers = ConcurrentHashMap<String, RecordingWriter>()
-    private val defs = HashMap<String, SensorDef>()   // sensorType -> def
+    private val defs = HashMap<String, SensorDef>()   // sensor key -> descriptor
+    private val sampleRatesUs = HashMap<String, Int>()
+    private val samplePeriodsNs = HashMap<String, Long>()
+    private val lastSampleElapsedNs = HashMap<String, Long>()
     private var locationDef: SensorDef? = null
     private var pollDefKeys = listOf<String>()        // battery, brightness
     private var rootDefKeys = listOf<String>()        // su-sampled channels
@@ -167,11 +170,24 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun startRecording(): Boolean {
-        val selected = SelectionStore.selected(this)
-            .mapNotNull { SensorCatalog.byKey(it) }
-            .filter { it in SensorCatalog.available(this) }
+        val selectedKeys = SelectionStore.selected(this)
+        val available = SensorCatalog.available(this).toSet()
+        val compassNeedsMagDriver = "compass" in selectedKeys && "magnetometer" !in selectedKeys
+        val selected = selectedKeys.mapNotNull { SensorCatalog.byKey(it) }
+            .filter { it in available }.toMutableList()
+        // The original automatically adds a magnetometer driver when Compass is
+        // selected by itself; the driver also produces Magnetometer.csv.
+        if (compassNeedsMagDriver) {
+            SensorCatalog.byKey("magnetometer")?.let { driver ->
+                if (driver in available && selected.none { it.key == driver.key }) selected.add(driver)
+            }
+        }
         if (selected.isEmpty()) return false
         rate = SelectionStore.rate(this)
+        defs.clear()
+        sampleRatesUs.clear()
+        samplePeriodsNs.clear()
+        lastSampleElapsedNs.clear()
 
         // Original recordings live directly under the app-private files/ directory
         // and use a UTC timestamp as the folder name. If a second collides, wait
@@ -207,7 +223,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         for (def in selected) {
             writers[def.key] = RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs)
             when {
-                def.sensorType != null -> defs[def.key] = def
+                def.sensorType != null -> {
+                    defs[def.key] = def
+                    val configuredRate = if (compassNeedsMagDriver && def.key == "magnetometer") {
+                        SelectionStore.rate(this, "compass")
+                    } else SelectionStore.rate(this, def.key)
+                    sampleRatesUs[def.key] = configuredRate
+                    // Original JS throttle releases samples 5% before the configured period.
+                    samplePeriodsNs[def.key] = SelectionStore.periodUs(configuredRate) * 950L
+                }
                 def.isLocation -> locationDef = def
                 def.isRoot -> rootDefKeys = rootDefKeys + def.key
                 def.isPolled -> pollDefKeys = pollDefKeys + def.key
@@ -220,15 +244,27 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             startedElapsedNs, epochOffsetNs,
         ).also { annotationWriter = it }
 
-        // Hardware sensors.
-        for ((key, def) in defs) {
-            val sensor = sensorManager.getDefaultSensor(def.sensorType!!)
+        // Register each physical sensor once. Derived streams (such as Compass)
+        // share the magnetic-field event source but keep independent sample periods.
+        val hardwareGroups = defs.values.groupBy { it.sensorType!! }
+        for ((sensorType, targets) in hardwareGroups) {
+            val sensor = sensorManager.getDefaultSensor(sensorType)
+            val fastestTarget = targets.minByOrNull { samplePeriodsNs[it.key] ?: Long.MAX_VALUE }
+            val registrationRate = fastestTarget?.let { sampleRatesUs[it.key] }
+                ?: SensorCatalog.RATE_FASTEST
             val registered = try {
-                sensor != null && sensorManager.registerListener(this, sensor, SelectionStore.rate(this, key))
+                sensor != null && sensorManager.registerListener(this, sensor, registrationRate)
             } catch (_: SecurityException) {
                 false
             }
-            if (!registered) writers.remove(key)
+            if (!registered) {
+                targets.forEach { target ->
+                    writers.remove(target.key)
+                    defs.remove(target.key)
+                    sampleRatesUs.remove(target.key)
+                    samplePeriodsNs.remove(target.key)
+                }
+            }
         }
 
         // Location.
@@ -478,6 +514,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         writers.clear()
         defs.clear()
+        sampleRatesUs.clear()
+        samplePeriodsNs.clear()
+        lastSampleElapsedNs.clear()
         locationDef = null
         pollDefKeys = emptyList()
         rootDefKeys = emptyList()
@@ -559,13 +598,19 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     // ---- SensorEventListener ----
 
     override fun onSensorChanged(event: SensorEvent) {
-        val def = defs.values.firstOrNull { it.sensorType == event.sensor.type } ?: return
-        val writer = writers[def.key] ?: return
-        // SensorEvent values are supplied in x,y,z order; CSV headers use
-        // the same order so each value remains attached to its true axis.
-        val values = SensorCatalog.eventValues(def, event.values)
-        writer.write(values, event.timestamp)
-        row(def.key)
+        // One hardware sample may feed multiple logical streams (Magnetometer
+        // and Compass). Apply each descriptor's own 5%-early throttle.
+        val targets = defs.values.filter { it.sensorType == event.sensor.type }
+        for (def in targets) {
+            val writer = writers[def.key] ?: continue
+            val periodNs = samplePeriodsNs[def.key] ?: 0L
+            val previous = lastSampleElapsedNs[def.key]
+            if (periodNs > 0L && previous != null && event.timestamp - previous < periodNs) continue
+            lastSampleElapsedNs[def.key] = event.timestamp
+            val values = SensorCatalog.eventValues(def, event.values)
+            writer.write(values, event.timestamp)
+            row(def.key)
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
