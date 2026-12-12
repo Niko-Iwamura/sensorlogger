@@ -51,7 +51,7 @@ The visible helper does not create a Metadata table or import the version-3 Meta
 
 The original uses SheetJS and produces a genuine .xlsx workbook. CSV filenames are sorted lexically and reversed; each becomes a worksheet named after the filename without .csv. Workbook creation uses book_new, aoa_to_sheet and book_append_sheet, then serializes with bookType xlsx.
 
-The original stops appending after 10,000 rows per sheet with no visible warning. The rebuild should not silently truncate: either support the complete file or expose a clear limit/error. Its CSV reader uses comma splitting, so quoted commas are also mishandled (pseudo-source 1062732–1063165; chunked read helper 1061376–1061650).
+The original's row append callback checks the accumulated worksheet array length before each push and stops once it reaches 10,000 total worksheet rows. The CSV header is read into that same array, so a normal one-header CSV can contribute at most 9,999 data rows. No truncation warning is visible. The rebuild should not silently truncate: either support the complete file or expose a clear limit/error. Its CSV reader uses comma splitting, so quoted commas are also mishandled (pseudo-source 1062732–1063165; chunked read helper 1061376–1061650).
 
 ## 6. Combined CSV semantics
 
