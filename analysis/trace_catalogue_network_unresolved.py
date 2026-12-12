@@ -15,8 +15,9 @@ FUNCTIONS = [
     "getSmartNamePriority", "setSmartNamePriority",
     "getFileName", "setFileFormat", "setFileName", "getFormatOptions",
     "makePath", "prepareExport",
-    "getNetworkUpdates", "getWifiUpdates", "getNetworkData", "getWifiData",
-    "getWiFiData", "getNetworkState", "getUpdates", "useNetInfo",
+    "getNetworkUpdates", "getWifiUpdates", "getWiFiUpdates", "?anon_2_getWiFiUpdates",
+    "getNetworkData", "getWifiData", "getWiFiData", "getNetworkState",
+    "getUpdates", "useNetInfo",
     "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
 ]
@@ -68,7 +69,7 @@ def main():
             out += ["No matching Original name marker found.", ""]
             continue
         for n, index in enumerate(hits[:3], 1):
-            after = 240 if name == "getNetworkUpdates" else 190 if name in ("getUpdates", "startScan") else 92
+            after = 240 if name == "getNetworkUpdates" else 220 if name in ("getUpdates", "getFormatOptions", "?anon_2_getWiFiUpdates") else 190 if name == "startScan" else 92
             out += [
                 f"#### Occurrence {n}: line {index+1}", "",
                 "~~~text", clip(lines, index+1, 8, after), "~~~", "",
@@ -86,9 +87,10 @@ def main():
             "",
         ]
         for n, index in enumerate(hits[:5], 1):
+            after = 100 if term in ("reScanAndLoadWifiList", "addCachedNamesValue") else 26
             out += [
                 f"#### Match {n}: line {index+1} (near {owner_marker(lines, index)})", "",
-                "~~~text", clip(lines, index+1, 6, 26), "~~~", "",
+                "~~~text", clip(lines, index+1, 6, after), "~~~", "",
             ]
 
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
