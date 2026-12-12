@@ -27,7 +27,7 @@ Source locations:
 
 The JS preparation path assembles each selected recording's source directory and a temporary output name ending in .tmp (pseudo **1059908–1059915**). Before writing, it checks available disk space against an estimate multiplied by **1.5** (**1060117–1060128**). A successful exporter is moved from the temporary name to its final name (**1060210–1060224**); failure cleanup uses a safe unlink path. The path also keeps the device awake around export work. The exact disk-space estimate is an implementation heuristic, not a guarantee of available space after concurrent writes.
 
-The dispatcher uses a queue helper (queueExportTask, pseudo **684411–684438**) to coordinate export work. Preserve the queued task/resolve/reject contract; do not model this as unrestricted concurrent file writes.
+The dispatcher uses a queue helper (queueExportTask, pseudo **684411–684438**) backed by a shared pending-task array and a single-running-worker guard. processQueue (pseudo **681307–681487**) sets the guard, shifts one task, awaits it, resolves or rejects that task's promise, then advances to the next task; when the queue drains it clears the running state. The outer UI may use Promise.all for selected recording jobs, but the queue serializes the actual export tasks. Preserve this sequential queue contract; do not write several exports concurrently.
 
 ### A second CSV file is written after the selected export
 
