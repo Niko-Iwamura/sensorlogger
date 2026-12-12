@@ -541,7 +541,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         } catch (_: Exception) {
             "3.1"
         }
-        val deviceId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID).orEmpty()
+        // The original receives deviceId from its caller; its origin is not yet traced.
+        // Keep this local-only rebuild field blank rather than exporting Android_ID by guess.
+        val deviceId = ""
         val header = listOf(
             "version", "device name", "recording epoch time", "recording time",
             "recording timezone", "platform", "appVersion", "device id",
