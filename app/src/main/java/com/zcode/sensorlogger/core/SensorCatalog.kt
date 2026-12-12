@@ -5,6 +5,8 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.location.LocationManager
 import com.zcode.sensorlogger.R
+import kotlin.math.atan2
+import kotlin.math.sqrt
 
 data class SensorDef(
     val key: String, val title: String, val csvName: String, val columns: List<String>,
@@ -46,7 +48,7 @@ object SensorCatalog {
 
                                           // Non-inertial
                                           SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
-                                          SensorDef("compass", "Compass", "Compass.csv", listOf("bearing"), Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing"),
+                                          SensorDef("compass", "Compass", "Compass.csv", listOf("magneticBearing"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing · hold flat"),
                                           SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
                                           SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "horizontalAccuracy", "speed", "speedAccuracy", "bearing", "bearingAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
@@ -117,14 +119,18 @@ object SensorCatalog {
             }
         }
 
-        /** Converts the geomagnetic rotation vector into a clockwise bearing from magnetic north. */
+        /** Original Compass transform: magnetic-vector bearing, with no tilt compensation. */
         fun eventValues(def: SensorDef, values: FloatArray): List<Double> {
-            if (def.key != "compass" || values.size < 3) return values.map { it.toDouble() }
-            val rotation = FloatArray(9)
-            val orientation = FloatArray(3)
-            SensorManager.getRotationMatrixFromVector(rotation, values)
-            SensorManager.getOrientation(rotation, orientation)
-            return listOf((Math.toDegrees(orientation[0].toDouble()) + 360.0) % 360.0)
+            if (def.key != "compass") return values.map { it.toDouble() }
+            if (values.size < 3) return listOf(0.0)
+            val x = values[0].toDouble()
+            val y = values[1].toDouble()
+            val z = values[2].toDouble()
+            val magnitude = sqrt(x * x + y * y + z * z)
+            if (!magnitude.isFinite() || magnitude == 0.0) return listOf(0.0)
+            val degrees = Math.toDegrees(atan2(x / magnitude, y / magnitude))
+            val bearing = if (degrees > 0.0) 360.0 - degrees else -degrees
+            return listOf(bearing)
         }
 
         fun units(def: SensorDef): String = when (def.key) {
