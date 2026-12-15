@@ -244,15 +244,34 @@ getAudioPaths strips a leading file://, extracts the extension and constructs:
 
     <recordings document root>/<current recording directory>/Microphone.<extension>
 
-At checkpoint, the code searches enabled sensors for the exact name Microphone. If found and the current Expo Recording URI is non-null, it calls stopAudio({keepSessionActive: true}). stopAudio obtains the URI and final path, then calls stopAndUnloadAsync({keepSessionActive}). The pseudo-source shows conditional fs.mv(uri, audioPath) and fs.unlink(uri) paths; the closure booleans controlling those alternatives are not reliably reconstructed. The nearby setup path passes a discardAudio option into the RecordingOptions object, but the decompiler does not make the complete option-to-file-action mapping sufficiently clear.
+At checkpoint, the code searches enabled sensors for the exact name Microphone. If found and the current Expo Recording URI is non-null, it calls stopAudio({keepSessionActive: true}). stopAudio obtains the URI and final path, then calls stopAndUnloadAsync({keepSessionActive}).
 
-Therefore the proven contract is:
-- recording begins in cache;
-- the app derives a per-recording/segment Microphone.<extension> destination;
-- checkpoint uses a keep-session-active stop/unload path;
-- the app conditionally moves or removes the temporary file.
+The closure conditions are now recovered from the HBC pseudo-source:
 
-Do not claim a precise discardAudio=true → unlink mapping without a runtime fixture or a better recovered closure mapping.
+- setupAudioInner captures audioFileEnabled = (quality !== "disable").
+- It captures discardAudio = false and passes that value into Expo RecordingOptions.discardAudio.
+- Preset selection is HIGH_QUALITY only when quality === "lossless"; every other value, including "disable", selects LOW_QUALITY.
+- After stopAndUnloadAsync, stopAudio moves the temporary URI to the final Microphone.<extension> path when audioFileEnabled is true.
+- Otherwise, if discardAudio is true, the file-operation branch is skipped; if false, the temporary URI is unlinked.
+- In the app's recovered setup path discardAudio is hardcoded false, so quality "disable" still creates a LOW_QUALITY temporary recording for metering, then unlinks the media file. It does not mean "do not initialize MediaRecorder".
+
+Reconstructed pseudocode:
+
+    audioFileEnabled = quality != "disable"
+    discardAudio = false
+    preset = quality == "lossless" ? HIGH_QUALITY : LOW_QUALITY
+    prepareToRecordAsync({...preset, discardAudio})
+
+    stopAudio({keepSessionActive}):
+        uri, finalPath = getAudioPaths(recording.getURI())
+        await recording.stopAndUnloadAsync({keepSessionActive})
+        if audioFileEnabled:
+            await fs.mv(uri, finalPath)
+        else if !discardAudio:
+            await fs.unlink(uri)
+        // discardAudio=true skips the file operation
+
+Thus keepSessionActive controls Expo Audio session teardown, while quality/discardAudio control media-file retention. They are separate decisions. The file-operation catch path captures/logs errors; a failed move is not proven to fall back to unlink.
 
 The custom native setAudioMode method is a no-op/resolves; HBC separately calls Expo Audio.setAudioModeAsync with allowsRecordingIOS, staysActiveInBackground and playsInSilentModeIOS.
 
