@@ -3,7 +3,7 @@
 **Analysis status:** substantial static source recovery; runtime validation remains open.  
 **Branch:** inspect-original-apks  
 **Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
-**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16910669182.
+**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16931404677.
 
 This report covers non-SensorManager local capture adapters and how camera/audio media is associated with a recording. The native SensorManager and location path is covered separately in [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
@@ -501,6 +501,16 @@ The Runnable's dispatch-key-25 branch calls lp5.e() after the requested delay. T
 | kp5.onUnavailable | 0x1fe0f0 | 0x1fe1a4 | 78 |
 
 Normalized instruction streams and referenced symbols match between 1.71 and 1.72 for fm0.c, lp5.d/e, vb1.a/c, jp2.run and all listed kp5 callbacks.
+
+## 7B. Camera native-module version comparison
+
+The retained CameraX bridge files were compared after removing the generated R8 source identifier. Their remaining Smali is identical between 1.71 and 1.72:
+
+- CameraDevicesManager.smali
+- CameraViewManager.smali
+- CameraViewModule.smali
+
+This confirms no native CameraX bridge instruction-level delta in those retained classes. The HBC CameraView/settings paths also expose the same exact quality, resolution and lens preference maps in both versions. Device-specific format availability and actual capture output still require runtime tests.
 
 ## 8. 1.71 versus 1.72
 
