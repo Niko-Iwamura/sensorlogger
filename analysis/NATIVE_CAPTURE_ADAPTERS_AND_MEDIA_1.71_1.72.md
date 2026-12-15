@@ -327,7 +327,7 @@ The camera settings store provides these fallbacks when a value is absent:
 | Camera mode | Images | Images, Video or Snapshot |
 | Camera FPS | 30 | Requested target; clamped to selected format bounds |
 | Depth capture | false | Enables depth only when the selected device supports depth capture |
-| Lens order | Stored default list | Passed to device selection; exact default list remains unresolved |
+| Lens order | wide-angle, ultra-wide-angle, telephoto | Preference order; first available lens is used |
 
 The settings UI offers image quality Lowest/Low/Medium/High; camera modes Images/Video/Snapshot; flash On/Off/Auto; depth Image or Image+Depth; and video target FPS 15/30/60. The UI explicitly says Snapshot bypasses the standard image-processing pipeline, and video sound requires enabling the Microphone sensor.
 
@@ -344,7 +344,20 @@ The CameraView component:
 - derives exposure from the selected format's min/max exposure and the UI slider;
 - keeps isActive=true while this camera view is mounted.
 
-The exact quality→jpegQuality lookup values and the default lens-order list are not yet recovered. Do not invent them; preserve the setting names/defaults and validate the mapping on the original app.
+The exact maps are now recovered and match between 1.71 and 1.72:
+
+- Image-quality → JPEG quality fraction: Lowest=0.2, Low=0.4, Medium=0.8, High=0.9. CameraView passes jpegQuality = fraction × 100, so the native component receives 20, 40, 80 or 90.
+- Image-quality → preferred resolution: Lowest=640×480, Low=1280×720, Medium=1920×1080, High="max".
+- getFormatFilters(quality, mode, fps) chooses photoResolution for Images and videoResolution for Video/Snapshot, and also supplies the FPS filter. The format hook then selects the supported device format; it may clamp/warn or fall back to a format with a different supported FPS.
+- Default lens order: ["wide-angle-camera", "ultra-wide-angle-camera", "telephoto-camera"].
+
+Evidence anchors (1.71 / 1.72 Hermes pseudo-source):
+- quality/resolution map: 1224230–1224238 / 1226141–1226149;
+- getResolutionFilter/getFormatFilters: 1224129–1224200 / 1226040–1226111;
+- JPEG quality values: 1452892 / 1454868;
+- default lens order: 575529 / 575823.
+
+These values are static source findings, not proof that every device can supply the requested format. Actual format selection remains device-dependent and needs runtime fixtures.
 
 ### Local photo/video handling
 
