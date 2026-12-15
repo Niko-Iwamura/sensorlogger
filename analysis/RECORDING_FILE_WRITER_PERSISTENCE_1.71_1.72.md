@@ -225,7 +225,7 @@ The single metadata row starts with schema version 3 and then supplies these val
 | standardisation | `writeMetadata` third argument, cached for rewrite |
 | platform version | `Platform.Version` |
 
-The data row is concatenated with literal commas and no CSV quoting/escaping routine. Only the device model has an explicit comma replacement. The source names and sample-frequency arrays preserve their input order; the two arrays are independently joined with `|`.
+The data row is concatenated with literal commas and no CSV quoting/escaping routine, and no final newline is appended after the platform-version value. Only the device model has an explicit comma replacement. The source names and sample-frequency arrays preserve their input order; the two arrays are independently joined with `|`.
 
 ### Rewrite semantics
 
@@ -234,7 +234,7 @@ rewriteMetadata reuses the originally supplied device ID, enabled-sensor descrip
 - the timezone from the current Intl runtime settings;
 - device model, native application version and Platform.Version from their captured app/runtime objects.
 
-The writeFile call uses the native wrapper's default append=false, so Metadata.csv is replaced, not appended. Native r37 opens the ordinary string path with FileOutputStream(file, false), writes the UTF-8 bytes and closes the stream. Parent-directory creation is part of r37's ordinary path handling.
+The writeFile call uses the native wrapper's default append=false, so Metadata.csv is replaced, not appended. Native r37 opens the ordinary string path with FileOutputStream(file, false), writes the UTF-8 bytes and closes the stream. Parent-directory creation is part of r37's ordinary path handling. The HBC writeMetadata and rewriteMetadata functions call fs.writeFile but do not await it or return its Promise (both return undefined after starting the call). A metadata write failure therefore is not propagated through those helper return values to their caller; runtime handling of the resulting rejected Promise remains to be tested.
 
 ### Parity and fixture implications
 
