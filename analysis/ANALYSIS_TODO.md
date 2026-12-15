@@ -92,7 +92,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Runtime-test disk-full, partial OutputStream.write, OutputStream.close failure, process kill during a write, and sudden power loss to determine exact persisted bytes and tail-row shape.
 - [x] Trace the Records delete confirmation, backup warning, catalogue reducer and asynchronous cleanup helper; identify that filesystem cleanup is not awaited before catalogue removal.
 - [x] Trace interrupted audio recovery from recordingData.audioPaths through recoverAudio to fs.mv, including its logged failure path.
-- [x] Resolve Records delete confirmation/backup warning, selected recording.path mapping, asynchronous cleanup ordering, recursive ReactNativeBlobUtil unlink semantics, nested media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet in 1.72).
+- [x] Resolve Records delete confirmation/backup warning, selected recording.path mapping, asynchronous cleanup ordering, recursive ReactNativeBlobUtil unlink semantics, nested media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet.zip in 1.72).
 - [ ] Reconcile exact Metadata.csv output bytes, timestamp formatting and locale/timezone effects with fixtures.
 
 **Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
