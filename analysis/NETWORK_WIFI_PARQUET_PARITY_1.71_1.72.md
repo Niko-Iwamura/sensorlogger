@@ -130,3 +130,16 @@ The React Native export bridge was widened in 1.72: the corresponding helper ret
 - 1.72 Smali: corresponding `smali-1.72-selected` files and `com/reactlibrary/ParquetExporter.smali`.
 - 1.72 bridge diff: `export-dispatcher-1.71-vs-1.72.diff`.
 - Native library: `native-1.72/libsensorlogger-parquet.so`.
+
+
+### JavaScript handling of Parquet fallback and failure
+
+The 1.72 `prepareExport` HBC confirms that the successful result map is consumed directly:
+
+- It reads `result.keptAsCsv` and iterates that array.
+- It uses the result's `path` as the generated directory path when building the export file list.
+- If the native wrapper resolves null after a conversion error, the subsequent `keptAsCsv` property access throws. The enclosing export catch captures the exception, displays the generic `failedToExport` alert, and calls `safeUnlink` on the temporary export path.
+
+Thus the native wrapper's null-on-error is not silently treated as a successful export. It is still an awkward two-stage error path: native conversion errors become a resolved null, then a JS property-access exception becomes the user-facing export failure. By contrast, a library-load IOException rejects the Promise and enters the same outer failure handling through the rejected-Promise path.
+
+The fallback alert is not a native warning: the JS caller collects the returned `keptAsCsv` entries and displays them in the localized `keptAsCsv` alert before proceeding with the rest of the export pipeline.
