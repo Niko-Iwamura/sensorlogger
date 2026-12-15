@@ -36,7 +36,7 @@ def normalize(lines: list[str], start: int, end: int) -> list[str]:
         line = re.sub(r"^\s*\d+:\s*", "", line)
         line = re.sub(r"_fun\d+", "_fun", line)
         line = re.sub(r"_ip\s*=\s*\d+", "_ip = TARGET", line)
-        line = re.sub(r"^case\s+\d+:", "case TARGET:", line)
+        line = re.sub(r"^\s*case\s+\d+:", "case TARGET:", line)
         line = re.sub(r"\br\d+\b", "rX", line)
         line = line.strip()
         if line:
