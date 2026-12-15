@@ -86,10 +86,12 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Determine exactly how incomplete trailing CSV rows are treated after process death.
 - [ ] Establish whether a successful close preserves file contents across sudden power loss; the traced stream path has no explicit FileDescriptor.sync/FileChannel.force call.
 - [ ] Determine whether missing segment files/media are detected during recovery or only catalogue entries are reconstructed.
-- [ ] Recover recording delete semantics for CSV, metadata, camera/audio media and catalogue entries.
+- [x] Trace the Records delete confirmation, backup warning, catalogue reducer and asynchronous cleanup helper; identify that filesystem cleanup is not awaited before catalogue removal.
+- [x] Trace interrupted audio recovery from recordingData.audioPaths through recoverAudio to fs.mv, including its logged failure path.
+- [ ] Resolve native fs.unlink recursive-directory semantics and verify exactly which recording/media/export paths are removed on deletion.
 - [ ] Reconcile exact Metadata.csv output bytes, timestamp formatting and locale/timezone effects with fixtures.
 
-**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion and audio-recovery addendum), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
 
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
