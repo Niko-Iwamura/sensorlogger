@@ -1,4 +1,4 @@
-name: Extract native sensor acquisition Smali
+name: Extract native capture and acquisition Smali
 on:
   push:
     branches:
@@ -43,12 +43,29 @@ jobs:
             decoded="$RUNNER_TEMP/apktool-$version"
             apktool d -f -r -o "$decoded" "$apk"
             dest="output/native-acquisition-smali/$version"
-            for rel in smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali smali/sy5.smali smali/xa8.smali smali/com/reactlibrary/BackgroundService.smali; do
+            for rel in \
+              smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali \
+              smali/sy5.smali smali/xa8.smali smali/ba.smali smali/kx4.smali smali/l37.smali \
+              smali/ss0.smali smali/x37.smali smali/com/reactlibrary/BackgroundService.smali \
+              smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
                 cp "$decoded/$rel" "$dest/$rel"
               else
                 echo "MISSING $rel" >> "$dest/MISSING.txt"
+              fi
+            done
+            for package in \
+              smali/com/ReactNativeBlobUtil \
+              smali/com/reactnativecommunity/netinfo \
+              smali/com/mrousavy/camera/react \
+              smali_classes2/expo/modules/battery \
+              smali_classes2/expo/modules/motionactivitytracker; do
+              if [ -d "$decoded/$package" ]; then
+                mkdir -p "$dest/$(dirname "$package")"
+                cp -a "$decoded/$package" "$dest/$(dirname "$package")/"
+              else
+                echo "MISSING PACKAGE $package" >> "$dest/MISSING.txt"
               fi
             done
             grep -R -n -E 'SensorManager;->|SensorEvent;->|SensorEventListener|registerListener|unregisterListener|onSensorChanged|TYPE_ACCELEROMETER|TYPE_MAGNETIC_FIELD' "$decoded"/smali* > "$dest/sensor-api-reference-index.txt" 2>/dev/null || true
