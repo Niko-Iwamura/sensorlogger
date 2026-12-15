@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `de61713bd1651f6a0ec97ca0e063d3e0482a3fe3`  
+**Last reviewed branch HEAD:** `d7bb4d26b190611f33e33383b7adc4d42a7df646`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -106,7 +106,7 @@ Remaining acquisition-specific gaps:
 - Resolve fallback sensor-selection helper semantics (`b41.Y`).
 - Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
 
-Continue with the remaining camera local-persistence truth table and any uncovered device-state adapters; close writer partial-write/recovery cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
+Continue with runtime confirmation of the Camera Skip Writing/local-move inference and any uncovered device-state adapters; close writer partial-write/recovery cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
 
 ## Rules for updating this status
 
