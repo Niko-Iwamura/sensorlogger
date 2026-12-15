@@ -218,6 +218,48 @@ jobs:
               cp "$decoded/smali/ikb.smali" "output/analysis/smali-$version-selected/ikb.smali"
             fi
           done
+          # P0 native sensor acquisition: retain the exact obfuscated helper
+          # classes and service bodies for both APK versions. The earlier selected
+          # file filter focused on export/network symbols and omitted these classes.
+          mkdir -p output/analysis/native-acquisition-smali/1.71 output/analysis/native-acquisition-smali/1.72
+          for version in 1.71 1.72; do
+            decoded="$RUNNER_TEMP/apktool-$version"
+            dest="output/analysis/native-acquisition-smali/$version"
+            for rel in smali/lz7.smali smali/jz7.smali smali/iz7.smali smali/com/reactlibrary/BackgroundService.smali; do
+              if [ -f "$decoded/$rel" ]; then
+                mkdir -p "$dest/$(dirname "$rel")"
+                cp "$decoded/$rel" "$dest/$rel"
+              else
+                echo "MISSING $rel in $version" >> "$dest/MISSING.txt"
+              fi
+            done
+            # Keep a cross-reference index for platform sensor callbacks and
+            # registration calls; this is a lead index, not proof of call reachability.
+            grep -R -n -E 'SensorManager;->|SensorEvent;->|SensorEventListener|registerListener|unregisterListener|onSensorChanged|TYPE_ACCELEROMETER|TYPE_MAGNETIC_FIELD' "$decoded"/smali* > "$dest/sensor-api-reference-index.txt" 2>/dev/null || true
+          done
+          # Save the exact method/call inventory to make subsequent review navigable.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("output/analysis/native-acquisition-smali")
+          out = root / "METHOD_INDEX.md"
+          rows = ["# Native acquisition Smali inventory", "",
+                  "Generated from apktool output for the original 1.71 and 1.72 base APKs.",
+                  "These are DEX disassembly artifacts, not Java/Kotlin source.", ""]
+          for version in ("1.71", "1.72"):
+              rows += [f"## {version}", ""]
+              base = root / version
+              for path in sorted(base.rglob("*.smali")):
+                  text = path.read_text(encoding="utf-8", errors="replace")
+                  descriptor = next((x.strip() for x in text.splitlines() if x.startswith(".class ")), "descriptor unknown")
+                  rows += [f"### {path.relative_to(base)}",
+                           f"- {descriptor}",
+                           f"- bytes: {path.stat().st_size}",
+                           "- methods:"]
+                  rows += [f"  - `{m.group(1)}`" for m in re.finditer(r"^\.method\s+(.+)$", text, re.M)]
+                  rows.append("")
+          out.write_text("\n".join(rows), encoding="utf-8")
+          PY
           diff -u output/analysis/smali-1.71-selected/ikb.smali output/analysis/smali-1.72-selected/ikb.smali > output/analysis/export-dispatcher-1.71-vs-1.72.diff || true
           diff -u output/analysis/manifest-1.71-permissions.txt output/analysis/manifest-1.72-permissions.txt > output/analysis/manifest-permission-diff.txt || true
           diff -ru output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected > output/analysis/selected-smali-diff.txt || true
