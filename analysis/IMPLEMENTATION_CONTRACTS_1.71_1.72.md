@@ -559,3 +559,14 @@ Original failure semantics:
 Rebuild recommendation: await all recursive deletions, propagate partial failures, constrain traversal to the recording root, reject symlink escapes, and remove catalogue entries only after successful filesystem completion. Preserve the backup warning independently. These are correctness improvements, not strict bug parity.
 
 Evidence: [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md).
+
+
+## 17. Camera photo persistence boundary
+
+The Camera callback receives a temporary photo URI. When the remote send-photo branch is selected, it reads the temporary file as base64 for HTTP Push, MQTT or Stream. Those are remote publishing features and are excluded from this rebuild.
+
+The local branch either moves the temporary photo to the current recording's Camera/<timestamp>.jpg path or unlinks the temporary file. The separate unlink Boolean is strongly consistent with the app's Skip Writing setting, whose UI text explicitly says that data is not written to disk and is streamed only to the server. Direct closure-slot provenance remains unproven and needs an original-app fixture.
+
+For the requested local-only scope, omit sendPhotos/HTTP/MQTT/Stream publishing and Skip Writing. Persist locally captured photos under the recording's Camera directory by default. Validate photo naming, dimensions, file format, segment placement, camera lifecycle and cleanup on-device.
+
+Evidence: NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md, CameraView/photo flow around HBC lines 1447925–1448145.
