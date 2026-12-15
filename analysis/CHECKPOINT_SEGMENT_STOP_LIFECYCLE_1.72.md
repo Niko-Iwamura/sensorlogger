@@ -18,7 +18,7 @@ For each sensor, it:
 
 This is a close-and-reopen writer boundary for the current segment. The code does not show sensor listeners being stopped and restarted as part of this function. That distinction matters: a native rebuild should flush/close file writers without unnecessarily unregistering Android sensor listeners at every checkpoint.
 
-The per-sensor operations are joined with `Promise.all`; checkpoint completion therefore waits for all enabled-sensor writer operations to settle successfully. A failure in one mapped operation can reject the aggregate operation.
+The per-sensor operations are joined with `Promise.all`. Successful checkpoint completion requires every mapped operation to resolve; a rejection rejects the aggregate promise, although other already-started operations may still be running.
 
 Microphone is handled separately after the sensor-writer pass: the function locates the enabled Microphone entry and invokes the audio-specific helper. It is not safe to model microphone output as an ordinary sensor CSV writer.
 
@@ -48,6 +48,8 @@ The normal close path:
 - maps each key to an asynchronous close operation;
 - clears the writer-map entry before awaiting that writer's `close()`;
 - joins the close operations with `Promise.all`.
+
+Successful completion requires all close operations to resolve. If one rejects, the aggregate rejects even though other closes may still be in flight.
 
 It then proceeds through the recorder's remaining teardown/finalization path. This confirms that finalization is not simply a UI state toggle: active file handles are explicitly closed.
 
