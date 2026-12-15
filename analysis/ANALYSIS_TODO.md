@@ -138,8 +138,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
   - [ ] Bulk selection, partial selection and filtered-list index handling.
   - [ ] Rename, delete, duplicate path and missing directory behaviour.
   - [ ] Duration calculation and display formatting.
-- [ ] Trace all filter controls and Sensor Zoo settings from UI state through persisted configuration to event processing.
-- [ ] Inventory every built-in Sensor Zoo processor and its inputs, outputs, replacement semantics, units and failure behaviour.
+- [x] Trace Sensor Zoo filter controls and settings from category screen through persisted per-category mode/parameter state, defaults, Discard Changes? confirmation, requirements/enablers, invalidation handling and recording processor construction. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md.
+- [x] Inventory all four standard Sensor Zoo categories and every built-in processor, its inputs/driver/fallback, outputs/replacements/appends, parameters/ranges/defaults, requirement checks and processor implementation paths. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md; runtime algorithm equivalence remains untested.
 - [ ] Trace custom processor/plugin loading only insofar as it is a local feature; exclude remote plugin services.
 - [ ] Verify all filename presets and token sequences against the UI labels.
 - [ ] Trace Smart Name geocoder input/output, cache matching and fallback when geocoding fails.
@@ -147,6 +147,11 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Record each observed original UI bug and make an explicit parity-versus-correction decision.
 
 **Exit criterion:** every local Records/filter/naming control has a mapped state variable, action, persistence effect and resulting file/catalogue behaviour.
+
+**Sensor Zoo residuals (static):**
+- [ ] Recover the inherited StepWindow base-class conversion from windowSize/sample cadence to ring-buffer capacity; the decompiler does not expose the CreateBaseClass constructor.
+- [ ] Recover the numeric Route MAX_POINTS constant from the route utility's imported/static export; validation logic and enforcement sites are known.
+- [ ] Run deterministic input-vector fixtures against 1.71 and 1.72 for every custom algorithm, including NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
 
 ## Priority 1 — UI parity inventory
 
@@ -164,7 +169,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
   - [ ] Active recording controls, annotations and status.
   - [ ] Records list, filters, sorting, bulk actions and rename.
   - [ ] Export format/options/destination flows.
-  - [ ] Local processing / Sensor Zoo configuration.
+  - [x] Local processing / Sensor Zoo configuration (behaviour and control flow documented; visual geometry/screenshots remain part of the full UI matrix).
 - [ ] Separate visual geometry/style observations from behaviour contracts.
 - [ ] Keep CardNest as an architecture/code-organization reference only; do not copy its UI.
 
