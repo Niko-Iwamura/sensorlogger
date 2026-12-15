@@ -341,7 +341,71 @@ The APK contains expo/modules/motionactivitytracker/MotionEventStore.smali, meth
 - readAllAndClear sorts files, reads lines in order, parses events into maps, then deletes each file after it has been processed. The result cap is 1,000 events total. If the cap is reached partway through a segment file, control still reaches File.delete() for that current file and the method stops iterating; unread lines in that file and later files are therefore discarded. This is a real data-loss boundary in the helper, but the absence of a caller reference in the retained tree means it is not proven to affect Sensor Logger’s Activity recording.
 - Reconstructed input/output mapping: stored JSON line fields ts/type/conf become timestamp/activityType/confidence, with transitionType hardcoded to UNKNOWN. append writes JSON lines with append=true and closes the stream after every record.
 
-**Critical provenance limit:** the extracted tree contains only MotionEventStore and enum/record classes under the motionactivitytracker/location-records packages; there is no reference to MotionEventStore.append/readAllAndClear outside the class itself in the retained Smali copy. It may belong to another part of the Expo motion plugin or be an unused/backing helper. Until the caller and event delivery path are found, do not claim that Sensor Logger's Activity recorder consumes this spool. Its existence and bounded file semantics are documented as APK contents, not recorder behaviour.
+**Critical provenance limit:** MotionEventStore.append has one direct caller: MotionActivityUpdatesReceiver.onReceive. That receiver is manifest-declared but has no intent-filter in either APK; the MotionActivityTracker module's PendingIntent is package-scoped and implicit, with no explicit component. No direct DEX caller of MotionEventStore.readAllAndClear was found. The separate live MotionActivityTrackerModule$registerReceiver$1 receiver emits onMotionStateChange directly to JS. Therefore the JSONL spool is not proven to participate in the live recorder and should be treated as dormant/legacy until runtime instrumentation proves otherwise. See [the Activity Recognition pipeline report](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
+
+## 7A. NetInfo transport mapping and callback refresh
+
+The previously open provider helper details are now recovered from DEX code in classes.dex/classes2.dex.
+
+### Transport mapper
+
+The state builder vb1.a calls fm0.c(int) to turn the provider's internal transport code into the public NetInfo type string:
+
+| Internal code | Public type |
+|---:|---|
+| 1 | bluetooth |
+| 2 | cellular |
+| 3 | ethernet |
+| 4 | none |
+| 5 | unknown |
+| 6 | wifi |
+| 7 | wimax |
+| 8 | vpn |
+
+The active lp5.e provider derives this code from NetworkCapabilities.hasTransport checks:
+
+- TRANSPORT_BLUETOOTH (2) → 1
+- TRANSPORT_CELLULAR (0) → 2
+- TRANSPORT_ETHERNET (3) → 3
+- TRANSPORT_WIFI (1) → 6
+- TRANSPORT_VPN (4) → 8
+- no active Network/capabilities → 4 (none)
+- active capabilities with no recognized transport → 5 (unknown)
+
+The current provider does not assign internal code 7 (wimax) in the inspected NetworkCapabilities path. The order of hasTransport checks is Bluetooth, cellular, Ethernet, Wi-Fi, then VPN; if multiple transports are reported, the first matching branch wins. The resulting type, connected-state integer and reachability Boolean are passed to vb1.c, which updates the state and emits the NetInfo network-status event when values change.
+
+### Delayed refresh
+
+lp5.d(delayMs) obtains the Handler from Ljh9.i(), which lazily creates a Handler on Looper.getMainLooper(), constructs the shared jp2 Runnable with dispatch key 25 and the lp5 instance, then calls Handler.postDelayed.
+
+The relevant NetworkCallback behaviour:
+
+- onAvailable schedules lp5.d(250).
+- onLinkPropertiesChanged also schedules lp5.d(250).
+- onCapabilitiesChanged refreshes the provider state.
+- onLosing, onLost and onUnavailable take immediate state-refresh/cleanup paths.
+- NetInfoModule.initialize performs an initial lp5.d(0) refresh.
+
+The Runnable's dispatch-key-25 branch calls lp5.e() after the requested delay. The 250 ms value is a debounce/settling delay for network availability/link-property changes, not the user-facing Network sample period.
+
+### DEX evidence anchors
+
+| Class / method | 1.71 code offset | 1.72 code offset | Code units |
+|---|---:|---:|---:|
+| fm0.c(int) | 0x247f04 | 0x247f04 | 50 |
+| lp5.d(int) | 0x43f860 | 0x43f860 | 21 |
+| lp5.e() | 0x43f89c | 0x43f89c | 202 |
+| vb1.a(String) | 0x29729c | 0x29729c | 484 |
+| vb1.c(int,int,boolean) | 0x297830 | 0x297830 | 67 |
+| jp2.run() | 0x32d024 | 0x32d024 | 754 |
+| kp5.onAvailable | 0x1fdbb0 | 0x1fdc64 | 118 |
+| kp5.onCapabilitiesChanged | 0x1fdcc4 | 0x1fdd78 | 270 |
+| kp5.onLinkPropertiesChanged | 0x1fdf20 | 0x1fdfd4 | 32 |
+| kp5.onLosing | 0x1fdf70 | 0x1fe024 | 26 |
+| kp5.onLost | 0x1fdfb4 | 0x1fe068 | 138 |
+| kp5.onUnavailable | 0x1fe0f0 | 0x1fe1a4 | 78 |
+
+Normalized instruction streams and referenced symbols match between 1.71 and 1.72 for fm0.c, lp5.d/e, vb1.a/c, jp2.run and all listed kp5 callbacks.
 
 ## 8. 1.71 versus 1.72
 
@@ -389,7 +453,7 @@ Record original APK version/hash, device model, Android build, permissions, conf
 
 ## 11. Explicit limits
 
-- NetInfo's concrete lp5/vb1 provider implementation was not included in the targeted retained files.
+- The expanded Smali artifact is still needed for convenient line-number anchors on lp5/vb1/fm0/jp2/kp5; the DEX method and transport/refresh behaviour is now statically traced.
 - Audio stopAudio move/unlink closure flags are not fully reconstructed from Hermes pseudo-source.
 - Camera photo flag truth table is not fully reconstructed.
 - The API-31+ MediaRecorder constructor helper vp5.j(context) is a call-site lead; its internals were not part of this source pass.
