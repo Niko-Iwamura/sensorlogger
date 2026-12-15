@@ -104,7 +104,57 @@ Native NetInfoModule:
 - initialize: Smali 229–507. Obtains ConnectivityManager and current active network, updates state and registers registerDefaultNetworkCallback; catches SecurityException. Also initializes an Amazon-TV-specific monitor path when applicable.
 - destroy: Smali 509–647. Unregisters the network callback/receiver and cancels Handler callbacks.
 
-The current-state provider classes (lp5 / vb1) were not retained in the focused P1 copy. Therefore the exact mapping of each Android NetworkCapabilities field into NetInfo's normalized properties remains only partially traced.
+The current-state provider classes were found in the initial general Smali-selection output: \`lp5.smali\` (NetworkCapabilities adapter), \`vb1.smali\` (base provider/state-to-map formatter) and \`kp5.smali\` (NetworkCallback dispatcher). They resolve the key normalized NetInfo properties.
+
+### Native type and reachability state
+
+- \`lp5.e()\` derives a network type from \`NetworkCapabilities.hasTransport\`: cellular, Wi-Fi, Ethernet, VPN and Bluetooth are distinct cases; an unrecognized/no active transport falls back to the provider's unknown/other state. The enum-to-string conversion is delegated to the separate \`fm0.c(type)\` helper, not reproduced in this selected file.
+- The provider's connected flag is false for its two no-network/disconnected states; the other recognized transport values are considered connected.
+- On API 28+, Internet reachability requires NetworkCapabilities \`INTERNET\` (12), \`VALIDATED\` (16) and \`NOT_SUSPENDED\` (21). On older Android, the legacy NetworkInfo detailed state must be CONNECTED, in addition to the Internet/Validated capability check.
+- \`isInternetReachable\` is exposed only for the current matching network type; an override can force the internal reachability state. State changes are emitted as \`netInfo.networkStatusDidChange\` only when type, cellular subtype/generation or reachability changes and the provider is actively listening.
+- \`isConnectionExpensive\` is queried from \`ConnectivityManager.isActiveNetworkMetered()\` only when the network is treated as connected. It is not a direct Wi-Fi-vs-cellular string heuristic.
+- NetworkCallback \`onAvailable\` stores the Network and schedules a 250 ms delayed refresh on the main Handler; \`onCapabilitiesChanged\` stores Network + capabilities and recomputes immediately; \`onLost\` clears them and recomputes the no-network state. The delayed Runnable implementation itself is not in this selected Smali slice.
+
+### Wi-Fi details map
+
+For type \`wifi\`, provider \`vb1.a()\` checks \`ACCESS_WIFI_STATE\`, then calls \`WifiManager.getConnectionInfo()\`. It emits fields individually inside separate try/catch blocks, so a failed field read need not discard other details:
+
+| Output field | Android API / transformation |
+|---|---|
+| \`ssid\` | \`WifiInfo.getSSID()\`; omit null or values containing \`<unknown ssid>\`; strip double-quote characters |
+| \`bssid\` | \`WifiInfo.getBSSID()\`, when non-null |
+| \`strength\` | \`WifiManager.calculateSignalLevel(WifiInfo.getRssi(), 100)\`; integer scale 0–99, not raw dBm |
+| \`frequency\` | \`WifiInfo.getFrequency()\`; Android MHz integer |
+| \`ipAddress\` | \`WifiInfo.getIpAddress()\` converted to an IPv4 string |
+| \`subnet\` | Finds the matching NetworkInterface and derives an IPv4 netmask from its InterfaceAddress prefix length |
+| \`linkSpeed\` | \`WifiInfo.getLinkSpeed()\` |
+| \`rxLinkSpeed\`, \`txLinkSpeed\` | API 29+ helper calls on WifiInfo |
+
+The React Native NetInfo native module therefore has more detail fields than the Sensor Logger HBC recorder copies into its Network row. HBC selects the normalized top-level fields only; \`linkSpeed\`/RX/TX are not part of that CSV source schema.
+
+### Cellular details map
+
+For type \`cellular\`:
+- \`carrier\` comes from \`TelephonyManager.getNetworkOperatorName()\`.
+- \`cellularGeneration\` is derived from legacy \`NetworkInfo.getSubtype()\`, not a direct modern TelephonyDisplayInfo query.
+- Subtype 20 is specially mapped to 5g.
+- The packed subtype switch groups common 2G, 3G and 4G subtypes; notably subtype 15 is grouped as 4g by this implementation even though the Android subtype constant is HSPA+ (a likely legacy classification quirk).
+- Generation is omitted when the provider has no usable subtype classification or the network isn't in the qualifying active/reachable state.
+
+### Ethernet details map
+
+For type \`ethernet\`, provider iterates all \`NetworkInterface\` entries and their addresses, skipping loopback and non-\`Inet4Address\` entries. It uses the first qualifying IPv4 address, adds \`ipAddress\`, then calculates \`subnet\` through the matching interface's prefix length. Unlike the separate \`getNetworkInterfaces()\` bridge described below, this provider path does not check \`NetworkInterface.isUp()\` and does not return the interface name.
+
+### Distinguish two APIs
+
+- NetInfo Network recording source: current active transport/capabilities and transport-specific \`details\` (Wi-Fi SSID/BSSID, signal level, frequency; cellular generation/carrier; Ethernet IP/netmask).
+- ReactNativeBackgroundSensorsModule.getNetworkInterfaces(): all up, non-loopback interfaces, IPv4 only, with \`name\`, \`address\`, \`netmask\`.
+
+They are not interchangeable. The second does not return SSID, carrier or connectivity reachability; the first does not enumerate every interface.
+
+Native source anchors: \`vb1.a()\` Smali 405–2028; \`vb1.b(InetAddress)\` 154–252; \`vb1.c(int,int,boolean)\` 2029 onward; \`lp5.d(int)\` 67–115; \`lp5.e()\` 119 onward; \`kp5.onAvailable\` 329–468; \`kp5.onCapabilitiesChanged\` 613–1244; \`kp5.onLost\` 1436 onward.
+
+
 
 ### Native interface inventory helper
 
