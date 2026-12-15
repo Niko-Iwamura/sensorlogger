@@ -1,25 +1,11 @@
-name: Inspect Sensor Logger 1.72 archive
+name: Sensor Logger 1.72 worker smoke test
 on:
   push:
-    branches: [inspect-original-apks]
-    paths:
-      - '.github/workflows/inspect-sensorlogger-172.yml'
-      - 'Sensor Logger [1.72].zip.7z.*'
+    branches:
+      - inspect-original-apks
 jobs:
-  extract:
+  smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: inspect-original-apks
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y p7zip-full
-          mkdir -p output
-          7z t "Sensor Logger [1.72].zip.7z.001"
-          7z x "Sensor Logger [1.72].zip.7z.001" -ooutput -y
-          find output -type f -printf '%p %s bytes\n' | sort
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sensorlogger-1.72-extracted
-          path: output/
+      - name: Confirm runner can start
+        run: echo "GitHub Actions runner started"
