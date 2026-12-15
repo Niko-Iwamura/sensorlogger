@@ -210,6 +210,28 @@ The per-segment sidecar helper writePerSegmentFiles is separate from sensor CSV 
 
 An interrupted-recording recovery pass reconstructs catalogue entries from orphaned recording directories; it is not proof of partial CSV repair, row truncation repair or file resumption. See [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
 
+### Confirmed event-loss window during checkpoint and stop
+
+Cross-reading the writer-map mutations with the recorder's event callback exposes a concrete race:
+
+1. checkpointRecording maps over enabledSensors.
+2. For each sensor it sets that source's writer-map entry to undefined **before** awaiting the old writer's close.
+3. It then creates/opens a new stream and stores the new handle only after that await completes.
+4. onNewData resolves the event's source name, reads the source's writer-map entry and immediately returns when the writer is undefined. It does not append the event to the pending CSV buffer or defer it to the next stream.
+
+Thus, any event delivered for a source during that source's close/reopen interval is dropped by the JS callback. The other sources have independent windows because checkpoint uses Promise.all over the enabled-sensor map.
+
+The ordinary stopRecording writer-close path has the same ordering: it enumerates writer-map keys, sets each entry to undefined, then awaits close. An event that arrives before native acquisition has fully stopped can hit the same early-return guard.
+
+This is confirmed static control flow, not merely a theoretical race inferred from Promise.all. Runtime tests are still needed to measure whether/how often callbacks actually interleave with these windows on target Android versions.
+
+Anchors:
+- checkpointRecording outer function: HBC pseudo-source 933604–934029; per-source writer clearing occurs in its nested enabledSensors map callback.
+- stopRecording writer close: HBC pseudo-source 934030 onward; nested writer-key map clears the entry before invoking close.
+- onNewData early-return guard and writer-map lookup: HBC pseudo-source 931297–931467, early section around 931297–931358.
+
+**Rebuild requirement:** don't copy this gap. Serialize segment transition against event acceptance, or temporarily divert events into a boundary buffer and assign them deterministically to the old or new segment. On stop, first stop/disable event delivery or set an explicit finalizing gate, then drain pending events and close streams. Record a segment-boundary sequence number/time so tests can prove no event vanished.
+
 ## 7. Durability and failure boundaries
 
 The live sensor CSV path uses FileOutputStream-backed writeStream, OutputStream.write and OutputStream.close. In the traced live-stream code, there is no explicit:
