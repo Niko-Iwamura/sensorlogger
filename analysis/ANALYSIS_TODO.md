@@ -42,14 +42,22 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace temporary microphone file path and the checkpoint-time stop/unload + conditional move/unlink path.
 - [x] Trace camera module permission/status and start/stop/pause/resume/photo/snapshot APIs.
 - [x] Trace local camera photo/video media paths and video timestamp-to-destination move.
+- [x] Trace the JS Brightness polling getter and distinguish display brightness from TYPE_LIGHT illuminance.
+- [x] Trace the JS Activity enablement check, native motion event subscription/start/stop wrapper, timestamp and recorded payload.
+- [x] Confirm Android Headphone permission helper returns false; no Android Headphone capture path is exposed.
+- [x] Inspect the APK's MotionEventStore and record its segmented JSONL limits and 1,000-event read cap, while keeping its caller relationship unresolved.
 - [ ] Resolve remaining NetInfo provider details:
   - [ ] Exact cellular/Wi-Fi/VPN/Ethernet property mapping.
   - [ ] Exact strength/frequency sources and nullability.
 - [ ] Resolve the microphone move/unlink closure flags and discardAudio meaning.
 - [ ] Resolve camera photo persistence truth table for enabled, skip and sendPhotos.
-- [ ] Trace Light/Brightness and remaining device-state adapters not covered by the sensor acquisition helper.
-- [ ] Trace activity recognition, battery status update side-effects and other non-SensorManager adapters individually where used by the local recording pipeline.
+- [ ] Extract the native Expo Brightness Android module and establish its exact Settings.System/window-brightness/API fallback path; HBC polling alone is not enough.
+- [ ] Trace Light and remaining device-state adapters not covered by the sensor acquisition helper.
+- [ ] Isolate the native MotionActivityTracker module implementation, permission requirements, Android recognition API, event-to-category mapping and service lifecycle.
+- [ ] Find a concrete caller for MotionEventStore.append/readAllAndClear before treating its spool as part of Sensor Logger's Activity recorder.
+- [ ] Trace battery status update side-effects and other non-SensorManager adapters individually where used by the local recording pipeline.
 - [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
+- [ ] Validate Activity state/confidence events and Brightness values against the original app on Android.
 
 **Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
 
