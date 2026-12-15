@@ -101,7 +101,9 @@ The recording callback may normalize event time by applying the recorder's confi
 
 ### Buffering and persistence
 
-Buffers and writer handles are per source, not global. A source flushes its pending data around its one-second buffer boundary; its buffer safety limit is independent of every other source. Checkpointing closes the current source writers before rotating to the next segment. Segment files are UTF-8.
+Buffers and writer handles are per source, not global. The source buffer is a string containing serialized rows. After the first event for a source, the writer establishes its next flush threshold at that event timestamp plus 1,000,000,000 ns and flushes the initial header/row buffer immediately. Later it flushes only when a source event has a timestamp strictly greater than that threshold; the threshold is then advanced to the current event time plus 1,000,000,000 ns. The flush function copies the pending string, resets the buffer to empty, and writes the copied text to that source's UTF-8 write stream.
+
+The per-source pending buffer limit is exactly 52,428,800 bytes (50 × 1024 × 1024). If adding the next row would reach or exceed that size, the app logs one `Buffer for <source> exceeded 50MB safety limit, dropping data` warning and sets a per-source drop flag. The current row and all subsequent rows for that source are then dropped for the rest of the recording session; ordinary flushes do not clear the flag. This is a cap on pending in-memory data, not a cap on the complete CSV file. Checkpointing closes the current source writers before rotating to the next segment. Segment files are UTF-8.
 
 Evidence: recording-data callback at `1436080` onward; sensor/segment writer around `932803–933023`; `writePerSegmentFiles` `1441680–1441712`; source-line references are retained in [CONTINUED_RECORDING_TRACE.md](CONTINUED_RECORDING_TRACE.md).
 
