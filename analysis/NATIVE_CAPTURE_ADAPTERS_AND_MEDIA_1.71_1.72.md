@@ -75,6 +75,36 @@ The Expo Battery module also owns native receivers for ACTION_BATTERY_CHANGED, p
 
 **Kotlin parity:** preserve the distinction between state (batteryLevel, batteryState, lowPowerMode) and telemetry (temperature, voltage, chargingCurrent, health). Preserve units and sentinel/null rules; do not turn one-shot sticky queries into a different output schema.
 
+### Expo Battery event observers versus the recording poller
+
+The native ExpoBattery module exposes events batteryLevelDidChange, batteryStateDidChange and powerModeDidChange, plus async getters. Its receiver lifecycle is separate from the app's recorder polling path.
+
+- BatteryModule.a(context) registers three receivers:
+  - ACTION_BATTERY_CHANGED → BatteryModule$a, which reads status and plugged and emits batteryStateDidChange.
+  - POWER_SAVE_MODE_CHANGED → g60 mode 1, which queries PowerManager.isPowerSaveMode() and emits lowPowerMode through powerModeDidChange.
+  - BATTERY_LOW and BATTERY_OKAY → g60 mode 0, which queries the sticky ACTION_BATTERY_CHANGED intent for level/scale and emits batteryLevelDidChange as level/scale.
+- BatteryModule.b(context) unregisters all three stored receivers and clears the receiver list.
+- BatteryModule$a maps Android battery status: 2→CHARGING, 3→UNPLUGGED, 4→NOT_CHARGING when plugged is nonzero (otherwise UNPLUGGED), 5→FULL, other→UNKNOWN.
+- The JS Expo Battery wrapper exposes addBatteryLevelListener/addBatteryStateListener/addLowPowerModeListener, but the app's recorder does not call those subscription methods. Its getPowerStateAsync instead polls getBatteryLevelAsync, getBatteryStateAsync and isLowPowerModeEnabledAsync concurrently.
+- getBatteryLevelAsync reads the sticky ACTION_BATTERY_CHANGED level/scale and returns a float fraction. getBatteryStateAsync reads status/plugged and returns the enum value. isLowPowerModeEnabledAsync calls PowerManager.isPowerSaveMode(). isBatteryOptimizationEnabledAsync is a separate API and is not part of the recorder's getPowerStateAsync Promise.all.
+- The recording row cadence therefore comes from the app's polling scheduler, not these native event broadcasts. The custom temperature/voltage/current/health helper remains a separate one-shot bridge.
+
+DEX anchors (byte offsets in classes2.dex):
+
+| Class / method | 1.71 offset | 1.72 offset | Code units |
+|---|---:|---:|---:|
+| BatteryModule.definition | 0x2bb964 | 0x2bba24 | 609 |
+| BatteryModule.a(context) | 0x2bbea8 | 0x2bbf68 | 101 |
+| BatteryModule.b(context) | 0x2bbf9c | 0x2bc05c | 34 |
+| BatteryModule$a.onReceive | 0x2bc018 | 0x2bc0d8 | 46 |
+| g60.onReceive | 0x124404 | 0x12444c | 120 |
+| Lh60.invoke | 0x124504 | 0x12454c | 218 |
+| BatteryModule$b.a(status,plugged) | 0x2bc084 | 0x2bc144 | 32 |
+
+The normalized instruction streams and referenced symbols match between 1.71 and 1.72 for all listed battery methods.
+
+
+
 ## 3. Network: active network state versus local interface inventory
 
 There are two distinct local data paths.
