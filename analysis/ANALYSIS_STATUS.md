@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `5a8d604a7d4e2529ad1522c726cac3a2bf5f1f71`  
+**Last reviewed branch HEAD:** `de61713bd1651f6a0ec97ca0e063d3e0482a3fe3`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -60,12 +60,12 @@ A local Android file picker or local destination provider remains in scope where
 | Metadata.csv | Documented (static) | Schema version 3 and fields are recovered; writeMetadata/rewriteMetadata use writeFile with default append=false, so the file is replaced. Byte-level output and time formatting still need fixtures. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
-| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning and catalogue removal are traced; filesystem cleanup is fire-and-forget and exact recursive unlink semantics remain open. |
+| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning, selected recording.path mapping, recursive nested-media removal and export exclusion are traced. Original deletion is fire-and-forget and can report success after File.delete failures; rebuild should await and propagate failures. |
 | Naming / Smart Name / cache | Documented with validation | Token generation, presets, sanitization, priority, cache cap and matching are traced. Device/geocoder output requires fixtures. |
 | Filters and Sensor Zoo | Partial | Tag AND semantics, event transform order, location cloaking and Sensor Zoo processor mapping are documented. Full UI control inventory and all processor contracts need review. |
 | Annotation / Orientation Set Zero | Documented with validation | Event schema, press duration, comma normalization, empty bookmark and one-shot Orientation baseline are traced. CSV compatibility and quaternion fixtures remain needed. |
 | Bluetooth | Partial | Metadata, raw/decoded streams, timestamp alignment and teardown are documented. Physical-device permissions, GATT and decoder behaviour require validation. |
-| Microphone/audio media | Partial | MediaRecorder lifecycle, cache temp path, dBFS event, segment destination and interrupted-audio recovery move are traced. Exact stopAudio move/unlink flags, media validity and background behaviour need fixtures. |
+| Microphone/audio media | Documented (static) | MediaRecorder lifecycle, cache temp path, 100 ms metering, segment destination and interrupted-audio recovery move are traced. stopAudio moves when quality is not disable; disable still records LOW_QUALITY temporarily and unlinks it; discardAudio is hardcoded false. Media validity and background behaviour need fixtures. |
 | Activity source | Documented (static) | Native MotionActivityTracker uses Google Play services requestActivityUpdates at 3000 ms, API 29+ ACTIVITY_RECOGNITION, a dynamic receiver and onMotionStateChange payload with activity type/confidence buckets. It selects the first probable activity and always emits ENTER. The separate MotionEventStore receiver has no intent-filter and is not proven active. Runtime validation remains open. |
 | Camera media | Partial | CameraView permission/control methods, photo/video local path branches and MP4 timestamp/move flow are traced. Photo flag truth table, interrupted recording and media validity need fixtures. |
 | Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; transport string mapping, 250 ms main-Looper refresh on availability/link-property changes, state-change callbacks and separate interface inventory are documented. Runtime transport/permission edge cases remain open. |
@@ -106,7 +106,7 @@ Remaining acquisition-specific gaps:
 - Resolve fallback sensor-selection helper semantics (`b41.Y`).
 - Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
 
-Continue with remaining device-state adapters; resolve audio move/discard and camera photo persistence branches; close recursive deletion and writer failure cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
+Continue with the remaining camera local-persistence truth table and any uncovered device-state adapters; close writer partial-write/recovery cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
 
 ## Rules for updating this status
 
