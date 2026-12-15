@@ -1,16 +1,16 @@
 # Original APK analysis status
 
-**Status date:** 2026-12-15  
+**Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `bee2a663dcc3119ddb800d1627392e9d32f35085`  
+**Last reviewed branch HEAD:** `5c84d6c01f6f9da89936d6300713032bc37dc84a`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
 ## Executive status
 
-The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow: sensor configuration state, event ingestion, recording files and metadata, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Network/Wi-Fi capture, and several export paths.
+The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, event ingestion, recording files and metadata, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Network/Wi-Fi capture, and several export paths.
 
-It is **not yet a complete parity specification**. In particular, the low-level Android sensor acquisition helper behind the 1.72 React Native bridge has not been recovered, some local capture adapters remain incompletely traced, and multiple file/export behaviours need controlled runtime fixtures.
+It is **not yet a complete parity specification**. The acquisition path is documented from static Smali, but runtime/device validation remains open; a few helper methods (the delayed queue Runnable, fused-location request builder and fallback sensor-selection helper) are not yet fully recovered. Other local capture adapters and several file/export behaviours also need more analysis or controlled runtime fixtures.
 
 Do not treat this document as a claim that the rebuild is implemented or runtime-validated.
 
@@ -51,11 +51,11 @@ A local Android file picker or local destination provider remains in scope where
 | Area | State | Current evidence / remaining gap |
 |---|---|---|
 | APK/Hermes evidence inventory | Documented | 1.71/1.72 archives, Hermes bundle workflow, Smali traces and reproducible source windows are indexed. Pseudo-source is imperfect and must not be treated as original JS. |
-| Sensor settings and per-source rates | Partial | Enablement, speed state, defaults and UI rate ranges are documented. Exact native sensor type mapping and registration semantics remain open. |
-| Android sensor acquisition | Partial | Native module obtains SensorManager and delegates to obfuscated `Llz7`. Exact helper methods, SensorEvent mapping, timestamp clock domain, threading and unregister behaviour remain open. |
+| Sensor settings and per-source rates | Documented (static) | Source/type mapping, sampling-period conversion, max report latency, native frequency re-registration and callback payloads are documented. UI/device edge cases still need fixtures. |
+| Android sensor acquisition | Documented (static) | `Llz7.i/e/k/l`, shared state maps, `kz7` SensorEventListener, `jz7`/`iz7` location callbacks, handler thread, event queue and stop cleanup are traced in [the native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Runtime delivery and residual helper semantics remain open. |
 | Native event bridge / JS gate | Documented | Per-source 95% timestamp gate, strict comparison, frequency update path and Compass-to-magnetometer remapping are documented. |
 | Location / battery / light / other native adapters | Partial | Source contracts and some JS ingestion paths are known; adapter-by-adapter native implementation and failure semantics need tracing. |
-| Recording lifecycle | Partial | Start/stop bridge, background service, wake-lock path and writer shutdown are documented. Native acquisition teardown and lifecycle races remain open. |
+| Recording lifecycle | Partial | Bridge start/stop, `BackgroundService` notification/foreground promotion, wake-lock path, host pause/resume and native acquisition teardown are traced. Writer durability, lifecycle races and platform behaviour still need fixtures. |
 | CSV writer / buffering | Partial | Per-source buffers, 50 MiB pending-buffer cap, flush threshold, UTF-8 output and writer map behaviour are documented. Durability, append/truncate and partial-write semantics remain open. |
 | Metadata.csv | Documented with validation | Header and fields are recovered. Exact time-column representation and byte-level output should be fixture-checked. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
@@ -81,6 +81,7 @@ A local Android file picker or local destination provider remains in scope where
 - [Checkpoint, segment and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
+- [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
 - [Consolidated implementation contracts](IMPLEMENTATION_CONTRACTS_1.71_1.72.md)
 - [Earlier recording, annotation and Bluetooth analysis](CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md)
 - [Earlier export implementation analysis](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md)
@@ -88,16 +89,17 @@ A local Android file picker or local destination provider remains in scope where
 
 The repository-root [ORIGINAL_APK_FINDINGS.md](../ORIGINAL_APK_FINDINGS.md) remains the broad 1.71 baseline. It should be kept aligned with new findings, not treated as the only current specification.
 
-## Current next investigation target
+## Current next investigation targets
 
-The immediate next target is the obfuscated 1.72 native helper class `Llz7`, especially methods called by the React Native module:
+The core P0 native sensor acquisition path is now documented for both 1.71 and 1.72. See [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
-- `Llz7.i(ReadableArray)`: sensor configuration.
-- `Llz7.e(List)`: frequency adjustment.
-- `Llz7.k()`: native start/helper path.
-- `Llz7.l()`: native stop/helper path.
+Remaining acquisition-specific gaps:
+- Recover the delayed event-flush Runnable body (`ba`).
+- Resolve fused LocationRequest builder semantics (`kx4`).
+- Resolve fallback sensor-selection helper semantics (`b41.Y`).
+- Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
 
-Recover the full method bodies and their callees from DEX/Smali. Do not infer semantics from obfuscated method names. Trace the Android SensorManager calls and compare the equivalent 1.71 classes before writing a definitive acquisition contract.
+Continue with the remaining native capture-source adapters, writer durability/recovery, export completeness, Records/filter/naming/UI parity, and a repeatable original-app runtime fixture suite.
 
 ## Rules for updating this status
 
