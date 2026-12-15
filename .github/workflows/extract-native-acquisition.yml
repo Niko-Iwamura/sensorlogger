@@ -5,7 +5,7 @@ on:
       - inspect-original-apks
     paths:
       - ".github/workflows/extract-native-acquisition.yml"
-      - "Sensor Logger [1.72].zip.7z.*"
+      - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
 jobs:
   extract:
