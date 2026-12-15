@@ -21,6 +21,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CONTINUED_RECORDING_TRACE.md` | Generated line-numbered source windows for checkpoint scheduling/rotation, recovery, annotation, Orientation reset and Bluetooth paths. |
 | `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable checkpoint/recovery/annotation/BLE report with source-line citations. |
 | `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` | Human-readable export routing, JSON/SQLite/XLSX/Combined CSV/KML/ZIP implementation analysis. |
+| `EXPORT_FORMAT_MATRIX_1.71_1.72.md` | Consolidated 1.71/1.72 format matrix for ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP; includes input filters, output structures, Tags.csv side effects, option semantics, version delta and runtime fixture plan. |
 | `CONTINUED_EXPORT_TRACE.md` | Generated line-numbered Hermes source excerpts for export queue, routing, tags, SQLite, XLSX and file reading. |
 | `CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md` | Human-readable catalogue identity/rename, Smart Name and cached-name, export naming, Network and Wi-Fi analysis. |
 | `IMPLEMENTATION_CONTRACTS_1.71_1.72.md` | Consolidated source-derived implementation contracts for recording, metadata, segmentation, naming, sensor streams, Network/Wi-Fi/Bluetooth and the 1.71/1.72 export paths. |
@@ -78,6 +79,7 @@ Update these two tracking documents as findings are confirmed. Static APK eviden
 
 The following reports are implementation-oriented summaries. Each records recovered pseudocode or stepwise algorithms, source/Smali anchors, parity implications, and explicit limits on what static analysis proves:
 
+- [Unified export format matrix — 1.71 / 1.72](EXPORT_FORMAT_MATRIX_1.71_1.72.md)
 - [Network/Wi-Fi and Parquet parity](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md)
 - [Filename formatter and interrupted-recording recovery](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md)
 - [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
