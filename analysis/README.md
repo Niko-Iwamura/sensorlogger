@@ -55,6 +55,13 @@ Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to 
 Tool versions, exit codes, logs and source inventories are retained so later reviewers can distinguish successful outputs from failed or unsupported decompiler passes.
 
 
+## Analysis tracking
+
+- [Current analysis status](ANALYSIS_STATUS.md) — coverage, confidence boundaries, open areas and next investigation target.
+- [Prioritized analysis TODO](ANALYSIS_TODO.md) — actionable reverse-engineering tasks and completion criteria.
+
+Update these two tracking documents as findings are confirmed. Static APK evidence and runtime validation must remain separate.
+
 ## 1.72 focused analysis reports
 
 The following reports are implementation-oriented summaries. Each records recovered pseudocode or stepwise algorithms, source/Smali anchors, parity implications, and explicit limits on what static analysis proves:
