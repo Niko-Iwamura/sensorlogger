@@ -1,0 +1,79 @@
+name: Extract native sensor acquisition Smali
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - ".github/workflows/extract-native-acquisition.yml"
+      - "Sensor Logger [1.72].zip.7z.*"
+      - "com.kelvin.sensorapp_1.71.xapk.7z.*"
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout APK archives
+        uses: actions/checkout@v4
+      - name: Install archive and APK tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip apktool
+      - name: Extract both original base APKs
+        run: |
+          set -euo pipefail
+          mkdir -p output/archive172 output/payload172 output/archive171 output/payload171
+          7z t "Sensor Logger [1.72].zip.7z.001"
+          7z x "Sensor Logger [1.72].zip.7z.001" -ooutput/archive172 -y -bd
+          find output/archive172 -type f -iname '*.zip' -print0 | while IFS= read -r -d '' z; do
+            unzip -o "$z" -d output/payload172 >/dev/null
+          done
+          7z t "com.kelvin.sensorapp_1.71.xapk.7z.001"
+          7z x "com.kelvin.sensorapp_1.71.xapk.7z.001" -ooutput/archive171 -y -bd
+          find output/archive171 -type f -iname '*.xapk' -print0 | while IFS= read -r -d '' x; do
+            unzip -o "$x" -d output/payload171 >/dev/null
+          done
+          test -f output/payload172/base.apk
+          test -f output/payload171/com.kelvin.sensorapp.apk
+          sha256sum output/payload172/base.apk output/payload171/com.kelvin.sensorapp.apk | tee output/base-apk-sha256.txt
+      - name: Decode and retain native acquisition classes
+        run: |
+          set -euo pipefail
+          mkdir -p output/native-acquisition-smali/1.71 output/native-acquisition-smali/1.72
+          for version in 1.71 1.72; do
+            if [ "$version" = "1.71" ]; then apk="output/payload171/com.kelvin.sensorapp.apk"; else apk="output/payload172/base.apk"; fi
+            decoded="$RUNNER_TEMP/apktool-$version"
+            apktool d -f -r -o "$decoded" "$apk"
+            dest="output/native-acquisition-smali/$version"
+            for rel in smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali smali/sy5.smali smali/xa8.smali smali/com/reactlibrary/BackgroundService.smali; do
+              if [ -f "$decoded/$rel" ]; then
+                mkdir -p "$dest/$(dirname "$rel")"
+                cp "$decoded/$rel" "$dest/$rel"
+              else
+                echo "MISSING $rel" >> "$dest/MISSING.txt"
+              fi
+            done
+            grep -R -n -E 'SensorManager;->|SensorEvent;->|SensorEventListener|registerListener|unregisterListener|onSensorChanged|TYPE_ACCELEROMETER|TYPE_MAGNETIC_FIELD' "$decoded"/smali* > "$dest/sensor-api-reference-index.txt" 2>/dev/null || true
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("output/native-acquisition-smali")
+          rows = ["# Native acquisition Smali inventory", "",
+                  "Generated from the original Sensor Logger 1.71 and 1.72 base APKs.",
+                  "These are apktool DEX disassembly files, not original Java/Kotlin source.", ""]
+          for version in ("1.71", "1.72"):
+              rows += [f"## {version}", ""]
+              for path in sorted((root / version).rglob("*.smali")):
+                  body = path.read_text(encoding="utf-8", errors="replace")
+                  descriptor = next((x.strip() for x in body.splitlines() if x.startswith(".class ")), "descriptor unknown")
+                  rows += [f"### {path.relative_to(root / version)}", f"- {descriptor}", "- methods:"]
+                  rows += [f"  - `{m.group(1)}`" for m in re.finditer(r"^\\.method\\s+(.+)$", body, re.M)]
+                  rows.append("")
+          (root / "METHOD_INDEX.md").write_text("\\n".join(rows), encoding="utf-8")
+          PY
+      - name: Upload native acquisition source evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensorlogger-native-acquisition-smali
+          path: output/native-acquisition-smali/
+          if-no-files-found: error
+          retention-days: 30
