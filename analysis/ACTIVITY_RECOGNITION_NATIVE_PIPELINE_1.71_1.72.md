@@ -105,6 +105,25 @@ The enum also defines UNKNOWN, but this receiver's observed classification path 
 
 **Parity implications:** preserve the first-probable-activity selection, millisecond timestamp, lower-case state, confidence buckets and the always-ENTER transition value if strict behavioural compatibility is required. Do not silently replace this with a modern ActivityTransition API that emits real ENTER and EXIT transitions.
 
+### JS subscription and CSV projection
+
+The Hermes wrapper subscribes through addMotionStateChangeListener, starts tracking, and removes the subscription/stops tracking during cleanup. It maps the native state and confidence bucket into the JS activity callback. The recorder callback then creates:
+
+    {
+      "name": "activity",
+      "time": Date.now() * 1_000_000,
+      "values": { "activity": <mapped state> }
+    }
+
+The persisted row therefore does **not** use ActivityRecognitionResult.timestamp. The native event timestamp is milliseconds, but the JS recorder replaces it with callback-time wall-clock epoch-like nanoseconds. The native transitionType and confidence are also omitted from the CSV row; confidence is mapped by the JS wrapper but then discarded by the recording callback.
+
+This is a two-layer contract:
+
+- Native event API: state, transitionType, confidence, timestamp(ms).
+- Persisted recording row: name=activity, time=Date.now()*1e6, values.activity only.
+
+For strict CSV parity, preserve the latter. Retaining native timestamp/confidence in a new format would be an intentional schema/behaviour extension.
+
 ## 5. Separate manifest receiver and MotionEventStore
 
 The APK also contains expo.modules.motionactivitytracker.MotionActivityUpdatesReceiver, declared in AndroidManifest.xml with android:exported="false". In both 1.71 and 1.72 it has no intent-filter.
