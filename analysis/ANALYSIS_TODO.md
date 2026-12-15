@@ -79,7 +79,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace createFile semantics for per-segment sidecars, including EEXIST on existing path.
 - [x] Trace the checkpoint/segment writer close-and-reopen ordering from the lifecycle report.
 - [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
-- [ ] Trace checkpoint concurrency with event arrival and stop; determine whether any event can target a closed/stale handle.
+- [x] Trace checkpoint and stop writer-map ordering against onNewData; confirmed that events arriving while a source writer entry is undefined are dropped rather than buffered (see the writer persistence report).
+- [ ] Runtime-test the confirmed close/reopen event-drop window and quantify its occurrence on supported Android devices.
 - [ ] Trace Promise.all partial failure and already-started close/reopen operations.
 - [ ] Determine disk-full behaviour and JS buffer recovery/retention after write failure.
 - [ ] Determine exactly how incomplete trailing CSV rows are treated after process death.
