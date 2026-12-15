@@ -32,6 +32,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md` | Ordered event transformation pipeline, compass conversion, location cloaking, Sensor Zoo processor output mapping and decoded Bluetooth expansion. |
 | `NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md` | Android SensorManager bridge initialization, native recording start/stop calls, JS per-source 95% timestamp gate, Compass-to-magnetometer bridge behaviour, foreground service and wake-lock path. |
 | `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md` | Full native sensor acquisition helper, Android type/source mapping, SensorManager registration and frequency changes, SensorEvent payload/timestamps, native queue, location adapters, foreground service lifecycle, 1.71/1.72 class comparison and Kotlin parity requirements. |
+| `NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md` | Battery telemetry, NetInfo polling and IPv4 interface inventory, MediaRecorder lifecycle/metering/temp-file flow, camera API and local media moves, 1.71/1.72 class comparison and unresolved media flags. |
 | `trace_catalogue_network_unresolved.py` | Reproducible bounded extractor for the catalogue, naming and network source windows. |
 | `trace_export_unresolved.py` | Reproducible extractor for the original JS export function source windows. |
 | `original-apk-1.71/native-export-smali-trace.txt` | Targeted DEX/Smali excerpts for export bridge, helpers, CSV aggregation and the KML Location.csv FileFilter. |
@@ -44,6 +45,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `base-apk-filelist.txt`, `apk-inventory.txt`, `*-archive-list.txt` | APK and input archive inventories. |
 | `apktool-text/` | Text-only Android manifest, apktool metadata, and decoded values XML files; binary resources are not copied. |
 | `SHA256SUMS.txt` | Digests of the source archives and key extracted binaries used by this run. |
+| `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and 50 MiB cap, Metadata.csv replacement, create-only sidecars, checkpoint interactions and durability/failure limits. |
 
 ## Important interpretation notes
 
@@ -80,5 +82,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Event ingestion, transformations and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
 - [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
+- [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
+- [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 
 Static evidence and runtime validation are deliberately distinguished. Reports identify unresolved behaviour rather than presenting inferred native implementation details as established facts. The core native sensor acquisition helper behind `Llz7` is documented in `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md`. Residual helper details (`ba`, `kx4`, `b41.Y`) and runtime/device validation remain open.
