@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `6da497b70850658bebafc2b38d2d0e6e4bc4c645`  
+**Last reviewed branch HEAD:** `81f1cc40dd14a6db70cc14170ce9208a27e68b83`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -62,7 +62,7 @@ A local Android file picker or local destination provider remains in scope where
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
 | Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning, selected recording.path mapping, recursive nested-media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet.zip in 1.72) are traced. Original deletion is fire-and-forget and can report success after File.delete failures; rebuild should await and propagate failures. |
 | Naming / Smart Name / cache | Documented with validation | Token generation, presets, sanitization, priority, cache cap and matching are traced. Device/geocoder output requires fixtures. |
-| Filters and Sensor Zoo | Partial | Tag AND semantics, event transform order, location cloaking and Sensor Zoo processor mapping are documented. Full UI control inventory and all processor contracts need review. |
+| Filters and Sensor Zoo | Documented (static) | Four standard categories, all built-in filters/parameters, driver/fallback inputs, outputs/replacement/append mappings, filter math paths, requirement/enabler logic, parameter-reset and invalidation prompts, System output backup and route encoding/projection are documented in SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md. Eight algorithm bodies compare as semantically stable across 1.71/1.72 after generated identifiers/branch labels are normalized. Runtime numeric parity remains untested; inherited step-window capacity and route MAX_POINTS numeric constant remain open. |
 | Annotation / Orientation Set Zero | Documented with validation | Event schema, press duration, comma normalization, empty bookmark and one-shot Orientation baseline are traced. CSV compatibility and quaternion fixtures remain needed. |
 | Bluetooth | Partial | Metadata, raw/decoded streams, timestamp alignment and teardown are documented. Physical-device permissions, GATT and decoder behaviour require validation. |
 | Microphone/audio media | Documented (static) | MediaRecorder lifecycle, cache temp path, 100 ms metering, segment destination and interrupted-audio recovery move are traced. stopAudio moves when quality is not disable; disable still records LOW_QUALITY temporarily and unlinks it; discardAudio is hardcoded false. Media validity and background behaviour need fixtures. |
@@ -83,6 +83,8 @@ A local Android file picker or local destination provider remains in scope where
 - [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
 - [Checkpoint, segment and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
+- [Sensor Zoo filter catalogue, algorithms and configuration](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md)
+- [Reproducible Sensor Zoo algorithm bundle comparison](../scripts/compare_sensor_zoo_algorithms.py)
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
 - [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
 - [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
