@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `efa74f2d5fe9bc77eb9411747bb05bb89589b5cd`  
+**Last reviewed branch HEAD:** `153bc28a4606e4b069d5853e15e0c950ad519b78`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -56,7 +56,7 @@ A local Android file picker or local destination provider remains in scope where
 | Native event bridge / JS gate | Documented | Per-source 95% timestamp gate, strict comparison, frequency update path and Compass-to-magnetometer remapping are documented. |
 | Location / battery / light / other native adapters | Partial | Location, battery and TYPE_LIGHT/lux paths are documented. ExpoBrightness effective-window/system fallback and native MotionActivityTracker Google Play services pipeline are traced in focused reports. Android Headphone permission is hardcoded false; other device-state adapters and runtime fixtures remain open. |
 | Recording lifecycle | Partial | Bridge start/stop, `BackgroundService` notification/foreground promotion, wake-lock path, host pause/resume, audio MediaRecorder lifecycle and camera recording delegation are traced. Checkpoint/stop Promise.all failure can leave partial writer rotation and skip downstream audio cleanup; media finalization and platform behaviour still need fixtures. |
-| CSV writer / buffering | Partial | Live streams open UTF-8 FileOutputStream with append=false; writes use OutputStream.write; stream IDs are removed before close. Per-source JS buffers, immediate first flush, strict one-second threshold, 50 MiB permanent per-source drop cap, Promise.all failure propagation and drained-buffer loss on rejected writes are documented. Partial native writes and crash/power-loss durability remain runtime questions. |
+| CSV writer / buffering | Partial | Live streams open UTF-8 FileOutputStream with append=false; writes use OutputStream.write; stream IDs are removed before close. Per-source JS buffers, immediate first flush, strict one-second threshold, 50 MiB permanent per-source drop cap, Promise.all failure propagation and drained-buffer loss on rejected writes are documented. Sidecar createFile is create-only (EEXIST on existing path); its string-data branch writes but has no explicit OutputStream.close/flush/sync. Partial native writes and crash/power-loss durability remain runtime questions. |
 | Metadata.csv | Documented (static) | Schema version 3 and fields are recovered; writeMetadata/rewriteMetadata use writeFile with default append=false, so the file is replaced. Byte-level output and time formatting still need fixtures. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
