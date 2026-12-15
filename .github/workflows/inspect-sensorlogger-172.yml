@@ -309,7 +309,7 @@ jobs:
           index = {}
           for path in files:
               text = path.read_text(encoding="utf-8", errors="replace")
-              match = re.search(r"^\\.class\\s+.*?\\s+(L[^;]+;)", text, re.M)
+              match = re.search(r"^\.class\s+.*?\s+(L[^;]+;)", text, re.M)
               if match:
                   index[match.group(1)] = path
           queue = [(descriptor, 0) for descriptor in roots]
