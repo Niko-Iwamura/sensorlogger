@@ -113,15 +113,12 @@ jobs:
               for term in terms:
                   hits = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
                   reports.append(f"## Anchor {term}: {len(hits)} hit(s)")
-                  if hits:
-                      pos = hits[0]
+                  for pos in hits[:3]:
                       line_no = text.count(chr(10), 0, pos)+1
-                  reports.append(f"first source line: {line_no}")
-                  before = text.rfind("\\n", 0, pos)
-                  after = text.find("\\n", pos)
-                  lo = max(0, line_no-3)
-                  hi = min(len(lines), line_no+4)
-                  reports.extend(f"{j+1:>8}: {lines[j]}" for j in range(lo-1, hi))
+                      reports.append(f"match at source line: {line_no}")
+                      lo = max(0, line_no-4)
+                      hi = min(len(lines), line_no+3)
+                      reports.extend(f"{j+1:>8}: {lines[j]}" for j in range(lo, hi))
               reports.append("")
           (root / "export-focused-comparison.txt").write_text("\n".join(reports), encoding="utf-8")
           print((root / "export-focused-comparison.txt").stat().st_size, "bytes of focused comparison")
