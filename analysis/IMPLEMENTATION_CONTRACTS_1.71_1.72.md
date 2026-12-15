@@ -193,9 +193,9 @@ Smart Name defaults to enabled. Priority defaults to `default`:
 - Prefer Street: `street → district → city → subregion`.
 - Prefer City: `city → district → subregion`.
 
-On a valid Location event (both coordinates present and non-NaN), the app checks the name-resolution path. If no reusable cached value or prior candidate satisfies the guards, it calls Expo reverse geocoding with that coordinate. It walks the chosen priority fields over the returned result objects, skipping null/missing values, excluded values, digit-only strings and empty strings, and retains the first usable candidate.
+On a valid Location event (both coordinates present and non-NaN), the app first calls `findClosestLocation(latitude, longitude, cachedNames)` when Smart Name is enabled. It computes squared Euclidean degree distance, `(cached.latitude-latitude)^2 + (cached.longitude-longitude)^2`, and accepts the closest entry only when the squared distance is at most `1e-6` (approximately 0.001° per axis when the other axis is unchanged). If a cached match exists, its name is reused and reverse geocoding is skipped. Otherwise the app calls Expo reverse geocoding with that coordinate. It walks the chosen priority fields over the returned result objects, skipping null/missing values, excluded values, digit-only strings and empty strings, and retains the first usable candidate.
 
-The candidate is used by the segment-title helper: `NNN - candidate`. If no candidate is available, the title falls back to the segment date string. It is not used as the UTC recording-root directory name.
+The candidate is used by the segment-title helper: `NNN - candidate`. If no candidate is available, the title falls back to the segment date string. It is not used as the UTC recording-root directory name. The location callback stores the resolved candidate in the segment-name closure; `splitRecording` passes that candidate into `segmentTitle` when it builds the segment catalogue entry.
 
 Evidence: location callback and candidate lookup `1436080–1436216`; priority templates/settings `1184911–1185269`; `segmentTitle` `1441714–1441748`; `splitRecording` assigns the generated title `1441907–1442074`.
 
