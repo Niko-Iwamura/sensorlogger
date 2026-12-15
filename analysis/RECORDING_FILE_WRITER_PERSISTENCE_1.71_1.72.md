@@ -343,3 +343,60 @@ Do not infer the contents of a truncated final row after abrupt process death. T
 - Make media recovery explicit and idempotent. Verify source existence, destination collision, successful move, and failure cleanup; do not silently assume fs.mv succeeded.
 - On abrupt termination, recover catalogue metadata separately from row-level CSV repair. If row repair is added, make it an intentional compatibility extension with tests for quoted fields, newline boundaries and partial UTF-8.
 - Retain the original export-extension compatibility list only if local export artifacts are meant to be deleted alongside a recording; do not couple the list to a generic file-delete routine.
+
+
+## 12. Promise.all failure propagation and writer rotation
+
+### Checkpoint path
+
+The checkpointRecording body is at HBC pseudo-source 933604–934029.
+
+- It maps every enabled sensor to an async close/reopen task and awaits Promise.all.
+- For each source, it removes the current writer-map entry before awaiting that writer's close.
+- After close resolves, it constructs the next segment CSV path, opens a new UTF-8 stream and stores the new writer handle.
+- A source with no existing writer skips the close and proceeds to create the new stream.
+- A close/open rejection propagates out of that per-source task. Promise.all rejects on the first rejection; it does not cancel other already-started tasks and the code has no rollback of successful rotations.
+- The microphone stop/unload and later checkpoint metadata work occur after the Promise.all stage. A rejected stream task prevents those later stages from being reached on that call.
+
+The split/segment caller awaits checkpointRecording before incrementing its segment counter and updating the catalogue. Therefore a single stream failure can leave a mixed state: some sources have already reopened under the next segment path, other sources may have no writer or an old writer still closing, while the segment counter/catalogue transition has not completed. Events delivered during any interval where the writer-map entry is absent are dropped by the recorder path.
+
+### Final stop path
+
+stopRecording is at HBC pseudo-source 934030 onward. It enumerates the current writer-map keys, starts one close task per entry under Promise.all, and clears each map entry before awaiting close. A close rejection rejects the aggregate while other started closes continue. The subsequent audio stop and normal "Stopped recording" diagnostic are downstream of that aggregate, so they are not reached if the writer-close aggregate rejects.
+
+This is not transactional shutdown. It is a fan-out of independent close operations with early map removal and no compensating action.
+
+### Write failure and buffer retention
+
+The stream writer flush at HBC 930670 onward swaps the pending source buffer to an empty string before awaiting the stream write. The ReactNativeBlobUtil writeChunk implementation is at Smali 10798–10849:
+
+- unknown stream UUID: invokes the callback with an empty argument array and returns;
+- known stream: converts the chunk to bytes and calls OutputStream.write(byte[]);
+- exception: calls back with the localized exception message.
+
+The JS wrapper rejects when it receives an error argument. No code in the flush path restores the drained buffer after a failed write. A disk-full or storage-I/O exception therefore follows the rejected-write path after the in-memory chunk has already been removed from the pending buffer. Exact native partial-write effects remain platform/filesystem dependent and require a fixture.
+
+The empty callback for an unknown UUID is especially problematic: it can be interpreted as success even though no bytes were written, and the JS buffer has already been drained.
+
+### Close failure and retryability
+
+The native closeStream implementation at Smali 1126–1168 obtains the stream entry, removes the UUID from the registry, then calls OutputStream.close(). If close throws, the callback reports the localized message, but the registry entry has already been removed. The same UUID cannot be used to retry close through that registry.
+
+### What can and cannot be concluded
+
+Static evidence establishes:
+- Promise.all is used for checkpoint and stop fan-out;
+- per-source writer entries are removed before close;
+- no rollback exists for successful sibling operations;
+- JS buffer is cleared before the native write resolves;
+- native write/close exceptions are surfaced through callbacks;
+- close removes the stream registry entry before closing;
+- no explicit fsync/FileDescriptor.sync/FileChannel.force call appears in the traced stream path.
+
+Static evidence does not establish:
+- whether a native write that throws has already persisted a prefix of the byte array;
+- whether OutputStream.close flushes all kernel/device caches before returning;
+- the actual data-loss window under disk-full, abrupt process death or power loss;
+- the frequency/duration of the writer-map gap under real sensor load.
+
+These remain runtime fixtures, not assumptions for the Kotlin implementation.
