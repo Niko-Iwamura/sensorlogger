@@ -201,6 +201,18 @@ The candidate is used by the segment-title helper: `NNN - candidate`. If no cand
 
 Evidence: location callback and candidate lookup `1436080–1436216`; priority templates/settings `1184911–1185269`; `segmentTitle` `1441714–1441748`; `splitRecording` assigns the generated title `1441907–1442074`.
 
+### Cache Names UI and automatic reuse
+
+The Workflow settings screen exposes a single **Cache Names** switch, using `getCachedNamesEnabled` and `setCachedNamesEnabled`. The English subtitle says names assigned during the Integrated workflow are cached with their coordinates so future recordings within approximately 100 m default to that name. There is no separate cached-name list, picker, row selection or delete screen in the traced settings/navigation tree.
+
+The behavior is automatic:
+- Cache Names defaults off.
+- In the Integrated workflow, the rename submit handler stores `{name, latitude, longitude}` when a location object is available and the feature is enabled.
+- Later, Smart Name's Location-event handler checks the cached coordinate list before reverse geocoding. A matching entry supplies the candidate title automatically.
+- The cache is bounded to 20 most-recent entries; an insertion at capacity retains the newest 19 and appends the new entry.
+
+Evidence: localized setting strings at pseudo-source `565202`; Workflow setting row and switch at `1184417–1184438`; cache accessors `573054–573148`; Integrated rename submit `1448393–1448416`; Smart Name lookup `1436133–1436147`; `findClosestLocation` `1436741–1436800`.
+
 ### Cached names
 
 Cached Names defaults to disabled. The getter returns an empty list while disabled. When enabled, stored entries have the shape `{name, latitude, longitude}`. Adding an entry preserves the newest 19 existing entries when the list is already at least 20, then appends the new entry. Rename submit saves a cache entry only when a location object is available, then calls `updateRecordingName` for the selected recording path.
@@ -212,6 +224,23 @@ Evidence: `getCachedNames` / `addCachedNamesValue` / `getCachedNamesEnabled` `57
 The recording catalogue is keyed by path. Rename updates the catalogue `title`; it does not rename the folder. Duplicate add by path is ignored; deletion and updates resolve by path. The Recordings screen tag filter requires every selected tag (AND semantics), not any selected tag. Bulk tag editing normalizes a partial selection to all selected recordings on the first tap.
 
 Evidence: catalogue functions `570366–570588`; Recordings screen `1155426–1155713`; tag screen `1158811–1159515`.
+
+### Recording duration and sort ordering
+
+The Recordings UI stores/reads a numeric `recording.duration` field. The row component passes this value directly to the `humanize-duration` helper with `largest: 1` and `maxDecimalPoints: 1`; this helper's input is milliseconds. Duration sort comparators compare the raw number, so their order is equivalent whether normalized to milliseconds or another monotonic unit.
+
+The six sort choices and source comparator behavior are:
+
+| UI choice | Source comparison | Actual order |
+|---|---|---|
+| Newest | date(a1) − date(a0) | Newest first |
+| Oldest | date(a0) − date(a1) | Oldest first |
+| Longest Duration | a0.duration − a1.duration | **Shortest first** (label/comparator mismatch) |
+| Shortest Duration | a1.duration − a0.duration | **Longest first** (label/comparator mismatch) |
+| Name A–Z | title.localeCompare | A–Z |
+| Name Z–A | reverse title.localeCompare | Z–A |
+
+The action-sheet callback stores the selected index directly; there is no label-to-direction remapping. This inversion is established by static source at `1155714–1155895`. For the rebuild, use conventional semantics (Longest descending, Shortest ascending) unless strict bug-for-bug parity is explicitly required; do not preserve an inverted comparator accidentally. The original duration's producer for every imported/legacy catalogue entry is not fully isolated in this static pass, so persist a numeric duration in milliseconds for rebuild-created recordings and derive it from actual start/end times.
 
 ## 8. Ordinary Network, Wi-Fi and Bluetooth capture
 
@@ -287,6 +316,46 @@ Keep each processing stage separate. The original does not have one generic glob
 | KML | Native Android bridge | Reads filenames ending in exact case-sensitive `Location.csv`; emits KML 2.2 route placemarks. |
 | XLSX | JS / SheetJS | Genuine XLSX, one worksheet per CSV, sorted reverse lexical filename order; total worksheet rows capped at 10,000 including header. |
 | SQLite | JS / Expo SQLite | Dynamic per-stream tables plus `StudyMetadata` and `Tags`; excludes Metadata.csv, Tags.csv and manifest.csv; includes Annotation.csv. |
+
+### Export filename pattern selection
+
+The Export screen offers 18 fixed ordered token sequences. It is a preset picker with a selected-state checkmark, not a drag-to-reorder token editor. The default sequence is `RECORDING_NAME-DATETIME_UTC_FORMATTED`.
+
+| Preset | Ordered sequence |
+|---:|---|
+| 1 | RECORDING_NAME, DATETIME_LOCAL_FORMATTED |
+| 2 | RECORDING_NAME, DATETIME_UTC_FORMATTED |
+| 3 | RECORDING_NAME, DATETIME_UTC_FORMATTED, DEVICE_ID |
+| 4 | RECORDING_NAME, DATETIME_UTC_FORMATTED, PLATFORM |
+| 5 | RECORDING_NAME, DATETIME_UTC_EPOCH |
+| 6 | DATETIME_LOCAL_FORMATTED, RECORDING_NAME |
+| 7 | DATETIME_UTC_FORMATTED, RECORDING_NAME |
+| 8 | DATETIME_UTC_FORMATTED, RECORDING_NAME, DEVICE_ID |
+| 9 | DATETIME_UTC_FORMATTED, RECORDING_NAME, PLATFORM |
+| 10 | DATETIME_UTC_EPOCH, RECORDING_NAME |
+| 11 | RECORDING_NAME |
+| 12 | RECORDING_NAME, DEVICE_ID |
+| 13 | DEVICE_ID, RECORDING_NAME |
+| 14 | DATETIME_LOCAL_FORMATTED |
+| 15 | DATETIME_UTC_FORMATTED |
+| 16 | DATETIME_UTC_EPOCH |
+| 17 | DATETIME_UTC_FORMATTED, AGGREGATION_OPTION |
+| 18 | RECORDING_NAME, AGGREGATION_OPTION |
+
+Preset 3 contains an internal ID/sequence inconsistency: its ID string says `...-DEVICE_ID-PLATFORM`, but its actual sequence array omits PLATFORM. The array controls path assembly; follow the sequence, not the ID.
+
+Token construction:
+- `RECORDING_NAME`: replace runs not matching `[a-zA-Z0-9-]` with underscore; omit if missing.
+- `DEVICE_ID`: remove all hyphens from the persistent UUIDv4.
+- `PLATFORM`: literal `android`.
+- `DATETIME_UTC_EPOCH`: `Date.getTime()`, milliseconds since epoch.
+- `AGGREGATION_OPTION`: `resamplingInterval-numericalGrouping-categoricalGrouping-upsampling`, with `-abs` appended when absolute-before-numeric-grouping is enabled.
+- `DATETIME_LOCAL_FORMATTED`: evaluated at export time from local Date formatting, with path separators replaced by hyphens and date/time joined by an underscore.
+- `DATETIME_UTC_FORMATTED`: evaluated at export time. Its exact locale-independent formatting is the remaining narrow raw-HBC cross-check; do not guess a format string.
+
+The aggregation token is valid only for the Combined CSV (`.csv`) format. Selecting an aggregation preset with another format shows the incompatibility message and leaves the previous pattern selected. Date tokens are evaluated at export time, not recording time. The original applies a paid/subscription gate around pattern rows, but the local rebuild should expose the 18 presets without reproducing commercial restrictions. The separately described “Custom File Names” entitlement is not an arbitrary token editor in this preset screen.
+
+Evidence: preset array `1065651–1065723`; `makePath` `1059249–1059408`; pattern and format state accessors `569238–569255`, `573431–573451`; aggregation token builder `1059249–1059323`; compatibility check in ExportScreen `1372139–1372303`.
 
 ### Shared export queue and staging
 
