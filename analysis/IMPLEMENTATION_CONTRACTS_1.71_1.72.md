@@ -570,3 +570,28 @@ The local branch either moves the temporary photo to the current recording's Cam
 For the requested local-only scope, omit sendPhotos/HTTP/MQTT/Stream publishing and Skip Writing. Persist locally captured photos under the recording's Camera directory by default. Validate photo naming, dimensions, file format, segment placement, camera lifecycle and cleanup on-device.
 
 Evidence: NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md, CameraView/photo flow around HBC lines 1447925–1448145.
+
+## 18. Sidecar createFile semantics
+
+The JS writePerSegmentFiles helper maps each {name, content} descriptor to:
+
+    fs.createFile(
+        currentRecordingDirectory + "/" + name,
+        content,
+        "utf8"
+    )
+
+and awaits Promise.all. A single rejection rejects the aggregate, but already-started sibling writes may still complete; no rollback is performed.
+
+On Android, ReactNativeBlobUtil.createFile dispatches ss0 Runnable mode 5 to its thread pool. The native operation:
+- resolves the path;
+- calls File.createNewFile(), rejecting with EEXIST if the destination already exists;
+- for file-URI input, copies in 10 KiB chunks and closes both streams;
+- for ordinary string data, converts according to encoding, creates FileOutputStream(file), writes the bytes and resolves without an explicit close/flush/fsync in that branch;
+- does not create missing parent directories for ordinary paths.
+
+The app's sidecar caller passes UTF-8. This is create-only semantics, not an update/append API. The string-data path has a static descriptor-leak concern; runtime impact remains unvalidated.
+
+Rebuild contract: create the parent directory explicitly, fail or reconcile on existing destinations rather than silently overwrite, write UTF-8 bytes, and always close the stream. If durability beyond normal close is required, use an explicit sync policy and document that as a deliberate improvement.
+
+Evidence: RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md, section 5 (DEX offsets: ReactNativeBlobUtil.createFile 0x5fa28c; ss0.run 0x25f260; x37.d 0x4c2184; x37.e 0x4c20ec; identical 1.71/1.72).
