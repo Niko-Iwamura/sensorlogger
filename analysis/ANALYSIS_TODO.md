@@ -51,7 +51,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace Wi-Fi SSID/BSSID, 0–99 RSSI strength level, frequency MHz, IPv4 address/netmask and link-speed fields.
 - [x] Trace cellular carrier and subtype-derived generation (including the original HSPA+ → 4g classification).
 - [x] Trace Ethernet first non-loopback IPv4 selection and netmask derivation.
-- [ ] Resolve the fm0 transport-code-to-string enum helper and the 250 ms onAvailable refresh Runnable.
+- [x] Resolve fm0.c(int) transport-code mapping and the shared jp2 dispatch-key-25 refresh Runnable: onAvailable and onLinkPropertiesChanged schedule a main-Looper refresh after 250 ms; initial setup uses 0 ms.
 - [ ] Validate permission denial, captive portal, VPN, Ethernet, disconnected, Wi-Fi and cellular generation results on Android versions in scope.
 - [ ] Resolve the microphone move/unlink closure flags and discardAudio meaning.
 - [ ] Resolve camera photo persistence truth table for enabled, skip and sendPhotos.
