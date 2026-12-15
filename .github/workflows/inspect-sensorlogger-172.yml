@@ -176,7 +176,7 @@ jobs:
             echo "jadx_exit=$?" >> "output/analysis/jadx-$version.log"
             if [ -d "$src/sources" ]; then
               grep -R -n -C 18 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|ExpoBrightness|getBrightnessAsync|setBrightnessAsync|SCREEN_BRIGHTNESS|screen_brightness|MotionActivityTrackerModule|ActivityRecognitionClient|DetectedActivity' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
-              grep -R -l -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
+              grep -R -l -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|ExpoBrightness|getBrightnessAsync|setBrightnessAsync|SCREEN_BRIGHTNESS|screen_brightness|MotionActivityTrackerModule|ActivityRecognitionClient|DetectedActivity' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
               if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
               while IFS= read -r f; do
                 rel="${f#"$src/sources/"}"
@@ -292,6 +292,7 @@ jobs:
               smali/fm0.smali \
               smali/lp5.smali \
               smali/vb1.smali \
+              smali/l37.smali \
               smali_classes2/kp5.smali; do
               src="$decoded/$rel"
               if [ -f "$src" ]; then
