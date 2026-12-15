@@ -342,7 +342,7 @@ Expo Location motion record enums are present in the 1.72 APK:
 | MotionActivityType | automotive, cycling, running, walking, stationary, unknown |
 | MotionActivityConfidence | low=0, medium=1, high=2 |
 
-The Android MotionActivityTracker implementation is now traced from DEX: it uses Google Play services requestActivityUpdates at 3,000 ms, checks ACTIVITY_RECOGNITION on API 29+, registers a dynamic receiver through module lifecycle hooks, and emits onMotionStateChange with state, transitionType, confidence and timestamp. The first probable activity is selected; confidence is bucketed at 80/60 and transitionType is always ENTER. The JS wrapper subscribes to this event and the recorder persists the activity state while dropping confidence. See [the Activity Recognition native pipeline report](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
+The Android MotionActivityTracker implementation is now traced from DEX: it uses Google Play services requestActivityUpdates at 3,000 ms, checks ACTIVITY_RECOGNITION on API 29+, registers a dynamic receiver through module lifecycle hooks, and emits onMotionStateChange with state, transitionType, confidence and timestamp. The first probable activity is selected; confidence is bucketed at 80/60 and transitionType is always ENTER. The JS wrapper maps state/confidence, but the persisted row contains only values.activity and uses Date.now()*1e6 rather than the native ActivityRecognitionResult timestamp; confidence and transitionType are discarded. See [the Activity Recognition native pipeline report](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
 
 ### Android Headphone source boundary
 
