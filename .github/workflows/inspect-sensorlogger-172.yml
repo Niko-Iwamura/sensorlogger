@@ -1,11 +1,55 @@
-name: Sensor Logger 1.72 worker smoke test
+name: Extract Sensor Logger 1.72 archive
 on:
   push:
     branches:
       - inspect-original-apks
 jobs:
-  smoke:
+  extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm runner can start
-        run: echo "GitHub Actions runner started"
+      - name: Checkout split archive
+        uses: actions/checkout@v4
+        with:
+          ref: inspect-original-apks
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip
+      - name: Validate archive volumes and extract
+        run: |
+          set -euo pipefail
+          mkdir -p output/archive output/payload
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          parts = sorted(Path(".").glob("Sensor Logger [1.72].zip.7z.[0-9][0-9][0-9]"))
+          if len(parts) != 2:
+              raise SystemExit(f"Expected two volumes, found {len(parts)}")
+          nums = [int(re.search(r"\.(\d{3})$", p.name).group(1)) for p in parts]
+          if nums != [1, 2]:
+              raise SystemExit(f"Unexpected volume sequence: {nums}")
+          with open("output/volume-manifest.tsv", "w") as f:
+              total = 0
+              for n, p in zip(nums, parts):
+                  size = p.stat().st_size
+                  total += size
+                  f.write(f"{n:03d}\t{size}\t{p.name}\n")
+              f.write(f"TOTAL_BYTES\t{total}\n")
+          PY
+          cat output/volume-manifest.tsv
+          7z t "Sensor Logger [1.72].zip.7z.001" | tee output/7z-test.txt
+          7z l "Sensor Logger [1.72].zip.7z.001" | tee output/7z-list.txt
+          7z x "Sensor Logger [1.72].zip.7z.001" -ooutput/archive -y -bd | tee output/7z-extract.txt
+          find output/archive -type f -printf '%p\t%s bytes\n' | sort | tee output/archive-inventory.tsv
+          while IFS= read -r -d '' z; do
+            unzip -o "$z" -d output/payload >/dev/null
+          done < <(find output/archive -type f -iname '*.zip' -print0)
+          find output/payload -type f -printf '%p\t%s bytes\n' | sort | tee output/payload-inventory.tsv
+          find output/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee output/apk-inventory.tsv
+      - name: Upload extracted package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensorlogger-1.72-extracted
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
