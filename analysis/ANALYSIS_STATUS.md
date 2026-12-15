@@ -2,15 +2,15 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `d7f97db7428f94bc3d50ba8702f79a82b671fcf0`  
+**Last reviewed branch HEAD:** `ff44ceb7b300c2e0c66701b574d5f7d72737f126`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
 ## Executive status
 
-The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, battery telemetry, Network/NetInfo and interface inventory, microphone/camera media paths, live CSV stream semantics, metadata replacement, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Wi-Fi capture, and several export paths.
+The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, battery telemetry, native Activity Recognition and Expo Brightness adapters, Network/NetInfo and interface inventory, microphone/camera media paths, live CSV stream semantics, metadata replacement, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Wi-Fi capture, and several export paths.
 
-It is **not yet a complete parity specification**. The acquisition path is documented from static Smali, but runtime/device validation remains open; a few helper methods (the delayed queue Runnable, fused-location request builder and fallback sensor-selection helper) are not yet fully recovered. Some NetInfo provider fields, audio move/discard conditions, camera photo persistence flags, writer failure paths and crash durability still need deeper analysis or controlled runtime fixtures.
+It is **not yet a complete parity specification**. The acquisition path is documented from static Smali, but runtime/device validation remains open; a few helper methods (the delayed queue Runnable, fused-location request builder and fallback sensor-selection helper) are not yet fully recovered. Some NetInfo helper details, audio move/discard conditions and camera photo persistence flags remain open; partial-write, recursive-delete and crash/power-loss behaviour still need controlled runtime fixtures.
 
 Do not treat this document as a claim that the rebuild is implemented or runtime-validated.
 
@@ -54,21 +54,21 @@ A local Android file picker or local destination provider remains in scope where
 | Sensor settings and per-source rates | Documented (static) | Source/type mapping, sampling-period conversion, max report latency, native frequency re-registration and callback payloads are documented. UI/device edge cases still need fixtures. |
 | Android sensor acquisition | Documented (static) | `Llz7.i/e/k/l`, shared state maps, `kz7` SensorEventListener, `jz7`/`iz7` location callbacks, handler thread, event queue and stop cleanup are traced in [the native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Runtime delivery and residual helper semantics remain open. |
 | Native event bridge / JS gate | Documented | Per-source 95% timestamp gate, strict comparison, frequency update path and Compass-to-magnetometer remapping are documented. |
-| Location / battery / light / other native adapters | Partial | Location and battery paths are documented. Display Brightness polling and Activity event wiring are traced in Hermes; native Brightness and MotionActivityTracker implementations still need extraction/call-path verification. Android Headphone permission is hardcoded false. |
-| Recording lifecycle | Partial | Bridge start/stop, `BackgroundService` notification/foreground promotion, wake-lock path, host pause/resume, audio MediaRecorder lifecycle and camera recording delegation are traced. Writer races, media finalization and platform behaviour still need fixtures. |
-| CSV writer / buffering | Partial | Live streams open UTF-8 FileOutputStream with append=false; writes use OutputStream.write; stream IDs are removed before close. Per-source JS buffers, immediate first flush, strict one-second threshold and 50 MiB permanent per-source drop cap are documented. Disk-full, partial-write, callback ordering and crash durability remain open. |
+| Location / battery / light / other native adapters | Partial | Location, battery and TYPE_LIGHT/lux paths are documented. ExpoBrightness effective-window/system fallback and native MotionActivityTracker Google Play services pipeline are traced in focused reports. Android Headphone permission is hardcoded false; other device-state adapters and runtime fixtures remain open. |
+| Recording lifecycle | Partial | Bridge start/stop, `BackgroundService` notification/foreground promotion, wake-lock path, host pause/resume, audio MediaRecorder lifecycle and camera recording delegation are traced. Checkpoint/stop Promise.all failure can leave partial writer rotation and skip downstream audio cleanup; media finalization and platform behaviour still need fixtures. |
+| CSV writer / buffering | Partial | Live streams open UTF-8 FileOutputStream with append=false; writes use OutputStream.write; stream IDs are removed before close. Per-source JS buffers, immediate first flush, strict one-second threshold, 50 MiB permanent per-source drop cap, Promise.all failure propagation and drained-buffer loss on rejected writes are documented. Partial native writes and crash/power-loss durability remain runtime questions. |
 | Metadata.csv | Documented (static) | Schema version 3 and fields are recovered; writeMetadata/rewriteMetadata use writeFile with default append=false, so the file is replaced. Byte-level output and time formatting still need fixtures. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
-| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented across reports. Full delete/media lifecycle and persistence edge cases need a parity pass. |
+| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning and catalogue removal are traced; filesystem cleanup is fire-and-forget and exact recursive unlink semantics remain open. |
 | Naming / Smart Name / cache | Documented with validation | Token generation, presets, sanitization, priority, cache cap and matching are traced. Device/geocoder output requires fixtures. |
 | Filters and Sensor Zoo | Partial | Tag AND semantics, event transform order, location cloaking and Sensor Zoo processor mapping are documented. Full UI control inventory and all processor contracts need review. |
 | Annotation / Orientation Set Zero | Documented with validation | Event schema, press duration, comma normalization, empty bookmark and one-shot Orientation baseline are traced. CSV compatibility and quaternion fixtures remain needed. |
 | Bluetooth | Partial | Metadata, raw/decoded streams, timestamp alignment and teardown are documented. Physical-device permissions, GATT and decoder behaviour require validation. |
-| Microphone/audio media | Partial | MediaRecorder lifecycle, cache temp path, dBFS event, segment destination and interrupted-audio recovery move are traced. The exact stopAudio move/unlink flags, recursive deletion semantics, media validity and background behaviour need fixtures. |
-| Activity source | Partial | Enabled Activity sensor registers MotionActivityTracker event listener; event timestamp uses Date.now nanoseconds and the recorder persists activity only, dropping confidence. Underlying native permission/recognition implementation remains unresolved. |
+| Microphone/audio media | Partial | MediaRecorder lifecycle, cache temp path, dBFS event, segment destination and interrupted-audio recovery move are traced. Exact stopAudio move/unlink flags, media validity and background behaviour need fixtures. |
+| Activity source | Documented (static) | Native MotionActivityTracker uses Google Play services requestActivityUpdates at 3000 ms, API 29+ ACTIVITY_RECOGNITION, a dynamic receiver and onMotionStateChange payload with activity type/confidence buckets. It selects the first probable activity and always emits ENTER. The separate MotionEventStore receiver has no intent-filter and is not proven active. Runtime validation remains open. |
 | Camera media | Partial | CameraView permission/control methods, photo/video local path branches and MP4 timestamp/move flow are traced. Photo flag truth table, interrupted recording and media validity need fixtures. |
-| Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; state-change callbacks and the separate interface inventory are documented. Runtime permission/transport edge cases and the small enum/delayed-refresh helpers remain open. |
+| Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; state-change callbacks and the separate interface inventory are documented. Only the small transport enum helper and 250 ms onAvailable refresh Runnable remain statically open; runtime transport/permission edge cases remain open. |
 | Wi-Fi capture | Documented with validation | Permission/location checks, scan receiver, rate-limit failure mismatch and 1.71/1.72 comparison are documented. Real-device scan outcomes and timing require validation. |
 | Export routing and formats | Partial | JSON/SQLite/XLSX/Combined CSV/KML/ZIP and Parquet investigations exist. Some format options, media handling, naming and boundary cases still need systematic coverage. |
 | Parquet conversion | Documented with validation | Native type inference, compact/full settings, compression and failure bridge are traced. Independent-reader and malformed-input fixtures remain required. |
@@ -86,6 +86,8 @@ A local Android file picker or local destination provider remains in scope where
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
 - [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
 - [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
+- [Android Activity Recognition native pipeline](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md)
+- [Expo Brightness native adapter](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [Consolidated implementation contracts](IMPLEMENTATION_CONTRACTS_1.71_1.72.md)
 - [Earlier recording, annotation and Bluetooth analysis](CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md)
@@ -104,7 +106,7 @@ Remaining acquisition-specific gaps:
 - Resolve fallback sensor-selection helper semantics (`b41.Y`).
 - Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
 
-Continue with light/other device-state adapters and the missing NetInfo provider details; resolve audio/media flag branches; close writer concurrency, partial-write and recovery cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
+Continue with remaining device-state adapters and the two small NetInfo helper gaps; resolve audio move/discard and camera photo persistence branches; close recursive deletion and writer failure cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
 
 ## Rules for updating this status
 
