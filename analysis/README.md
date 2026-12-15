@@ -31,6 +31,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `BLUETOOTH_RECORDING_PIPELINE_1.72.md` | Bluetooth metadata, raw peripheral streams, decoded advertisement/GATT streams, timestamp alignment, variable-format handling and teardown. |
 | `CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md` | Writer checkpoint/reopen behaviour, segment rotation, stop/finalization ordering, concurrency caveats and durability questions. |
 | `EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md` | Ordered event transformation pipeline, compass conversion, location cloaking, Sensor Zoo processor output mapping and decoded Bluetooth expansion. |
+| `SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md` | Full four-category Sensor Zoo inventory, built-in algorithms and defaults, sensor inputs/outputs, requirement and auto-enabler rules, parameter reset UX, System output backup, route storage/validation/projection and 1.71/1.72 declaration comparison. |
 | `NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md` | Android SensorManager bridge initialization, native recording start/stop calls, JS per-source 95% timestamp gate, Compass-to-magnetometer bridge behaviour, foreground service and wake-lock path. |
 | `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md` | Full native sensor acquisition helper, Android type/source mapping, SensorManager registration and frequency changes, SensorEvent payload/timestamps, native queue, location adapters, foreground service lifecycle, 1.71/1.72 class comparison and Kotlin parity requirements. |
 | `NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md` | Battery telemetry, NetInfo transport classification and debounced refresh, MediaRecorder lifecycle/metering/temp-file flow, Camera settings defaults and CameraView configuration, exact JPEG quality/resolution/lens maps, photo/video local media moves and 1.71/1.72 comparison. |
@@ -85,6 +86,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
 - [Checkpoint, segment rotation and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion, transformations and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
+- [Sensor Zoo filter catalogue and configuration parity](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md)
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
 - [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
 - [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
