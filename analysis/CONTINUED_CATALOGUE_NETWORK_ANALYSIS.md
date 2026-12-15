@@ -34,7 +34,7 @@ The settings store supplies these defaults:
   - **Prefer City:** `city → district → subregion`.
   The template objects store both a display name and the ordered field list. Source: lines 1185254–1185269; UI construction and `setSmartNamePriority` callback around lines 1184911–1184990.
 - In the recording data callback, a valid `location` event (both coordinates present and non-NaN) enters a name-resolution path. When its closure guards permit, it calls Expo `Location.reverseGeocodeAsync({latitude, longitude})`, obtains the list of result objects and checks the chosen priority-template fields. It skips null/missing values, values in an exclusion list, strings matching only digits, and empty strings; the first usable candidate is retained. Source: lines 1436080–1436216.
-- There is an earlier injected lookup helper before the reverse-geocode branch, apparently intended to reuse a location-associated value. The decompiled closure wiring does not identify that helper with enough certainty to claim exactly when cached-name suggestions win over reverse geocoding. The location/Smart Name guards also need runtime confirmation before assuming every GPS fix triggers a geocode request.
+- Before reverse geocoding, the callback calls `findClosestLocation(latitude, longitude, cachedNames)` when Smart Name is enabled. That helper computes `(cached.latitude-latitude)^2 + (cached.longitude-longitude)^2` and accepts the closest entry only when the squared distance is at most `1e-6`; a match supplies the cached name and bypasses reverse geocoding. Source: `findClosestLocation`, lines 1436741–1436800, called in the Location callback at 1436133–1436147. The cached list itself is empty when Cached Names is disabled.
 - Cached-name lookup is disabled by default: `getCachedNamesEnabled` returns false when `cachedNames` is absent/null. Source: lines 573120–573148.
 - `getCachedNames` returns an empty list while caching is disabled, otherwise it returns `cachedNamesValues` (or an empty list if no values exist). Source: lines 573054–573082.
 - `addCachedNamesValue` appends one value and bounds the stored list to the newest 20: when the old list is already 20 or more, it first keeps the last 19, then appends the new value. Source: lines 573083–573119.
@@ -43,7 +43,9 @@ The rename submit path writes a cache entry only when its location object is ava
 
 **Parity implication:** keep the title, cached-name suggestion and storage path separate. Cache entries are names associated with coordinates, not alternate recording IDs. Preserve the 20-entry newest-first-insertion cap; the code appends new entries after retaining the last 19.
 
-**Still open:** the UI behavior for selecting, deleting and reusing cached names, the exact closure/setting guards for automatic naming, and how the selected candidate is finally applied to the recording's display title need a focused component/runtime trace. The reverse-geocode field ordering and validation are visible in the HBC pseudo-source, but the closure wiring is not fully reconstructed.
+The candidate-to-title hand-off is now resolved: the Location callback keeps the selected candidate in the current segment-name state; `segmentTitle` returns the zero-padded index plus ` - ` plus that candidate, falling back to the segment date when no candidate exists. `splitRecording` assigns this value to the segment catalogue entry. Sources: `segmentTitle` at 1441714–1441748; `splitRecording` at 1441907–1442074.
+
+**Still open:** the cached-name picker’s exact row-selection/delete affordances and reverse-geocode guard timing remain UI/runtime checks. The core cache-match threshold, reuse-before-geocode branch, candidate selection and segment-title hand-off are statically traced.
 
 ## 3. Export filename selection
 
