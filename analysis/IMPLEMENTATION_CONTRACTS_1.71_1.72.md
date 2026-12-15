@@ -563,9 +563,16 @@ Evidence: [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELET
 
 ## 17. Camera photo persistence boundary
 
-The Camera settings store falls back to cameraType=Rear (mapped to back), flash=Off, imageQuality=Low, cameraMode=Images, cameraFps=30 and cameraDepth=false. Lens order uses a stored default list whose exact contents remain open.
+The Camera settings store falls back to cameraType=Rear (mapped to back), flash=Off, imageQuality=Low, cameraMode=Images, cameraFps=30 and cameraDepth=false. Default lens preference is wide-angle-camera → ultra-wide-angle-camera → telephoto-camera; device selection uses the first available preferred lens.
 
-CameraView selects a device from cameraType/depth/lensOrder and a format from quality/mode/fps filters. It sets photo=true for Images, video=true for Video or Snapshot, audio only when the Microphone source is enabled and microphone permission is granted, clamps FPS to the selected format's min/max, sets HDR off, and enables depth only when supported and requested. JPEG quality is derived from a lookup multiplied by 100; exact lookup values remain to be recovered. Exposure is mapped into the selected format's min/max range.
+Image-quality mapping is exact: Lowest=0.2, Low=0.4, Medium=0.8, High=0.9. CameraView passes jpegQuality = qualityFraction × 100, so the component receives 20, 40, 80 or 90. The preferred resolution map is Lowest=640×480, Low=1280×720, Medium=1920×1080, High="max". getFormatFilters selects photoResolution for Images, videoResolution for Video/Snapshot, and adds the requested FPS filter. The format hook then selects a supported device format; actual supported FPS and resolution are device-dependent.
+
+CameraView selects a device from cameraType/depth/lensOrder and a format from quality/mode/fps filters. It sets photo=true for Images, video=true for Video or Snapshot, audio only when the Microphone source is enabled and microphone permission is granted, clamps FPS to the selected format's min/max, sets HDR off, and enables depth only when supported and requested. Exposure is mapped into the selected format's min/max range.
+
+Evidence (Hermes pseudo-source, same semantics in both):
+- quality/resolution map and getFormatFilters: 1.71 lines 1224230–1224250; 1.72 lines 1226141–1226170;
+- quality-to-JPEG fraction: 1.71 line 1452892; 1.72 line 1454868;
+- default lens preference array: 1.71 line 575529; 1.72 line 575823.
 
 The Camera callback receives a temporary photo URI. When the remote send-photo branch is selected, it reads the temporary file as base64 for HTTP Push, MQTT or Stream. Those are remote publishing features and are excluded from this rebuild.
 
@@ -587,14 +594,12 @@ The JS writePerSegmentFiles helper maps each {name, content} descriptor to:
 
 and awaits Promise.all. A single rejection rejects the aggregate, but already-started sibling writes may still complete; no rollback is performed.
 
-On Android, ReactNativeBlobUtil.createFile dispatches ss0 Runnable mode 5 to its thread pool. The native operation:
-- resolves the path;
-- calls File.createNewFile(), rejecting with EEXIST if the destination already exists;
-- for file-URI input, copies in 10 KiB chunks and closes both streams;
-- for ordinary string data, converts according to encoding, creates FileOutputStream(file), writes the bytes and resolves without an explicit close/flush/fsync in that branch;
-- does not create missing parent directories for ordinary paths.
+On Android, ReactNativeBlobUtil.createFile dispatches ss0 Runnable mode 5 to its thread pool. Both branches first call File.createNewFile(), but their collision handling differs:
+- ordinary string-data path (the app's sidecar caller): if createNewFile() returns false, rejects with EEXIST; otherwise opens FileOutputStream(file), converts and writes the UTF-8 string, then resolves without an explicit close/flush/fsync in that branch;
+- file-URI copy path: branches before checking the createNewFile() Boolean; if the source exists, it copies in 10 KiB chunks and closes both streams. If the destination already existed, the false return is ignored and FileOutputStream opens it for overwrite/truncation; missing source rejects ENOENT;
+- ordinary paths require their parent directory to exist.
 
-The app's sidecar caller passes UTF-8. This is create-only semantics, not an update/append API. The string-data path has a static descriptor-leak concern; runtime impact remains unvalidated.
+The app's sidecar caller passes ordinary UTF-8 string data, so its path is create-only and rejects an existing sidecar with EEXIST. The URI-copy overload has different collision semantics. The string-data path has a static descriptor-lifetime concern; runtime impact remains unvalidated.
 
 Rebuild contract: create the parent directory explicitly, fail or reconcile on existing destinations rather than silently overwrite, write UTF-8 bytes, and always close the stream. If durability beyond normal close is required, use an explicit sync policy and document that as a deliberate improvement.
 
