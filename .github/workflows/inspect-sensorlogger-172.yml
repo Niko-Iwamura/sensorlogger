@@ -225,7 +225,10 @@ jobs:
           for version in 1.71 1.72; do
             decoded="$RUNNER_TEMP/apktool-$version"
             dest="output/analysis/native-acquisition-smali/$version"
-            for rel in smali/lz7.smali smali/jz7.smali smali/iz7.smali smali/com/reactlibrary/BackgroundService.smali; do
+            # mz7 owns the obfuscated native acquisition state and sensor-type map;
+            # kz7 is the SensorEventListener wired into that state. sy5/xa8 are
+            # additional platform sensor helpers identified by the API cross-reference.
+            for rel in smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali smali/sy5.smali smali/xa8.smali smali/com/reactlibrary/BackgroundService.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
                 cp "$decoded/$rel" "$dest/$rel"
