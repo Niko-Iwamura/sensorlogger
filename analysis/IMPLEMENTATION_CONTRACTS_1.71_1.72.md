@@ -539,3 +539,23 @@ The active lp5.e path maps TRANSPORT_BLUETOOTH(2)→1, CELLULAR(0)→2, ETHERNET
 The provider's lp5.d(delayMs) posts a shared jp2 dispatch-key-25 Runnable on a Handler bound to the main Looper. The Runnable refreshes through lp5.e(). NetInfoModule initialization schedules delay 0; NetworkCallback.onAvailable and onLinkPropertiesChanged schedule 250 ms; capability changes and loss/unavailable paths refresh immediately.
 
 Evidence and exact DEX offsets: see the NetInfo subsection in [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md). The normalized methods match between 1.71 and 1.72.
+
+
+## 16. Records deletion and recursive local cleanup
+
+The Records delete action maps selected rows to recording.path and calls deletePaths(paths). Before confirmation, it warns when backup is enabled and at least one selected record has backedUp=false.
+
+deletePaths schedules fs.unlink(path) for each path using Array.forEach, then calls removeRecordings(paths). Because forEach does not await the returned promises, catalogue removal is not gated on filesystem deletion completion.
+
+The Android ReactNativeBlobUtil.unlink implementation delegates to l37.a(File), which recursively descends directories and deletes children before the parent. This removes all nested recording content, including CSV streams, Metadata.csv, Audio/, Camera/ and other recording-local sidecars. It does not receive the separate export directory, so exported files outside recording.path remain.
+
+Original failure semantics:
+- listFiles()==null throws and reaches the native error callback;
+- File.delete()==false only logs and does not propagate failure;
+- child deletion results are not aggregated;
+- asynchronous unlink promises are not awaited by deletePaths;
+- catalogue entries may disappear before the filesystem operation completes.
+
+Rebuild recommendation: await all recursive deletions, propagate partial failures, constrain traversal to the recording root, reject symlink escapes, and remove catalogue entries only after successful filesystem completion. Preserve the backup warning independently. These are correctness improvements, not strict bug parity.
+
+Evidence: [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md).
