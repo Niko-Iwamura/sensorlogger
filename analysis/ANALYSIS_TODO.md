@@ -81,7 +81,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace JS per-source string buffers, CSV row/header construction and strict one-second flush threshold.
 - [x] Recover the 50 MiB per-source pending-buffer cap and permanent per-source drop flag.
 - [x] Trace Metadata.csv write/rewrite via writeFile default append=false and native r37 close path.
-- [x] Trace createFile semantics for per-segment sidecars, including EEXIST on existing path.
+- [x] Trace createFile mode-5 branches: ordinary UTF-8 string sidecars reject existing paths with EEXIST and write without explicit close; URI-copy branch ignores the createNewFile Boolean, overwrites an existing destination, and closes both streams.
 - [x] Trace the checkpoint/segment writer close-and-reopen ordering from the lifecycle report.
 - [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
 - [x] Trace checkpoint and stop writer-map ordering against onNewData; confirmed that events arriving while a source writer entry is undefined are dropped rather than buffered (see the writer persistence report).
