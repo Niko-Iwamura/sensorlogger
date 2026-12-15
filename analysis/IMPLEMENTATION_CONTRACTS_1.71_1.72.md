@@ -1,0 +1,407 @@
+# Sensor Logger 1.71 / 1.72 — implementation contracts
+
+**Reference builds:** Android 1.71 and 1.72, package `com.kelvin.sensorapp`  
+**Purpose:** Turn the recovered original behavior into implementation-ready contracts for the local v3.1 rebuild.  
+**Evidence:** HBC99 reconstructed pseudo-source, 1.71 DEX/Smali, 1.72 DEX/Smali, and the 1.72 ARM64 native library disassembly.  
+**Inspection branch:** `inspect-original-apks`
+
+This document is intentionally prescriptive. It separates behavior that should be reproduced from original defects that should be corrected while preserving the external data contract.
+
+## 1. Version comparison — what actually changed
+
+The 1.72 release did not replace the ordinary recording pipeline. Comparing the base APKs shows the same application permissions and the same ordinary recording paths for sensor dispatch, checkpointing, recovery, annotations, Bluetooth, Network, Wi-Fi and the catalogue. The principal export difference is an additional Parquet branch.
+
+The obfuscated export dispatcher class `ikb` exists in both releases. Its dispatch method changes its return type from `String` in 1.71 to `Object` in 1.72 so it can return a React Native map for Parquet. The 1.72 dispatcher adds the `format == "parquet"` case and calls the new `com.reactlibrary.ParquetExporter`. Existing ZIP, JSON, Combined CSV, KML, XLSX and SQLite paths remain.
+
+1.72 adds `libsensorlogger-parquet.so` to the ARM64 split. The 1.71 split instead contains `libreactnativezstd.so`. The 1.72 library exports Parquet export plus Zstandard compress/decompress JNI methods; Zstandard support has been moved into the new library, not removed. The 1.71/1.72 manifest-permission diff is empty.
+
+**Implementation consequence:** implement the 1.71 local recording contracts as the baseline, then add Parquet as a distinct export transformation in the common export pipeline. Do not redesign live recording around Parquet.
+
+## 2. Persistent device identity and Metadata.csv v3
+
+### Device ID
+
+The original uses Expo Modules Core's native UUIDv4 generator exposed as `globalThis.expo.uuidv4()`. If the native generator is unavailable, the helper throws an explicit error. The generated ID is stored in application state and that state is persisted in AsyncStorage under `STATE_KEY`. `getUniqueDeviceId` returns the persisted `uniqueId`.
+
+**Contract for the rebuild:** generate one UUIDv4 on first initialization, persist it in app-private durable state, and reuse it for every recording. Do not substitute Android ID and do not generate a new ID per recording.
+
+Evidence: original pseudo-source `210292–210318` (native uuidv4 helper), persisted state accessor and AsyncStorage path around `569337` / `1460811–1462142`, `getUniqueDeviceId` at `570763–570768`, and recording-start use at `1441252–1441266`.
+
+### Metadata.csv
+
+The header is exactly:
+
+```csv
+version,device name,recording epoch time,recording time,recording timezone,platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version
+```
+
+The version-3 row is assembled in this order:
+
+1. Literal version `3`.
+2. Device model/name, with every comma replaced by a hyphen.
+3. Recording start Date's epoch milliseconds.
+4. UTC folder/segment timestamp string in `yyyy-MM-dd_HH-mm-ss` form.
+5. `Intl.DateTimeFormat().resolvedOptions().timeZone`.
+6. Literal platform `android`.
+7. Native application version.
+8. Persistent Expo UUIDv4.
+9. Active recording descriptor names, in descriptor order, joined with `|`.
+10. Their `sampleFrequencyMs` values in the same order, joined with `|`.
+11. Standardisation setting.
+12. Android `Platform.Version`.
+
+The same writer is used when metadata is rewritten. The row is interpolated as a plain comma-delimited line, not RFC4180-quoted; the device name is normalized before interpolation. The file write has no final newline.
+
+Evidence: `writeMetadata` / `rewriteMetadata` at `931755–931839` and `931842–931920`; the UTC folder timestamp builder at `930849–930895`; metadata object reconstruction at `1070423–1070470`.
+
+**Rebuild decision:** preserve the field order and value provenance above, but use a proper CSV writer if arbitrary metadata values are ever introduced. Keep the 12-column v3 schema byte-stable for current supported values.
+
+## 3. Recording directories, segment files and recovery
+
+### Directory layout
+
+A recording has a stable recording-root directory based on its UTC start time: `yyyy-MM-dd_HH-mm-ss`. A checkpoint creates another segment directory beneath the active recording root. A segment title is:
+
+`NNN - TITLE`
+
+where NNN is the zero-padded three-digit segment index. TITLE uses the most recently resolved Smart Name candidate when present; otherwise it falls back to the date string derived from the segment's date. This is separate from the recording catalogue's display title and from the root directory identity.
+
+The `segmentTitle` helper pads the index to three characters, then appends ` - ` and the candidate/fallback title (`1441714–1441748`). `splitRecording` assigns this title to the segment recording entry (`1441907–1442074`). The directory timestamp helper constructs UTC year/month/day/hour/minute/second fields (`930849–930895`).
+
+### Checkpoint scheduling and rotation
+
+There are two checkpoint modes:
+
+- **Relative:** schedule the configured interval (1 / 3 / 12 / 24 hours) from the recording session's elapsed start.
+- **Time of Day:** calculate the next local wall-clock multiple of the configured number of hours. After a split, calculate and schedule the next boundary again.
+
+A checkpoint only proceeds while recording is active. The split path registers the outgoing segment, records its metadata/tags, closes the active per-sensor writers through `checkpointRecording`, creates a new segment directory and allows new per-sensor files to be written in it. This is a true writer rotation, not merely a metadata snapshot.
+
+Evidence: `runRecordingStart` and checkpoint scheduling `1440555–1440712`; `checkpoint` `1441752` onward; `splitRecording` `1441907–1442156`; per-sensor writer close paths `932949–933023`; segment title `1441714–1441748`.
+
+### Interrupted-recording recovery
+
+Recovery enumerates unindexed recording directories, filters out null file-list entries, and requires at least one `.csv` file. It derives a date from the folder name and adds a minimal catalogue entry with path/date/empty tags, merging study metadata if present. Errors are isolated per directory.
+
+This is catalogue discovery only. It does not repair malformed/truncated CSV rows, reconstruct missing samples, or stitch broken segments.
+
+Evidence: `recoverMissingRecordings` around `1462225–1462615`; report details in [checkpoint/recovery/annotation/BLE analysis](CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md).
+
+## 4. Event-to-CSV recording contract
+
+### Per-source files and schema
+
+Each event source has its own CSV file. Its header is created on the first event for that source:
+
+`time,seconds_elapsed,<Object.keys(event.values) in insertion order>`
+
+The event's own measurement time is retained in nanoseconds. `seconds_elapsed` is calculated relative to the recording's start event time. The key order is taken from the first value object; later objects are serialized against that header. Null/undefined cells are represented as empty cells.
+
+The recording callback may normalize event time by applying the recorder's configured nanosecond offset before further processing. Hardware sensor, polled device-state and peripheral events should retain a common epoch-based event-time contract; do not replace measurement time with the time at which a buffered row happens to be written.
+
+### Buffering and persistence
+
+Buffers and writer handles are per source, not global. A source flushes its pending data around its one-second buffer boundary; its buffer safety limit is independent of every other source. Checkpointing closes the current source writers before rotating to the next segment. Segment files are UTF-8.
+
+Evidence: recording-data callback at `1436080` onward; sensor/segment writer around `932803–933023`; `writePerSegmentFiles` `1441680–1441712`; source-line references are retained in [CONTINUED_RECORDING_TRACE.md](CONTINUED_RECORDING_TRACE.md).
+
+**Compatibility decision:** the original simple serializer does not provide complete RFC4180 quoting semantics for arbitrary text. The rebuild should preserve the recorded columns and data semantics but use a quote-aware writer/parser. In particular, annotation and decoded Bluetooth values must not break later imports.
+
+## 5. Sensor selection, rate and descriptor assembly
+
+### Enabled state and aliases
+
+Absent or null `sensorState[name].enabled` is treated as disabled. Sampling speed reads the stored source speed after applying these aliases:
+
+- `bluetooth-*` → `Bluetooth`
+- `Compass` → `Magnetometer`
+- `Watch Compass` → `Watch Magnetometer`
+
+The main Logger does not simply pass every catalogue row to the native recorder. At Start it builds the source catalogue, appends enabled Bluetooth peripherals, flattens groups, filters by `getSensorEnabled`, then creates descriptors with each source's effective `sampleFrequencyMs` from `getSensorSpeed`.
+
+The main Logger always appends Annotation. It appends TotalAcceleration when Accelerometer is enabled, using the same sample period. With Additional Location Data enabled and Location selected, it appends LocationNetwork and LocationGps using Location's period. Additional Orientation Data can add GameOrientation and GeomagneticOrientation. Bluetooth peripherals create their own descriptors plus a separate event-driven BluetoothMetadata descriptor at `sampleFrequencyMs: 0`.
+
+Evidence: `getSensorEnabled` `671711–671731`; `getSensorSpeed` `671733` onward; main descriptor creation in `runRecordingStart` `1438578` onward, including additional streams at `1439665–1439693`; Bluetooth stream details at `1439822–1440252`.
+
+### Default sample periods
+
+The fallback used when a source has no persisted period is:
+
+| Source / family | Default |
+|---|---:|
+| Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer, Compass | 10 ms |
+| Heart Rate, Wrist Motion, Watch Location/Barometer/Magnetometer/Microphone | 10 ms |
+| Barometer, Location, Light, Hinge, Activity | 0 ms (Max) |
+| Battery, Battery Temp, Brightness | 1000 ms |
+| Bluetooth and configured Bluetooth peripherals | 1000 ms |
+| Network | 2000 ms |
+| Wi-Fi | 40000 ms requested; the dispatcher raises requests below 31000 ms |
+| Camera | 10000 ms |
+| Microphone | `lossy` quality mode, not a period |
+
+The persisted per-source speed takes precedence over this fallback table. Keep sensor sampling, the native event flush interval and the JavaScript event throttle as three separate mechanisms.
+
+### UI sampling groups and validation
+
+| Group | Minimum period | Maximum period | Quick periods (ms) | UI choices |
+|---|---:|---:|---|---|
+| Inertial/magnetic | 2 ms | 1,800,000 ms | 10, 50 | Max, 100 Hz, 20 Hz, Custom |
+| Barometer | 50 ms | 1,800,000 ms | 1000, 10000 | Max, every 1 s, every 10 s, Custom |
+| Location | 50 ms | 1,800,000 ms | 1000, 10000 | Max, every 1 s, every 10 s, Custom |
+| Camera | 500 ms | 1,800,000 ms | 1000, 10000 | Max, every 1 s, every 10 s, Custom |
+| Bluetooth | 100 ms | 10,000 ms | 200, 1000 | Max, 5 Hz, every 1 s, Custom |
+
+Custom frequency input accepts the inclusive range implied by the group's period limits and converts using `periodMs = 1000 / frequencyHz`. Custom period input is accepted when it lies inclusively between the minimum and maximum. The microphone uses a quality selector rather than a frequency selector.
+
+### Source-specific data contracts to retain
+
+- Orientation: radians for pitch/roll/yaw plus quaternion `qx,qy,qz,qw`; the deprecated Android TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
+- Barometer: pressure plus relative altitude in metres from recording start.
+- Pedometer: steps relative to the beginning of the recording, not the device's cumulative boot counter.
+- Battery: `chargingCurrent` is milliamps.
+- Brightness: normalized fraction 0–1.
+- TotalAcceleration: OS linear acceleration plus gravity, distinct from Sensor Zoo User Acceleration.
+- Compass: magnetic-field vector bearing; it is not the tilt-compensated Sensor Zoo compass.
+
+## 6. Annotations and Orientation Set Zero
+
+### Annotation events
+
+Press-in captures the UI event timestamp. Press-out captures the release timestamp and derives `millisecond_press_duration` from the difference. Preset buttons create an annotation event; the custom prompt receives the captured timestamp and duration. Empty custom text is valid and produces a timestamp-only bookmark. The event schema is:
+
+```json
+{"name":"annotation","time":<epoch nanoseconds>,"values":{"text":"...","millisecond_press_duration":<milliseconds>}}
+```
+
+The original removes commas from both preset and custom annotation text before recording. It is not performing CSV escaping at that stage.
+
+Evidence: AnnotationButton press handlers `1444038–1444075`; preset event `1444214–1444232`; custom submit `1448720–1448744`; the UI resource explicitly describes empty text as a bookmark.
+
+### Orientation Set Zero
+
+Set Zero arms a one-shot flag. The first subsequent Orientation event becomes the baseline; the app writes `Orientation has been reset.` with zero duration and clears the pending flag. For subsequent samples, subtract the baseline yaw/pitch/roll and compute the relative quaternion as current quaternion multiplied by the conjugate of the baseline quaternion. It is recording-scoped: it does not recalibrate hardware, rewrite earlier rows or alter other sensors.
+
+Evidence: `captureOrientationOffset` `1433159–1433176`; `applyOrientationOffset` `1433179–1433221`; pending action and next-event annotation `1436486–1436511`.
+
+## 7. Smart Name, cached names and catalogue identity
+
+### Smart Name
+
+Smart Name defaults to enabled. Priority defaults to `default`:
+
+- Default: `name → street → postalCode → district → city → subregion`.
+- Prefer Street: `street → district → city → subregion`.
+- Prefer City: `city → district → subregion`.
+
+On a valid Location event (both coordinates present and non-NaN), the app checks the name-resolution path. If no reusable cached value or prior candidate satisfies the guards, it calls Expo reverse geocoding with that coordinate. It walks the chosen priority fields over the returned result objects, skipping null/missing values, excluded values, digit-only strings and empty strings, and retains the first usable candidate.
+
+The candidate is used by the segment-title helper: `NNN - candidate`. If no candidate is available, the title falls back to the segment date string. It is not used as the UTC recording-root directory name.
+
+Evidence: location callback and candidate lookup `1436080–1436216`; priority templates/settings `1184911–1185269`; `segmentTitle` `1441714–1441748`; `splitRecording` assigns the generated title `1441907–1442074`.
+
+### Cached names
+
+Cached Names defaults to disabled. The getter returns an empty list while disabled. When enabled, stored entries have the shape `{name, latitude, longitude}`. Adding an entry preserves the newest 19 existing entries when the list is already at least 20, then appends the new entry. Rename submit saves a cache entry only when a location object is available, then calls `updateRecordingName` for the selected recording path.
+
+Evidence: `getCachedNames` / `addCachedNamesValue` / `getCachedNamesEnabled` `573054–573148`; rename submit `1448393–1448416`.
+
+### Catalogue identity and tag filtering
+
+The recording catalogue is keyed by path. Rename updates the catalogue `title`; it does not rename the folder. Duplicate add by path is ignored; deletion and updates resolve by path. The Recordings screen tag filter requires every selected tag (AND semantics), not any selected tag. Bulk tag editing normalizes a partial selection to all selected recordings on the first tap.
+
+Evidence: catalogue functions `570366–570588`; Recordings screen `1155426–1155713`; tag screen `1158811–1159515`.
+
+## 8. Ordinary Network, Wi-Fi and Bluetooth capture
+
+These are ordinary data sources and must not be replaced with root-shell radio diagnostics.
+
+### Network
+
+Network is a NetInfo-backed snapshot, separate from the nearby Wi-Fi access-point scan. The recorded field order is:
+
+`type,isConnected,isInternetReachable,isWifiEnabled,isConnectionExpensive,ssid,bssid,strength,ipAddress,frequency,cellularGeneration,carrier`
+
+Missing/unavailable values remain null. Before collecting Network, the app configures NetInfo with `shouldFetchWiFiSSID: true`. The Android NetInfo module uses `ConnectivityManager.getActiveNetwork()` and `registerDefaultNetworkCallback`.
+
+Default period: 2000 ms.
+
+Evidence: `getNetworkUpdates` `1457579–1457695`; dispatcher setup `1457825–1457866`; native NetInfo Smali in `original-apk-1.71/native-network-smali-trace.txt`.
+
+### Wi-Fi access-point scan
+
+Wi-Fi is a separate native `RNWifiModule.reScanAndLoadWifiList()` call. Successful scan results are normalized into one recorded event per access point with fields:
+
+`level,capabilities,frequency,BSSID,SSID`
+
+The app deletes the native `timestamp` field before recording and normalizes SSID with `encodeSsid`. All AP records from one scan share the common event timestamp generated by the generic update wrapper. The Android converter maps hidden SSIDs to `(hidden SSID)`.
+
+The native permission guard requires ACCESS_FINE_LOCATION and location services enabled. It calls `WifiManager.startScan()`; if true it registers the SCAN_RESULTS receiver and resolves converted `getScanResults()`. If false, the original resolves a human-readable string, while JavaScript expects an array and calls `.map()`. That is an original type-contract bug. The rebuild must return a typed empty/error result and must not let a scan refusal crash recording.
+
+- Default requested period: 40000 ms.
+- The generic dispatcher enforces a 31000 ms minimum.
+- `loadWifiList()` reads cached scan results; it does not initiate a new scan.
+
+Evidence: HBC Wi-Fi wrapper `1456887–1456937`, generic interval/array path `1457825–1458008`; RNWifi Smali methods `assertLocationPermissionGranted`, `reScanAndLoadWifiList`, broadcast receiver and converter in `native-network-smali-trace.txt`.
+
+### Bluetooth peripherals
+
+Bluetooth discovery and recording are related but separate. Preserve:
+- scan durations 2 / 4 / 10 / 15 seconds (default 4 s);
+- RSSI choices No Limit / strictly greater than -70 dBm / strictly greater than -60 dBm (default > -70);
+- already configured peripherals remain selectable below the current RSSI threshold;
+- Decode Values defaults on;
+- custom Sensor-BLE JavaScript decoders;
+- GATT Device Info lookup distinct from decoder-driven connection work.
+
+For each enabled peripheral the recorder creates:
+1. raw stream `bluetooth-<MAC>` (lowercase MAC without colons);
+2. event-driven `BluetoothMetadata` descriptor with `sampleFrequencyMs: 0`;
+3. optional decoded stream `bluetooth-data-<decoderName>-<MAC>`.
+
+Metadata includes device identity/name/connectability/service UUIDs/manufacturer/model; repeated metadata is suppressed except when additional device information becomes available. Peripheral event timestamps must be aligned to the recorder's wall-clock event domain.
+
+Evidence: peripheral selection `651492–651670`; descriptor creation `1439822–1440252`; metadata event mapping `1440050–1440118`.
+
+## 9. Recording-time filters and Sensor Zoo
+
+Keep each processing stage separate. The original does not have one generic global filter pass.
+
+- **Location cloaking:** Precise leaves coordinates unchanged; 0.001° uses `round(v*1000)/1000`; 0.1° uses `round(v*10)/10`; Drop sets latitude/longitude null for applicable location streams.
+- **System Compass:** derives magnetic bearing from the magnetic-field vector. It is not the tilt-compensated Sensor Zoo processor.
+- **Bluetooth Decode Values:** parse decoded payload JSON and merge its fields into the event; malformed decoder output must not stop recording.
+- **RSSI threshold:** filters discovery/selection, not every subsequent recorder row; already-configured peripherals are exempt from disappearing below the scan threshold.
+- **Uncalibrated Values:** Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer families.
+- **Additional Location Data:** when enabled with Location, add LocationGps and LocationNetwork.
+- **Standardise Units & Frames:** applies native conversions to supported external watch/headphone streams, including acceleration/gravity g→m/s² and pressure kPa→mbar. Do not apply those conversions blindly to phone-native sensors.
+- **Sensor Zoo:** opt-in processors replace/derive the relevant streams; they are not export-time transforms. The detailed algorithms, defaults and remaining numeric edge checks are in [ORIGINAL_FILTER_ANALYSIS.md on the rebuild branch](https://github.com/Niko-Iwamura/sensorlogger/blob/rebuild-v3.1-parity/docs/ORIGINAL_FILTER_ANALYSIS.md).
+
+## 10. Export contracts — 1.71
+
+| Format | Original execution path | Contract |
+|---|---|---|
+| ZIP | RNZipArchive | Archive source files; uses folder or file-list ZIP operation depending on input. |
+| JSON | Native Android bridge | Flat array; one object per data row, adds `sensor` filename; `serviceUUIDs` pipe-split array; `_decoded` JSON parsed/merged when possible. |
+| Combined CSV | Native Android bridge | Time-grid aggregation, not concatenation. |
+| KML | Native Android bridge | Reads filenames ending in exact case-sensitive `Location.csv`; emits KML 2.2 route placemarks. |
+| XLSX | JS / SheetJS | Genuine XLSX, one worksheet per CSV, sorted reverse lexical filename order; total worksheet rows capped at 10,000 including header. |
+| SQLite | JS / Expo SQLite | Dynamic per-stream tables plus `StudyMetadata` and `Tags`; excludes Metadata.csv, Tags.csv and manifest.csv; includes Annotation.csv. |
+
+### Shared export queue and staging
+
+A single FIFO worker serializes export jobs. Each task:
+1. checks free disk space against an estimated export size multiplied by 1.5;
+2. writes to a temporary output ending in `.tmp`;
+3. moves the completed temporary output to the final name;
+4. removes temporary output on failure;
+5. writes a separate `Tags.csv` into the source recording directory after export.
+
+The Tags.csv sidecar contains one tag per line and excludes `studyName:*` and exact tags `To Upload`, `Uploaded`, `Story`, `Stream`, `Result`. Because it is written after export, a first export and repeated exports may see different source-folder contents. JSON/XLSX/Combined CSV/SQLite filters differ; preserve the format-specific source selection.
+
+### Combined CSV
+
+- Default interval 1 s; choices 0.01 / 0.1 / 1 / 10 / 60 / 600 s.
+- Default numeric grouping avg; choices avg / median / min / max.
+- Absolute-before-grouping default off.
+- Default categorical grouping mode; choices mode / first / last.
+- Upsampling default null; optional forwardFill.
+- Time begins at zero and advances with BigDecimal.
+- Bins are left-closed/right-open `[start,end)`; output labels the left edge.
+- Numeric median uses sorted index `size/2` (upper middle for an even count).
+- Mode ties keep the first encountered value.
+- forwardFill carries the preceding grouped value to empty buckets.
+- Input excludes Metadata.csv, Tags.csv and manifest.csv, includes Annotation.csv; first two source columns are omitted, and output begins with `seconds_elapsed`.
+
+### Format-specific details
+
+- JSON: ordinary values remain strings; serviceUUIDs are pipe-separated; _decoded has special JSON parsing/merge behavior. Metadata.csv is not excluded by the native JSON filter; manifest.csv is.
+- SQLite: dynamic table names come from CSV filenames; header spaces become underscores; types inferred from first data value; malformed rows with the wrong number of columns are skipped.
+- XLSX: original SheetJS uses one sheet per CSV; total 10,000 rows per sheet including header (normally up to 9,999 data rows); no truncation warning.
+- KML: exact case-sensitive `Location.csv` suffix filter. LocationGps.csv and LocationNetwork.csv are not merged.
+- Original native CSV parsers use literal commas and are not quote-aware. The rebuild should use a correct CSV parser while preserving the output schema and aggregation math.
+
+Evidence: [CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md), [native-export-smali-trace.txt](original-apk-1.71/native-export-smali-trace.txt), and [CONTINUED_EXPORT_TRACE.md](CONTINUED_EXPORT_TRACE.md).
+
+## 11. Parquet-in-ZIP export — 1.72
+
+### Format, settings and JS path
+
+The format is labelled **Parquet in Zip File**, is Pro-only, and has extension `.parquet.zip`. Defaults are Full precision and Balanced compression.
+
+- Balanced → Zstandard level 3.
+- Smallest → Zstandard level 9.
+- Full → `parquetCompact=false`.
+- Compact → `parquetCompact=true`, storing eligible numeric columns as float32.
+- Compact preserves full precision for `time`, `seconds_elapsed`, `timestamp`, `latitude`, `longitude`.
+
+The common export queue and `.dir.tmp` staging remain. JS calls the native Parquet dispatcher with the source directory, destination directory and options; after conversion, the existing RNZipArchive folder helper packages the Parquet staging directory into the final ZIP. The normal size check (estimated source folder size ×1.5), temporary output finalization and post-export Tags.csv behavior remain.
+
+### Directory and file handling
+
+The native directory walker:
+- creates the output directory with mode 0755;
+- recursively traverses directories;
+- converts regular files whose extension is exact lowercase `.csv`;
+- excludes `metadata.csv`, `tags.csv`, `manifest.csv` from conversion case-insensitively;
+- changes converted filename suffix from `.csv` to `.parquet`;
+- preserves other assets, including non-CSV files, by trying hard link, then symlink for absolute source paths, then a byte-copy fallback in 64 KiB chunks;
+- returns source CSV filenames that could not be converted as `keptAsCsv`.
+
+The resulting ZIP can therefore contain Parquet files, CSV sidecars/fallbacks and unchanged media/assets. It is not guaranteed to contain only Parquet.
+
+### CSV parsing and schema
+
+The native parser reads the first line as the header and splits on literal commas. It does not implement quote-aware CSV parsing. Each header field is assigned one of these types:
+
+1. A fixed string-column whitelist is always stored as text. It covers the event `text` field, routeValue, SSID/BSSID, carrier, capabilities, device identity and BLE metadata fields, decoded/raw payload fields, Network flags and other non-numeric metadata fields.
+2. Other columns are inferred from the first data row: strict signed 64-bit integer parse → int64; otherwise successful floating-point parse → double; otherwise text.
+3. Under Compact, eligible double columns are written as float32, except the five protected fields listed above. Integer columns remain integers.
+
+The fixed text whitelist is represented in the native library's rodata table and converter lookup. The full values are: `text`, `routeValue`, `ssid`, `bssid`, `carrier`, `SSID`, `BSSID`, `capabilities`, `id`, `name`, `localName`, `isConnectable`, `serviceUUIDs`, `manufacturer`, `model`, `serialNumber`, `firmwareRevision`, `hardwareRevision`, `softwareRevision`, `manufacturerData`, `serviceData`, `advertisement`, `_decoded`, `raw`, `macAddress`, `type`, `isConnected`, `isInternetReachable`, `isWifiEnabled`, `isConnectionExpensive`, `ipAddress`, `cellularGeneration`, `batteryState`, `lowPowerMode`, `health`, `activity`, `utc_time`.
+
+For each data row:
+- cells beyond the header width make that file fail conversion and remain CSV;
+- missing trailing cells are represented as nulls rather than causing the row to be rejected;
+- numeric parse failure for a column inferred as integer causes per-file conversion failure and CSV fallback;
+- CSV quotes are not interpreted, so quoted commas can shift fields and trigger wrong-width/type behavior.
+
+Conversion writes in batches of 65,536 rows. The native code uses `getline`, literal-comma `strchr` splitting, per-column typed buffers and a Parquet writer. A zero-byte file is kept as CSV. A header-only CSV follows the empty-input path and is written as an empty Parquet table in the static control flow; validate this once with a produced archive before claiming binary parity.
+
+### Bridge result and failure behavior
+
+The new dispatcher returns `Object` rather than the old 1.71 `String`, because Parquet returns a map:
+
+`{ path: outputDirectory, keptAsCsv: string[] }`
+
+The native method's nullable string has inverted success semantics:
+- native return null = successful conversion; Java converts the optional newline-separated kept-file buffer into `keptAsCsv` and returns the map;
+- native return non-null string = conversion failure; Java deletes the output directory, logs the message and returns null;
+- failure to delete a pre-existing output directory also logs and returns null;
+- failure to load the native library throws IOException; the React Native module rejects with `E_EXPORT_FAILED`.
+
+The JS caller expects the map. A native null result is dereferenced and caught by the outer export routine, which performs temporary-directory cleanup and displays the generic export-failure alert. The original loses the native error detail at the JS boundary. The rebuild should preserve the user-visible failed-export state but propagate a typed error and diagnostic cause.
+
+Evidence: 1.72 `ikb.smali` Parquet case, `ParquetExporter.smali`, `ReactNativeBackgroundSensorsModule.smali`, `libsensorlogger-parquet.so` dynamic symbols and ARM64 disassembly. Workflow comparison artifact: Run 19.
+
+## 12. Original defects to correct, not reproduce
+
+| Original behavior | Rebuild behavior |
+|---|---|
+| Native JSON/Combined CSV/SQLite and Parquet CSV parsers split literal commas; quotes are not respected. | Use RFC4180-compatible parsing/writing and preserve original field order/schema. |
+| Wi-Fi native module resolves a string when startScan returns false, but JS wrapper calls `.map()`. | Return a typed scan status/empty result; never allow rate-limit/permission failure to crash recording. |
+| Parquet native error string is converted to null, then lost at JS bridge and reduced to a generic alert. | Propagate structured error, preserve partial-failure diagnostics, clean temp output. |
+| Parquet header/first-row inference means later values can conflict with the inferred column type. | Use deterministic schema policy; either preserve file-level fallback behavior or record a structured conversion warning. |
+| Original annotation removes commas rather than CSV-escaping them. | Decide compatibility policy explicitly; at minimum keep valid CSV output. |
+| Original XLSX silently caps a worksheet at 10,000 total rows including header. | Do not silently truncate; emit a clear export limit or support full data. |
+
+## 13. Runtime fixtures required before declaring device-level parity
+
+Static code now establishes the implementation rules above. Only these behaviors need physical-device/output-fixture confirmation:
+
+1. Recording interruption at each writer/segment transition; compare CSV tail validity and exact checkpoint file ordering.
+2. Verify Wi-Fi scan success, permission denial, location-services-off, rate-limit and Android-version behavior on real devices.
+3. Open actual Parquet-in-ZIP output with an independent Parquet reader; verify schema, null handling, row counts, metadata and media preservation.
+4. Verify header-only Parquet behavior and type inference with empty, all-null, mixed numeric/text and malformed CSV fixtures.
+5. Compare Combined CSV bins at exact boundaries, even-count median, mode ties, missing sources and forward-fill gaps.
+6. Verify real-device Bluetooth permissions/GATT behavior, configured-device RSSI exception, decoder failures and timestamp alignment.
+
+These are validation tasks, not unresolved design alternatives. The source-derived contracts are sufficient to implement the corresponding features without guessing.
