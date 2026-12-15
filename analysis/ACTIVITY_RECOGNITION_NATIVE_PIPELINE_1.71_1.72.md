@@ -20,11 +20,11 @@ The APK's R8-obfuscated class names are stable between 1.71 and 1.72. The follow
 
 | Class / method | 1.71 code offset | 1.72 code offset | Code units |
 |---|---:|---:|---:|
-| MotionActivityTrackerModule.checkPermissions | 0x2d0b1c | 0x2d0bdc | 26 |
-| MotionActivityTrackerModule.startActivityMonitoring | 0x2d0b98 | 0x2d0c58 | 74 |
-| MotionActivityTrackerModule.stopActivityMonitoring | 0x2d0c9c | 0x2d0d5c | 72 |
-| MotionActivityTrackerModule.registerReceiver | 0x2d0dac | 0x2d0e6c | 55 |
-| MotionActivityTrackerModule$registerReceiver$1.onReceive | 0x2cfe08 | 0x2cfec8 | 185 |
+| MotionActivityTrackerModule.checkPermissions | 0x2d085c | 0x2d091c | 26 |
+| MotionActivityTrackerModule.startActivityMonitoring | 0x2d08d8 | 0x2d0998 | 74 |
+| MotionActivityTrackerModule.stopActivityMonitoring | 0x2d097c | 0x2d0a3c | 72 |
+| MotionActivityTrackerModule.registerReceiver | 0x2d0a98 | 0x2d0b58 | 55 |
+| MotionActivityTrackerModule$registerReceiver$1.onReceive | 0x2d00a8 | 0x2d0168 | 185 |
 | MotionActivityUpdatesReceiver.onReceive | 0x2d0b90 | 0x2d0c50 | 110 |
 | MotionEventStore.append | 0x2d1064 | 0x2d1124 | 77 |
 | MotionEventStore.readAllAndClear | 0x2d0e34 | 0x2d0ef4 | 232 |
