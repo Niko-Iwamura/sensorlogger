@@ -175,7 +175,7 @@ Therefore Metadata.csv is rewritten/truncated rather than appended. The companio
 
 ## 5. createFile: create-only sidecar path
 
-HBC writePerSegmentFiles: 1443656–1443687.
+HBC writePerSegmentFiles: 1.71 1441680–1441711; 1.72 1443656–1443687.
 
 It maps a list of {name, content} descriptors to:
 
@@ -184,27 +184,35 @@ It maps a list of {name, content} descriptors to:
 and awaits Promise.all.
 
 The native bridge dispatches to the generic ss0 Runnable with mode 5:
-- ReactNativeBlobUtil.createFile(String,String,String,Promise) dispatches ss0(mode=5) to the thread pool.
-- ss0.run() code item: classes.dex offset 0x25f260, 1,252 code units (same in 1.71/1.72); mode-5 branch begins at code-unit offset 387.
-- File.createNewFile() is used in the mode-5 branch.
-- URI-copy path opens FileInputStream and FileOutputStream and copies in 0x2800-byte (10 KiB) chunks, then closes both streams.
-- Normal string-data path creates FileOutputStream(file), calls x37.e(data, encoding), writes the resulting bytes and resolves the promise.
-- The normal string-data path has no explicit OutputStream.close(), flush() or FileDescriptor.sync() before resolving. The URI-copy branch does close both streams; do not generalize its close behaviour to the string branch.
+- ReactNativeBlobUtil.createFile(String,String,String,Promise) is at ReactNativeBlobUtil.smali:2555–2601; it constructs ss0 with mode 5 and submits it to the thread pool.
+- ss0.run() mode-5 branch is at ss0.smali:1212–1455 in the retained 1.72 file; the corresponding 1.71 method body is normalized-identical apart from the generated R8 source line.
+- Both paths first call File.createNewFile(), but the two modes handle its Boolean return differently.
+- **Ordinary string-data path (the app's writePerSegmentFiles caller):** if createNewFile() returns false, rejects with EEXIST. If it succeeds, the code opens FileOutputStream(file), converts the supplied string through x37.e(encoding), writes the byte array and resolves. There is no explicit OutputStream.close(), flush() or sync() before resolve in this branch.
+- **URI-copy path:** the code branches on encoding/mode=="uri" before checking the createNewFile() Boolean. If the source URI file exists, it opens FileInputStream and FileOutputStream, copies in 0x2800-byte (10 KiB) chunks, and closes both streams. If the destination already existed, the false createNewFile() result is ignored in this URI branch and FileOutputStream(file) opens it for overwrite/truncation. A missing source rejects with ENOENT.
+- The ordinary string-data path does not create missing parent directories; File.createNewFile() throws when the parent path is absent.
 - x37.e supports ascii, base64 and utf8 conversion. The recording sidecar caller passes utf8.
-- File.createNewFile() rejects an existing path with EEXIST. The mode-5 branch does not create missing parent directories for ordinary file paths; the parent must already exist.
 
-DEX code-item anchors (same offsets and normalized instructions in both APKs):
+This distinction matters: the app's sidecar caller passes an ordinary UTF-8 string, so its relevant behaviour is create-only with EEXIST on a collision. The URI-copy overload has different collision semantics and must not be generalized from the string branch. The string-data path has a potential native resource-lifetime problem because the stream is not explicitly closed; static evidence does not establish how long the descriptor remains open or whether bytes are immediately visible after resolution.
 
-| Class / method | 1.71 offset | 1.72 offset | Code units |
-|---|---:|---:|---:|
-| ReactNativeBlobUtil.createFile | 0x5fa28c | 0x5fa28c | 21 |
-| ss0.run | 0x25f260 | 0x25f260 | 1,252 |
+### DEX / Smali anchors
+
+| Class / method | 1.71 offset | 1.72 offset | Code units / source |
+|---|---:|---:|---|
+| ReactNativeBlobUtil.createFile | 0x5fa28c | 0x5fa28c | 21; Smali lines 2555–2601 |
+| ss0.run | 0x25f260 | 0x25f260 | 1,252; Smali lines 1212–1455 for mode 5 |
 | x37.d(path resolver) | 0x4c2184 | 0x4c2184 | 437 |
 | x37.e(encoding conversion) | 0x4c20ec | 0x4c20ec | 67 |
 
+Mode-specific source anchors in ss0.smali (1.72; same body in 1.71):
+- createNewFile and Boolean capture: 1212–1225;
+- URI mode check and source path validation: 1226–1311;
+- URI FileInputStream/FileOutputStream copy and close: 1312–1379;
+- ordinary branch EEXIST rejection: 1381–1427;
+- ordinary string FileOutputStream, encoding conversion and write, with no close: 1429–1455.
+
 The normal string-data branch is a potential native resource leak. Static code establishes that no explicit close occurs on that path; runtime testing is still needed to determine descriptor lifetime, buffered/visible bytes and practical impact.
 
-Do not use createFile for a path that needs update/append semantics. The native operation is intended to create a new destination.
+Do not use createFile for a path that needs update/append semantics.
 
 ## 6. Checkpoint, segment rotation and stop interaction
 
