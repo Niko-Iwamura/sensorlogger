@@ -543,18 +543,18 @@ Evidence and exact DEX offsets: see the NetInfo subsection in [NATIVE_CAPTURE_AD
 
 ## 16. Records deletion and recursive local cleanup
 
-The Records delete action maps selected rows to recording.path and calls deletePaths(paths). Before confirmation, it warns when backup is enabled and at least one selected record has backedUp=false.
+The Records details delete action checks backup state and warns when backup is enabled and the selected record is missing or not marked backedUp. On confirmation, it derives a base path from the recordings root and recording.path, then schedules safeUnlink for the known export variants (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet in 1.72) and for the base recording path itself.
 
-deletePaths schedules fs.unlink(path) for each path using Array.forEach, then calls removeRecordings(paths). Because forEach does not await the returned promises, catalogue removal is not gated on filesystem deletion completion.
+safeUnlink checks fs.exists(path) before calling fs.unlink(path). The extension loop and outer forEach do not await those asynchronous operations; removeRecordings is dispatched without waiting for filesystem completion.
 
-The Android ReactNativeBlobUtil.unlink implementation delegates to l37.a(File), which recursively descends directories and deletes children before the parent. This removes all nested recording content, including CSV streams, Metadata.csv, Audio/, Camera/ and other recording-local sidecars. It does not receive the separate export directory, so exported files outside recording.path remain.
+The Android ReactNativeBlobUtil.unlink implementation delegates to l37.a(File), which recursively descends directories and deletes children before the parent. This removes nested recording content, including CSV streams, Metadata.csv, Audio/, Camera/ and recording-local sidecars. The separate derived export variants are also attempted; unrelated exports and remote/backup copies are not targeted.
 
 Original failure semantics:
 - listFiles()==null throws and reaches the native error callback;
 - File.delete()==false only logs and does not propagate failure;
 - child deletion results are not aggregated;
-- asynchronous unlink promises are not awaited by deletePaths;
-- catalogue entries may disappear before the filesystem operation completes.
+- asynchronous safeUnlink promises are not awaited;
+- catalogue entries may disappear before the directory and export variants finish deleting.
 
 Rebuild recommendation: await all recursive deletions, propagate partial failures, constrain traversal to the recording root, reject symlink escapes, and remove catalogue entries only after successful filesystem completion. Preserve the backup warning independently. These are correctness improvements, not strict bug parity.
 
