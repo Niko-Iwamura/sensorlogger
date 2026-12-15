@@ -62,7 +62,7 @@ The shared store helper `isPaidSubscriber` returns true only when the subscripti
 
 Also preserve the existing discovered preset sequence mismatch: the preset ID containing `DEVICE_ID-PLATFORM` has a token sequence that omits `PLATFORM` (lines 1065660–1065667).
 
-**Still open:** trace the cached-name suggestion picker and how Smart Name candidates are ultimately committed to the catalogue title; validate subscription states and the aggregation-format alert against runtime fixtures.
+**Remaining checks:** the cached-name picker’s exact row selection/deletion/reuse affordances and the subscription-state gate need UI/runtime verification. The cache matching, reverse-geocode bypass, candidate selection and segment-title hand-off are now statically resolved.
 
 ## 4. Network and Wi-Fi collection are separate streams
 
@@ -156,12 +156,12 @@ The settings accessors confirm that absent sensor-enable state is treated as dis
 
 The bounded extractor is `analysis/trace_catalogue_network_unresolved.py`. Its generated HBC source windows are `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`. The extraction workflow runs it alongside the previously existing recording and export traces.
 
-The outstanding highest-value source work is now:
+The remaining highest-value work is now:
 
-1. Trace cached-name suggestion selection/reuse and the final hand-off from the Smart Name candidate to the recording catalogue title; validate the reverse-geocode guards with fixtures.
-2. Validate all 18 naming presets against actual export paths, including the `DEVICE_ID-PLATFORM` ID/sequence mismatch and the subscription-state gate discrepancy.
-3. Check the apparent reversed duration-sort labels against runtime behavior; also test tag edge cases such as reserved names, max length, stale selections and mixed bulk states.
-4. Validate Wi-Fi scan success, rate-limit and permission-denied paths on runtime fixtures/physical Android versions; static Smali does not establish real-device behavior.
-5. Continue remaining sensor-specific filters and settings only where needed for the local recording parity scope.
+1. Validate all 18 filename presets against actual export paths, including the `DEVICE_ID-PLATFORM` ID/sequence mismatch and subscription-state gate.
+2. Check the apparent reversed duration-sort labels against runtime behavior; test reserved tags, maximum length, stale selections and mixed bulk states.
+3. Verify the cached-name picker’s row selection, deletion and reuse UX.
+4. Validate Wi-Fi scan success, rate-limit, permission-denied and location-services-off paths on physical Android versions.
+5. Finish sensor-specific settings and filters where the active local recording parity scope requires them.
 
 This report is static source analysis. It does not claim that scans work on a physical device or that export/capture behavior has been validated by runtime fixtures.
