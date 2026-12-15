@@ -80,6 +80,25 @@ mz7.A contains totalacceleration2, gyroscope2, gyroscopeuncalibrated2, plus acce
 
 The primary selector a(type) scans getSensorList(type), selects the first wake-up sensor if one exists, otherwise returns the collection helper b41.Y(list) result. That helper's exact fallback semantics are not included in this focused extraction. The recorder path uses getSensorList, not getDefaultSensor.
 
+### Native sensor inventory and per-sensor hardware details
+
+The React Native bridge exposes two sensor inventory calls:
+
+- getSensors(Promise), module Smali 8442–8489. It iterates the LinkedHashMap key set mz7.w in insertion order, calls Llz7.g(name) for each key, and returns only names for which a physical Sensor resolves. This is the native hardware-availability filter used to avoid offering unavailable mapped sources.
+- getSensorInfo(name, Promise), module Smali 8180–8308. It resolves the physical Sensor with Llz7.g(name). If unavailable, the promise resolves null. Otherwise it returns:
+  - power use: Sensor.getPower() formatted as a string plus "mA";
+  - resolution: Sensor.getResolution();
+  - max value: Sensor.getMaximumRange();
+  - max frequency (hz): integer 1,000,000 / Sensor.getMinDelay(), included only when minDelay != 0;
+  - version: Sensor.getVersion() converted to string;
+  - vendor: Sensor.getVendor();
+  - name: Sensor.getName();
+  - wake up: Sensor.isWakeUpSensor().
+
+The maximum-frequency display is integer division based on Android minDelay in microseconds, not a measured runtime rate. It does not expose reporting mode, FIFO event count, FIFO reserved count, string type, sensor ID, direct-channel support or dynamic sensor state.
+
+The inventory API only describes mapped sources that resolve via Llz7.g; it is not a general dump of every SensorManager sensor on the device. It also uses the helper's duplicate-sensor selection path, so aliases may resolve to alternate physical devices.
+
 ## 4. Configuration, registration and frequency adjustment
 
 ### i(ReadableArray) — configure
@@ -205,6 +224,15 @@ At lz7.smali:3685–4472: set active false; remove fused callback; remove GPS/ne
 - onHostPause: if acquisition active and BackgroundService.b false, sets didPause=true and calls l() (bridge:9853–9942).
 - onHostResume: calls k() when didPause true (bridge:9944–9985). It does not clear didPause itself; setDidPause(boolean) simply assigns it (bridge:12157–12165).
 - onHostDestroy: calls l() unconditionally (bridge:9752–9851).
+
+### Wake-lock modes
+
+The ReactNativeBackgroundSensorsModule constructor creates two independent PowerManager wake locks when the device reports the levels supported (module Smali 8840–8915):
+
+- level 0x20, tag sl:screenlock → PROXIMITY_SCREEN_OFF_WAKE_LOCK, stored as proximityWakeLock;
+- level 0x01, tag sl:cpulock → PARTIAL_WAKE_LOCK, stored as cpuWakeLock.
+
+setProximityLock(boolean), Smali 12259–12287, operates only proximityWakeLock: true acquires it only when not already held; false releases it only when held. Background recording start/stop operates cpuWakeLock separately. The two controls have different meanings and must remain distinct in the native UI/platform adapter contract.
 
 ### BackgroundService
 
