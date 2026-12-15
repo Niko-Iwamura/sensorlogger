@@ -175,7 +175,7 @@ jobs:
             "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$src" "$apk" > "output/analysis/jadx-$version.log" 2>&1
             echo "jadx_exit=$?" >> "output/analysis/jadx-$version.log"
             if [ -d "$src/sources" ]; then
-              grep -R -n -C 18 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
+              grep -R -n -C 18 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|ExpoBrightness|getBrightnessAsync|setBrightnessAsync|SCREEN_BRIGHTNESS|screen_brightness|MotionActivityTrackerModule|ActivityRecognitionClient|DetectedActivity' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
               grep -R -l -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
               if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
               while IFS= read -r f; do
@@ -287,7 +287,7 @@ jobs:
               smali_classes2/expo/modules/battery \
               smali_classes2/expo/modules/brightness \
               smali_classes2/expo/modules/filesystem \
-              smali_classes2/expo/modules/location; do
+              smali_classes2/expo/modules/location \\\n              smali_classes2/expo/modules/motionactivitytracker \\\n              smali/fm0.smali \\\n              smali/lp5.smali \\\n              smali/vb1.smali \\\n              smali_classes2/kp5.smali; do
               src="$decoded/$rel"
               if [ -f "$src" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
@@ -352,7 +352,7 @@ jobs:
 
             # Keep custom/Expo Brightness and Activity Recognition implementations.
             # The module names are not all in predictable package folders after R8.
-            grep -R -l -E 'MotionActivityTracker|ActivityRecognitionClient|DetectedActivity|BrightnessModule|getBrightnessAsync|BRIGHTNESS_MODE|ACTION_SCREEN_OFF' "$decoded"/smali* 2>/dev/null | sort -u > "$dest/SOURCE_ADAPTER_HITS.txt" || true
+            grep -R -l -E 'MotionActivityTracker|ActivityRecognitionClient|DetectedActivity|ExpoBrightness|BrightnessModule|getBrightnessAsync|setBrightnessAsync|BRIGHTNESS_MODE|SCREEN_BRIGHTNESS|screen_brightness|Settings\\$System|ACTION_SCREEN_OFF' "$decoded"/smali* 2>/dev/null | sort -u > "$dest/SOURCE_ADAPTER_HITS.txt" || true
             while IFS= read -r f; do
               [ -f "$f" ] || continue
               rel=$(realpath --relative-to="$decoded" "$f")
