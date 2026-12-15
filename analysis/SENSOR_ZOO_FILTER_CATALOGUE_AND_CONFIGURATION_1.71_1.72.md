@@ -324,6 +324,111 @@ For example, replacing Orientation can add a SystemOrientation stream. The imple
 
 This pseudocode abstracts the reconstructed HBC control flow and is not rebuild code.
 
+
+
+## 7A. Internal algorithm implementation observations
+
+This section follows the actual imported filter class implementations in the Hermes bundle, beyond their UI descriptors. The code is reconstructed from HBC and must not be treated as pristine source. It documents the operation sequence and guard behaviour visible in the decompilation; exact numeric-output parity still requires controlled fixtures.
+
+### Orientation filter cores
+
+All five AHRS implementations initialize orientation from the acceleration/gravity vector and return a shared result object containing:
+
+- gravityX / gravityY / gravityZ;
+- userAccelX / userAccelY / userAccelZ (input acceleration minus estimated gravity);
+- quaternion qw / qx / qy / qz;
+- roll / pitch / yaw.
+
+A NaN guard is used by these filters. When the main update inputs contain NaN, the filter returns its last quaternion through ahrsNaNGuard rather than continuing the update. The output's gravity and user-acceleration values are then based on the retained orientation state.
+
+**ComplementaryFilter** (HBC 663646–663887):
+- Initializes quaternion from gravity.
+- Integrates gyro angular rate into a quaternion increment for dt > 0, multiplies it into the current quaternion and normalizes.
+- Estimates gravity predicted by the updated quaternion and compares it with the normalized measured acceleration direction.
+- Applies a tilt correction weighted by 1 - alpha; a high alpha therefore favours gyro integration and reduces accelerometer correction.
+- Does not consume magnetometer input. The system's yaw is not absolutely magnetically referenced by this filter, matching its UI warning.
+
+**MadgwickFilter** (HBC 663912–664494):
+- Initializes from gravity and integrates the quaternion derivative from angular velocity.
+- Computes a normalized accelerometer objective/gradient and uses beta as the gradient-descent correction gain.
+- If betaMag > 0 and all three magnetometer components are finite and the measured magnetic-field norm is within the implementation's accepted 10–200 µT interval, adds the magnetic objective/gradient correction scaled by betaMag.
+- Normalizes the gradient when its norm is non-negligible; integrates and normalizes the quaternion.
+- Invalid main inputs take the shared last-quaternion NaN-guard path. Invalid/absent magnetometer does not force the entire orientation update to fail; it leaves the update on the accelerometer/gyro correction path.
+
+**MahonyFilter** (HBC 664519–664928):
+- Initializes from gravity.
+- Normalizes measured acceleration where its norm is non-zero.
+- Rotates the predicted gravity direction from the current quaternion and computes an accelerometer cross-product error.
+- If a finite optional magnetometer vector is present and its norm is 10–200 µT, calculates a magnetic-reference error as an additional correction term.
+- Maintains a three-axis integral-error state, updated with kI × error × dt.
+- Corrects gyro angular rate using the proportional accelerometer error (kP), optional magnetic error (kPMag internal gain) and integral error; integrates the quaternion derivative and normalizes.
+- Returns the same gravity/user-acceleration/quaternion/Euler result structure. The UI-exposed kP and kI are configurable; kPMag is an internal implementation parameter, not a separately exposed Sensor Zoo slider in the inspected category definition.
+
+**EKFFilter** (HBC 665328–666215; helper routines 665911–666215):
+- Maintains quaternion orientation, a three-axis gyroscope bias estimate and a 6×6 covariance matrix.
+- Initialization sets the quaternion from gravity, bias to zero and covariance diagonal to 0.1 for the first three state dimensions and 0.0001 for the three bias dimensions.
+- The prediction step uses gyro minus estimated bias to propagate orientation and covariance using the process-noise setting.
+- Accelerometer correction compares measured acceleration direction with quaternion-predicted gravity. The measurement covariance starts from accelNoise² and is increased when acceleration magnitude differs sufficiently from 9.81 m/s², reducing trust during non-gravitational acceleration.
+- A finite optional magnetometer vector is accepted only when its norm is in the 10–200 µT interval; it supplies a second measurement update using magNoise².
+- The shared Kalman update computes the innovation/covariance correction, updates the small-angle quaternion correction and gyro bias, then updates covariance.
+- Invalid primary inputs return the last valid orientation via ahrsNaNGuard.
+
+**VQFFilter** (HBC 666371 onward in the recovered class):
+- This is a more stateful filter than the preceding quaternion-correction examples. Its implementation state includes gyro and accelerometer quaternions, acceleration/magnetic low-pass states, motion/rest detection, gyro-bias and bias-covariance state, and magnetic-disturbance detection/rejection state.
+- The inspected default internal configuration enables motion-based bias estimation, rest-based bias estimation and magnetic-disturbance rejection. Internal defaults include biasSigmaInit=0.5, biasForgettingTime=100 s, biasClip=2, biasSigmaMotion=0.1, biasSigmaRest=0.03, restMinT=1.5 s, restFilterTau=0.5 s, restThGyr=2, restThAcc=0.5, magCurrentTau=0.05 s, magRefTau=20 s, magNormTh=0.1, magDipTh=10°, magNewTime=20 s, magNewFirstTime=5 s, magNewMinGyr=20, magMinUndisturbedTime=0.5 s, magMaxRejectionTime=60 s and magRejectionFactor=2.
+- The Sensor Zoo UI exposes tauAcc=3 s and tauMag=9 s as the user parameters; the remaining values listed above are internal defaults, not user sliders.
+- The constructor/setup computes low-pass coefficients from the relevant time constants and sampling intervals. It maintains independent gyro/accelerometer/magnetometer timing state and estimates gyro bias with motion/rest-dependent logic. The magnetometer path maintains a reference norm/dip and candidate/rejection timers so disturbances do not immediately corrupt heading.
+- The class is recovered only partially in this report's code-item excerpt; runtime comparison remains necessary before a Kotlin implementation claims numerical VQF parity.
+
+### Step-counter implementations
+
+Both custom step filters calculate acceleration magnitude:
+
+    magnitude = sqrt(x*x + y*y + z*z)
+
+Both use the same fixed exponential smoothing:
+
+    smoothed = 0.2 * magnitude + 0.8 * previousSmoothed
+
+The first sample initializes the smoothed value directly. Each update advances elapsed time and time-since-last-step and returns the cumulative steps value.
+
+**AdaptiveStepCounter** (HBC 668576–668751):
+- Stores smoothed magnitudes in a rolling ring buffer.
+- Starts evaluating once at least half the configured capacity is populated.
+- Finds the current buffer minimum and maximum and sets the threshold to their midpoint.
+- Requires peak-to-peak amplitude to be at least minAmplitude.
+- Increments only on a below-to-above threshold crossing, and only when timeSinceLastStep >= cooldown.
+- The ring capacity is supplied through the inherited filter/base-class construction. The HBC windowing class contains the capacity uses but the inherited constructor logic that converts windowSize and sample cadence into capacity is not decoded clearly enough here to state its exact rounding formula. Do not invent a sample-count formula.
+
+**WindowedPeakStepCounter** (HBC 668773–668964):
+- Stores {value: smoothedMagnitude, time: elapsedSeconds} samples in a rolling ring buffer.
+- Waits until the configured ring capacity is full.
+- Selects the sample approximately half a window behind the newest sample as the candidate peak.
+- Scans the window to find its minimum and rejects the candidate if a later sample is greater than or equal to it; this makes the candidate a local maximum over the sampled window.
+- Requires candidatePeak - windowMinimum >= minProminence.
+- Requires timeSinceLastStep >= cooldown; on acceptance increments steps and resets the cooldown clock.
+- The ring capacity's exact inherited conversion from windowSize remains unresolved for the same reason as AdaptiveStepCounter.
+
+### Tilt-compensated compass
+
+TiltCompensatedCompass (HBC 668984–669169) implements:
+
+- A flat-device fallback when Gravity is absent or its magnitude is below 0.01: -atan2(magnetometerX, magnetometerY).
+- With valid Gravity, normalizes the gravity vector, projects the magnetic vector into a horizontal reference plane using cross products, and calculates heading from the resulting horizontal axes.
+- If the horizontal projection is near-degenerate (norm below 0.01), falls back to the flat-device bearing.
+- Converts radians to degrees and normalizes into [0, 360).
+- Applies EMA smoothing over the shortest circular angular difference: wrap the difference into [-180, 180], multiply by the configured smoothing alpha, add to the previous heading, and wrap the result into [0, 360).
+- Returns magneticBearing.
+
+This makes the smoothing parameter an angular interpolation factor, not a time constant. At alpha=1 the filter follows the current heading directly; at lower alpha it smooths the heading more heavily.
+
+### Algorithm-level caveats
+
+- The common AHRS wrapper skips invalid/non-positive dt and dt >= 1 second before calling its filter. This is outside the individual algorithms and applies across the configured gyro-driven orientation filters.
+- The Step Counter wrapper likewise drives custom filters from Accelerometer events and derives dt from nanosecond timestamps; its input sample period therefore affects ring-buffer timing/window population.
+- The report's HBC offsets above are decompiler navigation anchors. The native numeric result of each algorithm must still be compared with original APK output under known input fixtures.
+- Basic Bearing system mode is a separate simple magnetometer path; it is not the same implementation as the custom tilt-compensated filter.
+
 ## 8. 1.71 versus 1.72
 
 The built-in category definitions, system defaults, filter labels, parameter names/ranges/defaults, input roles, driver sensors, fallback mappings, requirement declarations and enabler declarations match in the inspected 1.71 and 1.72 Hermes pseudo-source.
