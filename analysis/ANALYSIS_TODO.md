@@ -60,7 +60,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Trace remaining device-state adapters not covered by the sensor acquisition helper.
 - [x] Isolate the native MotionActivityTracker module, ACTIVITY_RECOGNITION permission, Google Play services request interval, dynamic receiver lifecycle, event payload and activity/confidence mapping.
 - [x] Resolve MotionEventStore reachability: append is called by the manifest receiver only; no direct readAllAndClear caller exists and the receiver has no intent-filter, so the spool is not proven active.
-- [ ] Trace battery status update side-effects and other non-SensorManager adapters individually where used by the local recording pipeline.
+- [x] Trace Expo Battery receiver side-effects and prove the recorder uses getPowerStateAsync polling rather than battery event subscriptions; map state/level/power-mode events and observer registration/cleanup.
 - [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
 - [ ] Validate Activity state/confidence events and Brightness values against the original app on Android.
 
