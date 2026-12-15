@@ -47,7 +47,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `apktool-text/` | Text-only Android manifest, apktool metadata, and decoded values XML files; binary resources are not copied. |
 | `SHA256SUMS.txt` | Digests of the source archives and key extracted binaries used by this run. |
 | `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and 50 MiB cap, Metadata.csv replacement, create-only sidecars, checkpoint interactions and durability/failure limits. |
-| `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, path-only deletion, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics, nested media removal and exported-file exclusion. |
+| `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, derived export-variant cleanup, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics and nested media removal. |
 | `EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md` | ExpoBrightness native API, effective window/system brightness fallback and normalization, global Settings.System write permission, window overrides, JS polling path and version comparison. |
 
 ## Important interpretation notes
