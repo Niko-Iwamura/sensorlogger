@@ -26,7 +26,7 @@ Important 1.72 evidence files:
 - smali_classes2/expo/modules/audio/AudioRecorder.smali
 - HBC pseudo-source analysis/1.72-pseudo.js
 
-Source windows refer to the 1.72 generated pseudo-source line numbers. It is an imperfect reconstruction of Hermes bytecode, not original JS source. Native references use Smali line numbers.
+Source windows refer to the 1.72 generated pseudo-source line numbers. It is an imperfect reconstruction of Hermes bytecode, not original JS source. Native references use Smali line numbers where retained; Activity Recognition and ExpoBrightness currently use DEX code-item anchors in their focused reports, and the extraction workflow now retains their obfuscated Smali helpers.
 
 ## 2. Battery: power state versus hardware telemetry
 
@@ -293,7 +293,7 @@ The app thus stores photos/videos as media files under a Camera subdirectory, no
 
 HBC getBrightnessUpdates (pseudo-source 1459340–1459495) awaits Expo Brightness.getBrightnessAsync() and yields a source value under the brightness key. The regular getUpdates poller selects this getter when the enabled source name is Brightness; the default UI/sample interval recorded elsewhere is 1,000 ms.
 
-This is the display backlight brightness value, not the physical illuminance reading from Android TYPE_LIGHT (which is a separate SensorManager source and yields lux). The exact Expo Brightness Android implementation class and any API-level fallback/normalization have not yet been recovered in the current adapter artifact. Therefore the source-level contract is known, but its platform read path remains open.
+This is the display backlight brightness value, not the physical illuminance reading from Android TYPE_LIGHT (which is a separate SensorManager source and yields lux). Native ExpoBrightness implementation is now recovered: getBrightnessAsync reads the current Activity window's screenBrightness override and falls back to normalized system brightness when the override is -1. Manual system brightness is normalized as (screen_brightness - 1) / 254; automatic adjustment as (screen_auto_brightness_adj + 1) / 2. The app uses getBrightnessAsync, not getSystemBrightnessAsync, and polls at 1,000 ms by default. See [the Expo Brightness native adapter report](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md).
 
 ### Activity source
 
@@ -323,22 +323,22 @@ Expo Location motion record enums are present in the 1.72 APK:
 | MotionActivityType | automotive, cycling, running, walking, stationary, unknown |
 | MotionActivityConfidence | low=0, medium=1, high=2 |
 
-The Android MotionActivityTracker native implementation itself is not yet isolated in the current selected Smali set. A class named MotionEventStore is present under expo/modules/motionactivitytracker; its static methods implement a bounded JSON-lines spool, but the current extraction contains no caller reference proving that this store is part of the recorder's event delivery path. See the limits below; do not treat it as a proven Activity recording side effect.
+The Android MotionActivityTracker implementation is now traced from DEX: it uses Google Play services requestActivityUpdates at 3,000 ms, checks ACTIVITY_RECOGNITION on API 29+, registers a dynamic receiver through module lifecycle hooks, and emits onMotionStateChange with state, transitionType, confidence and timestamp. The first probable activity is selected; confidence is bucketed at 80/60 and transitionType is always ENTER. The JS wrapper subscribes to this event and the recorder persists the activity state while dropping confidence. See [the Activity Recognition native pipeline report](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
 
 ### Android Headphone source boundary
 
 The Android platform bridge's hasHeadphonePermission() returns the literal false in Hermes pseudo-source around 531135–531139. The permission-status path consequently marks Headphone denied on Android. There is no Android headphone sensor acquisition path in the inspected bridge. The app's microphone capture and microphone dBFS stream are separate features; do not reinterpret them as headphone capture.
 
-## 7. MotionEventStore: bounded native spool present in APK, caller unresolved
+## 7. MotionEventStore: bounded native sidecar spool and reachability
 
-The APK contains expo/modules/motionactivitytracker/MotionEventStore.smali, methods append(Context,Map), readAllAndClear(Context), nextWritable(File), enforceCaps(File). Static implementation:
+The APK contains expo/modules/motionactivitytracker/MotionEventStore, methods append(Context,Map), readAllAndClear(Context), nextWritable(File), enforceCaps(File). Static implementation:
 
 - Storage root: Context.getFilesDir()/motion_store.
 - Segment files: seg_<currentTimeMillis>.log.
 - Segment maximum: 0x80000 bytes (512 KiB); when the newest segment is already at/above this limit, nextWritable creates a new segment.
 - append serializes the supplied Map to one JSON object per line, opens FileOutputStream(file,true), writes UTF-8 bytes and closes it.
 - After append, enforceCaps sorts the segment files and deletes oldest files until aggregate size is at most 0x100000 bytes (1 MiB).
-- readAllAndClear sorts files, reads lines in order, parses events into maps, then deletes each file after it has been processed. The result cap is 1,000 events total. If the cap is reached partway through a segment file, control still reaches File.delete() for that current file and the method stops iterating; unread lines in that file and later files are therefore discarded. This is a real data-loss boundary in the helper, but the absence of a caller reference in the retained tree means it is not proven to affect Sensor Logger’s Activity recording.
+- readAllAndClear sorts files, reads lines in order, parses events into maps, then deletes each file after it has been processed. The result cap is 1,000 events total. If the cap is reached partway through a segment file, control still reaches File.delete() for that current file and the method stops iterating; unread lines in that file and later files are therefore discarded. This is a real data-loss boundary in the helper, but the receiver's reachability is separate from the live Activity event path and remains unproven.
 - Reconstructed input/output mapping: stored JSON line fields ts/type/conf become timestamp/activityType/confidence, with transitionType hardcoded to UNKNOWN. append writes JSON lines with append=true and closes the stream after every record.
 
 **Critical provenance limit:** MotionEventStore.append has one direct caller: MotionActivityUpdatesReceiver.onReceive. That receiver is manifest-declared but has no intent-filter in either APK; the MotionActivityTracker module's PendingIntent is package-scoped and implicit, with no explicit component. No direct DEX caller of MotionEventStore.readAllAndClear was found. The separate live MotionActivityTrackerModule$registerReceiver$1 receiver emits onMotionStateChange directly to JS. Therefore the JSONL spool is not proven to participate in the live recorder and should be treated as dormant/legacy until runtime instrumentation proves otherwise. See [the Activity Recognition pipeline report](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
