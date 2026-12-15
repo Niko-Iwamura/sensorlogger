@@ -6,40 +6,40 @@
 
 ## 1. User-visible delete path
 
-The Records bulk-delete path:
+The Records details delete path:
 
-1. Maps selected UI indexes back to recording objects.
-2. Checks whether any selected recording is not backed up while the backup warning is enabled.
+1. Finds the current recording in the catalogue by path.
+2. If backup is enabled and the record is missing or not marked backed up, shows the unbacked-data warning.
 3. Shows the destructive confirmation.
-4. On confirmation, maps each selected record to its path and calls deletePaths(paths).
+4. On confirmation, derives a base path from the captured recordings root plus recording.path.
+5. Schedules cleanup of each known export-format variant, then the base recording directory.
+6. Dispatches removeRecordings without waiting for all cleanup promises.
 
 HBC anchors:
-- deletePaths helper: 1.71 pseudo-source lines 1065245–1065257; 1.72 lines 1067123–1067135.
-- backup warning condition: 1.71 pseudo-source lines 1155980–1156091; 1.72 lines 1157891–1157931.
-- selection-to-path mapping and destructive Alert callback: 1.71 pseudo-source around 1156030–1156100; 1.72 lines 1157940–1158010.
-
-The path list contains recording.path only. The delete helper does not enumerate export output paths or pass separate Audio/Camera paths.
+- Records delete confirmation/backup warning: 1.71 pseudo-source lines 1064351–1064456; 1.72 lines 1066229–1066334.
+- The generic deletePaths wrapper using the same cleanup callback: 1.71 lines 1065245–1065257; 1.72 lines 1067123–1067135.
+- safeUnlink: 1.71 lines 617247 onward; 1.72 lines 617449 onward.
 
 ## 2. JavaScript deletion scheduling
 
-Recovered deletePaths logic:
+The Records delete callback creates a one-element path array for the selected recording and runs it through fn#28246 (1.71) / fn#28277 (1.72). The same callback is reused by the generic deletePaths wrapper.
 
-    deletePaths(paths):
-        paths.forEach(async path => {
-            await fs.unlink(path)
-        })
-        removeRecordings(paths)
+The callback derives a base path from the captured recordings root plus recording.path, then calls safeUnlink for each suffix:
+- 1.71: .json, .zip, .csv, .xlsx, .kml, .sqlite
+- 1.72: the same list plus PARQUET_FORMAT (.parquet)
 
-The callback is asynchronous, but Array.forEach does not await its returned promises. The catalogue removal is therefore initiated immediately after scheduling the filesystem deletions; it is not gated on all unlink operations succeeding.
+It finally calls safeUnlink for the base recording path itself. Thus deletion attempts both the known exported-file variants derived from the record path and the recording directory.
+
+safeUnlink first checks fs.exists(path) and only then calls fs.unlink(path). Neither the extension loop nor the outer forEach awaits these asynchronous operations. The catalogue reducer is dispatched without waiting for filesystem cleanup promises to settle.
 
 Consequences:
 
-- the record can disappear from the catalogue before its directory has finished deleting;
-- a rejected unlink promise is not collected by a Promise.all and may become an unhandled rejection;
-- there is no all-path atomicity or rollback;
-- one failed path does not prevent catalogue removal from being requested.
+- a record can disappear from the Records list before its directory and export variants have finished deleting;
+- the delete UI does not receive a joined success/failure result for all file removals through this path;
+- a failed or delayed unlink can leave orphaned directory contents or export variants after the catalogue entry is removed;
+- the export suffix list is a set of cleanup candidates, not proof that each artifact exists or that deletion succeeds.
 
-The native unlink wrapper returns a callback result, but the caller's forEach does not aggregate or await those results.
+The 1.72 list adds .parquet; 1.71 predates the Parquet export branch.
 
 ## 3. Native recursive unlink implementation
 
@@ -75,7 +75,7 @@ The recursive operation is not a single atomic filesystem transaction.
 
 ## 4. What is removed
 
-The only filesystem root passed from the Records delete action is each selected recording.path. Recursive unlink therefore removes that recording directory and its descendants, including any files/subdirectories stored inside it, such as:
+The base recording path is recursively removed, including its descendants:
 
 - per-source CSV streams;
 - Metadata.csv and recording-local metadata/sidecars;
@@ -83,9 +83,9 @@ The only filesystem root passed from the Records delete action is each selected 
 - Audio/ media;
 - any additional nested files inside the recording folder.
 
-The delete path does not pass the separate documents/export directory or individual exported files. Exports outside recording.path are not removed by this action.
+The delete callback also attempts the known export variants derived from the recording path: .json, .zip, .csv, .xlsx, .kml and .sqlite; 1.72 adds .parquet. These are separate cleanup candidates, not a blanket deletion of the entire documents/export directory. Unrelated exports are not targeted.
 
-A backup warning is shown based on backup state, but the local delete helper itself only receives recording paths. Do not infer that the remote/backup copy is deleted.
+The backup warning is based on catalogue backup state. The local delete helper does not delete remote/backup copies; it only schedules local path cleanup.
 
 ## 5. DEX evidence anchors
 
@@ -100,7 +100,7 @@ The normalized instruction streams and referenced symbols match between versions
 
 ## 6. Kotlin rebuild contract
 
-For strict local parity, deleting a recording should target its root recording directory and recursively remove all nested local media/metadata. Exported files outside that directory should remain untouched.
+For strict local parity, deleting a recording should recursively remove its root directory and nested local media/metadata, and attempt the original known export variants derived from that recording path (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet in 1.72). Unrelated exports and remote/backup copies should remain untouched.
 
 Do not reproduce the original failure semantics blindly:
 
@@ -122,6 +122,6 @@ These are recommended correctness improvements over the static original behaviou
 - force listFiles()==null and File.delete()==false;
 - delete while a writer or media finalizer still has an open handle;
 - delete while a record is selected in bulk mode;
-- verify exported files and backup copies remain untouched;
+- verify the listed export variants are removed and unrelated exports/backup copies remain untouched;
 - verify catalogue removal timing against actual filesystem completion.
 
