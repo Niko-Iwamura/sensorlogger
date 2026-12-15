@@ -293,7 +293,11 @@ jobs:
               smali/lp5.smali \
               smali/vb1.smali \
               smali/l37.smali \
-              smali_classes2/kp5.smali; do
+              smali_classes2/kp5.smali \
+              smali_classes2/qc0.smali \
+              smali_classes2/rc0.smali \
+              smali_classes2/sc0.smali \
+              smali_classes2/tc0.smali; do
               src="$decoded/$rel"
               if [ -f "$src" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
