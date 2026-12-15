@@ -604,3 +604,36 @@ The app's sidecar caller passes ordinary UTF-8 string data, so its path is creat
 Rebuild contract: create the parent directory explicitly, fail or reconcile on existing destinations rather than silently overwrite, write UTF-8 bytes, and always close the stream. If durability beyond normal close is required, use an explicit sync policy and document that as a deliberate improvement.
 
 Evidence: RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md, section 5 (DEX offsets: ReactNativeBlobUtil.createFile 0x5fa28c; ss0.run 0x25f260; x37.d 0x4c2184; x37.e 0x4c20ec; identical 1.71/1.72).
+
+
+## 19. Local export pipeline and format contracts
+
+The seven local export routes are not one serializer. Preserve their separate input filters, output models and error/result behaviour. The complete matrix, source anchors and runtime fixtures are in [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md).
+
+| Format | Engine | Parity contract |
+|---|---|---|
+| ZIP | RNZipArchive | Folder source calls zipFolder; explicit file list calls zipFiles. Exact archive ordering/compression/hidden-file inclusion remains fixture-only. |
+| JSON | Native ikb/jkb | Flat array of row objects, source filename in sensor field, ordinary cell values strings, serviceUUIDs split on pipe, _decoded restored/merged; excludes manifest.csv, not Metadata.csv; literal-comma parsing. |
+| SQLite | Expo SQLite JS | StudyMetadata and Tags tables plus dynamic per-CSV tables; excludes Metadata.csv, Tags.csv and manifest.csv; includes Annotation.csv; first-value type inference; mismatched row widths skipped. |
+| XLSX | SheetJS JS | Real OOXML workbook; one worksheet per selected CSV, reverse lexical order; silently caps each sheet at 10,000 rows; Metadata.csv can be selected. |
+| Combined CSV | Native ikb/cm1 | BigDecimal time grid; excludes Metadata.csv, Tags.csv and manifest.csv; left-closed/right-open bins; seconds_elapsed left-edge output; absolute-before-grouping; numerical and categorical aggregation kept distinct; forwardFill optional. |
+| KML | Native ikb | Case-sensitive Location.csv suffix only; do not merge LocationGps.csv or LocationNetwork.csv. |
+| Parquet-in-ZIP | 1.72 only: native ParquetExporter + common ZIP layer | Each eligible CSV can become its own Parquet file; metadata/tags/manifest sidecars remain CSV; non-CSV assets preserved; conversion failures can retain individual CSVs and report keptAsCsv. Full/Balanced defaults; Zstandard levels 3/9; Compact float32 only for eligible values, with temporal/geospatial columns protected. |
+
+### Shared export execution
+
+- The export queue is sequential: processQueue runs one task at a time even when UI code schedules multiple recording exports.
+- The common path performs a 1.5× free-space preflight estimate, writes to temporary output (.tmp; Parquet stages .dir.tmp), then moves the result to its final destination. This estimate is not a storage reservation.
+- Native exportRecording handles JSON, Combined CSV and KML; XLSX and SQLite are JS implementations; ZIP is RNZipArchive; Parquet uses the native library and then the ZIP layer.
+- writeTagsCsv writes Tags.csv into the source recording directory after export processing. It filters studyName:* tags and the exact tags To Upload, Uploaded, Story, Stream and Result. Repeated exports can therefore see different source-folder contents.
+- CSV parsing in several original exporters uses literal commas rather than quoted-field parsing. Rebuild should use a proper CSV parser; preserve the external field/type contracts, not the original parser corruption.
+
+### Version delta
+
+1.71 has ZIP, JSON, Combined CSV, KML, XLSX and SQLite. 1.72 adds Parquet-in-ZIP and Parquet settings/UI; it does not replace live CSV recording or the existing export routes. The ikb dispatcher return descriptor changes String→Object in 1.72 for the map result from Parquet. Zstandard JNI functionality moves into libsensorlogger-parquet.so alongside the exporter.
+
+### Rebuild decision
+
+Implement each exporter as a transformation over a completed recording directory and an explicit ExportRequest. Keep file-selection, sidecar/media policy and output destination independent of serialization. Model results as typed success/failure plus warnings/fallback files; do not reproduce the original null-on-native-error behaviour. Use proper CSV parsing/writing and do not silently truncate XLSX at 10,000 rows.
+
+Evidence: [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md), [CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md), [EXPORT_UPDATE_ANALYSIS_1.72.md](EXPORT_UPDATE_ANALYSIS_1.72.md), and [NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md).
