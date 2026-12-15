@@ -30,56 +30,56 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Resolve fallback sensor-selection helper `b41.Y(list)`.
 - [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
-## Priority 1 — finish native capture-source contracts
+## Priority 1 — native capture-source contracts (partial static analysis complete)
 
-- [x] Trace `BackgroundService.smali` foreground notification, start/restart entry point, task removal, destruction, permission-dependent foreground-service type and promotion fallback (static evidence in the native acquisition report).
-  - [ ] Foreground notification creation/update/removal.
-  - [ ] Service start, restart, task removal and destruction.
-  - [ ] Permission checks and Android-version-specific branches.
-  - [ ] Wake-lock acquisition/release and failure paths.
-- [ ] Trace the remaining native source adapters individually:
-  - [ ] Location / fused or platform location provider.
-  - [ ] Battery state, temperature and charging current.
-  - [ ] Light / brightness and other device-state sources.
-  - [ ] Activity, step counter/pedometer and barometer.
-  - [ ] Network connectivity / cellular generation / IP metadata.
-  - [ ] Camera capture metadata and media-file lifecycle.
-  - [ ] Microphone/audio capture, quality settings and teardown.
-  - [ ] Hinge and other device-specific sensors where supported.
-- [ ] For each source, document:
-  - [ ] Source name and enabled/configuration descriptor.
-  - [ ] Native API and required permissions.
-  - [ ] Requested interval and actual callback cadence semantics.
-  - [ ] Event timestamp source and unit.
-  - [ ] Payload schema, units, nullability and normalization.
-  - [ ] Failure, unavailable hardware and permission-denial behaviour.
-  - [ ] Stop/cleanup path and local file side effects.
-- [ ] Reconcile the native payload contracts with the JS `gotData` → `transformData` → `cloakData` → `standardiseData` → Sensor Zoo → writer pipeline.
+- [x] Trace the core LocationManager/fused-location registration and callbacks in the native acquisition report.
+- [x] Trace battery state and telemetry:
+  - [x] Battery temperature, voltage, current-now and health bridge.
+  - [x] Expo Battery power-state merge and Android receiver inventory.
+- [x] Trace the Network recording polling path and native NetInfo lifecycle.
+- [x] Trace the separate native interface inventory helper (up/non-loopback IPv4, address and netmask).
+- [x] Trace microphone MediaRecorder permission, prepare, start, pause/resume, stop, duration, metering and release paths.
+- [x] Trace temporary microphone file path and the checkpoint-time stop/unload + conditional move/unlink path.
+- [x] Trace camera module permission/status and start/stop/pause/resume/photo/snapshot APIs.
+- [x] Trace local camera photo/video media paths and video timestamp-to-destination move.
+- [ ] Resolve remaining NetInfo provider details:
+  - [ ] Exact cellular/Wi-Fi/VPN/Ethernet property mapping.
+  - [ ] Exact strength/frequency sources and nullability.
+- [ ] Resolve the microphone move/unlink closure flags and discardAudio meaning.
+- [ ] Resolve camera photo persistence truth table for enabled, skip and sendPhotos.
+- [ ] Trace Light/Brightness and remaining device-state adapters not covered by the sensor acquisition helper.
+- [ ] Trace activity recognition, battery status update side-effects and other non-SensorManager adapters individually where used by the local recording pipeline.
+- [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
 
-**Exit criterion:** every in-scope capture source has a source-level contract and no source is represented by a guessed placeholder.
+**Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
 
-## Priority 1 — recording persistence and recovery
+**Exit criterion:** every in-scope capture source has a source-level contract, output schema, timestamp/interval policy, permissions, failure paths and stop/cleanup behaviour. Items still unchecked above must remain explicit rather than becoming guessed placeholders.
 
-- [ ] Trace the concrete CSV writer implementation and all callees.
-  - [ ] Determine create/truncate/append semantics when a file already exists.
-  - [ ] Determine buffering, flush, close and error propagation.
-  - [ ] Determine whether close implies fsync or any durability guarantee.
-  - [ ] Determine CSV quoting/escaping and line-ending behaviour per writer.
-  - [ ] Determine handling of invalid values, embedded delimiters and newlines.
-- [ ] Trace checkpoint failure and concurrency paths.
-  - [ ] Partial `Promise.all` failure and already-started writer operations.
-  - [ ] Checkpoint overlapping with incoming events or stop.
-  - [ ] Writer-map state after failed close/reopen.
-  - [ ] Segment counter/catalogue update ordering.
-- [ ] Trace interruption recovery against actual directory/file logic.
-  - [ ] Determine how partial final rows are treated.
-  - [ ] Determine whether metadata is rewritten or reconstructed.
-  - [ ] Determine whether missing segment files or media files are detected.
-  - [ ] Keep catalogue reconstruction distinct from data repair.
+## Priority 1 — recording persistence and recovery (partial static analysis complete)
+
+- [x] Trace live sensor CSV stream creation:
+  - [x] Confirm JS opens writeStream with UTF-8 and append=false.
+  - [x] Confirm native normal-path FileOutputStream(file, append) truncates for append=false.
+  - [x] Trace native writeChunk and closeStream operations.
+  - [x] Record stream UUID registry and remove-before-close ordering.
+- [x] Trace JS per-source string buffers, CSV row/header construction and strict one-second flush threshold.
+- [x] Recover the 50 MiB per-source pending-buffer cap and permanent per-source drop flag.
+- [x] Trace Metadata.csv write/rewrite via writeFile default append=false and native r37 close path.
+- [x] Trace createFile semantics for per-segment sidecars, including EEXIST on existing path.
+- [x] Trace the checkpoint/segment writer close-and-reopen ordering from the lifecycle report.
+- [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
+- [ ] Trace checkpoint concurrency with event arrival and stop; determine whether any event can target a closed/stale handle.
+- [ ] Trace Promise.all partial failure and already-started close/reopen operations.
+- [ ] Determine disk-full behaviour and JS buffer recovery/retention after write failure.
+- [ ] Determine exactly how incomplete trailing CSV rows are treated after process death.
+- [ ] Establish whether a successful close preserves file contents across sudden power loss; the traced stream path has no explicit FileDescriptor.sync/FileChannel.force call.
+- [ ] Determine whether missing segment files/media are detected during recovery or only catalogue entries are reconstructed.
 - [ ] Recover recording delete semantics for CSV, metadata, camera/audio media and catalogue entries.
-- [ ] Reconcile Metadata.csv time fields, timezone, schema version and exact delimiter rules.
+- [ ] Reconcile exact Metadata.csv output bytes, timestamp formatting and locale/timezone effects with fixtures.
 
-**Exit criterion:** file lifecycle, failure semantics and recoverability are described as explicit state transitions; unsupported durability claims are labelled unresolved.
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
+
+**Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
 ## Priority 1 — export completeness
 
