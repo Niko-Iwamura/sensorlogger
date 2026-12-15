@@ -237,7 +237,63 @@ HBC video flow around 1448463–1448540:
 
 The app thus stores photos/videos as media files under a Camera subdirectory, not as ordinary CSV rows. The microphone media path is similarly separate from the Microphone.csv dBFS event stream.
 
-## 6. 1.71 versus 1.72
+## 6. Brightness, Activity and Android Headphone boundary
+
+### Brightness source
+
+HBC getBrightnessUpdates (pseudo-source 1459340–1459495) awaits Expo Brightness.getBrightnessAsync() and yields a source value under the brightness key. The regular getUpdates poller selects this getter when the enabled source name is Brightness; the default UI/sample interval recorded elsewhere is 1,000 ms.
+
+This is the display backlight brightness value, not the physical illuminance reading from Android TYPE_LIGHT (which is a separate SensorManager source and yields lux). The exact Expo Brightness Android implementation class and any API-level fallback/normalization have not yet been recovered in the current adapter artifact. Therefore the source-level contract is known, but its platform read path remains open.
+
+### Activity source
+
+HBC recording setup at 1441732–1441741 searches enabledSensors for the exact descriptor name Activity. When present, it installs recordActivityData (1441748 onward) as a listener on MotionActivityTracker.
+
+HBC wrapper implementation at 1461445–1461540:
+
+1. Calls addMotionStateChangeListener(eventCallback).
+2. The callback reads event.state and maps event.confidence through the confidence-name array [low, medium, high, unknown].
+3. Calls startTracking() through a resolved Promise; errors from the start call are swallowed by a catch handler.
+4. The returned cleanup removes the event subscription, then calls stopTracking() in a finally chain; errors from stop are also swallowed.
+
+The recording callback at 1441748–1441776 creates:
+
+    {
+      name: "activity",
+      time: Date.now() * 1_000_000,
+      values: { activity: event.activity }
+    }
+
+The handler passes both activity and confidence to this callback, but the recorder row copies only activity. Thus the confidence value is deliberately or accidentally discarded before CSV persistence. The event timestamp is wall-clock epoch-like nanoseconds, not a SensorEvent monotonic timestamp plus offset.
+
+Expo Location motion record enums are present in the 1.72 APK:
+
+| Record type | String values |
+|---|---|
+| MotionActivityType | automotive, cycling, running, walking, stationary, unknown |
+| MotionActivityConfidence | low=0, medium=1, high=2 |
+
+The Android MotionActivityTracker native implementation itself is not yet isolated in the current selected Smali set. A class named MotionEventStore is present under expo/modules/motionactivitytracker; its static methods implement a bounded JSON-lines spool, but the current extraction contains no caller reference proving that this store is part of the recorder's event delivery path. See the limits below; do not treat it as a proven Activity recording side effect.
+
+### Android Headphone source boundary
+
+The Android platform bridge's hasHeadphonePermission() returns the literal false in Hermes pseudo-source around 531135–531139. The permission-status path consequently marks Headphone denied on Android. There is no Android headphone sensor acquisition path in the inspected bridge. The app's microphone capture and microphone dBFS stream are separate features; do not reinterpret them as headphone capture.
+
+## 7. MotionEventStore: bounded native spool present in APK, caller unresolved
+
+The APK contains expo/modules/motionactivitytracker/MotionEventStore.smali, methods append(Context,Map), readAllAndClear(Context), nextWritable(File), enforceCaps(File). Static implementation:
+
+- Storage root: Context.getFilesDir()/motion_store.
+- Segment files: seg_<currentTimeMillis>.log.
+- Segment maximum: 0x80000 bytes (512 KiB); when the newest segment is already at/above this limit, nextWritable creates a new segment.
+- append serializes the supplied Map to one JSON object per line, opens FileOutputStream(file,true), writes UTF-8 bytes and closes it.
+- After append, enforceCaps sorts the segment files and deletes oldest files until aggregate size is at most 0x100000 bytes (1 MiB).
+- readAllAndClear sorts files, reads lines in order, parses up to 1,000 events into maps, then removes/clears the store (the file-deletion tail must be checked in the complete method body before claiming precise deletion failure semantics).
+- Reconstructed event schema from lines 1311 onward: timestamp from ts, activityType from type, confidence from conf, transitionType hardcoded to UNKNOWN.
+
+**Critical provenance limit:** the extracted tree contains only MotionEventStore and enum/record classes under the motionactivitytracker/location-records packages; there is no reference to MotionEventStore.append/readAllAndClear outside the class itself in the retained Smali copy. It may belong to another part of the Expo motion plugin or be an unused/backing helper. Until the caller and event delivery path are found, do not claim that Sensor Logger's Activity recorder consumes this spool. Its existence and bounded file semantics are documented as APK contents, not recorder behaviour.
+
+## 8. 1.71 versus 1.72
 
 After stripping the generated .source mapping identifier, these retained native adapter classes are text-identical:
 
@@ -255,7 +311,7 @@ The custom ReactNativeBackgroundSensorsModule.smali has only two normalized diff
 
 The inspected audio, battery, network-interface and recording method bodies are otherwise unchanged. This is a comparison of the listed classes, not a claim that every class/resource in the APKs is identical.
 
-## 7. Kotlin parity requirements
+## 9. Kotlin parity requirements
 
 - Keep battery state and battery hardware telemetry as separate inputs and preserve units, sentinel values and health strings.
 - Model Network polling and interface inventory as separate outputs; retain the app's normalized fields and nullability.
@@ -267,7 +323,7 @@ The inspected audio, battery, network-interface and recording method bodies are 
 - Preserve the video timestamp source preference (first-frame time when supplied) and recording-offset conversion.
 - Do not copy uncertain decompiler branches as definite behaviour; make their runtime fixtures explicit.
 
-## 8. Runtime fixtures and unresolved behaviour
+## 10. Runtime fixtures and unresolved behaviour
 
 Static source is insufficient to settle:
 
@@ -281,7 +337,7 @@ Static source is insufficient to settle:
 
 Record original APK version/hash, device model, Android build, permissions, configured quality, sensor set, operations, final media inventory and hashes for each fixture.
 
-## 9. Explicit limits
+## 11. Explicit limits
 
 - NetInfo's concrete lp5/vb1 provider implementation was not included in the targeted retained files.
 - Audio stopAudio move/unlink closure flags are not fully reconstructed from Hermes pseudo-source.
