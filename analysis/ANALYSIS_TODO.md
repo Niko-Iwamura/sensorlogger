@@ -56,7 +56,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Resolve microphone stopAudio file disposition: quality !== disable moves to Microphone.<extension>; quality=disable with discardAudio=false unlinks; discardAudio is hardcoded false; keepSessionActive is a separate Audio session option.
 - [x] Confirm Camera's remote sendPhotos branch reads base64 for HTTP Push/MQTT/Stream; these publishing features are excluded from the rebuild.
 - [x] Recover Camera settings fallbacks and CameraView props: Rear, Low, Images, 30 FPS, depth=false, flash=Off; format-based FPS clamp, photo/video/snapshot mode, microphone-permission audio gate and depth support gate.
-- [ ] Resolve the exact quality-to-jpegQuality lookup and default lens-order list, or capture them in an original-app fixture.
+- [x] Recover exact Camera quality/resolution/lens defaults from HBC: Lowest/Low/Medium/High JPEG quality 20/40/80/90, preferred resolutions 640×480 / 1280×720 / 1920×1080 / max, lens order wide-angle → ultra-wide-angle → telephoto; confirmed identical in 1.71/1.72.
 - [ ] Runtime-confirm that the local Camera temp-file unlink Boolean is exactly the Skip Writing setting (UI semantics and branch behaviour strongly indicate this); local-only rebuild should persist photos under Camera/ by default.
 - [x] Extract and trace the native ExpoBrightness module, including effective window/system brightness fallback, Settings.System normalization, WRITE_SETTINGS handling and the JS polling path.
 - [x] Trace Light as Android TYPE_LIGHT / lux through the native sensor mapping and SensorEventListener.
