@@ -139,7 +139,7 @@ jobs:
             for dex in "$dexdir"/classes*.dex; do
               [ -f "$dex" ] || continue
               echo "-- $dex --" >> output/analysis/dex-storage-string-inventory.txt
-              strings -a "$dex" | grep -Ei 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|op-sqlite|Database' | sort -u >> output/analysis/dex-storage-string-inventory.txt || true
+              strings -a "$dex" | grep -Ei 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|op-sqlite|Database' | sort -u >> output/analysis/dex-storage-string-inventory.txt || true
             done
           done
           curl -fL https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o "$RUNNER_TEMP/jadx.zip"
@@ -148,7 +148,7 @@ jobs:
             if [ "$version" = "1.71" ]; then apk="output/reference171/payload/com.kelvin.sensorapp.apk"; else apk="output/payload/base.apk"; fi
             src="$RUNNER_TEMP/jadx-out-$version"
             "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$src" "$apk" > "output/analysis/jadx-$version.log" 2>&1
-            grep -R -n -C 16 -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
+            grep -R -n -C 16 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
             grep -R -l -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
             if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
             while IFS= read -r f; do
