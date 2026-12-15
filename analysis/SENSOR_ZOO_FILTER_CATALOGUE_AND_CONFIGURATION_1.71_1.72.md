@@ -1,0 +1,376 @@
+# Sensor Zoo filter catalogue, requirements and configuration — 1.71 / 1.72
+
+**Status:** built-in category catalogue, filter parameter contracts, requirement enforcement, event mapping and route processing statically traced. Runtime comparison of numerical outputs remains open.  
+**Scope:** local event processing and settings UI; cloud/MQTT publication is excluded.  
+**Primary evidence:** reconstructed Hermes pseudo-source from the original 1.71 and 1.72 bundles. Pseudo-source line numbers are not original JavaScript line numbers.
+
+## 1. Summary
+
+Sensor Zoo is an active event transformation pipeline, not merely a preview or visualization feature. A selected category filter consumes one or more sensor events and can replace a normal sensor's values or append derived columns to an existing event. Its output therefore affects recording CSV content and, in some cases, which original OS sensor sources are requested.
+
+The standard Sensor Zoo screen exposes four categories:
+
+1. Orientation (AHRS)
+2. Step Counter
+3. Compass
+4. Location
+
+Each category has a system/default mode and optional local filter algorithms. Filter modes and parameters are held in settings state and instantiated when recording event handling is prepared.
+
+A separate feature-flagged Fused Compass experiment exists in the bundle behind the lab/feature-flag path. It is not part of the standard four-category Sensor Zoo list and should not be treated as an ordinary available filter without validating the relevant build flags.
+
+## 2. Event processing order and result mapping
+
+The 1.72 gotData handler (HBC pseudo-source around 1437607–1438650) constructs the configured processor chain and applies incoming events in this order:
+
+1. built-in transformData (Compass magnetic-bearing derivation);
+2. cloakData (location coordinate redaction/rounding);
+3. standardiseData helper (identity in the JS implementation);
+4. each configured Sensor Zoo processor's onData(event);
+5. declared output resultMapping and optional transformResult;
+6. replacement/appended values are attached to the event/result handoff;
+7. the recorder callback receives the transformed event.
+
+The order matters: a Sensor Zoo processor sees the event after the built-in compass transform and after coordinate cloaking. Coordinate cloaking therefore affects data that a configured Location processor can consume.
+
+### Output declaration semantics
+
+Each category declares one or more output descriptors:
+
+- Replacement output has replaces, title, detail, resultMapping and optional transformResult. The handler builds a mapped result object; applies transformResult when present; and stores it in the replacement-result map under replaces.toLowerCase().
+- Append output has appends, title, detail and resultMapping. It is applied only when the incoming event's name matches appends case-insensitively; mapped values are written into the existing event.values object.
+
+A category processor's onData may return no output for an event that is not its driver/input event. The chain is event-driven; it does not necessarily emit a derived row for every event source.
+
+## 3. Category and filter catalogue
+
+### 3.1 Orientation (AHRS) — zooOrientation
+
+Category description: uses accelerometer, gyroscope and magnetometer information to estimate attitude/heading; controls Gravity, Orientation and user Acceleration.
+
+Declared outputs:
+
+| Output mode | Replaces | Values mapped from filter result |
+|---|---|---|
+| Estimated Gravity | Gravity | x←gravityX, y←gravityY, z←gravityZ |
+| Orientation | Orientation | qw, qx, qy, qz, roll, pitch, yaw |
+| User Acceleration | Accelerometer | x←userAccelX, y←userAccelY, z←userAccelZ |
+
+The Orientation output transform is significant. The output mapping is followed by a transformResult that applies:
+- output roll = filter result pitch;
+- output pitch = negative filter result roll;
+- output yaw = negative filter result yaw;
+- quaternion qw/qx/qy/qz are passed through unchanged.
+
+System Default uses the device's built-in OS sensor-fusion values.
+
+Custom filters:
+
+| Filter | Required inputs | Optional inputs | Driver | Parameter defaults |
+|---|---|---|---|---|
+| Complementary Filter | AccelerometerUncalibrated, Gyroscope | none | Gyroscope | alpha=0.997 |
+| Madgwick Filter | AccelerometerUncalibrated, Gyroscope | Magnetometer | Gyroscope | beta=0.05, betaMag=0.3 |
+| Mahony Filter | AccelerometerUncalibrated, Gyroscope | Magnetometer | Gyroscope | kP=0.7, kI=0.01 |
+| Extended Kalman Filter | AccelerometerUncalibrated, Gyroscope | Magnetometer | Gyroscope | processNoise=0.01, accelNoise=0.3, magNoise=1 |
+| VQF | AccelerometerUncalibrated, Gyroscope | Magnetometer | Gyroscope | tauAcc=3 s, tauMag=9 s |
+
+Detailed parameter contracts:
+
+| Filter / parameter | Min | Max | Step | Default |
+|---|---:|---:|---:|---:|
+| Complementary alpha | 0.8 | 0.999 | 0.001 | 0.997 |
+| Madgwick beta | 0.001 | 0.2 | 0.001 | 0.05 |
+| Madgwick betaMag | 0 | 5 | 0.1 | 0.3 |
+| Mahony kP | 0 | 5 | 0.1 | 0.7 |
+| Mahony kI | 0 | 0.1 | 0.005 | 0.01 |
+| EKF processNoise | 0.001 | 1 | 0.001 | 0.01 |
+| EKF accelNoise | 0.01 | 10 | 0.01 | 0.3 |
+| EKF magNoise | 0.1 | 50 | 0.1 | 1 |
+| VQF tauAcc | 0.5 | 10 | 0.5 | 3 |
+| VQF tauMag | 1 | 30 | 1 | 9 |
+
+Input roles and units:
+- AccelerometerUncalibrated is described as total/raw acceleration including gravity.
+- Gyroscope is device angular velocity in radians per second.
+- Magnetometer is magnetic field strength in microteslas.
+- AccelerometerUncalibrated has a declared fallback to Accelerometer.
+
+Enabler behaviour:
+- Complementary: enables Accelerometer and Gyroscope; sets Accelerometer, Gravity, Gyroscope and Orientation speeds to 10 ms; enables standardisation and requests uncalibrated recording.
+- Madgwick, Mahony, EKF and VQF: enable Accelerometer, Gyroscope and Magnetometer; set Accelerometer, Gravity, Gyroscope, Orientation and Magnetometer speeds to 10 ms; enable standardisation and request uncalibrated recording.
+
+Complementary has a declared warning: it does not use magnetometer data, so yaw is relative to zero at initialization and may differ from the system's absolute yaw; roll and pitch are unaffected.
+
+Processor implementation pattern:
+- retain the latest accelerometer, magnetometer and previous gyro timestamp;
+- use AccelerometerUncalibrated as the accelerometer source, with Accelerometer fallback when the uncalibrated vector is not yet available;
+- update the filter on Gyroscope events (Gyroscope is the driver);
+- derive dt from event.time differences in nanoseconds, converted to seconds; the first/default dt is 0.01 s;
+- reject non-positive dt and dt greater than or equal to 1 second;
+- initialize the filter on the first valid gyro-driven update, then call the selected filter's update with acceleration, gyroscope, optional magnetometer and dt.
+
+### 3.2 Step Counter — zooStepCounter
+
+Category description: detects steps from accelerometer data. Its single output replaces Pedometer and maps the filter result's steps field to the Pedometer steps value.
+
+System mode: System Pedometer, using the device's built-in step counter.
+
+Custom filters:
+
+| Filter | Required input | Driver | Fallback | Parameters |
+|---|---|---|---|---|
+| Adaptive Threshold | AccelerometerUncalibrated | AccelerometerUncalibrated | AccelerometerUncalibrated→Accelerometer | windowSize=2 s, cooldown=0.35 s, minAmplitude=2 |
+| Windowed Peak Detection | AccelerometerUncalibrated | AccelerometerUncalibrated | AccelerometerUncalibrated→Accelerometer | windowSize=0.6 s, cooldown=0.3 s, minProminence=1.5 m/s² |
+
+Parameter ranges:
+
+| Filter / parameter | Min | Max | Step | Default |
+|---|---:|---:|---:|---:|
+| Adaptive windowSize | 1 s | 5 s | 0.5 s | 2 s |
+| Adaptive cooldown | 0.15 s | 1 s | 0.05 s | 0.35 s |
+| Adaptive minAmplitude | 0.2 | 3 | 0.1 | 2 |
+| Windowed windowSize | 0.2 s | 2 s | 0.1 s | 0.6 s |
+| Windowed cooldown | 0.15 s | 1 s | 0.05 s | 0.3 s |
+| Windowed minProminence | 0.5 m/s² | 5 m/s² | 0.1 m/s² | 1.5 m/s² |
+
+The Adaptive Threshold description says it tracks running min/max over a sliding window and sets the threshold at their midpoint, adapting to different phone placements. Windowed Peak Detection detects peaks in smoothed acceleration magnitude inside a sliding window and is described as more tolerant of changing gait.
+
+Both custom filters require Pedometer enabled, Accelerometer enabled and Accelerometer at 100 Hz (10 ms). Their enabler turns on Pedometer and Accelerometer and sets Accelerometer speed to 10 ms. The processor is driven by accelerometer events, initializes the selected step filter on its first accepted input, then calculates dt from event timestamps (default 0.01 s) and ignores invalid dt (not greater than 0 or at least 1 s).
+
+### 3.3 Compass — zooCompass
+
+The category emits a Bearing output that replaces Compass, mapping magneticBearing to magneticBearing.
+
+System mode: Basic Bearing, described as calculating heading from the raw magnetometer XY plane and assuming the device is flat.
+
+Custom filter: Tilt-Compensated Compass.
+
+- Required input: Magnetometer.
+- Optional input: Gravity.
+- Driver: Magnetometer.
+- Parameter: smoothing (EMA alpha), min 0.01, max 1, step 0.01, default 0.15.
+- Requirements: standardisation on, Compass on, Magnetometer on and Gravity on.
+- Enabler: enables Compass, Magnetometer and Gravity; turns on standardisation.
+
+The processor retains the most recent Gravity vector and initializes/updates the tilt-compensated filter from Magnetometer events. dt is derived from nanosecond event-time differences; first/default dt is 0.01 s; invalid dt (not positive or at least 1 s) is ignored. The filter output is mapped to magneticBearing.
+
+### 3.4 Location — zooLocation
+
+System Default stores Location as reported by the device.
+
+Custom filter: Linear Referencing.
+
+- Required input / driver: Location.
+- Output is appended to the existing Location event, not a replacement stream.
+- Output columns: distance (along-route metres), marker (route label/value), offset (perpendicular/cross-track metres).
+- Route parameter: default null; stored in the category setting's Route state key.
+- Maximum Offset: 5–500 m, step 5 m, default 50 m.
+- Maximum Speed: 1–150 m/s, step 1 m/s, default 90 m/s.
+- Requirements: Location enabled and precise coordinates.
+- Enabler: enables Location and sets coordinate cloaking to Precise.
+
+The output description says marker is interpolated between adjacent labels when all route labels are numeric; if any label is a name, the nearest label is used.
+
+Route persistence format:
+- route object contains p (encoded polyline geometry) and v (nullable per-point values/labels);
+- polyline geometry encodes latitude/longitude deltas at a 1e6 scale;
+- route-to-GeoJSON creates a FeatureCollection containing a LineString with [longitude, latitude] coordinate pairs and point values in feature properties;
+- encoded points with absent labels decode with value=null.
+
+Route validation:
+- route must be an object with an encoded string p;
+- v, when present, must be an array;
+- decoded route must have at least two points;
+- when v exists, its length must equal the point count;
+- latitude must be within -90..90 and longitude within -180..180;
+- every point cannot be at the same coordinate;
+- unusable coordinates and unreadable/incomplete geometry produce explicit validation errors;
+- there is a MAX_POINTS cap, but its numeric constant was not recovered from the inspected source window. Do not invent its value.
+
+Route editor behaviour:
+- addPoint refuses to exceed MAX_POINTS;
+- replacing an existing route uses an “Import This Route?” confirmation; new routes offer “Use”, existing routes offer destructive “Replace”;
+- saved route values are encoded into zooLocation.Route only when the category is not in System mode;
+- invalid saved routes produce an editor call-to-action rather than being silently accepted.
+
+RoutePositionFilter mechanics (HBC pseudo-source around 669518–669849):
+- precomputes per-segment lengths and cumulative route distance;
+- projects each valid finite latitude/longitude fix onto nearby route segments;
+- uses equirectangular local metre-per-degree approximations for latitude/longitude;
+- constrains the search around the previous along-route distance using maxSpeed × max(dt, 1 second) + maxOffset;
+- selects the lowest cross-track projection in that constrained range;
+- if no projection exists or cross-track offset exceeds maxOffset, returns null distance/marker/offset;
+- if labels are all numeric, interpolates the label by distance along the route; otherwise returns the nearest label;
+- successful output is {distance, marker, offset}.
+
+The Location processor derives dt from event timestamps in nanoseconds and clamps it to 0..3600 seconds before passing it to RoutePositionFilter. The route label is sanitized by replacing commas, carriage returns and line feeds with spaces before it is added to the Location values.
+
+## 4. Requirement checker and automatic enabling
+
+The shared requirements catalogue contains these requirements:
+
+| Requirement key | Check |
+|---|---|
+| standardise | getStandardise(settings) is true |
+| uncalibrated | recordsUncalibrated(settings) is true |
+| sensorOn(name) | getSensorEnabled(settings, name) is true |
+| inertialSpeed | Accelerometer getSensorSpeed is exactly 10 ms |
+| accelSpeed | Accelerometer getSensorSpeed is exactly 10 ms |
+| preciseCoordinates | coordinate-cloaking mode is exactly Precise |
+
+The speed checks' labels say “Inertial Sensor Sampling Rate at 100 Hz” and “Accelerometer Sampling Rate at 100 Hz”, but both currently test only the Accelerometer speed accessor against 10 ms. Do not infer separate Gyroscope/Magnetometer rate checks from those labels.
+
+makeEnabler applies declared requirement changes to the proposed settings:
+- enable list: sets each listed sensorState[name].enabled=true;
+- speed list: sets each listed sensorState[name].speed=10 (milliseconds);
+- standardise=true: sets the top-level standardise setting;
+- preciseCoordinates=true: sets coordinatesCloaking=Precise;
+- liftUncalibrated=true: sets uncalibrated=Both only when recordsUncalibrated currently evaluates false; an already-enabled uncalibrated setting is preserved.
+
+confirmEnableFusionRequirements calculates unmet requirements for the selected filter. If none are missing, it continues without a dialog. Otherwise it shows “Enable Requirements”, lists current values and says the settings will be changed automatically; buttons are Cancel and Enable. Enable invokes the filter's enabler and then continues with the mode selection.
+
+checkFusionRequirements protects already-active filters when the user changes some other setting. It merges the proposed settings into the active settings (including sensorState entries), reevaluates active filter requirements and, when filters would become invalid, shows a “Sensor Zoo” warning:
+- Nevermind cancels the proposed setting change;
+- Continue resets each affected category's mode to {mode: system}, then applies the proposed setting change.
+
+This is why changing a sensor rate or coordinate-cloaking setting can result in a Sensor Zoo category falling back to System mode. The checker does not silently leave a custom filter active while its declared requirements are unmet.
+
+## 5. Filter parameter configuration UI
+
+The SensorZooSectionsScreen lists the four standard categories and routes to the category settings screen. That settings screen:
+- offers System Default first, then the category's declared filters;
+- displays the filter's description and requirement status;
+- shows filter-specific parameters through ParamSlider controls;
+- displays the FilterFlowDiagram / input-source requirements;
+- supports the Route parameter through the route editor/RouteSetting rather than a numeric slider;
+- hides filters behind the applicable feature-availability gates.
+
+When a user selects another mode, the app constructs a fresh category state object with mode=<selected filter key> and assigns every parameter's stateKey to that filter's declared defaultValue.
+
+Before switching, it compares current parameter values with the defaults for the target mode. If changing modes would discard customized parameter values, it prompts:
+- title: “Discard Changes?”
+- message: “Switching resets <filter> to its defaults. Nothing else keeps a copy of what you changed.”
+- buttons: Cancel and Discard.
+
+Discard applies the new mode and default parameter values. There is no separate hidden copy of the discarded slider values in this flow.
+
+## 6. System output backup
+
+zooSystemBackup defaults to false. Its UI help explains: custom filters replace default system values; enabling backup also saves original system output alongside fusion data. Backups are saved locally and are not streamed via HTTP/MQTT.
+
+During recording setup, when zooSystemBackup is enabled, the app walks replacement outputs for active fusion categories. For each replacement, it finds the original enabled sensor descriptor with the corresponding source name and adds an additional descriptor:
+- name = System + replaces
+- sampleFrequencyMs = the matched original descriptor's sampleFrequencyMs.
+
+For example, replacing Orientation can add a SystemOrientation stream. The implementation is conditional on a matching original descriptor being present. It is not a blanket promise that every replacement has a backup on every device.
+
+## 7. Pseudocode: configure and run the processor chain
+
+    configureSensorZoo(settings, enabledSensorDescriptors):
+        categories = []
+
+        for category in FUSION_CATEGORIES:
+            mode = settings[category.key].mode or "system"
+            filter = category.filters[mode]
+
+            if mode == "system":
+                categories.append(systemCategoryProcessor(category))
+                continue
+
+            params = {}
+            for descriptor in filter.params:
+                params[descriptor.key] =
+                    settings[category.key][descriptor.stateKey]
+                    ?? descriptor.defaultValue
+
+            processor = filter.createFilter(params)
+            categories.append({
+                category: category,
+                processor: processor,
+            })
+
+        if settings.zooSystemBackup:
+            for replacement in activeCategory.outputs where output.replaces:
+                original = findEnabledDescriptor(replacement.replaces)
+                if original != null:
+                    enabledSensorDescriptors.append({
+                        name: "System" + replacement.replaces,
+                        sampleFrequencyMs: original.sampleFrequencyMs,
+                    })
+
+        return categories
+
+    processEvent(event):
+        event = transformData(event)
+        event = cloakData(event)
+        event = standardiseData(event)
+
+        for active in categories:
+            result = active.processor.onData(event)
+            if result is null:
+                continue
+
+            for output in active.category.outputs:
+                if output.appends matches event.name:
+                    event.values += map(result, output.resultMapping)
+
+                else if output.replaces:
+                    mapped = map(result, output.resultMapping)
+                    if output.transformResult:
+                        mapped = output.transformResult(mapped)
+                    replacementResults[lowercase(output.replaces)] = mapped
+
+        recorder.onData(event, replacementResults)
+
+This pseudocode abstracts the reconstructed HBC control flow and is not rebuild code.
+
+## 8. 1.71 versus 1.72
+
+The built-in category definitions, system defaults, filter labels, parameter names/ranges/defaults, input roles, driver sensors, fallback mappings, requirement declarations and enabler declarations match in the inspected 1.71 and 1.72 Hermes pseudo-source.
+
+Matched category/filter anchors:
+
+| Definition | 1.71 | 1.72 |
+|---|---:|---:|
+| Orientation (AHRS) | 670434 | 671032 |
+| Adaptive Threshold | 671011 | 671609 |
+| Windowed Peak Detection | 671060 | 671658 |
+| Tilt-Compensated Compass | 671233 | 671831 |
+| Linear Referencing | 671393 | 671991 |
+| getFusionRequirementsStatus | 571956 | 572200 |
+| confirmEnableFusionRequirements | 572465 | 572709 |
+| Discard Changes? parameter reset flow | 1168391 / 1180982 | 1170300 / 1182893 |
+
+The offsets move because the bundles differ in length and earlier code layout. The inspected declarations and values are semantically identical. This comparison does not substitute for runtime comparison of the numerical output from each algorithm.
+
+## 9. Runtime fixtures still required
+
+- Compare System Orientation/Gravity/Accelerometer outputs with every custom AHRS mode on supported devices.
+- Verify quaternion and Euler mapping, axis/sign transforms, gravity replacement and user acceleration output.
+- Test missing/unavailable AccelerometerUncalibrated and fallback to Accelerometer.
+- Test gap, backwards timestamp, zero dt and >=1 second dt handling for all custom processors.
+- Compare step counts, double-count rejection, phone placement, cadence changes and reset behaviour for System, Adaptive and Windowed modes.
+- Test Compass flat versus tilted, missing Gravity, magnetic disturbances and smoothing response.
+- Test routes with numeric labels, named labels, mixed labels, duplicate points, invalid coordinates, too many points and MAX_POINTS boundary.
+- Test route projections at the start/end, sharp corners, off-route fixes, repeated/backwards timestamps, long gaps, high speeds and GPS jumps.
+- Verify requirement prompts and automatic enabling for every filter; verify Cancel/Enable and Nevermind/Continue paths.
+- Change a sensor speed/permission/coordinate-cloaking setting while a custom filter is active and verify the category's fallback to System mode.
+- Test Discard Changes? with customized parameters and verify fresh defaults are persisted.
+- Test zooSystemBackup on/off and confirm generated System<source> CSVs and their matching sample periods.
+- Compare all fixtures between 1.71 and 1.72; static declaration equality alone does not prove runtime output equality.
+
+## 10. Evidence anchors
+
+All line numbers below are reconstructed Hermes pseudo-source lines in the relevant original APK bundle:
+
+- Category/filter declarations and all parameter maps:
+  - 1.71 Orientation 670434 onward; Step Counter 671011 onward; Compass 671233 onward; Location 671393 onward.
+  - 1.72 Orientation 671032 onward; Step Counter 671609 onward; Compass 671831 onward; Location 671991 onward.
+- makeEnabler and requirement declarations: 670681–671031 (1.72).
+- requirement status/check/enable/confirmation helpers: 572200–572717 (1.72).
+- settings mode selection, defaults and Discard Changes? prompt: 1182528–1182895 (1.72).
+- route geometry encoder/decoder and validation: 670363 onward (1.72).
+- RoutePositionFilter projection: 669518–669849 (1.72).
+- SensorZooSectionsScreen: 1534932 onward (1.72).
+- event-time processor construction and output mapping: gotData 1437863–1438650 (1.72).
+- local System<replaces> descriptor creation when zooSystemBackup is enabled: recording start setup 1442778–1442916 (1.72).
