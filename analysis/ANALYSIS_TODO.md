@@ -81,17 +81,18 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
 - [x] Trace checkpoint and stop writer-map ordering against onNewData; confirmed that events arriving while a source writer entry is undefined are dropped rather than buffered (see the writer persistence report).
 - [ ] Runtime-test the confirmed close/reopen event-drop window and quantify its occurrence on supported Android devices.
-- [ ] Trace Promise.all partial failure and already-started close/reopen operations.
-- [ ] Determine disk-full behaviour and JS buffer recovery/retention after write failure.
-- [ ] Determine exactly how incomplete trailing CSV rows are treated after process death.
-- [ ] Establish whether a successful close preserves file contents across sudden power loss; the traced stream path has no explicit FileDescriptor.sync/FileChannel.force call.
-- [ ] Determine whether missing segment files/media are detected during recovery or only catalogue entries are reconstructed.
+- [x] Trace Promise.all partial failure and already-started close/reopen operations for checkpoint and stop; no rollback exists, and downstream microphone/metadata cleanup is skipped when the aggregate rejects.
+- [x] Trace static disk-full/write-failure propagation and JS buffer retention: the pending buffer is cleared before write; native write errors reject the flush; no buffer restoration is visible.
+- [x] Establish static crash-loss boundary: pending JS buffer content is volatile and lost on process death; a partially completed native write remains filesystem-dependent.
+- [x] Trace static recovery scope: orphan directories are catalogue-reconstructed based on CSV-child evidence; audio has a metadata-directed best-effort move; no general camera/media integrity scan or CSV row repair is shown.
+- [x] Confirm no explicit FileDescriptor.sync/FileChannel.force call in the traced stream path.
+- [ ] Runtime-test disk-full, partial OutputStream.write, OutputStream.close failure, process kill during a write, and sudden power loss to determine exact persisted bytes and tail-row shape.
 - [x] Trace the Records delete confirmation, backup warning, catalogue reducer and asynchronous cleanup helper; identify that filesystem cleanup is not awaited before catalogue removal.
 - [x] Trace interrupted audio recovery from recordingData.audioPaths through recoverAudio to fs.mv, including its logged failure path.
 - [ ] Resolve native fs.unlink recursive-directory semantics and verify exactly which recording/media/export paths are removed on deletion.
 - [ ] Reconcile exact Metadata.csv output bytes, timestamp formatting and locale/timezone effects with fixtures.
 
-**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion and audio-recovery addendum), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
 
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
