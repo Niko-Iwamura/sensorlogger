@@ -50,7 +50,7 @@ The version-3 row is assembled in this order:
 11. Standardisation setting.
 12. Android `Platform.Version`.
 
-The same writer is used when metadata is rewritten. The row is interpolated as a plain comma-delimited line, not RFC4180-quoted; the device name is normalized before interpolation. The file write has no final newline.
+The same writer is used when metadata is rewritten. rewriteMetadata reuses deviceId, enabledSensors and standardisation from the initial write, while recomputing the start Date epoch value, timezone from Intl.DateTimeFormat().resolvedOptions().timeZone, and the current model/app/platform fields. The row is interpolated as a plain comma-delimited line, not RFC4180-quoted; the device name is normalized before interpolation. The file write has no final newline. Both writeMetadata and rewriteMetadata call fs.writeFile without awaiting or returning its Promise; the helper returns undefined after scheduling the write, so write failures are not propagated through the helper's return value.
 
 Evidence: `writeMetadata` / `rewriteMetadata` at `931755–931839` and `931842–931920`; the UTC folder timestamp builder at `930849–930895`; metadata object reconstruction at `1070423–1070470`.
 
