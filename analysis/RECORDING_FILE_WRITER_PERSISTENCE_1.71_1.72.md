@@ -173,6 +173,77 @@ Smali anchors:
 
 Therefore Metadata.csv is rewritten/truncated rather than appended. The companion rewriteMetadata function reuses the saved metadata inputs and regenerates the same path.
 
+## 4A. Metadata.csv v3 exact field composition and recording-time naming
+
+The Hermes recorder code reconstructs the exact header and row field order. The corresponding 1.71 and 1.72 pseudo-source locations are:
+
+| Operation | 1.71 pseudo-source | 1.72 pseudo-source |
+|---|---:|---:|
+| getRecordingMeta | 930434 onward | 931235 onward |
+| onNewData | 930496 onward | 931297 onward |
+| makeCurFileDir | 930724 onward | 931525 onward |
+| writeMetadata | 931755 onward | 932556 onward |
+| rewriteMetadata | 931842 onward | 932643 onward |
+
+### Recording directory name
+
+makeCurFileDir(date) builds the directory component from UTC date fields, not locale-formatted local time:
+
+    YYYY-MM-DD_HH-MM-SS
+
+It uses getUTCFullYear(), getUTCMonth()+1, getUTCDate(), getUTCHours(), getUTCMinutes() and getUTCSeconds(), padding every component to two digits except the four-digit year. It then creates the directory under the configured recordings root. Milliseconds are not included in the directory name.
+
+The live recorder state exposes this value as curFileDir. getRecordingMeta returns:
+- path = curFileDir;
+- duration = Date.now() - start.getTime();
+- date = start.toISOString().
+
+Thus the directory component is a UTC second-resolution name, while the metadata epoch field below is a millisecond value. Two recording starts that map to the same second can collide at the directory-creation step; the mkdir failure path logs a warning containing the directory, start ISO time and error. The code does not add a random suffix in the shown formatter.
+
+### Exact Metadata.csv header and row
+
+The header is exactly:
+
+```csv
+version,device name,recording epoch time,recording time,recording timezone,platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version
+```
+
+The single metadata row starts with schema version 3 and then supplies these values in this exact order:
+
+| Column | Value source / transformation |
+|---|---|
+| version | literal `3` |
+| device name | `modelName`, with every comma replaced by hyphen |
+| recording epoch time | recording-start Date.getTime(), integer milliseconds since Unix epoch |
+| recording time | `curFileDir`, the UTC `YYYY-MM-DD_HH-MM-SS` directory component |
+| recording timezone | `Intl.DateTimeFormat().resolvedOptions().timeZone` at metadata write/rewrite time |
+| platform | literal `android` |
+| appVersion | Expo/native `nativeApplicationVersion` |
+| device id | `writeMetadata` first argument, cached for rewrite |
+| sensors | enabled sensor names in descriptor order, joined with `|` |
+| sampleRateMs | corresponding `sampleFrequencyMs` values in descriptor order, joined with `|` |
+| standardisation | `writeMetadata` third argument, cached for rewrite |
+| platform version | `Platform.Version` |
+
+The data row is concatenated with literal commas and no CSV quoting/escaping routine. Only the device model has an explicit comma replacement. The source names and sample-frequency arrays preserve their input order; the two arrays are independently joined with `|`.
+
+### Rewrite semantics
+
+rewriteMetadata reuses the originally supplied device ID, enabled-sensor descriptor array and standardisation value, but reconstructs the row and calls fs.writeFile on the same Metadata.csv path. It recomputes:
+- recording-start epoch milliseconds from the retained start Date (the start itself is not replaced);
+- the timezone from the current Intl runtime settings;
+- device model, native application version and Platform.Version from their captured app/runtime objects.
+
+The writeFile call uses the native wrapper's default append=false, so Metadata.csv is replaced, not appended. Native r37 opens the ordinary string path with FileOutputStream(file, false), writes the UTF-8 bytes and closes the stream. Parent-directory creation is part of r37's ordinary path handling.
+
+### Parity and fixture implications
+
+- Preserve the exact 12-column header, field order, schema version 3, units and separators.
+- Preserve the UTC folder format independently of the recording-start epoch field.
+- Do not convert the epoch field to seconds or ISO text.
+- A rebuild should use proper CSV escaping for untrusted metadata values rather than copying the original's raw comma concatenation; document this as a deliberate robustness improvement if exact byte parity is not required.
+- Add fixtures for timezone change between initial write and rewrite, model names containing commas/newlines, standardisation values, empty sensor lists, and two starts within the same UTC second.
+
 ## 5. createFile: create-only sidecar path
 
 HBC writePerSegmentFiles: 1.71 1441680–1441711; 1.72 1443656–1443687.
