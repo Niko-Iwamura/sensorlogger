@@ -26,7 +26,7 @@ The Records delete callback creates a one-element path array for the selected re
 
 The callback derives a base path from the captured recordings root plus recording.path, then calls safeUnlink for each suffix:
 - 1.71: .json, .zip, .csv, .xlsx, .kml, .sqlite
-- 1.72: the same list plus PARQUET_FORMAT (.parquet)
+- 1.72: the same list plus PARQUET_FORMAT (.parquet.zip)
 
 It finally calls safeUnlink for the base recording path itself. Thus deletion attempts both the known exported-file variants derived from the record path and the recording directory.
 
@@ -83,7 +83,7 @@ The base recording path is recursively removed, including its descendants:
 - Audio/ media;
 - any additional nested files inside the recording folder.
 
-The delete callback also attempts the known export variants derived from the recording path: .json, .zip, .csv, .xlsx, .kml and .sqlite; 1.72 adds .parquet. These are separate cleanup candidates, not a blanket deletion of the entire documents/export directory. Unrelated exports are not targeted.
+The delete callback also attempts the known export variants derived from the recording path: .json, .zip, .csv, .xlsx, .kml and .sqlite; 1.72 adds .parquet.zip. These are separate cleanup candidates, not a blanket deletion of the entire documents/export directory. Unrelated exports are not targeted.
 
 The backup warning is based on catalogue backup state. The local delete helper does not delete remote/backup copies; it only schedules local path cleanup.
 
@@ -100,7 +100,7 @@ The normalized instruction streams and referenced symbols match between versions
 
 ## 6. Kotlin rebuild contract
 
-For strict local parity, deleting a recording should recursively remove its root directory and nested local media/metadata, and attempt the original known export variants derived from that recording path (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet in 1.72). Unrelated exports and remote/backup copies should remain untouched.
+For strict local parity, deleting a recording should recursively remove its root directory and nested local media/metadata, and attempt the original known export variants derived from that recording path (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet.zip in 1.72). Unrelated exports and remote/backup copies should remain untouched.
 
 Do not reproduce the original failure semantics blindly:
 
