@@ -288,3 +288,58 @@ For each test record APK hash, Android build, source settings, operation sequenc
 - The app's 50 MiB cap is reconstructed from Hermes pseudo-source; its decompiler output is navigational and should be checked against raw HBC before using it as a byte-exact contract.
 - The string-data branch of createFile has no explicit OutputStream.close in the retained Smali window; treat resource lifetime as a static concern to validate, not as a proven leak duration.
 - FileOutputStream append=false truncation applies to the ordinary local filesystem branch; SAF/content-URI streams use a different ContentResolver path.
+
+
+## 11. Recording deletion and interrupted-media recovery
+
+This section follows the user-facing local delete action through the catalogue reducer and the file cleanup helper. It remains static analysis; it does not prove that every unlink succeeds on-device.
+
+### Delete confirmation and catalogue mutation
+
+The recording details screen's delete handler is at HBC pseudo-source 1066266–1066329:
+
+- If backup is enabled and the selected recording is absent from the catalogue or is not marked backed up, the confirmation dialog shows the warning that deleting it permanently loses unbacked data.
+- The destructive action navigates back, then invokes a callback that calls a path cleanup helper for the selected path.
+- After starting the cleanup helper, it dispatches removeRecordings.
+- removeRecordings itself is only a catalogue reducer: it filters recordings to retain entries whose path is not in the supplied path list (HBC 570807–570831). It does not delete files.
+
+### Cleanup helper and asynchronous ordering
+
+The callback is an ordinary synchronous forEach over the selected paths (HBC 1066314–1066325). Its callback is fn#28277 in the raw HBC (1.72.hasm, Function #28277, offset 0x0079ba7b). That helper iterates known export extensions (.json, .zip, .csv, .xlsx, .kml, .sqlite, plus .parquet in 1.72) and invokes safeUnlink for the corresponding path variants, then invokes it for the base path.
+
+safeUnlink (HBC 617449 onward) first checks fs.exists(path) and only then calls fs.unlink(path). The cleanup helper is not an async function and the forEach caller does not await its returned work. The catalogue reducer is therefore dispatched without waiting for the filesystem cleanup promises to settle.
+
+Consequences:
+- A recording can disappear from the Records list before its path cleanup has completed.
+- The delete UI does not receive a joined success/failure result for all file removals through this path.
+- A failed or delayed unlink can leave orphaned files after the catalogue entry is removed.
+- The exact recursive-delete semantics of the native fs.unlink delegate remain dependent on Ll37.a(File), called by ReactNativeBlobUtil.unlink at Smali 10441–10471. l37.smali was identified in the complete APK path inventory but was not retained in the P1 artifact used for this report. Do not yet claim the exact directory recursion algorithm.
+
+The extension list is evidence of cleanup candidates, not proof that every candidate exists or that each deletion succeeds. The 1.72 list includes .parquet; 1.71 predates the Parquet export branch.
+
+### Audio recovery hook
+
+recoverMissingRecordings checks recovered recording metadata for recordingData.audioPaths and, when present, passes that object to recoverAudio (HBC 1464277–1464292). recoverAudio reads {uri, audioPath} and calls fs.mv(uri, audioPath) (HBC 1464947–1465043). Its catch path logs "error recovering audio" (same function, around 1464976–1464980).
+
+This is a best-effort move of a known temporary audio file to its recorded destination. It is not a general media-directory scan, file-integrity check or camera-video recovery mechanism. If the audioPaths metadata is absent, this particular recovery hook is not called.
+
+### Persistence failure interpretation
+
+The combined static contract is now:
+
+1. Pending CSV strings live in JS memory until a flush is initiated; process death before a successful flush loses those pending strings.
+2. The flush path clears the pending string before awaiting the native write; no restoration of that drained string is visible in the wrapper.
+3. Native write errors are returned through the callback, while a missing stream UUID returns an empty callback argument list and can look successful to the wrapper.
+4. The stream UUID is removed before native close; a close failure cannot be retried through that same registry entry.
+5. The app code path has no explicit fsync/force barrier.
+6. Interrupted recovery reconstructs catalogue state from directory/metadata evidence and has a specific best-effort audio move hook; it is not CSV row repair or a full media audit.
+
+Do not infer the contents of a truncated final row after abrupt process death. The amount of data lost depends on the last completed native write and the in-memory buffer at the moment of process death; a partially completed underlying filesystem write still requires a controlled failure fixture.
+
+### Rebuild requirements
+
+- Make deletion a joined operation: stop accepting events, close active writers, recursively delete the recording directory and related export variants, then remove the catalogue entry only after success (or preserve an explicit deletion-pending/error state).
+- Preserve the original unbacked-data confirmation warning if the UI parity target includes its backup state.
+- Make media recovery explicit and idempotent. Verify source existence, destination collision, successful move, and failure cleanup; do not silently assume fs.mv succeeded.
+- On abrupt termination, recover catalogue metadata separately from row-level CSV repair. If row repair is added, make it an intentional compatibility extension with tests for quoted fields, newline boundaries and partial UTF-8.
+- Retain the original export-extension compatibility list only if local export artifacts are meant to be deleted alongside a recording; do not couple the list to a generic file-delete routine.
