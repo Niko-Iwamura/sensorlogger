@@ -54,7 +54,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Resolve fm0.c(int) transport-code mapping and the shared jp2 dispatch-key-25 refresh Runnable: onAvailable and onLinkPropertiesChanged schedule a main-Looper refresh after 250 ms; initial setup uses 0 ms.
 - [ ] Validate permission denial, captive portal, VPN, Ethernet, disconnected, Wi-Fi and cellular generation results on Android versions in scope.
 - [x] Resolve microphone stopAudio file disposition: quality !== disable moves to Microphone.<extension>; quality=disable with discardAudio=false unlinks; discardAudio is hardcoded false; keepSessionActive is a separate Audio session option.
-- [ ] Resolve camera photo persistence truth table for enabled, skip and sendPhotos.
+- [x] Confirm Camera's remote sendPhotos branch reads base64 for HTTP Push/MQTT/Stream; these publishing features are excluded from the rebuild.
+- [ ] Runtime-confirm that the local Camera temp-file unlink Boolean is exactly the Skip Writing setting (UI semantics and branch behaviour strongly indicate this); local-only rebuild should persist photos under Camera/ by default.
 - [x] Extract and trace the native ExpoBrightness module, including effective window/system brightness fallback, Settings.System normalization, WRITE_SETTINGS handling and the JS polling path.
 - [x] Trace Light as Android TYPE_LIGHT / lux through the native sensor mapping and SensorEventListener.
 - [ ] Trace remaining device-state adapters not covered by the sensor acquisition helper.
