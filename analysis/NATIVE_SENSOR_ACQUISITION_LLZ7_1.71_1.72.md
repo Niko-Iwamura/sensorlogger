@@ -46,6 +46,55 @@ The Actions artifact contains the complete selected files for both versions unde
 
 The helper classes sy5 and xa8 also occur in the sensor API cross-reference, but are separate video/display components: sy5 performs display-coordinate rotation handling; xa8 is an ExoPlayer/OpenGL surface with its own sensor listener. They are not the Llz7 recording pipeline.
 
+## 2A. Remaining helper methods closed
+
+The three previously open helper details are now recovered from DEX. Their normalized instruction streams and referenced symbols match between 1.71 and 1.72.
+
+| Class / method | 1.71 code offset | 1.72 code offset | Code units |
+|---|---:|---:|---:|
+| ba.run() | 0x1a89c8 | 0x1a89c8 | 436 |
+| mz7.<clinit>() | 0x514bdc | 0x514bdc | 457 |
+| Llz7.h(name,map) | 0x514614 | 0x514614 | 260 |
+| Llz7.k() | 0x51492c | 0x51492c | 61 |
+| Llz7.l() | 0x5149c4 | 0x5149c4 | 211 |
+| kx4.<init>(priority,interval) | 0x3d60bc | 0x3d60bc | 9 |
+| kx4.<init>(interval) | 0x3d60e0 | 0x3d60e0 | 61 |
+| kx4.a() build LocationRequest | 0x3d5fd8 | 0x3d5fd8 | 106 |
+| kx4.b(maxUpdateAgeMs) | 0x3d616c | 0x3d616c | 23 |
+| kx4.c(maxUpdateDelayMs) | 0x3d61ac | 0x3d61ac | 17 |
+| kx4.d(minUpdateIntervalMs) | 0x3d61e0 | 0x3d61e0 | 23 |
+| b41.Y(list) | 0x143fcc (classes2.dex) | 0x144014 (classes2.dex) | 17 |
+
+### Delayed queue Runnable — ba.run dispatch key 12
+
+mz7.<clinit> constructs mz7.E as new ba(12). Llz7.h schedules this shared Runnable on the SensorPipelineThread Handler after the selected queue interval and sets mz7.D=true.
+
+The mode-12 branch in ba.run:
+
+1. Acquires the same mz7.f monitor used by Llz7.h.
+2. Sets mz7.D=false, allowing a later event to schedule another delayed flush.
+3. Reads the pending WritableArray; if empty, exits.
+4. Creates a fresh empty WritableArray and stores it in mz7.g.
+5. Updates mz7.h using System.currentTimeMillis().
+6. Emits the detached batch on the local data event, or sends it through WearConnectivity when send mode is 1.
+
+The Runnable does not reschedule itself. Resetting D is what allows the next event to post another delayed flush. Independently, Llz7.h flushes immediately when queue age is strictly greater than the selected interval or queue size reaches 500. Stop performs its own final local flush.
+
+### Fused LocationRequest — kx4 builder
+
+The constructor called by Llz7.e is kx4(100, periodMs). Priority 100 is Google Play services PRIORITY_HIGH_ACCURACY. The helper then calls d(periodMs), b(10000), and a():
+
+- d(periodMs) sets minUpdateIntervalMillis.
+- b(10000) sets maxUpdateAgeMillis to 10 seconds.
+- c(maxUpdateDelayMillis) is not called; its default is zero.
+- The build method normalizes minUpdateInterval to no greater than interval, and maxUpdateDelay to no less than minUpdateInterval.
+- For the app's values, the resulting request has interval=p, minUpdateInterval=p, maxUpdateDelay=p, maxUpdateAge=10,000 ms, duration=Long.MAX_VALUE, maxUpdates=Integer.MAX_VALUE, minUpdateDistance=0, waitForAccurateLocation=true, default granularity/throttle fields, and an empty/default WorkSource.
+- The callback is registered with the SensorPipelineThread Looper after the old fused callback is removed.
+
+### Sensor-list fallback — b41.Y
+
+When Llz7.a(type) finds no wake-up sensor in getSensorList(type), it calls b41.Y(list). This helper returns list.get(0) if the list is non-empty, otherwise null. Thus selection order is: first wake-up sensor if any; otherwise first system-list entry. No call to getDefaultSensor is used.
+
 ## 3. App source names and Android sensor types
 
 The mz7 static initializer builds a source→type map and a reverse type→default-source map.
