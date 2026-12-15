@@ -1,0 +1,256 @@
+# Recording file writer and persistence semantics — 1.71 / 1.72
+
+**Analysis status:** core write/open/close semantics recovered statically; crash durability and failure recovery remain unvalidated.  
+**Branch:** inspect-original-apks  
+**Evidence run:** [Actions run 49606275531](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49606275531)  
+**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16910669182.
+
+This report traces the live per-sensor CSV writer and distinguishes it from metadata replacement, create-only sidecar files and export writers. It builds on [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
+
+Static APK evidence does not establish power-loss durability or actual filesystem behaviour under failure.
+
+## 1. Three write paths — do not conflate them
+
+| Path | JS/HBC entry | Native implementation | Open behaviour |
+|---|---|---|---|
+| Live per-sensor CSV stream | createStreamWriter | ReactNativeBlobUtil.writeStream / writeChunk / closeStream | Explicit append=false for normal file paths; truncates existing file at that path |
+| Metadata.csv write/rewrite | writeMetadata / rewriteMetadata | ReactNativeBlobUtil.writeFile → r37 | Default append=false; writes replacement file content |
+| Additional per-segment files | writePerSegmentFiles | ReactNativeBlobUtil.createFile → ss0 | Create-only: rejects when path already exists; does not append |
+
+These are separate contracts. A rebuild should not implement all three through an ambiguous generic “write file” helper without preserving each mode.
+
+## 2. Live CSV stream open/write/close
+
+### JavaScript stream wrapper
+
+HBC createStreamWriter: 930646 onward.
+
+It calls:
+
+    fs.writeStream(path, "utf8", false)
+
+The third parameter is the append flag, explicitly false. The Promise resolves to a stream UUID. The returned writer wrapper exposes flush and close operations.
+
+The app keeps JavaScript string buffers per source and sends buffer contents through the native stream writer. The stream handle is not the same thing as the JS buffer.
+
+HBC anchors:
+- createStreamWriter: 930646–931200.
+- nested flush: begins 930670.
+- nested close: begins 930938.
+- event-to-row/buffer logic onNewData: 931297–931467.
+- pending-buffer cap constant: 935213.
+
+### Native writeStream
+
+ReactNativeBlobUtil.writeStream — Smali 11845–12055.
+
+For a normal filesystem path it constructs:
+
+    new FileOutputStream(file, append)
+
+and stores the resulting OutputStream under a generated UUID in the module's static stream map.
+
+The same method has separate URI branches:
+- bundle-assets path → AssetFileDescriptor output stream;
+- content URI → ContentResolver.openOutputStream(uri);
+- ordinary local path → FileOutputStream(file, append).
+
+The live recording path calls the ordinary local-path branch with append=false. The ContentResolver branch does not receive this FileOutputStream boolean and is not the observed live-recording path.
+
+**Result:** opening a recording stream with append=false truncates an existing file at that path. It does not resume or append to an existing CSV. If the rebuild intends crash-resume, that must be a deliberate new design with explicit validation; it is not the observed original stream mode.
+
+### Native writeChunk
+
+ReactNativeBlobUtil.writeChunk — Smali 10798–10888.
+
+1. Looks up the writer object by UUID in the static map.
+2. If no entry exists, invokes the callback with an empty argument array and returns.
+3. Encodes the input string using the stream's stored encoding.
+4. Calls OutputStream.write(byte[]) directly.
+5. Invokes the callback; exceptions are converted to callback error data.
+
+The write call does not issue FileDescriptor.sync(), FileChannel.force() or a separate explicit durability operation.
+
+### Native closeStream
+
+ReactNativeBlobUtil.closeStream — Smali 1126–1178.
+
+The method:
+1. looks up the stream object by UUID;
+2. extracts its OutputStream;
+3. removes the UUID from the static map;
+4. calls OutputStream.close();
+5. invokes the callback.
+
+Notable failure property: map removal happens before OutputStream.close(). If close throws, the UUID has already been removed, so a second close by the same ID cannot retrieve that handle through the map. This is a static control-flow observation; whether a particular filesystem/device produces such a close failure is a runtime question.
+
+### Pseudocode contract
+
+    openRecordingCsv(path):
+        streamId = await writeStream(path, encoding="utf8", append=false)
+        return StreamWriter(streamId)
+
+    flush(writer, pendingString):
+        if pendingString is not empty:
+            await writeChunk(writer.streamId, pendingString)
+            pendingString = ""
+
+    close(writer):
+        await flush(writer, writer.pendingString)
+        await closeStream(writer.streamId)
+
+The caller's responsibility to flush its JS string buffer before close is important. Native closeStream only closes the native OutputStream; it does not know about the JS-side string buffer.
+
+## 3. CSV row construction, per-source buffers and drop limit
+
+HBC onNewData: 931297–931467.
+
+For a configured source:
+
+- The first event establishes the column keys from its values object.
+- The CSV header contains time, seconds_elapsed and those value keys.
+- The event becomes a row containing event time, elapsed seconds and the source values.
+- Missing/undefined/null value entries are emitted as empty columns in the row builder.
+- A newline terminates header and rows.
+- Buffers are maintained per source; one busy sensor does not share the same CSV string buffer with every other sensor.
+
+Flush timing:
+- The first source event initializes the header/row buffer and sets an immediate flush path.
+- Later, the source's flush threshold is based on the last flushed/threshold event time plus 1,000,000,000 ns.
+- The comparison is strict: the event time must be greater than the threshold; equality does not satisfy it.
+- When the threshold is crossed, the associated stream wrapper's flush method is called.
+- The actual native stream write occurs through writeChunk.
+
+### 50 MiB pending-buffer safety limit
+
+HBC initialization at line 935213 sets the cap to 52,428,800 bytes (50 MiB).
+
+When appending the next row would make the pending source buffer reach/exceed the cap:
+- a warning is recorded: “Buffer for <source> exceeded 50MB safety limit, dropping data”;
+- a per-source drop flag is set;
+- that row is not appended;
+- later rows for that source are also dropped for the rest of the recording.
+
+This is a cap on the pending in-memory JS buffer, **not** a maximum total CSV file size. Flushing does not clear the permanent drop flag. The other sensor writers can continue.
+
+**Kotlin parity:** model the cap and the permanent per-source drop state independently of the physical file size. Add tests for a row that crosses the boundary, exact boundary behaviour and whether other source streams continue normally.
+
+## 4. Metadata.csv: replacement write, not live stream
+
+HBC:
+- writeMetadata: 932556–932642.
+- rewriteMetadata: begins 932643.
+
+writeMetadata builds a Metadata.csv document with schema version 3 and fields including device name, recording epoch time, recording time, timezone, platform, app version, device ID, enabled sensor names, sample-rate values, standardisation and platform version.
+
+It calls:
+
+    fs.writeFile(metadataPath, metadataText, "utf8")
+
+The app does not pass append=true. The wrapper's default append argument is false.
+
+Native ReactNativeBlobUtil.writeFile schedules the operation on its worker pool and delegates to r37. The ordinary string/byte path in r37 constructs FileOutputStream(file, append), writes the byte array, obtains the byte count, and closes the stream.
+
+Smali anchors:
+- ReactNativeBlobUtil.writeFile dispatch: ReactNativeBlobUtil.smali around 10956 onward.
+- r37.run: r37.smali 694 onward.
+- parent-directory creation: r37.smali 776 onward.
+- createNewFile for absent destination: r37.smali 848 onward.
+- byte write: r37.smali 1174–1194.
+- error close path: r37.smali around 1220.
+
+Therefore Metadata.csv is rewritten/truncated rather than appended. The companion rewriteMetadata function reuses the saved metadata inputs and regenerates the same path.
+
+## 5. createFile: create-only sidecar path
+
+HBC writePerSegmentFiles: 1443656–1443687.
+
+It maps a list of {name, content} descriptors to:
+
+    fs.createFile(currentRecordingDirectory + "/" + name, content, "utf8")
+
+and awaits Promise.all.
+
+The native bridge delegates to the obfuscated ss0 helper:
+- ReactNativeBlobUtil.createFile dispatch: ReactNativeBlobUtil.smali around 2555.
+- ss0.run: ss0.smali 290 onward.
+- File.createNewFile: ss0.smali 1201.
+- URI copy path: ss0.smali 1313 onward.
+- normal string FileOutputStream path: ss0.smali 1435 onward.
+
+Observed behaviour:
+- File.createNewFile() is used; an existing destination produces an EEXIST rejection.
+- The URI-copy path opens FileInputStream and FileOutputStream and copies in chunks of 0x2800 (10 KiB), then closes both.
+- The normal string-data branch creates FileOutputStream(file), encodes the string and writes bytes. In the retained Smali branch there is no explicit close call before resolving the promise. This is a potential native resource leak in that branch; static code alone does not establish how long the descriptor remains open or the practical impact.
+
+Do not use createFile for a path that needs update/append semantics. The native operation is intended to create a new destination.
+
+## 6. Checkpoint, segment rotation and stop interaction
+
+The previously recovered checkpoint contract remains:
+
+- checkpointRecording (HBC 933604 onward) iterates active writer entries, closes them and clears the active writer map entries.
+- It then reopens source writers for the current output directory, producing a boundary between the prior and next segment's CSV files.
+- splitRecording awaits the checkpoint before incrementing the segment counter, choosing the next segment directory/title and updating associated tags/metadata/catalogue state.
+- stopRecording closes the active writer entries and clears them; stop is asynchronous and aggregates close operations.
+
+The per-segment sidecar helper writePerSegmentFiles is separate from sensor CSV streams.
+
+An interrupted-recording recovery pass reconstructs catalogue entries from orphaned recording directories; it is not proof of partial CSV repair, row truncation repair or file resumption. See [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
+
+## 7. Durability and failure boundaries
+
+The live sensor CSV path uses FileOutputStream-backed writeStream, OutputStream.write and OutputStream.close. In the traced live-stream code, there is no explicit:
+- FileDescriptor.sync();
+- FileChannel.force(...);
+- android.system.Os.fsync(...).
+
+This does **not** prove that data is never written to storage; it means the app code path does not request an explicit fsync-style durability barrier. A successful write callback or close callback is not evidence that the file survives sudden power loss.
+
+Other unrelated classes in the extracted APK contain sync/force calls (for example database, loader and platform subsystems). Those calls are not on the traced live recording stream path and must not be used to claim that sensor CSV writes are fsynced.
+
+Other unproven failure cases:
+- partial write or close failure and how the JS queue reacts;
+- disk full / quota exceeded while flushing;
+- process death with pending JS buffers;
+- process death after a native write but before metadata/catalogue update;
+- segment checkpoint failing after some streams close but before others;
+- a new segment path colliding with an existing file;
+- native write callback returning without an active UUID;
+- partial final UTF-8/CSV row after abrupt process termination.
+
+## 8. Kotlin parity requirements
+
+- Separate stream open modes: live CSV open/truncate, metadata replacement, and create-only sidecar.
+- Make append/truncate an explicit parameter in the persistence API; do not infer it from file existence.
+- Retain per-source writer handles and per-source pending buffers as separate state.
+- Preserve first-event header/row behaviour, column order, null/undefined handling, elapsed-seconds formatting and strict one-second threshold if exact parity is required.
+- Preserve the original 50 MiB pending-buffer safety cap and source-local permanent drop flag unless the rebuild intentionally changes this documented defect.
+- On checkpoint, coordinate event ingestion with writer close/reopen so no event can be lost into a stale handle; runtime fixtures must test this.
+- On close failure, retain enough handle/state to retry or report an unrecoverable stream error. Do not copy the original remove-before-close ordering blindly.
+- Use explicit durability policy: buffered write, close, optional fsync, and atomic metadata/segment transition should be separate decisions.
+- Add recovery fixtures for truncated rows, missing metadata, disk full, abrupt kill and partial segment rotation.
+
+## 9. Runtime fixtures still open
+
+Test against the original APK and rebuild:
+
+1. Existing CSV path: verify stream-open truncation rather than append.
+2. Header-only/empty recording and one-event recording.
+3. Different per-source key orders, missing values and embedded commas/newlines.
+4. Exact 1-second flush boundary and first-event immediate flush.
+5. Buffer growth around 50 MiB, source-local drop and other sources continuing.
+6. Stop with pending JS buffer, stop during event callback and repeated stop.
+7. Checkpoint with multiple source streams and segment rotation while events arrive.
+8. Metadata.csv rewrite and schema version.
+9. createFile collision, URI copy and string-data sidecar resource lifetime.
+10. Disk-full, partial write, OutputStream.close failure, process kill and recovery.
+
+For each test record APK hash, Android build, source settings, operation sequence, file inventory, byte size, file hash and expected-versus-observed result.
+
+## 10. Explicit limits
+
+- No live-device test in this report establishes fsync, persistence after sudden power loss or exact kernel page-cache timing.
+- The app's 50 MiB cap is reconstructed from Hermes pseudo-source; its decompiler output is navigational and should be checked against raw HBC before using it as a byte-exact contract.
+- The string-data branch of createFile has no explicit OutputStream.close in the retained Smali window; treat resource lifetime as a static concern to validate, not as a proven leak duration.
+- FileOutputStream append=false truncation applies to the ordinary local filesystem branch; SAF/content-URI streams use a different ContentResolver path.
