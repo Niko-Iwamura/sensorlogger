@@ -3,7 +3,7 @@
 **Analysis status:** core write/open/close semantics recovered statically; crash durability and failure recovery remain unvalidated.  
 **Branch:** inspect-original-apks  
 **Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
-**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16910669182.
+**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16931404677.
 
 This report traces the live per-sensor CSV writer and distinguishes it from metadata replacement, create-only sidecar files and export writers. It builds on [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
 
@@ -213,6 +213,10 @@ Mode-specific source anchors in ss0.smali (1.72; same body in 1.71):
 The normal string-data branch is a potential native resource leak. Static code establishes that no explicit close occurs on that path; runtime testing is still needed to determine descriptor lifetime, buffered/visible bytes and practical impact.
 
 Do not use createFile for a path that needs update/append semantics.
+
+### 1.71 versus 1.72 native createFile helpers
+
+The retained native helper classes ReactNativeBlobUtil, ss0, x37 and l37 were compared after removing the generated R8 source identifier. Their remaining Smali is identical between 1.71 and 1.72. The branch-specific createFile collision and stream-closing behaviour described above therefore applies to both versions.
 
 ## 6. Checkpoint, segment rotation and stop interaction
 
