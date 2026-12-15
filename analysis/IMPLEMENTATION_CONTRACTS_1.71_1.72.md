@@ -563,13 +563,17 @@ Evidence: [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELET
 
 ## 17. Camera photo persistence boundary
 
+The Camera settings store falls back to cameraType=Rear (mapped to back), flash=Off, imageQuality=Low, cameraMode=Images, cameraFps=30 and cameraDepth=false. Lens order uses a stored default list whose exact contents remain open.
+
+CameraView selects a device from cameraType/depth/lensOrder and a format from quality/mode/fps filters. It sets photo=true for Images, video=true for Video or Snapshot, audio only when the Microphone source is enabled and microphone permission is granted, clamps FPS to the selected format's min/max, sets HDR off, and enables depth only when supported and requested. JPEG quality is derived from a lookup multiplied by 100; exact lookup values remain to be recovered. Exposure is mapped into the selected format's min/max range.
+
 The Camera callback receives a temporary photo URI. When the remote send-photo branch is selected, it reads the temporary file as base64 for HTTP Push, MQTT or Stream. Those are remote publishing features and are excluded from this rebuild.
 
-The local branch either moves the temporary photo to the current recording's Camera/<timestamp>.jpg path or unlinks the temporary file. The separate unlink Boolean is strongly consistent with the app's Skip Writing setting, whose UI text explicitly says that data is not written to disk and is streamed only to the server. Direct closure-slot provenance remains unproven and needs an original-app fixture.
+The local branch either moves the temporary photo to the current recording's Camera/<timestamp>.jpg path or unlinks the temporary file. The separate unlink Boolean is strongly consistent with the app's Skip Writing setting, whose UI text explicitly says that data is not written to disk and is streamed only to the server. Direct closure-slot provenance remains unproven and needs an original-app fixture. Video files move to Camera/<timestamp>.mp4; their timestamp uses firstFrameTimestampMs when present, otherwise the recording start time plus any recording offset.
 
-For the requested local-only scope, omit sendPhotos/HTTP/MQTT/Stream publishing and Skip Writing. Persist locally captured photos under the recording's Camera directory by default. Validate photo naming, dimensions, file format, segment placement, camera lifecycle and cleanup on-device.
+For the requested local-only scope, omit sendPhotos/HTTP/MQTT/Stream publishing and Skip Writing. Persist locally captured photos and videos under the recording's Camera directory by default. Validate photo naming, dimensions, file format, segment placement, camera lifecycle and cleanup on-device.
 
-Evidence: NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md, CameraView/photo flow around HBC lines 1447925–1448145.
+Evidence: NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md, CameraView/photo flow around HBC lines 1447925–1448540.
 
 ## 18. Sidecar createFile semantics
 
