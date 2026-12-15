@@ -1,4 +1,4 @@
-name: Extract Sensor Logger 1.72 archive
+name: Extract and analyze Sensor Logger 1.72
 on:
   push:
     branches:
@@ -7,18 +7,18 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout split archive
+      - name: Checkout split archive and 1.71 reference
         uses: actions/checkout@v4
         with:
           ref: inspect-original-apks
-      - name: Install 7-Zip
+      - name: Install archive tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full unzip
-      - name: Validate archive volumes and extract
+          sudo apt-get install -y p7zip-full unzip curl python3-venv
+      - name: Validate archive volumes and extract APKs
         run: |
           set -euo pipefail
-          mkdir -p output/archive output/payload
+          mkdir -p output/archive output/payload output/analysis
           python3 - <<'PY'
           from pathlib import Path
           prefix = "Sensor Logger [1.72].zip.7z."
@@ -42,7 +42,6 @@ jobs:
           PY
           cat output/volume-manifest.tsv
           7z t "Sensor Logger [1.72].zip.7z.001" | tee output/7z-test.txt
-          7z l "Sensor Logger [1.72].zip.7z.001" | tee output/7z-list.txt
           7z x "Sensor Logger [1.72].zip.7z.001" -ooutput/archive -y -bd | tee output/7z-extract.txt
           find output/archive -type f -printf '%p\t%s bytes\n' | sort | tee output/archive-inventory.tsv
           while IFS= read -r -d '' z; do
@@ -50,10 +49,81 @@ jobs:
           done < <(find output/archive -type f -iname '*.zip' -print0)
           find output/payload -type f -printf '%p\t%s bytes\n' | sort | tee output/payload-inventory.tsv
           find output/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee output/apk-inventory.tsv
-      - name: Upload extracted package
+      - name: Decompile Hermes v99 and prepare 1.71 comparison
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/P1sec/hermes-dec.git "$RUNNER_TEMP/hermes-dec"
+          python3 -m venv "$RUNNER_TEMP/hermes-dec-venv"
+          source "$RUNNER_TEMP/hermes-dec-venv/bin/activate"
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install "$RUNNER_TEMP/hermes-dec"
+          hbc-file-parser output/payload/base.apk.tmp 2>/dev/null || true
+          unzip -p output/payload/base.apk assets/index.android.bundle > output/analysis/index.android.bundle
+          file output/analysis/index.android.bundle | tee output/analysis/hermes-file-type.txt
+          hbc-file-parser output/analysis/index.android.bundle > output/analysis/1.72-hbc-header.txt 2> output/analysis/1.72-hbc-parser.log
+          hbc-decompiler output/analysis/index.android.bundle output/analysis/1.72-pseudo.js > output/analysis/1.72-hbc-decompiler.log 2>&1
+          gzip -dc analysis/original-apk-1.71/original-app-pseudo.js.gz > output/analysis/1.71-pseudo.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("output/analysis")
+          names = [
+              "prepareExport", "writeTagsCsv", "sqlite", "xlsx",
+              "processQueue", "queueExportTask", "readLines2",
+              "saveAndExport", "exportRecording", "createDocument",
+          ]
+          terms = [
+              "op-sqlite", "saveAndExport", "prepareExport", "writeTagsCsv",
+              "exportRecording", "StorageAccessFramework", "treeUri",
+              "takePersistableUriPermission", "openOutputStream",
+              "createDocument", "RNZipArchive", "expo-file-system",
+              "expo-document-picker", "Tags.csv",
+          ]
+          reports = []
+          for version in ("1.71", "1.72"):
+              source = root / f"{version}-pseudo.js"
+              lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
+              reports += [f"===== Sensor Logger {version}: {len(lines)} pseudo-source lines =====", ""]
+              for name in names:
+                  hits = [i for i, line in enumerate(lines) if f"Original name: {name}" in line]
+                  reports.append(f"## Function {name}: {len(hits)} hit(s), lines {[i+1 for i in hits[:12]]}")
+                  for i in hits[:3]:
+                      lo, hi = max(0, i-4), min(len(lines), i+190)
+                      reports.extend(f"{j+1:>8}: {lines[j]}" for j in range(lo, hi))
+                      reports.append("...")
+              text = "\n".join(lines)
+              for term in terms:
+                  hits = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
+                  reports.append(f"## Anchor {term}: {len(hits)} hit(s)")
+                  if hits:
+                      pos = hits[0]
+                      line_no = text.count("\n", 0, pos) + 1
+                      reports.append(f"first source line: {line_no}")
+              reports.append("")
+          (root / "export-focused-comparison.txt").write_text("\n".join(reports), encoding="utf-8")
+          print((root / "export-focused-comparison.txt").stat().st_size, "bytes of focused comparison")
+          PY
+      - name: Decompile Android DEX storage and export classes
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          mkdir -p output/analysis/jadx-selected
+          curl -fL https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o "$RUNNER_TEMP/jadx.zip"
+          unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
+          "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$RUNNER_TEMP/jadx-out" output/payload/base.apk > output/analysis/jadx-run.log 2>&1
+          rc=$?
+          echo "jadx_exit=$rc" >> output/analysis/jadx-run.log
+          grep -R -n -C 14 -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$RUNNER_TEMP/jadx-out/sources" > output/analysis/jadx-storage-export-hits.txt || true
+          grep -R -l -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$RUNNER_TEMP/jadx-out/sources" > output/analysis/jadx-matching-files.txt || true
+          while IFS= read -r f; do
+            rel="${f#"$RUNNER_TEMP/jadx-out/sources/"}"
+            mkdir -p "output/analysis/jadx-selected/$(dirname "$rel")"
+            cp "$f" "output/analysis/jadx-selected/$rel"
+          done < output/analysis/jadx-matching-files.txt
+      - name: Upload 1.72 export analysis
         uses: actions/upload-artifact@v4
         with:
-          name: sensorlogger-1.72-extracted
+          name: sensorlogger-1.72-export-analysis
           path: output/
           if-no-files-found: error
           retention-days: 30
