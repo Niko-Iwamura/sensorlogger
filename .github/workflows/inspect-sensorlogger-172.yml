@@ -287,7 +287,12 @@ jobs:
               smali_classes2/expo/modules/battery \
               smali_classes2/expo/modules/brightness \
               smali_classes2/expo/modules/filesystem \
-              smali_classes2/expo/modules/location \\\n              smali_classes2/expo/modules/motionactivitytracker \\\n              smali/fm0.smali \\\n              smali/lp5.smali \\\n              smali/vb1.smali \\\n              smali_classes2/kp5.smali; do
+              smali_classes2/expo/modules/location \
+              smali_classes2/expo/modules/motionactivitytracker \
+              smali/fm0.smali \
+              smali/lp5.smali \
+              smali/vb1.smali \
+              smali_classes2/kp5.smali; do
               src="$decoded/$rel"
               if [ -f "$src" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
