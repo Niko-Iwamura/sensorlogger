@@ -120,7 +120,7 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p output/analysis/jadx-1.71-selected output/analysis/jadx-1.72-selected
-          for spec in "1.71:output/reference171/payload/base.apk" "1.72:output/payload/base.apk"; do
+          for spec in "1.71:output/reference171/payload/com.kelvin.sensorapp.apk" "1.72:output/payload/base.apk"; do
             version="${spec%%:*}"
             apk="${spec#*:}"
             dexdir="$RUNNER_TEMP/dex-$version"
