@@ -86,3 +86,11 @@ If parsing fails, it returns the original event unchanged. This is the inverse s
 - `cloakData`: around 1438996–1439090.
 - `expandDecoded`: around 1439091–1439146.
 - `recordNewData` handoff and event callback: around 1438xxx and 1440xxx.
+
+
+## 9. Complete built-in category catalogue
+
+The original report above traced the event callback, but did not yet enumerate the full built-in configuration surface. That inventory is now provided in [SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md).
+
+The four standard categories are Orientation (AHRS), Step Counter, Compass and Location. Their filter choices, input roles, parameter ranges/defaults, output replacement/append mappings, enablers and requirement checks are all traced in that report. It also documents the configuration UI's Discard Changes? flow, requirement enforcement when unrelated settings change, the local zooSystemBackup side-stream behaviour and the 1.71/1.72 declaration comparison.
+
