@@ -517,3 +517,23 @@ Evidence: [EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md](EXPO_BRIGHTNESS_NATIVE_A
 ### Version comparison
 
 The normalized DEX instruction streams and referenced symbols for the Activity Recognition and ExpoBrightness module paths match between 1.71 and 1.72. No behaviour delta was found in these adapters. Runtime/device validation remains required.
+
+
+## 15. NetInfo transport classification and refresh timing
+
+The native NetInfo provider maps Android NetworkCapabilities transports to an internal code, then fm0.c(int) converts that code into the public type string:
+
+- 1 bluetooth
+- 2 cellular
+- 3 ethernet
+- 4 none
+- 5 unknown
+- 6 wifi
+- 7 wimax
+- 8 vpn
+
+The active lp5.e path maps TRANSPORT_BLUETOOTH(2)→1, CELLULAR(0)→2, ETHERNET(3)→3, WIFI(1)→6 and VPN(4)→8. No active network yields none (4); an active network with no recognized transport yields unknown (5). The provider checks transports in Bluetooth, cellular, Ethernet, Wi-Fi, VPN order, so the first recognized transport wins if multiple flags are present. Wimax is present in the mapper but is not assigned by the inspected NetworkCapabilities path.
+
+The provider's lp5.d(delayMs) posts a shared jp2 dispatch-key-25 Runnable on a Handler bound to the main Looper. The Runnable refreshes through lp5.e(). NetInfoModule initialization schedules delay 0; NetworkCallback.onAvailable and onLinkPropertiesChanged schedule 250 ms; capability changes and loss/unavailable paths refresh immediately.
+
+Evidence and exact DEX offsets: see the NetInfo subsection in [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md). The normalized methods match between 1.71 and 1.72.
