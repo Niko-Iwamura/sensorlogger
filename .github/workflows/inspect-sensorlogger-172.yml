@@ -296,53 +296,53 @@ jobs:
             # adapters (NetInfo provider lp5/vb1 family, MediaRecorder helpers,
             # etc.). Resolve from all multidex smali roots and copy two hops.
             python3 - "$decoded" "$dest" <<'PY'
-            from pathlib import Path
-            import re, sys
-            decoded, dest = Path(sys.argv[1]), Path(sys.argv[2])
-            roots = [
-                "Lcom/reactnativecommunity/netinfo/NetInfoModule;",
-                "Lexpo/modules/audio/AudioRecorder;",
-                "Lcom/reactlibrary/ReactNativeBackgroundSensorsModule;",
-                "Lcom/mrousavy/camera/react/CameraViewModule;",
-            ]
-            files = list(decoded.glob("smali*/**/*.smali"))
-            index = {}
-            for path in files:
-                text = path.read_text(encoding="utf-8", errors="replace")
-                match = re.search(r"^\\.class\\s+.*?\\s+(L[^;]+;)", text, re.M)
-                if match:
-                    index[match.group(1)] = path
-            queue = [(descriptor, 0) for descriptor in roots]
-            seen = set()
-            short_class = re.compile(r"^L[A-Za-z0-9_$]+;$")
-            while queue and len(seen) < 400:
-                descriptor, depth = queue.pop(0)
-                if descriptor in seen or descriptor not in index:
-                    continue
-                seen.add(descriptor)
-                src = index[descriptor]
-                relative = src.relative_to(decoded)
-                target = dest / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(src.read_bytes())
-                if depth >= 2:
-                    continue
-                body = src.read_text(encoding="utf-8", errors="replace")
-                refs = set(re.findall(r"L[^;]+;", body))
-                for ref in refs:
-                    if ref in index and (
-                        short_class.match(ref)
-                        or ref.startswith("Lcom/reactnativecommunity/netinfo/")
-                        or ref.startswith("Lcom/reactlibrary/")
-                        or ref.startswith("Lexpo/modules/audio/")
-                    ):
-                        queue.append((ref, depth + 1))
-            (dest / "DEPENDENCY-RESOLUTION.txt").write_text(
-                "Resolved adapter class dependency graph (max depth 2).\\n"
-                + "\\n".join(sorted(seen)) + "\\n",
-                encoding="utf-8"
-            )
-            PY
+          from pathlib import Path
+          import re, sys
+          decoded, dest = Path(sys.argv[1]), Path(sys.argv[2])
+          roots = [
+              "Lcom/reactnativecommunity/netinfo/NetInfoModule;",
+              "Lexpo/modules/audio/AudioRecorder;",
+              "Lcom/reactlibrary/ReactNativeBackgroundSensorsModule;",
+              "Lcom/mrousavy/camera/react/CameraViewModule;",
+          ]
+          files = list(decoded.glob("smali*/**/*.smali"))
+          index = {}
+          for path in files:
+              text = path.read_text(encoding="utf-8", errors="replace")
+              match = re.search(r"^\\.class\\s+.*?\\s+(L[^;]+;)", text, re.M)
+              if match:
+                  index[match.group(1)] = path
+          queue = [(descriptor, 0) for descriptor in roots]
+          seen = set()
+          short_class = re.compile(r"^L[A-Za-z0-9_$]+;$")
+          while queue and len(seen) < 400:
+              descriptor, depth = queue.pop(0)
+              if descriptor in seen or descriptor not in index:
+                  continue
+              seen.add(descriptor)
+              src = index[descriptor]
+              relative = src.relative_to(decoded)
+              target = dest / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(src.read_bytes())
+              if depth >= 2:
+                  continue
+              body = src.read_text(encoding="utf-8", errors="replace")
+              refs = set(re.findall(r"L[^;]+;", body))
+              for ref in refs:
+                  if ref in index and (
+                      short_class.match(ref)
+                      or ref.startswith("Lcom/reactnativecommunity/netinfo/")
+                      or ref.startswith("Lcom/reactlibrary/")
+                      or ref.startswith("Lexpo/modules/audio/")
+                  ):
+                      queue.append((ref, depth + 1))
+          (dest / "DEPENDENCY-RESOLUTION.txt").write_text(
+              "Resolved adapter class dependency graph (max depth 2).\\n"
+              + "\\n".join(sorted(seen)) + "\\n",
+              encoding="utf-8"
+          )
+          PY
 
             # Keep custom/Expo Brightness and Activity Recognition implementations.
             # The module names are not all in predictable package folders after R8.
