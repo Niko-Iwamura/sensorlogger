@@ -78,7 +78,7 @@ Do not reverse the two acceleration names: type 1 is exposed as totalacceleratio
 
 mz7.A contains totalacceleration2, gyroscope2, gyroscopeuncalibrated2, plus accelerometeruncalibrated2 on API 26+. These aliases map to the same Android type as their base source. For an alias, g(name) chooses a primary sensor, then searches the type list for a different object with the same vendor and same wake-up property. The loop retains the last matching candidate. If no second sensor is found, the alias is skipped.
 
-The primary selector a(type) scans getSensorList(type), selects the first wake-up sensor if one exists, otherwise returns the collection helper b41.Y(list) result. That helper's exact fallback semantics are not included in this focused extraction. The recorder path uses getSensorList, not getDefaultSensor.
+The primary selector a(type) scans getSensorList(type), selects the first wake-up sensor if one exists, otherwise returns b41.Y(list), which is simply list.get(0) when non-empty and null when empty. The recorder path uses getSensorList, not getDefaultSensor.
 
 ### Native sensor inventory and per-sensor hardware details
 
@@ -180,7 +180,7 @@ The SensorEvent timestamp shares the elapsedRealtimeNanos clock domain ([Android
 
 Location uses Location.getElapsedRealtimeNanos() and the same offset (lz7.smali:272–879). Output fields: latitude, longitude, altitude, bearing, speed and horizontalAccuracy; API 26+ adds verticalAccuracy, speedAccuracy, bearingAccuracy; API 34+ adds altitudeAboveMeanSeaLevel and mslAltitudeAccuracy (null when unavailable).
 
-Fused provider uses obfuscated builder kx4 (constructor args 100, period, then d(period), b(10000), a()) and supplies the callback plus SensorPipelineThread Looper (lz7.smali:1101–1277). Exact builder method semantics remain unresolved. GPS/network use LocationManager.isProviderEnabled, remove existing listener and call requestLocationUpdates(provider, minTimeMs, 0.0f, listener) (lz7.smali:1280–1437, helper f at 1667–1747). That overload does not explicitly pass the SensorPipelineThread Handler.
+Fused provider uses builder kx4 (lz7.smali:1101–1277): constructor priority=100 (PRIORITY_HIGH_ACCURACY) and interval=periodMs converted to long; d(period) sets minUpdateIntervalMillis=period; b(10000) sets maxUpdateAgeMillis=10,000 ms; a() builds the LocationRequest. The builder normalizes minUpdateInterval to no greater than interval and maxUpdateDelay to no less than minUpdateInterval. With the app's values, the resulting request has interval=p, minUpdateInterval=p, maxUpdateDelay=p (builder default 0 raised to the minimum interval), maxUpdateAge=10,000 ms, duration Long.MAX_VALUE, maxUpdates Integer.MAX_VALUE, minDistance 0, waitForAccurateLocation=true, default granularity/throttle settings and no WorkSource. It supplies the callback plus SensorPipelineThread Looper. GPS/network use LocationManager.isProviderEnabled, remove existing listener and call requestLocationUpdates(provider, minTimeMs, 0.0f, listener) (lz7.smali:1280–1437, helper f at 1667–1747). That overload does not explicitly pass the SensorPipelineThread Handler.
 
 ### Permission mismatch
 
@@ -205,7 +205,7 @@ h(name,map) is the common entry from sensor and location callbacks (lz7.smali:21
 - otherwise schedule mz7.E on the Handler after s ms when no flush is already pending;
 - a flush replaces the array, updates h, emits a data batch.
 
-The delayed Runnable class ba is not part of this extraction set, so its exact reschedule/flush code remains open. Stop-time flush is visible in l: local mode emits residual events; non-local mode clears them. Send mode 1 is the WearConnectivity branch and outside the local-only rebuild scope.
+The delayed Runnable is ba, instantiated as mz7.E = new ba(12) in mz7.<clinit>. Its generic run() dispatch key 12 is the queue-flush branch. It acquires mz7.f, resets the scheduled flag mz7.D=false, snapshots the pending array, replaces it with a new empty array, updates mz7.h to currentTimeMillis, then emits the batch through the local data event or the WearConnectivity path. It does not reschedule itself; the next event can schedule it again because D was reset. Llz7.h schedules this shared Runnable once when D is false and sets D=true. Immediate event-driven flush still occurs when queue age is strictly greater than the selected interval or size reaches 500. The selected interval is s when s>0; when s<=0 it falls back to 20 ms if maxReportLatencyUs r<=20,000, otherwise 100 ms. Stop-time flush is visible in l: local mode emits residual events; non-local mode clears them. Send mode 1 is the WearConnectivity branch and outside the local-only rebuild scope.
 
 ### Start k()
 
@@ -404,10 +404,8 @@ Static analysis is not enough to assert actual platform delivery. Test original 
 
 ## 11. Explicit remaining static-analysis limits
 
-- ba: delayed event-flush Runnable body not retained; exact rescheduling behaviour remains open.
-- kx4: fused LocationRequest builder call sites recovered, method semantics not independently recovered.
-- b41.Y: fallback sensor-selection helper called when no wake-up sensor exists; exact selection semantics remain open.
-- The original ignores a false registerListener return; actual hardware delivery and FGS policy outcomes require runtime tests.
+- The core static acquisition helper paths, including ba.run dispatch key 12, kx4 LocationRequest construction and b41.Y fallback selection, are now recovered.
+- The original ignores a false registerListener return; actual hardware delivery, provider throttling/batching and FGS policy outcomes require runtime tests.
 
 ## Android API references
 
