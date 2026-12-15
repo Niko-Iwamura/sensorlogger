@@ -305,7 +305,7 @@ The recording details screen's delete handler is at HBC pseudo-source 1066266–
 
 ### Cleanup helper and asynchronous ordering
 
-The callback is an ordinary synchronous forEach over the selected paths (HBC 1066314–1066325). Its callback is fn#28277 in the raw HBC (1.72.hasm, Function #28277, offset 0x0079ba7b). That helper iterates known export extensions (.json, .zip, .csv, .xlsx, .kml, .sqlite, plus .parquet in 1.72) and invokes safeUnlink for the corresponding path variants, then invokes it for the base path.
+The callback is an ordinary synchronous forEach over the selected paths (HBC 1066314–1066325). Its callback is fn#28277 in the raw HBC (1.72.hasm, Function #28277, offset 0x0079ba7b). That helper iterates known export extensions (.json, .zip, .csv, .xlsx, .kml, .sqlite, plus .parquet.zip in 1.72) and invokes safeUnlink for the corresponding path variants, then invokes it for the base path.
 
 safeUnlink (HBC 617449 onward) first checks fs.exists(path) and only then calls fs.unlink(path). The cleanup helper is not an async function and the forEach caller does not await its returned work. The catalogue reducer is therefore dispatched without waiting for the filesystem cleanup promises to settle.
 
@@ -315,7 +315,7 @@ Consequences:
 - A failed or delayed unlink can leave orphaned files after the catalogue entry is removed.
 - Native recursive-delete semantics are now recovered: ReactNativeBlobUtil.unlink constructs a java.io.File and calls l37.a(File), which recursively traverses listFiles() children before deleting the parent. listFiles()==null throws; File.delete()==false only logs and does not propagate failure. The wrapper reports success if no exception is thrown. See [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md) for DEX anchors and failure semantics.
 
-The extension list is evidence of cleanup candidates, not proof that every candidate exists or that each deletion succeeds. The 1.72 list includes .parquet; 1.71 predates the Parquet export branch.
+The extension list is evidence of cleanup candidates, not proof that every candidate exists or that each deletion succeeds. The 1.72 list includes PARQUET_FORMAT=.parquet.zip; 1.71 predates the Parquet export branch.
 
 ### Audio recovery hook
 
