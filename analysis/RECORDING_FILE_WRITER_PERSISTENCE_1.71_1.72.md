@@ -2,7 +2,7 @@
 
 **Analysis status:** core write/open/close semantics recovered statically; crash durability and failure recovery remain unvalidated.  
 **Branch:** inspect-original-apks  
-**Evidence run:** [Actions run 49606275531](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49606275531)  
+**Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
 **Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16910669182.
 
 This report traces the live per-sensor CSV writer and distinguishes it from metadata replacement, create-only sidecar files and export writers. It builds on [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
