@@ -476,3 +476,44 @@ Static code now establishes the implementation rules above. Only these behaviors
 6. Verify real-device Bluetooth permissions/GATT behavior, configured-device RSSI exception, decoder failures and timestamp alignment.
 
 These are validation tasks, not unresolved design alternatives. The source-derived contracts are sufficient to implement the corresponding features without guessing.
+
+
+## 14. Android Activity Recognition and display Brightness
+
+### Activity Recognition
+
+Activity is a software/Google Play services adapter, not a SensorManager sensor. The native MotionActivityTracker module requests ActivityRecognition updates at a fixed 3000 ms interval using a package-scoped PendingIntent. On Android API 29+, it checks ACTIVITY_RECOGNITION; below API 29 the native permission check returns granted. The module registers a dynamic receiver on create, unregisters on destroy, and re-registers on foreground entry if needed.
+
+The live receiver extracts ActivityRecognitionResult, selects only the first probable activity and emits onMotionStateChange with:
+
+- state: lower-case ActivityType name;
+- transitionType: TransitionType.ENTER ordinal (always 0 in the recovered implementation);
+- confidence: HIGH at >=80, MEDIUM at 60–79, LOW below 60;
+- timestamp: ActivityRecognitionResult timestamp in milliseconds.
+
+Activity type codes: 0 AUTOMOTIVE, 1 CYCLING, 2 WALKING, 3 STATIONARY, 4 UNKNOWN, 5 TILTING, 7 WALKING, 8 RUNNING, other UNKNOWN.
+
+Compatibility decision: preserve the first-probable-activity selection, 3-second request interval, event field names, timestamp unit and confidence buckets. The always-ENTER transition is original behaviour, not a genuine enter/exit classification. Preserve it only if strict compatibility is desired; any corrected transition semantics must be an explicit rebuild deviation.
+
+The separate MotionActivityUpdatesReceiver writes compact {ts,type,conf} records to MotionEventStore, but it is manifest-declared without an intent-filter, while the module's PendingIntent is implicit and package-scoped. No direct readAllAndClear caller exists in either DEX. This spool is not proven to participate in the live recorder and must not be used as the primary Activity source without runtime confirmation.
+
+Evidence: [ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md).
+
+### Display Brightness
+
+Brightness is also a software adapter, not TYPE_LIGHT. The app polls ExpoBrightness.getBrightnessAsync() at the configured 1000 ms default and records the result under the brightness property. It does not use getSystemBrightnessAsync() for the capture source.
+
+getBrightnessAsync() reads the current Activity window's LayoutParams.screenBrightness. If that field is the system-default sentinel (-1), it falls back to normalized system brightness. System normalization is:
+
+- Automatic mode: (screen_auto_brightness_adj + 1) / 2.
+- Manual mode: (screen_brightness - 1) / 254.
+
+Window-level setBrightnessAsync changes only the current Activity window. restoreSystemBrightnessAsync resets the window field to -1.0; isUsingSystemBrightnessAsync tests that state. Global setSystemBrightnessAsync requires Settings.System.canWrite, switches to manual mode and writes round(1 + 254 * value). System brightness mode exposed values map 1→Android automatic (1) and 2→Android manual (0).
+
+The native module also exposes WRITE_SETTINGS permission helpers and system-level getters/setters, but reading the capture value does not require WRITE_SETTINGS. Do not request special write access merely to record Brightness.
+
+Evidence: [EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md).
+
+### Version comparison
+
+The normalized DEX instruction streams and referenced symbols for the Activity Recognition and ExpoBrightness module paths match between 1.71 and 1.72. No behaviour delta was found in these adapters. Runtime/device validation remains required.
