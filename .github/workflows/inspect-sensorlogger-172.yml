@@ -228,7 +228,7 @@ jobs:
           set -uo pipefail
           mkdir -p output/analysis/raw-hasm
           if [ -f analysis/original-apk-1.71/original-app.hasm.gz ]; then
-            zgrep -n -A 180 -B 12 -E 'makePath|DATETIME_UTC_FORMATTED|longestDuration|shortestDuration' analysis/original-apk-1.71/original-app.hasm.gz > output/analysis/raw-hasm/filename-and-sort-hits.txt || true
+            zgrep -n -A 200 -B 5 -E 'Function #18345|Function #28235|Function #35166|Function #35167|DATETIME_UTC_FORMATTED|longestDuration|shortestDuration' analysis/original-apk-1.71/original-app.hasm.gz > output/analysis/raw-hasm/filename-and-sort-hits.txt || true
             zgrep -n -A 180 -B 12 -E 'findClosestLocation|cacheNamesSubtitle|Cache Names' analysis/original-apk-1.71/original-app.hasm.gz > output/analysis/raw-hasm/cached-name-hits.txt || true
           else
             echo "original-app.hasm.gz unavailable in checkout" > output/analysis/raw-hasm/missing.txt
