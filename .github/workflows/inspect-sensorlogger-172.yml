@@ -54,7 +54,7 @@ jobs:
             unzip -o "$x" -d output/reference171/payload >/dev/null
           done
           find output/reference171/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee output/reference171/apk-inventory.tsv
-          test -f output/reference171/payload/base.apk
+          test -f output/reference171/payload/com.kelvin.sensorapp.apk
       - name: Decompile Hermes v99 and prepare 1.71 comparison
         continue-on-error: true
         run: |
@@ -64,15 +64,15 @@ jobs:
           source "$RUNNER_TEMP/hermes-dec-venv/bin/activate"
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install "$RUNNER_TEMP/hermes-dec"
-          unzip -p output/payload/base.apk assets/index.android.bundle > output/analysis/index.android.bundle
-          file output/analysis/index.android.bundle | tee output/analysis/hermes-file-type.txt
-          hbc-file-parser output/analysis/index.android.bundle > output/analysis/1.72-hbc-header.txt 2> output/analysis/1.72-hbc-parser.log
+          unzip -p output/payload/base.apk assets/index.android.bundle > output/analysis/1.72-index.android.bundle
+          file output/analysis/1.72-index.android.bundle | tee output/analysis/hermes-file-type.txt
+          hbc-file-parser output/analysis/1.72-index.android.bundle > output/analysis/1.72-hbc-header.txt 2> output/analysis/1.72-hbc-parser.log
           echo "hbc_file_parser_exit=$?" >> output/analysis/1.72-hbc-parser.log
           cat output/analysis/1.72-hbc-parser.log
-          hbc-decompiler output/analysis/index.android.bundle output/analysis/1.72-pseudo.js > output/analysis/1.72-hbc-decompiler.log 2>&1
+          hbc-decompiler output/analysis/1.72-index.android.bundle output/analysis/1.72-pseudo.js > output/analysis/1.72-hbc-decompiler.log 2>&1
           echo "hbc_decompiler_exit=$?" >> output/analysis/1.72-hbc-decompiler.log
           tail -n 60 output/analysis/1.72-hbc-decompiler.log
-          hbc-disassembler output/analysis/index.android.bundle output/analysis/1.72.hasm > output/analysis/1.72-hbc-disassembler.log 2>&1
+          hbc-disassembler output/analysis/1.72-index.android.bundle output/analysis/1.72.hasm > output/analysis/1.72-hbc-disassembler.log 2>&1
           echo "hbc_disassembler_exit=$?" >> output/analysis/1.72-hbc-disassembler.log
           gzip -dc analysis/original-apk-1.71/original-app-pseudo.js.gz > output/analysis/1.71-pseudo.js
           python3 - <<'PY'
@@ -136,7 +136,7 @@ jobs:
           curl -fL https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o "$RUNNER_TEMP/jadx.zip"
           unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
           for version in 1.71 1.72; do
-            if [ "$version" = "1.71" ]; then apk="output/reference171/payload/base.apk"; else apk="output/payload/base.apk"; fi
+            if [ "$version" = "1.71" ]; then apk="output/reference171/payload/com.kelvin.sensorapp.apk"; else apk="output/payload/base.apk"; fi
             src="$RUNNER_TEMP/jadx-out-$version"
             "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$src" "$apk" > "output/analysis/jadx-$version.log" 2>&1
             grep -R -n -C 16 -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
