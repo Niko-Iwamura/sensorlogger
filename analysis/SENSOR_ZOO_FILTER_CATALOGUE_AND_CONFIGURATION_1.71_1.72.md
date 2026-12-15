@@ -377,8 +377,12 @@ A NaN guard is used by these filters. When the main update inputs contain NaN, t
 - This is a more stateful filter than the preceding quaternion-correction examples. Its implementation state includes gyro and accelerometer quaternions, acceleration/magnetic low-pass states, motion/rest detection, gyro-bias and bias-covariance state, and magnetic-disturbance detection/rejection state.
 - The inspected default internal configuration enables motion-based bias estimation, rest-based bias estimation and magnetic-disturbance rejection. Internal defaults include biasSigmaInit=0.5, biasForgettingTime=100 s, biasClip=2, biasSigmaMotion=0.1, biasSigmaRest=0.03, restMinT=1.5 s, restFilterTau=0.5 s, restThGyr=2, restThAcc=0.5, magCurrentTau=0.05 s, magRefTau=20 s, magNormTh=0.1, magDipTh=10°, magNewTime=20 s, magNewFirstTime=5 s, magNewMinGyr=20, magMinUndisturbedTime=0.5 s, magMaxRejectionTime=60 s and magRejectionFactor=2.
 - The Sensor Zoo UI exposes tauAcc=3 s and tauMag=9 s as the user parameters; the remaining values listed above are internal defaults, not user sliders.
-- The constructor/setup computes low-pass coefficients from the relevant time constants and sampling intervals. It maintains independent gyro/accelerometer/magnetometer timing state and estimates gyro bias with motion/rest-dependent logic. The magnetometer path maintains a reference norm/dip and candidate/rejection timers so disturbances do not immediately corrupt heading.
-- The class is recovered only partially in this report's code-item excerpt; runtime comparison remains necessary before a Kotlin implementation claims numerical VQF parity.
+- The constructor/setup computes low-pass coefficients from tauAcc/tauMag and the sampling intervals. It maintains independent gyro/accelerometer/magnetometer timing state. Its first 40 positive dt samples are collected; after sorting, the median cadence is used to set up coefficients. If the current cadence differs from that estimate by more than 20%, the filter reinitializes coefficients/state while preserving the current 6D quaternion and magnetic declination delta.
+- Each update runs gyro and accelerometer paths, and runs the magnetometer path only when all three optional magnetic values are finite and the cadence is positive. Output uses getQuat6D when no valid magnetometer update is supplied, otherwise getQuat9D.
+- The gyro path integrates bias-corrected angular velocity into gyrQuat. It includes rest detection and motion/rest-dependent gyro-bias estimation, with bias covariance/forgetting and clipping.
+- The accelerometer path performs rest detection against a low-pass acceleration estimate, filters acceleration using tauAcc, and updates accQuat so the 6D result combines gyro integration and gravity correction.
+- The magnetometer path tracks a reference magnetic-field norm and dip, candidate field changes and rejection/undisturbed timers. Disturbed magnetic updates can be rejected rather than immediately rotating the 9D heading.
+- This class is fully present in the recovered 1.72 pseudo-source range 666371–668575; the internal update helpers are _setup, _updateGyr, _updateAcc and _updateMag. Runtime comparison is still required before a Kotlin implementation claims numerical VQF parity.
 
 ### Step-counter implementations
 
@@ -421,6 +425,23 @@ TiltCompensatedCompass (HBC 668984–669169) implements:
 - Returns magneticBearing.
 
 This makes the smoothing parameter an angular interpolation factor, not a time constant. At alpha=1 the filter follows the current heading directly; at lower alpha it smooths the heading more heavily.
+
+### 1.71 versus 1.72 algorithm-body comparison
+
+The eight algorithm implementation windows were also compared independently of the category declarations. A normalized instruction-sequence comparison removes reconstructed source-line labels, register numbers and branch-target labels while retaining constants and executable pseudo-instructions. The observed similarity scores are:
+
+| Class | 1.71 pseudo-source | 1.72 pseudo-source | Normalized similarity |
+|---|---:|---:|---:|
+| ComplementaryFilter | 663048–663313 | 663646–663911 | 98.87% |
+| MadgwickFilter | 663314–663920 | 663912–664518 | 99.51% |
+| MahonyFilter | 663921–664729 | 664519–665327 | 99.63% |
+| EKFFilter | 664730–665770 | 665328–666368 | 99.71% |
+| VQFFilter | 665771–667977 | 666369–668575 | 99.91% |
+| AdaptiveStepCounter | 667978–668174 | 668576–668772 | 98.98% |
+| WindowedPeakStepCounter | 668175–668385 | 668773–668983 | 99.05% |
+| TiltCompensatedCompass | 668386–668919 | 668984–669517 | 99.63% |
+
+The small remaining differences are generated base-class/import identifiers and decompiler module indices, not algorithm operation differences in the compared windows. Reproduce this static comparison with [scripts/compare_sensor_zoo_algorithms.py](../scripts/compare_sensor_zoo_algorithms.py), passing the 1.71 and 1.72 pseudo-source files. The comparison normalizes decompiler labels; it is not a formal proof and does not replace runtime numerical equivalence tests.
 
 ### Algorithm-level caveats
 
