@@ -637,3 +637,37 @@ The seven local export routes are not one serializer. Preserve their separate in
 Implement each exporter as a transformation over a completed recording directory and an explicit ExportRequest. Keep file-selection, sidecar/media policy and output destination independent of serialization. Model results as typed success/failure plus warnings/fallback files; do not reproduce the original null-on-native-error behaviour. Use proper CSV parsing/writing and do not silently truncate XLSX at 10,000 rows.
 
 Evidence: [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md), [CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md), [EXPORT_UPDATE_ANALYSIS_1.72.md](EXPORT_UPDATE_ANALYSIS_1.72.md), and [NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md).
+
+
+## 20. Sensor Zoo filter and configuration contract
+
+Sensor Zoo is part of the local recording transformation chain. Its complete category/filter parameter catalogue, input-source requirements, enablers, route processing, settings UI and version comparison are documented in [SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md).
+
+The four standard categories are:
+
+- Orientation (AHRS): system output or Complementary, Madgwick, Mahony, EKF and VQF custom orientation fusion. Custom results can replace Gravity, Orientation and Accelerometer (User Acceleration).
+- Step Counter: system pedometer, Adaptive Threshold or Windowed Peak Detection. Custom result replaces Pedometer.
+- Compass: Basic Bearing or Tilt-Compensated Compass. Result replaces Compass magneticBearing.
+- Location: System Default or Linear Referencing. Route-derived distance, marker and cross-track offset are appended to Location.
+
+The processor pipeline order is transformData → cloakData → standardiseData → configured category processors → output mappings/transforms → recorder callback. Cloaking is therefore upstream of Sensor Zoo and affects the location values that Linear Referencing receives.
+
+The active mode and its parameter values are stored per category. When a filter mode is selected, the app constructs a fresh category state containing the selected mode and fills each parameter stateKey with that filter's defaultValue. If customized values would be discarded, it prompts Discard Changes?; Cancel leaves the old mode and values, Discard applies the new mode and default parameters.
+
+Filter requirements are enforced in both directions:
+- Selecting a filter with unmet requirements offers Enable Requirements and can automatically enable sensors, set sampling speeds, enable standardisation, request uncalibrated recording or set coordinate cloaking to Precise.
+- Changing another setting that would invalidate an active filter triggers a Sensor Zoo warning. Continue resets affected categories to System mode before applying the proposed setting; Nevermind cancels the proposed change.
+
+Important requirement nuance: the checks labelled “Inertial Sensor Sampling Rate at 100 Hz” and “Accelerometer Sampling Rate at 100 Hz” both check the Accelerometer speed equals 10 ms. Do not infer separate gyro/magnetometer speed checks from the display labels.
+
+The optional zooSystemBackup setting defaults false. When enabled, recording setup adds a local System<source> capture descriptor for each replacement output where the matching original sensor descriptor is enabled, using the original descriptor's sampleFrequencyMs. It preserves OS values alongside custom fusion output; it is local and is not part of remote publishing.
+
+Rebuild contract:
+- Keep filter definitions (inputs, output mapping, transformResult, parameter defaults/ranges, requirements and enablers) as data, and implement processors as deterministic core components.
+- Keep requirement validation in the settings/use-case layer so changes to sensor configuration cannot silently leave an invalid filter active.
+- Preserve the original parameter-reset confirmation UX.
+- Make the system-output backup option explicit and keep generated system streams separate from replacement outputs.
+- Preserve the distinction between outputs.replaces and outputs.appends.
+- Keep location route serialization/validation independent of UI drawing; validate geometry before activation and keep max-point limits explicit.
+
+Evidence: [SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md), [EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md).
