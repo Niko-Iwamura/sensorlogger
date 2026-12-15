@@ -1,0 +1,162 @@
+name: Inspect Sensor Logger 1.72 export implementation
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'Sensor Logger [1.72].zip.7z.*'
+      - '.github/workflows/inspect-sensorlogger-172.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 0
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip apktool
+          python3 -m pip install --break-system-packages "hermes-dec==0.1.8"
+      - name: Reassemble and extract archive
+        run: |
+          set -euo pipefail
+          mkdir -p work/archive work/payload work/decoded inspection-1.72
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          ps = sorted(Path(".").glob("Sensor Logger [1.72].zip.7z.[0-9][0-9][0-9]"))
+          if len(ps) < 2: raise SystemExit(f"Expected split parts, found {len(ps)}")
+          ns = [int(re.search(r"\.(\d{3})$", p.name).group(1)) for p in ps]
+          if ns != list(range(1, len(ps)+1)): raise SystemExit(f"Missing volume: {ns}")
+          with open("inspection-1.72/volume-manifest.tsv","w") as f:
+              total=0
+              for n,p in zip(ns,ps):
+                  s=p.stat().st_size; total+=s; f.write(f"{n:03d}\t{s}\t{p.name}\n")
+              f.write(f"TOTAL_BYTES\t{total}\n")
+          PY
+          7z t "Sensor Logger [1.72].zip.7z.001" | tee inspection-1.72/7z-test.txt
+          7z l "Sensor Logger [1.72].zip.7z.001" > inspection-1.72/7z-list.txt
+          7z x "Sensor Logger [1.72].zip.7z.001" -owork/archive -y -bd
+          find work/archive -type f -iname '*.zip' -print0 | while IFS= read -r -d '' z; do unzip -o "$z" -d work/payload >/dev/null; done
+          cp -a work/archive/. work/payload/ 2>/dev/null || true
+          find work/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort > inspection-1.72/apk-inventory.tsv
+          test -s inspection-1.72/apk-inventory.tsv
+      - name: Identify app APK and decode
+        run: |
+          set -euo pipefail
+          BASE=""
+          while IFS= read -r apk; do
+            n="$(basename "$apk" .apk | tr -cd '[:alnum:]_.-')"
+            apktool d -f -s -o "work/decoded/$n" "$apk" >/dev/null
+            if grep -q 'package="com.kelvin.sensorapp"' "work/decoded/$n/AndroidManifest.xml"; then BASE="$apk"; break; fi
+          done < <(find work/payload -type f -iname '*.apk' | sort)
+          test -n "$BASE" || { echo "com.kelvin.sensorapp base APK not found"; exit 1; }
+          echo "$BASE" > inspection-1.72/base-apk-path.txt
+          cp "$BASE" inspection-1.72/sensorlogger-1.72-base.apk
+          n="$(basename "$BASE" .apk | tr -cd '[:alnum:]_.-')"
+          cp "work/decoded/$n/AndroidManifest.xml" inspection-1.72/AndroidManifest.xml
+          mkdir -p inspection-1.72/bundle
+          unzip -p "$BASE" assets/index.android.bundle > inspection-1.72/bundle/index.android.bundle
+          test -s inspection-1.72/bundle/index.android.bundle
+          sha256sum inspection-1.72/sensorlogger-1.72-base.apk inspection-1.72/bundle/index.android.bundle > inspection-1.72/SHA256SUMS.txt
+          apktool d -f -o work/full-smali "$BASE" >/dev/null
+      - name: Decompile and compare export/storage path
+        run: |
+          set -euo pipefail
+          B=inspection-1.72/bundle/index.android.bundle
+          hbc-file-parser "$B" > inspection-1.72/hbc-file-parser.txt 2> inspection-1.72/hbc-file-parser.log
+          hbc-disassembler "$B" inspection-1.72/original-app.hasm > inspection-1.72/hbc-disassembler.log 2>&1
+          hbc-decompiler "$B" inspection-1.72/original-app-pseudo.js > inspection-1.72/hbc-decompiler.log 2>&1
+          test -s inspection-1.72/original-app-pseudo.js
+          gzip -1 -c inspection-1.72/original-app-pseudo.js > inspection-1.72/original-app-pseudo.js.gz
+          gzip -1 -c inspection-1.72/original-app.hasm > inspection-1.72/original-app.hasm.gz
+          strings -n 5 "$B" > inspection-1.72/bundle-strings.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import gzip, re, difflib
+          oldp=Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
+          old=gzip.open(oldp,"rt",encoding="utf-8",errors="replace").read().splitlines() if oldp.exists() else []
+          new=Path("inspection-1.72/original-app-pseudo.js").read_text(encoding="utf-8",errors="replace").splitlines()
+          rx=re.compile(r"prepareExport|exportRecording|saveFiles|writeTagsCsv|StorageAccessFramework|createFileAsync|writeAsStringAsync|ACTION_CREATE_DOCUMENT|DocumentsContract|ContentResolver|MediaStore|FileProvider|DocumentFile|openDocumentTree|FileSystem|Directory|downloadDirectory|documentDirectory|cacheDirectory|copyAsync|moveAsync|zipFolder|zipFiles|Share|Sharing|Intent\\.ACTION|FileOutputStream|getExternalFilesDir|openFileOutput|export.*(csv|json|xlsx|sqlite|kml)|(csv|json|xlsx|sqlite|kml).*export",re.I)
+          def excerpt(lines,title,path):
+              hits=[i for i,x in enumerate(lines) if rx.search(x)]; chosen=set()
+              for i in hits: chosen.update(range(max(0,i-18),min(len(lines),i+40)))
+              out=[f"# {title}","",f"Source lines: {len(lines)}",f"Matched lines: {len(hits)}",""]; last=-2
+              for i in sorted(chosen):
+                  if i>last+1: out.append("...")
+                  out.append(f"{i+1}: {lines[i]}"); last=i
+              Path(path).write_text("\\n".join(out)+"\\n",encoding="utf-8")
+              return hits
+          ho=excerpt(old,"Sensor Logger 1.71 export/storage source windows","inspection-1.72/EXPORT_SOURCE_1.71.md")
+          hn=excerpt(new,"Sensor Logger 1.72 export/storage source windows","inspection-1.72/EXPORT_SOURCE_1.72.md")
+          d=difflib.unified_diff(old,new,fromfile="1.71",tofile="1.72",n=3)
+          out=[]; active=False; remaining=0
+          for line in d:
+              if line.startswith("@@"): active=False; remaining=0
+              if rx.search(line): active=True; remaining=80
+              if active:
+                  out.append(line); remaining-=1
+                  if remaining<=0: active=False
+          Path("inspection-1.72/export-storage-focused-diff.patch").write_text("\\n".join(out)+"\\n",encoding="utf-8")
+          print(f"1.71 hits={len(ho)}, 1.72 hits={len(hn)}")
+          PY
+      - name: Trace native storage APIs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path("work/full-smali")
+          rx=re.compile(r"exportRecording|ACTION_CREATE_DOCUMENT|ACTION_OPEN_DOCUMENT_TREE|DocumentsContract|ContentResolver|MediaStore|DocumentFile|FileProvider|FileOutputStream|openFileOutput|getExternalFilesDir|ZipOutputStream|StorageAccessFramework|copyTo|moveTo",re.I)
+          out=["# Sensor Logger 1.72 native export/storage trace","","apktool-decoded DEX/Smali excerpts (not Java/Kotlin source).",""]
+          count=0
+          for p in sorted(root.rglob("*.smali")):
+              try: lines=p.read_text(encoding="utf-8",errors="replace").splitlines()
+              except OSError: continue
+              hits=[i for i,x in enumerate(lines) if rx.search(x)]
+              if not hits: continue
+              count+=1; out += [f"## {p.relative_to(root)}",f"Matched lines: {', '.join(str(i+1) for i in hits)}",""]
+              chosen=set()
+              for i in hits: chosen.update(range(max(0,i-9),min(len(lines),i+18)))
+              last=-2
+              for i in sorted(chosen):
+                  if i>last+1: out.append("...")
+                  out.append(f"{i+1}: {lines[i]}"); last=i
+              out.append("")
+          out.insert(3,f"Smali files with hits: {count}")
+          Path("inspection-1.72/NATIVE_EXPORT_STORAGE_TRACE.md").write_text("\\n".join(out)+"\\n",encoding="utf-8")
+          PY
+      - name: Publish focused findings to branch
+        run: |
+          set -euo pipefail
+          mkdir -p analysis
+          cat > analysis/CONTINUED_EXPORT_ANALYSIS_1.72.md <<'EOF'
+          # Sensor Logger 1.72 — export/storage analysis
+          Generated from the split archive added by commit 57d0483.
+          See adjacent source windows, focused version diff, and native DEX/Smali trace.
+          Decompiled pseudo-source is reconstructed output, not original JavaScript.
+          Smali is DEX disassembly, not Java/Kotlin source.
+          EOF
+          cp inspection-1.72/EXPORT_SOURCE_1.72.md analysis/EXPORT_SOURCE_WINDOWS_1.72.md
+          cp inspection-1.72/EXPORT_SOURCE_1.71.md analysis/EXPORT_SOURCE_WINDOWS_1.71_REFERENCE.md
+          cp inspection-1.72/export-storage-focused-diff.patch analysis/EXPORT_STORAGE_DIFF_1.71_TO_1.72.patch
+          cp inspection-1.72/NATIVE_EXPORT_STORAGE_TRACE.md analysis/NATIVE_EXPORT_STORAGE_TRACE_1.72.md
+          cp inspection-1.72/SHA256SUMS.txt analysis/SENSORLOGGER_1.72_SHA256SUMS.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/CONTINUED_EXPORT_ANALYSIS_1.72.md analysis/EXPORT_SOURCE_WINDOWS_1.72.md analysis/EXPORT_SOURCE_WINDOWS_1.71_REFERENCE.md analysis/EXPORT_STORAGE_DIFF_1.71_TO_1.72.patch analysis/NATIVE_EXPORT_STORAGE_TRACE_1.72.md analysis/SENSORLOGGER_1.72_SHA256SUMS.txt
+          git commit -m "Analyze Sensor Logger 1.72 export and storage implementation"
+          git push origin HEAD:inspect-original-apks
+      - name: Upload full inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensorlogger-1.72-export-analysis
+          path: inspection-1.72/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
