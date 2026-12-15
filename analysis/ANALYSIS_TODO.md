@@ -1,44 +1,38 @@
 # Original APK analysis TODO
 
-**Status date:** 2026-12-15  
+**Status date:** 2026-12-16  
 **Branch:** `inspect-original-apks`  
 **Companion status:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)
 
 This is the working task list for completing the original Sensor Logger 1.71/1.72 reverse engineering. It is an analysis plan, not an implementation checklist. Do not start Kotlin implementation from an item until its behaviour is sufficiently evidenced and the relevant contract is recorded.
 
-## Priority 0 — close the native sensor acquisition gap
+## Priority 0 — native sensor acquisition (static analysis complete)
 
-- [ ] Recover the complete 1.72 Smali body for `Llz7.i(ReadableArray)`.
-  - [ ] Trace sensor descriptor parsing and validation.
-  - [ ] Map every app sensor name to Android `Sensor.TYPE_*` or explain non-SensorManager sources.
-  - [ ] Recover null/missing/zero/negative sampling-period handling.
-  - [ ] Trace calls to `SensorManager.getDefaultSensor`, `registerListener`, and related APIs.
-  - [ ] Record registration flags, sampling period units and maximum report latency if present.
-  - [ ] Record missing hardware, duplicate request and registration-failure behaviour.
-- [ ] Recover `Llz7.e(List)` and the complete frequency-change path.
-  - [ ] Determine whether it mutates registrations, unregisters/re-registers, or changes state consumed elsewhere.
-  - [ ] Determine behaviour for removed, newly added and unchanged sensors.
-  - [ ] Determine whether Compass synthetic Magnetometer requests are handled specially.
-- [ ] Recover `Llz7.k()` and `Llz7.l()`.
-  - [ ] Identify actual start/stop state transitions.
-  - [ ] Explain why start helper is called on normal and early-failure paths.
-  - [ ] Explain the duplicate stop-helper call in background stop.
-  - [ ] Establish idempotence and error behaviour from code, not method names.
-- [ ] Trace sensor callback implementation and payload construction.
-  - [ ] Recover `onSensorChanged` / listener callback path.
-  - [ ] Record app source name, values array shape, accuracy and metadata fields.
-  - [ ] Determine `SensorEvent.timestamp` clock origin and nanosecond conversion.
-  - [ ] Determine callback Handler/Looper/threading.
-  - [ ] Trace event batching, send mode and flush interval independently of sensor sampling.
-- [ ] Compare all relevant helper classes and service code between 1.71 and 1.72.
-  - [ ] Do not limit the version comparison to `ReactNativeBackgroundSensorsModule`.
-- [ ] Publish a complete native-acquisition report with Smali anchors, language-independent pseudocode, state transitions, contracts, failure paths, version comparison and Kotlin parity requirements.
+- [x] Recover `Llz7.i(ReadableArray)`, including descriptor storage, threshold setup and queue reset.
+- [x] Recover `Llz7.e(List)`, including source dispatch, sensor resolution, unregister/re-register behaviour, requested sampling-period conversion and max-report-latency input.
+- [x] Map Android sensor types to original app source names, including API-gated sensors and duplicate-source aliases.
+- [x] Trace missing hardware, unsupported sensor types, false registration return and thrown registration exceptions.
+- [x] Recover `Llz7.k()` and `Llz7.l()`, including start/reset, location cleanup, global listener unregister, final queue handling and HandlerThread shutdown.
+- [x] Trace the `kz7` SensorEventListener callback and payload fields, accuracy, orientation conversion, pedometer baseline and barometer relative-altitude baseline.
+- [x] Recover timestamp clock-domain conversion and the shared HandlerThread path.
+- [x] Separate hardware sampling period, Android max report latency, native per-source filtering, app-side queue timing and the existing JavaScript gate.
+- [x] Trace fused/GPS/network location callback dispatch and the fine/coarse permission mismatch.
+- [x] Trace React host pause/resume/destroy and the BackgroundService foreground-notification/start/stop/task-removal path.
+- [x] Compare the retained native acquisition/service classes between 1.71 and 1.72.
+- [x] Publish [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md) with Smali anchors, pseudocode, contracts, parity requirements and runtime fixtures.
 
-**Exit criterion:** the native acquisition contract is sufficiently complete to implement each supported Android sensor without guessing sensor IDs, rate units, event timestamps or teardown semantics.
+**Static-analysis exit:** core acquisition path documented. This does not mean runtime parity is proven.
+
+### Residual acquisition-specific gaps
+
+- [ ] Recover the delayed event-flush Runnable body (`ba`) and confirm exact reschedule semantics.
+- [ ] Resolve the fused LocationRequest builder (`kx4`) method semantics.
+- [ ] Resolve fallback sensor-selection helper `b41.Y(list)`.
+- [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
 ## Priority 1 — finish native capture-source contracts
 
-- [ ] Trace `BackgroundService.smali` end-to-end.
+- [x] Trace `BackgroundService.smali` foreground notification, start/restart entry point, task removal, destruction, permission-dependent foreground-service type and promotion fallback (static evidence in the native acquisition report).
   - [ ] Foreground notification creation/update/removal.
   - [ ] Service start, restart, task removal and destruction.
   - [ ] Permission checks and Android-version-specific branches.
