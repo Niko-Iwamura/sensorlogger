@@ -14,9 +14,9 @@ The Records bulk-delete path:
 4. On confirmation, maps each selected record to its path and calls deletePaths(paths).
 
 HBC anchors:
-- deletePaths helper: 1.72 pseudo-source lines 1067123–1067135.
-- selection-to-path mapping and delete confirmation callback: 1.72 pseudo-source lines 1157940–1158010.
-- backup warning condition: CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md, source window 1155980–1156091 (see the report's line-numbered trace).
+- deletePaths helper: 1.71 pseudo-source lines 1065245–1065257; 1.72 lines 1067123–1067135.
+- backup warning condition: 1.71 pseudo-source lines 1155980–1156091; 1.72 lines 1157891–1157931.
+- selection-to-path mapping and destructive Alert callback: 1.71 pseudo-source around 1156030–1156100; 1.72 lines 1157940–1158010.
 
 The path list contains recording.path only. The delete helper does not enumerate export output paths or pass separate Audio/Camera paths.
 
