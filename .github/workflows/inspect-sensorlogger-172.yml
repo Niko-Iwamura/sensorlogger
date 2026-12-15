@@ -59,6 +59,7 @@ jobs:
         continue-on-error: true
         run: |
           set -uo pipefail
+          set +e
           git clone --depth 1 https://github.com/P1sec/hermes-dec.git "$RUNNER_TEMP/hermes-dec"
           python3 -m venv "$RUNNER_TEMP/hermes-dec-venv"
           source "$RUNNER_TEMP/hermes-dec-venv/bin/activate"
@@ -83,13 +84,18 @@ jobs:
               "prepareExport", "writeTagsCsv", "sqlite", "xlsx",
               "processQueue", "queueExportTask", "readLines2",
               "saveAndExport", "exportRecording", "createDocument",
+              "getParquetOptionsFromState", "nativeExport", "parquet",
+              "exportParquet", "Parquet",
           ]
           terms = [
               "op-sqlite", "saveAndExport", "prepareExport", "writeTagsCsv",
               "exportRecording", "StorageAccessFramework", "treeUri",
               "takePersistableUriPermission", "openOutputStream",
               "createDocument", "RNZipArchive", "expo-file-system",
-              "expo-document-picker", "Tags.csv",
+              "expo-document-picker", "Tags.csv", "Parquet",
+              "PARQUET_FORMAT", "fileFormatParquet", "parquetCompact",
+              "parquetCompressionLevel", "keptAsCsv", "nativeExport",
+              "getParquetOptionsFromState", "sensorlogger-parquet",
           ]
           reports = []
           for version in ("1.71", "1.72"):
@@ -109,7 +115,13 @@ jobs:
                   reports.append(f"## Anchor {term}: {len(hits)} hit(s)")
                   if hits:
                       pos = hits[0]
-                      reports.append(f"first source line: {text.count(chr(10), 0, pos)+1}")
+                      line_no = text.count(chr(10), 0, pos)+1
+                  reports.append(f"first source line: {line_no}")
+                  before = text.rfind("\\n", 0, pos)
+                  after = text.find("\\n", pos)
+                  lo = max(0, line_no-3)
+                  hi = min(len(lines), line_no+4)
+                  reports.extend(f"{j+1:>8}: {lines[j]}" for j in range(lo-1, hi))
               reports.append("")
           (root / "export-focused-comparison.txt").write_text("\n".join(reports), encoding="utf-8")
           print((root / "export-focused-comparison.txt").stat().st_size, "bytes of focused comparison")
