@@ -87,7 +87,7 @@ The constructor called by Llz7.e is kx4(100, periodMs). Priority 100 is Google P
 - d(periodMs) sets minUpdateIntervalMillis.
 - b(10000) sets maxUpdateAgeMillis to 10 seconds.
 - c(maxUpdateDelayMillis) is not called; its default is zero.
-- The build method normalizes minUpdateInterval to no greater than interval, and maxUpdateDelay to no less than minUpdateInterval.
+- The build method normalizes minUpdateInterval to no greater than interval, and maxUpdateDelay to no less than interval.
 - For the app's values, the resulting request has interval=p, minUpdateInterval=p, maxUpdateDelay=p, maxUpdateAge=10,000 ms, duration=Long.MAX_VALUE, maxUpdates=Integer.MAX_VALUE, minUpdateDistance=0, waitForAccurateLocation=true, default granularity/throttle fields, and an empty/default WorkSource.
 - The callback is registered with the SensorPipelineThread Looper after the old fused callback is removed.
 
@@ -229,7 +229,7 @@ The SensorEvent timestamp shares the elapsedRealtimeNanos clock domain ([Android
 
 Location uses Location.getElapsedRealtimeNanos() and the same offset (lz7.smali:272–879). Output fields: latitude, longitude, altitude, bearing, speed and horizontalAccuracy; API 26+ adds verticalAccuracy, speedAccuracy, bearingAccuracy; API 34+ adds altitudeAboveMeanSeaLevel and mslAltitudeAccuracy (null when unavailable).
 
-Fused provider uses builder kx4 (lz7.smali:1101–1277): constructor priority=100 (PRIORITY_HIGH_ACCURACY) and interval=periodMs converted to long; d(period) sets minUpdateIntervalMillis=period; b(10000) sets maxUpdateAgeMillis=10,000 ms; a() builds the LocationRequest. The builder normalizes minUpdateInterval to no greater than interval and maxUpdateDelay to no less than minUpdateInterval. With the app's values, the resulting request has interval=p, minUpdateInterval=p, maxUpdateDelay=p (builder default 0 raised to the minimum interval), maxUpdateAge=10,000 ms, duration Long.MAX_VALUE, maxUpdates Integer.MAX_VALUE, minDistance 0, waitForAccurateLocation=true, default granularity/throttle settings and no WorkSource. It supplies the callback plus SensorPipelineThread Looper. GPS/network use LocationManager.isProviderEnabled, remove existing listener and call requestLocationUpdates(provider, minTimeMs, 0.0f, listener) (lz7.smali:1280–1437, helper f at 1667–1747). That overload does not explicitly pass the SensorPipelineThread Handler.
+Fused provider uses builder kx4 (lz7.smali:1101–1277): constructor priority=100 (PRIORITY_HIGH_ACCURACY) and interval=periodMs converted to long; d(period) sets minUpdateIntervalMillis=period; b(10000) sets maxUpdateAgeMillis=10,000 ms; a() builds the LocationRequest. The builder normalizes minUpdateInterval to no greater than interval and maxUpdateDelay to no less than interval. With the app's values, the resulting request has interval=p, minUpdateInterval=p, maxUpdateDelay=p (builder default 0 raised to the minimum interval), maxUpdateAge=10,000 ms, duration Long.MAX_VALUE, maxUpdates Integer.MAX_VALUE, minDistance 0, waitForAccurateLocation=true, default granularity/throttle settings and no WorkSource. It supplies the callback plus SensorPipelineThread Looper. GPS/network use LocationManager.isProviderEnabled, remove existing listener and call requestLocationUpdates(provider, minTimeMs, 0.0f, listener) (lz7.smali:1280–1437, helper f at 1667–1747). That overload does not explicitly pass the SensorPipelineThread Handler.
 
 ### Permission mismatch
 
