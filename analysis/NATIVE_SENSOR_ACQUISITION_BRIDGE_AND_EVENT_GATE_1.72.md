@@ -106,7 +106,7 @@ lastForwardedNs[source] + thresholdNs[source] < event.timeNs
 
 The comparison is strict: an event exactly on the threshold boundary is not forwarded. The 0.95 multiplier means the JS gate uses 95% of the configured nominal interval, rather than a full interval.
 
-The same gate is applied item-by-item when the native event payload is an array. This means the JS layer can drop events even after Android has delivered them; the configured period is therefore not necessarily the CSV row cadence.
+The same gate is applied item-by-item when the native event payload is an array. The wrapper also has a special-source list that bypasses the interval comparison but still updates the last-forwarded timestamp. This means the JS layer can drop events even after Android has delivered them; the configured period is therefore not necessarily the CSV row cadence.
 
 ### Frequency updates
 
