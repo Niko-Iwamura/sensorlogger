@@ -2,7 +2,7 @@
 
 **Analysis status:** substantial static source recovery; runtime validation remains open.  
 **Branch:** inspect-original-apks  
-**Evidence run:** [Actions run 49606275531](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49606275531)  
+**Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
 **Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16910669182.
 
 This report covers non-SensorManager local capture adapters and how camera/audio media is associated with a recording. The native SensorManager and location path is covered separately in [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
