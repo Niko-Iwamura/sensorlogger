@@ -45,7 +45,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace the JS Brightness polling getter and distinguish display brightness from TYPE_LIGHT illuminance.
 - [x] Trace the JS Activity enablement check, native motion event subscription/start/stop wrapper, timestamp and recorded payload.
 - [x] Confirm Android Headphone permission helper returns false; no Android Headphone capture path is exposed.
-- [x] Inspect the APK's MotionEventStore and record its segmented JSONL limits and 1,000-event read cap, while keeping its caller relationship unresolved.
+- [x] Inspect MotionEventStore segmented JSONL persistence and its 1,000-event read cap.
+- [x] Identify MotionEventStore.append caller as MotionActivityUpdatesReceiver.onReceive; establish that its manifest receiver has no intent-filter, the module PendingIntent is implicit, and readAllAndClear has no direct DEX caller. Do not treat this spool as part of the live Activity event path without runtime evidence.
 - [x] Trace NetInfo provider type/transport classification, connected/reachability calculation and NetworkCallback state changes.
 - [x] Trace Wi-Fi SSID/BSSID, 0–99 RSSI strength level, frequency MHz, IPv4 address/netmask and link-speed fields.
 - [x] Trace cellular carrier and subtype-derived generation (including the original HSPA+ → 4g classification).
@@ -54,15 +55,16 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Validate permission denial, captive portal, VPN, Ethernet, disconnected, Wi-Fi and cellular generation results on Android versions in scope.
 - [ ] Resolve the microphone move/unlink closure flags and discardAudio meaning.
 - [ ] Resolve camera photo persistence truth table for enabled, skip and sendPhotos.
-- [ ] Extract the native Expo Brightness Android module and establish its exact Settings.System/window-brightness/API fallback path; HBC polling alone is not enough.
-- [ ] Trace Light and remaining device-state adapters not covered by the sensor acquisition helper.
-- [ ] Isolate the native MotionActivityTracker module implementation, permission requirements, Android recognition API, event-to-category mapping and service lifecycle.
-- [ ] Find a concrete caller for MotionEventStore.append/readAllAndClear before treating its spool as part of Sensor Logger's Activity recorder.
+- [x] Extract and trace the native ExpoBrightness module, including effective window/system brightness fallback, Settings.System normalization, WRITE_SETTINGS handling and the JS polling path.
+- [x] Trace Light as Android TYPE_LIGHT / lux through the native sensor mapping and SensorEventListener.
+- [ ] Trace remaining device-state adapters not covered by the sensor acquisition helper.
+- [x] Isolate the native MotionActivityTracker module, ACTIVITY_RECOGNITION permission, Google Play services request interval, dynamic receiver lifecycle, event payload and activity/confidence mapping.
+- [x] Resolve MotionEventStore reachability: append is called by the manifest receiver only; no direct readAllAndClear caller exists and the receiver has no intent-filter, so the spool is not proven active.
 - [ ] Trace battery status update side-effects and other non-SensorManager adapters individually where used by the local recording pipeline.
 - [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
 - [ ] Validate Activity state/confidence events and Brightness values against the original app on Android.
 
-**Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
+**Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md), [EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
 
 **Exit criterion:** every in-scope capture source has a source-level contract, output schema, timestamp/interval policy, permissions, failure paths and stop/cleanup behaviour. Items still unchecked above must remain explicit rather than becoming guessed placeholders.
 
