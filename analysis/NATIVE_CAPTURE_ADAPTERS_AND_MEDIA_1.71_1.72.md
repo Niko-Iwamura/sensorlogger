@@ -324,7 +324,9 @@ HBC photo flow around 1447925–1448145:
 - otherwise the local branch either moves the temporary file into <current recording directory>/Camera/<timestamp>.jpg or unlinks the temporary path;
 - the local move/unlink decision uses a separate captured Boolean, not simply the sendPhotos property.
 
-The move target, unlink call and base64 branch are proven. The complete truth table for the combined HTTP-push/MQTT/Stream sendPhotos, enabled and skip values, and the source of the separate local move/unlink Boolean, are not yet proven from the decompiler. These remote flags are outside the requested rebuild scope; the local persistence condition still needs to be mapped before claiming exact camera parity.
+The move target, unlink call and base64 branch are proven. The UI labels the transport-level skip property as “Skip Writing” and describes it as “Skip writing data to disk to save space, and only stream to the server. Data is not saved if the transfer fails.” The camera callback's separate local move/unlink Boolean is consistent with that skip-writing state: true unlinks the temporary photo; false moves it into the recording's Camera directory. The closure-slot provenance of that Boolean is not fully reconstructed, so record this mapping as a high-confidence inference rather than a proven direct variable identity.
+
+The sendPhotos properties belong to HTTP Push, MQTT and Stream and are remote base64-payload options (“Send Images”; video mode unsupported). Their combined priority/selection truth table is not required for this local-only rebuild because all three remote publishing features are explicitly excluded. For the requested rebuild scope, do not implement those remote branches or Skip Writing; persist locally captured photos into Camera/ by default.
 
 HBC video flow around 1448463–1448540:
 - starts CameraView recording as MP4;
