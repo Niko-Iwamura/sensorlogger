@@ -210,6 +210,15 @@ jobs:
               cp "$f" "$target/$rel"
             done < "output/analysis/smali-$version-matching-files.txt"
           done
+          # Export dispatcher helper has the same obfuscated descriptor in both APKs.
+          # Include it even when its old body does not match the newer Parquet grep terms.
+          for version in 1.71 1.72; do
+            decoded="$RUNNER_TEMP/apktool-$version"
+            if [ -f "$decoded/smali/ikb.smali" ]; then
+              cp "$decoded/smali/ikb.smali" "output/analysis/smali-$version-selected/ikb.smali"
+            fi
+          done
+          diff -u output/analysis/smali-1.71-selected/ikb.smali output/analysis/smali-1.72-selected/ikb.smali > output/analysis/export-dispatcher-1.71-vs-1.72.diff || true
           diff -u output/analysis/manifest-1.71-permissions.txt output/analysis/manifest-1.72-permissions.txt > output/analysis/manifest-permission-diff.txt || true
           diff -ru output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected > output/analysis/selected-smali-diff.txt || true
       - name: Upload 1.72 export analysis
