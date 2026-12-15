@@ -313,7 +313,7 @@ Consequences:
 - A recording can disappear from the Records list before its path cleanup has completed.
 - The delete UI does not receive a joined success/failure result for all file removals through this path.
 - A failed or delayed unlink can leave orphaned files after the catalogue entry is removed.
-- The exact recursive-delete semantics of the native fs.unlink delegate remain dependent on Ll37.a(File), called by ReactNativeBlobUtil.unlink at Smali 10441–10471. l37.smali was identified in the complete APK path inventory but was not retained in the P1 artifact used for this report. Do not yet claim the exact directory recursion algorithm.
+- Native recursive-delete semantics are now recovered: ReactNativeBlobUtil.unlink constructs a java.io.File and calls l37.a(File), which recursively traverses listFiles() children before deleting the parent. listFiles()==null throws; File.delete()==false only logs and does not propagate failure. The wrapper reports success if no exception is thrown. See [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md) for DEX anchors and failure semantics.
 
 The extension list is evidence of cleanup candidates, not proof that every candidate exists or that each deletion succeeds. The 1.72 list includes .parquet; 1.71 predates the Parquet export branch.
 
