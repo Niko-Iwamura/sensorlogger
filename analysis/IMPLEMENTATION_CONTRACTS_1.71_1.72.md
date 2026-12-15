@@ -491,6 +491,8 @@ The live receiver extracts ActivityRecognitionResult, selects only the first pro
 - confidence: HIGH at >=80, MEDIUM at 60–79, LOW below 60;
 - timestamp: ActivityRecognitionResult timestamp in milliseconds.
 
+The JS wrapper maps state/confidence, but the persisted CSV callback drops confidence and transitionType and replaces the native timestamp with Date.now()*1e6. The CSV row is name=activity, values.activity=<mapped state>, with callback-time wall-clock epoch-like nanoseconds. Do not persist the native timestamp unless intentionally changing parity.
+
 Activity type codes: 0 AUTOMOTIVE, 1 CYCLING, 2 WALKING, 3 STATIONARY, 4 UNKNOWN, 5 TILTING, 7 WALKING, 8 RUNNING, other UNKNOWN.
 
 Compatibility decision: preserve the first-probable-activity selection, 3-second request interval, event field names, timestamp unit and confidence buckets. The always-ENTER transition is original behaviour, not a genuine enter/exit classification. Preserve it only if strict compatibility is desired; any corrected transition semantics must be an explicit rebuild deviation.
