@@ -279,6 +279,7 @@ jobs:
               smali/com/mrousavy/camera/react \
               smali_classes2/expo/modules/audio \
               smali_classes2/expo/modules/battery \
+              smali_classes2/expo/modules/brightness \
               smali_classes2/expo/modules/filesystem \
               smali_classes2/expo/modules/location; do
               src="$decoded/$rel"
@@ -342,6 +343,16 @@ jobs:
                 encoding="utf-8"
             )
             PY
+
+            # Keep custom/Expo Brightness and Activity Recognition implementations.
+            # The module names are not all in predictable package folders after R8.
+            grep -R -l -E 'MotionActivityTracker|ActivityRecognitionClient|DetectedActivity|BrightnessModule|getBrightnessAsync|BRIGHTNESS_MODE|ACTION_SCREEN_OFF' "$decoded"/smali* 2>/dev/null | sort -u > "$dest/SOURCE_ADAPTER_HITS.txt" || true
+            while IFS= read -r f; do
+              [ -f "$f" ] || continue
+              rel=$(realpath --relative-to="$decoded" "$f")
+              mkdir -p "$dest/$(dirname "$rel")"
+              cp "$f" "$dest/$rel"
+            done < "$dest/SOURCE_ADAPTER_HITS.txt"
 
             # Find code that directly creates/writes/flushes native files.
             # Exact API calls are used rather than broad OutputStream matches.
