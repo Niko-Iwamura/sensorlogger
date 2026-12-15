@@ -39,7 +39,7 @@ Consequences:
 - a failed or delayed unlink can leave orphaned directory contents or export variants after the catalogue entry is removed;
 - the export suffix list is a set of cleanup candidates, not proof that each artifact exists or that deletion succeeds.
 
-The 1.72 list adds .parquet; 1.71 predates the Parquet export branch.
+The 1.72 list adds .parquet.zip; 1.71 predates the Parquet export branch.
 
 ## 3. Native recursive unlink implementation
 
