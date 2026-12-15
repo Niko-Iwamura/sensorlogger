@@ -181,6 +181,37 @@ jobs:
               echo "No JADX sources directory created for $version" >> "output/analysis/jadx-$version.log"
             fi
           done
+      - name: Decode Android bridges and compare Java/Smali declarations
+        if: always()
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          set +e
+          sudo apt-get install -y apktool
+          mkdir -p output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected
+          for version in 1.71 1.72; do
+            if [ "$version" = "1.71" ]; then apk="output/reference171/payload/com.kelvin.sensorapp.apk"; else apk="output/payload/base.apk"; fi
+            decoded="$RUNNER_TEMP/apktool-$version"
+            apktool d -f -r -o "$decoded" "$apk" > "output/analysis/apktool-$version.log" 2>&1
+            echo "apktool_exit=$?" >> "output/analysis/apktool-$version.log"
+            if [ -f "$decoded/AndroidManifest.xml" ]; then
+              grep -n -E 'uses-permission|uses-feature|uses-sdk|application' "$decoded/AndroidManifest.xml" > "output/analysis/manifest-$version-permissions.txt" || true
+            fi
+            smali="$decoded/smali"
+            [ -d "$smali" ] || smali="$decoded"
+            find "$decoded" -type f -name '*.smali' -print | sort > "output/analysis/smali-$version-files.txt"
+            grep -R -n -C 16 -E 'ParquetExporter|nativeExport|keptAsCsv|ZstdModule|exportRecording|reScanAndLoadWifiList|startScan|getScanResults|NetInfo|ConnectivityManager|takePersistableUriPermission|ACTION_OPEN_DOCUMENT_TREE|fromTreeUri|Settings\$Secure|ANDROID_ID|uniqueId' "$decoded"/smali* > "output/analysis/smali-$version-bridge-hits.txt" 2>/dev/null || true
+            grep -R -l -E 'ParquetExporter|nativeExport|keptAsCsv|ZstdModule|exportRecording|reScanAndLoadWifiList|startScan|getScanResults|NetInfo|ConnectivityManager|takePersistableUriPermission|ACTION_OPEN_DOCUMENT_TREE|fromTreeUri|Settings\$Secure|ANDROID_ID|uniqueId' "$decoded"/smali* 2>/dev/null | sort -u > "output/analysis/smali-$version-matching-files.txt" || true
+            target="output/analysis/smali-$version-selected"
+            while IFS= read -r f; do
+              [ -f "$f" ] || continue
+              rel="${f#"$decoded/"}"
+              mkdir -p "$target/$(dirname "$rel")"
+              cp "$f" "$target/$rel"
+            done < "output/analysis/smali-$version-matching-files.txt"
+          done
+          diff -u output/analysis/manifest-1.71-permissions.txt output/analysis/manifest-1.72-permissions.txt > output/analysis/manifest-permission-diff.txt || true
+          diff -ru output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected > output/analysis/selected-smali-diff.txt || true
       - name: Upload 1.72 export analysis
         if: always()
         uses: actions/upload-artifact@v4
