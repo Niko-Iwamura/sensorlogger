@@ -543,7 +543,7 @@ Evidence and exact DEX offsets: see the NetInfo subsection in [NATIVE_CAPTURE_AD
 
 ## 16. Records deletion and recursive local cleanup
 
-The Records details delete action checks backup state and warns when backup is enabled and the selected record is missing or not marked backedUp. On confirmation, it derives a base path from the recordings root and recording.path, then schedules safeUnlink for the known export variants (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet in 1.72) and for the base recording path itself.
+The Records details delete action checks backup state and warns when backup is enabled and the selected record is missing or not marked backedUp. On confirmation, it derives a base path from the recordings root and recording.path, then schedules safeUnlink for the known export variants (.json, .zip, .csv, .xlsx, .kml, .sqlite; plus .parquet.zip in 1.72) and for the base recording path itself.
 
 safeUnlink checks fs.exists(path) before calling fs.unlink(path). The extension loop and outer forEach do not await those asynchronous operations; removeRecordings is dispatched without waiting for filesystem completion.
 
