@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `505f5952a4f18442bb18fd8a97ece578d969654a`  
+**Last reviewed branch HEAD:** `61dd90af99d18075665bf3d9e3b944dde2e2d6c8`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -60,7 +60,7 @@ A local Android file picker or local destination provider remains in scope where
 | Metadata.csv | Documented (static) | Schema version 3 and fields are recovered; writeMetadata/rewriteMetadata use writeFile with default append=false, so the file is replaced. Byte-level output and time formatting still need fixtures. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
-| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning, selected recording.path mapping, recursive nested-media removal and export exclusion are traced. Original deletion is fire-and-forget and can report success after File.delete failures; rebuild should await and propagate failures. |
+| Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning, selected recording.path mapping, recursive nested-media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet in 1.72) are traced. Original deletion is fire-and-forget and can report success after File.delete failures; rebuild should await and propagate failures. |
 | Naming / Smart Name / cache | Documented with validation | Token generation, presets, sanitization, priority, cache cap and matching are traced. Device/geocoder output requires fixtures. |
 | Filters and Sensor Zoo | Partial | Tag AND semantics, event transform order, location cloaking and Sensor Zoo processor mapping are documented. Full UI control inventory and all processor contracts need review. |
 | Annotation / Orientation Set Zero | Documented with validation | Event schema, press duration, comma normalization, empty bookmark and one-shot Orientation baseline are traced. CSV compatibility and quaternion fixtures remain needed. |
