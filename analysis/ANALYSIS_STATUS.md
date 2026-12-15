@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `d7bb4d26b190611f33e33383b7adc4d42a7df646`  
+**Last reviewed branch HEAD:** `505f5952a4f18442bb18fd8a97ece578d969654a`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -52,7 +52,7 @@ A local Android file picker or local destination provider remains in scope where
 |---|---|---|
 | APK/Hermes evidence inventory | Documented | 1.71/1.72 archives, Hermes bundle workflow, Smali traces and reproducible source windows are indexed. Pseudo-source is imperfect and must not be treated as original JS. |
 | Sensor settings and per-source rates | Documented (static) | Source/type mapping, sampling-period conversion, max report latency, native frequency re-registration and callback payloads are documented. UI/device edge cases still need fixtures. |
-| Android sensor acquisition | Documented (static) | `Llz7.i/e/k/l`, shared state maps, `kz7` SensorEventListener, `jz7`/`iz7` location callbacks, handler thread, event queue and stop cleanup are traced in [the native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Runtime delivery and residual helper semantics remain open. |
+| Android sensor acquisition | Documented (static) | `Llz7.i/e/k/l`, shared state maps, `kz7` SensorEventListener, `jz7`/`iz7` location callbacks, `ba.run` queue flush, `kx4` fused LocationRequest builder, `b41.Y` sensor fallback, handler thread, event queue and stop cleanup are traced in [the native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Runtime delivery and platform-specific edge cases remain open. |
 | Native event bridge / JS gate | Documented | Per-source 95% timestamp gate, strict comparison, frequency update path and Compass-to-magnetometer remapping are documented. |
 | Location / battery / light / other native adapters | Partial | Location, battery and TYPE_LIGHT/lux paths are documented. ExpoBrightness effective-window/system fallback and native MotionActivityTracker Google Play services pipeline are traced in focused reports. Android Headphone permission is hardcoded false; other device-state adapters and runtime fixtures remain open. |
 | Recording lifecycle | Partial | Bridge start/stop, `BackgroundService` notification/foreground promotion, wake-lock path, host pause/resume, audio MediaRecorder lifecycle and camera recording delegation are traced. Checkpoint/stop Promise.all failure can leave partial writer rotation and skip downstream audio cleanup; media finalization and platform behaviour still need fixtures. |
