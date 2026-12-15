@@ -23,11 +23,11 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 
 **Static-analysis exit:** core acquisition path documented. This does not mean runtime parity is proven.
 
-### Residual acquisition-specific gaps
+### Residual acquisition-specific work
 
-- [ ] Recover the delayed event-flush Runnable body (`ba`) and confirm exact reschedule semantics.
-- [ ] Resolve the fused LocationRequest builder (`kx4`) method semantics.
-- [ ] Resolve fallback sensor-selection helper `b41.Y(list)`.
+- [x] Recover ba.run dispatch key 12: clear the scheduled flag, snapshot/replace the queue, update the batch clock and emit the batch; subsequent events can schedule another flush.
+- [x] Resolve kx4 LocationRequest construction: high-accuracy priority, requested interval/min interval, builder-normalized max delay, 10 s max initial update age and remaining defaults.
+- [x] Resolve b41.Y(list): return the first list element, or null when empty.
 - [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
 ## Priority 1 — native capture-source contracts (partial static analysis complete)
