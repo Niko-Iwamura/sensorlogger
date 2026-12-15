@@ -221,6 +221,18 @@ jobs:
           diff -u output/analysis/smali-1.71-selected/ikb.smali output/analysis/smali-1.72-selected/ikb.smali > output/analysis/export-dispatcher-1.71-vs-1.72.diff || true
           diff -u output/analysis/manifest-1.71-permissions.txt output/analysis/manifest-1.72-permissions.txt > output/analysis/manifest-permission-diff.txt || true
           diff -ru output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected > output/analysis/selected-smali-diff.txt || true
+      - name: Cross-check 1.71 filename formatter and duration sort in raw Hermes disassembly
+        if: always()
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          mkdir -p output/analysis/raw-hasm
+          if [ -f analysis/original-apk-1.71/original-app.hasm.gz ]; then
+            zgrep -n -A 180 -B 12 -E 'makePath|DATETIME_UTC_FORMATTED|longestDuration|shortestDuration' analysis/original-apk-1.71/original-app.hasm.gz > output/analysis/raw-hasm/filename-and-sort-hits.txt || true
+            zgrep -n -A 180 -B 12 -E 'findClosestLocation|cacheNamesSubtitle|Cache Names' analysis/original-apk-1.71/original-app.hasm.gz > output/analysis/raw-hasm/cached-name-hits.txt || true
+          else
+            echo "original-app.hasm.gz unavailable in checkout" > output/analysis/raw-hasm/missing.txt
+          fi
       - name: Upload 1.72 export analysis
         if: always()
         uses: actions/upload-artifact@v4
