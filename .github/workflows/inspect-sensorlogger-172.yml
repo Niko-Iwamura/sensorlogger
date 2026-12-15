@@ -128,7 +128,8 @@ jobs:
         continue-on-error: true
         run: |
           set -uo pipefail
-          mkdir -p output/analysis/jadx-1.71-selected output/analysis/jadx-1.72-selected
+          set +e
+          mkdir -p output/analysis/jadx-1.71-selected output/analysis/jadx-1.72-selected output/analysis/native-1.71 output/analysis/native-1.72
           for spec in "1.71:output/reference171/payload/com.kelvin.sensorapp.apk" "1.72:output/payload/base.apk"; do
             version="${spec%%:*}"
             apk="${spec#*:}"
@@ -136,26 +137,49 @@ jobs:
             echo "=== $version DEX string indicators ===" >> output/analysis/dex-storage-string-inventory.txt
             mkdir -p "$dexdir"
             unzip -oq "$apk" 'classes*.dex' -d "$dexdir"
+            echo "unzip_dex_exit=$?" >> output/analysis/dex-storage-string-inventory.txt
             for dex in "$dexdir"/classes*.dex; do
               [ -f "$dex" ] || continue
               echo "-- $dex --" >> output/analysis/dex-storage-string-inventory.txt
-              strings -a "$dex" | grep -Ei 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|op-sqlite|Database' | sort -u >> output/analysis/dex-storage-string-inventory.txt || true
+              strings -a "$dex" | grep -Ei 'ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|op-sqlite|Database' | sort -u >> output/analysis/dex-storage-string-inventory.txt || true
             done
           done
+
+          unzip -p output/reference171/payload/config.arm64_v8a.apk lib/arm64-v8a/libreactnativezstd.so > output/analysis/native-1.71/libreactnativezstd.so
+          echo "1.71_native_extract_exit=$?" >> output/analysis/native-library-comparison.txt
+          unzip -p output/payload/split_config.arm64_v8a.apk lib/arm64-v8a/libsensorlogger-parquet.so > output/analysis/native-1.72/libsensorlogger-parquet.so
+          echo "1.72_native_extract_exit=$?" >> output/analysis/native-library-comparison.txt
+          for spec in "1.71:output/analysis/native-1.71/libreactnativezstd.so" "1.72:output/analysis/native-1.72/libsensorlogger-parquet.so"; do
+            version="${spec%%:*}"
+            so="${spec#*:}"
+            echo "===== $version $so =====" >> output/analysis/native-library-comparison.txt
+            file "$so" >> output/analysis/native-library-comparison.txt 2>&1
+            sha256sum "$so" >> output/analysis/native-library-comparison.txt 2>&1
+            readelf --dyn-syms --wide "$so" | grep -E 'Java_|ZSTD_compress|ZSTD_decompress' >> output/analysis/native-library-comparison.txt || true
+            strings -a "$so" | grep -Ei 'parquet|carquet|arrow|zstd|compress|csv|export|writer|schema|column|sensor|timestamp|jni|error|failed|compact|dictionary|encoding|rowgroup|sensorlogger' | sort -u >> output/analysis/native-library-comparison.txt || true
+          done
+
           curl -fL https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o "$RUNNER_TEMP/jadx.zip"
+          echo "jadx_download_exit=$?" >> output/analysis/jadx-download.log
           unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
-          for version in 1.71 1.72; do
+          echo "jadx_unpack_exit=$?" >> output/analysis/jadx-download.log
+          for version in 1.72 1.71; do
             if [ "$version" = "1.71" ]; then apk="output/reference171/payload/com.kelvin.sensorapp.apk"; else apk="output/payload/base.apk"; fi
             src="$RUNNER_TEMP/jadx-out-$version"
             "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$src" "$apk" > "output/analysis/jadx-$version.log" 2>&1
-            grep -R -n -C 16 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
-            grep -R -l -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
-            if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
-            while IFS= read -r f; do
-              rel="${f#"$src/sources/"}"
-              mkdir -p "$target/$(dirname "$rel")"
-              cp "$f" "$target/$rel"
-            done < "output/analysis/jadx-$version-matching-files.txt"
+            echo "jadx_exit=$?" >> "output/analysis/jadx-$version.log"
+            if [ -d "$src/sources" ]; then
+              grep -R -n -C 18 -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
+              grep -R -l -E 'exportRecording|ParquetExporter|nativeExport|parquet|keptAsCsv|sensorlogger-parquet|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
+              if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
+              while IFS= read -r f; do
+                rel="${f#"$src/sources/"}"
+                mkdir -p "$target/$(dirname "$rel")"
+                cp "$f" "$target/$rel"
+              done < "output/analysis/jadx-$version-matching-files.txt"
+            else
+              echo "No JADX sources directory created for $version" >> "output/analysis/jadx-$version.log"
+            fi
           done
       - name: Upload 1.72 export analysis
         if: always()
