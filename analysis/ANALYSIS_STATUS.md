@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `ff44ceb7b300c2e0c66701b574d5f7d72737f126`  
+**Last reviewed branch HEAD:** `5a8d604a7d4e2529ad1522c726cac3a2bf5f1f71`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -68,7 +68,7 @@ A local Android file picker or local destination provider remains in scope where
 | Microphone/audio media | Partial | MediaRecorder lifecycle, cache temp path, dBFS event, segment destination and interrupted-audio recovery move are traced. Exact stopAudio move/unlink flags, media validity and background behaviour need fixtures. |
 | Activity source | Documented (static) | Native MotionActivityTracker uses Google Play services requestActivityUpdates at 3000 ms, API 29+ ACTIVITY_RECOGNITION, a dynamic receiver and onMotionStateChange payload with activity type/confidence buckets. It selects the first probable activity and always emits ENTER. The separate MotionEventStore receiver has no intent-filter and is not proven active. Runtime validation remains open. |
 | Camera media | Partial | CameraView permission/control methods, photo/video local path branches and MP4 timestamp/move flow are traced. Photo flag truth table, interrupted recording and media validity need fixtures. |
-| Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; state-change callbacks and the separate interface inventory are documented. Only the small transport enum helper and 250 ms onAvailable refresh Runnable remain statically open; runtime transport/permission edge cases remain open. |
+| Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; transport string mapping, 250 ms main-Looper refresh on availability/link-property changes, state-change callbacks and separate interface inventory are documented. Runtime transport/permission edge cases remain open. |
 | Wi-Fi capture | Documented with validation | Permission/location checks, scan receiver, rate-limit failure mismatch and 1.71/1.72 comparison are documented. Real-device scan outcomes and timing require validation. |
 | Export routing and formats | Partial | JSON/SQLite/XLSX/Combined CSV/KML/ZIP and Parquet investigations exist. Some format options, media handling, naming and boundary cases still need systematic coverage. |
 | Parquet conversion | Documented with validation | Native type inference, compact/full settings, compression and failure bridge are traced. Independent-reader and malformed-input fixtures remain required. |
@@ -106,7 +106,7 @@ Remaining acquisition-specific gaps:
 - Resolve fallback sensor-selection helper semantics (`b41.Y`).
 - Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
 
-Continue with remaining device-state adapters and the two small NetInfo helper gaps; resolve audio move/discard and camera photo persistence branches; close recursive deletion and writer failure cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
+Continue with remaining device-state adapters; resolve audio move/discard and camera photo persistence branches; close recursive deletion and writer failure cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
 
 ## Rules for updating this status
 
