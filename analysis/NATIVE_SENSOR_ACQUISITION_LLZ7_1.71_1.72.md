@@ -216,7 +216,150 @@ Normal stopRecordingBackground releases the wake lock, calls l, clears the servi
 
 **Potential wake-lock leak path:** the bridge acquires the CPU wake lock before its permission check. Neither the missing-permission early return nor service-start exception path releases it; normal explicit background stop does. Treat this as a runtime fixture and likely defect, not desired behaviour to copy blindly.
 
-## 8. Kotlin parity requirements
+## 8. Reconstructed pseudocode and state transitions
+
+The following pseudocode abstracts the observed Smali control flow. It intentionally retains quirks such as ignored registration return values and partial-list adjustment; it is not proposed rebuild code.
+
+### Configure descriptors — Llz7.i
+
+    configure(descriptorArray):
+        descriptors = toArrayList(descriptorArray)
+        configuredSources = descriptors
+        nativeThresholds.clear()
+        lastAcceptedTimestamp.clear()
+
+        for descriptor in descriptors:
+            name = stringOrNull(descriptor.name)
+            periodMs = doubleOrZero(descriptor.sampleFrequencyMs)
+            if name != null:
+                nativeThresholds[name] = trunc(periodMs) - 5
+
+        synchronized(queueLock):
+            pendingEvents = []
+
+This is state preparation only. No listener registration or old-listener cleanup occurs here.
+
+### Register or adjust listed sources — Llz7.e
+
+    registerListedSources(descriptors):
+        locationPermissionState = hasFineLocationPermission()
+
+        for descriptor in descriptors:
+            name = descriptor.name
+            periodMs = descriptor.sampleFrequencyMs
+            nativeThresholds[name] = trunc(periodMs) - 5
+
+            sourceCode = sourceTypeMap[name]
+            if sourceCode == FUSED_LOCATION:
+                if locationPermissionState != 0:
+                    replaceFusedLocationCallback(periodMs)
+                continue
+
+            if sourceCode == NETWORK_LOCATION or GPS_LOCATION:
+                if locationPermissionState != 0:
+                    replaceLocationManagerListener(sourceCode, periodMs)
+                continue
+
+            sensor = resolveSensor(name)
+            if sensor == null:
+                continue
+
+            try:
+                sensorManager.unregisterListener(sharedListener, sensor)
+                sensorToName[sensor] = name
+                handler = getOrCreateSensorPipelineThreadHandler()
+                requestedUs = int(periodMs * 1000)
+                sensorManager.registerListener(
+                    sharedListener, sensor, requestedUs,
+                    globalMaxReportLatencyUs, handler
+                )
+                // Return Boolean is ignored.
+            catch error:
+                logRegistrationFailure(name, error)
+                continue
+
+This method iterates only the supplied descriptors. It does not diff the old configured set against the new one.
+
+### Start — Llz7.k
+
+    start():
+        if applicationContext == null:
+            return
+
+        wallToElapsedOffsetNs =
+            (currentTimeMillis() - elapsedRealtimeMillis()) * 1_000_000
+
+        stepBaseline = unset
+        barometerAltitudeBaseline = unset
+        lastAcceptedTimestamp.clear()
+
+        synchronized(queueLock):
+            batchStartWallTime = currentTimeMillis()
+            pendingEvents = []
+            flushScheduled = false
+
+        acquisitionActive = true
+        registerListedSources(configuredSources)
+
+There is no already-active guard. A repeated start resets timestamp/baseline/queue state and attempts registration again.
+
+### Sensor callback — kz7.onSensorChanged
+
+    onSensorChanged(sensorEvent):
+        name = sensorToName[sensorEvent.sensor]
+             or defaultNameForType[sensorEvent.sensor.type]
+        if name == null:
+            return
+
+        eventTimeNs = sensorEvent.timestamp + wallToElapsedOffsetNs
+
+        if name != "hinge":
+            thresholdNs = nativeThresholds.getOrDefault(name, 100) * 1_000_000
+            previous = lastAcceptedTimestamp[name]
+            if thresholdNs >= 0 and previous != 0
+                    and eventTimeNs >= previous
+                    and eventTimeNs - previous < thresholdNs:
+                return
+            if thresholdNs >= 0:
+                lastAcceptedTimestamp[name] = eventTimeNs
+
+        event = buildSourceSpecificPayload(sensorEvent, name, eventTimeNs)
+        enqueueOrEmit(event)
+
+Payload construction is source-specific: orientation uses Android rotation-vector conversion, pedometer and barometer use per-start baselines, other mapped vector sensors copy x/y/z, and accuracy is carried in the event.
+
+### Stop — Llz7.l
+
+    stop():
+        acquisitionActive = false
+        removeFusedLocationCallback()
+        removeGpsAndNetworkLocationListeners()
+        sensorManager.unregisterListener(sharedListener)
+
+        if localSendMode:
+            emit(pendingEvents) if pendingEvents is not empty
+        pendingEvents = []
+
+        handler.removeCallbacks(delayedFlushRunnable)
+        flushScheduled = false
+        handlerThread.quitSafely()
+        handler = null
+        handlerThread = null
+
+Configured descriptors, source maps, listener instance and interval values are retained. The implementation has no single re-entrancy guard, so callers may reach stop more than once.
+
+### Observable state transitions
+
+| Trigger | Acquisition active flag | Registration/queue effect |
+|---|---:|---|
+| Configure (i) | unchanged | Replace descriptors, native thresholds, last-timestamp map and pending queue; no unregister/register |
+| Start (k) | true | Reset baselines and queue, recompute clock offset, register every configured descriptor |
+| Frequency update (e) | unchanged | Re-register only descriptors supplied to the adjustment call |
+| Host pause while not background service | false after l | Remove providers/listeners and flush local residual queue |
+| Host resume when didPause is set | true after k | Recompute offset/baselines and re-register configured descriptors |
+| Explicit stop / service destroy / task removal | false after l | Unregister and shutdown; repeated calls can occur |
+
+## 9. Kotlin parity requirements
 
 - Keep per-source sampling period, Android max report latency, native per-source filtering, app-side queue timing and JS-equivalent event filtering as separate variables.
 - Preserve the exact source-name/type map and payload fields, especially the counterintuitive acceleration names.
@@ -227,11 +370,11 @@ Normal stopRecordingBackground releases the wake lock, calls l, clears the servi
 - Make stop safe under callback races and repeated calls, even though the original has no single re-entrancy guard.
 - Deliberately decide whether to correct the coarse/fine permission mismatch and early-return wake-lock path.
 
-## 9. Runtime fixtures still open
+## 10. Runtime fixtures still open
 
 Static analysis is not enough to assert actual platform delivery. Test original and rebuild on devices with: sensors missing/present, multiple same-type/vendor/wakeup sensors, sampling periods 0/2/5/10 ms and fractional values, mid-recording frequency changes, 0/20/100 ms global batch intervals, queue around 500 events, wall clock changes, sleep/resume, repeated start/stop, orientation/uncalibrated/step/barometer payloads, fine-only/fine+background/coarse-only/neither location permissions, disabled GPS/network providers, foreground promotion failure, Home/background/task removal, event during stop, and wake-lock early returns. Capture APK/hash, Android build, permissions, descriptor settings, event timestamps, emitted rows and output hashes.
 
-## 10. Explicit remaining static-analysis limits
+## 11. Explicit remaining static-analysis limits
 
 - ba: delayed event-flush Runnable body not retained; exact rescheduling behaviour remains open.
 - kx4: fused LocationRequest builder call sites recovered, method semantics not independently recovered.
