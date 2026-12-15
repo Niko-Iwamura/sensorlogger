@@ -234,7 +234,7 @@ jobs:
             # mz7 owns the obfuscated native acquisition state and sensor-type map;
             # kz7 is the SensorEventListener wired into that state. sy5/xa8 are
             # additional platform sensor helpers identified by the API cross-reference.
-            for rel in smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali smali/sy5.smali smali/xa8.smali smali/com/reactlibrary/BackgroundService.smali; do
+            for rel in smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali smali/sy5.smali smali/xa8.smali smali/ba.smali smali/kx4.smali smali/l37.smali smali/ss0.smali smali/x37.smali smali/com/reactlibrary/BackgroundService.smali smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
                 cp "$decoded/$rel" "$dest/$rel"
@@ -383,6 +383,7 @@ jobs:
             grep -R -n -E 'MediaRecorder;->|AudioRecord;->|BatteryManager;->|BATTERY_CHANGED|NetworkInterface;->|ConnectivityManager;->|NetworkCapabilities;->|WifiManager;->|BluetoothLeScanner|BluetoothAdapter;->|CameraView|ImageCapture|VideoCapture|FileOutputStream;->|FileWriter;->|RandomAccessFile;->|FileChannel;->force|FileDescriptor;->sync|Os;->fsync|openOutputStream|ParcelFileDescriptor' "$decoded"/smali* > "output/analysis/native-adapters-smali/$version/PLATFORM_API_INDEX.txt" 2>/dev/null || true
           done
           diff -ru output/analysis/native-adapters-smali/1.71 output/analysis/native-adapters-smali/1.72 > output/analysis/native-adapters-1.71-vs-1.72.diff || true
+          diff -ru output/analysis/native-acquisition-smali/1.71 output/analysis/native-acquisition-smali/1.72 > output/analysis/native-acquisition-1.71-vs-1.72.diff || true
           python3 - <<'PY'
           from pathlib import Path
           import re
