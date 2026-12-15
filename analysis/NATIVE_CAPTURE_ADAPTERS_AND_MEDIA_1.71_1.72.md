@@ -315,6 +315,37 @@ Native implementation:
 
 The module finds the view by React tag and delegates to the corresponding camera view/session methods. The manager exposes microphone audio and location metadata as distinct view properties.
 
+### Camera settings and CameraView configuration
+
+The camera settings store provides these fallbacks when a value is absent:
+
+| Setting | Default | Effect |
+|---|---|---|
+| Camera type | Rear | Maps Rear→back and Front→front for device selection |
+| Flash | Off | Flash mode is a separate capture setting |
+| Image quality | Low | Feeds camera-format selection and JPEG quality |
+| Camera mode | Images | Images, Video or Snapshot |
+| Camera FPS | 30 | Requested target; clamped to selected format bounds |
+| Depth capture | false | Enables depth only when the selected device supports depth capture |
+| Lens order | Stored default list | Passed to device selection; exact default list remains unresolved |
+
+The settings UI offers image quality Lowest/Low/Medium/High; camera modes Images/Video/Snapshot; flash On/Off/Auto; depth Image or Image+Depth; and video target FPS 15/30/60. The UI explicitly says Snapshot bypasses the standard image-processing pipeline, and video sound requires enabling the Microphone sensor.
+
+The CameraView component:
+- selects a device with useCameraDevice(cameraType, depth, lensOrder);
+- selects a format with getFormatFilters(quality, mode, fps) and useCameraFormat;
+- sets photo=true only for Images;
+- sets video=true for Video or Snapshot;
+- sets audio only when the Microphone source is enabled and microphone permission is granted;
+- clamps requested FPS to the selected format's minFps/maxFps;
+- sets jpegQuality from a quality lookup multiplied by 100;
+- sets videoHdr=false and photoHdr=false;
+- enables depth data only when the format supports depth capture and the depth setting is enabled;
+- derives exposure from the selected format's min/max exposure and the UI slider;
+- keeps isActive=true while this camera view is mounted.
+
+The exact quality→jpegQuality lookup values and the default lens-order list are not yet recovered. Do not invent them; preserve the setting names/defaults and validate the mapping on the original app.
+
 ### Local photo/video handling
 
 HBC photo flow around 1447925–1448145:
