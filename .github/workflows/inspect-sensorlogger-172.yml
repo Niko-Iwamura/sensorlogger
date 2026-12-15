@@ -7,7 +7,7 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout split archive and 1.71 reference
+      - name: Checkout split archives and 1.71 reference
         uses: actions/checkout@v4
         with:
           ref: inspect-original-apks
@@ -15,10 +15,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y p7zip-full unzip curl python3-venv
-      - name: Validate archive volumes and extract APKs
+      - name: Extract and validate Sensor Logger 1.72 APKs
         run: |
           set -euo pipefail
-          mkdir -p output/archive output/payload output/analysis
+          mkdir -p output/archive output/payload output/analysis output/reference171/archive output/reference171/payload
           python3 - <<'PY'
           from pathlib import Path
           prefix = "Sensor Logger [1.72].zip.7z."
@@ -28,10 +28,8 @@ jobs:
               if len(suffix) == 3 and suffix.isdigit():
                   matches.append((int(suffix), path))
           matches.sort(key=lambda item: item[0])
-          parts = [path for _, path in matches]
-          nums = [number for number, _ in matches]
-          if nums != [1, 2]:
-              raise SystemExit(f"Expected volumes 001 and 002, found {[p.name for p in parts]}")
+          if [n for n, _ in matches] != [1, 2]:
+              raise SystemExit(f"Expected volumes 001 and 002, found {[p.name for _, p in matches]}")
           with open("output/volume-manifest.tsv", "w") as f:
               total = 0
               for n, p in matches:
@@ -43,25 +41,39 @@ jobs:
           cat output/volume-manifest.tsv
           7z t "Sensor Logger [1.72].zip.7z.001" | tee output/7z-test.txt
           7z x "Sensor Logger [1.72].zip.7z.001" -ooutput/archive -y -bd | tee output/7z-extract.txt
-          find output/archive -type f -printf '%p\t%s bytes\n' | sort | tee output/archive-inventory.tsv
-          while IFS= read -r -d '' z; do
+          find output/archive -type f -iname '*.zip' -print0 | while IFS= read -r -d '' z; do
             unzip -o "$z" -d output/payload >/dev/null
-          done < <(find output/archive -type f -iname '*.zip' -print0)
-          find output/payload -type f -printf '%p\t%s bytes\n' | sort | tee output/payload-inventory.tsv
+          done
           find output/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee output/apk-inventory.tsv
-      - name: Decompile Hermes v99 and prepare 1.71 comparison
+      - name: Extract the archived Sensor Logger 1.71 reference APKs
         run: |
           set -euo pipefail
+          7z t "com.kelvin.sensorapp_1.71.xapk.7z.001" | tee output/reference171/7z-test.txt
+          7z x "com.kelvin.sensorapp_1.71.xapk.7z.001" -ooutput/reference171/archive -y -bd | tee output/reference171/7z-extract.txt
+          find output/reference171/archive -type f -iname '*.xapk' -print0 | while IFS= read -r -d '' x; do
+            unzip -o "$x" -d output/reference171/payload >/dev/null
+          done
+          find output/reference171/payload -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee output/reference171/apk-inventory.tsv
+          test -f output/reference171/payload/base.apk
+      - name: Decompile Hermes v99 and prepare 1.71 comparison
+        continue-on-error: true
+        run: |
+          set -uo pipefail
           git clone --depth 1 https://github.com/P1sec/hermes-dec.git "$RUNNER_TEMP/hermes-dec"
           python3 -m venv "$RUNNER_TEMP/hermes-dec-venv"
           source "$RUNNER_TEMP/hermes-dec-venv/bin/activate"
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install "$RUNNER_TEMP/hermes-dec"
-          hbc-file-parser output/payload/base.apk.tmp 2>/dev/null || true
           unzip -p output/payload/base.apk assets/index.android.bundle > output/analysis/index.android.bundle
           file output/analysis/index.android.bundle | tee output/analysis/hermes-file-type.txt
           hbc-file-parser output/analysis/index.android.bundle > output/analysis/1.72-hbc-header.txt 2> output/analysis/1.72-hbc-parser.log
+          echo "hbc_file_parser_exit=$?" >> output/analysis/1.72-hbc-parser.log
+          cat output/analysis/1.72-hbc-parser.log
           hbc-decompiler output/analysis/index.android.bundle output/analysis/1.72-pseudo.js > output/analysis/1.72-hbc-decompiler.log 2>&1
+          echo "hbc_decompiler_exit=$?" >> output/analysis/1.72-hbc-decompiler.log
+          tail -n 60 output/analysis/1.72-hbc-decompiler.log
+          hbc-disassembler output/analysis/index.android.bundle output/analysis/1.72.hasm > output/analysis/1.72-hbc-disassembler.log 2>&1
+          echo "hbc_disassembler_exit=$?" >> output/analysis/1.72-hbc-disassembler.log
           gzip -dc analysis/original-apk-1.71/original-app-pseudo.js.gz > output/analysis/1.71-pseudo.js
           python3 - <<'PY'
           from pathlib import Path
@@ -82,7 +94,7 @@ jobs:
           reports = []
           for version in ("1.71", "1.72"):
               source = root / f"{version}-pseudo.js"
-              lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
+              lines = source.read_text(encoding="utf-8", errors="replace").splitlines() if source.exists() else []
               reports += [f"===== Sensor Logger {version}: {len(lines)} pseudo-source lines =====", ""]
               for name in names:
                   hits = [i for i, line in enumerate(lines) if f"Original name: {name}" in line]
@@ -97,33 +109,50 @@ jobs:
                   reports.append(f"## Anchor {term}: {len(hits)} hit(s)")
                   if hits:
                       pos = hits[0]
-                      line_no = text.count("\n", 0, pos) + 1
-                      reports.append(f"first source line: {line_no}")
+                      reports.append(f"first source line: {text.count(chr(10), 0, pos)+1}")
               reports.append("")
           (root / "export-focused-comparison.txt").write_text("\n".join(reports), encoding="utf-8")
           print((root / "export-focused-comparison.txt").stat().st_size, "bytes of focused comparison")
           PY
-      - name: Decompile Android DEX storage and export classes
+      - name: Compare DEX storage and export implementation
+        if: always()
         continue-on-error: true
         run: |
           set -uo pipefail
-          mkdir -p output/analysis/jadx-selected
+          mkdir -p output/analysis/jadx-1.71-selected output/analysis/jadx-1.72-selected
+          for spec in "1.71:output/reference171/payload/base.apk" "1.72:output/payload/base.apk"; do
+            version="${spec%%:*}"
+            apk="${spec#*:}"
+            dexdir="$RUNNER_TEMP/dex-$version"
+            echo "=== $version DEX string indicators ===" >> output/analysis/dex-storage-string-inventory.txt
+            mkdir -p "$dexdir"
+            unzip -oq "$apk" 'classes*.dex' -d "$dexdir"
+            for dex in "$dexdir"/classes*.dex; do
+              [ -f "$dex" ] || continue
+              echo "-- $dex --" >> output/analysis/dex-storage-string-inventory.txt
+              strings -a "$dex" | grep -Ei 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile|op-sqlite|Database' | sort -u >> output/analysis/dex-storage-string-inventory.txt || true
+            done
+          done
           curl -fL https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o "$RUNNER_TEMP/jadx.zip"
           unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
-          "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$RUNNER_TEMP/jadx-out" output/payload/base.apk > output/analysis/jadx-run.log 2>&1
-          rc=$?
-          echo "jadx_exit=$rc" >> output/analysis/jadx-run.log
-          grep -R -n -C 14 -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$RUNNER_TEMP/jadx-out/sources" > output/analysis/jadx-storage-export-hits.txt || true
-          grep -R -l -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$RUNNER_TEMP/jadx-out/sources" > output/analysis/jadx-matching-files.txt || true
-          while IFS= read -r f; do
-            rel="${f#"$RUNNER_TEMP/jadx-out/sources/"}"
-            mkdir -p "output/analysis/jadx-selected/$(dirname "$rel")"
-            cp "$f" "output/analysis/jadx-selected/$rel"
-          done < output/analysis/jadx-matching-files.txt
+          for version in 1.71 1.72; do
+            if [ "$version" = "1.71" ]; then apk="output/reference171/payload/base.apk"; else apk="output/payload/base.apk"; fi
+            src="$RUNNER_TEMP/jadx-out-$version"
+            "$RUNNER_TEMP/jadx/bin/jadx" --no-res --threads-count 2 -d "$src" "$apk" > "output/analysis/jadx-$version.log" 2>&1
+            grep -R -n -C 16 -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE|DocumentFile' "$src/sources" > "output/analysis/jadx-$version-storage-export-hits.txt" || true
+            grep -R -l -E 'exportRecording|takePersistableUriPermission|fromTreeUri|treeUri|openOutputStream|buildDocumentUriUsingTree|ACTION_OPEN_DOCUMENT_TREE' "$src/sources" > "output/analysis/jadx-$version-matching-files.txt" || true
+            if [ "$version" = "1.71" ]; then target="output/analysis/jadx-1.71-selected"; else target="output/analysis/jadx-1.72-selected"; fi
+            while IFS= read -r f; do
+              rel="${f#"$src/sources/"}"
+              mkdir -p "$target/$(dirname "$rel")"
+              cp "$f" "$target/$rel"
+            done < "output/analysis/jadx-$version-matching-files.txt"
+          done
       - name: Upload 1.72 export analysis
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sensorlogger-1.72-export-analysis
           path: output/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
