@@ -183,17 +183,26 @@ It maps a list of {name, content} descriptors to:
 
 and awaits Promise.all.
 
-The native bridge delegates to the obfuscated ss0 helper:
-- ReactNativeBlobUtil.createFile dispatch: ReactNativeBlobUtil.smali around 2555.
-- ss0.run: ss0.smali 290 onward.
-- File.createNewFile: ss0.smali 1201.
-- URI copy path: ss0.smali 1313 onward.
-- normal string FileOutputStream path: ss0.smali 1435 onward.
+The native bridge dispatches to the generic ss0 Runnable with mode 5:
+- ReactNativeBlobUtil.createFile(String,String,String,Promise) dispatches ss0(mode=5) to the thread pool.
+- ss0.run() code item: classes.dex offset 0x25f260, 1,252 code units (same in 1.71/1.72); mode-5 branch begins at code-unit offset 387.
+- File.createNewFile() is used in the mode-5 branch.
+- URI-copy path opens FileInputStream and FileOutputStream and copies in 0x2800-byte (10 KiB) chunks, then closes both streams.
+- Normal string-data path creates FileOutputStream(file), calls x37.e(data, encoding), writes the resulting bytes and resolves the promise.
+- The normal string-data path has no explicit OutputStream.close(), flush() or FileDescriptor.sync() before resolving. The URI-copy branch does close both streams; do not generalize its close behaviour to the string branch.
+- x37.e supports ascii, base64 and utf8 conversion. The recording sidecar caller passes utf8.
+- File.createNewFile() rejects an existing path with EEXIST. The mode-5 branch does not create missing parent directories for ordinary file paths; the parent must already exist.
 
-Observed behaviour:
-- File.createNewFile() is used; an existing destination produces an EEXIST rejection.
-- The URI-copy path opens FileInputStream and FileOutputStream and copies in chunks of 0x2800 (10 KiB), then closes both.
-- The normal string-data branch creates FileOutputStream(file), encodes the string and writes bytes. In the retained Smali branch there is no explicit close call before resolving the promise. This is a potential native resource leak in that branch; static code alone does not establish how long the descriptor remains open or the practical impact.
+DEX code-item anchors (same offsets and normalized instructions in both APKs):
+
+| Class / method | 1.71 offset | 1.72 offset | Code units |
+|---|---:|---:|---:|
+| ReactNativeBlobUtil.createFile | 0x5fa28c | 0x5fa28c | 21 |
+| ss0.run | 0x25f260 | 0x25f260 | 1,252 |
+| x37.d(path resolver) | 0x4c2184 | 0x4c2184 | 437 |
+| x37.e(encoding conversion) | 0x4c20ec | 0x4c20ec | 67 |
+
+The normal string-data branch is a potential native resource leak. Static code establishes that no explicit close occurs on that path; runtime testing is still needed to determine descriptor lifetime, buffered/visible bytes and practical impact.
 
 Do not use createFile for a path that needs update/append semantics. The native operation is intended to create a new destination.
 
