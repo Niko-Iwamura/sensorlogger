@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-16  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `8d09ee045bd52dbcd5a5704cb0201ed098a4861e`  
+**Last reviewed branch HEAD:** `6da497b70850658bebafc2b38d2d0e6e4bc4c645`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -10,7 +10,7 @@
 
 The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, battery telemetry, native Activity Recognition and Expo Brightness adapters, Network/NetInfo and interface inventory, microphone/camera media paths, live CSV stream semantics, metadata replacement, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Wi-Fi capture, and several export paths.
 
-It is **not yet a complete parity specification**. The core acquisition helper and remaining static details (delayed queue Runnable, fused-location request builder and fallback sensor selection) are recovered. NetInfo transport classification, Activity and Brightness adapters, microphone file disposition and Camera quality/resolution/lens defaults are also statically documented. Runtime/device validation remains open, especially camera local-write/Skip Writing inference, partial writer failures, media finalization and crash/power-loss behaviour.
+It is **not yet a complete parity specification**. The core acquisition helper, native capture adapters, exact Metadata.csv v3 composition, recursive deletion, writer failure paths and the major 1.71/1.72 export routes are statically documented. Remaining work is concentrated in device-level capture/persistence fixtures, edge-case export outputs, Records/filter/naming/UI coverage and a few unresolved source-specific branches. Static findings are not runtime validation.
 
 Do not treat this document as a claim that the rebuild is implemented or runtime-validated.
 
@@ -67,10 +67,10 @@ A local Android file picker or local destination provider remains in scope where
 | Bluetooth | Partial | Metadata, raw/decoded streams, timestamp alignment and teardown are documented. Physical-device permissions, GATT and decoder behaviour require validation. |
 | Microphone/audio media | Documented (static) | MediaRecorder lifecycle, cache temp path, 100 ms metering, segment destination and interrupted-audio recovery move are traced. stopAudio moves when quality is not disable; disable still records LOW_QUALITY temporarily and unlinks it; discardAudio is hardcoded false. Media validity and background behaviour need fixtures. |
 | Activity source | Documented (static) | Native MotionActivityTracker uses Google Play services requestActivityUpdates at 3000 ms, API 29+ ACTIVITY_RECOGNITION, a dynamic receiver and onMotionStateChange payload with activity type/confidence buckets. It selects the first probable activity and always emits ENTER. The separate MotionEventStore receiver has no intent-filter and is not proven active. Runtime validation remains open. |
-| Camera media | Partial | Camera settings and CameraView configuration are traced, including exact JPEG quality (20/40/80/90), preferred resolutions (640×480/1280×720/1920×1080/max), default lens order and MP4 timestamp/move flow. Local photo temp-file unlink is strongly consistent with Skip Writing, but closure provenance, interruption and media validity need fixtures. |
+| Camera media | Documented (static) | Camera settings and CameraView configuration are traced, including exact JPEG quality (20/40/80/90), preferred resolutions (640×480/1280×720/1920×1080/max), default lens order, photo/video destinations and MP4 timestamp handling. The temp-file unlink branch is strongly consistent with the excluded remote-only Skip Writing option; local-only rebuild should persist media by default. Device output and interrupted-media behaviour need fixtures. |
 | Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; transport string mapping, 250 ms main-Looper refresh on availability/link-property changes, state-change callbacks and separate interface inventory are documented. Runtime transport/permission edge cases remain open. |
 | Wi-Fi capture | Documented with validation | Permission/location checks, scan receiver, rate-limit failure mismatch and 1.71/1.72 comparison are documented. Real-device scan outcomes and timing require validation. |
-| Export routing and formats | Partial | JSON/SQLite/XLSX/Combined CSV/KML/ZIP and Parquet investigations exist. Some format options, media handling, naming and boundary cases still need systematic coverage. |
+| Export routing and formats | Documented (static, major paths) | Unified matrix covers ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engines, source filters, output models, sidecars, option semantics, version delta and fixture gaps. ZIP archive internals, unusual CSV/schema edges and output equivalence still require fixtures. |
 | Parquet conversion | Documented with validation | Native type inference, compact/full settings, compression and failure bridge are traced. Independent-reader and malformed-input fixtures remain required. |
 | UI layout / interaction parity | Partial | Separate UI layout research exists, but this analysis index does not yet establish a complete screen-by-screen interaction matrix against the original. |
 | 1.71 vs 1.72 differences | Partial | Several key bridge/helper/export paths have been compared. A complete class/resource/bundle delta inventory is still needed. |
@@ -92,21 +92,22 @@ A local Android file picker or local destination provider remains in scope where
 - [Consolidated implementation contracts](IMPLEMENTATION_CONTRACTS_1.71_1.72.md)
 - [Earlier recording, annotation and Bluetooth analysis](CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md)
 - [Earlier export implementation analysis](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md)
+- [Unified export format matrix — 1.71 / 1.72](EXPORT_FORMAT_MATRIX_1.71_1.72.md)
 - [Earlier catalogue and network analysis](CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md)
 
 The repository-root [ORIGINAL_APK_FINDINGS.md](../ORIGINAL_APK_FINDINGS.md) remains the broad 1.71 baseline. It should be kept aligned with new findings, not treated as the only current specification.
 
 ## Current next investigation targets
 
-The core P0 native sensor acquisition path is now documented for both 1.71 and 1.72. See [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
+The static P0 native sensor acquisition path is documented, including the delayed queue Runnable, fused LocationRequest builder and fallback sensor selection. See [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Its remaining work is runtime validation, not missing static helper recovery.
 
-Remaining acquisition-specific gaps:
-- Recover the delayed event-flush Runnable body (`ba`).
-- Resolve fused LocationRequest builder semantics (`kx4`).
-- Resolve fallback sensor-selection helper semantics (`b41.Y`).
-- Validate timestamp alignment, batching, duplicate sensor selection, permission edge cases, and repeated start/stop on real Android devices.
+The major export routes for 1.71 and 1.72 are consolidated in [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md). The remaining static/export fixture targets include ZIP entry layout, repeated-export Tags.csv interactions, malformed/quoted CSV handling, schema/type edge cases and the exact boundary rows for XLSX/Combined CSV/Parquet.
 
-Continue with runtime confirmation of the Camera Skip Writing/local-move inference and any uncovered device-state adapters; close writer partial-write/recovery cases; then finish export completeness, Records/filter/naming/UI parity and the original-app runtime fixture suite.
+Continue with:
+- controlled capture/persistence tests on the original APK (sensor rates/timestamps, background service, location permissions, Activity, Brightness, Network and media);
+- writer failure fixtures (disk full, partial write, close failure, process death, sidecar createFile collision and descriptor lifetime);
+- export format fixtures and byte/structure comparison;
+- Records/filter/naming/Sensor Zoo and screen-by-screen native UI parity.
 
 ## Rules for updating this status
 
