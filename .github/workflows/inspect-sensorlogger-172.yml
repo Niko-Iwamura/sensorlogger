@@ -21,22 +21,20 @@ jobs:
           mkdir -p output/archive output/payload
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          prefix = "Sensor Logger [1.72].zip.7z."
           matches = []
           for path in Path(".").iterdir():
-              match = re.fullmatch(r"Sensor Logger \\[1\\.72\\]\\.zip\\.7z\\.(\\d{3})", path.name)
-              if match:
-                  matches.append((int(match.group(1)), path))
+              suffix = path.name[len(prefix):] if path.name.startswith(prefix) else ""
+              if len(suffix) == 3 and suffix.isdigit():
+                  matches.append((int(suffix), path))
           matches.sort(key=lambda item: item[0])
           parts = [path for _, path in matches]
-          if len(parts) != 2:
-              raise SystemExit(f"Expected two volumes, found {[p.name for p in parts]}")
           nums = [number for number, _ in matches]
           if nums != [1, 2]:
-              raise SystemExit(f"Unexpected volume sequence: {nums}")
+              raise SystemExit(f"Expected volumes 001 and 002, found {[p.name for p in parts]}")
           with open("output/volume-manifest.tsv", "w") as f:
               total = 0
-              for n, p in zip(nums, parts):
+              for n, p in matches:
                   size = p.stat().st_size
                   total += size
                   f.write(f"{n:03d}\t{size}\t{p.name}\n")
