@@ -23,6 +23,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` | Human-readable export routing, JSON/SQLite/XLSX/Combined CSV/KML/ZIP implementation analysis. |
 | `CONTINUED_EXPORT_TRACE.md` | Generated line-numbered Hermes source excerpts for export queue, routing, tags, SQLite, XLSX and file reading. |
 | `CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md` | Human-readable catalogue identity/rename, Smart Name and cached-name, export naming, Network and Wi-Fi analysis. |
+| `IMPLEMENTATION_CONTRACTS_1.71_1.72.md` | Consolidated source-derived implementation contracts for recording, metadata, segmentation, naming, sensor streams, Network/Wi-Fi/Bluetooth and the 1.71/1.72 export paths. |
 | `CONTINUED_CATALOGUE_NETWORK_TRACE.md` | Generated line-numbered Hermes source windows for catalogue updates, name cache, export naming and ordinary Network/Wi-Fi collection. |
 | `trace_catalogue_network_unresolved.py` | Reproducible bounded extractor for the catalogue, naming and network source windows. |
 | `trace_export_unresolved.py` | Reproducible extractor for the original JS export function source windows. |
