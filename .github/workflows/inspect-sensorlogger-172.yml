@@ -263,6 +263,65 @@ jobs:
                   rows.append("")
           out.write_text("\n".join(rows), encoding="utf-8")
           PY
+          # P1 local capture adapters and recording persistence: retain relevant
+          # RN/Expo implementation classes from both decoded APKs. This is a
+          # targeted evidence bundle, not a complete APK source dump.
+          for version in 1.71 1.72; do
+            decoded="$RUNNER_TEMP/apktool-$version"
+            dest="output/analysis/native-adapters-smali/$version"
+            mkdir -p "$dest"
+            for rel in \
+              smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
+              smali/com/reactlibrary/rnwifi/RNWifiModule.smali \
+              smali/com/reactnativecommunity/netinfo \
+              smali/com/ReactNativeBlobUtil \
+              smali/it/innove \
+              smali/com/mrousavy/camera/react \
+              smali_classes2/expo/modules/audio \
+              smali_classes2/expo/modules/battery \
+              smali_classes2/expo/modules/filesystem \
+              smali_classes2/expo/modules/location; do
+              src="$decoded/$rel"
+              if [ -f "$src" ]; then
+                mkdir -p "$dest/$(dirname "$rel")"
+                cp "$src" "$dest/$rel"
+              elif [ -d "$src" ]; then
+                mkdir -p "$dest/$rel"
+                cp -a "$src/." "$dest/$rel/"
+              fi
+            done
+
+            # Find code that directly creates/writes/flushes native files.
+            # Exact API calls are used rather than broad OutputStream matches.
+            find "$decoded" -type f -name '*.smali' -print0 | while IFS= read -r -d '' f; do
+              if grep -Eq 'Ljava/io/(FileOutputStream|FileWriter|RandomAccessFile);-><init>|Ljava/io/BufferedWriter;->flush|Ljava/io/Writer;->flush|Ljava/nio/channels/FileChannel;->force|Ljava/io/FileDescriptor;->sync|Landroid/system/Os;->fsync|Landroid/content/ContentResolver;->openOutputStream|Landroid/os/ParcelFileDescriptor;->open' "$f"; then
+                rel=$(realpath --relative-to="$decoded" "$f")
+                mkdir -p "$dest/$(dirname "$rel")"
+                cp "$f" "$dest/$rel"
+              fi
+            done
+
+            grep -R -n -E 'MediaRecorder;->|AudioRecord;->|BatteryManager;->|BATTERY_CHANGED|NetworkInterface;->|ConnectivityManager;->|NetworkCapabilities;->|WifiManager;->|BluetoothLeScanner|BluetoothAdapter;->|CameraView|ImageCapture|VideoCapture|FileOutputStream;->|FileWriter;->|RandomAccessFile;->|FileChannel;->force|FileDescriptor;->sync|Os;->fsync|openOutputStream|ParcelFileDescriptor' "$decoded"/smali* > "output/analysis/native-adapters-smali/$version/PLATFORM_API_INDEX.txt" 2>/dev/null || true
+          done
+          diff -ru output/analysis/native-adapters-smali/1.71 output/analysis/native-adapters-smali/1.72 > output/analysis/native-adapters-1.71-vs-1.72.diff || true
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("output/analysis/native-adapters-smali")
+          rows = ["# Native local capture and storage adapter inventory", "",
+                  "Targeted package and file-I/O API classes copied from the original base APKs.", ""]
+          for version in ("1.71", "1.72"):
+              rows += [f"## {version}", ""]
+              base = root / version
+              for path in sorted(base.rglob("*.smali")):
+                  body = path.read_text(encoding="utf-8", errors="replace")
+                  descriptor = next((x.strip() for x in body.splitlines() if x.startswith(".class ")), "descriptor unknown")
+                  methods = [m.group(1) for m in re.finditer(r"^\.method\s+(.+)$", body, re.M)]
+                  rows += [f"### {path.relative_to(base)}", f"- {descriptor}", f"- bytes: {path.stat().st_size}", "- methods:"]
+                  rows += [f"  - {method}" for method in methods]
+                  rows.append("")
+          (root / "METHOD_INDEX.md").write_text("\n".join(rows), encoding="utf-8")
+          PY
           diff -u output/analysis/smali-1.71-selected/ikb.smali output/analysis/smali-1.72-selected/ikb.smali > output/analysis/export-dispatcher-1.71-vs-1.72.diff || true
           diff -u output/analysis/manifest-1.71-permissions.txt output/analysis/manifest-1.72-permissions.txt > output/analysis/manifest-permission-diff.txt || true
           diff -ru output/analysis/smali-1.71-selected output/analysis/smali-1.72-selected > output/analysis/selected-smali-diff.txt || true
