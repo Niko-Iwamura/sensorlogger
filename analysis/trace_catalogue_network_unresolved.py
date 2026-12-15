@@ -9,7 +9,8 @@ OUT = Path("analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md")
 
 FUNCTIONS = [
     "updateRecording", "updateRecordingName", "addRecording",
-    "removeRecordings", "getRecording",
+    "removeRecordings", "getRecording", "makePath",
+    "getNetworkUpdates", "?anon_2_getWiFiUpdates", "getUpdates",
     "getCachedNames", "addCachedNamesValue", "getCachedNamesEnabled",
     "setCachedNamesEnabled", "getEnableSmartName", "setEnableSmartName",
     "getSmartNamePriority", "setSmartNamePriority",
@@ -92,8 +93,11 @@ def main():
                 85 if name in ("getSubscription", "isPaidSubscriber") else
                 280 if name == "onToggleTag" else
                 70 if name == "calculateAllTags" else
-                240 if name == "getNetworkUpdates" else
-                220 if name in ("getUpdates", "getFormatOptions", "?anon_2_getWiFiUpdates") else
+                320 if name == "getNetworkUpdates" else
+                280 if name == "makePath" else
+                260 if name == "?anon_2_getWiFiUpdates" else
+                300 if name == "getUpdates" else
+                220 if name in ("getFormatOptions",) else
                 190 if name == "startScan" else 92
             )
             out += [
