@@ -288,13 +288,13 @@ The module finds the view by React tag and delegates to the corresponding camera
 ### Local photo/video handling
 
 HBC photo flow around 1447925–1448145:
-- receives a temporary photo URI/path from the camera;
-- evaluates app flags for local persistence, skip and send-photo behaviour;
-- the local persist branch moves the temporary file into <current recording directory>/Camera/<timestamp>.jpg;
-- a discard branch unlinks the temporary path;
-- the send-photo branch reads the temporary photo as base64.
+- receives a temporary photo URI/path from the camera and strips file:// for filesystem operations;
+- reads sendPhotos from the HTTP-push, MQTT and Stream configuration objects, with enabled/skip checks around the active transport configuration;
+- when the send-photo branch is selected, reads the temporary file as base64 for the remote publisher path;
+- otherwise the local branch either moves the temporary file into <current recording directory>/Camera/<timestamp>.jpg or unlinks the temporary path;
+- the local move/unlink decision uses a separate captured Boolean, not simply the sendPhotos property.
 
-The exact truth table for all interacting sendPhotos, enabled and skip flags is not fully proven from the decompiler; preserve this as a conditional branch rather than reducing it to one setting.
+The move target, unlink call and base64 branch are proven. The complete truth table for the combined HTTP-push/MQTT/Stream sendPhotos, enabled and skip values, and the source of the separate local move/unlink Boolean, are not yet proven from the decompiler. These remote flags are outside the requested rebuild scope; the local persistence condition still needs to be mapped before claiming exact camera parity.
 
 HBC video flow around 1448463–1448540:
 - starts CameraView recording as MP4;
