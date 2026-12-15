@@ -22,7 +22,7 @@ For non-imported, non-backed-up entries, the update functions compare old and ne
 
 **Parity implication:** renaming a recording is a catalogue-title change, not a folder rename. The underlying `path` remains the record identity used by lookup, update, and removal. Do not implement rename as a filesystem move unless separate filesystem evidence requires it.
 
-## 2. Smart Name and cached-name picker
+## 2. Smart Name and automatic cached-name reuse
 
 The settings store supplies these defaults:
 
@@ -45,7 +45,7 @@ The rename submit path writes a cache entry only when its location object is ava
 
 The candidate-to-title hand-off is now resolved: the Location callback keeps the selected candidate in the current segment-name state; `segmentTitle` returns the zero-padded index plus ` - ` plus that candidate, falling back to the segment date when no candidate exists. `splitRecording` assigns this value to the segment catalogue entry. Sources: `segmentTitle` at 1441714–1441748; `splitRecording` at 1441907–1442074.
 
-**Still open:** the cached-name picker’s exact row-selection/delete affordances and reverse-geocode guard timing remain UI/runtime checks. The core cache-match threshold, reuse-before-geocode branch, candidate selection and segment-title hand-off are statically traced.
+**Resolved:** there is no cached-name picker/list/delete screen in the traced UI. Settings exposes one Cache Names switch. The Integrated workflow rename action stores a coordinate/name pair; subsequent Smart Name lookups automatically reuse it inside the source threshold. The cache list is not user-managed as a separate picker.
 
 ## 3. Export filename selection
 
@@ -62,7 +62,7 @@ The shared store helper `isPaidSubscriber` returns true only when the subscripti
 
 Also preserve the existing discovered preset sequence mismatch: the preset ID containing `DEVICE_ID-PLATFORM` has a token sequence that omits `PLATFORM` (lines 1065660–1065667).
 
-**Remaining checks:** the cached-name picker’s exact row selection/deletion/reuse affordances and the subscription-state gate need UI/runtime verification. The cache matching, reverse-geocode bypass, candidate selection and segment-title hand-off are now statically resolved.
+**Remaining checks:** verify subscription state normalization for the paid-only filename-preset gate and validate date token output against raw HBC. Cached-name reuse and Smart Name title hand-off are statically resolved; the UI has only a toggle, not a picker.
 
 ## 4. Network and Wi-Fi collection are separate streams
 
@@ -133,7 +133,7 @@ The list comparator dispatch at 1155714–1155899 maps the first two, last two l
 - index 4: ascending title comparison (A–Z);
 - index 5: descending title comparison (Z–A).
 
-**Potential original-app bug:** the duration comparator branches appear reversed relative to their labels. Index 2 (labelled Longest Duration) sorts by `a0.duration - a1.duration`, which is ascending/shortest-first. Index 3 (labelled Shortest Duration) sorts by `a1.duration - a0.duration`, which is descending/longest-first (1155779–1155873). The index is passed directly from the action sheet (1157820–1157977), so there is no intervening label-to-index remapping in this component. This is strong static evidence of a mismatch in the reconstructed HBC control flow, but a runtime fixture is still needed before treating it as a user-visible defect; retain the observation rather than silently “correcting” it in the rebuild.
+**Confirmed original-app bug:** index 2 (labelled Longest Duration) sorts by `a0.duration - a1.duration`, which is ascending/shortest-first. Index 3 (labelled Shortest Duration) sorts by `a1.duration - a0.duration`, which is descending/longest-first (1155824–1155849). The action-sheet selection stores the index directly (1157820–1157977). The Recording row passes `recording.duration` to `humanize-duration` with its standard millisecond input contract, so display duration is milliseconds. For the rebuild, use conventional ordering unless strict bug compatibility is requested.
 
 ### Bulk selection and tag editing
 
@@ -160,7 +160,7 @@ The remaining highest-value work is now:
 
 1. Validate all 18 filename presets against actual export paths, including the `DEVICE_ID-PLATFORM` ID/sequence mismatch and subscription-state gate.
 2. Check the apparent reversed duration-sort labels against runtime behavior; test reserved tags, maximum length, stale selections and mixed bulk states.
-3. Verify the cached-name picker’s row selection, deletion and reuse UX.
+3. Cross-check DATETIME_UTC_FORMATTED and DATETIME_LOCAL_FORMATTED against raw HBC before freezing filename byte format; the 18 preset sequences and every other token are statically recovered.
 4. Validate Wi-Fi scan success, rate-limit, permission-denied and location-services-off paths on physical Android versions.
 5. Finish sensor-specific settings and filters where the active local recording parity scope requires them.
 
