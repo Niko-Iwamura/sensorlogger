@@ -105,7 +105,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 
 ## Priority 1 — export completeness
 
-- [ ] Build a single export matrix covering every format, option and source file.
+- [x] Build a single 1.71/1.72 export matrix covering ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engine, input filters, output layout, sidecars, option semantics, version delta and fixture gaps (see EXPORT_FORMAT_MATRIX_1.71_1.72.md).
   - [ ] JSON.
   - [ ] SQLite.
   - [ ] XLSX.
