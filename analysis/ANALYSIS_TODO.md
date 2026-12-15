@@ -95,7 +95,9 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace the Records delete confirmation, backup warning, catalogue reducer and asynchronous cleanup helper; identify that filesystem cleanup is not awaited before catalogue removal.
 - [x] Trace interrupted audio recovery from recordingData.audioPaths through recoverAudio to fs.mv, including its logged failure path.
 - [x] Resolve Records delete confirmation/backup warning, selected recording.path mapping, asynchronous cleanup ordering, recursive ReactNativeBlobUtil unlink semantics, nested media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet.zip in 1.72).
-- [ ] Reconcile exact Metadata.csv output bytes, timestamp formatting and locale/timezone effects with fixtures.
+- [x] Recover exact Metadata.csv v3 header/12-column field order, field provenance, UTC recording-folder format (YYYY-MM-DD_HH-MM-SS), millisecond epoch value, sensor/frequency delimiters, raw CSV concatenation and no-final-newline behaviour from 1.71/1.72 HBC.
+- [x] Trace rewriteMetadata caching and dynamic timezone re-resolution; identify that writeMetadata/rewriteMetadata start fs.writeFile without awaiting or returning its Promise.
+- [ ] Runtime-fixture byte-for-byte Metadata.csv output, timezone changes between write/rewrite, hostile commas/newlines in model/settings, and metadata I/O failure.
 
 **Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
 
