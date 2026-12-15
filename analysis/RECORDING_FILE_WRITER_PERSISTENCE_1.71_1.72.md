@@ -71,6 +71,18 @@ ReactNativeBlobUtil.writeChunk — Smali 10798–10888.
 
 The write call does not issue FileDescriptor.sync(), FileChannel.force() or a separate explicit durability operation.
 
+### writeChunk error and stale/missing-handle semantics
+
+ReactNativeBlobUtil.writeChunk (Smali 10798–10888) has two different callback outcomes:
+
+- Normal write: callback invoked with an empty argument array.
+- No stream UUID found in the global stream map: callback is also invoked with an empty argument array and returns without writing.
+- OutputStream.write exception: callback invoked with a single argument containing Throwable.getLocalizedMessage().
+
+If the JS promise wrapper interprets the first callback argument as an error (the standard callback contract used by this wrapper), the missing-UUID case appears successful even though no bytes were written. Combined with closeStream removing the UUID before closing the OutputStream, a write that races after registry removal can become a successful-looking no-op. That is a static race/failure path; actual occurrence requires runtime concurrency tests.
+
+The JS flush generator also moves the per-source pending string to an empty string before awaiting the stream write (HBC createStreamWriter.flush, around 930848–930868). No restoration of the pre-write string is visible in that call path. Therefore a rejected or silently ignored write may lose the drained buffer unless a caller-level recovery path restores it. Do not claim a durable retry queue from this implementation.
+
 ### Native closeStream
 
 ReactNativeBlobUtil.closeStream — Smali 1126–1178.
