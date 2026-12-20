@@ -111,6 +111,28 @@ def main():
                 "~~~text", clip(lines, index+1, 8, after), "~~~", "",
             ]
 
+    # Keep a wider ancestry window for the export submit callback. The callback's
+    # lexical parent is needed to resolve the final sharePaths argument.
+    target_hits = [i for i, line in enumerate(lines)
+                   if "Original name: ?anon_0_onSubmit" in line and "1448328" in line]
+    if target_hits:
+        target = target_hits[0]
+        lo = max(0, target - 2600)
+        out += [
+            "## Export submit callback ancestry window",
+            "",
+            f"Target pseudo-source line: {target+1}",
+            "This deliberately wider window is used to identify the enclosing function and closure-slot producer.",
+            "",
+            "### Nearby function markers",
+            "",
+        ]
+        for i in range(lo, target + 1):
+            if "Original name:" in lines[i]:
+                out.append(f"{i+1}: {lines[i].strip()}")
+        out += ["", "### Source window", "", "~~~text",
+                clip(lines, target+1, 2600, 120), "~~~", ""]
+
     out += ["## String / operation anchors", ""]
     for term in ANCHORS:
         hits = [i for i, line in enumerate(lines) if term.casefold() in line.casefold()]
