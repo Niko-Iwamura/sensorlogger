@@ -70,7 +70,7 @@ A local Android file picker or local destination provider remains in scope where
 | Camera media | Documented (static) | Camera settings and CameraView configuration are traced, including exact JPEG quality (20/40/80/90), preferred resolutions (640×480/1280×720/1920×1080/max), default lens order, photo/video destinations and MP4 timestamp handling. The temp-file unlink branch is strongly consistent with the excluded remote-only Skip Writing option; local-only rebuild should persist media by default. Device output and interrupted-media behaviour need fixtures. |
 | Network capture | Partial | NetInfo provider transport/reachability, Wi-Fi details (strength 0–99, frequency MHz, SSID/BSSID, IP/netmask), cellular generation/carrier and Ethernet IPv4 details are traced; transport string mapping, 250 ms main-Looper refresh on availability/link-property changes, state-change callbacks and separate interface inventory are documented. Runtime transport/permission edge cases remain open. |
 | Wi-Fi capture | Documented with validation | Permission/location checks, scan receiver, rate-limit failure mismatch and 1.71/1.72 comparison are documented. Real-device scan outcomes and timing require validation. |
-| Export routing and formats | Documented (static, major paths) | Unified matrix covers ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engines, source filters, output models, sidecars, option semantics, version delta and fixture gaps. ZIP archive internals, unusual CSV/schema edges and output equivalence still require fixtures. |
+| Export routing and formats | Documented (static, major paths; fixtures open) | Unified matrix covers ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP. Follow-up audit now records filename preset resolution by ID/sequence, date-token classification, device-ID lookup, keep-awake activation, 1.5× free-space preflight, ZIP call site, and exact subscription-helper truth table/setter side effect. UTC token producer, subscription source normalization, full preset-row callback, ZIP archive internals, unusual CSV/schema edges and output equivalence remain open. |
 | Parquet conversion | Documented with validation | Native type inference, compact/full settings, compression and failure bridge are traced. Independent-reader and malformed-input fixtures remain required. |
 | UI layout / interaction parity | Partial | Separate UI layout research exists, but this analysis index does not yet establish a complete screen-by-screen interaction matrix against the original. |
 | 1.71 vs 1.72 differences | Partial | Several key bridge/helper/export paths have been compared. A complete class/resource/bundle delta inventory is still needed. |
@@ -81,6 +81,7 @@ A local Android file picker or local destination provider remains in scope where
 - [Network, Wi-Fi and Parquet parity](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md)
 - [Filename generation and interrupted recovery](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md)
 - [Filename preset and export-path audit](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md)
+- [Export naming, entitlement and preparation audit](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md)
 - [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
 - [Checkpoint, segment and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
@@ -107,7 +108,8 @@ The static P0 native sensor acquisition path is documented, including the delaye
 The major export routes for 1.71 and 1.72 are consolidated in [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md). The remaining static/export fixture targets include ZIP entry layout, repeated-export Tags.csv interactions, malformed/quoted CSV handling, schema/type edge cases and the exact boundary rows for XLSX/Combined CSV/Parquet.
 
 Continue with:
-- trace the producer-side format of `DATETIME_UTC_FORMATTED`, resolve the free-tier subscription normalization at the preset-row gate, and run filename path fixtures;
+- trace the producer-side format of `DATETIME_UTC_FORMATTED`, resolve subscription source normalization and the complete preset-row callback, then run filename/entitlement fixtures;
+- trace ZIP archive internals and run controlled archive-structure fixtures;
 - controlled capture/persistence tests on the original APK (sensor rates/timestamps, background service, location permissions, Activity, Brightness, Network and media);
 - writer failure fixtures (disk full, partial write, close failure, process death, sidecar createFile collision and descriptor lifetime);
 - export format fixtures and byte/structure comparison;
