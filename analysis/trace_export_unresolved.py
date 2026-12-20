@@ -11,7 +11,7 @@ FUNCTIONS = [
     ("zip", 180),
     ("writeTagsCsv", 260),
     ("prepareExport", 420),
-    ("sqlite", 760),
+    ("sqlite", 1350),
     ("xlsx", 650),
     ("readLines2", 350),
 ]
