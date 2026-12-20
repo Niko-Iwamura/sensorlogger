@@ -95,6 +95,7 @@ def main():
                 70 if name == "calculateAllTags" else
                 900 if name == "exportRecordingToServer" else
                 420 if name in ("doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx") else
+                1100 if name == "prepareExport" else
                 740 if name == "sharePaths" else
                 320 if name == "getNetworkUpdates" else
                 280 if name == "makePath" else
