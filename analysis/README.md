@@ -1,6 +1,6 @@
-# Original Sensor Logger 1.71 — full analysis evidence
+# Original Sensor Logger 1.71 / 1.72 — analysis evidence
 
-This directory contains the recoverable research outputs produced while inspecting the original Sensor Logger 1.71 Android package.
+This directory contains the recoverable research outputs produced while inspecting the original Sensor Logger 1.71 and 1.72 Android packages. The original 1.71 evidence remains the baseline; the dated 1.72 reports capture the additional version-specific investigations.
 
 ## Primary sources
 
@@ -21,9 +21,25 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CONTINUED_RECORDING_TRACE.md` | Generated line-numbered source windows for checkpoint scheduling/rotation, recovery, annotation, Orientation reset and Bluetooth paths. |
 | `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md` | Human-readable checkpoint/recovery/annotation/BLE report with source-line citations. |
 | `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` | Human-readable export routing, JSON/SQLite/XLSX/Combined CSV/KML/ZIP implementation analysis. |
-| `CONTINUED_EXPORT_TRACE.md` | Generated line-numbered Hermes source excerpts for export queue, routing, tags, SQLite, XLSX and file reading. |\n| `CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md` | Human-readable catalogue identity/rename, Smart Name and cached-name, export naming, Network and Wi-Fi analysis. |\n| `CONTINUED_CATALOGUE_NETWORK_TRACE.md` | Generated line-numbered Hermes source windows for catalogue updates, name cache, export naming and ordinary Network/Wi-Fi collection. |\n| `trace_catalogue_network_unresolved.py` | Reproducible bounded extractor for the catalogue, naming and network source windows. |
+| `EXPORT_FORMAT_MATRIX_1.71_1.72.md` | Consolidated 1.71/1.72 format matrix for ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP; includes input filters, output structures, Tags.csv side effects, option semantics, version delta and runtime fixture plan. |
+| `CONTINUED_EXPORT_TRACE.md` | Generated line-numbered Hermes source excerpts for export queue, routing, tags, SQLite, XLSX and file reading. |
+| `CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md` | Human-readable catalogue identity/rename, Smart Name and cached-name, export naming, Network and Wi-Fi analysis. |
+| `IMPLEMENTATION_CONTRACTS_1.71_1.72.md` | Consolidated source-derived implementation contracts for recording, metadata, segmentation, naming, sensor streams, Network/Wi-Fi/Bluetooth and the 1.71/1.72 export paths. |
+| `CONTINUED_CATALOGUE_NETWORK_TRACE.md` | Generated line-numbered Hermes source windows for catalogue updates, name cache, export naming and ordinary Network/Wi-Fi collection. |
+| `NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md` | Native Wi-Fi scan permission/rejection/receiver behaviour, confirmed JS type mismatch, 1.71/1.72 Smali comparison, and 1.72 Parquet settings/wrapper/native export contract. |
+| `FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md` | Recovered filename-token algorithm and presets, version comparison, orphan-recording discovery and limits of interrupted-session recovery. |
+| `BLUETOOTH_RECORDING_PIPELINE_1.72.md` | Bluetooth metadata, raw peripheral streams, decoded advertisement/GATT streams, timestamp alignment, variable-format handling and teardown. |
+| `CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md` | Writer checkpoint/reopen behaviour, segment rotation, stop/finalization ordering, concurrency caveats and durability questions. |
+| `EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md` | Ordered event transformation pipeline, compass conversion, location cloaking, Sensor Zoo processor output mapping and decoded Bluetooth expansion. |
+| `SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md` | Four-category Sensor Zoo inventory, algorithm-level implementation notes, parameter/input/output mappings, requirement/enabler rules, mode-reset UX, System backup, route storage/validation/projection and 1.71/1.72 algorithm-body comparison. |
+| `NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md` | Android SensorManager bridge initialization, native recording start/stop calls, JS per-source 95% timestamp gate, Compass-to-magnetometer bridge behaviour, foreground service and wake-lock path. |
+| `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md` | Full native sensor acquisition helper, Android type/source mapping, SensorManager registration and frequency changes, SensorEvent payload/timestamps, native queue, location adapters, foreground service lifecycle, 1.71/1.72 class comparison and Kotlin parity requirements. |
+| `NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md` | Battery telemetry, NetInfo transport classification and debounced refresh, MediaRecorder lifecycle/metering/temp-file flow, Camera settings defaults and CameraView configuration, exact JPEG quality/resolution/lens maps, photo/video local media moves and 1.71/1.72 comparison. |
+| `ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md` | Google Play services ActivityRecognition request cadence, permission and receiver lifecycle, event schema/type/confidence mapping, manifest receiver reachability, MotionEventStore caller analysis and 1.71/1.72 comparison. |
+| `trace_catalogue_network_unresolved.py` | Reproducible bounded extractor for the catalogue, naming and network source windows. |
 | `trace_export_unresolved.py` | Reproducible extractor for the original JS export function source windows. |
-| `original-apk-1.71/native-export-smali-trace.txt` | Targeted DEX/Smali excerpts for export bridge, helpers, CSV aggregation and the KML Location.csv FileFilter. |\n| `original-apk-1.71/native-network-smali-trace.txt` | Targeted DEX/Smali excerpts for native Wi-Fi scanning and Android connectivity APIs (generated by the extended APK workflow). |
+| `original-apk-1.71/native-export-smali-trace.txt` | Targeted DEX/Smali excerpts for export bridge, helpers, CSV aggregation and the KML Location.csv FileFilter. |
+| `original-apk-1.71/native-network-smali-trace.txt` | Targeted DEX/Smali excerpts for native Wi-Fi scanning and Android connectivity APIs (generated by the extended APK workflow). |
 | `trace_recording_unresolved.py` | Reproducible bounded extractor for the above source windows. |
 | `hbc-file-parser.*`, `hermes-*.{txt,log,exit}` | Bytecode parser output, logs, status codes, metadata and tool diagnostics. |
 | `dump-*` | Hermes structured dumps (strings, functions, function sources, string kinds, CommonJS modules and object shapes) when the installed parser supports them. |
@@ -32,6 +48,9 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `base-apk-filelist.txt`, `apk-inventory.txt`, `*-archive-list.txt` | APK and input archive inventories. |
 | `apktool-text/` | Text-only Android manifest, apktool metadata, and decoded values XML files; binary resources are not copied. |
 | `SHA256SUMS.txt` | Digests of the source archives and key extracted binaries used by this run. |
+| `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and 50 MiB cap, Metadata.csv replacement, createFile string-versus-URI branch semantics, checkpoint partial failure and durability limits. |
+| `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, derived export-variant cleanup, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics and nested media removal. |
+| `EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md` | ExpoBrightness native API, effective window/system brightness fallback and normalization, global Settings.System write permission, window overrides, JS polling path and version comparison. |
 
 ## Important interpretation notes
 
@@ -45,6 +64,36 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 
 ## Reproduce
 
-Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to regenerate the original evidence bundle. Run `.github/workflows/trace-recording-unresolved.yml` to regenerate the targeted source windows in `CONTINUED_RECORDING_TRACE.md`, `CONTINUED_EXPORT_TRACE.md`, and `CONTINUED_CATALOGUE_NETWORK_TRACE.md`, and to upload the combined Actions artifact. Run `.github/workflows/inspect-original-apks.yml` to regenerate the native Smali traces, including `native-network-smali-trace.txt`. The human-readable continuation reports are maintained alongside the evidence.
+Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to regenerate the original APK/Hermes evidence and native Smali reports, including `original-apk-1.71/native-network-smali-trace.txt`. Run `.github/workflows/trace-recording-unresolved.yml` to regenerate the line-numbered recording, export, and catalogue/network HBC source traces and upload the combined Actions artifact. The human-readable continuation reports are maintained alongside the evidence.
 
 Tool versions, exit codes, logs and source inventories are retained so later reviewers can distinguish successful outputs from failed or unsupported decompiler passes.
+
+
+## Analysis tracking
+
+- [Current analysis status](ANALYSIS_STATUS.md) — coverage, confidence boundaries, open areas and next investigation target.
+- [Prioritized analysis TODO](ANALYSIS_TODO.md) — actionable reverse-engineering tasks and completion criteria.
+
+Update these two tracking documents as findings are confirmed. Static APK evidence and runtime validation must remain separate.
+
+## 1.72 focused analysis reports
+
+The following reports are implementation-oriented summaries. Each records recovered pseudocode or stepwise algorithms, source/Smali anchors, parity implications, and explicit limits on what static analysis proves:
+
+- [Unified export format matrix — 1.71 / 1.72](EXPORT_FORMAT_MATRIX_1.71_1.72.md)
+- [Network/Wi-Fi and Parquet parity](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md)
+- [Filename formatter and interrupted-recording recovery](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md)
+- [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
+- [Checkpoint, segment rotation and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
+- [Event ingestion, transformations and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
+- [Sensor Zoo filter catalogue and configuration parity](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md)
+- [Reproducible Sensor Zoo algorithm bundle comparison](../scripts/compare_sensor_zoo_algorithms.py)
+- [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
+- [Native sensor acquisition helper, callbacks and BackgroundService](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md)
+- [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
+- [Android Activity Recognition native pipeline](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md)
+- [Expo Brightness native adapter](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md)
+- [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
+- [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
+
+Static evidence and runtime validation are deliberately distinguished. Reports identify unresolved behaviour rather than presenting inferred native implementation details as established facts. The core native sensor acquisition helper behind `Llz7` is documented in `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md`. Residual helper details (`ba`, `kx4`, `b41.Y`) and runtime/device validation remain open.

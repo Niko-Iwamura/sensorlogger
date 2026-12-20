@@ -1,0 +1,258 @@
+# Original APK analysis TODO
+
+**Status date:** 2026-12-20  
+**Branch:** `inspect-original-apks`  
+**Companion status:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)
+
+This is the working task list for completing the original Sensor Logger 1.71/1.72 reverse engineering. It is an analysis plan, not an implementation checklist. Do not start Kotlin implementation from an item until its behaviour is sufficiently evidenced and the relevant contract is recorded.
+
+## Priority 0 — native sensor acquisition (static analysis complete)
+
+- [x] Recover `Llz7.i(ReadableArray)`, including descriptor storage, threshold setup and queue reset.
+- [x] Recover `Llz7.e(List)`, including source dispatch, sensor resolution, unregister/re-register behaviour, requested sampling-period conversion and max-report-latency input.
+- [x] Map Android sensor types to original app source names, including API-gated sensors and duplicate-source aliases.
+- [x] Trace missing hardware, unsupported sensor types, false registration return and thrown registration exceptions.
+- [x] Recover `Llz7.k()` and `Llz7.l()`, including start/reset, location cleanup, global listener unregister, final queue handling and HandlerThread shutdown.
+- [x] Trace the `kz7` SensorEventListener callback and payload fields, accuracy, orientation conversion, pedometer baseline and barometer relative-altitude baseline.
+- [x] Recover timestamp clock-domain conversion and the shared HandlerThread path.
+- [x] Separate hardware sampling period, Android max report latency, native per-source filtering, app-side queue timing and the existing JavaScript gate.
+- [x] Trace fused/GPS/network location callback dispatch and the fine/coarse permission mismatch.
+- [x] Trace React host pause/resume/destroy and the BackgroundService foreground-notification/start/stop/task-removal path.
+- [x] Compare the retained native acquisition/service classes between 1.71 and 1.72.
+- [x] Publish [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md) with Smali anchors, pseudocode, contracts, parity requirements and runtime fixtures.
+
+**Static-analysis exit:** core acquisition path documented. This does not mean runtime parity is proven.
+
+### Residual acquisition-specific work
+
+- [x] Recover ba.run dispatch key 12: clear the scheduled flag, snapshot/replace the queue, update the batch clock and emit the batch; subsequent events can schedule another flush.
+- [x] Resolve kx4 LocationRequest construction: high-accuracy priority, requested interval/min interval, builder-normalized max delay, 10 s max initial update age and remaining defaults.
+- [x] Resolve b41.Y(list): return the first list element, or null when empty.
+- [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
+
+## Priority 1 — native capture-source contracts (partial static analysis complete)
+
+- [x] Trace the core LocationManager/fused-location registration and callbacks in the native acquisition report.
+- [x] Trace battery state and telemetry:
+  - [x] Battery temperature, voltage, current-now and health bridge.
+  - [x] Expo Battery power-state merge and Android receiver inventory.
+- [x] Trace the Network recording polling path and native NetInfo lifecycle.
+- [x] Trace the separate native interface inventory helper (up/non-loopback IPv4, address and netmask).
+- [x] Trace microphone MediaRecorder permission, prepare, start, pause/resume, stop, duration, metering and release paths.
+- [x] Trace temporary microphone file path and the checkpoint-time stop/unload + conditional move/unlink path.
+- [x] Trace camera module permission/status and start/stop/pause/resume/photo/snapshot APIs.
+- [x] Trace local camera photo/video media paths and video timestamp-to-destination move.
+- [x] Trace the JS Brightness polling getter and distinguish display brightness from TYPE_LIGHT illuminance.
+- [x] Trace the JS Activity enablement check, native motion event subscription/start/stop wrapper, timestamp and recorded payload.
+- [x] Confirm Android Headphone permission helper returns false; no Android Headphone capture path is exposed.
+- [x] Inspect MotionEventStore segmented JSONL persistence and its 1,000-event read cap.
+- [x] Identify MotionEventStore.append caller as MotionActivityUpdatesReceiver.onReceive; establish that its manifest receiver has no intent-filter, the module PendingIntent is implicit, and readAllAndClear has no direct DEX caller. Do not treat this spool as part of the live Activity event path without runtime evidence.
+- [x] Trace NetInfo provider type/transport classification, connected/reachability calculation and NetworkCallback state changes.
+- [x] Trace Wi-Fi SSID/BSSID, 0–99 RSSI strength level, frequency MHz, IPv4 address/netmask and link-speed fields.
+- [x] Trace cellular carrier and subtype-derived generation (including the original HSPA+ → 4g classification).
+- [x] Trace Ethernet first non-loopback IPv4 selection and netmask derivation.
+- [x] Resolve fm0.c(int) transport-code mapping and the shared jp2 dispatch-key-25 refresh Runnable: onAvailable and onLinkPropertiesChanged schedule a main-Looper refresh after 250 ms; initial setup uses 0 ms.
+- [ ] Validate permission denial, captive portal, VPN, Ethernet, disconnected, Wi-Fi and cellular generation results on Android versions in scope.
+- [x] Resolve microphone stopAudio file disposition: quality !== disable moves to Microphone.<extension>; quality=disable with discardAudio=false unlinks; discardAudio is hardcoded false; keepSessionActive is a separate Audio session option.
+- [x] Confirm Camera's remote sendPhotos branch reads base64 for HTTP Push/MQTT/Stream; these publishing features are excluded from the rebuild.
+- [x] Recover Camera settings fallbacks and CameraView props: Rear, Low, Images, 30 FPS, depth=false, flash=Off; format-based FPS clamp, photo/video/snapshot mode, microphone-permission audio gate and depth support gate.
+- [x] Recover exact Camera quality/resolution/lens defaults from HBC: Lowest/Low/Medium/High JPEG quality 20/40/80/90, preferred resolutions 640×480 / 1280×720 / 1920×1080 / max, lens order wide-angle → ultra-wide-angle → telephoto; confirmed identical in 1.71/1.72.
+- [ ] Runtime-confirm that the local Camera temp-file unlink Boolean is exactly the Skip Writing setting (UI semantics and branch behaviour strongly indicate this); local-only rebuild should persist photos under Camera/ by default.
+- [x] Extract and trace the native ExpoBrightness module, including effective window/system brightness fallback, Settings.System normalization, WRITE_SETTINGS handling and the JS polling path.
+- [x] Trace Light as Android TYPE_LIGHT / lux through the native sensor mapping and SensorEventListener.
+- [ ] Trace remaining device-state adapters not covered by the sensor acquisition helper.
+- [x] Isolate the native MotionActivityTracker module, ACTIVITY_RECOGNITION permission, Google Play services request interval, dynamic receiver lifecycle, event payload and activity/confidence mapping.
+- [x] Resolve MotionEventStore reachability: append is called by the manifest receiver only; no direct readAllAndClear caller exists and the receiver has no intent-filter, so the spool is not proven active.
+- [x] Trace Expo Battery receiver side-effects and prove the recorder uses getPowerStateAsync polling rather than battery event subscriptions; map state/level/power-mode events and observer registration/cleanup.
+- [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
+- [ ] Validate Activity state/confidence events and Brightness values against the original app on Android.
+
+**Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md), [EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
+
+**Exit criterion:** every in-scope capture source has a source-level contract, output schema, timestamp/interval policy, permissions, failure paths and stop/cleanup behaviour. Items still unchecked above must remain explicit rather than becoming guessed placeholders.
+
+## Priority 1 — recording persistence and recovery (partial static analysis complete)
+
+- [x] Trace live sensor CSV stream creation:
+  - [x] Confirm JS opens writeStream with UTF-8 and append=false.
+  - [x] Confirm native normal-path FileOutputStream(file, append) truncates for append=false.
+  - [x] Trace native writeChunk and closeStream operations.
+  - [x] Record stream UUID registry and remove-before-close ordering.
+- [x] Trace JS per-source string buffers, CSV row/header construction and strict one-second flush threshold.
+- [x] Recover the 50 MiB per-source pending-buffer cap and permanent per-source drop flag.
+- [x] Trace Metadata.csv write/rewrite via writeFile default append=false and native r37 close path.
+- [x] Trace createFile mode-5 branches: ordinary UTF-8 string sidecars reject existing paths with EEXIST and write without explicit close; URI-copy branch ignores the createNewFile Boolean, overwrites an existing destination, and closes both streams.
+- [x] Trace the checkpoint/segment writer close-and-reopen ordering from the lifecycle report.
+- [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
+- [x] Trace checkpoint and stop writer-map ordering against onNewData; confirmed that events arriving while a source writer entry is undefined are dropped rather than buffered (see the writer persistence report).
+- [ ] Runtime-test the confirmed close/reopen event-drop window and quantify its occurrence on supported Android devices.
+- [x] Trace Promise.all partial failure and already-started close/reopen operations for checkpoint and stop; no rollback exists, and downstream microphone/metadata cleanup is skipped when the aggregate rejects.
+- [x] Trace static disk-full/write-failure propagation and JS buffer retention: the pending buffer is cleared before write; native write errors reject the flush; no buffer restoration is visible.
+- [x] Establish static crash-loss boundary: pending JS buffer content is volatile and lost on process death; a partially completed native write remains filesystem-dependent.
+- [x] Trace static recovery scope: orphan directories are catalogue-reconstructed based on CSV-child evidence; audio has a metadata-directed best-effort move; no general camera/media integrity scan or CSV row repair is shown.
+- [x] Confirm no explicit FileDescriptor.sync/FileChannel.force call in the traced stream path.
+- [ ] Runtime-test disk-full, partial OutputStream.write, OutputStream.close failure, process kill during a write, and sudden power loss to determine exact persisted bytes and tail-row shape.
+- [x] Trace the Records delete confirmation, backup warning, catalogue reducer and asynchronous cleanup helper; identify that filesystem cleanup is not awaited before catalogue removal.
+- [x] Trace interrupted audio recovery from recordingData.audioPaths through recoverAudio to fs.mv, including its logged failure path.
+- [x] Resolve Records delete confirmation/backup warning, selected recording.path mapping, asynchronous cleanup ordering, recursive ReactNativeBlobUtil unlink semantics, nested media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet.zip in 1.72).
+- [x] Recover exact Metadata.csv v3 header/12-column field order, field provenance, UTC recording-folder format (YYYY-MM-DD_HH-MM-SS), millisecond epoch value, sensor/frequency delimiters, raw CSV concatenation and no-final-newline behaviour from 1.71/1.72 HBC.
+- [x] Trace rewriteMetadata caching and dynamic timezone re-resolution; identify that writeMetadata/rewriteMetadata start fs.writeFile without awaiting or returning its Promise.
+- [ ] Runtime-fixture byte-for-byte Metadata.csv output, timezone changes between write/rewrite, hostile commas/newlines in model/settings, and metadata I/O failure.
+
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md), [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md), and [EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md).
+
+**Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
+
+## Priority 1 — export completeness
+
+- [x] Build a single 1.71/1.72 export matrix covering ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engine, input filters, output layout, sidecars, option semantics, version delta and fixture gaps (see EXPORT_FORMAT_MATRIX_1.71_1.72.md).
+  - [ ] JSON.
+  - [ ] SQLite.
+  - [ ] XLSX.
+  - [ ] Combined CSV.
+  - [ ] KML.
+  - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
+  - [ ] Parquet.
+- [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
+- [ ] Trace the complete Combined CSV algorithm.
+  - [ ] Bin boundary inclusivity and timestamp alignment.
+  - [ ] Numeric aggregation options and even-count median.
+  - [ ] Categorical mode ties and missing values.
+  - [ ] Upsampling / forward-fill behaviour and gaps.
+  - [ ] Annotation and nonnumeric source handling.
+- [ ] Trace JSON and SQLite schemas, types, nulls and relationship/metadata layout.
+- [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
+- [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
+- [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
+- [x] Trace the obfuscated ZipFile/ZipParameters dependencies: DEFLATE level 2 (`FASTER`) for non-empty files, STORE for directories/empty files, UTF-8 entry names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted `listFiles()` traversal, root-folder policy, canonical relative entry names, timestamps, Linux file attributes and ZIP64 handling; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
+- [x] Trace the ZIP worker's source-folder producer, temporary suffix producer, ZIP call, final filename producer, existence check and `fs.mv` source/destination order; see [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md).
+- [ ] Runtime-resolve the relative `.zip.tmp` base directory and exact captured temp-path alias; establish existing-final-file and failed-move cleanup behaviour, then run original-app ZIP fixtures for filename, entry-order, timestamp, hidden-file, symlink and empty-directory parity.
+- [ ] Confirm Parquet schema inference, text whitelist, empty/header-only files and CSV fallback with fixtures.
+- [x] Trace the filename-preset lookup by ID, use of the actual sequence array, date-token classification, device-ID provider call and keep-awake activation; see EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md.
+- [x] Recover the exact isPaidSubscriber truth table and setSubscription nullish-transition feedback side effect; subscription source normalization and full preset-row callback remain open. The callback excerpt confirms the custom-name denial and incompatible-pattern alert branches, but not every guard predicate.
+- [x] Trace the 1.5× available-disk-space preflight, ZIP wrapper call site, native ZIP worker and library-level archive-entry semantics; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md). Temporary-path base resolution and collision/failure behaviour remain runtime-fixture tasks.
+- [ ] Compare every export option visible in the original UI with the implementation branch that consumes it.
+- [ ] Document known original defects separately from compatibility requirements and recommended rebuild corrections.
+
+**Exit criterion:** no export option is left as a UI-only label; each has a traced code path, output contract or explicitly recorded unresolved status.
+
+## Priority 1 — records, filters and naming parity
+
+- [ ] Complete the Recordings screen interaction inventory.
+  - [x] Sorting choices and comparator behaviour (including the reversed Longest/Shortest Duration comparator bug; runtime confirmation remains open).
+  - [x] Tag filter AND semantics, empty selections and stale-selection pruning.
+  - [x] Bulk selection path mapping and tag-editor full/partial/none normalization.
+  - [x] Rename/title update and delete path mapping/backup warning; filesystem failure and duplicate/missing-directory edge cases remain covered by separate persistence work.
+  - [x] Duration display consumes the recorded millisecond duration; reversed duration sort labels are documented as an original bug.
+- [x] Trace Sensor Zoo filter controls and settings from category screen through persisted per-category mode/parameter state, defaults, Discard Changes? confirmation, requirements/enablers, invalidation handling and recording processor construction. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md.
+- [x] Inventory all four standard Sensor Zoo categories and every built-in processor, its inputs/driver/fallback, outputs/replacements/appends, parameters/ranges/defaults, requirement checks and processor implementation paths. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md; runtime algorithm equivalence remains untested.
+- [ ] Trace custom processor/plugin loading only insofar as it is a local feature; exclude remote plugin services.
+- [x] Recover all 18 filename preset IDs and actual token sequences; document the preset-3 ID/sequence mismatch in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md).
+- [x] Trace `makePath` token transforms, path assembly, local-date locale dependence, epoch units, device-ID cleanup and platform token from HBC.
+- [x] Recover the six-argument `makePath` contract: argument 0 passes through as the UTC token; argument 1 is the recording name; argument 2 supplies the Date used by local/epoch tokens; argument 3 is the sequence; arguments 4/5 supply device ID/aggregation. Path assembly and undefined-token filtering are documented in [MAKEPATH_ARGUMENT_CONTRACT_AND_UTC_CALLER_BOUNDARY_1.71.md](MAKEPATH_ARGUMENT_CONTRACT_AND_UTC_CALLER_BOUNDARY_1.71.md).
+- [x] Resolve the `sharePaths` completion callback and trace `makePath` argument 0 to its producer. The callback is a post-share recording-name/cache updater; the per-recording worker separately calls `makePath(record.path, record.title, record.date, sequence, deviceId, aggregation)`. `record.path` is `curFileDir`, the UTC `YYYY-MM-DD_HH-MM-SS` directory component. See [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md).
+- [ ] Trace Smart Name geocoder input/output, cache matching and fallback when geocoding fails.
+- [ ] Complete locale/time-zone/DST fixtures for local date tokens; static analysis has established the device-default locale/time-zone dependency and the component reordering.
+- [ ] Record each observed original UI bug and make an explicit parity-versus-correction decision.
+
+**Exit criterion:** every local Records/filter/naming control has a mapped state variable, action, persistence effect and resulting file/catalogue behaviour.
+
+**Sensor Zoo residuals (static):**
+- [ ] Recover the inherited StepWindow base-class conversion from windowSize/sample cadence to ring-buffer capacity; the decompiler does not expose the CreateBaseClass constructor.
+- [ ] Recover the numeric Route MAX_POINTS constant from the route utility's imported/static export; validation logic and enforcement sites are known.
+- [ ] Run deterministic input-vector fixtures against 1.71 and 1.72 for every custom algorithm, including NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
+
+## Priority 1 — UI parity inventory
+
+- [ ] Build a screen-by-screen UI parity matrix against the original APK.
+- [ ] For each screen/dialog, capture:
+  - [ ] Entry point and navigation destination.
+  - [ ] Visible controls, labels, defaults and ordering.
+  - [ ] Tap/long-press/swipe interactions.
+  - [ ] Dialog validation, cancellation and error states.
+  - [ ] Persisted setting changes and immediate side effects.
+  - [ ] Dynamic states for unavailable sensors, permissions and active recording.
+- [ ] Cover at minimum:
+  - [ ] Sensor selection and per-sensor settings.
+  - [ ] Capture configuration and naming.
+  - [ ] Active recording controls, annotations and status.
+  - [ ] Records list, filters, sorting, bulk actions and rename.
+  - [ ] Export format/options/destination flows.
+  - [x] Local processing / Sensor Zoo configuration (behaviour and control flow documented; visual geometry/screenshots remain part of the full UI matrix).
+- [ ] Separate visual geometry/style observations from behaviour contracts.
+- [ ] Keep CardNest as an architecture/code-organization reference only; do not copy its UI.
+
+**Exit criterion:** a native Android Views/XML implementation can be built from the matrix without inventing screen structure or interaction behaviour.
+
+## Priority 2 — version delta and evidence quality
+
+- [ ] Produce a complete 1.71/1.72 APK inventory comparison.
+  - [ ] Manifest and permissions.
+  - [ ] Native classes and methods.
+  - [ ] React Native bridge modules.
+  - [ ] Hermes bundle strings/functions and relevant call paths.
+  - [ ] Resources and UI strings.
+  - [ ] Native libraries and exported symbols.
+- [ ] Identify which reports describe 1.71 baseline, 1.72 behaviour or shared behaviour.
+- [ ] Verify every source anchor against the checked-in reproducible trace or APK extraction output.
+- [ ] Add exact source anchors to reports that currently summarize without enough navigation detail.
+- [ ] Correct stale or malformed analysis indexes and cross-links.
+- [ ] Keep decompiler uncertainty visible; do not convert pseudo-source into a claim of original source fidelity.
+
+**Exit criterion:** reviewers can identify the source version and evidence basis for every major implementation contract.
+
+## Priority 2 — runtime validation fixtures
+
+Static analysis is not runtime validation. Create reproducible tests using the original APK and record device model, Android version, permissions, settings, steps, observed files and hashes.
+
+- [ ] Sensor-rate fixtures: Max, common presets, custom periods, rate changes mid-recording and unavailable sensors.
+- [ ] Timestamp fixtures: compare native event time to elapsed realtime and wall clock; test sleep/resume and clock changes.
+- [ ] Lifecycle fixtures: foreground/background, screen off, permission denial, process kill, service restart and normal stop.
+- [ ] Persistence fixtures: checkpoint boundary, segment rotation, disk-full/write failure, abrupt kill during write and recovery.
+- [ ] Network fixtures: connected/disconnected, Wi-Fi scan success, throttling, permission denial, location off and Android-version differences.
+- [ ] Bluetooth fixtures: advertisements, configured peripheral, GATT lookup, decoder success/failure, disconnect and permission denial.
+- [ ] Export fixtures: empty recording, one row, header-only file, malformed CSV, quoted delimiters, nulls, mixed types, large files and media.
+- [ ] Combined CSV fixtures: exact bin edges, missing intervals, ties, multiple source rates and upsampling.
+- [ ] UI fixtures: capture screenshots and interaction outcomes for each parity-matrix screen.
+
+For each fixture, record:
+- original APK version and SHA-256;
+- device model, Android build and app permissions;
+- exact settings and reproduction steps;
+- expected result inferred from static source;
+- observed result from original APK;
+- generated file inventory and SHA-256;
+- mismatch analysis and resulting spec change.
+
+**Exit criterion:** a fixture is repeatable by another developer and the expected/observed distinction is explicit.
+
+## Priority 3 — consolidate into implementation-ready specification
+
+- [ ] Update `IMPLEMENTATION_CONTRACTS_1.71_1.72.md` from the focused reports.
+- [ ] Create a source-to-Kotlin responsibility map: pure Kotlin/JVM core versus Android platform adapter versus UI.
+- [ ] Define canonical event, recording, metadata, segment, catalogue, filter and export models.
+- [ ] Define timestamp and unit policy at every boundary.
+- [ ] Define compatibility policy for legacy CSV/Metadata.csv and export formats.
+- [ ] List original bugs to correct and behaviours to preserve.
+- [ ] Add acceptance criteria and test cases for each in-scope feature.
+- [ ] Mark a feature implementation-ready only when its source contract and unresolved risks are explicit.
+
+**Exit criterion:** the rebuild can proceed feature-by-feature with no undocumented assumptions about original behaviour.
+
+## Working order
+
+1. Recover `Llz7` and native SensorManager behaviour.
+2. Trace BackgroundService and remaining native source adapters.
+3. Close writer/checkpoint/recovery uncertainty.
+4. Finish export matrix and Combined CSV algorithms.
+5. Finish Records/filter/naming and UI interaction matrix.
+6. Run original-app/device fixtures.
+7. Consolidate the implementation-ready specification.
+
+## Analysis hygiene
+
+- [ ] Update [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) when a major task changes state.
+- [ ] Link each completed task to the report or fixture that proves completion.
+- [ ] Do not mark static findings as runtime-tested.
+- [ ] Do not mix analysis commits with Kotlin rebuild implementation commits.
+- [ ] Preserve the local-only scope boundary.

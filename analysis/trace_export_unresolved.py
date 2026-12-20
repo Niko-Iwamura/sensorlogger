@@ -18,6 +18,7 @@ FUNCTIONS = [
 ANCHORS = [
     "RNZipArchive", "zipFolder", "zipFiles", ".tmp", "availableDiskSpace",
     "StudyMetadata", "mmap_size", "bookType", "book_append_sheet",
+    "zipArchiveProgressEvent", "DEFAULT_COMPRESSION", "BEST_SPEED", "BEST_COMPRESSION", "NO_COMPRESSION",
     "aoa_to_sheet", "10000", "serviceUUIDs", "_decoded",
     "resamplingInterval", "numericalGrouping", "categoricalGrouping",
     "groupingAbsolute", "forwardFill", "Tags.csv", "studyName:",
@@ -53,6 +54,22 @@ def main():
                 "SOURCE EXCERPT", clip(lines, index+1, 8, after),
                 "END SOURCE EXCERPT", "",
             ]
+    # Capture the RNZipArchive wrapper's enclosing module initializer so the
+    # default compression constant and path normalizer can be traced to their
+    # definitions, not inferred from exported symbol names.
+    zip_hits = [i for i, line in enumerate(lines)
+                if "Original name: zip, environment" in line]
+    if zip_hits:
+        target = zip_hits[0]
+        out += [
+            "## RNZipArchive wrapper and module-initializer context",
+            "",
+            f"zip wrapper source line: {target+1}",
+            "SOURCE EXCERPT",
+            clip(lines, target+1, 700, 190),
+            "END SOURCE EXCERPT",
+            "",
+        ]
     for term in ANCHORS:
         hits = [i for i, line in enumerate(lines) if term.lower() in line.lower()]
         out += [f"## Anchor: {term}", ""]
