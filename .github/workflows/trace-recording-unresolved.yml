@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_EXPORT_TRACE.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt
+          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_EXPORT_TRACE.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt analysis/original-apk-1.71/export-hasm-closure-trace.txt
           if ! git diff --cached --quiet; then
             git commit -m "Add continued original catalogue and network source trace"
             git fetch origin inspect-original-apks
@@ -56,5 +56,6 @@ jobs:
             analysis/CONTINUED_EXPORT_TRACE.md
             analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md
             analysis/original-apk-1.71/export-hasm-probe.txt
+            analysis/original-apk-1.71/export-hasm-closure-trace.txt
           if-no-files-found: error
           retention-days: 30
