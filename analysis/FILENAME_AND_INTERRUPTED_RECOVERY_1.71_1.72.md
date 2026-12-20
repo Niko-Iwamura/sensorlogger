@@ -67,7 +67,7 @@ The 18 presets are:
 
 The local date token depends on JavaScript locale formatting. Its output is therefore device-locale-dependent, not a fixed ISO date representation. The formatter's slash/colon replacements are confirmed, but a full set of outputs across Android locales still requires fixture execution.
 
-The UTC formatted token is passed into `makePath` by its caller. The helper does not reveal the caller's exact formatting operation by itself. Do not claim that the token is necessarily an ISO-8601 string until the caller argument construction is separately traced.
+The UTC formatted token is passed into `makePath` as `record.path`. The recording writer sets `record.path = curFileDir`, whose component is generated from UTC fields as `YYYY-MM-DD_HH-MM-SS`. It is therefore not the `record.date` ISO string. See [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md).
 
 The epoch token is unambiguous: JavaScript `Date.getTime()`, milliseconds since Unix epoch.
 
