@@ -1,6 +1,6 @@
 # Original APK analysis TODO
 
-**Status date:** 2026-12-16  
+**Status date:** 2026-12-20  
 **Branch:** `inspect-original-apks`  
 **Companion status:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)
 
