@@ -125,7 +125,7 @@ Unsupported values log a warning and fall back to `Lha1.g`, described by the cod
 
 The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. The Zip4j parameter object's `includeRootFolder` flag (`Ln4a.h`) defaults to `true`. For each child directory, the ZipEngine includes that child directory as an archive root entry and sets the relative root to its parent. Consequently the original recording root name is omitted, while child subdirectory names are preserved (e.g. `audio/...`); top-level files remain at the archive root.
 
-There is no explicit `.isHidden()` check or sorting step in the native wrapper worker. Top-level child order follows `File.listFiles()` enumeration order. The ZipEngine's folder task recursively expands directories through `Lim8.h(folder, params)`; its hidden-file filtering and nested traversal order are the remaining questions pending the `Lim8` helper extraction.
+The recursive Zip4j helper `Lim8.h(folder, params)` uses `File.listFiles()` and preserves the returned order; it does not sort. It checks `File.isHidden()` and includes hidden entries when `ZipParameters.readHiddenFiles` is true. The default parameter object sets this flag to true, so hidden files and hidden directories are included. The same helper recurses into ordinary directories. It only recurses into a symbolic link when symlink option bit 1 is enabled; the default option value is 2, so symlink directories are not followed. The later file writer skips symlink entries; with the default symlink option it checks that the target exists, and a dangling symlink causes an error.
 
 ### Compression method, file metadata and archive structure
 
@@ -133,11 +133,11 @@ The ZipEngine's parameter fields establish two distinct compression settings:
 - `Ln4a.a = 2` is the file compression method used for ordinary non-empty files (DEFLATE);
 - `Ln4a.b` is the compression-level enum, with the export route selecting `FASTER` (numeric 2).
 
-The ZipEngine changes `Ln4a.a` to `1` for directory entries and zero-length files. These entries are therefore stored without DEFLATE data; non-empty file entries use DEFLATE at the selected level.
+The ZipEngine changes `Ln4a.a` to `1` for directory entries and zero-length files. The ZIP output stream selects a stored stream for method 1 and `java.util.zip.Deflater(level, true)` for method 2. Thus directory/empty-file entries are STORE, while non-empty file entries use raw DEFLATE at level 2 (`FASTER`).
 
-For each file, the ZipEngine copies `File.lastModified()` into the per-entry parameter timestamp and writes it into the ZIP file header. It also writes platform file attributes: on Android's Linux runtime it follows the Linux attribute path. Its local-header updater has explicit ZIP64 handling when an uncompressed size reaches the 32-bit `0xffffffff` limit.
+For each file, the ZipEngine copies `File.lastModified()` into the per-entry parameter timestamp. The timestamp converter uses `Calendar.getInstance()`, so DOS date/time fields are derived in the device's local timezone; it also carries the sub-two-second millisecond remainder in its internal packed value. The writer sets the ZIP UTF-8 filename flag when its charset is null or UTF-8; the native ZipFile constructor leaves the charset unset and enables its UTF-8 mode. It also writes platform file attributes: on Android's Linux runtime it follows the POSIX permission path. Its local-header updater has explicit ZIP64 handling when an uncompressed or compressed size reaches the 32-bit `0xffffffff` limit.
 
-The folder task uses `includeRootFolder=true` by default. Because the outer React Native worker enumerates the recording root and passes each child directory separately to `addFolder`, the archive contains child folder names but not a wrapper directory named after the recording's UTC folder component.
+The folder task uses `includeRootFolder=true` by default. Because the native RNZipArchive worker enumerates the supplied source root and passes each child directory separately to `addFolder`, the archive contains child folder names but not a wrapper directory named after the recording's UTC folder component. Empty child directories are retained as directory entries. Directory entry names end in `/`; file and directory paths are made relative to the configured canonical root, and Windows backslashes are replaced with `/`.
 
 ### Progress semantics
 
@@ -248,11 +248,12 @@ This reconstruction describes the visible module/worker contract. The exact ZipP
 - progress payload is a 0–1 fraction and is based on top-level item count.
 
 **Still open:**
-- hidden-file filtering and nested folder enumeration order inside `Lim8.h`;
+- exact default-charset fallback inside the filename byte encoder (the ZIP UTF-8 general-purpose flag is set);
 - exact archive entry names and whether directory entries are emitted;
 - file timestamps, attributes, ZIP64 behaviour and compression method flags;
 - exact mapping of the export worker's captured source/destination path slots;
 - final temp-file rename/cleanup and collision handling;
-- whether the export UI subscribes to progress events.
+- whether the export UI subscribes to progress events;
+- runtime fixture confirmation for timestamps, UTF-8 names, hidden files, symlinks and empty directories.
 
 Do not reproduce ZIP internals in the native rewrite until the matched DEX/Smali implementation and original-app fixtures are inspected.
