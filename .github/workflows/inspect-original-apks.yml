@@ -156,7 +156,7 @@ jobs:
               queue = []
               for lo, hi in ranges:
                   for line in lines[lo:hi]:
-                      m = re.search(r"(L[^;]+;)->([\w$]+)(\([^ ]*)", line)
+                      m = re.search(r"(L[^;]+;)->([\w$<>]+)(\([^ ]*)", line)
                       if m and m.group(1) != helper_descriptor:
                           queue.append((m.group(1), m.group(2), m.group(3)))
               seen = set()
@@ -178,7 +178,7 @@ jobs:
                               report += [f"## Helper dependency ({depth}): {target.relative_to(root)}", ""]
                               report += render(target, lo, hi)
                               for line in target_lines[lo:hi]:
-                                  m = re.search(r"(L[^;]+;)->([\w$]+)(\([^ ]*)", line)
+                                  m = re.search(r"(L[^;]+;)->([\w$<>]+)(\([^ ]*)", line)
                                   if m and m.group(1) != descriptor:
                                       next_queue.append((m.group(1), m.group(2), m.group(3)))
                   queue = next_queue
