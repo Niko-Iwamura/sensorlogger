@@ -113,6 +113,26 @@ The native `getCompressionLevel(double)` switch maps:
 
 Unsupported values log a warning and fall back to `Lha1.g`, described by the code as normal level 5. Thus the export worker's explicit value **2** reaches native ZIP as `Lha1.d` / `FASTER`; it is not the wrapper's default `-1` (which maps to `NORMAL`, the same enum as numeric level 5). The enum names and integer values are visible in `ha1.smali`.
 
+### Relevant ZipParameters defaults
+
+The R8-obfuscated `Ln4a` parameter object has these relevant defaults in its constructor; the ordinary export route then overrides the compression level:
+
+| Obfuscated field | Recovered meaning | Default / export value |
+|---|---|---|
+| `a` | Compression method | `2` = DEFLATE for non-empty files; changed to `1` = STORE for directories and zero-length files |
+| `b` | Compression level | Default `NORMAL`; export overrides to `FASTER` (numeric 2) |
+| `c` | Encrypt files | `false` |
+| `e` | Read hidden files | `true` |
+| `h` | Include root folder in `addFolder` | `true` |
+| `j` | Canonical root path for relative entry names | Set by the folder task |
+| `k` | Explicit entry name override | `null` by default; otherwise generated from canonical relative path |
+| `l` | Entry last-modified timestamp | Set from `File.lastModified()` |
+| `m` | Entry uncompressed size | Set from `File.length()` |
+| `o` | Overwrite an existing entry with the same name | `true` |
+| `p` | Symlink handling flags | `2`; no symlink-directory recursion, symlink entries skipped, dangling targets rejected |
+
+Other fields cover encryption strength/method and data-descriptor/CRC details; the ordinary export leaves encryption disabled.
+
 ### ZIP worker behaviour
 
 `fy6.run()` performs the ordinary ZIP creation on a background thread:
