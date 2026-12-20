@@ -1,6 +1,6 @@
 # SQLite export schema and import path — Sensor Logger 1.71
 
-**Status:** the SQLite helper, database open path, source enumeration, dynamic CSV schema inference and parameterized row-batch path are statically reconstructed from the bundled Hermes code. StudyMetadata and Tags side tables are present as SQL templates and have partial producer evidence. Runtime database fixtures remain open.
+**Status:** the SQLite helper, database open path, source enumeration, dynamic CSV schema inference, parameterized row-batch path, Tags-array insert builder and StudyMetadata side-table builder are statically reconstructed from bundled Hermes code. Runtime database fixtures remain open.
 
 **Primary evidence:**
 - `analysis/CONTINUED_EXPORT_TRACE.md`, reconstructed Hermes pseudo-source, `sqlite` helper at 1061651–1062731.
@@ -50,10 +50,11 @@ The dynamic CSV importer also calls the database's `executeBatch` with an array 
 
 ## 3. Source directory enumeration
 
-The helper calls `RNFS.fs.ls(sourceDirectory)` and:
-- filters entries using the case-sensitive predicate `filename.endsWith(".csv")`;
-- separately finds the exact filename `StudyMetadata.json`;
-- does not sort the file list before processing it.
+The helper calls `RNFS.fs.ls(sourceDirectory)` once, then derives two separate values from that directory listing:
+- a CSV file list filtered by the case-sensitive predicate `filename.endsWith(".csv")`;
+- the exact `StudyMetadata.json` entry found by equality comparison.
+
+Neither list is explicitly sorted before processing.
 
 No case-folding or exclusion for `Metadata.csv`, `Tags.csv`, or `manifest.csv` is visible in the SQLite helper's source filter. Consequently, any of those files that already exist in the recording directory are eligible for the generic CSV-table import. This differs from Combined CSV's explicit metadata/tags/manifest exclusions.
 
@@ -85,11 +86,9 @@ For title, description, asked and value:
 - an array is serialized with `JSON.stringify`, then surrounded with double quotes;
 - a non-array scalar is surrounded with double quotes.
 
-The `optional` property is inserted as its raw value, matching the declared BOOLEAN column. The tuple builder uses literal string concatenation; no SQL-literal escaping for embedded double quotes is visible.
+The `optional` property is inserted as its raw value, matching the declared BOOLEAN column. The tuple builder uses literal string concatenation, then executes the complete `INSERT INTO StudyMetadata VALUES ...;` string through the asynchronous `runSql(db, sql, [])` wrapper. No SQL-literal escaping for embedded double quotes is visible. This is a concrete compatibility quirk and a required fixture; do not treat it as a safe generic SQL serializer.
 
-The helper also has an `INSERT INTO StudyMetadata VALUES ` prefix and assembles multiple tuple strings into the insert statement. The metadata tuple builder uses string concatenation rather than a bound-parameter array; the excerpt does not show SQL-literal escaping for embedded quotes. Treat strings containing quotes/backslashes as a required runtime fixture and do not assume the builder is a safe generic SQL serializer.
-
-The DDL and insertion strings are visible in the bundle. Their exact execution order relative to the per-file table batch should be checked against a live database fixture before freezing schema migration behaviour.
+The helper executes `CREATE TABLE IF NOT EXISTS StudyMetadata ...` only in the branch where `StudyMetadata.json` exists. The native source call site for the DDL/read path is visible; because the per-file CSV imports are accumulated as async tasks and later awaited with `Promise.all`, exact database completion ordering under the Expo SQLite implementation still deserves a runtime fixture.
 
 ## 5. Tags side-table mapping
 
@@ -167,49 +166,35 @@ The source excerpt shows an accumulated batch passed to `executeBatch`. It does 
 ## 9. Behavioural pseudocode
 
 ```javascript
-async function exportSqlite(sourceDirectory, destinationPath, tags, extraArg) {
+async function exportSqlite(sourceDirectory, destinationPath, recordingTags, extraArg) {
   const name = destinationPath.substring(DocumentDirectoryPath.length + 1);
   const db = await SQLite.open({ name, location: DocumentDirectoryPath });
 
   try {
     db.executeRawSync("PRAGMA mmap_size=268435456;");
 
-    // Side-table DDL and StudyMetadata JSON mapping are present in the helper.
-    // The tag INSERT is built from the supplied tags array as inline SQL; quote escaping remains unproven.
-    await importStudyMetadataIfPresent(sourceDirectory, db, tags, extraArg);
-
-    const files = (await fs.ls(sourceDirectory))
-      .filter(name => name.endsWith(".csv"));
-    const studyMetadataName = files.find(name => name === "StudyMetadata.json");
-
-    for (const filename of files) {
-      const rows = splitLiteralComma(await fs.readFile(
-        sourceDirectory + "/" + filename,
-        "utf8"
-      ));
-      const tableName = filename.substring(0, filename.length - 4)
-        .replaceAll(" ", "_");
-
-      const headers = rows[0];
-      const firstDataRow = rows[1];
-      if (!headers || !firstDataRow) continue;
-
-      const columns = headers.map((header, i) => ({
-        name: header.replaceAll(" ", "_"),
-        type: inferType(firstDataRow[i])
-      }));
-
-      const createSql = createTableIfNotExists(tableName, columns);
-      const insertSql = insertWithQuestionMarkPlaceholders(tableName, columns);
-
-      const batch = [[createSql, []]];
-      for (const row of rows.slice(1)) {
-        if (row.length !== headers.length) continue;
-        batch.push([insertSql, row]);
-      }
-      await db.executeBatch(batch);
+    // Tags table always exists; values come from the recording.tags argument.
+    db.executeRawSync("CREATE TABLE IF NOT EXISTS Tags (tag TEXT);");
+    if (recordingTags != null && recordingTags.length > 0) {
+      const tuples = recordingTags.map(tag => `("${tag}")`).join(", ");
+      await db.executeRaw(`INSERT INTO Tags VALUES ${tuples};`, []);
     }
 
+    const listed = await fs.ls(sourceDirectory);
+    const csvFiles = listed.filter(name => name.endsWith(".csv"));
+    const studyMetadataName = listed.find(name => name === "StudyMetadata.json");
+
+    if (studyMetadataName) {
+      db.executeRawSync("CREATE TABLE IF NOT EXISTS StudyMetadata (title TEXT, description TEXT, asked TEXT, optional BOOLEAN, value TEXT);");
+      const metadata = JSON.parse(await fs.readFile(
+        sourceDirectory + "/" + studyMetadataName, "utf8"
+      ));
+      const tuples = metadata.map(item => buildStudyMetadataTuple(item)).join(", ");
+      await db.executeRaw(`INSERT INTO StudyMetadata VALUES ${tuples};`, []);
+    }
+
+    // Per-file imports are collected as asynchronous tasks and awaited together.
+    await Promise.all(csvFiles.map(filename => importCsvAsDynamicTable(db, sourceDirectory, filename)));
     return destinationPath;
   } finally {
     await db.close();
@@ -217,7 +202,7 @@ async function exportSqlite(sourceDirectory, destinationPath, tags, extraArg) {
 }
 ```
 
-This pseudocode is a readable contract sketch, not verbatim recovered source. In particular, keep the StudyMetadata and Tags table statements/ordering under fixture validation rather than adopting the simplified helper placeholders above as exact implementation.
+This is behavioural pseudocode, not verbatim recovered source. It keeps the actual distinction between the recording tag array, the optional `StudyMetadata.json` sidecar and the generic CSV-file list. The exact concurrent completion order of per-file `executeBatch` work versus the raw side-table calls should be validated against the original Expo SQLite runtime.
 
 ## 10. Comparison against other formats
 
