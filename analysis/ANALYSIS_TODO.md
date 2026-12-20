@@ -106,7 +106,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 ## Priority 1 — export completeness
 
 - [x] Build a single 1.71/1.72 export matrix covering ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engine, input filters, output layout, sidecars, option semantics, version delta and fixture gaps (see EXPORT_FORMAT_MATRIX_1.71_1.72.md).
-  - [ ] JSON.
+  - [x] JSON native dispatcher, CSV selection, row-field mapping, _decoded flattening and serviceUUIDs conversion (see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md)); runtime fixtures remain open.
   - [ ] SQLite.
   - [ ] XLSX.
   - [x] Combined CSV static source flow and reducer semantics (see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md)); original-app fixtures remain open.
@@ -116,7 +116,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
 - [x] Trace Combined CSV configuration, per-file parser construction, UTF-8 input/output, output header naming, resampling grid, half-open bucket boundaries, numeric reducers, categorical reducers, mode tie-break, absolute-value handling and forward-fill/blank-gap behaviour; see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md).
 - [ ] Runtime-validate Combined CSV with boundary, mixed-type, malformed, missing-value, multiple-rate and annotation fixtures; confirm source file enumeration order and exact output bytes.
-- [ ] Trace JSON and SQLite schemas, types, nulls and relationship/metadata layout.
+- [x] Trace JSON row schema and special-field conversion semantics; see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md).
+- [ ] Trace SQLite schemas, types, nulls and relationship/metadata layout; runtime-validate JSON empty/header-only/malformed/mixed cases, duplicate headers, _decoded, serviceUUIDs, file ordering and repeated sidecar exports.
 - [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
 - [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
 - [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
