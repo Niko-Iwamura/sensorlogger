@@ -99,7 +99,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace rewriteMetadata caching and dynamic timezone re-resolution; identify that writeMetadata/rewriteMetadata start fs.writeFile without awaiting or returning its Promise.
 - [ ] Runtime-fixture byte-for-byte Metadata.csv output, timezone changes between write/rewrite, hostile commas/newlines in model/settings, and metadata I/O failure.
 
-**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), and [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md).
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md), and [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md).
 
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
@@ -133,17 +133,19 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 ## Priority 1 — records, filters and naming parity
 
 - [ ] Complete the Recordings screen interaction inventory.
-  - [ ] Sorting choices and comparator behaviour.
-  - [ ] Tag filter AND/OR semantics and empty selections.
-  - [ ] Bulk selection, partial selection and filtered-list index handling.
-  - [ ] Rename, delete, duplicate path and missing directory behaviour.
-  - [ ] Duration calculation and display formatting.
+  - [x] Sorting choices and comparator behaviour (including the reversed Longest/Shortest Duration comparator bug; runtime confirmation remains open).
+  - [x] Tag filter AND semantics, empty selections and stale-selection pruning.
+  - [x] Bulk selection path mapping and tag-editor full/partial/none normalization.
+  - [x] Rename/title update and delete path mapping/backup warning; filesystem failure and duplicate/missing-directory edge cases remain covered by separate persistence work.
+  - [x] Duration display consumes the recorded millisecond duration; reversed duration sort labels are documented as an original bug.
 - [x] Trace Sensor Zoo filter controls and settings from category screen through persisted per-category mode/parameter state, defaults, Discard Changes? confirmation, requirements/enablers, invalidation handling and recording processor construction. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md.
 - [x] Inventory all four standard Sensor Zoo categories and every built-in processor, its inputs/driver/fallback, outputs/replacements/appends, parameters/ranges/defaults, requirement checks and processor implementation paths. Static evidence: SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md; runtime algorithm equivalence remains untested.
 - [ ] Trace custom processor/plugin loading only insofar as it is a local feature; exclude remote plugin services.
-- [ ] Verify all filename presets and token sequences against the UI labels.
+- [x] Recover all 18 filename preset IDs and actual token sequences; document the preset-3 ID/sequence mismatch in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md).
+- [x] Trace `makePath` token transforms, path assembly, local-date locale dependence, epoch units, device-ID cleanup and platform token from HBC.
+- [ ] Trace the producer of `DATETIME_UTC_FORMATTED` into `makePath`; the consumer is confirmed as pass-through, but its source format is not yet established.
 - [ ] Trace Smart Name geocoder input/output, cache matching and fallback when geocoding fails.
-- [ ] Document locale, timezone and daylight-saving effects on display names and filenames.
+- [ ] Complete locale/time-zone/DST fixtures for local date tokens; static analysis has established the device-default locale/time-zone dependency and the component reordering.
 - [ ] Record each observed original UI bug and make an explicit parity-versus-correction decision.
 
 **Exit criterion:** every local Records/filter/naming control has a mapped state variable, action, persistence effect and resulting file/catalogue behaviour.
