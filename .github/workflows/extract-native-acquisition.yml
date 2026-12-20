@@ -131,7 +131,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sensorlogger-native-acquisition-smali
-          path: output/native-acquisition-smali/
+          path: |
+            output/native-acquisition-smali/
+            output/native-zip-smali/
           if-no-files-found: error
           retention-days: 30
 
