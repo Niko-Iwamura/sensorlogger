@@ -8,7 +8,7 @@
 
 ### 1. Export UI invokes sharePaths with eight explicit arguments
 
-The reconstructed caller is `?anon_0_onSubmit` at HBC 1448322–1448447. It obtains `sharePaths` from `_closure1_slot56.sharePaths` (1448423–1448424), constructs a one-item array containing `{title, path}` (1448425–1448431), obtains aggregation from state (1448432–1448435), and sets:
+The reconstructed caller is `?anon_0_onSubmit` at pseudo-source lines 1448322–1448447, nested in `onSubmit` (1448316) inside `LoggerScreen` (1444460). These are reconstructed pseudo-source line labels, not raw HBC bytecode offsets. It obtains `sharePaths` from `_closure1_slot56.sharePaths` (1448423–1448424), constructs a one-item array containing `{title, path}` (1448425–1448431), obtains aggregation from state (1448432–1448435), and sets:
 
 - naming sequence: `RECORDING_NAME-DATETIME_UTC_FORMATTED` (1448437);
 - extension: `.zip` (1448438);
@@ -22,7 +22,7 @@ This is a ZIP export path initiated by the local export UI. Do not infer the fin
 
 ### 2. sharePaths delegates to prepareExport and invokes its final callback-like argument
 
-The function boundaries are adjacent in the reconstructed parent scope:
+The function boundaries are adjacent in the reconstructed parent scope. Their HBC function-table entries also confirm parameter counts including `this`: #18345 `makePath` = 7, #18346 `sharePaths` = 8, #18347 `prepareExport` = 7. Thus their JavaScript formal-argument counts are 6, 7 and 6 respectively. This explains why call expressions show one extra leading operand for the receiver:
 
 - `makePath`: HBC 1059249; assigned to `_closure0_slot35` at 1059410.
 - `sharePaths`: HBC 1059411; assigned to `_closure0_slot36` at 1059596.
@@ -75,3 +75,8 @@ Recover the enclosing component/function that creates `onSubmit` at HBC 1448316 
 ## Follow-up closure
 
 The producer chain is completed in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md). That report also clarifies HBC function parameter counts (including `this`) and resolves the apparent call-arity discrepancy.
+
+
+## UTC producer resolution
+
+The worker's captured helper call is resolved in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md): `makePath` receives `record.path` as argument 0. The recording writer defines this as `curFileDir`, the UTC directory component `YYYY-MM-DD_HH-MM-SS`. This closes the previously open UTC-token producer question for the traced route.
