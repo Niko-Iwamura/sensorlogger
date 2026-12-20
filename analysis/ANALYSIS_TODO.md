@@ -108,7 +108,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Build a single 1.71/1.72 export matrix covering ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engine, input filters, output layout, sidecars, option semantics, version delta and fixture gaps (see EXPORT_FORMAT_MATRIX_1.71_1.72.md).
   - [x] JSON native dispatcher, CSV selection, row-field mapping, _decoded flattening and serviceUUIDs conversion (see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md)); runtime fixtures remain open.
   - [x] SQLite static path, dynamic schema/type inference, Tags array-to-inline-SQL mapping, conditional StudyMetadata side-table, CSV row batching and mmap PRAGMA (see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md)); SQL quoting/async completion order and runtime fixtures remain open.
-  - [x] XLSX static file ordering, worksheet naming, chunked UTF-8 reader, row cap, SheetJS AOA conversion and base64 write (see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md)); runtime fixtures remain open.
+  - [x] XLSX static file ordering, worksheet naming, chunked UTF-8 reader, row cap, SheetJS AOA conversion and base64 write; 1.71 descending lexical order differs from 1.72 Result-first / Metadata-second / localeCompare ascending (see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md) and [EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md](EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md)); runtime fixtures remain open.
   - [x] Combined CSV static source flow and reducer semantics (see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md)); original-app fixtures remain open.
   - [x] KML static route selection, header contract, XML template and direct field mapping (see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md)); malformed-input/encoding fixtures remain open.
   - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
@@ -118,7 +118,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Runtime-validate Combined CSV with boundary, mixed-type, malformed, missing-value, multiple-rate and annotation fixtures; confirm source file enumeration order and exact output bytes.
 - [x] Trace JSON row schema and special-field conversion semantics; see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md).
 - [x] Trace SQLite database location, mmap PRAGMA, per-CSV dynamic tables, first-row type inference, bound row batches, unconditional Tags table and tag-array inline INSERT, and conditional StudyMetadata schema/import; see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md). SQL literal escaping and effective async completion order remain runtime fixture tasks.
-- [x] Trace XLSX worksheet naming, descending file ordering, string cell arrays, 10,000-line cap, streaming UTF-8 reader and SheetJS serialization; see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md). Runtime fixtures remain open.
+- [x] Trace XLSX worksheet naming, version-specific filename ordering, string cell arrays, 10,000-line cap, streaming UTF-8 reader and SheetJS serialization; see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md). Runtime fixtures remain open.
 - [x] Trace KML source filter, exact headers, timestamp and coordinate field mapping, document structure and lack of XML escaping; see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md). Runtime malformed/no-file fixtures remain open.
 - [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the obfuscated ZipFile/ZipParameters dependencies: DEFLATE level 2 (`FASTER`) for non-empty files, STORE for directories/empty files, UTF-8 entry names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted `listFiles()` traversal, root-folder policy, canonical relative entry names, timestamps, Linux file attributes and ZIP64 handling; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
@@ -183,6 +183,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 
 ## Priority 2 — version delta and evidence quality
 
+- [x] Produce the focused export-route 1.71/1.72 native class diff and compare key Hermes helper sizes/behaviour; see [EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md](EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md) and [original-apk-1.72/legacy-export-smali-diff.md](original-apk-1.72/legacy-export-smali-diff.md). The 26-class export subset is compared; a whole-APK class/resource/bundle inventory comparison remains open.
 - [ ] Produce a complete 1.71/1.72 APK inventory comparison.
   - [ ] Manifest and permissions.
   - [ ] Native classes and methods.
