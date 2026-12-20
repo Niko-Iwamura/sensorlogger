@@ -10,7 +10,7 @@ OUT = Path("analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md")
 FUNCTIONS = [
     "updateRecording", "updateRecordingName", "addRecording",
     "removeRecordings", "getRecording", "makePath",
-    "getNetworkUpdates", "?anon_2_getWiFiUpdates", "getUpdates",
+    "getNetworkUpdates", "?anon_2_getWiFiUpdates", "getUpdates", "?anon_0_onSubmit",
     "getCachedNames", "addCachedNamesValue", "getCachedNamesEnabled",
     "setCachedNamesEnabled", "getEnableSmartName", "setEnableSmartName",
     "getSmartNamePriority", "setSmartNamePriority",
@@ -95,6 +95,7 @@ def main():
                 70 if name == "calculateAllTags" else
                 900 if name == "exportRecordingToServer" else
                 420 if name in ("doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx") else
+                500 if name == "?anon_0_onSubmit" else
                 1100 if name == "prepareExport" else
                 740 if name == "sharePaths" else
                 320 if name == "getNetworkUpdates" else
