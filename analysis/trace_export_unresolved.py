@@ -18,6 +18,7 @@ FUNCTIONS = [
 ANCHORS = [
     "RNZipArchive", "zipFolder", "zipFiles", ".tmp", "availableDiskSpace",
     "StudyMetadata", "mmap_size", "bookType", "book_append_sheet",
+    "zipArchiveProgressEvent", "DEFAULT_COMPRESSION", "BEST_SPEED", "BEST_COMPRESSION", "NO_COMPRESSION",
     "aoa_to_sheet", "10000", "serviceUUIDs", "_decoded",
     "resamplingInterval", "numericalGrouping", "categoricalGrouping",
     "groupingAbsolute", "forwardFill", "Tags.csv", "studyName:",
