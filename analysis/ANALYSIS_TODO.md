@@ -146,8 +146,8 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Trace custom processor/plugin loading only insofar as it is a local feature; exclude remote plugin services.
 - [x] Recover all 18 filename preset IDs and actual token sequences; document the preset-3 ID/sequence mismatch in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md).
 - [x] Trace `makePath` token transforms, path assembly, local-date locale dependence, epoch units, device-ID cleanup and platform token from HBC.
-- [x] Trace the `DATETIME_UTC_FORMATTED` token branch in `makePath`: it passes through the first `makePath` argument unchanged; the argument's meaning at its call sites remains unresolved. See [EXPORT_TOKEN_PRODUCER_AND_NAMING_GATE_FOLLOWUP_1.71.md](EXPORT_TOKEN_PRODUCER_AND_NAMING_GATE_FOLLOWUP_1.71.md).
-- [ ] Resolve the first `makePath` argument at every call site before specifying the UTC-formatted output.
+- [x] Recover the six-argument `makePath` contract: argument 0 passes through as the UTC token; argument 1 is the recording name; argument 2 supplies the Date used by local/epoch tokens; argument 3 is the sequence; arguments 4/5 supply device ID/aggregation. Path assembly and undefined-token filtering are documented in [MAKEPATH_ARGUMENT_CONTRACT_AND_UTC_CALLER_BOUNDARY_1.71.md](MAKEPATH_ARGUMENT_CONTRACT_AND_UTC_CALLER_BOUNDARY_1.71.md).
+- [ ] Resolve the upstream expression/value supplied as `makePath` argument 0 before specifying the UTC-formatted output; the current recovered source window does not contain its call expression.
 - [ ] Trace Smart Name geocoder input/output, cache matching and fallback when geocoding fails.
 - [ ] Complete locale/time-zone/DST fixtures for local date tokens; static analysis has established the device-default locale/time-zone dependency and the component reordering.
 - [ ] Record each observed original UI bug and make an explicit parity-versus-correction decision.
