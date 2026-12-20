@@ -8,6 +8,7 @@ SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
 OUT = Path("analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md")
 HASMSOURCE = Path("analysis/original-apk-1.71/original-app.hasm.gz")
 HASMOUT = Path("analysis/original-apk-1.71/export-hasm-probe.txt")
+HASM_CLOSURE_OUT = Path("analysis/original-apk-1.71/export-hasm-closure-trace.txt")
 
 FUNCTIONS = [
     "updateRecording", "updateRecordingName", "addRecording",
@@ -104,6 +105,89 @@ def extract_hasm_probe():
         ]
     HASMOUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {HASMOUT} ({HASMOUT.stat().st_size} bytes), matches={len(matches)}")
+
+
+def extract_hasm_closure_trace():
+    """Extract complete raw-HASM functions reachable from export helpers."""
+    header_re = re.compile(
+        r'^=> \\[(?:Async function|Function) #(\\d+)(?: "([^"]*)")? of (\\d+) bytes\\].*@ offset (0x[0-9a-fA-F]+)'
+    )
+    closure_re = re.compile(r'function_id: (\\d+)')
+    functions = {}
+    current = None
+    body = []
+    with gzip.open(HASMSOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            match = header_re.match(line)
+            if match:
+                if current is not None:
+                    functions[current["id"]] = {**current, "body": body}
+                current = {
+                    "id": int(match.group(1)),
+                    "name": match.group(2) or "(unnamed)",
+                    "size": int(match.group(3)),
+                    "offset": match.group(4),
+                    "header": line.rstrip(),
+                }
+                body = [line.rstrip()]
+            elif current is not None:
+                body.append(line.rstrip())
+    if current is not None:
+        functions[current["id"]] = {**current, "body": body}
+
+    target_terms = ("makePath", "sharePaths", "prepareExport", "onSubmit", "zip")
+    roots = {
+        fid for fid, fn in functions.items()
+        if any(term.casefold() in fn["name"].casefold() for term in target_terms)
+        or fid in (18345, 18346, 18347)
+    }
+    included = set(roots)
+    edges = []
+    frontier = [(fid, 0) for fid in roots]
+    while frontier and len(included) < 120:
+        fid, depth = frontier.pop(0)
+        if depth >= 5 or fid not in functions:
+            continue
+        for line in functions[fid]["body"]:
+            for child_text in closure_re.findall(line):
+                child = int(child_text)
+                edges.append((fid, child))
+                if child in functions and child not in included:
+                    included.add(child)
+                    frontier.append((child, depth + 1))
+
+    out = [
+        "# Hermes raw assembly — export helper closure trace",
+        "",
+        f"Source: {HASMSOURCE}",
+        "Complete function bodies are copied from Hermes disassembly. Register and environment indices are bytecode evidence; source-level names remain reconstructed.",
+        "",
+        f"Function blocks parsed: {len(functions)}",
+        f"Root functions selected: {len(roots)}",
+        f"Functions retained (closure descendants through depth 5): {len(included)}",
+        "",
+        "## Function and closure index",
+        "",
+    ]
+    for fid in sorted(included, key=lambda x: int(functions[x]["offset"], 16)):
+        fn = functions[fid]
+        children = sorted({b for a, b in edges if a == fid})
+        out.append(f"- #{fid} {fn['name']} — {fn['size']} bytes @ {fn['offset']}; closure refs: {children}")
+    out += ["", "## Complete function bodies", ""]
+    for fid in sorted(included, key=lambda x: int(functions[x]["offset"], 16)):
+        fn = functions[fid]
+        out += [
+            f"### Function #{fid}: {fn['name']}",
+            "",
+            f"Size: {fn['size']} bytes; offset: {fn['offset']}",
+            "",
+            "~~~text",
+            *fn["body"],
+            "~~~",
+            "",
+        ]
+    HASM_CLOSURE_OUT.write_text("\\n".join(out) + "\\n", encoding="utf-8")
+    print(f"Wrote {HASM_CLOSURE_OUT} ({HASM_CLOSURE_OUT.stat().st_size} bytes), functions={len(included)}")
 
 def main():
     if not SOURCE.is_file():
@@ -210,6 +294,7 @@ def main():
 
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     extract_hasm_probe()
+    extract_hasm_closure_trace()
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
     for name in FUNCTIONS:
         print(f"{name}: {sum(('Original name: ' + name) in line for line in lines)} marker(s)")
