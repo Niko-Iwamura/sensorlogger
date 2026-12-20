@@ -25,7 +25,7 @@ The argument mapping is direct: no transformation of `a0` occurs before the toke
 
 **The UTC-formatted component is caller-supplied to `makePath`; it is not derived from the Date object that `makePath` constructs from `a2`.** The worker calls the captured `makePath` helper with `record.path` as `a0`, `record.title` as `a1`, `record.date` as `a2`, followed by the sequence, device ID and aggregation. The HBC function table's parameter count (7 including `this`) resolves the apparent extra call operand: the leading `0` in the reconstructed call is the `this` value, not a seventh JavaScript argument.
 
-The recording writer sets `record.path = curFileDir`. `makeCurFileDir` builds `curFileDir` from UTC date/time fields as `YYYY-MM-DD_HH-MM-SS`; `record.date` is separately `start.toISOString()`. Therefore the UTC token is the existing UTC folder-name component, second precision, with no milliseconds, `T`, offset, or trailing `Z. It is not a call-time `toISOString()` result.
+The recording writer sets `record.path = curFileDir`. `makeCurFileDir` builds `curFileDir` from UTC date/time fields as `YYYY-MM-DD_HH-MM-SS`; `record.date` is separately `start.toISOString()`. Therefore the UTC token is the existing UTC folder-name component, second precision, with no milliseconds, `T`, offset, or trailing `Z`. It is not a call-time `toISOString()` result.
 
 ## 2. Date input is a separate argument
 
@@ -33,7 +33,7 @@ The mapper creates a Date from `a2` before dispatching tokens (1059272–1059277
 - `DATETIME_LOCAL_FORMATTED`: `toLocaleDateString()` and `toLocaleTimeString()` (1059334–1059358);
 - `DATETIME_UTC_EPOCH`: `getTime()` (1059330–1059333).
 
-The UTC-formatted branch does not call a Date method. Thus the local/epoch date source and the preformatted UTC component are independent inputs at this helper boundary. They may originate from the same underlying instant upstream, but the available call-site evidence has not proved that.
+The UTC-formatted branch does not call a Date method. Thus the local/epoch date source and the preformatted UTC component are independent inputs at this helper boundary, but the recording writer proves they originate from the same `start` Date: it derives `curFileDir` from that Date's UTC fields and `record.date` from `start.toISOString()`.
 
 ## 3. Path assembly contract
 
@@ -49,7 +49,7 @@ This means an undefined token result is omitted, not converted to the string `un
 
 ```javascript
 function makePath(
-  firstPathComponentValue,
+  recordingPath,
   recordingName,
   dateInput,
   sequence,
@@ -62,7 +62,7 @@ function makePath(
     .map(token => {
       switch (token) {
         case "DATETIME_UTC_FORMATTED":
-          return firstPathComponentValue;
+          return recordingPath;
 
         case "DATETIME_LOCAL_FORMATTED":
           return formatUsingOriginalLocaleDateAndTime(date);
@@ -97,8 +97,6 @@ function makePath(
 ```
 
 This is a behavioural reconstruction. It intentionally leaves the caller's first argument unresolved.
-
-## 5. Next source-tracing target
 
 ## 5. Remaining validation
 
