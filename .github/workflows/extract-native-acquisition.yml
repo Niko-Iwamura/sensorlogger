@@ -87,7 +87,7 @@ jobs:
             # Retain the R8-obfuscated Zip4j-side classes directly referenced
             # by RNZipArchiveModule and its worker. Their names are recovered
             # from invoke/type descriptors in the matched Smali.
-            for class_name in g4a ha1 n4a sx2 b1 di0 nk6 f4a e9 c9 d9 tn h3 gi0 d78 d0a l4a; do
+            for class_name in g4a ha1 n4a sx2 b1 di0 nk6 f4a e9 c9 d9 tn h3 gi0 d78 d0a l4a im8 l0b ol0 m4a vh1 qb8 ta4 z3a vg2; do
               # Match the complete DEX descriptor, not just the basename:
               # several unrelated libraries contain classes with the same short name.
               file="$(grep -R -l -E "^\\.class .* L${class_name};$" "$decoded"/smali* 2>/dev/null | head -n 1 || true)"
