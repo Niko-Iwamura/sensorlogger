@@ -18,6 +18,7 @@ FUNCTIONS = [
     "makePath", "sharePaths", "prepareExport", "exportRecordingToServer", "doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx",
     "getNetworkUpdates", "getWifiUpdates", "getWiFiUpdates", "?anon_2_getWiFiUpdates",
     "getNetworkData", "getWifiData", "getWiFiData", "getNetworkState",
+    "normalizeFilePath", "zip", "zipFolder", "zipFiles", "zipWithPassword", "zipFolderWithPassword", "zipFilesWithPassword", "getUncompressedSize", "isPasswordProtected",
     "getUpdates", "useNetInfo",
     "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
@@ -94,6 +95,7 @@ def main():
                 85 if name in ("getSubscription", "isPaidSubscriber") else
                 280 if name == "onToggleTag" else
                 70 if name == "calculateAllTags" else
+                260 if name in ("zip", "zipFolder", "zipFiles", "zipWithPassword", "zipFolderWithPassword", "zipFilesWithPassword", "getUncompressedSize", "normalizeFilePath", "isPasswordProtected") else
                 900 if name == "exportRecordingToServer" else
                 420 if name in ("doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx") else
                 500 if name == "?anon_0_onSubmit" else
