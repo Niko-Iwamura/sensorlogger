@@ -137,6 +137,8 @@ The ZipEngine changes `Ln4a.a` to `1` for directory entries and zero-length file
 
 For each file, the ZipEngine copies `File.lastModified()` into the per-entry parameter timestamp. The timestamp converter uses `Calendar.getInstance()`, so DOS date/time fields are derived in the device's local timezone; it also carries the sub-two-second millisecond remainder in its internal packed value. The writer sets the ZIP UTF-8 filename flag when its charset is null or UTF-8; the native ZipFile constructor leaves the charset unset, and the byte encoder explicitly falls back to `Charset.forName("UTF-8")`. Filename bytes are therefore UTF-8 and the EFS UTF-8 flag is set. It also writes platform file attributes: on Android's Linux runtime it follows the POSIX permission path. Its local-header updater has explicit ZIP64 handling when an uncompressed or compressed size reaches the 32-bit `0xffffffff` limit.
 
+The default ZipParameters object also enables overwrite of existing archive entries (`Ln4a.o=true`): if an entry name already exists, the ZipEngine removes the prior entry before writing the new one. This matters for duplicate input paths but not normally for a fresh temporary archive.
+
 The folder task uses `includeRootFolder=true` by default. Because the native RNZipArchive worker enumerates the supplied source root and passes each child directory separately to `addFolder`, the archive contains child folder names but not a wrapper directory named after the recording's UTC folder component. Empty child directories are retained as directory entries. Directory entry names end in `/`; file and directory paths are made relative to the configured canonical root, and Windows backslashes are replaced with `/`.
 
 ### Progress semantics
