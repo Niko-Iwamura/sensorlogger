@@ -123,7 +123,7 @@ Unsupported values log a warning and fall back to `Lha1.g`, described by the cod
 5. If the source is a file, call `addFile` directly.
 6. Close the ZIP file, emit final progress, and resolve the promise with the destination path. Exceptions reject the promise with `RNZipArchiveError` and the exception message.
 
-The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. The Zip4j parameter object's `includeRootFolder` flag (`Ln4a.h`) defaults to `true`. For each child directory, the ZipEngine includes that child directory as an archive root entry and sets the relative root to its parent. Consequently the original recording root name is omitted, while child subdirectory names are preserved (e.g. `audio/...`); top-level files remain at the archive root.
+The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. The Zip4j parameter object's `includeRootFolder` flag (`Ln4a.h`) defaults to `true`. For each child directory, the ZipEngine includes that child directory as an archive root entry and sets the relative root to its parent. Therefore, **if the captured first `zip` argument is the constructed `DocumentDir/record.path` folder** (the candidate source path visible in the worker), the original recording root name is omitted, while child subdirectory names are preserved (e.g. `audio/...`); top-level files remain at the archive root. The exact source/destination environment-slot alias is still being traced.
 
 The recursive Zip4j helper `Lim8.h(folder, params)` uses `File.listFiles()` and preserves the returned order; it does not sort. It checks `File.isHidden()` and includes hidden entries when `ZipParameters.readHiddenFiles` is true. The default parameter object sets this flag to true, so hidden files and hidden directories are included. The same helper recurses into ordinary directories. It only recurses into a symbolic link when symlink option bit 1 is enabled; the default option value is 2, so symlink directories are not followed. The later file writer skips symlink entries; with the default symlink option it checks that the target exists, and a dangling symlink causes an error.
 
@@ -139,7 +139,7 @@ For each file, the ZipEngine copies `File.lastModified()` into the per-entry par
 
 The default ZipParameters object also enables overwrite of existing archive entries (`Ln4a.o=true`): if an entry name already exists, the ZipEngine removes the prior entry before writing the new one. This matters for duplicate input paths but not normally for a fresh temporary archive.
 
-The folder task uses `includeRootFolder=true` by default. Because the native RNZipArchive worker enumerates the supplied source root and passes each child directory separately to `addFolder`, the archive contains child folder names but not a wrapper directory named after the recording's UTC folder component. Empty child directories are retained as directory entries. Directory entry names end in `/`; file and directory paths are made relative to the configured canonical root, and Windows backslashes are replaced with `/`.
+The folder task uses `includeRootFolder=true` by default. When the native RNZipArchive worker receives the recording directory as its source, it enumerates that directory and passes each child directory separately to `addFolder`; the archive then contains child folder names but not a wrapper directory named after the recording's UTC folder component. Empty child directories are retained as directory entries. Directory entry names end in `/`; file and directory paths are made relative to the configured canonical root, and Windows backslashes are replaced with `/`.
 
 ### Progress semantics
 
@@ -165,11 +165,11 @@ The ZIP module, ZIP worker, ZipFile/ZipParameters/ZipEngine dependencies, folder
 - [1.72 native ZIP Smali trace](original-apk-1.72/native-zip-smali-trace.txt)
 - [APK extraction workflow](../.github/workflows/extract-native-acquisition.yml)
 
-The current trace includes the native module and worker classes. A follow-up extraction is adding the directly referenced obfuscated classes (`g4a`, `ha1`, `n4a`, `sx2`, `b1`, `di0`, `nk6`, `f4a`) so that recursive folder enumeration, archive entry names, and timestamp/metadata behaviour can be inspected at the library layer.
+The current trace retains 35 ZIP-related and directly referenced obfuscated dependency classes per APK, including the ZipFile, ZipParameters, CompressionLevel, ZipEngine, recursive folder enumerator, output stream and filename encoder. The extraction workflow commits the trace files and uploads the raw matched Smali as an Actions artifact.
 
 ## 8. Behavioural pseudocode
 
-The following pseudocode is a reconstruction of the wrapper and native worker control flow. It deliberately keeps obfuscated parameter fields unnamed until the dependency classes are fully mapped.
+The following pseudocode is a reconstruction of the wrapper and native worker control flow. Obfuscated parameter fields are named only where their behaviour is proven.
 
 ```javascript
 async function zip(source, destination, compressionLevel = DEFAULT_COMPRESSION) {
@@ -191,7 +191,7 @@ void zipFolder(String source, String destination, double level, Promise promise)
     List<String> sources = new ArrayList<>();
     sources.add(source);
     ZipParameters params = new ZipParameters();
-    params.fieldA = 2;                 // exact field meaning still being mapped
+    params.compressionMethod = DEFLATE; // obfuscated field Ln4a.a = 2
     params.compressionLevel = mapLevel(level);
     processZip(sources, destination, params, /* password */ null, promise);
 }
