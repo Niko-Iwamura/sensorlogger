@@ -98,19 +98,19 @@ The native `getCompressionLevel(double)` switch maps:
 
 | Numeric input | Enum field returned |
 |---:|---|
-| -1 | `Lha1.g` |
-| 0 | `Lha1.b` |
-| 1 | `Lha1.c` |
-| 2 | `Lha1.d` |
-| 3 | `Lha1.e` |
-| 4 | `Lha1.f` |
-| 5 | `Lha1.g` |
-| 6 | `Lha1.h` |
-| 7 | `Lha1.i` |
-| 8 | `Lha1.j` |
-| 9 | `Lha1.k` |
+| -1 | `Lha1.g` (`NORMAL`) |
+| 0 | `Lha1.b` (`NO_COMPRESSION`) |
+| 1 | `Lha1.c` (`FASTEST`) |
+| 2 | `Lha1.d` (`FASTER`) |
+| 3 | `Lha1.e` (`FAST`) |
+| 4 | `Lha1.f` (`MEDIUM_FAST`) |
+| 5 | `Lha1.g` (`NORMAL`) |
+| 6 | `Lha1.h` (`HIGHER`) |
+| 7 | `Lha1.i` (`MAXIMUM`) |
+| 8 | `Lha1.j` (`PRE_ULTRA`) |
+| 9 | `Lha1.k` (`ULTRA`) |
 
-Unsupported values log a warning and fall back to `Lha1.g`, described by the code as normal level 5. Thus the export worker's explicit value **2** reaches native ZIP as `Lha1.d`; it is not the wrapper's default `-1`.
+Unsupported values log a warning and fall back to `Lha1.g`, described by the code as normal level 5. Thus the export worker's explicit value **2** reaches native ZIP as `Lha1.d` / `FASTER`; it is not the wrapper's default `-1` (which maps to `NORMAL`, the same enum as numeric level 5). The enum names and integer values are visible in `ha1.smali`.
 
 ### ZIP worker behaviour
 
