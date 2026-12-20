@@ -111,7 +111,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
   - [ ] XLSX.
   - [ ] Combined CSV.
   - [ ] KML.
-  - [ ] ZIP / raw recording archive.
+  - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
   - [ ] Parquet.
 - [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
 - [ ] Trace the complete Combined CSV algorithm.
@@ -125,11 +125,12 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
 - [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the obfuscated ZipFile/ZipParameters dependencies: DEFLATE level 2 (`FASTER`) for non-empty files, STORE for directories/empty files, UTF-8 entry names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted `listFiles()` traversal, root-folder policy, canonical relative entry names, timestamps, Linux file attributes and ZIP64 handling; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
-- [ ] Resolve the export worker's captured source/destination path slots and `.tmp` rename/collision/cleanup behaviour; run original-app ZIP fixtures for filename, entry-order, timestamp, hidden-file, symlink and empty-directory parity.
+- [x] Trace the ZIP worker's source-folder producer, temporary suffix producer, ZIP call, final filename producer, existence check and `fs.mv` source/destination order; see [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md).
+- [ ] Runtime-resolve the relative `.zip.tmp` base directory and exact captured temp-path alias; establish existing-final-file and failed-move cleanup behaviour, then run original-app ZIP fixtures for filename, entry-order, timestamp, hidden-file, symlink and empty-directory parity.
 - [ ] Confirm Parquet schema inference, text whitelist, empty/header-only files and CSV fallback with fixtures.
 - [x] Trace the filename-preset lookup by ID, use of the actual sequence array, date-token classification, device-ID provider call and keep-awake activation; see EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md.
 - [x] Recover the exact isPaidSubscriber truth table and setSubscription nullish-transition feedback side effect; subscription source normalization and full preset-row callback remain open. The callback excerpt confirms the custom-name denial and incompatible-pattern alert branches, but not every guard predicate.
-- [x] Trace the 1.5× available-disk-space preflight, ZIP wrapper call site, and native ZIP worker. Remaining library-level archive-entry semantics and temp-file collision handling are listed in the ZIP wrapper report.
+- [x] Trace the 1.5× available-disk-space preflight, ZIP wrapper call site, native ZIP worker and library-level archive-entry semantics; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md). Temporary-path base resolution and collision/failure behaviour remain runtime-fixture tasks.
 - [ ] Compare every export option visible in the original UI with the implementation branch that consumes it.
 - [ ] Document known original defects separately from compatibility requirements and recommended rebuild corrections.
 
