@@ -507,7 +507,7 @@ jobs:
           mkdir -p "$OUT" "$OUT172"
           cp inspection/sensor-logger-1.72-archive-list.txt "$OUT172/"
           cp inspection/sensor-logger-1.72-apk-inventory.txt "$OUT172/"
-          printf '%s\\n' '57d0483fd6b1a47840ffaca1a4c3ed2b06649bce' > "$OUT172/source-archive-commit.txt"
+          printf '%s\n' '57d0483fd6b1a47840ffaca1a4c3ed2b06649bce' > "$OUT172/source-archive-commit.txt"
 
           # Keep all text-based analysis products and tool diagnostics. The original
           # APK and raw HBC bundle are already present inside the checked-in XAPK
@@ -516,12 +516,38 @@ jobs:
             [ -f "$file" ] || continue
             name="$(basename "$file")"
             case "$name" in
-              sensorlogger-1.71-base.apk|index.android.bundle|original-app.hasm|original-app-pseudo.js)
+              sensorlogger-1.71-base.apk|sensorlogger-1.72-base.apk|index.android.bundle|index.android.bundle-1.72|original-app.hasm|original-app-pseudo.js|*1.72*)
                 continue
                 ;;
             esac
             cp "$file" "$OUT/$name"
           done
+
+          # Store the version-1.72 parser, pseudo-source, and export helper trace
+          # in its own folder; never mix the two releases' generated code evidence.
+          for file in inspection/focused/*1.72*; do
+            [ -f "$file" ] || continue
+            name="$(basename "$file")"
+            case "$name" in
+              sensorlogger-1.72-base.apk|index.android.bundle-1.72)
+                continue
+                ;;
+            esac
+            cp "$file" "$OUT172/$name"
+          done
+          {
+            echo "Original Sensor Logger 1.72 analysis input digests"
+            echo "Source archive commit: 57d0483fd6b1a47840ffaca1a4c3ed2b06649bce"
+            echo
+            for file in \
+              "work/original-v172/source/Sensor Logger [1.72].zip.7z.001" \
+              "work/original-v172/source/Sensor Logger [1.72].zip.7z.002" \
+              inspection/focused/sensorlogger-1.72-base.apk \
+              inspection/focused/index.android.bundle-1.72 \
+              inspection/focused/original-app-1.72.hasm; do
+              [ ! -f "$file" ] || sha256sum "$file"
+            done
+          } > "$OUT172/SHA256SUMS.txt"
 
           # Retain the full instruction listing and reconstructed pseudo-source,
           # compressed so neither becomes a >100 MB Git object.
@@ -566,11 +592,22 @@ jobs:
           } > "$OUT/SHA256SUMS.txt"
 
           cat > "$OUT172/README.md" <<'EOF'
-          # Sensor Logger 1.72 source archive inventory
+          # Sensor Logger 1.72 analysis evidence
 
-          The 1.72 archive is sourced from project-history commit `57d0483fd6b1a47840ffaca1a4c3ed2b06649bce`.
-          `sensor-logger-1.72-archive-list.txt` and `sensor-logger-1.72-apk-inventory.txt` record its contents.
-          The workflow will retain the decoded 1.72 base-APK export traces separately from the 1.71 baseline.
+          The source archive is from project-history commit `57d0483fd6b1a47840ffaca1a4c3ed2b06649bce`.
+          It contains a base APK and an ARM64 split. The base APK and its Hermes bundle are not duplicated in Git; SHA-256 digests are recorded in `SHA256SUMS.txt`.
+
+          | File | Description |
+          |---|---|
+          | `native-export-smali-trace.txt` | 1.72 Smali bodies for export classes located by descriptor from the 1.71 trace, plus ParquetExporter. |
+          | `legacy-export-smali-diff.md` | Executable-code diff of legacy native export classes; only .source and .line metadata are normalized away. |
+          | `export-helpers-pseudo-1.72.md` | Reconstructed Hermes pseudo-source windows for SQLite, XLSX, readLines2, prepareExport, makePath and related helpers. |
+          | `original-app-pseudo-1.72.js.gz` | Full reconstructed Hermes pseudo-source, not original JavaScript. |
+          | `original-app-1.72.hasm.gz` | Hermes disassembly for the 1.72 base bundle. |
+          | `hbc-*`, `hermes-*`, `dump-*` | Parser/decompiler output, logs, status codes and structured dumps. |
+          | `sensor-logger-1.72-archive-list.txt`, `sensor-logger-1.72-apk-inventory.txt` | Exact source archive and APK inventories. |
+
+          Missing descriptors in the Smali diff can indicate R8 renaming/movement; they are not automatically proof of deletion. The pseudo-source remains a decompiler reconstruction. The 1.72 ARM64 Parquet JNI library is documented separately in `EXPORT_UPDATE_ANALYSIS_1.72.md`.
           EOF
 
           cat > "$OUT/README.md" <<'EOF'
