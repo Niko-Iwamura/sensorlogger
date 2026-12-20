@@ -52,13 +52,13 @@ jobs:
           git show "$V172_COMMIT:Sensor Logger [1.72].zip.7z.002" > "work/original-v172/source/Sensor Logger [1.72].zip.7z.002"
           7z l "work/original-v172/source/Sensor Logger [1.72].zip.7z.001" | tee inspection/sensor-logger-1.72-archive-list.txt
           7z x "work/original-v172/source/Sensor Logger [1.72].zip.7z.001" -owork/original-v172/unpacked -y
-          find work/original-v172/unpacked -type f \\( -iname '*.zip' -o -iname '*.xapk' \\) -print0 | while IFS= read -r -d '' archive; do
+          find work/original-v172/unpacked -type f \( -iname '*.zip' -o -iname '*.xapk' \) -print0 | while IFS= read -r -d '' archive; do
             target="work/original-v172/zips/$(basename "$archive").contents"
             mkdir -p "$target"
             unzip -Z1 "$archive" > "$target/archive-filelist.txt" 2>&1 || 7z l "$archive" > "$target/archive-list.txt"
             unzip -q "$archive" -d "$target/files" 2>/dev/null || 7z x "$archive" "-o$target/files" -y
           done
-          find work/original-v172 -type f -iname '*.apk' -printf '%p\t%s bytes\\n' | sort | tee inspection/sensor-logger-1.72-apk-inventory.txt
+          find work/original-v172 -type f -iname '*.apk' -printf '%p\t%s bytes\n' | sort | tee inspection/sensor-logger-1.72-apk-inventory.txt
           test -s inspection/sensor-logger-1.72-apk-inventory.txt
 
       - name: Decode original base APK resources
