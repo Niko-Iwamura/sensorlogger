@@ -28,7 +28,7 @@ It reads the following keys from the options map:
 - `categoricalGrouping` (string);
 - `upsampling` (string).
 
-For the CSV branch, it enumerates the source directory with `File.listFiles()`, opens a UTF-8 output writer for the destination file (truncate/create, not append), and builds one `cm1` parser per source CSV. The constructor call maps the config as follows:
+For the CSV branch, it enumerates the source directory with `File.listFiles()`, then includes names ending in the exact case-sensitive suffix `.csv`. It lowercases each accepted name with `Locale.ROOT` and excludes `metadata.csv`, `tags.csv` and `manifest.csv` case-insensitively. `Annotation.csv` is therefore included. It opens a UTF-8 output writer for the destination file (truncate/create, not append), and builds one `cm1` parser per selected source CSV. The constructor call maps the config as follows:
 
 | `cm1` constructor argument | Value |
 |---|---|
