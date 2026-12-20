@@ -1,6 +1,6 @@
 # Export UTC token producer and worker trace — Sensor Logger 1.71
 
-**Status:** producer-side data flow recovered statically for the traced LoggerScreen ZIP route. Runtime filename fixtures and archive-internal behaviour remain open.  
+**Status:** producer-side data flow recovered statically for the traced LoggerScreen ZIP route. Runtime filename fixtures and relative temporary-path resolution remain open; native archive internals are documented in the linked ZIP report.  
 **Evidence:** reconstructed Hermes pseudo-source in `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`, the HBC function table in `analysis/original-apk-1.71/hbc-file-parser.txt`, and the recording writer trace in `analysis/RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md`.
 
 > **Line-number convention:** numbers such as 1059411 and 1448443 below are line labels in the reconstructed pseudo-source extraction, not raw HBC bytecode offsets. Where actual bytecode metadata is relevant, the HBC function ID and byte offset are stated separately.
@@ -179,9 +179,9 @@ This is behavioural pseudocode, not original source code. The exact callback par
 Still open:
 - run an original-app fixture to compare the exact output filename byte-for-byte;
 - validate the empty-title path and non-ASCII/punctuation sanitization on-device;
-- inspect the ZIP wrapper/native archive implementation for entry ordering, hidden-file policy, compression settings, and cleanup;
+- runtime-resolve the relative `.zip.tmp` base directory and confirm the temp-to-final move and collision/cleanup behaviour; see [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md) and [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md);
 - verify collision handling when the output file already exists;
 - test multiple selected recordings and aggregation configurations;
 - compare 1.72 runtime output, although the writer report and makePath report show the relevant static logic is unchanged.
 
-Do not implement the ZIP archive internals based on the filename trace alone.
+Use [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md) for the statically traced archive contract and [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md) for the temporary-file hand-off. Do not claim runtime output equivalence until original-app fixtures confirm the remaining path and collision details.
