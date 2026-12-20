@@ -16012,6 +16012,13 @@ Matched Smali files: 7
 ## API reference index
 
 ~~~text
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:26:.method public constructor <init>(Lcom/rnziparchive/RNZipArchiveModule;[CLjava/lang/String;Ljava/util/ArrayList;Ln4a;Lcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1010:    check-cast v7, Lcom/rnziparchive/RNZipArchiveModule;
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1014:    const-string v1, "RNZipArchiveError"
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1111:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1362:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1427:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
+/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1482:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:22:.method public constructor <init>(Lcom/rnziparchive/RNZipArchiveModule;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;Ljava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:1487:    const-string v2, "RNZipArchiveError"
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:1509:    check-cast v5, Lcom/rnziparchive/RNZipArchiveModule;
@@ -16023,16 +16030,13 @@ Matched Smali files: 7
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:2264:    invoke-virtual/range {v5 .. v10}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:2315:    invoke-virtual/range {v5 .. v10}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali/ss0.smali:2386:    invoke-static {}, Lcom/rnziparchive/RNZipArchiveModule;->c()Ljava/lang/String;
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:26:.method public constructor <init>(Lcom/rnziparchive/RNZipArchiveModule;[CLjava/lang/String;Ljava/util/ArrayList;Ln4a;Lcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1010:    check-cast v7, Lcom/rnziparchive/RNZipArchiveModule;
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1014:    const-string v1, "RNZipArchiveError"
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1111:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1362:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1427:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
-/home/runner/work/_temp/apktool-1.71/smali/fy6.smali:1482:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:240:    const-string v1, "RNZipArchive"
-/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:244:    const-string v2, "RNZipArchive"
-/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:256:    const-string v1, "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:10:.field public static final NAME:Ljava/lang/String; = "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:71:    const-string p0, "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:127:.method public abstract unzipWithPassword(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:132:.method public abstract zipFiles(Lcom/facebook/react/bridge/ReadableArray;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:137:.method public abstract zipFilesWithPassword(Lcom/facebook/react/bridge/ReadableArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:142:.method public abstract zipFolder(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:147:.method public abstract zipFolderWithPassword(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:1:.class public Lcom/rnziparchive/RNZipArchiveModule;
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:11:.field public static final NAME:Ljava/lang/String; = "RNZipArchive"
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:13:.field private static final PROGRESS_EVENT_NAME:Ljava/lang/String; = "zipArchiveProgressEvent"
@@ -16075,13 +16079,9 @@ Matched Smali files: 7
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:5781:    invoke-direct/range {p0 .. p5}, Lcom/rnziparchive/RNZipArchiveModule;->zip(Ljava/util/ArrayList;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:6122:.method public zipFolderWithPassword(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/RNZipArchiveModule.smali:6143:    invoke-direct/range {p0 .. p7}, Lcom/rnziparchive/RNZipArchiveModule;->zipWithPassword(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:10:.field public static final NAME:Ljava/lang/String; = "RNZipArchive"
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:71:    const-string p0, "RNZipArchive"
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:127:.method public abstract unzipWithPassword(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:132:.method public abstract zipFiles(Lcom/facebook/react/bridge/ReadableArray;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:137:.method public abstract zipFilesWithPassword(Lcom/facebook/react/bridge/ReadableArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:142:.method public abstract zipFolder(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
-/home/runner/work/_temp/apktool-1.71/smali_classes2/com/rnziparchive/NativeZipArchiveSpec.smali:147:.method public abstract zipFolderWithPassword(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:484:    const-string p0, "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:500:    new-instance v0, Lcom/rnziparchive/RNZipArchiveModule;
+/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:504:    invoke-direct {v0, p2}, Lcom/rnziparchive/RNZipArchiveModule;-><init>(Lcom/facebook/react/bridge/ReactApplicationContext;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:20:.field public final synthetic f:Lcom/rnziparchive/RNZipArchiveModule;
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:24:.method public constructor <init>(Lcom/rnziparchive/RNZipArchiveModule;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;Ljava/lang/String;Ljava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:34:    iput-object p1, p0, Ley6;->f:Lcom/rnziparchive/RNZipArchiveModule;
@@ -16099,7 +16099,7 @@ Matched Smali files: 7
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:1438:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:1557:    invoke-virtual/range {v6 .. v11}, Lcom/rnziparchive/RNZipArchiveModule;->updateProgress(JJLjava/lang/String;)V
 /home/runner/work/_temp/apktool-1.71/smali_classes2/ey6.smali:1562:    invoke-static {v6, v0}, Lcom/rnziparchive/RNZipArchiveModule;->a(Lcom/rnziparchive/RNZipArchiveModule;Ljava/lang/Exception;)Ljava/lang/String;
-/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:484:    const-string p0, "RNZipArchive"
-/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:500:    new-instance v0, Lcom/rnziparchive/RNZipArchiveModule;
-/home/runner/work/_temp/apktool-1.71/smali_classes2/nn.smali:504:    invoke-direct {v0, p2}, Lcom/rnziparchive/RNZipArchiveModule;-><init>(Lcom/facebook/react/bridge/ReactApplicationContext;)V
+/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:240:    const-string v1, "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:244:    const-string v2, "RNZipArchive"
+/home/runner/work/_temp/apktool-1.71/smali_classes2/wo1.smali:256:    const-string v1, "RNZipArchive"
 ~~~
