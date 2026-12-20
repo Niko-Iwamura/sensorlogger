@@ -1,4 +1,4 @@
-# XLSX export and streaming CSV reader — Sensor Logger 1.71
+# XLSX export and streaming CSV reader — Sensor Logger 1.71 / 1.72
 
 **Status:** static JavaScript/Hermes export path and streaming reader reconstructed. Runtime workbook fixtures remain open.
 
@@ -16,13 +16,21 @@ The exporter selects the XLSX helper for extension `.xlsx`. The helper receives 
 It:
 1. calls `RNFS.fs.ls(sourceDirectory)`;
 2. filters names with the case-sensitive predicate `filename.endsWith(".csv")`;
-3. sorts the filtered filenames using JavaScript's default string sort;
-4. calls `reverse()`, producing reverse lexicographical order;
-5. creates a new workbook with SheetJS `utils.book_new()`.
+3. sorts the filtered filenames;
+4. creates a new workbook with SheetJS `utils.book_new()`.
+
+The order differs between releases:
+
+| Version | Sort implementation | Resulting priority |
+|---|---|---|
+| 1.71 | Default JavaScript `.sort()` followed by `.reverse()` | Descending lexical filename order. |
+| 1.72 | Custom comparator, then normal ascending sort order | Filenames containing `Result` first; then names containing `Metadata`; then remaining names by `localeCompare` ascending. |
+
+The 1.72 comparator is reconstructed at pseudo-source lines 1065294–1065339. It checks whether each compared name contains the case-sensitive substrings `Result` and `Metadata`, then returns -1/1 to put the matching name first; when neither priority separates the pair it returns `a.localeCompare(b)`. This is a genuine legacy XLSX behaviour change, not merely a function-size or register-allocation difference.
 
 There is no explicit exclusion of `Metadata.csv`, `Tags.csv`, `manifest.csv`, or `Annotation.csv` in this XLSX filter. Any present filename with the exact lowercase `.csv` suffix is eligible. Uppercase `.CSV` is rejected. The helper does not preserve the raw `fs.ls` enumeration order; it explicitly sorts then reverses it.
 
-The generated worksheet order follows that descending filename order.
+The generated worksheet order follows the version-specific order above. Each file retains its own filename-stem sheet name.
 
 ## 2. Worksheet names
 
@@ -139,7 +147,7 @@ This is behavioural pseudocode, not verbatim recovered source. The actual row co
 For strict parity, preserve:
 - exact lowercase `.csv` suffix filter;
 - no explicit sidecar exclusions;
-- descending lexicographical source filename order;
+- 1.71 descending lexical order, or the 1.72 Result-first / Metadata-second / localeCompare order;
 - sheet names from filename stem;
 - first CSV line retained as the first worksheet row;
 - literal-comma splitting with no CSV quoting support;
@@ -154,7 +162,7 @@ Do not reuse the Combined CSV aggregation path or JSON writer for XLSX; their fi
 
 Static logic is recovered. Run original-app fixtures for:
 - files with spaces, punctuation, duplicate stems, invalid Excel sheet names and sheet names longer than Excel's constraints;
-- descending sort order with case variants;
+- 1.71 descending lexical order versus 1.72 Result/Metadata priority and localeCompare ordering, including case variants;
 - Metadata.csv / Tags.csv / Annotation.csv presence and repeated export;
 - empty file, header-only file, blank lines, trailing newline, CRLF and carriage-return retention;
 - quoted commas, quotes and embedded newline content;
@@ -163,4 +171,4 @@ Static logic is recovered. Run original-app fixtures for:
 - large multi-file recordings and memory pressure;
 - exact XLSX cell types, workbook metadata, sheet visibility/order, and byte-level output.
 
-No original-app workbook fixture was executed in this static pass; byte-for-byte XLSX parity is not yet verified.
+The 1.71/1.72 source-level order difference is statically recovered, but no original-app workbook fixture was executed in this pass; byte-for-byte XLSX parity is not yet verified.
