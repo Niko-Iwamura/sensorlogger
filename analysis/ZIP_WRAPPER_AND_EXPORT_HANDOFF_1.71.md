@@ -1,6 +1,6 @@
 # ZIP wrapper and export hand-off trace — Sensor Logger 1.71
 
-**Status:** JavaScript wrapper contract and export call arguments recovered statically. Native DEX implementation extraction for both 1.71 and 1.72 is being added to the analysis workflow; archive-entry semantics remain unverified until that evidence is inspected.
+**Status:** JavaScript wrapper, native DEX module and per-recording ZIP worker recovered statically for 1.71 and 1.72. The core native ZIP implementation is byte-identical across those APK versions after removing source-map and line-number metadata. A second extraction pass is retaining the R8-obfuscated Zip4j-side dependencies for deeper entry-order and metadata analysis.
 
 **Evidence:** `analysis/CONTINUED_EXPORT_TRACE.md` and `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`, reconstructed Hermes pseudo-source; HBC function table in `analysis/original-apk-1.71/hbc-file-parser.txt`.
 
@@ -81,38 +81,98 @@ The bundled wrapper also exports:
 
 It exposes encryption method constants `STANDARD`, `AES-128`, and `AES-256`. Their presence in the bundle does not prove that the Sensor Logger export path uses password protection; the traced call is the ordinary `zip` wrapper.
 
-## 7. Native DEX evidence gap and extraction
+## 7. Native DEX implementation recovered
 
-The existing `analysis/original-apk-1.71/native-export-smali-trace.txt` contains 15,894 decoded Smali files but its retained candidates do not include the RNZipArchive implementation. The JavaScript bundle proves the native module name and method contract, but native archive details cannot be claimed from that file.
+The actual native module is present in both APKs at `smali_classes2/com/rnziparchive/RNZipArchiveModule.smali`. Registration is also visible in `nn.smali` / `wo1.smali`; both 1.71 and 1.72 register the name `RNZipArchive` and instantiate `com.rnziparchive.RNZipArchiveModule`.
 
-The workflow `.github/workflows/extract-native-acquisition.yml` has now been extended to:
-- search all decoded Smali files in both original 1.71 and 1.72 base APKs for `RNZipArchive`, `zipFolder`, `zipFiles`, password variants and the progress event;
-- retain matching Smali files and API-reference indexes;
-- publish per-version `native-zip-smali-trace.txt` files to the repository;
-- upload the matched raw Smali as an Actions artifact.
+### Native call chain
 
-The extraction workflow must complete successfully before any conclusions are made about the native implementation.
+- `zipFolder(String source, String destination, double compressionLevel, Promise)` wraps the source folder in a one-element `ArrayList` and calls the private `zip` method.
+- `zipFiles(ReadableArray files, String destination, double compressionLevel, Promise)` converts the readable array to an `ArrayList` and calls the same private `zip` method.
+- Private `zip` creates a ZIP parameter object (`Ln4a`), sets its mode field to `2`, maps the numeric compression level through `getCompressionLevel`, then calls `processZip` with a null password character array for the ordinary non-password route.
+- `processZip` starts a new Java `Thread` with the ZIP worker (`fy6.run`).
+
+### Compression level mapping
+
+The native `getCompressionLevel(double)` switch maps:
+
+| Numeric input | Enum field returned |
+|---:|---|
+| -1 | `Lha1.g` |
+| 0 | `Lha1.b` |
+| 1 | `Lha1.c` |
+| 2 | `Lha1.d` |
+| 3 | `Lha1.e` |
+| 4 | `Lha1.f` |
+| 5 | `Lha1.g` |
+| 6 | `Lha1.h` |
+| 7 | `Lha1.i` |
+| 8 | `Lha1.j` |
+| 9 | `Lha1.k` |
+
+Unsupported values log a warning and fall back to `Lha1.g`, described by the code as normal level 5. Thus the export worker's explicit value **2** reaches native ZIP as `Lha1.d`; it is not the wrapper's default `-1`.
+
+### ZIP worker behaviour
+
+`fy6.run()` performs the ordinary ZIP creation on a background thread:
+1. Construct the ZIP file object (`Lg4a`) from the destination path; if a password char array is present use the password constructor, otherwise use the no-password constructor. The ordinary `zip` route passes null.
+2. Emit initial progress for the destination path.
+3. For each supplied source path, check `File.exists()`. A missing source rejects the promise with `RNZipArchiveError` / `File or folder does not exist`.
+4. If the source is a directory, call `File.listFiles()`. If that returns null, the worker substitutes an empty list. It counts the immediate children, then iterates them: child directories go to `Lg4a.addFolder(child, params)`; other children go to `Lg4a.addFile(child, params)`.
+5. If the source is a file, call `addFile` directly.
+6. Close the ZIP file, emit final progress, and resolve the promise with the destination path. Exceptions reject the promise with `RNZipArchiveError` and the exception message.
+
+The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. Consequently the source directory's own name is not explicitly inserted as a top-level wrapper directory by this worker. The exact entry names produced by `addFolder` still depend on the ZipFile implementation.
+
+There is no explicit `.isHidden()` check or sorting step in this worker. Top-level child order follows `File.listFiles()` enumeration order; nested ordering and hidden-file handling inside `addFolder` require the dependency implementation to be inspected before final claims.
+
+### Progress semantics
+
+`updateProgress(completed, total, filePath)` computes `min(completed / total, 1.0)`, logs the value as a percentage, and emits 
+
+- event: `zipArchiveProgressEvent`;
+- payload: `{ filePath: destinationPath, progress: fraction }`.
+
+The payload's `progress` is a fraction from 0 to 1, not a 0–100 percentage. For directory inputs, the denominator is the sum of immediate child counts; a nested directory is counted as one top-level item even though `addFolder` may recursively add many files. Progress is therefore item-count based and coarse, not byte-based.
+
+### 1.71 / 1.72 comparison
+
+After removing `.source` R8 map IDs and `.line` metadata, the following ZIP-related classes are byte-identical between 1.71 and 1.72:
+- `RNZipArchiveModule.smali`;
+- `NativeZipArchiveSpec.smali`;
+- `fy6.smali` (ZIP creation worker);
+- `ey6.smali` (unzip worker);
+- `ss0.smali` (ZIP/unzip worker wrapper).
+
+The two registration/provider classes differ, but both retain the `RNZipArchive` registration. No core ZIP creation logic change was found between the APK versions.
+
+### Retained evidence
+
+- [1.71 native ZIP Smali trace](original-apk-1.71/native-zip-smali-trace.txt)
+- [1.72 native ZIP Smali trace](original-apk-1.72/native-zip-smali-trace.txt)
+- [APK extraction workflow](../.github/workflows/extract-native-acquisition.yml)
+
+The current trace includes the native module and worker classes. A follow-up extraction is adding the directly referenced obfuscated classes (`g4a`, `ha1`, `n4a`, `sx2`, `b1`, `di0`, `nk6`, `f4a`) so that recursive folder enumeration, archive entry names, and timestamp/metadata behaviour can be inspected at the library layer.
 
 ## 8. Current proven contract vs. unresolved behaviour
 
 **Proven statically:**
-- native module identifier is `RNZipArchive`;
-- TurboModuleRegistry-first / NativeModules fallback;
-- `file://` prefix removal;
-- array source dispatches to `zipFiles`, string source to `zipFolder`;
-- third argument is forwarded as compression level;
-- default compression constant is `-1`; named levels are 0, 1 and 9;
-- the traced export worker supplies numeric 2;
-- progress event name is `zipArchiveProgressEvent`.
+- native module class/package and registration;
+- JS wrapper dispatch and `file://` normalization;
+- native folder/file source handling;
+- compression input 2 maps to native enum field `Lha1.d`;
+- ordinary export uses a null password;
+- native work runs on a background thread;
+- top-level directory children are added individually, with no explicit hidden-file filter or sort in the worker;
+- progress payload is a 0–1 fraction and is based on top-level item count.
 
-**Not yet proven:**
-- exact native Java/Kotlin class and package in the original APK;
-- whether native code maps level 2 directly to the standard deflate level 2;
-- archive entry order;
-- inclusion/exclusion of hidden files, directories, symlinks, and metadata;
-- entry timestamps and path normalization beyond the JS `file://` stripping;
-- compression method and ZIP64 behaviour;
-- overwrite/collision behaviour and cleanup of `.tmp` files;
-- whether progress events are subscribed to by the export UI.
+**Still open:**
+- exact `Lg4a` / `Ln4a` library implementation and enum names;
+- nested folder enumeration order and hidden-file handling inside `addFolder`;
+- exact archive entry names and whether directory entries are emitted;
+- file timestamps, attributes, ZIP64 behaviour and compression method flags;
+- exact mapping of the export worker's captured source/destination path slots;
+- final temp-file rename/cleanup and collision handling;
+- whether the export UI subscribes to progress events.
 
 Do not reproduce ZIP internals in the native rewrite until the matched DEX/Smali implementation and original-app fixtures are inspected.
