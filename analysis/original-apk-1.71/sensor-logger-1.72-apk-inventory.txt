@@ -1,0 +1,6 @@
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/base.apk	37944396 bytes
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/split_config.arm64_v8a.apk	53144982 bytes
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/split_config.en.apk	57554 bytes
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/split_config.ja.apk	37074 bytes
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/split_config.ru.apk	41170 bytes
+work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/split_config.xxhdpi.apk	525435 bytes
