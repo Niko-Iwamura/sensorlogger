@@ -4831,6 +4831,455 @@ SOURCE EXCERPT
  1144616:                     r10[27] = r14;
 END SOURCE EXCERPT
 
+## Anchor: zipArchiveProgressEvent
+
+Occurrences: 1; source lines: 1076325
+
+### Match 1 (source line 1076325)
+
+SOURCE EXCERPT
+ 1076320:                 _closure0_slot2 = r1;
+ 1076321: case 121:
+ 1076322:                 r3 = a0;
+ 1076323:                 r2 = _closure0_slot2;
+ 1076324:                 r1 = r2.addListener;
+ 1076325:                 r0 = 'zipArchiveProgressEvent';
+ 1076326:                 r0 = r1.bind(r2)(r0, r3);
+ 1076327:                 return r0;
+ 1076328:             }
+ 1076329:         };
+ 1076330:         var _closure0_slot15 = r3;
+ 1076331:         r3 = function(a0) { // Original name: getUncompressedSize, environment: r4
+ 1076332:             _fun18485: for(var _fun18485_ip = 0; ; ) switch(_fun18485_ip) {
+ 1076333: case 0:
+ 1076334:                 r5 = arguments[1];
+ 1076335:                 r1 = undefined;
+ 1076336:                 if(!(r5 === r1)) { _fun18485_ip = 13; continue _fun18485 }
+ 1076337: case 9:
+ 1076338:                 r5 = 'UTF-8';
+ 1076339: case 13:
+ 1076340:                 r3 = _closure0_slot1;
+ 1076341:                 if(r3) { _fun18485_ip = 134; continue _fun18485 }
+ 1076342: case 23:
+ 1076343:                 r3 = _closure0_slot0;
+ 1076344:                 r7 = r3.TurboModuleRegistry;
+ 1076345:                 r6 = r7.get;
+ 1076346:                 r4 = 'RNZipArchive';
+ 1076347:                 r4 = r6.bind(r7)(r4);
+ 1076348:                 _closure0_slot1 = r4;
+ 1076349:                 if(r4) { _fun18485_ip = 73; continue _fun18485 }
+ 1076350: case 54:
+ 1076351:                 r6 = r3.NativeModules;
+ 1076352:                 r6 = r6.RNZipArchive;
+ 1076353:                 _closure0_slot1 = r6;
+END SOURCE EXCERPT
+
+## Anchor: DEFAULT_COMPRESSION
+
+Occurrences: 4; source lines: 1075572, 1417875, 1417997, 1424969
+
+### Match 1 (source line 1075572)
+
+SOURCE EXCERPT
+ 1075567:         r5 = function() { // Original name: get, environment: r4
+ 1075568:             r0 = _closure0_slot5;
+ 1075569:             return r0;
+ 1075570:         };
+ 1075571:         r6[1] = r5;
+ 1075572:         r5 = 'DEFAULT_COMPRESSION';
+ 1075573:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075574:         r9 = r3.Object;
+ 1075575:         r7 = r9.defineProperty;
+ 1075576:         r6 = {'enumerable': true, 'get': null};
+ 1075577:         r5 = function() { // Original name: get, environment: r4
+ 1075578:             r0 = _closure0_slot6;
+ 1075579:             return r0;
+ 1075580:         };
+ 1075581:         r6[1] = r5;
+ 1075582:         r5 = 'NO_COMPRESSION';
+ 1075583:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075584:         r9 = r3.Object;
+ 1075585:         r7 = r9.defineProperty;
+ 1075586:         r6 = {'enumerable': true, 'get': null};
+ 1075587:         r5 = function() { // Original name: get, environment: r4
+ 1075588:             r0 = _closure0_slot7;
+ 1075589:             return r0;
+ 1075590:         };
+ 1075591:         r6[1] = r5;
+ 1075592:         r5 = 'BEST_SPEED';
+ 1075593:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075594:         r9 = r3.Object;
+ 1075595:         r7 = r9.defineProperty;
+ 1075596:         r6 = {'enumerable': true, 'get': null};
+ 1075597:         r5 = function() { // Original name: get, environment: r4
+ 1075598:             r0 = _closure0_slot8;
+ 1075599:             return r0;
+ 1075600:         };
+END SOURCE EXCERPT
+
+### Match 2 (source line 1417875)
+
+SOURCE EXCERPT
+ 1417870:             r3 = function(a0, a1, a2, a3) { // Original name: crc32, environment: r2
+ 1417871:             };
+ 1417872:             var _closure0_slot55 = r3;
+ 1417873:             r3 = {2: 'need dictionary', 1: 'stream end', 0: '', '-1': 'file error', '-2': 'stream error', '-3': 'data error', '-4': 'insufficient memory', '-5': 'buffer error', '-6': 'incompatible version'};
+ 1417874:             var _closure0_slot56 = r3;
+ 1417875:             r3 = {'Z_NO_FLUSH': 0, 'Z_PARTIAL_FLUSH': 1, 'Z_SYNC_FLUSH': 2, 'Z_FULL_FLUSH': 3, 'Z_FINISH': 4, 'Z_BLOCK': 5, 'Z_TREES': 6, 'Z_OK': 0, 'Z_STREAM_END': 1, 'Z_NEED_DICT': 2, 'Z_ERRNO': 4294967295, 'Z_STREAM_ERROR': 4294967294, 'Z_DATA_ERROR': 4294967293, 'Z_MEM_ERROR': 4294967292, 'Z_BUF_ERROR': 4294967291, 'Z_NO_COMPRESSION': 0, 'Z_BEST_SPEED': 1, 'Z_BEST_COMPRESSION': 9, 'Z_DEFAULT_COMPRESSION': 4294967295, 'Z_FILTERED': 1, 'Z_HUFFMAN_ONLY': 2, 'Z_RLE': 3, 'Z_FIXED': 4, 'Z_DEFAULT_STRATEGY': 0, 'Z_BINARY': 0, 'Z_TEXT': 1, 'Z_UNKNOWN': 2, 'Z_DEFLATED': 8};
+ 1417876:             r7 = function(a0) { // Original name: _tr_init$1, environment: r2
+ 1417877:             };
+ 1417878:             var _closure0_slot57 = r7;
+ 1417879:             var _closure0_slot58 = r5;
+ 1417880:             r5 = function(a0, a1, a2, a3) { // Original name: _tr_flush_block$1, environment: r2
+ 1417881:             };
+ 1417882:             var _closure0_slot59 = r5;
+ 1417883:             r5 = function(a0, a1, a2) { // Original name: _tr_tally$1, environment: r2
+ 1417884:                 _fun21499: for(var _fun21499_ip = 0; ; ) switch(_fun21499_ip) {
+ 1417885: case 0:
+ 1417886:                     r4 = a0;
+ 1417887:                     r6 = a1;
+ 1417888:                     r5 = a2;
+ 1417889:                     r8 = r4.pending_buf;
+ 1417890:                     r9 = r4.sym_buf;
+ 1417891:                     r7 = r4.sym_next;
+ 1417892:                     r7 = parseFloat(r7);
+ 1417893:                     r10 = r7 + 1;
+ 1417894:                     r4['sym_next'] = r10;
+ 1417895:                     r7 = r9 + r7;
+ 1417896:                     r8[r7] = r6;
+ 1417897:                     r8 = r4.pending_buf;
+ 1417898:                     r9 = r4.sym_buf;
+ 1417899:                     r7 = r4.sym_next;
+ 1417900:                     r7 = parseFloat(r7);
+ 1417901:                     r10 = r7 + 1;
+ 1417902:                     r4['sym_next'] = r10;
+ 1417903:                     r7 = r9 + r7;
+END SOURCE EXCERPT
+
+### Match 3 (source line 1417997)
+
+SOURCE EXCERPT
+ 1417992:             var _closure0_slot69 = r5;
+ 1417993:             r5 = r3.Z_DATA_ERROR;
+ 1417994:             var _closure0_slot70 = r5;
+ 1417995:             r5 = r3.Z_BUF_ERROR;
+ 1417996:             var _closure0_slot71 = r5;
+ 1417997:             r5 = r3.Z_DEFAULT_COMPRESSION;
+ 1417998:             var _closure0_slot72 = r5;
+ 1417999:             r5 = r3.Z_FILTERED;
+ 1418000:             var _closure0_slot73 = r5;
+ 1418001:             r5 = r3.Z_HUFFMAN_ONLY;
+ 1418002:             var _closure0_slot74 = r5;
+ 1418003:             r5 = r3.Z_RLE;
+ 1418004:             var _closure0_slot75 = r5;
+ 1418005:             r5 = r3.Z_FIXED;
+ 1418006:             var _closure0_slot76 = r5;
+ 1418007:             r5 = r3.Z_DEFAULT_STRATEGY;
+ 1418008:             var _closure0_slot77 = r5;
+ 1418009:             r5 = r3.Z_UNKNOWN;
+ 1418010:             var _closure0_slot78 = r5;
+ 1418011:             r5 = r3.Z_DEFLATED;
+ 1418012:             var _closure0_slot79 = r5;
+ 1418013:             r5 = 9;
+ 1418014:             var _closure0_slot80 = r5;
+ 1418015:             var _closure0_slot81 = r13;
+ 1418016:             r8 = 8;
+ 1418017:             var _closure0_slot82 = r8;
+ 1418018:             r17 = 3;
+ 1418019:             var _closure0_slot83 = r17;
+ 1418020:             r12 = 258;
+ 1418021:             var _closure0_slot84 = r12;
+ 1418022:             r5 = 262;
+ 1418023:             var _closure0_slot85 = r5;
+ 1418024:             r11 = 32;
+ 1418025:             var _closure0_slot86 = r11;
+END SOURCE EXCERPT
+
+### Match 4 (source line 1424969)
+
+SOURCE EXCERPT
+ 1424964:             var _closure0_slot135 = r14;
+ 1424965:             r14 = r3.Z_OK;
+ 1424966:             var _closure0_slot136 = r14;
+ 1424967:             r14 = r3.Z_STREAM_END;
+ 1424968:             var _closure0_slot137 = r14;
+ 1424969:             r17 = r3.Z_DEFAULT_COMPRESSION;
+ 1424970:             r15 = r3.Z_DEFAULT_STRATEGY;
+ 1424971:             r16 = r3.Z_DEFLATED;
+ 1424972:             r14 = {'level': null, 'method': null, 'chunkSize': 16384, 'windowBits': 15, 'memLevel': 8, 'strategy': null, 'legacyHash': true};
+ 1424973:             r14[0] = r17;
+ 1424974:             r14[1] = r16;
+ 1424975:             r14[5] = r15;
+ 1424976:             var _closure0_slot138 = r14;
+ 1424977:             r15 = r10.prototype;
+ 1424978:             r14 = function(a0, a1) { // Environment: r2
+ 1424979:                 _fun21538: for(var _fun21538_ip = 0; ; ) switch(_fun21538_ip) {
+ 1424980: case 0:
+ 1424981:                     r8 = this;
+ 1424982:                     r7 = r8.strm;
+ 1424983:                     r3 = r8.options;
+ 1424984:                     r6 = r3.chunkSize;
+ 1424985:                     r3 = r8.ended;
+ 1424986:                     if(r3) { _fun21538_ip = 557; continue _fun21538 }
+ 1424987: case 32:
+ 1424988:                     r3 = a1;
+ 1424989:                     r4 = ~r3;
+ 1424990:                     r9 = ~r4;
+ 1424991:                     r4 = r3;
+ 1424992:                     if(!(r4 !== r9)) { _fun21538_ip = 70; continue _fun21538 }
+ 1424993: case 51:
+ 1424994:                     r2 = true;
+ 1424995:                     if(!(r3 !== r2)) { _fun21538_ip = 63; continue _fun21538 }
+ 1424996: case 57:
+ 1424997:                     r3 = _closure0_slot132;
+END SOURCE EXCERPT
+
+## Anchor: BEST_SPEED
+
+Occurrences: 2; source lines: 1075592, 1417875
+
+### Match 1 (source line 1075592)
+
+SOURCE EXCERPT
+ 1075587:         r5 = function() { // Original name: get, environment: r4
+ 1075588:             r0 = _closure0_slot7;
+ 1075589:             return r0;
+ 1075590:         };
+ 1075591:         r6[1] = r5;
+ 1075592:         r5 = 'BEST_SPEED';
+ 1075593:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075594:         r9 = r3.Object;
+ 1075595:         r7 = r9.defineProperty;
+ 1075596:         r6 = {'enumerable': true, 'get': null};
+ 1075597:         r5 = function() { // Original name: get, environment: r4
+ 1075598:             r0 = _closure0_slot8;
+ 1075599:             return r0;
+ 1075600:         };
+ 1075601:         r6[1] = r5;
+ 1075602:         r5 = 'BEST_COMPRESSION';
+ 1075603:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075604:         r9 = r3.Object;
+ 1075605:         r7 = r9.defineProperty;
+ 1075606:         r6 = {'enumerable': true, 'get': null};
+ 1075607:         r5 = function() { // Original name: get, environment: r4
+ 1075608:             r0 = _closure0_slot9;
+ 1075609:             return r0;
+ 1075610:         };
+ 1075611:         r6[1] = r5;
+ 1075612:         r5 = 'unzip';
+ 1075613:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075614:         r9 = r3.Object;
+ 1075615:         r7 = r9.defineProperty;
+ 1075616:         r6 = {'enumerable': true, 'get': null};
+ 1075617:         r5 = function() { // Original name: get, environment: r4
+ 1075618:             r0 = _closure0_slot10;
+ 1075619:             return r0;
+ 1075620:         };
+END SOURCE EXCERPT
+
+### Match 2 (source line 1417875)
+
+SOURCE EXCERPT
+ 1417870:             r3 = function(a0, a1, a2, a3) { // Original name: crc32, environment: r2
+ 1417871:             };
+ 1417872:             var _closure0_slot55 = r3;
+ 1417873:             r3 = {2: 'need dictionary', 1: 'stream end', 0: '', '-1': 'file error', '-2': 'stream error', '-3': 'data error', '-4': 'insufficient memory', '-5': 'buffer error', '-6': 'incompatible version'};
+ 1417874:             var _closure0_slot56 = r3;
+ 1417875:             r3 = {'Z_NO_FLUSH': 0, 'Z_PARTIAL_FLUSH': 1, 'Z_SYNC_FLUSH': 2, 'Z_FULL_FLUSH': 3, 'Z_FINISH': 4, 'Z_BLOCK': 5, 'Z_TREES': 6, 'Z_OK': 0, 'Z_STREAM_END': 1, 'Z_NEED_DICT': 2, 'Z_ERRNO': 4294967295, 'Z_STREAM_ERROR': 4294967294, 'Z_DATA_ERROR': 4294967293, 'Z_MEM_ERROR': 4294967292, 'Z_BUF_ERROR': 4294967291, 'Z_NO_COMPRESSION': 0, 'Z_BEST_SPEED': 1, 'Z_BEST_COMPRESSION': 9, 'Z_DEFAULT_COMPRESSION': 4294967295, 'Z_FILTERED': 1, 'Z_HUFFMAN_ONLY': 2, 'Z_RLE': 3, 'Z_FIXED': 4, 'Z_DEFAULT_STRATEGY': 0, 'Z_BINARY': 0, 'Z_TEXT': 1, 'Z_UNKNOWN': 2, 'Z_DEFLATED': 8};
+ 1417876:             r7 = function(a0) { // Original name: _tr_init$1, environment: r2
+ 1417877:             };
+ 1417878:             var _closure0_slot57 = r7;
+ 1417879:             var _closure0_slot58 = r5;
+ 1417880:             r5 = function(a0, a1, a2, a3) { // Original name: _tr_flush_block$1, environment: r2
+ 1417881:             };
+ 1417882:             var _closure0_slot59 = r5;
+ 1417883:             r5 = function(a0, a1, a2) { // Original name: _tr_tally$1, environment: r2
+ 1417884:                 _fun21499: for(var _fun21499_ip = 0; ; ) switch(_fun21499_ip) {
+ 1417885: case 0:
+ 1417886:                     r4 = a0;
+ 1417887:                     r6 = a1;
+ 1417888:                     r5 = a2;
+ 1417889:                     r8 = r4.pending_buf;
+ 1417890:                     r9 = r4.sym_buf;
+ 1417891:                     r7 = r4.sym_next;
+ 1417892:                     r7 = parseFloat(r7);
+ 1417893:                     r10 = r7 + 1;
+ 1417894:                     r4['sym_next'] = r10;
+ 1417895:                     r7 = r9 + r7;
+ 1417896:                     r8[r7] = r6;
+ 1417897:                     r8 = r4.pending_buf;
+ 1417898:                     r9 = r4.sym_buf;
+ 1417899:                     r7 = r4.sym_next;
+ 1417900:                     r7 = parseFloat(r7);
+ 1417901:                     r10 = r7 + 1;
+ 1417902:                     r4['sym_next'] = r10;
+ 1417903:                     r7 = r9 + r7;
+END SOURCE EXCERPT
+
+## Anchor: BEST_COMPRESSION
+
+Occurrences: 2; source lines: 1075602, 1417875
+
+### Match 1 (source line 1075602)
+
+SOURCE EXCERPT
+ 1075597:         r5 = function() { // Original name: get, environment: r4
+ 1075598:             r0 = _closure0_slot8;
+ 1075599:             return r0;
+ 1075600:         };
+ 1075601:         r6[1] = r5;
+ 1075602:         r5 = 'BEST_COMPRESSION';
+ 1075603:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075604:         r9 = r3.Object;
+ 1075605:         r7 = r9.defineProperty;
+ 1075606:         r6 = {'enumerable': true, 'get': null};
+ 1075607:         r5 = function() { // Original name: get, environment: r4
+ 1075608:             r0 = _closure0_slot9;
+ 1075609:             return r0;
+ 1075610:         };
+ 1075611:         r6[1] = r5;
+ 1075612:         r5 = 'unzip';
+ 1075613:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075614:         r9 = r3.Object;
+ 1075615:         r7 = r9.defineProperty;
+ 1075616:         r6 = {'enumerable': true, 'get': null};
+ 1075617:         r5 = function() { // Original name: get, environment: r4
+ 1075618:             r0 = _closure0_slot10;
+ 1075619:             return r0;
+ 1075620:         };
+ 1075621:         r6[1] = r5;
+ 1075622:         r5 = 'isPasswordProtected';
+ 1075623:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075624:         r9 = r3.Object;
+ 1075625:         r7 = r9.defineProperty;
+ 1075626:         r6 = {'enumerable': true, 'get': null};
+ 1075627:         r5 = function() { // Original name: get, environment: r4
+ 1075628:             r0 = _closure0_slot11;
+ 1075629:             return r0;
+ 1075630:         };
+END SOURCE EXCERPT
+
+### Match 2 (source line 1417875)
+
+SOURCE EXCERPT
+ 1417870:             r3 = function(a0, a1, a2, a3) { // Original name: crc32, environment: r2
+ 1417871:             };
+ 1417872:             var _closure0_slot55 = r3;
+ 1417873:             r3 = {2: 'need dictionary', 1: 'stream end', 0: '', '-1': 'file error', '-2': 'stream error', '-3': 'data error', '-4': 'insufficient memory', '-5': 'buffer error', '-6': 'incompatible version'};
+ 1417874:             var _closure0_slot56 = r3;
+ 1417875:             r3 = {'Z_NO_FLUSH': 0, 'Z_PARTIAL_FLUSH': 1, 'Z_SYNC_FLUSH': 2, 'Z_FULL_FLUSH': 3, 'Z_FINISH': 4, 'Z_BLOCK': 5, 'Z_TREES': 6, 'Z_OK': 0, 'Z_STREAM_END': 1, 'Z_NEED_DICT': 2, 'Z_ERRNO': 4294967295, 'Z_STREAM_ERROR': 4294967294, 'Z_DATA_ERROR': 4294967293, 'Z_MEM_ERROR': 4294967292, 'Z_BUF_ERROR': 4294967291, 'Z_NO_COMPRESSION': 0, 'Z_BEST_SPEED': 1, 'Z_BEST_COMPRESSION': 9, 'Z_DEFAULT_COMPRESSION': 4294967295, 'Z_FILTERED': 1, 'Z_HUFFMAN_ONLY': 2, 'Z_RLE': 3, 'Z_FIXED': 4, 'Z_DEFAULT_STRATEGY': 0, 'Z_BINARY': 0, 'Z_TEXT': 1, 'Z_UNKNOWN': 2, 'Z_DEFLATED': 8};
+ 1417876:             r7 = function(a0) { // Original name: _tr_init$1, environment: r2
+ 1417877:             };
+ 1417878:             var _closure0_slot57 = r7;
+ 1417879:             var _closure0_slot58 = r5;
+ 1417880:             r5 = function(a0, a1, a2, a3) { // Original name: _tr_flush_block$1, environment: r2
+ 1417881:             };
+ 1417882:             var _closure0_slot59 = r5;
+ 1417883:             r5 = function(a0, a1, a2) { // Original name: _tr_tally$1, environment: r2
+ 1417884:                 _fun21499: for(var _fun21499_ip = 0; ; ) switch(_fun21499_ip) {
+ 1417885: case 0:
+ 1417886:                     r4 = a0;
+ 1417887:                     r6 = a1;
+ 1417888:                     r5 = a2;
+ 1417889:                     r8 = r4.pending_buf;
+ 1417890:                     r9 = r4.sym_buf;
+ 1417891:                     r7 = r4.sym_next;
+ 1417892:                     r7 = parseFloat(r7);
+ 1417893:                     r10 = r7 + 1;
+ 1417894:                     r4['sym_next'] = r10;
+ 1417895:                     r7 = r9 + r7;
+ 1417896:                     r8[r7] = r6;
+ 1417897:                     r8 = r4.pending_buf;
+ 1417898:                     r9 = r4.sym_buf;
+ 1417899:                     r7 = r4.sym_next;
+ 1417900:                     r7 = parseFloat(r7);
+ 1417901:                     r10 = r7 + 1;
+ 1417902:                     r4['sym_next'] = r10;
+ 1417903:                     r7 = r9 + r7;
+END SOURCE EXCERPT
+
+## Anchor: NO_COMPRESSION
+
+Occurrences: 2; source lines: 1075582, 1417875
+
+### Match 1 (source line 1075582)
+
+SOURCE EXCERPT
+ 1075577:         r5 = function() { // Original name: get, environment: r4
+ 1075578:             r0 = _closure0_slot6;
+ 1075579:             return r0;
+ 1075580:         };
+ 1075581:         r6[1] = r5;
+ 1075582:         r5 = 'NO_COMPRESSION';
+ 1075583:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075584:         r9 = r3.Object;
+ 1075585:         r7 = r9.defineProperty;
+ 1075586:         r6 = {'enumerable': true, 'get': null};
+ 1075587:         r5 = function() { // Original name: get, environment: r4
+ 1075588:             r0 = _closure0_slot7;
+ 1075589:             return r0;
+ 1075590:         };
+ 1075591:         r6[1] = r5;
+ 1075592:         r5 = 'BEST_SPEED';
+ 1075593:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075594:         r9 = r3.Object;
+ 1075595:         r7 = r9.defineProperty;
+ 1075596:         r6 = {'enumerable': true, 'get': null};
+ 1075597:         r5 = function() { // Original name: get, environment: r4
+ 1075598:             r0 = _closure0_slot8;
+ 1075599:             return r0;
+ 1075600:         };
+ 1075601:         r6[1] = r5;
+ 1075602:         r5 = 'BEST_COMPRESSION';
+ 1075603:         r5 = r7.bind(r9)(r8, r5, r6);
+ 1075604:         r9 = r3.Object;
+ 1075605:         r7 = r9.defineProperty;
+ 1075606:         r6 = {'enumerable': true, 'get': null};
+ 1075607:         r5 = function() { // Original name: get, environment: r4
+ 1075608:             r0 = _closure0_slot9;
+ 1075609:             return r0;
+ 1075610:         };
+END SOURCE EXCERPT
+
+### Match 2 (source line 1417875)
+
+SOURCE EXCERPT
+ 1417870:             r3 = function(a0, a1, a2, a3) { // Original name: crc32, environment: r2
+ 1417871:             };
+ 1417872:             var _closure0_slot55 = r3;
+ 1417873:             r3 = {2: 'need dictionary', 1: 'stream end', 0: '', '-1': 'file error', '-2': 'stream error', '-3': 'data error', '-4': 'insufficient memory', '-5': 'buffer error', '-6': 'incompatible version'};
+ 1417874:             var _closure0_slot56 = r3;
+ 1417875:             r3 = {'Z_NO_FLUSH': 0, 'Z_PARTIAL_FLUSH': 1, 'Z_SYNC_FLUSH': 2, 'Z_FULL_FLUSH': 3, 'Z_FINISH': 4, 'Z_BLOCK': 5, 'Z_TREES': 6, 'Z_OK': 0, 'Z_STREAM_END': 1, 'Z_NEED_DICT': 2, 'Z_ERRNO': 4294967295, 'Z_STREAM_ERROR': 4294967294, 'Z_DATA_ERROR': 4294967293, 'Z_MEM_ERROR': 4294967292, 'Z_BUF_ERROR': 4294967291, 'Z_NO_COMPRESSION': 0, 'Z_BEST_SPEED': 1, 'Z_BEST_COMPRESSION': 9, 'Z_DEFAULT_COMPRESSION': 4294967295, 'Z_FILTERED': 1, 'Z_HUFFMAN_ONLY': 2, 'Z_RLE': 3, 'Z_FIXED': 4, 'Z_DEFAULT_STRATEGY': 0, 'Z_BINARY': 0, 'Z_TEXT': 1, 'Z_UNKNOWN': 2, 'Z_DEFLATED': 8};
+ 1417876:             r7 = function(a0) { // Original name: _tr_init$1, environment: r2
+ 1417877:             };
+ 1417878:             var _closure0_slot57 = r7;
+ 1417879:             var _closure0_slot58 = r5;
+ 1417880:             r5 = function(a0, a1, a2, a3) { // Original name: _tr_flush_block$1, environment: r2
+ 1417881:             };
+ 1417882:             var _closure0_slot59 = r5;
+ 1417883:             r5 = function(a0, a1, a2) { // Original name: _tr_tally$1, environment: r2
+ 1417884:                 _fun21499: for(var _fun21499_ip = 0; ; ) switch(_fun21499_ip) {
+ 1417885: case 0:
+ 1417886:                     r4 = a0;
+ 1417887:                     r6 = a1;
+ 1417888:                     r5 = a2;
+ 1417889:                     r8 = r4.pending_buf;
+ 1417890:                     r9 = r4.sym_buf;
+ 1417891:                     r7 = r4.sym_next;
+ 1417892:                     r7 = parseFloat(r7);
+ 1417893:                     r10 = r7 + 1;
+ 1417894:                     r4['sym_next'] = r10;
+ 1417895:                     r7 = r9 + r7;
+ 1417896:                     r8[r7] = r6;
+ 1417897:                     r8 = r4.pending_buf;
+ 1417898:                     r9 = r4.sym_buf;
+ 1417899:                     r7 = r4.sym_next;
+ 1417900:                     r7 = parseFloat(r7);
+ 1417901:                     r10 = r7 + 1;
+ 1417902:                     r4['sym_next'] = r10;
+ 1417903:                     r7 = r9 + r7;
+END SOURCE EXCERPT
+
 ## Anchor: aoa_to_sheet
 
 Occurrences: 3; source lines: 1062888, 1090147, 1144588
