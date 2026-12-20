@@ -15,7 +15,7 @@ FUNCTIONS = [
     "setCachedNamesEnabled", "getEnableSmartName", "setEnableSmartName",
     "getSmartNamePriority", "setSmartNamePriority",
     "getFileName", "setFileFormat", "setFileName", "getFormatOptions",
-    "makePath", "sharePaths", "prepareExport",
+    "makePath", "sharePaths", "prepareExport", "exportRecordingToServer", "doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx",
     "getNetworkUpdates", "getWifiUpdates", "getWiFiUpdates", "?anon_2_getWiFiUpdates",
     "getNetworkData", "getWifiData", "getWiFiData", "getNetworkState",
     "getUpdates", "useNetInfo",
@@ -93,6 +93,8 @@ def main():
                 85 if name in ("getSubscription", "isPaidSubscriber") else
                 280 if name == "onToggleTag" else
                 70 if name == "calculateAllTags" else
+                900 if name == "exportRecordingToServer" else
+                420 if name in ("doShare", "deletePaths", "sqlite", "runSqlSync", "runSql", "xlsx") else
                 740 if name == "sharePaths" else
                 320 if name == "getNetworkUpdates" else
                 280 if name == "makePath" else
