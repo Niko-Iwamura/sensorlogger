@@ -154,7 +154,75 @@ The two registration/provider classes differ, but both retain the `RNZipArchive`
 
 The current trace includes the native module and worker classes. A follow-up extraction is adding the directly referenced obfuscated classes (`g4a`, `ha1`, `n4a`, `sx2`, `b1`, `di0`, `nk6`, `f4a`) so that recursive folder enumeration, archive entry names, and timestamp/metadata behaviour can be inspected at the library layer.
 
-## 8. Current proven contract vs. unresolved behaviour
+## 8. Behavioural pseudocode
+
+The following pseudocode is a reconstruction of the wrapper and native worker control flow. It deliberately keeps obfuscated parameter fields unnamed until the dependency classes are fully mapped.
+
+```javascript
+async function zip(source, destination, compressionLevel = DEFAULT_COMPRESSION) {
+  const native = TurboModuleRegistry.get("RNZipArchive")
+             ?? NativeModules.RNZipArchive;
+  const target = normalizeFilePath(destination);
+
+  if (Array.isArray(source)) {
+    const files = source.map(normalizeFilePath);
+    return native.zipFiles(files, target, compressionLevel);
+  }
+
+  return native.zipFolder(normalizeFilePath(source), target, compressionLevel);
+}
+```
+
+```java
+void zipFolder(String source, String destination, double level, Promise promise) {
+    List<String> sources = new ArrayList<>();
+    sources.add(source);
+    ZipParameters params = new ZipParameters();
+    params.fieldA = 2;                 // exact field meaning still being mapped
+    params.compressionLevel = mapLevel(level);
+    processZip(sources, destination, params, /* password */ null, promise);
+}
+
+void zipWorker(List<String> sources, String destination, ZipParameters params) {
+    ZipFile zip = new ZipFile(destination);  // no password on ordinary route
+    int total = 0;
+    int completed = 0;
+
+    emitProgress(destination, 0, 100);
+
+    for (String source : sources) {
+        File input = new File(source);
+        if (!input.exists()) throw new RNZipArchiveError("File or folder does not exist");
+
+        if (input.isDirectory()) {
+            File[] children = input.listFiles();
+            if (children == null) children = new File[0];
+            total += children.length;
+
+            for (File child : children) {
+                if (child.isDirectory()) zip.addFolder(child, params);
+                else zip.addFile(child, params);
+
+                completed++;
+                emitProgress(destination, completed, total);
+            }
+        } else {
+            total++;
+            zip.addFile(input, params);
+            completed++;
+            emitProgress(destination, completed, total);
+        }
+    }
+
+    zip.close();
+    emitProgress(destination, 1, 1);
+    resolvePromise(destination);
+}
+```
+
+This reconstruction describes the visible module/worker contract. The exact ZipParameters field meanings, nested folder traversal and file filtering depend on the obfuscated dependency tasks currently being extracted.
+
+## 9. Current proven contract vs. unresolved behaviour
 
 **Proven statically:**
 - native module class/package and registration;
