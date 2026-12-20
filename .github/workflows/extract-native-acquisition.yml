@@ -154,8 +154,16 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          trace_dir="$RUNNER_TEMP/native-zip-traces"
+          mkdir -p "$trace_dir"
+          cp analysis/original-apk-1.71/native-zip-smali-trace.txt "$trace_dir/1.71.txt"
+          cp analysis/original-apk-1.72/native-zip-smali-trace.txt "$trace_dir/1.72.txt"
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard "origin/$GITHUB_REF_NAME"
+          cp "$trace_dir/1.71.txt" analysis/original-apk-1.71/native-zip-smali-trace.txt
+          cp "$trace_dir/1.72.txt" analysis/original-apk-1.72/native-zip-smali-trace.txt
           git add analysis/original-apk-1.71/native-zip-smali-trace.txt analysis/original-apk-1.72/native-zip-smali-trace.txt
           if ! git diff --cached --quiet; then
             git commit -m "Add native ZIP archive implementation traces"
-            git push origin HEAD
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
