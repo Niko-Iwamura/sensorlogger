@@ -199,6 +199,32 @@ jobs:
               report += ["## KML FileFilter class", "",
                          "Descriptor Lbm1; was not found in decoded Smali files.", ""]
 
+          # Combined CSV uses a synthetic Kotlin lambda for blank cells and
+          # a shared charset constant; include their actual implementations.
+          for descriptor, label in (
+              ("Lom;", "Combined CSV blank-cell lambda"),
+              ("Lqx0;", "CSV charset constant"),
+          ):
+              helper_path = descriptor_to_file.get(descriptor)
+              if helper_path:
+                  report += [f"## {label}: {helper_path.relative_to(root)}", ""]
+                  report += ["~~~smali"] + contents[helper_path] + ["~~~", ""]
+              else:
+                  report += [f"## {label}", "", f"Descriptor {descriptor} was not found.", ""]
+
+          # Filename-prefix helpers use Kotlin substring-after/before-last;
+          # include the exact called methods instead of inferring from names.
+          pj8_path = descriptor_to_file.get("Lpj8;")
+          if pj8_path:
+              for wanted in ("T", "X"):
+                  for lo, hi in method_ranges(contents[pj8_path]):
+                      sig = contents[pj8_path][lo]
+                      if f" {wanted}(" in sig:
+                          report += [f"## CSV filename helper {wanted}: {pj8_path.relative_to(root)}", ""]
+                          report += render(pj8_path, lo, hi)
+          else:
+              report += ["## CSV filename helper methods", "", "Descriptor Lpj8; was not found.", ""]
+
           # Inspect Android Wi-Fi / connectivity calls separately from BLE
           # and unrelated networking libraries (Sentry/WebRTC/TCP/UDP).
           network_out = Path("inspection/focused/native-network-smali-trace.txt")
