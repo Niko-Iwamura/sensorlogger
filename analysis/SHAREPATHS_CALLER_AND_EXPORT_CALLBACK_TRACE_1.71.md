@@ -1,82 +1,82 @@
 # sharePaths caller and export callback trace — Sensor Logger 1.71
 
-**Status:** partial static trace; callback identity and UTC value producer remain unresolved.  
-**Evidence source:** `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`, generated from `original-app-pseudo.js.gz` (Hermes HBC99 reconstructed pseudo-source).  
-**Caution:** reconstructed register/closure names are not original JavaScript identifiers. The conclusions below are limited to the visible data flow.
+**Status:** static caller and callback role resolved. The UTC filename producer is closed in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md). Runtime output fixtures remain open.
 
-## Findings
+**Evidence:** reconstructed Hermes pseudo-source in `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md` and the HBC function table in `analysis/original-apk-1.71/hbc-file-parser.txt`.
 
-### 1. Export UI invokes sharePaths with eight explicit arguments
+> Numeric anchors below are line labels in the reconstructed pseudo-source, not raw HBC bytecode offsets or original JavaScript line numbers. HBC function IDs and actual byte offsets are called out separately.
 
-The reconstructed caller is `?anon_0_onSubmit` at pseudo-source lines 1448322–1448447, nested in `onSubmit` (1448316) inside `LoggerScreen` (1444460). These are reconstructed pseudo-source line labels, not raw HBC bytecode offsets. It obtains `sharePaths` from `_closure1_slot56.sharePaths` (1448423–1448424), constructs a one-item array containing `{title, path}` (1448425–1448431), obtains aggregation from state (1448432–1448435), and sets:
+## 1. LoggerScreen submit handler
 
-- naming sequence: `RECORDING_NAME-DATETIME_UTC_FORMATTED` (1448437);
-- extension: `.zip` (1448438);
-- path array: the one-item array above (1448440);
-- state and callback-like values from the surrounding closure (1448441–1448442).
+The caller is `?anon_0_onSubmit` at pseudo-source lines 1448322–1448447, nested in `onSubmit` at 1448316 inside `LoggerScreen` (nearest enclosing component marker at 1444460).
 
-The call at 1448443 supplies eight explicit arguments in this order:
-`undefined, paths, ".zip", namingSequence, aggregation, deviceId-related value, state, final callback-like value`.
+The handler:
+1. normalizes an empty submitted title to `undefined` (1448369–1448377);
+2. creates a one-element array containing `{title: submittedTitle, path: currentRecording.path}` (1448425–1448431);
+3. obtains aggregation from current state (1448432–1448435);
+4. selects the naming preset ID `RECORDING_NAME-DATETIME_UTC_FORMATTED` and extension `.zip` (1448437–1448438);
+5. calls `sharePaths` (1448423–1448443).
 
-This is a ZIP export path initiated by the local export UI. Do not infer the final two values' semantics from register names alone.
+### Call operands and actual arguments
 
-### 2. sharePaths delegates to prepareExport and invokes its final callback-like argument
+The call at 1448443 has eight operands. The first is the JavaScript `this` value (`undefined`); the remaining seven are the seven formal arguments of `sharePaths`:
 
-The function boundaries are adjacent in the reconstructed parent scope. Their HBC function-table entries also confirm parameter counts including `this`: #18345 `makePath` = 7, #18346 `sharePaths` = 8, #18347 `prepareExport` = 7. Thus their JavaScript formal-argument counts are 6, 7 and 6 respectively. This explains why call expressions show one extra leading operand for the receiver:
+```javascript
+sharePaths(
+  [{ title: submittedTitle, path: currentRecording.path }],
+  ".zip",
+  "RECORDING_NAME-DATETIME_UTC_FORMATTED",
+  aggregation,
+  getUniqueDeviceId,
+  state,
+  afterShare
+);
+```
 
-- `makePath`: HBC 1059249; assigned to `_closure0_slot35` at 1059410.
-- `sharePaths`: HBC 1059411; assigned to `_closure0_slot36` at 1059596.
-- `prepareExport`: HBC 1059597; assigned to `_closure0_slot37` at 1060574.
-- `exportRecordingToServer`: HBC 1060575; assigned to `_closure0_slot38` at 1061088.
+This mapping is also consistent with HBC function metadata: Function #18346 `sharePaths` has 8 parameters including `this`, therefore 7 JavaScript formal arguments.
 
-Within `sharePaths`, the generator calls the helper held in `_closure0_slot37` at HBC 1059544, passing seven arguments assembled from its own arguments and an explicit `undefined`. This is the `prepareExport` helper, not a direct `makePath` invocation.
+## 2. sharePaths → prepareExport
 
-The same `sharePaths` generator reads a callback-like value from environment slot `_env_r7_slot39` and invokes it with three arguments at HBC 1059495–1059500. This is the completion callback supplied by the UI. Its body compares the submitted title with the current recording title, optionally calls `addCachedNamesValue` with the title and location coordinates, and calls `updateRecordingName` for the recording path (1448380–1448416). It is a post-share name/cache callback, not the filename builder. The filename builder is called separately inside the per-recording worker in `prepareExport`.
+The helper functions are declared in the same reconstructed parent scope:
 
-### 3. prepareExport is the export-job coordinator, not the visible makePath caller
+| Function | HBC function ID | Pseudo-source line | HBC function-table parameter count |
+|---|---:|---:|---:|
+| `makePath` | #18345 | 1059249 | 7 including `this` |
+| `sharePaths` | #18346 | 1059411 | 8 including `this` |
+| `prepareExport` | #18347 | 1059597 | 7 including `this` |
 
-The expanded `prepareExport` excerpt spans HBC 1059597–1060574. It:
+The parent assigns `makePath` to closure slot 35 at pseudo-source line 1059410, `sharePaths` to slot 36 at 1059596, and `prepareExport` to slot 37 at 1060574.
 
-- resolves the selected naming preset by matching its `id` against the supplied selection (1059716–1059726);
-- obtains the preset's `sequence` (1059726–1059727);
-- classifies whether the sequence is entirely free of the three date tokens (1059728–1059740);
-- calls the unique-device-ID provider (1059741–1059744);
-- activates keep-awake for `export` (1059745–1059750);
-- maps recordings into jobs and sends work through `queueExportTask` (1059757 onward; queue call at 1059919–1059921).
+Inside `sharePaths`, the generator invokes the helper in closure slot 37 at 1059544. That is `prepareExport`, called with its six formal arguments (paths, extension, naming-preset ID, aggregation, device-ID provider, and state). The completion callback is retained separately and invoked after the export path completes at 1059495–1059500.
 
-No literal `makePath`, Date constructor, `getTime`, `toISOString`, or UTC formatter appears in this expanded `prepareExport` excerpt. The worker's filename construction therefore remains outside the currently identified call sites.
+## 3. Completion callback is not the filename builder
 
-### 4. exportRecordingToServer is not the ZIP naming path in this trace
+The final callback supplied by the UI is a post-share recording-name/cache updater:
+- it compares the submitted title with the current recording title;
+- when appropriate, it calls `addCachedNamesValue` with the title and location coordinates;
+- it calls `updateRecordingName` for the recording path (1448380–1448416).
 
-The expanded `exportRecordingToServer` function (HBC 1060575 onward) contains no `makePath`, date-token, or Date operation in the extracted function window. It is a separate helper and should not be mistaken for the ZIP export worker solely because of its name.
+It does **not** wrap or call `makePath`. The filename builder is invoked independently inside the per-recording worker in `prepareExport`, through the captured helper in closure slot 35 (pseudo-source line 1060465).
 
-## What is proven vs. unresolved
+## 4. Resolved filename producer
 
-**Proven by the current pseudo-source:**
-- the export UI selects the literal sequence `RECORDING_NAME-DATETIME_UTC_FORMATTED` for this ZIP path;
-- the UI calls `sharePaths` with eight explicit arguments;
-- `sharePaths` delegates to `prepareExport`;
-- `prepareExport` resolves the selected preset sequence and queues per-recording export work;
-- `sharePaths` invokes a callback-like value obtained from its environment.
+The worker calls `makePath` with these six formal arguments:
+1. `record.path`;
+2. `record.title`;
+3. `record.date`;
+4. the selected preset's actual `sequence` array;
+5. the unique device ID;
+6. aggregation configuration.
 
-**Now resolved by the follow-up producer trace:**
-- the final callback is the post-share recording-name/cache updater, not `makePath`;
-- the worker calls the captured `makePath` helper separately;
-- `makePath` argument 0 is `record.path`, which the recording writer defines as `curFileDir`;
-- `curFileDir` is the UTC folder component `YYYY-MM-DD_HH-MM-SS` (second precision).
+The leading `0` visible in the reconstructed call is the `this` value, not an extra formal argument. Function #18345 has 7 HBC parameters including `this`, matching six JavaScript arguments.
 
-**Still requires runtime validation:** exact output bytes for real recordings, empty-title and collision cases, and ZIP archive internals..
+The recording writer sets `record.path = curFileDir`; `curFileDir` is the UTC directory component `YYYY-MM-DD_HH-MM-SS`. Thus the `DATETIME_UTC_FORMATTED` token reuses that component unchanged. Full proof and the filename reconstruction are in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md).
 
-## Next trace
+## 5. Remaining validation
 
-Recover the enclosing component/function that creates `onSubmit` at HBC 1448316 and initializes the closure slot passed as the eighth `sharePaths` argument. Then follow that callback's body to determine whether and how it calls `makePath`. Do not implement the UTC token until argument 0 is traced to its producer and validated with a fixture.
-
-
-## Follow-up closure
-
-The producer chain is completed in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md). That report also clarifies HBC function parameter counts (including `this`) and resolves the apparent call-arity discrepancy.
-
-
-## UTC producer resolution
-
-The worker's captured helper call is resolved in [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md): `makePath` receives `record.path` as argument 0. The recording writer defines this as `curFileDir`, the UTC directory component `YYYY-MM-DD_HH-MM-SS`. This closes the previously open UTC-token producer question for the traced route.
+The static caller, callback role, and UTC-token producer chain are closed. Remaining work:
+- compare generated ZIP filenames byte-for-byte on the original app;
+- validate empty-title and non-ASCII/punctuation cases;
+- test output collisions and cleanup of temporary ZIP files;
+- verify the UI's progress-event subscription, if any;
+- complete the ZIP archive-entry and metadata audit.
