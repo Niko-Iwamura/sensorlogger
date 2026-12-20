@@ -12216,6 +12216,1959 @@ Occurrences: 0
 
 No matching Original name marker found.
 
+### Function: normalizeFilePath
+Occurrences: 1
+
+#### Occurrence 1: line 1075693
+
+~~~text
+ 1075685:         r5 = r3[r0];
+ 1075686:         r1 = undefined;
+ 1075687:         r3 = a1;
+ 1075688:         r3 = r3.bind(r1)(r5);
+ 1075689:         var _closure0_slot0 = r3;
+ 1075690:         r2 = null;
+ 1075691:         var _closure0_slot1 = r2;
+ 1075692:         var _closure0_slot2 = r2;
+ 1075693:         r3 = function(a0) { // Original name: normalizeFilePath
+ 1075694:             _fun18477: for(var _fun18477_ip = 0; ; ) switch(_fun18477_ip) {
+ 1075695: case 0:
+ 1075696:                 r3 = a0;
+ 1075697:                 r2 = r3.startsWith;
+ 1075698:                 r1 = 'file://';
+ 1075699:                 r2 = r2.bind(r3)(r1);
+ 1075700:                 r1 = r3;
+ 1075701:                 if(!r2) { _fun18477_ip = 36; continue _fun18477 }
+ 1075702: case 23:
+ 1075703:                 r2 = r3.slice;
+ 1075704:                 r0 = 7;
+ 1075705:                 r1 = r2.bind(r3)(r0);
+ 1075706: case 36:
+ 1075707:                 return r1;
+ 1075708:             }
+ 1075709:         };
+ 1075710:         var _closure0_slot3 = r3;
+ 1075711:         r3 = {'STANDARD': 'STANDARD', 'AES_128': 'AES-128', 'AES_256': 'AES-256'};
+ 1075712:         var _closure0_slot4 = r3;
+ 1075713:         r0 = -1;
+ 1075714:         var _closure0_slot5 = r0;
+ 1075715:         r0 = 0;
+ 1075716:         var _closure0_slot6 = r0;
+ 1075717:         r0 = 1;
+ 1075718:         var _closure0_slot7 = r0;
+ 1075719:         r0 = 9;
+ 1075720:         var _closure0_slot8 = r0;
+ 1075721:         r3 = function(a0, a1) { // Original name: unzip, environment: r4
+ 1075722:             _fun18478: for(var _fun18478_ip = 0; ; ) switch(_fun18478_ip) {
+ 1075723: case 0:
+ 1075724:                 r6 = arguments[2];
+ 1075725:                 r1 = undefined;
+ 1075726:                 if(!(r6 === r1)) { _fun18478_ip = 13; continue _fun18478 }
+ 1075727: case 9:
+ 1075728:                 r6 = 'UTF-8';
+ 1075729: case 13:
+ 1075730:                 r3 = _closure0_slot1;
+ 1075731:                 if(r3) { _fun18478_ip = 134; continue _fun18478 }
+ 1075732: case 23:
+ 1075733:                 r3 = _closure0_slot0;
+ 1075734:                 r7 = r3.TurboModuleRegistry;
+ 1075735:                 r5 = r7.get;
+ 1075736:                 r4 = 'RNZipArchive';
+ 1075737:                 r4 = r5.bind(r7)(r4);
+ 1075738:                 _closure0_slot1 = r4;
+ 1075739:                 if(r4) { _fun18478_ip = 73; continue _fun18478 }
+ 1075740: case 54:
+ 1075741:                 r5 = r3.NativeModules;
+ 1075742:                 r5 = r5.RNZipArchive;
+ 1075743:                 _closure0_slot1 = r5;
+ 1075744:                 r4 = r5;
+ 1075745: case 73:
+ 1075746:                 if(r4) { _fun18478_ip = 105; continue _fun18478 }
+ 1075747: case 76:
+ 1075748:                 r4 = global;
+ 1075749:                 r7 = r4.Error;
+ 1075750:                 r5 = Object.create(r7.prototype);
+ 1075751:                 r12 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075752:                 r13 = r5;
+ 1075753:                 r4 = new r14[r7](r13, r12);
+ 1075754:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075755:                 throw r4;
+ 1075756: case 105:
+ 1075757:                 r5 = r3.NativeEventEmitter;
+ 1075758:                 r12 = _closure0_slot1;
+ 1075759:                 r4 = Object.create(r5.prototype);
+ 1075760:                 r13 = r4;
+ 1075761:                 r3 = new r14[r5](r13, r12);
+ 1075762:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1075763:                 _closure0_slot2 = r3;
+ 1075764: case 134:
+ 1075765:                 r5 = _closure0_slot1;
+ 1075766:                 r4 = r5.unzip;
+ 1075767:                 r2 = _closure0_slot3;
+ 1075768:                 if(!(typeof r2 !== 'object')) { _fun18478_ip = 164; continue _fun18478 }
+ 1075769: case 156:
+ 1075770:                 r12 = 'Trying to call a non-function';
+ 1075771:                 r3 = throwTypeError(r13);
+ 1075772: case 164:
+ 1075773:                 r9 = a0;
+ 1075774:                 r3 = r9.startsWith;
+ 1075775:                 r7 = 'file://';
+ 1075776:                 r8 = r3.bind(r9)(r7);
+ 1075777:                 r3 = r9;
+ 1075778:                 if(!r8) { _fun18478_ip = 200; continue _fun18478 }
+ 1075779: case 187:
+ 1075780:                 r8 = r9.slice;
+ 1075781:                 r0 = 7;
+ 1075782:                 r3 = r8.bind(r9)(r0);
+ 1075783: case 200:
+ 1075784:                 if(!(typeof r2 !== 'object')) { _fun18478_ip = 216; continue _fun18478 }
+ 1075785: case 208:
+ 1075786:                 r12 = 'Trying to call a non-function';
+ 1075787:                 r2 = throwTypeError(r13);
+ 1075788: case 216:
+ 1075789:                 r8 = a1;
+ 1075790:                 r2 = r8.startsWith;
+ 1075791:                 r7 = r2.bind(r8)(r7);
+ 1075792:                 r2 = r8;
+ 1075793:                 if(!r7) { _fun18478_ip = 248; continue _fun18478 }
+ 1075794: case 235:
+ 1075795:                 r7 = r8.slice;
+ 1075796:                 r0 = 7;
+ 1075797:                 r2 = r7.bind(r8)(r0);
+ 1075798: case 248:
+ 1075799:                 r2 = r4.bind(r5)(r3, r2, r6);
+ 1075800:                 return r2;
+ 1075801:             }
+ 1075802:         };
+ 1075803:         var _closure0_slot9 = r3;
+ 1075804:         r3 = function(a0) { // Original name: isPasswordProtected, environment: r4
+ 1075805:             _fun18479: for(var _fun18479_ip = 0; ; ) switch(_fun18479_ip) {
+ 1075806: case 0:
+ 1075807:                 r3 = _closure0_slot1;
+ 1075808:                 if(r3) { _fun18479_ip = 121; continue _fun18479 }
+ 1075809: case 10:
+ 1075810:                 r3 = _closure0_slot0;
+ 1075811:                 r6 = r3.TurboModuleRegistry;
+ 1075812:                 r5 = r6.get;
+ 1075813:                 r4 = 'RNZipArchive';
+ 1075814:                 r4 = r5.bind(r6)(r4);
+ 1075815:                 _closure0_slot1 = r4;
+ 1075816:                 if(r4) { _fun18479_ip = 60; continue _fun18479 }
+ 1075817: case 41:
+ 1075818:                 r5 = r3.NativeModules;
+ 1075819:                 r5 = r5.RNZipArchive;
+ 1075820:                 _closure0_slot1 = r5;
+ 1075821:                 r4 = r5;
+ 1075822: case 60:
+ 1075823:                 if(r4) { _fun18479_ip = 92; continue _fun18479 }
+ 1075824: case 63:
+ 1075825:                 r4 = global;
+ 1075826:                 r6 = r4.Error;
+ 1075827:                 r5 = Object.create(r6.prototype);
+ 1075828:                 r7 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075829:                 r8 = r5;
+ 1075830:                 r4 = new r9[r6](r8, r7);
+ 1075831:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075832:                 throw r4;
+ 1075833: case 92:
+ 1075834:                 r5 = r3.NativeEventEmitter;
+ 1075835:                 r7 = _closure0_slot1;
+ 1075836:                 r4 = Object.create(r5.prototype);
+ 1075837:                 r8 = r4;
+ 1075838:                 r3 = new r9[r5](r8, r7);
+ 1075839:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1075840:                 _closure0_slot2 = r3;
+ 1075841: case 121:
+ 1075842:                 r4 = _closure0_slot1;
+ 1075843:                 r3 = r4.isPasswordProtected;
+ 1075844:                 r2 = _closure0_slot3;
+ 1075845:                 if(!(typeof r2 !== 'object')) { _fun18479_ip = 151; continue _fun18479 }
+ 1075846: case 143:
+ 1075847:                 r7 = 'Trying to call a non-function';
+ 1075848:                 r2 = throwTypeError(r8);
+ 1075849: case 151:
+ 1075850:                 r6 = a0;
+ 1075851:                 r5 = r6.startsWith;
+ 1075852:                 r2 = 'file://';
+ 1075853:                 r5 = r5.bind(r6)(r2);
+ 1075854:                 r2 = r6;
+ 1075855:                 if(!r5) { _fun18479_ip = 187; continue _fun18479 }
+ 1075856: case 174:
+ 1075857:                 r5 = r6.slice;
+ 1075858:                 r0 = 7;
+ 1075859:                 r2 = r5.bind(r6)(r0);
+ 1075860: case 187:
+ 1075861:                 r4 = r3.bind(r4)(r2);
+ 1075862:                 r3 = r4.then;
+ 1075863:                 r1 = undefined;
+ 1075864:                 r2 = function(a0) {
+ 1075865:                     r1 = a0;
+ 1075866:                     r0 = !r1;
+ 1075867:                     r0 = !r0;
+ 1075868:                     return r0;
+ 1075869:                 };
+ 1075870:                 r2 = r3.bind(r4)(r2);
+ 1075871:                 return r2;
+ 1075872:             }
+ 1075873:         };
+ 1075874:         var _closure0_slot10 = r3;
+ 1075875:         r3 = function(a0, a1, a2) { // Original name: unzipWithPassword, environment: r4
+ 1075876:             _fun18480: for(var _fun18480_ip = 0; ; ) switch(_fun18480_ip) {
+ 1075877: case 0:
+ 1075878:                 r2 = _closure0_slot1;
+ 1075879:                 if(r2) { _fun18480_ip = 121; continue _fun18480 }
+ 1075880: case 10:
+ 1075881:                 r2 = _closure0_slot0;
+ 1075882:                 r5 = r2.TurboModuleRegistry;
+ 1075883:                 r4 = r5.get;
+ 1075884:                 r3 = 'RNZipArchive';
+ 1075885:                 r3 = r4.bind(r5)(r3);
+ 1075886:                 _closure0_slot1 = r3;
+ 1075887:                 if(r3) { _fun18480_ip = 60; continue _fun18480 }
+ 1075888: case 41:
+ 1075889:                 r4 = r2.NativeModules;
+ 1075890:                 r4 = r4.RNZipArchive;
+ 1075891:                 _closure0_slot1 = r4;
+ 1075892:                 r3 = r4;
+ 1075893: case 60:
+ 1075894:                 if(r3) { _fun18480_ip = 92; continue _fun18480 }
+ 1075895: case 63:
+ 1075896:                 r3 = global;
+ 1075897:                 r5 = r3.Error;
+ 1075898:                 r4 = Object.create(r5.prototype);
+ 1075899:                 r10 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075900:                 r11 = r4;
+ 1075901:                 r3 = new r12[r5](r11, r10);
+ 1075902:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1075903:                 throw r3;
+ 1075904: case 92:
+ 1075905:                 r4 = r2.NativeEventEmitter;
+ 1075906:                 r10 = _closure0_slot1;
+ 1075907:                 r3 = Object.create(r4.prototype);
+ 1075908:                 r11 = r3;
+ 1075909:                 r2 = new r12[r4](r11, r10);
+ 1075910:                 r2 = r2 instanceof Object ? r2 : r3;
+ 1075911:                 _closure0_slot2 = r2;
+ 1075912: case 121:
+ 1075913:                 r5 = _closure0_slot1;
+ 1075914:                 r4 = r5.unzipWithPassword;
+ 1075915:                 r1 = _closure0_slot3;
+ 1075916:                 if(!(typeof r1 !== 'object')) { _fun18480_ip = 151; continue _fun18480 }
+ 1075917: case 143:
+ 1075918:                 r10 = 'Trying to call a non-function';
+ 1075919:                 r2 = throwTypeError(r11);
+ 1075920: case 151:
+ 1075921:                 r7 = a0;
+ 1075922:                 r3 = r7.startsWith;
+ 1075923:                 r2 = 'file://';
+ 1075924:                 r6 = r3.bind(r7)(r2);
+ 1075925:                 r3 = r7;
+ 1075926:                 if(!r6) { _fun18480_ip = 187; continue _fun18480 }
+ 1075927: case 174:
+ 1075928:                 r6 = r7.slice;
+ 1075929:                 r0 = 7;
+ 1075930:                 r3 = r6.bind(r7)(r0);
+ 1075931: case 187:
+ 1075932:                 if(!(typeof r1 !== 'object')) { _fun18480_ip = 203; continue _fun18480 }
+ 1075933: case 195:
+ 1075934:                 r10 = 'Trying to call a non-function';
+ 1075935:                 r1 = throwTypeError(r11);
+ 1075936: case 203:
+ 1075937:                 r6 = a1;
+ 1075938:                 r1 = r6.startsWith;
+ 1075939:                 r1 = r1.bind(r6)(r2);
+ 1075940:                 r2 = r6;
+ 1075941:                 if(!r1) { _fun18480_ip = 235; continue _fun18480 }
+ 1075942: case 222:
+ 1075943:                 r1 = r6.slice;
+ 1075944:                 r0 = 7;
+ 1075945:                 r2 = r1.bind(r6)(r0);
+ 1075946: case 235:
+ 1075947:                 r1 = a2;
+ 1075948:                 r1 = r4.bind(r5)(r3, r2, r1);
+ 1075949:                 return r1;
+ 1075950:             }
+ 1075951:         };
+ 1075952:         var _closure0_slot11 = r3;
+ 1075953:         r3 = function(a0, a1, a2) { // Original name: zipWithPassword, environment: r4
+~~~
+
+### Function: zip
+Occurrences: 3
+
+#### Occurrence 1: line 562965
+
+~~~text
+  562957:         r2 = a6;
+  562958:         r4 = r2[r0];
+  562959:         r0 = undefined;
+  562960:         r4 = r3.bind(r0)(r4);
+  562961:         var _closure0_slot0 = r4;
+  562962:         r2 = r2[r1];
+  562963:         r2 = r3.bind(r0)(r2);
+  562964:         var _closure0_slot1 = r2;
+  562965:         r2 = function(a0, a1) { // Original name: zipObject, environment: r1
+  562966:             _fun13645: for(var _fun13645_ip = 0; ; ) switch(_fun13645_ip) {
+  562967: case 0:
+  562968:                 r4 = a0;
+  562969:                 r3 = _closure0_slot1;
+  562970:                 if(r4) { _fun13645_ip = 17; continue _fun13645 }
+  562971: case 13:
+  562972:                 r4 = new Array(0);
+  562973: case 17:
+  562974:                 r2 = a1;
+  562975:                 if(r2) { _fun13645_ip = 27; continue _fun13645 }
+  562976: case 23:
+  562977:                 r2 = new Array(0);
+  562978: case 27:
+  562979:                 r1 = _closure0_slot0;
+  562980:                 r0 = undefined;
+  562981:                 r1 = r3.bind(r0)(r4, r2, r1);
+  562982:                 return r1;
+  562983:             }
+  562984:         };
+  562985:         r1 = a4;
+  562986:         r1['exports'] = r2;
+  562987:         return r0;
+  562988:     };
+  562989:     r3 = r8.bind(r2)(r3, r7, r6);
+  562990:     r8 = r0.__d;
+  562991:     r7 = 1536;
+  562992:     r6 = new Array(0);
+  562993:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  562994:         r0 = undefined;
+  562995:         r2 = function(a0, a1, a2) { // Original name: baseZipObject
+  562996:             _fun13646: for(var _fun13646_ip = 0; ; ) switch(_fun13646_ip) {
+  562997: case 0:
+  562998:                 r10 = a0;
+  562999:                 r9 = a1;
+  563000:                 r8 = a2;
+  563001:                 r7 = r10.length;
+  563002:                 r6 = r9.length;
+  563003:                 r5 = {};
+  563004:                 r0 = 0;
+  563005:                 r4 = r0 < r7;
+  563006:                 r3 = undefined;
+  563007:                 r2 = 1;
+  563008:                 if(!r4) { _fun13646_ip = 70; continue _fun13646 }
+  563009: case 35:
+  563010:                 r4 = r0 < r6;
+  563011:                 r1 = r0;
+  563012:                 r12 = undefined;
+  563013:                 if(!r4) { _fun13646_ip = 51; continue _fun13646 }
+  563014: case 47:
+  563015:                 r12 = r9[r1];
+  563016: case 51:
+  563017:                 r11 = r10[r1];
+  563018:                 r11 = r8.bind(r3)(r5, r11, r12);
+  563019:                 r0 = r1 + r2;
+  563020:                 if(r0 < r7) { _fun13646_ip = 35; continue _fun13646 }
+  563021: case 70:
+  563022:                 return r5;
+  563023:             }
+  563024:         };
+  563025:         r1 = a4;
+  563026:         r1['exports'] = r2;
+  563027:         return r0;
+  563028:     };
+  563029:     r3 = r8.bind(r2)(r3, r7, r6);
+  563030:     r8 = r0.__d;
+  563031:     r7 = 1537;
+  563032:     r6 = [1476, 1485, 1475];
+  563033:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  563034:         r4 = a1;
+  563035:         r2 = a5;
+  563036:         r3 = a6;
+  563037:         r5 = global;
+  563038:         r8 = r5.Object;
+  563039:         r7 = r8.defineProperty;
+  563040:         r6 = '__esModule';
+  563041:         r5 = {'value': true};
+  563042:         r5 = r7.bind(r8)(r2, r6, r5);
+  563043:         r0 = undefined;
+  563044:         r2['numberToHumanSize'] = r0;
+  563045:         r5 = r3[r0];
+  563046:         r5 = r4.bind(r0)(r5);
+  563047:         var _closure0_slot0 = r5;
+  563048:         r5 = r3[r1];
+  563049:         r5 = r4.bind(r0)(r5);
+  563050:         var _closure0_slot1 = r5;
+  563051:         r3 = r3[r2];
+  563052:         r3 = r4.bind(r0)(r3);
+  563053:         var _closure0_slot2 = r3;
+  563054:         r3 = ['byte', 'kb', 'mb', 'gb', 'tb', 'pb', 'eb'];
+  563055:         var _closure0_slot3 = r3;
+  563056:         r1 = function(a0, a1, a2) { // Original name: numberToHumanSize, environment: r1
+  563057:             _fun13647: for(var _fun13647_ip = 0; ; ) switch(_fun13647_ip) {
+  563058: case 0:
+  563059:                 r3 = a2;
+  563060:                 r4 = _closure0_slot2;
+  563061:                 r5 = r4.expandRoundMode;
+  563062:                 r4 = r3.roundMode;
+  563063:                 r2 = undefined;
+  563064:                 r9 = r5.bind(r2)(r4);
+  563065:                 r7 = _closure0_slot0;
+  563066:                 r8 = r7.BigNumber;
+  563067:                 r5 = Object.create(r8.prototype);
+  563068:                 r16 = a1;
+  563069:                 r17 = r5;
+  563070:                 r4 = new r18[r8](r17, r16);
+  563071:                 r5 = r4 instanceof Object ? r4 : r5;
+  563072:                 r4 = r5.abs;
+  563073:                 r12 = r4.bind(r5)();
+  563074:                 r4 = r12.lt;
+  563075:                 r1 = 1024;
+  563076:                 r14 = r4.bind(r12)(r1);
+  563077:                 r13 = _closure0_slot3;
+  563078:                 r4 = r13.length;
+  563079:                 r0 = 1;
+  563080:                 r0 = r4 - r0;
+  563081:                 r10 = r7.BigNumber;
+  563082:                 r4 = global;
+  563083:                 r11 = r4.Math;
+  563084:                 r8 = r11.log;
+  563085:                 r5 = r12.toNumber;
+  563086:                 r5 = r5.bind(r12)();
+  563087:                 r16 = r8.bind(r11)(r5);
+  563088:                 r8 = Object.create(r10.prototype);
+  563089:                 r17 = r8;
+  563090:                 r5 = new r18[r10](r17, r16);
+  563091:                 r10 = r5 instanceof Object ? r5 : r8;
+  563092:                 r8 = r10.div;
+  563093:                 r11 = r4.Math;
+  563094:                 r5 = r11.log;
+  563095:                 r5 = r5.bind(r11)(r1);
+  563096:                 r10 = r8.bind(r10)(r5);
+  563097:                 r8 = r10.integerValue;
+  563098:                 r5 = r7.BigNumber;
+  563099:                 r5 = r5.ROUND_DOWN;
+  563100:                 r8 = r8.bind(r10)(r5);
+  563101:                 r5 = r8.toNumber;
+  563102:                 r10 = r5.bind(r8)();
+  563103:                 r8 = r4.Math;
+  563104:                 r5 = r8.min;
+  563105:                 r5 = r5.bind(r8)(r0, r10);
+  563106:                 if(r14) { _fun13647_ip = 333; continue _fun13647 }
+  563107: case 229:
+  563108:                 r8 = r7.BigNumber;
+  563109:                 r6 = _closure0_slot1;
+  563110:                 r10 = r6.roundNumber;
+  563111:                 r7 = r12.div;
+  563112:                 r11 = r4.Math;
+  563113:                 r6 = r11.pow;
+  563114:                 r6 = r6.bind(r11)(r1, r5);
+  563115:                 r7 = r7.bind(r12)(r6);
+  563116:                 r6 = {'significant': null, 'precision': null, 'roundMode': null};
+  563117:                 r11 = r3.significant;
+  563118:                 r6[0] = r11;
+  563119:                 r11 = r3.precision;
+  563120:                 r6[1] = r11;
+  563121:                 r11 = r3.roundMode;
+  563122:                 r6[2] = r11;
+  563123:                 r16 = r10.bind(r2)(r7, r6);
+  563124:                 r7 = Object.create(r8.prototype);
+  563125:                 r17 = r7;
+  563126:                 r6 = new r18[r8](r17, r16);
+  563127:                 r8 = r6 instanceof Object ? r6 : r7;
+  563128:                 _fun13647_ip = 343; continue _fun13647;
+  563129: case 333:
+  563130:                 r6 = r12.integerValue;
+  563131:                 r8 = r6.bind(r12)();
+  563132: case 343:
+  563133:                 r10 = a0;
+  563134:                 r11 = r10.translate;
+  563135:                 r7 = 'number.human.storage_units.format';
+  563136:                 r6 = {'defaultValue': '%n %u'};
+  563137:                 r7 = r11.bind(r10)(r7, r6);
+  563138:                 r6 = r10.translate;
+  563139:                 r11 = 'byte';
+  563140:                 if(r14) { _fun13647_ip = 389; continue _fun13647 }
+  563141: case 385:
+  563142:                 r11 = r13[r5];
+  563143: case 389:
+  563144:                 r4 = r4.HermesInternal;
+  563145:                 r5 = r4.concat;
+  563146:                 r4 = 'number.human.storage_units.units.';
+  563147:                 r5 = r5.bind(r4)(r11);
+  563148:                 r4 = {'count': null};
+  563149:                 r11 = r12.integerValue;
+  563150:                 r12 = r11.bind(r12)();
+  563151:                 r11 = r12.toNumber;
+  563152:                 r11 = r11.bind(r12)();
+  563153:                 r4[0] = r11;
+  563154:                 r6 = r6.bind(r10)(r5, r4);
+  563155:                 r5 = r8.toFixed;
+  563156:                 r4 = r3.precision;
+  563157:                 r9 = r5.bind(r8)(r4, r9);
+  563158:                 r3 = r3.stripInsignificantZeros;
+  563159:                 r5 = r9;
+  563160:                 if(!r3) { _fun13647_ip = 533; continue _fun13647 }
+  563161: case 475:
+  563162:                 r8 = r9.replace;
+  563163:                 r4 = '$1';
+  563164:                 r3 = /(\..*?)0+$/;
+  563165:                 r9 = r8.bind(r9)(r3, r4);
+  563166:                 r8 = r9.replace;
+  563167:                 r4 = '';
+  563168:                 r3 = /\.$/;
+  563169:                 r5 = r8.bind(r9)(r3, r4);
+  563170: case 533:
+  563171:                 r4 = r7.replace;
+  563172:                 r3 = '%n';
+  563173:                 r5 = r4.bind(r7)(r3, r5);
+  563174:                 r4 = r5.replace;
+  563175:                 r3 = '%u';
+  563176:                 r3 = r4.bind(r5)(r3, r6);
+  563177:                 return r3;
+  563178:             }
+  563179:         };
+  563180:         r2['numberToHumanSize'] = r1;
+  563181:         return r0;
+  563182:     };
+  563183:     r3 = r8.bind(r2)(r3, r7, r6);
+  563184:     r8 = r0.__d;
+  563185:     r7 = 1538;
+  563186:     r6 = new Array(0);
+  563187:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  563188:         r2 = a5;
+  563189:         r1 = global;
+  563190:         r5 = r1.Object;
+  563191:         r4 = r5.defineProperty;
+  563192:         r3 = '__esModule';
+  563193:         r1 = {'value': true};
+  563194:         r1 = r4.bind(r5)(r2, r3, r1);
+  563195:         r0 = undefined;
+  563196:         r2['parseDate'] = r0;
+  563197:         r1 = function(a0) { // Original name: parseDate
+  563198:             _fun13648: for(var _fun13648_ip = 0; ; ) switch(_fun13648_ip) {
+  563199: case 0:
+  563200:                 r5 = a0;
+  563201:                 r6 = global;
+  563202:                 r7 = r6.Date;
+  563203:                 r2 = r5 instanceof r7;
+  563204:                 if(r2) { _fun13648_ip = 744; continue _fun13648 }
+  563205: case 21:
+  563206:                 if(!(typeof r5 !== 'bigint')) { _fun13648_ip = 710; continue _fun13648 }
+  563207: case 29:
+  563208:                 r7 = r6.String;
+  563209:                 r8 = Object.create(r7.prototype);
+  563210:                 r25 = r8;
+  563211:                 r24 = r5;
+  563212:                 r7 = new r26[r7](r25, r24);
+  563213:                 r9 = r7 instanceof Object ? r7 : r8;
+  563214:                 r8 = r9.match;
+  563215:                 r7 = /(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}):(\d{2})(?:[.,](\d{1,3}))?)?(Z|\+00:?00)?/;
+  563216:                 r7 = r8.bind(r9)(r7);
+  563217:                 if(r7) { _fun13648_ip = 327; continue _fun13648 }
+  563218: case 83:
+  563219:                 r9 = r5.match;
+  563220:                 r8 = /([A-Z][a-z]{2}) ([A-Z][a-z]{2}) (\d+) (\d+:\d+:\d+) ([+-]\d+) (\d+)/;
+  563221:                 r8 = r9.bind(r5)(r8);
+  563222:                 if(!r8) { _fun13648_ip = 276; continue _fun13648 }
+  563223: case 113:
+  563224:                 r8 = r6.Date;
+  563225:                 r9 = Object.create(r8.prototype);
+~~~
+
+#### Occurrence 2: line 1075953
+
+~~~text
+ 1075945:                 r2 = r1.bind(r6)(r0);
+ 1075946: case 235:
+ 1075947:                 r1 = a2;
+ 1075948:                 r1 = r4.bind(r5)(r3, r2, r1);
+ 1075949:                 return r1;
+ 1075950:             }
+ 1075951:         };
+ 1075952:         var _closure0_slot11 = r3;
+ 1075953:         r3 = function(a0, a1, a2) { // Original name: zipWithPassword, environment: r4
+ 1075954:             _fun18481: for(var _fun18481_ip = 0; ; ) switch(_fun18481_ip) {
+ 1075955: case 0:
+ 1075956:                 r9 = arguments[3];
+ 1075957:                 r1 = undefined;
+ 1075958:                 if(!(r9 === r1)) { _fun18481_ip = 13; continue _fun18481 }
+ 1075959: case 9:
+ 1075960:                 r9 = '';
+ 1075961: case 13:
+ 1075962:                 r8 = arguments[4];
+ 1075963:                 if(!(r8 === r1)) { _fun18481_ip = 27; continue _fun18481 }
+ 1075964: case 23:
+ 1075965:                 r8 = _closure0_slot5;
+ 1075966: case 27:
+ 1075967:                 r2 = _closure0_slot1;
+ 1075968:                 if(r2) { _fun18481_ip = 145; continue _fun18481 }
+ 1075969: case 34:
+ 1075970:                 r2 = _closure0_slot0;
+ 1075971:                 r6 = r2.TurboModuleRegistry;
+ 1075972:                 r5 = r6.get;
+ 1075973:                 r4 = 'RNZipArchive';
+ 1075974:                 r4 = r5.bind(r6)(r4);
+ 1075975:                 _closure0_slot1 = r4;
+ 1075976:                 if(r4) { _fun18481_ip = 84; continue _fun18481 }
+ 1075977: case 65:
+ 1075978:                 r5 = r2.NativeModules;
+ 1075979:                 r5 = r5.RNZipArchive;
+ 1075980:                 _closure0_slot1 = r5;
+ 1075981:                 r4 = r5;
+ 1075982: case 84:
+ 1075983:                 if(r4) { _fun18481_ip = 116; continue _fun18481 }
+ 1075984: case 87:
+ 1075985:                 r4 = global;
+ 1075986:                 r6 = r4.Error;
+ 1075987:                 r5 = Object.create(r6.prototype);
+ 1075988:                 r18 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075989:                 r19 = r5;
+ 1075990:                 r4 = new r20[r6](r19, r18);
+ 1075991:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075992:                 throw r4;
+ 1075993: case 116:
+ 1075994:                 r5 = r2.NativeEventEmitter;
+ 1075995:                 r18 = _closure0_slot1;
+ 1075996:                 r4 = Object.create(r5.prototype);
+ 1075997:                 r19 = r4;
+ 1075998:                 r2 = new r20[r5](r19, r18);
+ 1075999:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076000:                 _closure0_slot2 = r2;
+ 1076001: case 145:
+ 1076002:                 r10 = a0;
+ 1076003:                 r11 = a1;
+ 1076004:                 r7 = a2;
+ 1076005:                 r6 = _closure0_slot1;
+ 1076006:                 r2 = global;
+ 1076007:                 r4 = r2.Array;
+ 1076008:                 r2 = r4.isArray;
+ 1076009:                 r2 = r2.bind(r4)(r10);
+ 1076010:                 if(r2) { _fun18481_ip = 310; continue _fun18481 }
+ 1076011: case 182:
+ 1076012:                 r5 = r6.zipFolderWithPassword;
+ 1076013:                 r2 = _closure0_slot3;
+ 1076014:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 208; continue _fun18481 }
+ 1076015: case 200:
+ 1076016:                 r18 = 'Trying to call a non-function';
+ 1076017:                 r4 = throwTypeError(r19);
+ 1076018: case 208:
+ 1076019:                 r4 = r10.startsWith;
+ 1076020:                 r12 = 'file://';
+ 1076021:                 r13 = r4.bind(r10)(r12);
+ 1076022:                 r4 = r10;
+ 1076023:                 if(!r13) { _fun18481_ip = 241; continue _fun18481 }
+ 1076024: case 228:
+ 1076025:                 r13 = r10.slice;
+ 1076026:                 r0 = 7;
+ 1076027:                 r4 = r13.bind(r10)(r0);
+ 1076028: case 241:
+ 1076029:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 257; continue _fun18481 }
+ 1076030: case 249:
+ 1076031:                 r18 = 'Trying to call a non-function';
+ 1076032:                 r2 = throwTypeError(r19);
+ 1076033: case 257:
+ 1076034:                 r2 = r11.startsWith;
+ 1076035:                 r12 = r2.bind(r11)(r12);
+ 1076036:                 r2 = r11;
+ 1076037:                 if(!r12) { _fun18481_ip = 286; continue _fun18481 }
+ 1076038: case 273:
+ 1076039:                 r12 = r11.slice;
+ 1076040:                 r0 = 7;
+ 1076041:                 r2 = r12.bind(r11)(r0);
+ 1076042: case 286:
+ 1076043:                 r19 = r6;
+ 1076044:                 r18 = r4;
+ 1076045:                 r17 = r2;
+ 1076046:                 r16 = r7;
+ 1076047:                 r15 = r9;
+ 1076048:                 r14 = r8;
+ 1076049:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076050:                 _fun18481_ip = 401; continue _fun18481;
+ 1076051: case 310:
+ 1076052:                 r5 = r6.zipFilesWithPassword;
+ 1076053:                 r4 = r10.map;
+ 1076054:                 r3 = _closure0_slot3;
+ 1076055:                 r4 = r4.bind(r10)(r3);
+ 1076056:                 if(!(typeof r3 !== 'object')) { _fun18481_ip = 346; continue _fun18481 }
+ 1076057: case 338:
+ 1076058:                 r18 = 'Trying to call a non-function';
+ 1076059:                 r3 = throwTypeError(r19);
+ 1076060: case 346:
+ 1076061:                 r10 = r11.startsWith;
+ 1076062:                 r3 = 'file://';
+ 1076063:                 r10 = r10.bind(r11)(r3);
+ 1076064:                 r3 = r11;
+ 1076065:                 if(!r10) { _fun18481_ip = 379; continue _fun18481 }
+ 1076066: case 366:
+ 1076067:                 r10 = r11.slice;
+ 1076068:                 r0 = 7;
+ 1076069:                 r3 = r10.bind(r11)(r0);
+ 1076070: case 379:
+ 1076071:                 r19 = r6;
+ 1076072:                 r18 = r4;
+ 1076073:                 r17 = r3;
+ 1076074:                 r16 = r7;
+ 1076075:                 r15 = r9;
+ 1076076:                 r14 = r8;
+ 1076077:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076078: case 401:
+ 1076079:                 return r2;
+ 1076080:             }
+ 1076081:         };
+ 1076082:         var _closure0_slot12 = r3;
+ 1076083:         r3 = function(a0, a1) { // Original name: zip, environment: r4
+ 1076084:             _fun18482: for(var _fun18482_ip = 0; ; ) switch(_fun18482_ip) {
+ 1076085: case 0:
+ 1076086:                 r7 = arguments[2];
+ 1076087:                 r1 = undefined;
+ 1076088:                 if(!(r7 === r1)) { _fun18482_ip = 16; continue _fun18482 }
+ 1076089: case 12:
+ 1076090:                 r7 = _closure0_slot5;
+ 1076091: case 16:
+ 1076092:                 r2 = _closure0_slot1;
+ 1076093:                 if(r2) { _fun18482_ip = 134; continue _fun18482 }
+ 1076094: case 23:
+ 1076095:                 r2 = _closure0_slot0;
+ 1076096:                 r6 = r2.TurboModuleRegistry;
+ 1076097:                 r5 = r6.get;
+ 1076098:                 r4 = 'RNZipArchive';
+ 1076099:                 r4 = r5.bind(r6)(r4);
+ 1076100:                 _closure0_slot1 = r4;
+ 1076101:                 if(r4) { _fun18482_ip = 73; continue _fun18482 }
+ 1076102: case 54:
+ 1076103:                 r5 = r2.NativeModules;
+ 1076104:                 r5 = r5.RNZipArchive;
+ 1076105:                 _closure0_slot1 = r5;
+ 1076106:                 r4 = r5;
+ 1076107: case 73:
+ 1076108:                 if(r4) { _fun18482_ip = 105; continue _fun18482 }
+ 1076109: case 76:
+ 1076110:                 r4 = global;
+ 1076111:                 r6 = r4.Error;
+ 1076112:                 r5 = Object.create(r6.prototype);
+ 1076113:                 r14 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076114:                 r15 = r5;
+ 1076115:                 r4 = new r16[r6](r15, r14);
+ 1076116:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1076117:                 throw r4;
+ 1076118: case 105:
+ 1076119:                 r5 = r2.NativeEventEmitter;
+ 1076120:                 r14 = _closure0_slot1;
+ 1076121:                 r4 = Object.create(r5.prototype);
+ 1076122:                 r15 = r4;
+ 1076123:                 r2 = new r16[r5](r15, r14);
+ 1076124:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076125:                 _closure0_slot2 = r2;
+ 1076126: case 134:
+ 1076127:                 r8 = a0;
+ 1076128:                 r9 = a1;
+ 1076129:                 r6 = _closure0_slot1;
+ 1076130:                 r2 = global;
+ 1076131:                 r4 = r2.Array;
+ 1076132:                 r2 = r4.isArray;
+ 1076133:                 r2 = r2.bind(r4)(r8);
+ 1076134:                 if(r2) { _fun18482_ip = 278; continue _fun18482 }
+ 1076135: case 165:
+ 1076136:                 r5 = r6.zipFolder;
+ 1076137:                 r2 = _closure0_slot3;
+ 1076138:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 191; continue _fun18482 }
+ 1076139: case 183:
+ 1076140:                 r14 = 'Trying to call a non-function';
+ 1076141:                 r4 = throwTypeError(r15);
+ 1076142: case 191:
+ 1076143:                 r4 = r8.startsWith;
+ 1076144:                 r10 = 'file://';
+ 1076145:                 r11 = r4.bind(r8)(r10);
+ 1076146:                 r4 = r8;
+ 1076147:                 if(!r11) { _fun18482_ip = 224; continue _fun18482 }
+ 1076148: case 211:
+ 1076149:                 r11 = r8.slice;
+ 1076150:                 r0 = 7;
+ 1076151:                 r4 = r11.bind(r8)(r0);
+ 1076152: case 224:
+ 1076153:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 240; continue _fun18482 }
+ 1076154: case 232:
+ 1076155:                 r14 = 'Trying to call a non-function';
+ 1076156:                 r2 = throwTypeError(r15);
+ 1076157: case 240:
+ 1076158:                 r2 = r9.startsWith;
+ 1076159:                 r10 = r2.bind(r9)(r10);
+ 1076160:                 r2 = r9;
+ 1076161:                 if(!r10) { _fun18482_ip = 269; continue _fun18482 }
+ 1076162: case 256:
+ 1076163:                 r10 = r9.slice;
+ 1076164:                 r0 = 7;
+ 1076165:                 r2 = r10.bind(r9)(r0);
+ 1076166: case 269:
+ 1076167:                 r2 = r5.bind(r6)(r4, r2, r7);
+ 1076168:                 _fun18482_ip = 354; continue _fun18482;
+ 1076169: case 278:
+ 1076170:                 r5 = r6.zipFiles;
+ 1076171:                 r4 = r8.map;
+ 1076172:                 r3 = _closure0_slot3;
+ 1076173:                 r4 = r4.bind(r8)(r3);
+ 1076174:                 if(!(typeof r3 !== 'object')) { _fun18482_ip = 314; continue _fun18482 }
+ 1076175: case 306:
+ 1076176:                 r14 = 'Trying to call a non-function';
+ 1076177:                 r3 = throwTypeError(r15);
+ 1076178: case 314:
+ 1076179:                 r8 = r9.startsWith;
+ 1076180:                 r3 = 'file://';
+ 1076181:                 r8 = r8.bind(r9)(r3);
+ 1076182:                 r3 = r9;
+ 1076183:                 if(!r8) { _fun18482_ip = 347; continue _fun18482 }
+ 1076184: case 334:
+ 1076185:                 r8 = r9.slice;
+ 1076186:                 r0 = 7;
+ 1076187:                 r3 = r8.bind(r9)(r0);
+ 1076188: case 347:
+ 1076189:                 r2 = r5.bind(r6)(r4, r3, r7);
+ 1076190: case 354:
+ 1076191:                 return r2;
+ 1076192:             }
+ 1076193:         };
+ 1076194:         var _closure0_slot13 = r3;
+ 1076195:         r3 = function(a0, a1) { // Original name: unzipAssets, environment: r4
+ 1076196:             _fun18483: for(var _fun18483_ip = 0; ; ) switch(_fun18483_ip) {
+ 1076197: case 0:
+ 1076198:                 r2 = _closure0_slot1;
+ 1076199:                 if(r2) { _fun18483_ip = 121; continue _fun18483 }
+ 1076200: case 10:
+ 1076201:                 r2 = _closure0_slot0;
+ 1076202:                 r5 = r2.TurboModuleRegistry;
+ 1076203:                 r4 = r5.get;
+ 1076204:                 r3 = 'RNZipArchive';
+ 1076205:                 r3 = r4.bind(r5)(r3);
+ 1076206:                 _closure0_slot1 = r3;
+ 1076207:                 if(r3) { _fun18483_ip = 60; continue _fun18483 }
+ 1076208: case 41:
+ 1076209:                 r4 = r2.NativeModules;
+ 1076210:                 r4 = r4.RNZipArchive;
+ 1076211:                 _closure0_slot1 = r4;
+ 1076212:                 r3 = r4;
+ 1076213: case 60:
+~~~
+
+#### Occurrence 3: line 1076083
+
+~~~text
+ 1076075:                 r15 = r9;
+ 1076076:                 r14 = r8;
+ 1076077:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076078: case 401:
+ 1076079:                 return r2;
+ 1076080:             }
+ 1076081:         };
+ 1076082:         var _closure0_slot12 = r3;
+ 1076083:         r3 = function(a0, a1) { // Original name: zip, environment: r4
+ 1076084:             _fun18482: for(var _fun18482_ip = 0; ; ) switch(_fun18482_ip) {
+ 1076085: case 0:
+ 1076086:                 r7 = arguments[2];
+ 1076087:                 r1 = undefined;
+ 1076088:                 if(!(r7 === r1)) { _fun18482_ip = 16; continue _fun18482 }
+ 1076089: case 12:
+ 1076090:                 r7 = _closure0_slot5;
+ 1076091: case 16:
+ 1076092:                 r2 = _closure0_slot1;
+ 1076093:                 if(r2) { _fun18482_ip = 134; continue _fun18482 }
+ 1076094: case 23:
+ 1076095:                 r2 = _closure0_slot0;
+ 1076096:                 r6 = r2.TurboModuleRegistry;
+ 1076097:                 r5 = r6.get;
+ 1076098:                 r4 = 'RNZipArchive';
+ 1076099:                 r4 = r5.bind(r6)(r4);
+ 1076100:                 _closure0_slot1 = r4;
+ 1076101:                 if(r4) { _fun18482_ip = 73; continue _fun18482 }
+ 1076102: case 54:
+ 1076103:                 r5 = r2.NativeModules;
+ 1076104:                 r5 = r5.RNZipArchive;
+ 1076105:                 _closure0_slot1 = r5;
+ 1076106:                 r4 = r5;
+ 1076107: case 73:
+ 1076108:                 if(r4) { _fun18482_ip = 105; continue _fun18482 }
+ 1076109: case 76:
+ 1076110:                 r4 = global;
+ 1076111:                 r6 = r4.Error;
+ 1076112:                 r5 = Object.create(r6.prototype);
+ 1076113:                 r14 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076114:                 r15 = r5;
+ 1076115:                 r4 = new r16[r6](r15, r14);
+ 1076116:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1076117:                 throw r4;
+ 1076118: case 105:
+ 1076119:                 r5 = r2.NativeEventEmitter;
+ 1076120:                 r14 = _closure0_slot1;
+ 1076121:                 r4 = Object.create(r5.prototype);
+ 1076122:                 r15 = r4;
+ 1076123:                 r2 = new r16[r5](r15, r14);
+ 1076124:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076125:                 _closure0_slot2 = r2;
+ 1076126: case 134:
+ 1076127:                 r8 = a0;
+ 1076128:                 r9 = a1;
+ 1076129:                 r6 = _closure0_slot1;
+ 1076130:                 r2 = global;
+ 1076131:                 r4 = r2.Array;
+ 1076132:                 r2 = r4.isArray;
+ 1076133:                 r2 = r2.bind(r4)(r8);
+ 1076134:                 if(r2) { _fun18482_ip = 278; continue _fun18482 }
+ 1076135: case 165:
+ 1076136:                 r5 = r6.zipFolder;
+ 1076137:                 r2 = _closure0_slot3;
+ 1076138:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 191; continue _fun18482 }
+ 1076139: case 183:
+ 1076140:                 r14 = 'Trying to call a non-function';
+ 1076141:                 r4 = throwTypeError(r15);
+ 1076142: case 191:
+ 1076143:                 r4 = r8.startsWith;
+ 1076144:                 r10 = 'file://';
+ 1076145:                 r11 = r4.bind(r8)(r10);
+ 1076146:                 r4 = r8;
+ 1076147:                 if(!r11) { _fun18482_ip = 224; continue _fun18482 }
+ 1076148: case 211:
+ 1076149:                 r11 = r8.slice;
+ 1076150:                 r0 = 7;
+ 1076151:                 r4 = r11.bind(r8)(r0);
+ 1076152: case 224:
+ 1076153:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 240; continue _fun18482 }
+ 1076154: case 232:
+ 1076155:                 r14 = 'Trying to call a non-function';
+ 1076156:                 r2 = throwTypeError(r15);
+ 1076157: case 240:
+ 1076158:                 r2 = r9.startsWith;
+ 1076159:                 r10 = r2.bind(r9)(r10);
+ 1076160:                 r2 = r9;
+ 1076161:                 if(!r10) { _fun18482_ip = 269; continue _fun18482 }
+ 1076162: case 256:
+ 1076163:                 r10 = r9.slice;
+ 1076164:                 r0 = 7;
+ 1076165:                 r2 = r10.bind(r9)(r0);
+ 1076166: case 269:
+ 1076167:                 r2 = r5.bind(r6)(r4, r2, r7);
+ 1076168:                 _fun18482_ip = 354; continue _fun18482;
+ 1076169: case 278:
+ 1076170:                 r5 = r6.zipFiles;
+ 1076171:                 r4 = r8.map;
+ 1076172:                 r3 = _closure0_slot3;
+ 1076173:                 r4 = r4.bind(r8)(r3);
+ 1076174:                 if(!(typeof r3 !== 'object')) { _fun18482_ip = 314; continue _fun18482 }
+ 1076175: case 306:
+ 1076176:                 r14 = 'Trying to call a non-function';
+ 1076177:                 r3 = throwTypeError(r15);
+ 1076178: case 314:
+ 1076179:                 r8 = r9.startsWith;
+ 1076180:                 r3 = 'file://';
+ 1076181:                 r8 = r8.bind(r9)(r3);
+ 1076182:                 r3 = r9;
+ 1076183:                 if(!r8) { _fun18482_ip = 347; continue _fun18482 }
+ 1076184: case 334:
+ 1076185:                 r8 = r9.slice;
+ 1076186:                 r0 = 7;
+ 1076187:                 r3 = r8.bind(r9)(r0);
+ 1076188: case 347:
+ 1076189:                 r2 = r5.bind(r6)(r4, r3, r7);
+ 1076190: case 354:
+ 1076191:                 return r2;
+ 1076192:             }
+ 1076193:         };
+ 1076194:         var _closure0_slot13 = r3;
+ 1076195:         r3 = function(a0, a1) { // Original name: unzipAssets, environment: r4
+ 1076196:             _fun18483: for(var _fun18483_ip = 0; ; ) switch(_fun18483_ip) {
+ 1076197: case 0:
+ 1076198:                 r2 = _closure0_slot1;
+ 1076199:                 if(r2) { _fun18483_ip = 121; continue _fun18483 }
+ 1076200: case 10:
+ 1076201:                 r2 = _closure0_slot0;
+ 1076202:                 r5 = r2.TurboModuleRegistry;
+ 1076203:                 r4 = r5.get;
+ 1076204:                 r3 = 'RNZipArchive';
+ 1076205:                 r3 = r4.bind(r5)(r3);
+ 1076206:                 _closure0_slot1 = r3;
+ 1076207:                 if(r3) { _fun18483_ip = 60; continue _fun18483 }
+ 1076208: case 41:
+ 1076209:                 r4 = r2.NativeModules;
+ 1076210:                 r4 = r4.RNZipArchive;
+ 1076211:                 _closure0_slot1 = r4;
+ 1076212:                 r3 = r4;
+ 1076213: case 60:
+ 1076214:                 if(r3) { _fun18483_ip = 92; continue _fun18483 }
+ 1076215: case 63:
+ 1076216:                 r3 = global;
+ 1076217:                 r5 = r3.Error;
+ 1076218:                 r4 = Object.create(r5.prototype);
+ 1076219:                 r9 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076220:                 r10 = r4;
+ 1076221:                 r3 = new r11[r5](r10, r9);
+ 1076222:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1076223:                 throw r3;
+ 1076224: case 92:
+ 1076225:                 r4 = r2.NativeEventEmitter;
+ 1076226:                 r9 = _closure0_slot1;
+ 1076227:                 r3 = Object.create(r4.prototype);
+ 1076228:                 r10 = r3;
+ 1076229:                 r2 = new r11[r4](r10, r9);
+ 1076230:                 r2 = r2 instanceof Object ? r2 : r3;
+ 1076231:                 _closure0_slot2 = r2;
+ 1076232: case 121:
+ 1076233:                 r4 = _closure0_slot1;
+ 1076234:                 r2 = r4.unzipAssets;
+ 1076235:                 if(r2) { _fun18483_ip = 163; continue _fun18483 }
+ 1076236: case 134:
+ 1076237:                 r2 = global;
+ 1076238:                 r5 = r2.Error;
+ 1076239:                 r3 = Object.create(r5.prototype);
+ 1076240:                 r9 = 'unzipAssets not supported on this platform';
+ 1076241:                 r10 = r3;
+ 1076242:                 r2 = new r11[r5](r10, r9);
+ 1076243:                 r2 = r2 instanceof Object ? r2 : r3;
+ 1076244:                 throw r2;
+ 1076245: case 163:
+ 1076246:                 r3 = r4.unzipAssets;
+ 1076247:                 r1 = _closure0_slot3;
+ 1076248:                 if(!(typeof r1 !== 'object')) { _fun18483_ip = 189; continue _fun18483 }
+ 1076249: case 181:
+ 1076250:                 r9 = 'Trying to call a non-function';
+ 1076251:                 r2 = throwTypeError(r10);
+ 1076252: case 189:
+ 1076253:                 r7 = a0;
+ 1076254:                 r2 = r7.startsWith;
+ 1076255:                 r5 = 'file://';
+ 1076256:                 r6 = r2.bind(r7)(r5);
+ 1076257:                 r2 = r7;
+ 1076258:                 if(!r6) { _fun18483_ip = 225; continue _fun18483 }
+ 1076259: case 212:
+ 1076260:                 r6 = r7.slice;
+ 1076261:                 r0 = 7;
+ 1076262:                 r2 = r6.bind(r7)(r0);
+ 1076263: case 225:
+ 1076264:                 if(!(typeof r1 !== 'object')) { _fun18483_ip = 241; continue _fun18483 }
+ 1076265: case 233:
+ 1076266:                 r9 = 'Trying to call a non-function';
+ 1076267:                 r1 = throwTypeError(r10);
+ 1076268: case 241:
+ 1076269:                 r6 = a1;
+ 1076270:                 r1 = r6.startsWith;
+ 1076271:                 r5 = r1.bind(r6)(r5);
+ 1076272:                 r1 = r6;
+ 1076273:                 if(!r5) { _fun18483_ip = 273; continue _fun18483 }
+ 1076274: case 260:
+ 1076275:                 r5 = r6.slice;
+ 1076276:                 r0 = 7;
+ 1076277:                 r1 = r5.bind(r6)(r0);
+ 1076278: case 273:
+ 1076279:                 r1 = r3.bind(r4)(r2, r1);
+ 1076280:                 return r1;
+ 1076281:             }
+ 1076282:         };
+ 1076283:         var _closure0_slot14 = r3;
+ 1076284:         r3 = function(a0) { // Original name: subscribe, environment: r4
+ 1076285:             _fun18484: for(var _fun18484_ip = 0; ; ) switch(_fun18484_ip) {
+ 1076286: case 0:
+ 1076287:                 r1 = _closure0_slot1;
+ 1076288:                 if(r1) { _fun18484_ip = 121; continue _fun18484 }
+ 1076289: case 10:
+ 1076290:                 r1 = _closure0_slot0;
+ 1076291:                 r4 = r1.TurboModuleRegistry;
+ 1076292:                 r3 = r4.get;
+ 1076293:                 r2 = 'RNZipArchive';
+ 1076294:                 r2 = r3.bind(r4)(r2);
+ 1076295:                 _closure0_slot1 = r2;
+ 1076296:                 if(r2) { _fun18484_ip = 60; continue _fun18484 }
+ 1076297: case 41:
+ 1076298:                 r3 = r1.NativeModules;
+ 1076299:                 r3 = r3.RNZipArchive;
+ 1076300:                 _closure0_slot1 = r3;
+ 1076301:                 r2 = r3;
+ 1076302: case 60:
+ 1076303:                 if(r2) { _fun18484_ip = 92; continue _fun18484 }
+ 1076304: case 63:
+ 1076305:                 r2 = global;
+ 1076306:                 r4 = r2.Error;
+ 1076307:                 r3 = Object.create(r4.prototype);
+ 1076308:                 r6 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076309:                 r7 = r3;
+ 1076310:                 r2 = new r8[r4](r7, r6);
+ 1076311:                 r2 = r2 instanceof Object ? r2 : r3;
+ 1076312:                 throw r2;
+ 1076313: case 92:
+ 1076314:                 r3 = r1.NativeEventEmitter;
+ 1076315:                 r6 = _closure0_slot1;
+ 1076316:                 r2 = Object.create(r3.prototype);
+ 1076317:                 r7 = r2;
+ 1076318:                 r1 = new r8[r3](r7, r6);
+ 1076319:                 r1 = r1 instanceof Object ? r1 : r2;
+ 1076320:                 _closure0_slot2 = r1;
+ 1076321: case 121:
+ 1076322:                 r3 = a0;
+ 1076323:                 r2 = _closure0_slot2;
+ 1076324:                 r1 = r2.addListener;
+ 1076325:                 r0 = 'zipArchiveProgressEvent';
+ 1076326:                 r0 = r1.bind(r2)(r0, r3);
+ 1076327:                 return r0;
+ 1076328:             }
+ 1076329:         };
+ 1076330:         var _closure0_slot15 = r3;
+ 1076331:         r3 = function(a0) { // Original name: getUncompressedSize, environment: r4
+ 1076332:             _fun18485: for(var _fun18485_ip = 0; ; ) switch(_fun18485_ip) {
+ 1076333: case 0:
+ 1076334:                 r5 = arguments[1];
+ 1076335:                 r1 = undefined;
+ 1076336:                 if(!(r5 === r1)) { _fun18485_ip = 13; continue _fun18485 }
+ 1076337: case 9:
+ 1076338:                 r5 = 'UTF-8';
+ 1076339: case 13:
+ 1076340:                 r3 = _closure0_slot1;
+ 1076341:                 if(r3) { _fun18485_ip = 134; continue _fun18485 }
+ 1076342: case 23:
+ 1076343:                 r3 = _closure0_slot0;
+~~~
+
+### Function: zipFolder
+Occurrences: 0
+
+No matching Original name marker found.
+
+### Function: zipFiles
+Occurrences: 0
+
+No matching Original name marker found.
+
+### Function: zipWithPassword
+Occurrences: 1
+
+#### Occurrence 1: line 1075953
+
+~~~text
+ 1075945:                 r2 = r1.bind(r6)(r0);
+ 1075946: case 235:
+ 1075947:                 r1 = a2;
+ 1075948:                 r1 = r4.bind(r5)(r3, r2, r1);
+ 1075949:                 return r1;
+ 1075950:             }
+ 1075951:         };
+ 1075952:         var _closure0_slot11 = r3;
+ 1075953:         r3 = function(a0, a1, a2) { // Original name: zipWithPassword, environment: r4
+ 1075954:             _fun18481: for(var _fun18481_ip = 0; ; ) switch(_fun18481_ip) {
+ 1075955: case 0:
+ 1075956:                 r9 = arguments[3];
+ 1075957:                 r1 = undefined;
+ 1075958:                 if(!(r9 === r1)) { _fun18481_ip = 13; continue _fun18481 }
+ 1075959: case 9:
+ 1075960:                 r9 = '';
+ 1075961: case 13:
+ 1075962:                 r8 = arguments[4];
+ 1075963:                 if(!(r8 === r1)) { _fun18481_ip = 27; continue _fun18481 }
+ 1075964: case 23:
+ 1075965:                 r8 = _closure0_slot5;
+ 1075966: case 27:
+ 1075967:                 r2 = _closure0_slot1;
+ 1075968:                 if(r2) { _fun18481_ip = 145; continue _fun18481 }
+ 1075969: case 34:
+ 1075970:                 r2 = _closure0_slot0;
+ 1075971:                 r6 = r2.TurboModuleRegistry;
+ 1075972:                 r5 = r6.get;
+ 1075973:                 r4 = 'RNZipArchive';
+ 1075974:                 r4 = r5.bind(r6)(r4);
+ 1075975:                 _closure0_slot1 = r4;
+ 1075976:                 if(r4) { _fun18481_ip = 84; continue _fun18481 }
+ 1075977: case 65:
+ 1075978:                 r5 = r2.NativeModules;
+ 1075979:                 r5 = r5.RNZipArchive;
+ 1075980:                 _closure0_slot1 = r5;
+ 1075981:                 r4 = r5;
+ 1075982: case 84:
+ 1075983:                 if(r4) { _fun18481_ip = 116; continue _fun18481 }
+ 1075984: case 87:
+ 1075985:                 r4 = global;
+ 1075986:                 r6 = r4.Error;
+ 1075987:                 r5 = Object.create(r6.prototype);
+ 1075988:                 r18 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075989:                 r19 = r5;
+ 1075990:                 r4 = new r20[r6](r19, r18);
+ 1075991:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075992:                 throw r4;
+ 1075993: case 116:
+ 1075994:                 r5 = r2.NativeEventEmitter;
+ 1075995:                 r18 = _closure0_slot1;
+ 1075996:                 r4 = Object.create(r5.prototype);
+ 1075997:                 r19 = r4;
+ 1075998:                 r2 = new r20[r5](r19, r18);
+ 1075999:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076000:                 _closure0_slot2 = r2;
+ 1076001: case 145:
+ 1076002:                 r10 = a0;
+ 1076003:                 r11 = a1;
+ 1076004:                 r7 = a2;
+ 1076005:                 r6 = _closure0_slot1;
+ 1076006:                 r2 = global;
+ 1076007:                 r4 = r2.Array;
+ 1076008:                 r2 = r4.isArray;
+ 1076009:                 r2 = r2.bind(r4)(r10);
+ 1076010:                 if(r2) { _fun18481_ip = 310; continue _fun18481 }
+ 1076011: case 182:
+ 1076012:                 r5 = r6.zipFolderWithPassword;
+ 1076013:                 r2 = _closure0_slot3;
+ 1076014:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 208; continue _fun18481 }
+ 1076015: case 200:
+ 1076016:                 r18 = 'Trying to call a non-function';
+ 1076017:                 r4 = throwTypeError(r19);
+ 1076018: case 208:
+ 1076019:                 r4 = r10.startsWith;
+ 1076020:                 r12 = 'file://';
+ 1076021:                 r13 = r4.bind(r10)(r12);
+ 1076022:                 r4 = r10;
+ 1076023:                 if(!r13) { _fun18481_ip = 241; continue _fun18481 }
+ 1076024: case 228:
+ 1076025:                 r13 = r10.slice;
+ 1076026:                 r0 = 7;
+ 1076027:                 r4 = r13.bind(r10)(r0);
+ 1076028: case 241:
+ 1076029:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 257; continue _fun18481 }
+ 1076030: case 249:
+ 1076031:                 r18 = 'Trying to call a non-function';
+ 1076032:                 r2 = throwTypeError(r19);
+ 1076033: case 257:
+ 1076034:                 r2 = r11.startsWith;
+ 1076035:                 r12 = r2.bind(r11)(r12);
+ 1076036:                 r2 = r11;
+ 1076037:                 if(!r12) { _fun18481_ip = 286; continue _fun18481 }
+ 1076038: case 273:
+ 1076039:                 r12 = r11.slice;
+ 1076040:                 r0 = 7;
+ 1076041:                 r2 = r12.bind(r11)(r0);
+ 1076042: case 286:
+ 1076043:                 r19 = r6;
+ 1076044:                 r18 = r4;
+ 1076045:                 r17 = r2;
+ 1076046:                 r16 = r7;
+ 1076047:                 r15 = r9;
+ 1076048:                 r14 = r8;
+ 1076049:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076050:                 _fun18481_ip = 401; continue _fun18481;
+ 1076051: case 310:
+ 1076052:                 r5 = r6.zipFilesWithPassword;
+ 1076053:                 r4 = r10.map;
+ 1076054:                 r3 = _closure0_slot3;
+ 1076055:                 r4 = r4.bind(r10)(r3);
+ 1076056:                 if(!(typeof r3 !== 'object')) { _fun18481_ip = 346; continue _fun18481 }
+ 1076057: case 338:
+ 1076058:                 r18 = 'Trying to call a non-function';
+ 1076059:                 r3 = throwTypeError(r19);
+ 1076060: case 346:
+ 1076061:                 r10 = r11.startsWith;
+ 1076062:                 r3 = 'file://';
+ 1076063:                 r10 = r10.bind(r11)(r3);
+ 1076064:                 r3 = r11;
+ 1076065:                 if(!r10) { _fun18481_ip = 379; continue _fun18481 }
+ 1076066: case 366:
+ 1076067:                 r10 = r11.slice;
+ 1076068:                 r0 = 7;
+ 1076069:                 r3 = r10.bind(r11)(r0);
+ 1076070: case 379:
+ 1076071:                 r19 = r6;
+ 1076072:                 r18 = r4;
+ 1076073:                 r17 = r3;
+ 1076074:                 r16 = r7;
+ 1076075:                 r15 = r9;
+ 1076076:                 r14 = r8;
+ 1076077:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076078: case 401:
+ 1076079:                 return r2;
+ 1076080:             }
+ 1076081:         };
+ 1076082:         var _closure0_slot12 = r3;
+ 1076083:         r3 = function(a0, a1) { // Original name: zip, environment: r4
+ 1076084:             _fun18482: for(var _fun18482_ip = 0; ; ) switch(_fun18482_ip) {
+ 1076085: case 0:
+ 1076086:                 r7 = arguments[2];
+ 1076087:                 r1 = undefined;
+ 1076088:                 if(!(r7 === r1)) { _fun18482_ip = 16; continue _fun18482 }
+ 1076089: case 12:
+ 1076090:                 r7 = _closure0_slot5;
+ 1076091: case 16:
+ 1076092:                 r2 = _closure0_slot1;
+ 1076093:                 if(r2) { _fun18482_ip = 134; continue _fun18482 }
+ 1076094: case 23:
+ 1076095:                 r2 = _closure0_slot0;
+ 1076096:                 r6 = r2.TurboModuleRegistry;
+ 1076097:                 r5 = r6.get;
+ 1076098:                 r4 = 'RNZipArchive';
+ 1076099:                 r4 = r5.bind(r6)(r4);
+ 1076100:                 _closure0_slot1 = r4;
+ 1076101:                 if(r4) { _fun18482_ip = 73; continue _fun18482 }
+ 1076102: case 54:
+ 1076103:                 r5 = r2.NativeModules;
+ 1076104:                 r5 = r5.RNZipArchive;
+ 1076105:                 _closure0_slot1 = r5;
+ 1076106:                 r4 = r5;
+ 1076107: case 73:
+ 1076108:                 if(r4) { _fun18482_ip = 105; continue _fun18482 }
+ 1076109: case 76:
+ 1076110:                 r4 = global;
+ 1076111:                 r6 = r4.Error;
+ 1076112:                 r5 = Object.create(r6.prototype);
+ 1076113:                 r14 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076114:                 r15 = r5;
+ 1076115:                 r4 = new r16[r6](r15, r14);
+ 1076116:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1076117:                 throw r4;
+ 1076118: case 105:
+ 1076119:                 r5 = r2.NativeEventEmitter;
+ 1076120:                 r14 = _closure0_slot1;
+ 1076121:                 r4 = Object.create(r5.prototype);
+ 1076122:                 r15 = r4;
+ 1076123:                 r2 = new r16[r5](r15, r14);
+ 1076124:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076125:                 _closure0_slot2 = r2;
+ 1076126: case 134:
+ 1076127:                 r8 = a0;
+ 1076128:                 r9 = a1;
+ 1076129:                 r6 = _closure0_slot1;
+ 1076130:                 r2 = global;
+ 1076131:                 r4 = r2.Array;
+ 1076132:                 r2 = r4.isArray;
+ 1076133:                 r2 = r2.bind(r4)(r8);
+ 1076134:                 if(r2) { _fun18482_ip = 278; continue _fun18482 }
+ 1076135: case 165:
+ 1076136:                 r5 = r6.zipFolder;
+ 1076137:                 r2 = _closure0_slot3;
+ 1076138:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 191; continue _fun18482 }
+ 1076139: case 183:
+ 1076140:                 r14 = 'Trying to call a non-function';
+ 1076141:                 r4 = throwTypeError(r15);
+ 1076142: case 191:
+ 1076143:                 r4 = r8.startsWith;
+ 1076144:                 r10 = 'file://';
+ 1076145:                 r11 = r4.bind(r8)(r10);
+ 1076146:                 r4 = r8;
+ 1076147:                 if(!r11) { _fun18482_ip = 224; continue _fun18482 }
+ 1076148: case 211:
+ 1076149:                 r11 = r8.slice;
+ 1076150:                 r0 = 7;
+ 1076151:                 r4 = r11.bind(r8)(r0);
+ 1076152: case 224:
+ 1076153:                 if(!(typeof r2 !== 'object')) { _fun18482_ip = 240; continue _fun18482 }
+ 1076154: case 232:
+ 1076155:                 r14 = 'Trying to call a non-function';
+ 1076156:                 r2 = throwTypeError(r15);
+ 1076157: case 240:
+ 1076158:                 r2 = r9.startsWith;
+ 1076159:                 r10 = r2.bind(r9)(r10);
+ 1076160:                 r2 = r9;
+ 1076161:                 if(!r10) { _fun18482_ip = 269; continue _fun18482 }
+ 1076162: case 256:
+ 1076163:                 r10 = r9.slice;
+ 1076164:                 r0 = 7;
+ 1076165:                 r2 = r10.bind(r9)(r0);
+ 1076166: case 269:
+ 1076167:                 r2 = r5.bind(r6)(r4, r2, r7);
+ 1076168:                 _fun18482_ip = 354; continue _fun18482;
+ 1076169: case 278:
+ 1076170:                 r5 = r6.zipFiles;
+ 1076171:                 r4 = r8.map;
+ 1076172:                 r3 = _closure0_slot3;
+ 1076173:                 r4 = r4.bind(r8)(r3);
+ 1076174:                 if(!(typeof r3 !== 'object')) { _fun18482_ip = 314; continue _fun18482 }
+ 1076175: case 306:
+ 1076176:                 r14 = 'Trying to call a non-function';
+ 1076177:                 r3 = throwTypeError(r15);
+ 1076178: case 314:
+ 1076179:                 r8 = r9.startsWith;
+ 1076180:                 r3 = 'file://';
+ 1076181:                 r8 = r8.bind(r9)(r3);
+ 1076182:                 r3 = r9;
+ 1076183:                 if(!r8) { _fun18482_ip = 347; continue _fun18482 }
+ 1076184: case 334:
+ 1076185:                 r8 = r9.slice;
+ 1076186:                 r0 = 7;
+ 1076187:                 r3 = r8.bind(r9)(r0);
+ 1076188: case 347:
+ 1076189:                 r2 = r5.bind(r6)(r4, r3, r7);
+ 1076190: case 354:
+ 1076191:                 return r2;
+ 1076192:             }
+ 1076193:         };
+ 1076194:         var _closure0_slot13 = r3;
+ 1076195:         r3 = function(a0, a1) { // Original name: unzipAssets, environment: r4
+ 1076196:             _fun18483: for(var _fun18483_ip = 0; ; ) switch(_fun18483_ip) {
+ 1076197: case 0:
+ 1076198:                 r2 = _closure0_slot1;
+ 1076199:                 if(r2) { _fun18483_ip = 121; continue _fun18483 }
+ 1076200: case 10:
+ 1076201:                 r2 = _closure0_slot0;
+ 1076202:                 r5 = r2.TurboModuleRegistry;
+ 1076203:                 r4 = r5.get;
+ 1076204:                 r3 = 'RNZipArchive';
+ 1076205:                 r3 = r4.bind(r5)(r3);
+ 1076206:                 _closure0_slot1 = r3;
+ 1076207:                 if(r3) { _fun18483_ip = 60; continue _fun18483 }
+ 1076208: case 41:
+ 1076209:                 r4 = r2.NativeModules;
+ 1076210:                 r4 = r4.RNZipArchive;
+ 1076211:                 _closure0_slot1 = r4;
+ 1076212:                 r3 = r4;
+ 1076213: case 60:
+~~~
+
+### Function: zipFolderWithPassword
+Occurrences: 0
+
+No matching Original name marker found.
+
+### Function: zipFilesWithPassword
+Occurrences: 0
+
+No matching Original name marker found.
+
+### Function: getUncompressedSize
+Occurrences: 1
+
+#### Occurrence 1: line 1076331
+
+~~~text
+ 1076323:                 r2 = _closure0_slot2;
+ 1076324:                 r1 = r2.addListener;
+ 1076325:                 r0 = 'zipArchiveProgressEvent';
+ 1076326:                 r0 = r1.bind(r2)(r0, r3);
+ 1076327:                 return r0;
+ 1076328:             }
+ 1076329:         };
+ 1076330:         var _closure0_slot15 = r3;
+ 1076331:         r3 = function(a0) { // Original name: getUncompressedSize, environment: r4
+ 1076332:             _fun18485: for(var _fun18485_ip = 0; ; ) switch(_fun18485_ip) {
+ 1076333: case 0:
+ 1076334:                 r5 = arguments[1];
+ 1076335:                 r1 = undefined;
+ 1076336:                 if(!(r5 === r1)) { _fun18485_ip = 13; continue _fun18485 }
+ 1076337: case 9:
+ 1076338:                 r5 = 'UTF-8';
+ 1076339: case 13:
+ 1076340:                 r3 = _closure0_slot1;
+ 1076341:                 if(r3) { _fun18485_ip = 134; continue _fun18485 }
+ 1076342: case 23:
+ 1076343:                 r3 = _closure0_slot0;
+ 1076344:                 r7 = r3.TurboModuleRegistry;
+ 1076345:                 r6 = r7.get;
+ 1076346:                 r4 = 'RNZipArchive';
+ 1076347:                 r4 = r6.bind(r7)(r4);
+ 1076348:                 _closure0_slot1 = r4;
+ 1076349:                 if(r4) { _fun18485_ip = 73; continue _fun18485 }
+ 1076350: case 54:
+ 1076351:                 r6 = r3.NativeModules;
+ 1076352:                 r6 = r6.RNZipArchive;
+ 1076353:                 _closure0_slot1 = r6;
+ 1076354:                 r4 = r6;
+ 1076355: case 73:
+ 1076356:                 if(r4) { _fun18485_ip = 105; continue _fun18485 }
+ 1076357: case 76:
+ 1076358:                 r4 = global;
+ 1076359:                 r7 = r4.Error;
+ 1076360:                 r6 = Object.create(r7.prototype);
+ 1076361:                 r9 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1076362:                 r10 = r6;
+ 1076363:                 r4 = new r11[r7](r10, r9);
+ 1076364:                 r4 = r4 instanceof Object ? r4 : r6;
+ 1076365:                 throw r4;
+ 1076366: case 105:
+ 1076367:                 r6 = r3.NativeEventEmitter;
+ 1076368:                 r9 = _closure0_slot1;
+ 1076369:                 r4 = Object.create(r6.prototype);
+ 1076370:                 r10 = r4;
+ 1076371:                 r3 = new r11[r6](r10, r9);
+ 1076372:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1076373:                 _closure0_slot2 = r3;
+ 1076374: case 134:
+ 1076375:                 r4 = _closure0_slot1;
+ 1076376:                 r3 = r4.getUncompressedSize;
+ 1076377:                 r2 = _closure0_slot3;
+ 1076378:                 if(!(typeof r2 !== 'object')) { _fun18485_ip = 164; continue _fun18485 }
+ 1076379: case 156:
+ 1076380:                 r9 = 'Trying to call a non-function';
+ 1076381:                 r2 = throwTypeError(r10);
+ 1076382: case 164:
+ 1076383:                 r7 = a0;
+ 1076384:                 r6 = r7.startsWith;
+ 1076385:                 r2 = 'file://';
+ 1076386:                 r6 = r6.bind(r7)(r2);
+ 1076387:                 r2 = r7;
+ 1076388:                 if(!r6) { _fun18485_ip = 200; continue _fun18485 }
+ 1076389: case 187:
+ 1076390:                 r6 = r7.slice;
+ 1076391:                 r0 = 7;
+ 1076392:                 r2 = r6.bind(r7)(r0);
+ 1076393: case 200:
+ 1076394:                 r2 = r3.bind(r4)(r2, r5);
+ 1076395:                 return r2;
+ 1076396:             }
+ 1076397:         };
+ 1076398:         var _closure0_slot16 = r3;
+ 1076399:         return r1;
+ 1076400:     };
+ 1076401:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1076402:     r8 = r0.__d;
+ 1076403:     r7 = 2481;
+ 1076404:     r6 = new Array(0);
+ 1076405:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1076406:         _fun2488: for(var _fun2488_ip = 0; ; ) switch(_fun2488_ip) {
+ 1076407: case 0:
+ 1076408:             r0 = a1;
+ 1076409:             var _closure0_slot0 = r0;
+ 1076410:             r3 = a5;
+ 1076411:             r2 = function(a0) { // Original name: make_xlsx_lib, environment: r4
+ 1076412:                 _fun18486: for(var _fun18486_ip = 0; ; ) switch(_fun18486_ip) {
+ 1076413: case 0:
+ 1076414:                     r4 = a0;
+ 1076415:                     var _closure1_slot0 = r4;
+ 1076416:                     r0 = undefined;
+ 1076417:                     r2 = function(a0) { // Original name: d
+ 1076418:                         _fun28331: for(var _fun28331_ip = 0; ; ) switch(_fun28331_ip) {
+ 1076419: case 0:
+ 1076420:                             r7 = a0;
+ 1076421:                             r8 = new Array(0);
+ 1076422:                             r6 = r7.length;
+ 1076423:                             r2 = 1;
+ 1076424:                             r1 = r6 >> r2;
+ 1076425:                             r6 = global;
+ 1076426:                             r4 = 2;
+ 1076427:                             r5 = 8;
+ 1076428:                             r0 = 0;
+ 1076429:                             if(!(r0 < r1)) { _fun28331_ip = 107; continue _fun28331 }
+ 1076430: case 33:
+ 1076431:                             r11 = r6.String;
+ 1076432:                             r10 = r11.fromCharCode;
+ 1076433:                             r9 = r7.charCodeAt;
+ 1076434:                             r1 = r4 * r0;
+ 1076435:                             r3 = r1 + r2;
+ 1076436:                             r9 = r9.bind(r7)(r3);
+ 1076437:                             r12 = r7.charCodeAt;
+ 1076438:                             r12 = r12.bind(r7)(r1);
+ 1076439:                             r1 = r12 << r5;
+ 1076440:                             r9 = r9 + r1;
+ 1076441:                             r9 = r10.bind(r11)(r9);
+ 1076442:                             r8[r0] = r9;
+ 1076443:                             r0 = r0 + r2;
+ 1076444:                             r9 = r7.length;
+ 1076445:                             r1 = r9 >> r2;
+ 1076446:                             if(r0 < r1) { _fun28331_ip = 33; continue _fun28331 }
+ 1076447: case 107:
+ 1076448:                             r7 = r8.join;
+ 1076449:                             r6 = '';
+ 1076450:                             r6 = r7.bind(r8)(r6);
+ 1076451:                             return r6;
+ 1076452:                         }
+ 1076453:                     };
+ 1076454:                     var _closure1_slot8 = r2;
+ 1076455:                     r2 = function(a0) { // Original name: S, environment: r1
+ 1076456:                         _fun28333: for(var _fun28333_ip = 0; ; ) switch(_fun28333_ip) {
+ 1076457: case 0:
+ 1076458:                             r24 = a0;
+ 1076459:                             r20 = r24.length;
+ 1076460:                             r3 = 0;
+ 1076461:                             r19 = r3 < r20;
+ 1076462:                             r22 = '';
+ 1076463:                             r7 = 4;
+ 1076464:                             r5 = 1;
+ 1076465:                             r8 = 64;
+ 1076466:                             r9 = 2;
+ 1076467:                             r23 = global;
+ 1076468:                             r18 = undefined;
+ 1076469:                             r14 = 3;
+ 1076470:                             r15 = 15;
+ 1076471:                             r16 = 6;
+ 1076472:                             r17 = 63;
+ 1076473:                             r20 = r22;
+ 1076474:                             if(!r19) { _fun28333_ip = 246; continue _fun28333 }
+ 1076475: case 58:
+ 1076476:                             r0 = r3 + r5;
+ 1076477:                             r21 = r24[r3];
+ 1076478:                             r13 = r21 >> r9;
+ 1076479:                             r6 = r0 + r5;
+ 1076480:                             r26 = r24[r0];
+ 1076481:                             r4 = r21 & r14;
+ 1076482:                             r12 = r26 >> r7;
+ 1076483:                             r27 = r24[r6];
+ 1076484:                             r2 = r26 & r15;
+ 1076485:                             r10 = r27 >> r16;
+ 1076486:                             r11 = r27 & r17;
+ 1076487:                             r21 = r23.isNaN;
+ 1076488:                             r21 = r21.bind(r18)(r26);
+ 1076489:                             r26 = r22;
+ 1076490:                             r0 = r8;
+ 1076491:                             r1 = r0;
+ 1076492:                             if(r21) { _fun28333_ip = 159; continue _fun28333 }
+ 1076493: case 125:
+ 1076494:                             r2 = r2 << r9;
+ 1076495:                             r2 = r2 | r10;
+ 1076496:                             r21 = r23.isNaN;
+ 1076497:                             r21 = r21.bind(r18)(r27);
+ 1076498:                             r0 = r11;
+ 1076499:                             r1 = r2;
+ 1076500:                             if(!r21) { _fun28333_ip = 159; continue _fun28333 }
+ 1076501: case 153:
+ 1076502:                             r0 = r8;
+ 1076503:                             r1 = r2;
+ 1076504: case 159:
+ 1076505:                             r4 = r4 << r7;
+ 1076506:                             r4 = r4 | r12;
+ 1076507:                             r3 = r6 + r5;
+ 1076508:                             r28 = _closure1_slot12;
+ 1076509:                             r21 = r28.charAt;
+ 1076510:                             r27 = r21.bind(r28)(r13);
+ 1076511:                             r21 = r28.charAt;
+ 1076512:                             r21 = r21.bind(r28)(r4);
+ 1076513:                             r27 = r27 + r21;
+ 1076514:                             r21 = r28.charAt;
+ 1076515:                             r21 = r21.bind(r28)(r1);
+ 1076516:                             r27 = r27 + r21;
+ 1076517:                             r21 = r28.charAt;
+ 1076518:                             r21 = r21.bind(r28)(r0);
+ 1076519:                             r21 = r27 + r21;
+ 1076520:                             r22 = r26 + r21;
+ 1076521:                             r21 = r24.length;
+ 1076522:                             r20 = r22;
+ 1076523:                             if(r3 < r21) { _fun28333_ip = 58; continue _fun28333 }
+ 1076524: case 246:
+ 1076525:                             return r20;
+ 1076526:                         }
+ 1076527:                     };
+ 1076528:                     var _closure1_slot13 = r2;
+ 1076529:                     r2 = function(a0) { // Original name: C, environment: r1
+ 1076530:                         _fun28334: for(var _fun28334_ip = 0; ; ) switch(_fun28334_ip) {
+ 1076531: case 0:
+ 1076532:                             r14 = a0;
+ 1076533:                             r12 = r14.slice;
+ 1076534:                             r7 = 5;
+ 1076535:                             r1 = 0;
+ 1076536:                             r13 = r12.bind(r14)(r1, r7);
+ 1076537:                             r12 = 'data:';
+ 1076538:                             r15 = r14;
+ 1076539:                             if(!(r13 == r12)) { _fun28334_ip = 94; continue _fun28334 }
+ 1076540: case 33:
+ 1076541:                             r12 = r14.slice;
+ 1076542:                             r7 = 1024;
+ 1076543:                             r16 = r12.bind(r14)(r1, r7);
+ 1076544:                             r13 = r16.indexOf;
+ 1076545:                             r12 = ';base64,';
+ 1076546:                             r12 = r13.bind(r16)(r12);
+ 1076547:                             r7 = -1;
+ 1076548:                             r15 = r14;
+ 1076549:                             if(!(r12 > r7)) { _fun28334_ip = 94; continue _fun28334 }
+ 1076550: case 77:
+ 1076551:                             r13 = r14.slice;
+ 1076552:                             r7 = 8;
+ 1076553:                             r12 = r12 + r7;
+ 1076554:                             r15 = r13.bind(r14)(r12);
+ 1076555: case 94:
+ 1076556:                             r14 = r15.replace;
+ 1076557:                             r12 = '';
+ 1076558:                             r13 = /[^\w\+\/\=]/g;
+ 1076559:                             r16 = r14.bind(r15)(r13, r12);
+ 1076560:                             r13 = r16.length;
+ 1076561:                             r11 = r1 < r13;
+ 1076562:                             r3 = 1;
+ 1076563:                             r15 = global;
+ 1076564:                             r8 = 3;
+ 1076565:                             r9 = 6;
+ 1076566:                             r10 = 64;
+ 1076567:                             r5 = 4;
+ 1076568:                             r6 = 2;
+ 1076569:                             r7 = 15;
+ 1076570:                             r1 = 0;
+ 1076571:                             r14 = r12;
+ 1076572:                             r12 = r14;
+ 1076573:                             if(!r11) { _fun28334_ip = 404; continue _fun28334 }
+ 1076574: case 169:
+ 1076575:                             r21 = _closure1_slot12;
+ 1076576:                             r18 = r21.indexOf;
+ 1076577:                             r13 = r16.charAt;
+ 1076578:                             r0 = r1 + r3;
+ 1076579:                             r13 = r13.bind(r16)(r1);
+ 1076580:                             r18 = r18.bind(r21)(r13);
+ 1076581:                             r19 = r21.indexOf;
+ 1076582:                             r13 = r16.charAt;
+ 1076583:                             r2 = r0 + r3;
+ 1076584:                             r13 = r13.bind(r16)(r0);
+ 1076585:                             r13 = r19.bind(r21)(r13);
+ 1076586:                             r4 = r18 << r6;
+ 1076587:                             r0 = r13 >> r5;
+ 1076588:                             r19 = r15.String;
+ 1076589:                             r18 = r19.fromCharCode;
+ 1076590:                             r0 = r4 | r0;
+ 1076591:                             r18 = r18.bind(r19)(r0);
+~~~
+
+### Function: isPasswordProtected
+Occurrences: 1
+
+#### Occurrence 1: line 1075804
+
+~~~text
+ 1075796:                 r0 = 7;
+ 1075797:                 r2 = r7.bind(r8)(r0);
+ 1075798: case 248:
+ 1075799:                 r2 = r4.bind(r5)(r3, r2, r6);
+ 1075800:                 return r2;
+ 1075801:             }
+ 1075802:         };
+ 1075803:         var _closure0_slot9 = r3;
+ 1075804:         r3 = function(a0) { // Original name: isPasswordProtected, environment: r4
+ 1075805:             _fun18479: for(var _fun18479_ip = 0; ; ) switch(_fun18479_ip) {
+ 1075806: case 0:
+ 1075807:                 r3 = _closure0_slot1;
+ 1075808:                 if(r3) { _fun18479_ip = 121; continue _fun18479 }
+ 1075809: case 10:
+ 1075810:                 r3 = _closure0_slot0;
+ 1075811:                 r6 = r3.TurboModuleRegistry;
+ 1075812:                 r5 = r6.get;
+ 1075813:                 r4 = 'RNZipArchive';
+ 1075814:                 r4 = r5.bind(r6)(r4);
+ 1075815:                 _closure0_slot1 = r4;
+ 1075816:                 if(r4) { _fun18479_ip = 60; continue _fun18479 }
+ 1075817: case 41:
+ 1075818:                 r5 = r3.NativeModules;
+ 1075819:                 r5 = r5.RNZipArchive;
+ 1075820:                 _closure0_slot1 = r5;
+ 1075821:                 r4 = r5;
+ 1075822: case 60:
+ 1075823:                 if(r4) { _fun18479_ip = 92; continue _fun18479 }
+ 1075824: case 63:
+ 1075825:                 r4 = global;
+ 1075826:                 r6 = r4.Error;
+ 1075827:                 r5 = Object.create(r6.prototype);
+ 1075828:                 r7 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075829:                 r8 = r5;
+ 1075830:                 r4 = new r9[r6](r8, r7);
+ 1075831:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075832:                 throw r4;
+ 1075833: case 92:
+ 1075834:                 r5 = r3.NativeEventEmitter;
+ 1075835:                 r7 = _closure0_slot1;
+ 1075836:                 r4 = Object.create(r5.prototype);
+ 1075837:                 r8 = r4;
+ 1075838:                 r3 = new r9[r5](r8, r7);
+ 1075839:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1075840:                 _closure0_slot2 = r3;
+ 1075841: case 121:
+ 1075842:                 r4 = _closure0_slot1;
+ 1075843:                 r3 = r4.isPasswordProtected;
+ 1075844:                 r2 = _closure0_slot3;
+ 1075845:                 if(!(typeof r2 !== 'object')) { _fun18479_ip = 151; continue _fun18479 }
+ 1075846: case 143:
+ 1075847:                 r7 = 'Trying to call a non-function';
+ 1075848:                 r2 = throwTypeError(r8);
+ 1075849: case 151:
+ 1075850:                 r6 = a0;
+ 1075851:                 r5 = r6.startsWith;
+ 1075852:                 r2 = 'file://';
+ 1075853:                 r5 = r5.bind(r6)(r2);
+ 1075854:                 r2 = r6;
+ 1075855:                 if(!r5) { _fun18479_ip = 187; continue _fun18479 }
+ 1075856: case 174:
+ 1075857:                 r5 = r6.slice;
+ 1075858:                 r0 = 7;
+ 1075859:                 r2 = r5.bind(r6)(r0);
+ 1075860: case 187:
+ 1075861:                 r4 = r3.bind(r4)(r2);
+ 1075862:                 r3 = r4.then;
+ 1075863:                 r1 = undefined;
+ 1075864:                 r2 = function(a0) {
+ 1075865:                     r1 = a0;
+ 1075866:                     r0 = !r1;
+ 1075867:                     r0 = !r0;
+ 1075868:                     return r0;
+ 1075869:                 };
+ 1075870:                 r2 = r3.bind(r4)(r2);
+ 1075871:                 return r2;
+ 1075872:             }
+ 1075873:         };
+ 1075874:         var _closure0_slot10 = r3;
+ 1075875:         r3 = function(a0, a1, a2) { // Original name: unzipWithPassword, environment: r4
+ 1075876:             _fun18480: for(var _fun18480_ip = 0; ; ) switch(_fun18480_ip) {
+ 1075877: case 0:
+ 1075878:                 r2 = _closure0_slot1;
+ 1075879:                 if(r2) { _fun18480_ip = 121; continue _fun18480 }
+ 1075880: case 10:
+ 1075881:                 r2 = _closure0_slot0;
+ 1075882:                 r5 = r2.TurboModuleRegistry;
+ 1075883:                 r4 = r5.get;
+ 1075884:                 r3 = 'RNZipArchive';
+ 1075885:                 r3 = r4.bind(r5)(r3);
+ 1075886:                 _closure0_slot1 = r3;
+ 1075887:                 if(r3) { _fun18480_ip = 60; continue _fun18480 }
+ 1075888: case 41:
+ 1075889:                 r4 = r2.NativeModules;
+ 1075890:                 r4 = r4.RNZipArchive;
+ 1075891:                 _closure0_slot1 = r4;
+ 1075892:                 r3 = r4;
+ 1075893: case 60:
+ 1075894:                 if(r3) { _fun18480_ip = 92; continue _fun18480 }
+ 1075895: case 63:
+ 1075896:                 r3 = global;
+ 1075897:                 r5 = r3.Error;
+ 1075898:                 r4 = Object.create(r5.prototype);
+ 1075899:                 r10 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075900:                 r11 = r4;
+ 1075901:                 r3 = new r12[r5](r11, r10);
+ 1075902:                 r3 = r3 instanceof Object ? r3 : r4;
+ 1075903:                 throw r3;
+ 1075904: case 92:
+ 1075905:                 r4 = r2.NativeEventEmitter;
+ 1075906:                 r10 = _closure0_slot1;
+ 1075907:                 r3 = Object.create(r4.prototype);
+ 1075908:                 r11 = r3;
+ 1075909:                 r2 = new r12[r4](r11, r10);
+ 1075910:                 r2 = r2 instanceof Object ? r2 : r3;
+ 1075911:                 _closure0_slot2 = r2;
+ 1075912: case 121:
+ 1075913:                 r5 = _closure0_slot1;
+ 1075914:                 r4 = r5.unzipWithPassword;
+ 1075915:                 r1 = _closure0_slot3;
+ 1075916:                 if(!(typeof r1 !== 'object')) { _fun18480_ip = 151; continue _fun18480 }
+ 1075917: case 143:
+ 1075918:                 r10 = 'Trying to call a non-function';
+ 1075919:                 r2 = throwTypeError(r11);
+ 1075920: case 151:
+ 1075921:                 r7 = a0;
+ 1075922:                 r3 = r7.startsWith;
+ 1075923:                 r2 = 'file://';
+ 1075924:                 r6 = r3.bind(r7)(r2);
+ 1075925:                 r3 = r7;
+ 1075926:                 if(!r6) { _fun18480_ip = 187; continue _fun18480 }
+ 1075927: case 174:
+ 1075928:                 r6 = r7.slice;
+ 1075929:                 r0 = 7;
+ 1075930:                 r3 = r6.bind(r7)(r0);
+ 1075931: case 187:
+ 1075932:                 if(!(typeof r1 !== 'object')) { _fun18480_ip = 203; continue _fun18480 }
+ 1075933: case 195:
+ 1075934:                 r10 = 'Trying to call a non-function';
+ 1075935:                 r1 = throwTypeError(r11);
+ 1075936: case 203:
+ 1075937:                 r6 = a1;
+ 1075938:                 r1 = r6.startsWith;
+ 1075939:                 r1 = r1.bind(r6)(r2);
+ 1075940:                 r2 = r6;
+ 1075941:                 if(!r1) { _fun18480_ip = 235; continue _fun18480 }
+ 1075942: case 222:
+ 1075943:                 r1 = r6.slice;
+ 1075944:                 r0 = 7;
+ 1075945:                 r2 = r1.bind(r6)(r0);
+ 1075946: case 235:
+ 1075947:                 r1 = a2;
+ 1075948:                 r1 = r4.bind(r5)(r3, r2, r1);
+ 1075949:                 return r1;
+ 1075950:             }
+ 1075951:         };
+ 1075952:         var _closure0_slot11 = r3;
+ 1075953:         r3 = function(a0, a1, a2) { // Original name: zipWithPassword, environment: r4
+ 1075954:             _fun18481: for(var _fun18481_ip = 0; ; ) switch(_fun18481_ip) {
+ 1075955: case 0:
+ 1075956:                 r9 = arguments[3];
+ 1075957:                 r1 = undefined;
+ 1075958:                 if(!(r9 === r1)) { _fun18481_ip = 13; continue _fun18481 }
+ 1075959: case 9:
+ 1075960:                 r9 = '';
+ 1075961: case 13:
+ 1075962:                 r8 = arguments[4];
+ 1075963:                 if(!(r8 === r1)) { _fun18481_ip = 27; continue _fun18481 }
+ 1075964: case 23:
+ 1075965:                 r8 = _closure0_slot5;
+ 1075966: case 27:
+ 1075967:                 r2 = _closure0_slot1;
+ 1075968:                 if(r2) { _fun18481_ip = 145; continue _fun18481 }
+ 1075969: case 34:
+ 1075970:                 r2 = _closure0_slot0;
+ 1075971:                 r6 = r2.TurboModuleRegistry;
+ 1075972:                 r5 = r6.get;
+ 1075973:                 r4 = 'RNZipArchive';
+ 1075974:                 r4 = r5.bind(r6)(r4);
+ 1075975:                 _closure0_slot1 = r4;
+ 1075976:                 if(r4) { _fun18481_ip = 84; continue _fun18481 }
+ 1075977: case 65:
+ 1075978:                 r5 = r2.NativeModules;
+ 1075979:                 r5 = r5.RNZipArchive;
+ 1075980:                 _closure0_slot1 = r5;
+ 1075981:                 r4 = r5;
+ 1075982: case 84:
+ 1075983:                 if(r4) { _fun18481_ip = 116; continue _fun18481 }
+ 1075984: case 87:
+ 1075985:                 r4 = global;
+ 1075986:                 r6 = r4.Error;
+ 1075987:                 r5 = Object.create(r6.prototype);
+ 1075988:                 r18 = 'react-native-zip-archive: Native module not found. Please ensure the library is properly linked and you are using React Native >= 0.70.0';
+ 1075989:                 r19 = r5;
+ 1075990:                 r4 = new r20[r6](r19, r18);
+ 1075991:                 r4 = r4 instanceof Object ? r4 : r5;
+ 1075992:                 throw r4;
+ 1075993: case 116:
+ 1075994:                 r5 = r2.NativeEventEmitter;
+ 1075995:                 r18 = _closure0_slot1;
+ 1075996:                 r4 = Object.create(r5.prototype);
+ 1075997:                 r19 = r4;
+ 1075998:                 r2 = new r20[r5](r19, r18);
+ 1075999:                 r2 = r2 instanceof Object ? r2 : r4;
+ 1076000:                 _closure0_slot2 = r2;
+ 1076001: case 145:
+ 1076002:                 r10 = a0;
+ 1076003:                 r11 = a1;
+ 1076004:                 r7 = a2;
+ 1076005:                 r6 = _closure0_slot1;
+ 1076006:                 r2 = global;
+ 1076007:                 r4 = r2.Array;
+ 1076008:                 r2 = r4.isArray;
+ 1076009:                 r2 = r2.bind(r4)(r10);
+ 1076010:                 if(r2) { _fun18481_ip = 310; continue _fun18481 }
+ 1076011: case 182:
+ 1076012:                 r5 = r6.zipFolderWithPassword;
+ 1076013:                 r2 = _closure0_slot3;
+ 1076014:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 208; continue _fun18481 }
+ 1076015: case 200:
+ 1076016:                 r18 = 'Trying to call a non-function';
+ 1076017:                 r4 = throwTypeError(r19);
+ 1076018: case 208:
+ 1076019:                 r4 = r10.startsWith;
+ 1076020:                 r12 = 'file://';
+ 1076021:                 r13 = r4.bind(r10)(r12);
+ 1076022:                 r4 = r10;
+ 1076023:                 if(!r13) { _fun18481_ip = 241; continue _fun18481 }
+ 1076024: case 228:
+ 1076025:                 r13 = r10.slice;
+ 1076026:                 r0 = 7;
+ 1076027:                 r4 = r13.bind(r10)(r0);
+ 1076028: case 241:
+ 1076029:                 if(!(typeof r2 !== 'object')) { _fun18481_ip = 257; continue _fun18481 }
+ 1076030: case 249:
+ 1076031:                 r18 = 'Trying to call a non-function';
+ 1076032:                 r2 = throwTypeError(r19);
+ 1076033: case 257:
+ 1076034:                 r2 = r11.startsWith;
+ 1076035:                 r12 = r2.bind(r11)(r12);
+ 1076036:                 r2 = r11;
+ 1076037:                 if(!r12) { _fun18481_ip = 286; continue _fun18481 }
+ 1076038: case 273:
+ 1076039:                 r12 = r11.slice;
+ 1076040:                 r0 = 7;
+ 1076041:                 r2 = r12.bind(r11)(r0);
+ 1076042: case 286:
+ 1076043:                 r19 = r6;
+ 1076044:                 r18 = r4;
+ 1076045:                 r17 = r2;
+ 1076046:                 r16 = r7;
+ 1076047:                 r15 = r9;
+ 1076048:                 r14 = r8;
+ 1076049:                 r2 = r20[r5](r19, r18, r17, r16, r15, r14);
+ 1076050:                 _fun18481_ip = 401; continue _fun18481;
+ 1076051: case 310:
+ 1076052:                 r5 = r6.zipFilesWithPassword;
+ 1076053:                 r4 = r10.map;
+ 1076054:                 r3 = _closure0_slot3;
+ 1076055:                 r4 = r4.bind(r10)(r3);
+ 1076056:                 if(!(typeof r3 !== 'object')) { _fun18481_ip = 346; continue _fun18481 }
+ 1076057: case 338:
+ 1076058:                 r18 = 'Trying to call a non-function';
+ 1076059:                 r3 = throwTypeError(r19);
+ 1076060: case 346:
+ 1076061:                 r10 = r11.startsWith;
+ 1076062:                 r3 = 'file://';
+ 1076063:                 r10 = r10.bind(r11)(r3);
+ 1076064:                 r3 = r11;
+~~~
+
 ### Function: getUpdates
 Occurrences: 1
 
