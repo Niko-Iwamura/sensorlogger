@@ -156,7 +156,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 
 **Sensor Zoo residuals (static):**
 - [ ] Recover the inherited StepWindow base-class conversion from windowSize/sample cadence to ring-buffer capacity; the decompiler does not expose the CreateBaseClass constructor.
-- [ ] Recover the numeric Route MAX_POINTS constant from the route utility's imported/static export; validation logic and enforcement sites are known.
+- [x] Recover Route MAX_POINTS from both HBC bundles: 5,000 points; verify strict > checks for GeoJSON import/shared setter and >= guard for map-editor additions. The adjacent 1,000,000 value is the polyline coordinate scale, not the cap. See [ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md](ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md). Runtime boundary fixtures remain open.
 - [ ] Run deterministic input-vector fixtures against 1.71 and 1.72 for every custom algorithm, including NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
 
 ## Priority 1 — UI parity inventory
