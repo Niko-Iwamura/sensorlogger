@@ -9,7 +9,9 @@
 
 Sensor Logger 1.72 adds a **Parquet-in-ZIP export format**. This is an export-time conversion path, not a replacement of the live recording format: the exporter reads the recording directory's CSV files, converts eligible sensor CSVs to individual `.parquet` files, preserves selected sidecars and other assets, and packages the result as a ZIP.
 
-The 1.71 APK does not contain the Parquet UI/settings symbols, the `com.reactlibrary.ParquetExporter` DEX class, or the new `libsensorlogger-parquet.so` ARM64 library. The same obfuscated dispatcher helper (`ikb`) exists in both releases: its static method changes its return descriptor from `String` in 1.71 to `Object` in 1.72, and 1.72 adds the `parquet` switch branch that returns a React Native map. The old JSON/Combined CSV/KML/XLSX/SQLite branches remain; Parquet is an additional branch. The version-to-version Smali diff is retained as `analysis/export-dispatcher-1.71-vs-1.72.diff` in the latest Actions artifact.
+The 1.71 APK does not contain the Parquet UI/settings symbols, the `com.reactlibrary.ParquetExporter` DEX class, or the new `libsensorlogger-parquet.so` ARM64 library. A focused descriptor-based native comparison covers 26 export-related classes: 22 are identical after removing only `.source`/`.line` metadata, four differ, none are missing, and 1.72 adds ParquetExporter. The complete diff is committed at [legacy-export-smali-diff.md](original-apk-1.72/legacy-export-smali-diff.md), with the interpretation in [EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md](EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md).
+
+The `ikb` dispatcher return descriptor changes from `String` in 1.71 to `Object` in 1.72, and 1.72 adds the `parquet` sparse-switch case returning a React Native map. The old JSON/Combined CSV/KML branches remain. The native JSON writer (`jkb`), Combined CSV reader/reducer (`cm1`) and KML filename filter (`bm1`) are byte-identical across the two compared base APKs after debug-metadata normalization. A separate Hermes helper comparison found a concrete legacy XLSX delta: 1.71 sorts then reverses filenames, while 1.72 prioritizes names containing `Result`, then `Metadata`, then uses `localeCompare` ascending. Parquet is an additional export branch, not a replacement of the legacy serializers.
 
 ## What the UI exposes
 
@@ -91,7 +93,8 @@ All paths below refer to the reconstructed 1.72 pseudo-source extracted from `as
 | Parquet branch, `.parquet.zip` format constant, folder-size and tags handling | `1.72-pseudo.js:1061786–1061797`, `1062016–1062084`, `1062175–1062180`, `575829–575830` |
 | Native JNI symbols | `libsensorlogger-parquet.so` dynamic symbol table; `nativeExport` at `0x12054`, Zstd methods at `0x121d8` and `0x1244c` |
 | Native CSV conversion / directory walker | ARM64 `.text` disassembly: converter at `0x10450`; directory walker at `0x11770`; file-path replacement helper at `0x11bf8`; file-preservation helper at `0x11cd8`; kept-as-CSV append helper at `0x11f28` |
-| Dispatcher delta | 1.71 and 1.72 both contain `ikb.smali`; method return descriptor changes from `String` to `Object`; 1.72 adds the `parquet` sparse-switch case and calls `ParquetExporter.a(...):WritableMap` |
+| Dispatcher delta | 1.71 and 1.72 both contain `ikb.smali`; method return descriptor changes from `String` to `Object`; 1.72 adds the `parquet` sparse-switch case and calls `ParquetExporter.a(...):WritableMap`. Focused native class comparison: 26 selected, 22 identical, 4 changed, 0 missing, 1 ParquetExporter addition. See [legacy-export-smali-diff.md](original-apk-1.72/legacy-export-smali-diff.md). |
+| Legacy XLSX delta | 1.71 uses descending lexical order; 1.72 sorts `Result` names first, `Metadata` second, then `localeCompare` ascending. See [EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md](EXPORT_1.71_VS_1.72_LEGACY_ROUTE_DIFF.md). |
 | 1.71 lacks Parquet bundle symbols | `1.71-pseudo.js` search: no `PARQUET_FORMAT`, `getParquetOptionsFromState`, `parquetCompact`, or `keptAsCsv` |
 
 ## Limitations
