@@ -110,9 +110,9 @@ def extract_hasm_probe():
 def extract_hasm_closure_trace():
     """Extract complete raw-HASM functions reachable from export helpers."""
     header_re = re.compile(
-        r'^=> \\[(?:Async function|Function) #(\\d+)(?: "([^"]*)")? of (\\d+) bytes\\].*@ offset (0x[0-9a-fA-F]+)'
+        r'^=> \\[(?:Async function|Function) #(\d+)(?: "([^"]*)")? of (\d+) bytes\].*@ offset (0x[0-9a-fA-F]+)'
     )
-    closure_re = re.compile(r'function_id: (\\d+)')
+    closure_re = re.compile(r'function_id: (\d+)')
     functions = {}
     current = None
     body = []
@@ -135,11 +135,12 @@ def extract_hasm_closure_trace():
     if current is not None:
         functions[current["id"]] = {**current, "body": body}
 
-    target_terms = ("makePath", "sharePaths", "prepareExport", "onSubmit", "zip")
+    target_terms = ("makePath", "sharePaths", "prepareExport", "onSubmit")
     roots = {
         fid for fid, fn in functions.items()
         if any(term.casefold() in fn["name"].casefold() for term in target_terms)
-        or fid in (18345, 18346, 18347)
+        or fn["name"] in ("zip", "zipFolder", "zipFiles", "normalizeFilePath")
+        or fid in (18345, 18346, 18347, 18482)
     }
     included = set(roots)
     edges = []
@@ -186,7 +187,7 @@ def extract_hasm_closure_trace():
             "~~~",
             "",
         ]
-    HASM_CLOSURE_OUT.write_text("\\n".join(out) + "\\n", encoding="utf-8")
+    HASM_CLOSURE_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {HASM_CLOSURE_OUT} ({HASM_CLOSURE_OUT.stat().st_size} bytes), functions={len(included)}")
 
 def main():
