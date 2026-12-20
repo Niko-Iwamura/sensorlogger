@@ -99,7 +99,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace rewriteMetadata caching and dynamic timezone re-resolution; identify that writeMetadata/rewriteMetadata start fs.writeFile without awaiting or returning its Promise.
 - [ ] Runtime-fixture byte-for-byte Metadata.csv output, timezone changes between write/rewrite, hostile commas/newlines in model/settings, and metadata I/O failure.
 
-**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md),  [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md), and [EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md).
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md), [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md), and [EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md).
 
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
