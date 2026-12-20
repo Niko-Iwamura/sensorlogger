@@ -142,20 +142,43 @@ def extract_hasm_closure_trace():
         or fn["name"] in ("zip", "zipFolder", "zipFiles", "normalizeFilePath")
         or fid in (18345, 18346, 18347, 18482, 39519, 39938)
     }
+    parents_by_child = {}
+    children_by_parent = {}
+    for parent_id, fn in functions.items():
+        for line in fn["body"]:
+            for child_text in closure_re.findall(line):
+                child_id = int(child_text)
+                parents_by_child.setdefault(child_id, set()).add(parent_id)
+                children_by_parent.setdefault(parent_id, set()).add(child_id)
+
     included = set(roots)
-    edges = []
     frontier = [(fid, 0) for fid in roots]
-    while frontier and len(included) < 120:
+    while frontier and len(included) < 140:
         fid, depth = frontier.pop(0)
         if depth >= 5 or fid not in functions:
             continue
-        for line in functions[fid]["body"]:
-            for child_text in closure_re.findall(line):
-                child = int(child_text)
-                edges.append((fid, child))
-                if child in functions and child not in included:
-                    included.add(child)
-                    frontier.append((child, depth + 1))
+        for child_id in children_by_parent.get(fid, set()):
+            if child_id in functions and child_id not in included:
+                included.add(child_id)
+                frontier.append((child_id, depth + 1))
+
+    # Walk backwards from the two worker IDs named by the reconstructed
+    # pseudo-source. Their parents initialize captured environment slots.
+    ancestor_frontier = [(fid, 0) for fid in (39519, 39938)]
+    ancestors = set()
+    while ancestor_frontier and len(included) < 180:
+        fid, depth = ancestor_frontier.pop(0)
+        if depth >= 3:
+            continue
+        for parent_id in parents_by_child.get(fid, set()):
+            if parent_id in functions and parent_id not in ancestors:
+                ancestors.add(parent_id)
+                included.add(parent_id)
+                ancestor_frontier.append((parent_id, depth + 1))
+                # Include sibling closures created from the same environment.
+                for sibling_id in children_by_parent.get(parent_id, set()):
+                    if sibling_id in functions:
+                        included.add(sibling_id)
 
     out = [
         "# Hermes raw assembly — export helper closure trace",
@@ -165,15 +188,16 @@ def extract_hasm_closure_trace():
         "",
         f"Function blocks parsed: {len(functions)}",
         f"Root functions selected: {len(roots)}",
-        f"Functions retained (closure descendants through depth 5): {len(included)}",
+        f"Functions retained (closure descendants plus worker ancestors/siblings): {len(included)}",
         "",
         "## Function and closure index",
         "",
     ]
     for fid in sorted(included, key=lambda x: int(functions[x]["offset"], 16)):
         fn = functions[fid]
-        children = sorted({b for a, b in edges if a == fid})
-        out.append(f"- #{fid} {fn['name']} — {fn['size']} bytes @ {fn['offset']}; closure refs: {children}")
+        child_ids = sorted(children_by_parent.get(fid, set()))
+        parent_ids = sorted(parents_by_child.get(fid, set()))
+        out.append(f"- #{fid} {fn['name']} — {fn['size']} bytes @ {fn['offset']}; parents: {parent_ids}; closure refs: {child_ids}")
     out += ["", "## Complete function bodies", ""]
     for fid in sorted(included, key=lambda x: int(functions[x]["offset"], 16)):
         fn = functions[fid]
