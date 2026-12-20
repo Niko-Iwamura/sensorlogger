@@ -112,19 +112,19 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
   - [x] Combined CSV static source flow and reducer semantics (see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md)); original-app fixtures remain open.
   - [x] KML static route selection, header contract, XML template and direct field mapping (see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md)); malformed-input/encoding fixtures remain open.
   - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
-  - [ ] Parquet.
-- [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
+  - [x] Parquet-in-ZIP 1.72 static route, settings, JNI conversion contract, type inference, sidecar/media preservation and CSV fallback (see [EXPORT_UPDATE_ANALYSIS_1.72.md](EXPORT_UPDATE_ANALYSIS_1.72.md) and [NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md)); independent-reader and malformed-input fixtures remain open.
+- [x] Static trace of each format's input selection, filtering, filename path, metadata/sidecar inclusion, media preservation, output layout and cleanup is consolidated in [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md) and the linked format-specific reports. Remaining work is runtime fixture validation.
 - [x] Trace Combined CSV configuration, per-file parser construction, UTF-8 input/output, output header naming, resampling grid, half-open bucket boundaries, numeric reducers, categorical reducers, mode tie-break, absolute-value handling and forward-fill/blank-gap behaviour; see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md).
 - [ ] Runtime-validate Combined CSV with boundary, mixed-type, malformed, missing-value, multiple-rate and annotation fixtures; confirm source file enumeration order and exact output bytes.
 - [x] Trace JSON row schema and special-field conversion semantics; see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md).
-- [x] Trace SQLite database location, mmap PRAGMA, per-CSV dynamic tables, first-row type inference, bound row batches and StudyMetadata schema; see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md). Exact Tags tuple mapping and side-table ordering remain a source/runtime fixture task.
+- [x] Trace SQLite database location, mmap PRAGMA, per-CSV dynamic tables, first-row type inference, bound row batches, unconditional Tags table and tag-array inline INSERT, and conditional StudyMetadata schema/import; see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md). SQL literal escaping and effective async completion order remain runtime fixture tasks.
 - [x] Trace XLSX worksheet naming, descending file ordering, string cell arrays, 10,000-line cap, streaming UTF-8 reader and SheetJS serialization; see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md). Runtime fixtures remain open.
 - [x] Trace KML source filter, exact headers, timestamp and coordinate field mapping, document structure and lack of XML escaping; see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md). Runtime malformed/no-file fixtures remain open.
 - [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the obfuscated ZipFile/ZipParameters dependencies: DEFLATE level 2 (`FASTER`) for non-empty files, STORE for directories/empty files, UTF-8 entry names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted `listFiles()` traversal, root-folder policy, canonical relative entry names, timestamps, Linux file attributes and ZIP64 handling; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the ZIP worker's source-folder producer, temporary suffix producer, ZIP call, final filename producer, existence check and `fs.mv` source/destination order; see [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md).
 - [ ] Runtime-resolve the relative `.zip.tmp` base directory and exact captured temp-path alias; establish existing-final-file and failed-move cleanup behaviour, then run original-app ZIP fixtures for filename, entry-order, timestamp, hidden-file, symlink and empty-directory parity.
-- [ ] Confirm Parquet schema inference, text whitelist, empty/header-only files and CSV fallback with fixtures.
+- [ ] Runtime-validate Parquet schema inference, fixed text whitelist, empty/header-only/zero-byte files, mixed-type rows, CSV fallback, Zstandard output and independent-reader compatibility.
 - [x] Trace the filename-preset lookup by ID, use of the actual sequence array, date-token classification, device-ID provider call and keep-awake activation; see EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md.
 - [x] Recover the exact isPaidSubscriber truth table and setSubscription nullish-transition feedback side effect; subscription source normalization and full preset-row callback remain open. The callback excerpt confirms the custom-name denial and incompatible-pattern alert branches, but not every guard predicate.
 - [x] Trace the 1.5× available-disk-space preflight, ZIP wrapper call site, native ZIP worker and library-level archive-entry semantics; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md). Temporary-path base resolution and collision/failure behaviour remain runtime-fixture tasks.
@@ -241,7 +241,7 @@ For each fixture, record:
 1. Recover `Llz7` and native SensorManager behaviour.
 2. Trace BackgroundService and remaining native source adapters.
 3. Close writer/checkpoint/recovery uncertainty.
-4. Finish export matrix and Combined CSV algorithms.
+4. Static export matrix and Combined CSV algorithms are documented; finish export runtime fixtures and resolve ZIP relative-temp path behaviour.
 5. Finish Records/filter/naming and UI interaction matrix.
 6. Run original-app/device fixtures.
 7. Consolidate the implementation-ready specification.
