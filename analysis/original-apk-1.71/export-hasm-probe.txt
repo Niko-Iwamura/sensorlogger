@@ -108,7 +108,7 @@ This is a diagnostic excerpt from the raw Hermes assembly; function IDs and offs
      100: ==> 000001ba: <GetByIdShort>: <Reg8: 3, Reg8: 0, UInt8: 0, string_id: 162>  # String: 'globalThis' (Identifier)
 ~~~
 
-## Matches: 31
+## Matches: 35
 
 ### Match 1 — assembly line 212746
 
@@ -1010,7 +1010,67 @@ This is a diagnostic excerpt from the raw Hermes assembly; function IDs and offs
  1611910: ==> 00000024: <GetById>: <Reg8: 7, Reg8: 4, UInt8: 1, string_id: 64647>  # String: 'sharePaths' (Identifier)
 ~~~
 
-### Match 31 — assembly line 1678635
+### Match 31 — assembly line 1644683
+
+~~~text
+ 1644660: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+ 1644661: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+ 1644662: ==> 0000000a: <LoadConstZero>: <Reg8: 0>
+ 1644663: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 7, Reg8: 0>
+ 1644664: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 0>
+ 1644665: ==> 00000014: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+ 1644666: ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39518>  # Function: [#39518 ?anon_0_ of 610 bytes]: 2 params @ offset 0x0092233b
+ 1644667: ==> 0000001d: <Ret>: <Reg8: 1>
+ 1644668: 
+ 1644669: 
+ 1644670: ===============
+ 1644671: 
+ 1644672: => [Generator function #38942 "?anon_0_" of 31 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x00913a1f
+ 1644673: 
+ 1644674: Bytecode listing:
+ 1644675: 
+ 1644676: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>
+ 1644677: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+ 1644678: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+ 1644679: ==> 0000000a: <LoadConstZero>: <Reg8: 0>
+ 1644680: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+ 1644681: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+ 1644682: ==> 00000014: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>
+ 1644683: ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39519>  # Function: [#39519 ?anon_0_ of 908 bytes]: 2 params @ offset 0x0092259d
+ 1644683: ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39519>  # Function: [#39519 ?anon_0_ of 908 bytes]: 2 params @ offset 0x0092259d
+~~~
+
+### Match 32 — assembly line 1665167
+
+~~~text
+ 1665144: ==> 00000218: <JStrictEqual>: <Addr8: 13, Reg8: 12, Reg8: 13>  # Address: 00000225
+ 1665145: ==> 0000021c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 7, Reg8: 5>
+ 1665146: ==> 00000220: <JmpLong>: <Addr32: -490>  # Address: 00000036
+ 1665147: ==> 00000225: <Mov>: <Reg8: 2, Reg8: 7>
+ 1665148: ==> 00000228: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 7>
+ 1665149: ==> 0000022c: <Throw>: <Reg8: 6>
+ 1665150: ==> 0000022e: <JStrictEqual>: <Addr8: 32, Reg8: 3, Reg8: 5>  # Address: 0000024e
+ 1665151: ==> 00000232: <JStrictEqual>: <Addr8: 16, Reg8: 3, Reg8: 4>  # Address: 00000242
+ 1665152: ==> 00000236: <NewObjectWithBufferLong>: <Reg8: 3, UInt32: 1683, UInt32: 144425>  # Object: {'value': undefined, 'done': true}
+ 1665153: ==> 00000240: <Ret>: <Reg8: 3>
+ 1665154: ==> 00000242: <NewObjectWithBuffer>: <Reg8: 3, UInt16: 1683, UInt16: 50799>  # Object: {'value': null, 'done': true}
+ 1665155: ==> 00000248: <PutOwnBySlotIdx>: <Reg8: 3, Reg8: 0, UInt8: 0>
+ 1665156: ==> 0000024c: <Ret>: <Reg8: 3>
+ 1665157: ==> 0000024e: <Throw>: <Reg8: 0>
+ 1665158: ==> 00000250: <LoadConstUInt8>: <Reg8: 0, UInt8: 3>
+ 1665159: ==> 00000253: <Mov>: <Reg8: 2, Reg8: 0>
+ 1665160: ==> 00000256: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 0>
+ 1665161: ==> 0000025a: <LoadConstString>: <Reg8: 18, string_id: 16133>  # String: 'Generator functions may not be called on executing generators' (String)
+ 1665162: ==> 0000025e: <CallBuiltin>: <Reg8: 0, UInt8: 44, UInt8: 2>  # Built-in function: [#44 throwTypeError]
+ 1665163: 
+ 1665164: 
+ 1665165: ===============
+ 1665166: 
+ 1665167: => [Function #39519 "?anon_0_" of 908 bytes]: 2 params, frame size=43, strict=1, exc handler=1, debug info=0  @ offset 0x0092259d
+ 1665167: => [Function #39519 "?anon_0_" of 908 bytes]: 2 params, frame size=43, strict=1, exc handler=1, debug info=0  @ offset 0x0092259d
+~~~
+
+### Match 33 — assembly line 1678635
 
 ~~~text
  1678612: ==> 0000008b: <NewObjectWithBuffer>: <Reg8: 5, UInt16: 1683, UInt16: 50799>  # Object: {'value': null, 'done': true}
@@ -1038,5 +1098,65 @@ This is a diagnostic excerpt from the raw Hermes assembly; function IDs and offs
  1678634: ==> 000000dd: <LoadFromEnvironment>: <Reg8: 9, Reg8: 7, UInt8: 13>
  1678635: ==> 000000e1: <GetById>: <Reg8: 12, Reg8: 9, UInt8: 2, string_id: 49826>  # String: 'prepareExport' (Identifier)
  1678635: ==> 000000e1: <GetById>: <Reg8: 12, Reg8: 9, UInt8: 2, string_id: 49826>  # String: 'prepareExport' (Identifier)
+~~~
+
+### Match 34 — assembly line 1683092
+
+~~~text
+ 1683069: ==> 00000014: <JmpTrue>: <Addr8: 19, Reg8: 3>  # Address: 00000027
+ 1683070: ==> 00000017: <LoadParam>: <Reg8: 4, UInt8: 2>
+ 1683071: ==> 0000001a: <LoadConstString>: <Reg8: 2, string_id: 25286>  # String: 'node_not_found' (String)
+ 1683072: ==> 0000001e: <LoadConstUndefined>: <Reg8: 0>
+ 1683073: ==> 00000020: <Call2>: <Reg8: 2, Reg8: 4, Reg8: 0, Reg8: 2>
+ 1683074: ==> 00000025: <Jmp>: <Addr8: 18>  # Address: 00000037
+ 1683075: ==> 00000027: <GetById>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 42570>  # String: 'measure' (Identifier)
+ 1683076: ==> 0000002d: <CreateClosure>: <Reg8: 1, Reg8: 1, function_id: 39937>  # Function: [#39937  of 19 bytes]: 4 params @ offset 0x00931254
+ 1683077: ==> 00000032: <Call2>: <Reg8: 1, Reg8: 2, Reg8: 3, Reg8: 1>
+ 1683078: ==> 00000037: <LoadConstUndefined>: <Reg8: 0>
+ 1683079: ==> 00000039: <Ret>: <Reg8: 0>
+ 1683080: 
+ 1683081: 
+ 1683082: ===============
+ 1683083: 
+ 1683084: => [Generator function #39898 "?anon_0_" of 20 bytes]: 1 params, frame size=2, strict=1, exc handler=0, debug info=0  @ offset 0x00930075
+ 1683085: 
+ 1683086: Bytecode listing:
+ 1683087: 
+ 1683088: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 4>
+ 1683089: ==> 00000003: <LoadConstZero>: <Reg8: 0>
+ 1683090: ==> 00000005: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 0>
+ 1683091: ==> 00000009: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+ 1683092: ==> 0000000d: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39938>  # Function: [#39938 ?anon_0_ of 1513 bytes]: 1 params @ offset 0x00931267
+ 1683092: ==> 0000000d: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39938>  # Function: [#39938 ?anon_0_ of 1513 bytes]: 1 params @ offset 0x00931267
+~~~
+
+### Match 35 — assembly line 1684651
+
+~~~text
+ 1684628: ==> 0000015d: <LoadConstUInt8>: <Reg8: 0, UInt8: 3>
+ 1684629: ==> 00000160: <Mov>: <Reg8: 2, Reg8: 0>
+ 1684630: ==> 00000163: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+ 1684631: ==> 00000167: <LoadConstString>: <Reg8: 24, string_id: 16133>  # String: 'Generator functions may not be called on executing generators' (String)
+ 1684632: ==> 0000016b: <CallBuiltin>: <Reg8: 0, UInt8: 44, UInt8: 2>  # Built-in function: [#44 throwTypeError]
+ 1684633: 
+ 1684634: 
+ 1684635: ===============
+ 1684636: 
+ 1684637: => [Function #39937 "" of 19 bytes]: 4 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x00931254
+ 1684638: 
+ 1684639: Bytecode listing:
+ 1684640: 
+ 1684641: ==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+ 1684642: ==> 00000003: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 0>
+ 1684643: ==> 00000007: <LoadConstUndefined>: <Reg8: 0>
+ 1684644: ==> 00000009: <LoadParam>: <Reg8: 1, UInt8: 3>
+ 1684645: ==> 0000000c: <Call2>: <Reg8: 1, Reg8: 2, Reg8: 0, Reg8: 1>
+ 1684646: ==> 00000011: <Ret>: <Reg8: 1>
+ 1684647: 
+ 1684648: 
+ 1684649: ===============
+ 1684650: 
+ 1684651: => [Function #39938 "?anon_0_" of 1513 bytes]: 1 params, frame size=27, strict=1, exc handler=1, debug info=0  @ offset 0x00931267
+ 1684651: => [Function #39938 "?anon_0_" of 1513 bytes]: 1 params, frame size=27, strict=1, exc handler=1, debug info=0  @ offset 0x00931267
 ~~~
 
