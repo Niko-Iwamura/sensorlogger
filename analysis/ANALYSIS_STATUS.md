@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-20  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `ef7c91f2d93184a0be334bf6463484bfd89803f3`  
+**Last reviewed branch HEAD:** `124e0ef8a32e26cf759e7482ab35c849c32f9005`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
