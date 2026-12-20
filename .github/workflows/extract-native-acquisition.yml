@@ -83,6 +83,18 @@ jobs:
               cp "$file" "$zip_dest/$rel"
             done
             grep -R -n -E 'RNZipArchive|zipFolder|zipFiles|zipWithPassword|zipArchiveProgressEvent|zipFolderWithPassword|zipFilesWithPassword' "$decoded"/smali* > "$zip_dest/zip-api-reference-index.txt" 2>/dev/null || true
+
+            # Retain the R8-obfuscated Zip4j-side classes directly referenced
+            # by RNZipArchiveModule and its worker. Their names are recovered
+            # from invoke/type descriptors in the matched Smali.
+            for class_name in Lg4a Lha1 Ln4a Lsx2 Lb1 Ldi0 Lnk6 Lf4a; do
+              file="$(find "$decoded" -type f -name "$class_name.smali" -print -quit)"
+              if [ -n "$file" ]; then
+                rel="${file#"$decoded"/}"
+                mkdir -p "$zip_dest/$(dirname "$rel")"
+                cp "$file" "$zip_dest/$rel"
+              fi
+            done
           done
 
           python3 - <<'PY'
