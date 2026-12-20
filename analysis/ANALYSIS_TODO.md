@@ -99,7 +99,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace rewriteMetadata caching and dynamic timezone re-resolution; identify that writeMetadata/rewriteMetadata start fs.writeFile without awaiting or returning its Promise.
 - [ ] Runtime-fixture byte-for-byte Metadata.csv output, timezone changes between write/rewrite, hostile commas/newlines in model/settings, and metadata I/O failure.
 
-**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md), and [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md).
+**Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md),  [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md), and [EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md).
 
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
@@ -123,8 +123,11 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Trace JSON and SQLite schemas, types, nulls and relationship/metadata layout.
 - [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
 - [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
-- [ ] Trace ZIP directory structure, path preservation and archive naming.
+- [ ] Trace ZIP directory structure, path preservation and archive naming; the preparation call site and 1.5× free-space preflight are now documented, but archive internals remain untraced.
 - [ ] Confirm Parquet schema inference, text whitelist, empty/header-only files and CSV fallback with fixtures.
+- [x] Trace the filename-preset lookup by ID, use of the actual sequence array, date-token classification, device-ID provider call and keep-awake activation; see EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md.
+- [x] Recover the exact isPaidSubscriber truth table and setSubscription nullish-transition feedback side effect; subscription source normalization and full preset-row callback remain open.
+- [x] Trace the 1.5× available-disk-space preflight and ZIP wrapper call site; archive entry internals remain open.
 - [ ] Compare every export option visible in the original UI with the implementation branch that consumes it.
 - [ ] Document known original defects separately from compatibility requirements and recommended rebuild corrections.
 
