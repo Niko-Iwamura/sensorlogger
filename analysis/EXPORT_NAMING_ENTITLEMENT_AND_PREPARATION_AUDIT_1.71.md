@@ -1,6 +1,6 @@
 # Export naming entitlement and preparation audit — Sensor Logger 1.71
 
-**Status:** static state-helper and preparation-path findings documented; the exact UTC token producer and runtime entitlement fixtures remain open.  
+**Status:** static state-helper, preparation path and UTC token producer documented; runtime entitlement and filename fixtures remain open.  
 **Branch:** `inspect-original-apks`  
 **Evidence:** reconstructed Hermes HBC99 pseudo-source in `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md` and `analysis/CONTINUED_EXPORT_TRACE.md`. These are decompiler reconstructions, not original JavaScript. HBC line numbers below refer to the reconstructed source.
 
@@ -77,7 +77,7 @@ The traced `prepareExport` path:
 
 Evidence: HBC 1059597 onward; the preset lookup/sequence/date-token test/device-ID call are at 1059716–1059744. Keep-awake activation is at 1059745–1059750. Queue semantics are documented in `CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md` (queueExportTask 684411–684438; processQueue 681307–681487).
 
-**Limit of this evidence:** the trace excerpt establishes that the UTC token is a consumer input to `makePath`, and that preparation inspects whether the preset uses a date token. It does not expose a complete, unambiguous producer expression for the UTC-formatted string. The exact format, precision, timezone conversion and punctuation therefore remain unresolved. Absence of `toISOString` in the focused report excerpts is not proof that the original bundle never calls it.
+**Follow-up resolution:** the per-recording worker passes `record.path` as `makePath` argument 0. The recording writer defines `record.path = curFileDir`, and `makeCurFileDir` produces the UTC folder component `YYYY-MM-DD_HH-MM-SS`. The UTC token is therefore a stored recording-directory component, not a call-time `toISOString()` result. Full chain: [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md).
 
 ### 1.5 Storage preflight and ZIP branch
 
@@ -161,7 +161,7 @@ The `finally`/failure behaviour must be taken from the full worker path before i
 
 ### P0 — finish filename producer and entitlement call path
 
-- [ ] Recover the complete `prepareExport` argument/data flow and identify the producer of `DATETIME_UTC_FORMATTED`; record the exact expression, timezone, precision and output bytes.
+- [x] Recover the `prepareExport` argument/data flow and producer of `DATETIME_UTC_FORMATTED`: `record.path` → `curFileDir` → UTC `YYYY-MM-DD_HH-MM-SS`. [Runtime filename/output fixtures](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md) remain open.
 - [ ] Trace the subscription source/store initialization and every write path; establish whether the normal free-tier state is `"free"`, nullish, or another representation.
 - [ ] Recover the complete export preset-row callback around HBC 1372232, including the exact subscription-nag predicate and the `AGGREGATION_OPTION`/format compatibility condition.
 - [ ] Add truth-table tests for `isPaidSubscriber` and transition tests for `setSubscription`.
