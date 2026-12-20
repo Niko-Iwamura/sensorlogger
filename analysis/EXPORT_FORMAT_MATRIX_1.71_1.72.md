@@ -7,6 +7,12 @@
 
 > Hermes source line numbers are reconstructed pseudo-source locations, not original JS source lines. Smali/DEX anchors identify the native implementation. None of the output claims below represents a runtime export test.
 
+## Evidence/version scope
+
+The detailed JavaScript/Hermes and native DEX/Smali internals for the legacy ZIP, JSON, SQLite, XLSX, Combined CSV and KML routes in this matrix are reconstructed primarily from the checked-in 1.71 base APK evidence. The 1.72 APK evidence confirms that the legacy format routes remain in the dispatcher and that a distinct Parquet-in-ZIP route is added; it does **not** establish byte-for-byte identity of every legacy helper body across both releases. The ZIP module/dependency implementation has its own explicit 1.71/1.72 Smali comparison, and the Wi-Fi helper also has a method-body comparison. Treat other legacy-format internal deltas as not yet independently diffed rather than assuming they are identical.
+
+The 1.72-specific Parquet route is analyzed separately against its Hermes pseudo-source, DEX wrapper and ARM64 JNI library in [EXPORT_UPDATE_ANALYSIS_1.72.md](EXPORT_UPDATE_ANALYSIS_1.72.md). Static analysis does not replace original-app output fixtures.
+
 ## 1. Format and implementation matrix
 
 | Format / extension | Availability | Engine | Input selection | Output layout and important behaviour |
