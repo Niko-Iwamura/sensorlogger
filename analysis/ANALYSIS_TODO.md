@@ -109,17 +109,13 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
   - [ ] JSON.
   - [ ] SQLite.
   - [ ] XLSX.
-  - [ ] Combined CSV.
+  - [x] Combined CSV static source flow and reducer semantics (see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md)); original-app fixtures remain open.
   - [ ] KML.
   - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
   - [ ] Parquet.
 - [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
-- [ ] Trace the complete Combined CSV algorithm.
-  - [ ] Bin boundary inclusivity and timestamp alignment.
-  - [ ] Numeric aggregation options and even-count median.
-  - [ ] Categorical mode ties and missing values.
-  - [ ] Upsampling / forward-fill behaviour and gaps.
-  - [ ] Annotation and nonnumeric source handling.
+- [x] Trace Combined CSV configuration, per-file parser construction, UTF-8 input/output, output header naming, resampling grid, half-open bucket boundaries, numeric reducers, categorical reducers, mode tie-break, absolute-value handling and forward-fill/blank-gap behaviour; see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md).
+- [ ] Runtime-validate Combined CSV with boundary, mixed-type, malformed, missing-value, multiple-rate and annotation fixtures; confirm source file enumeration order and exact output bytes.
 - [ ] Trace JSON and SQLite schemas, types, nulls and relationship/metadata layout.
 - [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
 - [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
