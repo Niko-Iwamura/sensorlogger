@@ -123,11 +123,12 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [ ] Trace JSON and SQLite schemas, types, nulls and relationship/metadata layout.
 - [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
 - [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
-- [ ] Trace ZIP directory structure, path preservation and archive naming; the preparation call site and 1.5× free-space preflight are now documented, but archive internals remain untraced.
+- [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
+- [ ] Trace the obfuscated ZipFile/ZipParameters dependencies to prove nested folder traversal, hidden-file policy, archive entry names/order/timestamps, and compression method; resolve the captured source/destination path slots, temp-file rename/collision behaviour, and run original-app ZIP fixtures.
 - [ ] Confirm Parquet schema inference, text whitelist, empty/header-only files and CSV fallback with fixtures.
 - [x] Trace the filename-preset lookup by ID, use of the actual sequence array, date-token classification, device-ID provider call and keep-awake activation; see EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md.
 - [x] Recover the exact isPaidSubscriber truth table and setSubscription nullish-transition feedback side effect; subscription source normalization and full preset-row callback remain open. The callback excerpt confirms the custom-name denial and incompatible-pattern alert branches, but not every guard predicate.
-- [x] Trace the 1.5× available-disk-space preflight and ZIP wrapper call site; archive entry internals remain open.
+- [x] Trace the 1.5× available-disk-space preflight, ZIP wrapper call site, and native ZIP worker. Remaining library-level archive-entry semantics and temp-file collision handling are listed in the ZIP wrapper report.
 - [ ] Compare every export option visible in the original UI with the implementation branch that consumes it.
 - [ ] Document known original defects separately from compatibility requirements and recommended rebuild corrections.
 
