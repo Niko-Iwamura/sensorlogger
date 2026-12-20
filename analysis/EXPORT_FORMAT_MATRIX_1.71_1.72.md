@@ -11,7 +11,7 @@
 
 | Format / extension | Availability | Engine | Input selection | Output layout and important behaviour |
 |---|---|---|---|---|
-| ZIP .zip | 1.71 and 1.72 | RNZipArchive wrapper (zipFolder / zipFiles) | A directory source selects folder zipping; a list source selects file zipping. The wrapper strips file:// from local paths. | Packages the selected folder or file list. Exact entry ordering, compression settings, hidden-file handling and output naming under unusual storage providers remain fixture items. |
+| ZIP .zip | 1.71 and 1.72 | RNZipArchive wrapper (zipFolder / zipFiles) plus native Zip4j worker | Directory source selects folder zipping; file-list source selects file zipping. Wrapper strips `file://`. Export worker supplies `DocumentDirectoryPath/record.path` and `extension + ".tmp"` (ZIP: `.zip.tmp`). | Static contract: DEFLATE level 2 (`FASTER`) for files, STORE for directories/empty files, UTF-8 names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted traversal, recording-root omission, canonical relative entry paths, timestamps/attributes and ZIP64. Temporary destination is relative at the native boundary; its base directory and collision/cleanup behaviour still require runtime fixtures. See [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md) and [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md). |
 | JSON .json | 1.71 and 1.72 | Android exportRecording bridge → native ikb dispatcher → jkb JSON writer | Enumerates source CSV files. Skips empty lines and manifest.csv; does not explicitly exclude Metadata.csv or the later-generated Tags.csv. | One flat JSON array of row objects. Each row includes a sensor property from the source filename and CSV header/value pairs. Ordinary cell values are strings. serviceUUIDs pipe-delimited content becomes an array; _decoded pipe-delimited content is restored to JSON and merged when parseable. Literal-comma splitting; quoted commas are not supported. |
 | SQLite .sqlite | 1.71 and 1.72 | JS helper using Expo SQLite | CSV pass excludes Metadata.csv, Tags.csv and manifest.csv; Annotation.csv is included. | StudyMetadata and Tags tables plus one dynamic table per selected CSV. Column names replace spaces with underscores. Types are inferred from the first data value: INTEGER, REAL, BOOLEAN (true/false) or TEXT. Rows with a field count different from the header are skipped. Uses literal-comma splitting, not quoted CSV parsing. |
 | XLSX .xlsx | 1.71 and 1.72 | JS helper using SheetJS | Selects CSV files and sorts filenames lexically, then reverses order. Does not use the Combined CSV/SQLite exclusion list; Metadata.csv is a candidate. | One SheetJS worksheet per CSV; sheet name is filename without .csv. Actual OOXML .xlsx. Per-sheet row input silently stops at 10,000 rows. Uses literal-comma CSV splitting, so quoted commas are not handled. |
@@ -125,7 +125,7 @@ The result is a mixed ZIP, not a guarantee that every input CSV becomes Parquet.
 | Combined CSV even-count median is upper-middle; mode tie is first encountered. | Preserve exact aggregation results if exported numeric compatibility is required. |
 | KML selects only canonical Location.csv. | Preserve canonical-only selection unless user explicitly enables a different route policy. |
 | Parquet can preserve selected CSVs as fallbacks. | Keep the fallback list visible and retain the original CSV bytes for failed conversions. |
-| ZIP internals are not established by the wrapper alone. | Validate actual archive layout with fixtures before choosing path/order/compression defaults. |
+| ZIP internals are statically traced against the matched native DEX/Smali. | Runtime-confirm the relative `.zip.tmp` base, temp-to-final move, existing-file collision handling and actual archive output with original-app fixtures. |
 
 ## 6. 1.71 / 1.72 version delta
 
@@ -147,7 +147,7 @@ For each format, run the original and the rebuild against identical recording fo
 - XLSX: duplicate sheet names and 9,999/10,000/10,001 row boundaries.
 - Combined CSV: exact bin edges, even median, mode ties, null buckets, forward-fill, mixed types and source exhaustion.
 - KML: no Location.csv, empty Location.csv, malformed coordinates, missing altitude/time.
-- ZIP: folder versus explicit file list, nested segments, hidden files, nested media and repeated export after Tags.csv creation.
+- ZIP: folder versus explicit file list, entry ordering, timestamps, hidden files, symlinks, empty directories, nested media, relative `.zip.tmp` resolution, existing-final-file collision and repeated export after Tags.csv creation.
 - Parquet: zero-byte/header-only CSVs, overfull/missing fields, mixed-type later rows, fixed-string whitelist, compact precision protections, Zstandard levels, native library load failure and existing-output deletion failure.
 
 Do not describe any of these as runtime-tested until fixtures have actually been run on the original APK and compared with rebuild output.
