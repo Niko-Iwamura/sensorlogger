@@ -110,7 +110,7 @@ def extract_hasm_probe():
 def extract_hasm_closure_trace():
     """Extract complete raw-HASM functions reachable from export helpers."""
     header_re = re.compile(
-        r'^=> \\[(?:Async function|Function) #(\d+)(?: "([^"]*)")? of (\d+) bytes\].*@ offset (0x[0-9a-fA-F]+)'
+        r'^=> \[(?:Async function|Function) #(\d+)(?: "([^"]*)")? of (\d+) bytes\].*@ offset (0x[0-9a-fA-F]+)'
     )
     closure_re = re.compile(r'function_id: (\d+)')
     functions = {}
