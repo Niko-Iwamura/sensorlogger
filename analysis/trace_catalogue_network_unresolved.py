@@ -21,7 +21,7 @@ FUNCTIONS = [
     "getUpdates", "useNetInfo",
     "reScanAndLoadWifiList", "startScan",
     "setSensorEnabled", "setSensorSpeed", "getSensorEnabled", "getSensorSpeed",
-    "RecordingsScreen", "SortByView", "TagsScreen", "calculateAllTags",
+    "RecordingsScreen", "DetailsScreen", "SortByView", "TagsScreen", "calculateAllTags",
     "onToggleTag", "gotData", "ExportScreen", "RenderSection",
     "NamingPatternToken", "getSubscription", "isPaidSubscriber",
 ]
@@ -83,6 +83,7 @@ def main():
             continue
         for n, index in enumerate(hits[:3], 1):
             after = (
+                1800 if name == "DetailsScreen" else
                 900 if name == "RecordingsScreen" else
                 680 if name == "SortByView" else
                 740 if name == "TagsScreen" else
