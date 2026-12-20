@@ -1,6 +1,6 @@
 # Filename preset and export-path audit — Sensor Logger 1.71
 
-**Status:** static HBC path construction and all 18 preset sequences recovered; UTC-formatted token provenance and runtime output fixtures remain open.  
+**Status:** static HBC path construction, all 18 preset sequences and UTC-formatted token provenance recovered; runtime output fixtures remain open.  
 **Branch:** `inspect-original-apks`  
 **Reference:** Sensor Logger Android 1.71  
 **Evidence:** reconstructed Hermes HBC99 pseudo-source in `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`. This is decompiler output, not original JavaScript. Source line numbers below refer to that reconstructed pseudo-source.
@@ -78,7 +78,7 @@ Inside `makePath`, this token is returned directly from the first supplied argum
 
 Source: HBC 1059270–1059289.
 
-**Still unresolved:** identify the caller-side construction of that first argument and prove its exact format. The existing trace establishes the consumer contract, not the producer contract. Do not claim that this is necessarily `Date.toISOString()` until the producer is traced.
+**Producer resolved:** the per-recording worker passes `record.path` as argument 0. The recording writer defines `record.path = curFileDir`, a UTC directory component formatted `YYYY-MM-DD_HH-MM-SS`. This is not `record.date` (`start.toISOString()`). See [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md).
 
 ### `DATETIME_UTC_EPOCH`
 
@@ -133,7 +133,7 @@ The local rebuild excludes cloud/publishing features; these findings concern loc
 
 - Store preset ID and token sequence separately; never reconstruct the sequence by splitting the ID.
 - Preserve the preset-3 mismatch as a documented original defect if strict output compatibility is required.
-- Treat UTC-formatted input as a producer-owned value until its source is traced.
+- Preserve the UTC folder component as a distinct producer-owned value; do not regenerate it from `record.date`.
 - Keep epoch units in milliseconds.
 - Make the local token's locale/time-zone dependence explicit in tests.
 
@@ -143,7 +143,7 @@ For a deterministic native filename format, use a fixed locale and explicit time
 
 ### Remaining fixtures / source work
 
-- [ ] Trace the producer of the `DATETIME_UTC_FORMATTED` argument into `makePath` (exact format, timezone, precision and punctuation).
+- [x] Trace the producer of `DATETIME_UTC_FORMATTED`: `record.path` / `curFileDir` / UTC `YYYY-MM-DD_HH-MM-SS`. Runtime output fixtures remain open.
 - [ ] Resolve how the app store normalizes a free-tier subscription before the preset-row callback checks non-null.
 - [ ] Run all 18 presets against a fixed recording title, timestamp, device ID and aggregation configuration; capture actual output paths.
 - [ ] Repeat local-date tests under at least one `MM/DD/YYYY` and one `DD/MM/YYYY` locale, 12-hour and 24-hour clocks, and time-zone/DST transitions.
@@ -166,7 +166,7 @@ makePath(utcFormatted, recordingName, timestamp, sequence, deviceId, aggregation
                 timePart = date.toLocaleTimeString()
                 replace "/" and ":" in datePart + "_" + timePart with "-"
             DATETIME_UTC_FORMATTED:
-                utcFormatted                 // pass-through; producer not yet traced
+                record.path                  // curFileDir: UTC YYYY-MM-DD_HH-MM-SS
             DATETIME_UTC_EPOCH:
                 Date(timestamp).getTime()    // milliseconds
             DEVICE_ID:
