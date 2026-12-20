@@ -107,19 +107,19 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 
 - [x] Build a single 1.71/1.72 export matrix covering ZIP, JSON, SQLite, XLSX, Combined CSV, KML and 1.72 Parquet-in-ZIP, with engine, input filters, output layout, sidecars, option semantics, version delta and fixture gaps (see EXPORT_FORMAT_MATRIX_1.71_1.72.md).
   - [x] JSON native dispatcher, CSV selection, row-field mapping, _decoded flattening and serviceUUIDs conversion (see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md)); runtime fixtures remain open.
-  - [ ] SQLite.
-  - [ ] XLSX.
+  - [x] SQLite static path, dynamic schema/type inference, StudyMetadata side-table, CSV row batching and open/PRAGMA path (see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md)); exact Tags row mapping/SQL order and runtime fixtures remain open.
+  - [x] XLSX static file ordering, worksheet naming, chunked UTF-8 reader, row cap, SheetJS AOA conversion and base64 write (see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md)); runtime fixtures remain open.
   - [x] Combined CSV static source flow and reducer semantics (see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md)); original-app fixtures remain open.
-  - [ ] KML.
+  - [x] KML static route selection, header contract, XML template and direct field mapping (see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md)); malformed-input/encoding fixtures remain open.
   - [x] ZIP / raw recording archive (static native archive semantics traced; runtime parity fixtures remain open).
   - [ ] Parquet.
 - [ ] For each format, trace input selection, filtering, filename generation, metadata inclusion, media inclusion, output layout and cleanup.
 - [x] Trace Combined CSV configuration, per-file parser construction, UTF-8 input/output, output header naming, resampling grid, half-open bucket boundaries, numeric reducers, categorical reducers, mode tie-break, absolute-value handling and forward-fill/blank-gap behaviour; see [COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md](COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md).
 - [ ] Runtime-validate Combined CSV with boundary, mixed-type, malformed, missing-value, multiple-rate and annotation fixtures; confirm source file enumeration order and exact output bytes.
 - [x] Trace JSON row schema and special-field conversion semantics; see [JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md](JSON_EXPORT_NATIVE_SERIALIZATION_1.71.md).
-- [ ] Trace SQLite schemas, types, nulls and relationship/metadata layout; runtime-validate JSON empty/header-only/malformed/mixed cases, duplicate headers, _decoded, serviceUUIDs, file ordering and repeated sidecar exports.
-- [ ] Trace XLSX worksheet naming, cell typing, row/column limits and media behaviour.
-- [ ] Trace KML route source selection, coordinates, timestamps and malformed/missing-location handling.
+- [x] Trace SQLite database location, mmap PRAGMA, per-CSV dynamic tables, first-row type inference, bound row batches and StudyMetadata schema; see [SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md](SQLITE_EXPORT_SCHEMA_AND_IMPORT_1.71.md). Exact Tags tuple mapping and side-table ordering remain a source/runtime fixture task.
+- [x] Trace XLSX worksheet naming, descending file ordering, string cell arrays, 10,000-line cap, streaming UTF-8 reader and SheetJS serialization; see [XLSX_EXPORT_SHEETSJS_1.71_1.72.md](XLSX_EXPORT_SHEETSJS_1.71_1.72.md). Runtime fixtures remain open.
+- [x] Trace KML source filter, exact headers, timestamp and coordinate field mapping, document structure and lack of XML escaping; see [KML_EXPORT_NATIVE_WRITER_1.71.md](KML_EXPORT_NATIVE_WRITER_1.71.md). Runtime malformed/no-file fixtures remain open.
 - [x] Trace the ZIP JavaScript wrapper, RNZipArchive native module registration, compression-level mapping, background worker, top-level directory enumeration, and progress-event payload; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the obfuscated ZipFile/ZipParameters dependencies: DEFLATE level 2 (`FASTER`) for non-empty files, STORE for directories/empty files, UTF-8 entry names, hidden-file inclusion, symlink exclusion/dangling-link failure, recursive unsorted `listFiles()` traversal, root-folder policy, canonical relative entry names, timestamps, Linux file attributes and ZIP64 handling; see [ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md](ZIP_WRAPPER_AND_EXPORT_HANDOFF_1.71.md).
 - [x] Trace the ZIP worker's source-folder producer, temporary suffix producer, ZIP call, final filename producer, existence check and `fs.mv` source/destination order; see [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md).
