@@ -7,6 +7,9 @@ on:
       - ".github/workflows/extract-native-acquisition.yml"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
+permissions:
+  contents: write
+
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -69,7 +72,44 @@ jobs:
               fi
             done
             grep -R -n -E 'SensorManager;->|SensorEvent;->|SensorEventListener|registerListener|unregisterListener|onSensorChanged|TYPE_ACCELEROMETER|TYPE_MAGNETIC_FIELD' "$decoded"/smali* > "$dest/sensor-api-reference-index.txt" 2>/dev/null || true
+
+            # Retain the actual RNZipArchive native implementation and any
+            # bridge/TurboModule registration classes for both APK versions.
+            zip_dest="output/native-zip-smali/$version"
+            mkdir -p "$zip_dest"
+            grep -R -l -E 'RNZipArchive|zipFolder|zipFiles|zipWithPassword|zipArchiveProgressEvent|zipFolderWithPassword|zipFilesWithPassword' "$decoded"/smali* 2>/dev/null | while IFS= read -r file; do
+              rel="${file#"$decoded"/}"
+              mkdir -p "$zip_dest/$(dirname "$rel")"
+              cp "$file" "$zip_dest/$rel"
+            done
+            grep -R -n -E 'RNZipArchive|zipFolder|zipFiles|zipWithPassword|zipArchiveProgressEvent|zipFolderWithPassword|zipFilesWithPassword' "$decoded"/smali* > "$zip_dest/zip-api-reference-index.txt" 2>/dev/null || true
           done
+
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("output/native-zip-smali")
+          for version in ("1.71", "1.72"):
+              folder = root / version
+              rows = [
+                  "# RNZipArchive native Smali trace",
+                  "",
+                  f"Generated from the original Sensor Logger {version} base APK using apktool.",
+                  "These are DEX/Smali disassembly excerpts, not original Java/Kotlin source.",
+                  "",
+              ]
+              files = sorted(folder.rglob("*.smali")) if folder.exists() else []
+              rows += [f"Matched Smali files: {len(files)}", ""]
+              for path in files:
+                  body = path.read_text(encoding="utf-8", errors="replace")
+                  descriptor = next((line.strip() for line in body.splitlines() if line.startswith(".class ")), "descriptor unknown")
+                  rows += [f"## {path.relative_to(folder)}", "", descriptor, "", "~~~smali", body.rstrip(), "~~~", ""]
+              index = folder / "zip-api-reference-index.txt"
+              if index.exists():
+                  rows += ["## API reference index", "", "~~~text", index.read_text(encoding="utf-8", errors="replace").rstrip(), "~~~", ""]
+              output = Path(f"analysis/original-apk-{version}/native-zip-smali-trace.txt")
+              output.parent.mkdir(parents=True, exist_ok=True)
+              output.write_text("\n".join(rows), encoding="utf-8")
+          PY
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -94,3 +134,14 @@ jobs:
           path: output/native-acquisition-smali/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Commit ZIP native implementation trace
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/original-apk-1.71/native-zip-smali-trace.txt analysis/original-apk-1.72/native-zip-smali-trace.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add native ZIP archive implementation traces"
+            git push origin HEAD
+          fi
