@@ -6,6 +6,8 @@ from pathlib import Path
 
 SOURCE = Path("analysis/original-apk-1.71/original-app-pseudo.js.gz")
 OUT = Path("analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md")
+HASMSOURCE = Path("analysis/original-apk-1.71/original-app.hasm.gz")
+HASMOUT = Path("analysis/original-apk-1.71/export-hasm-probe.txt")
 
 FUNCTIONS = [
     "updateRecording", "updateRecordingName", "addRecording",
@@ -57,6 +59,51 @@ def owner_marker(lines, index, lookback=600):
         if m:
             return f"{m.group(1).strip()} (line {i+1})"
     return "no nearby Original name marker"
+
+
+def extract_hasm_probe():
+    """Probe the raw Hermes assembly around export helper function IDs."""
+    if not HASMSOURCE.is_file():
+        raise SystemExit(f"missing Hermes assembly: {HASMSOURCE}")
+    head = []
+    matches = []
+    ring = []
+    with gzip.open(HASMSOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if line_no <= 100:
+                head.append(f"{line_no:>8}: {line.rstrip()}")
+            ring.append((line_no, line.rstrip()))
+            if len(ring) > 24:
+                ring.pop(0)
+            if re.search(r"18345|18346|18347|makePath|sharePaths|prepareExport|zipFolder|zipFiles", line, re.I):
+                matches.append((line_no, list(ring), line.rstrip()))
+    out = [
+        "# Hermes assembly probe — export call graph",
+        "",
+        f"Source: {HASMSOURCE}",
+        "This is a diagnostic excerpt from the raw Hermes assembly; function IDs and offsets must be checked against the HBC function table.",
+        "",
+        "## File header / format sample",
+        "",
+        "~~~text",
+        *head,
+        "~~~",
+        "",
+        f"## Matches: {len(matches)}",
+        "",
+    ]
+    for n, (line_no, context, match) in enumerate(matches[:120], 1):
+        out += [
+            f"### Match {n} — assembly line {line_no}",
+            "",
+            "~~~text",
+            *[f"{i:>8}: {text}" for i, text in context],
+            f"{line_no:>8}: {match}",
+            "~~~",
+            "",
+        ]
+    HASMOUT.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"Wrote {HASMOUT} ({HASMOUT.stat().st_size} bytes), matches={len(matches)}")
 
 def main():
     if not SOURCE.is_file():
@@ -162,6 +209,7 @@ def main():
             ]
 
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
+    extract_hasm_probe()
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
     for name in FUNCTIONS:
         print(f"{name}: {sum(('Original name: ' + name) in line for line in lines)} marker(s)")
