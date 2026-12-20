@@ -88,7 +88,7 @@ For title, description, asked and value:
 
 The `optional` property is inserted as its raw value, matching the declared BOOLEAN column. The tuple builder uses literal string concatenation, then executes the complete `INSERT INTO StudyMetadata VALUES ...;` string through the asynchronous `runSql(db, sql, [])` wrapper. No SQL-literal escaping for embedded double quotes is visible. This is a concrete compatibility quirk and a required fixture; do not treat it as a safe generic SQL serializer.
 
-The helper executes `CREATE TABLE IF NOT EXISTS StudyMetadata ...` only in the branch where `StudyMetadata.json` exists. The native source call site for the DDL/read path is visible; because the per-file CSV imports are accumulated as async tasks and later awaited with `Promise.all`, exact database completion ordering under the Expo SQLite implementation still deserves a runtime fixture.
+The helper executes `CREATE TABLE IF NOT EXISTS StudyMetadata ...` only in the branch where `StudyMetadata.json` exists. The DDL is called synchronously, then the JSON file is read and the INSERT is awaited through `runSql(db, sql, [])`. The CSV imports are also asynchronous and are collected for `Promise.all`; preserve the observed side-table/file-task structure, but verify the actual database completion order under Expo SQLite with a runtime fixture.
 
 ## 5. Tags side-table mapping
 
@@ -202,7 +202,7 @@ async function exportSqlite(sourceDirectory, destinationPath, recordingTags, ext
 }
 ```
 
-This is behavioural pseudocode, not verbatim recovered source. It keeps the actual distinction between the recording tag array, the optional `StudyMetadata.json` sidecar and the generic CSV-file list. The exact concurrent completion order of per-file `executeBatch` work versus the raw side-table calls should be validated against the original Expo SQLite runtime.
+This is behavioural pseudocode, not verbatim recovered source. It keeps the actual distinction between the recording tag array, the optional `StudyMetadata.json` sidecar and the generic CSV-file list. The `runSql` calls are awaited; CSV import promises are collected and awaited with `Promise.all`. Validate the effective execution/completion order under the original Expo SQLite runtime.
 
 ## 10. Comparison against other formats
 
@@ -215,8 +215,8 @@ This is behavioural pseudocode, not verbatim recovered source. It keeps the actu
 
 Static findings are documented; these fixtures remain outstanding:
 - confirm the exact SQL open path and relative destination name on-device;
-- record the actual executed SQL statement order (PRAGMA, table DDL, StudyMetadata insert, Tags DDL/rows, per-file DDL/inserts);
-- determine the exact tag-array mapping, filtering and escaping;
+- record actual SQLite statement completion order under Expo SQLite (PRAGMA, Tags DDL/insert, optional StudyMetadata DDL/insert, per-file DDL/inserts);
+- test Tags/StudyMetadata SQL literal escaping, null/empty/duplicate tags and values containing quotes/backslashes;
 - confirm whether Metadata.csv, Tags.csv and manifest.csv are present and imported in 1.71/1.72 recording directories;
 - verify empty/header-only/zero-byte CSV handling;
 - test first-row type inference for empty strings, whitespace, exponent notation, booleans, NaN and Infinity;
