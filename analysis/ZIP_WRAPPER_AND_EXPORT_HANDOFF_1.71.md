@@ -1,6 +1,6 @@
 # ZIP wrapper and export hand-off trace — Sensor Logger 1.71
 
-**Status:** JavaScript wrapper, native DEX module and per-recording ZIP worker recovered statically for 1.71 and 1.72. The core native ZIP implementation is byte-identical across those APK versions after removing source-map and line-number metadata. A second extraction pass is retaining the R8-obfuscated Zip4j-side dependencies for deeper entry-order and metadata analysis.
+**Status:** JavaScript wrapper, native DEX module and per-recording ZIP worker recovered statically for 1.71 and 1.72. The core native ZIP implementation is byte-identical across those APK versions after removing source-map and line-number metadata. The R8-obfuscated Zip4j-side dependencies have now been extracted and traced; entry ordering, metadata and path semantics are documented below.
 
 **Evidence:** `analysis/CONTINUED_EXPORT_TRACE.md` and `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`, reconstructed Hermes pseudo-source; HBC function table in `analysis/original-apk-1.71/hbc-file-parser.txt`.
 
@@ -58,7 +58,7 @@ Inside the per-recording export worker in `prepareExport`, the ZIP wrapper is ca
 
 The inner generator initializes and retains `r4 = 2` at line 1059936; no intervening reassignment to `r4` appears before the ZIP call. The reconstructed call therefore passes numeric **2** as the third ZIP-wrapper argument. This is not the wrapper's `DEFAULT_COMPRESSION` value of `-1`.
 
-The source/destination environment-slot mapping still needs a precise closure-layout proof. Nearby worker code constructs a full recording source-folder path by concatenating `DocumentDir + "/" + record.path` (1059906–1059912) and constructs a `.zip.tmp` suffix from the requested extension (1059913–1059915). The exact relationship between those locals and `_env_r7_slot3/_env_r7_slot4` is not fully exposed in the current pseudo-source window, so this report does not claim an exact temporary destination path.
+The raw Hermes closure trace now connects the worker's captured slots to the per-recording path setup: slot 3 carries the source folder `DocumentDirectoryPath + "/" + record.path`, and slot 4 carries `extension + ".tmp"` (ZIP: `.zip.tmp`). See [EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md](EXPORT_TEMP_PATH_AND_FINAL_MOVE_TRACE_1.71.md) for the function/offset chain and the remaining relative-path-base caveat.
 
 The worker also performs a free-space preflight using an estimated size multiplied by 1.5 (1060117–1060128). It then awaits the ZIP wrapper call (1060132–1060143). The final naming path is generated separately with `makePath`, extension-appended and checked with `fs.exists` (1060457–1060473).
 
@@ -143,7 +143,7 @@ Other fields cover encryption strength/method and data-descriptor/CRC details; t
 5. If the source is a file, call `addFile` directly.
 6. Close the ZIP file, emit final progress, and resolve the promise with the destination path. Exceptions reject the promise with `RNZipArchiveError` and the exception message.
 
-The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. The Zip4j parameter object's `includeRootFolder` flag (`Ln4a.h`) defaults to `true`. For each child directory, the ZipEngine includes that child directory as an archive root entry and sets the relative root to its parent. Therefore, **if the captured first `zip` argument is the constructed `DocumentDir/record.path` folder** (the candidate source path visible in the worker), the original recording root name is omitted, while child subdirectory names are preserved (e.g. `audio/...`); top-level files remain at the archive root. The exact source/destination environment-slot alias is still being traced.
+The worker itself does not call `addFolder` on the source root; it lists the root's immediate children and adds those children. The Zip4j parameter object's `includeRootFolder` flag (`Ln4a.h`) defaults to `true`. For each child directory, the ZipEngine includes that child directory as an archive root entry and sets the relative root to its parent. Therefore the original recording root name is omitted, while child subdirectory names are preserved (e.g. `audio/...`); top-level files remain at the archive root. The source-folder mapping is established by the closure trace; the relative temporary destination's absolute base remains a runtime dependency.
 
 The recursive Zip4j helper `Lim8.h(folder, params)` uses `File.listFiles()` and preserves the returned order; it does not sort. It checks `File.isHidden()` and includes hidden entries when `ZipParameters.readHiddenFiles` is true. The default parameter object sets this flag to true, so hidden files and hidden directories are included. The same helper recurses into ordinary directories. It only recurses into a symbolic link when symlink option bit 1 is enabled; the default option value is 2, so symlink directories are not followed. The later file writer skips symlink entries; with the default symlink option it checks that the target exists, and a dangling symlink causes an error.
 
@@ -270,9 +270,9 @@ This reconstruction describes the visible module/worker contract. The exact ZipP
 **Still open:**
 - exact archive entry names and whether directory entries are emitted;
 - file timestamps, attributes, ZIP64 behaviour and compression method flags;
-- exact mapping of the export worker's captured source/destination path slots;
+- runtime confirmation of the process working directory used to resolve the relative `.zip.tmp` destination and the captured move-source path;
 - final temp-file rename/cleanup and collision handling;
 - whether the export UI subscribes to progress events;
 - runtime fixture confirmation for timestamps, UTF-8 names, hidden files, symlinks and empty directories.
 
-Do not reproduce ZIP internals in the native rewrite until the matched DEX/Smali implementation and original-app fixtures are inspected.
+Static ZIP internals are now traced against the matched DEX/Smali implementation. Preserve the documented behaviour in the native rewrite, but do not claim byte-for-byte output equivalence until original-app runtime fixtures confirm timestamps, entry ordering and relative temporary-path resolution.
