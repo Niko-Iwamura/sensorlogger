@@ -383,6 +383,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -m py_compile analysis/compare_export_smali_versions.py analysis/trace_export_versioned.py
           V172_BASE="work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/base.apk"
           test -s "$V172_BASE"
           apktool d -f -o work/full-smali-1.72 "$V172_BASE"
@@ -529,7 +530,7 @@ jobs:
             [ -f "$file" ] || continue
             name="$(basename "$file")"
             case "$name" in
-              sensorlogger-1.72-base.apk|index.android.bundle-1.72)
+              sensorlogger-1.72-base.apk|index.android.bundle-1.72|original-app-pseudo-1.72.js|original-app-1.72.hasm)
                 continue
                 ;;
             esac
