@@ -379,13 +379,26 @@ jobs:
           print(f"Module export classes: {len(module_paths)}")
           print(f"Likb helper found: {helper_path is not None}")
           PY
+      - name: Decode Sensor Logger 1.72 base APK and compare native export helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          V172_BASE="work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/base.apk"
+          test -s "$V172_BASE"
+          apktool d -f -o work/full-smali-1.72 "$V172_BASE"
+          python3 analysis/compare_export_smali_versions.py
+
       - name: Package exact reference APK and Hermes assets
         run: |
           set -euo pipefail
           cp work/original-xapk/xapk/com.kelvin.sensorapp.apk inspection/focused/sensorlogger-1.71-base.apk
+          cp "work/original-v172/zips/Sensor Logger [1.72].zip.contents/files/base.apk" inspection/focused/sensorlogger-1.72-base.apk
           unzip -Z1 inspection/focused/sensorlogger-1.71-base.apk > inspection/focused/base-apk-filelist.txt
+          unzip -Z1 inspection/focused/sensorlogger-1.72-base.apk > inspection/focused/base-apk-filelist-1.72.txt
           unzip -p inspection/focused/sensorlogger-1.71-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle
+          unzip -p inspection/focused/sensorlogger-1.72-base.apk assets/index.android.bundle > inspection/focused/index.android.bundle-1.72
           strings -n 5 inspection/focused/index.android.bundle > inspection/focused/index.android.bundle.strings.txt
+          strings -n 5 inspection/focused/index.android.bundle-1.72 > inspection/focused/index.android.bundle.strings-1.72.txt
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/sensor-logger-1.72-archive-list.txt inspection/sensor-logger-1.72-apk-inventory.txt inspection/focused/
 
       - name: Install Hermes parser and disassembler fallbacks
@@ -427,6 +440,53 @@ jobs:
             > inspection/focused/hermes-modules.txt 2> inspection/focused/hermes-modules.log
           echo "$?" > inspection/focused/hermes-modules.exit
           cp inspection/apk-inventory.txt inspection/*archive-list.txt inspection/focused/
+          cd inspection
+          zip -qr original-sensorlogger-inspection.zip focused
+
+      - name: Extract Sensor Logger 1.72 Hermes export helper windows
+        shell: bash
+        run: |
+          set +e
+          BUNDLE="inspection/focused/index.android.bundle-1.72"
+          hbc-file-parser "$BUNDLE" > inspection/focused/hbc-file-parser-1.72.txt 2> inspection/focused/hbc-file-parser-1.72.log
+          echo "$?" > inspection/focused/hbc-file-parser-1.72.exit
+          hbc-disassembler "$BUNDLE" inspection/focused/original-app-1.72.hasm > inspection/focused/hbc-disassembler-1.72.log 2>&1
+          echo "$?" > inspection/focused/hbc-disassembler-1.72.exit
+          if [ -f inspection/focused/original-app-1.72.hasm ]; then
+            gzip -1 -c inspection/focused/original-app-1.72.hasm > inspection/focused/original-app-1.72.hasm.gz
+          fi
+          hbc-decompiler "$BUNDLE" inspection/focused/original-app-pseudo-1.72.js > inspection/focused/hbc-decompiler-1.72.log 2>&1
+          echo "$?" > inspection/focused/hbc-decompiler-1.72.exit
+          if [ -f inspection/focused/original-app-pseudo-1.72.js ]; then
+            gzip -1 -c inspection/focused/original-app-pseudo-1.72.js > inspection/focused/original-app-pseudo-1.72.js.gz
+            python3 analysis/trace_export_versioned.py \
+              --source inspection/focused/original-app-pseudo-1.72.js.gz \
+              --output inspection/focused/export-helpers-pseudo-1.72.md \
+              --version 1.72
+          else
+            echo "Hermes decompiler produced no 1.72 pseudo-source file" > inspection/focused/export-helpers-pseudo-1.72.unavailable.txt
+          fi
+          HERMES=/tmp/hermes-decomp/hermes-decomp
+          "$HERMES" info "$BUNDLE" > inspection/focused/hermes-info-1.72.txt 2> inspection/focused/hermes-info-1.72.log
+          echo "$?" > inspection/focused/hermes-info-1.72.exit
+          for kind in strings functions function-sources string-kinds cjs-modules obj-shapes; do
+            "$HERMES" dump "$BUNDLE" --kind "$kind" --json \
+              > "inspection/focused/dump-$kind-1.72.json" 2> "inspection/focused/dump-$kind-1.72.log"
+            echo "$?" > "inspection/focused/dump-$kind-1.72.exit"
+          done
+          "$HERMES" modules "$BUNDLE" --limit 50000 \
+            > inspection/focused/hermes-modules-1.72.txt 2> inspection/focused/hermes-modules-1.72.log
+          echo "$?" > inspection/focused/hermes-modules-1.72.exit
+
+      - name: Package combined 1.71 and 1.72 inspection artifact
+        run: |
+          set -euo pipefail
+          for name in native-export-smali-trace.txt legacy-export-smali-diff.md; do
+            cp "analysis/original-apk-1.72/$name" "inspection/focused/$name-1.72"
+          done
+          cp "analysis/original-apk-1.72/README.md" inspection/focused/README-1.72-evidence.md
+          cp "analysis/original-apk-1.72/sensor-logger-1.72-apk-inventory.txt" inspection/focused/
+          rm -f inspection/original-sensorlogger-inspection.zip
           cd inspection
           zip -qr original-sensorlogger-inspection.zip focused
 
