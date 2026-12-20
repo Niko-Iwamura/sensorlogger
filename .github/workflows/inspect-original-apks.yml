@@ -174,7 +174,7 @@ jobs:
                       target_lines = contents[target]
                       for lo, hi in method_ranges(target_lines):
                           sig = target_lines[lo]
-                          if re.search(r"\b" + re.escape(name) + re.escape(args), sig):
+                          if re.search(re.escape(name) + re.escape(args), sig):
                               report += [f"## Helper dependency ({depth}): {target.relative_to(root)}", ""]
                               report += render(target, lo, hi)
                               for line in target_lines[lo:hi]:
