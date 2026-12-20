@@ -76,7 +76,7 @@ def extract_hasm_probe():
             ring.append((line_no, line.rstrip()))
             if len(ring) > 24:
                 ring.pop(0)
-            if re.search(r"18345|18346|18347|makePath|sharePaths|prepareExport|zipFolder|zipFiles", line, re.I):
+            if re.search(r"18345|18346|18347|39519|39938|makePath|sharePaths|prepareExport|zipFolder|zipFiles", line, re.I):
                 matches.append((line_no, list(ring), line.rstrip()))
     out = [
         "# Hermes assembly probe — export call graph",
@@ -140,7 +140,7 @@ def extract_hasm_closure_trace():
         fid for fid, fn in functions.items()
         if any(term.casefold() in fn["name"].casefold() for term in target_terms)
         or fn["name"] in ("zip", "zipFolder", "zipFiles", "normalizeFilePath")
-        or fid in (18345, 18346, 18347, 18482)
+        or fid in (18345, 18346, 18347, 18482, 39519, 39938)
     }
     included = set(roots)
     edges = []
