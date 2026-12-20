@@ -156,7 +156,7 @@ Static logic is recovered. Run original-app fixtures for:
 - files with spaces, punctuation, duplicate stems, invalid Excel sheet names and sheet names longer than Excel's constraints;
 - descending sort order with case variants;
 - Metadata.csv / Tags.csv / Annotation.csv presence and repeated export;
-- empty file, header-only file, blank lines, trailing newline and CRLF;
+- empty file, header-only file, blank lines, trailing newline, CRLF and carriage-return retention;
 - quoted commas, quotes and embedded newline content;
 - exactly 9,999, 10,000 and 10,001 lines to verify the cap precisely;
 - UTF-8 code points split across 256 KiB boundaries;
