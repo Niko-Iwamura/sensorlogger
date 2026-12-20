@@ -1,0 +1,8 @@
+Original Sensor Logger 1.72 analysis input digests
+Source archive commit: 57d0483fd6b1a47840ffaca1a4c3ed2b06649bce
+
+68aab5839d9761ab857b42eebd1e530744ac7f657ac72a74fe14a2744ae48145  work/original-v172/source/Sensor Logger [1.72].zip.7z.001
+e828b8467db2ccba92916ddfe6b4c96f8ec0c1eff736565a59df3cae6e8833b4  work/original-v172/source/Sensor Logger [1.72].zip.7z.002
+19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87  inspection/focused/sensorlogger-1.72-base.apk
+4f8ec3f5a2c588c55245f2b817512ff820449c96945d0dae1af715504709985f  inspection/focused/index.android.bundle-1.72
+29f4a9fbc408d09d0a51b1799579578669bafab155f7f43aa6e88329dc94c614  inspection/focused/original-app-1.72.hasm
