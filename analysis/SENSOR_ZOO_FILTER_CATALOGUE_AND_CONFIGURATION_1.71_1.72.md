@@ -185,10 +185,10 @@ Route validation:
 - latitude must be within -90..90 and longitude within -180..180;
 - every point cannot be at the same coordinate;
 - unusable coordinates and unreadable/incomplete geometry produce explicit validation errors;
-- there is a MAX_POINTS cap, but its numeric constant was not recovered from the inspected source window. Do not invent its value.
+- the shared Route utility exports `MAX_POINTS = 5000` in both 1.71 and 1.72. Its neighbouring `1_000_000` constant is the polyline coordinate scale, not the route cap. The constant is consumed by GeoJSON parsing and route editing; the behaviours and error paths are described in [ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md](ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md).
 
 Route editor behaviour:
-- addPoint refuses to exceed MAX_POINTS;
+- the map editor refuses a new point once the current route has 5,000 points; it opens the “Maximum Points Reached” alert. The shared `setRoutePoints` helper also rejects arrays longer than 5,000.
 - replacing an existing route uses an “Import This Route?” confirmation; new routes offer “Use”, existing routes offer destructive “Replace”;
 - saved route values are encoded into zooLocation.Route only when the category is not in System mode;
 - invalid saved routes produce an editor call-to-action rather than being silently accepted.
