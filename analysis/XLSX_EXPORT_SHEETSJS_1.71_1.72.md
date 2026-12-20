@@ -28,7 +28,7 @@ The order differs between releases:
 
 The 1.72 comparator is reconstructed at pseudo-source lines 1065294–1065339. It checks whether each compared name contains the case-sensitive substrings `Result` and `Metadata`, then returns -1/1 to put the matching name first; when neither priority separates the pair it returns `a.localeCompare(b)`. This is a genuine legacy XLSX behaviour change, not merely a function-size or register-allocation difference.
 
-There is no explicit exclusion of `Metadata.csv`, `Tags.csv`, `manifest.csv`, or `Annotation.csv` in this XLSX filter. Any present filename with the exact lowercase `.csv` suffix is eligible. Uppercase `.CSV` is rejected. The helper does not preserve the raw `fs.ls` enumeration order; it explicitly sorts then reverses it.
+There is no explicit exclusion of `Metadata.csv`, `Tags.csv`, `manifest.csv`, or `Annotation.csv` in this XLSX filter. Any present filename with the exact lowercase `.csv` suffix is eligible. Uppercase `.CSV` is rejected. The helper does not preserve the raw `fs.ls` enumeration order. It explicitly sorts: descending lexical order in 1.71, and the Result/Metadata-priority comparator in 1.72.
 
 The generated worksheet order follows the version-specific order above. Each file retains its own filename-stem sheet name.
 
@@ -101,6 +101,8 @@ After the per-file loop:
 Thus the XLSX file is produced through a base64 string intermediate, not a direct streaming ZIP writer. Large workbooks may require significant memory for the row arrays, workbook representation and base64 output string. The 10,000-row-per-sheet cap bounds row count but does not bound the number of source files or total workbook size.
 
 ## 7. Behavioural pseudocode
+
+The shared pseudocode below shows the 1.71 ordering branch. In 1.72, replace the final `.sort().reverse()` with the custom comparator described in Section 1.
 
 ```javascript
 async function exportXlsx(sourceDirectory, destination) {
