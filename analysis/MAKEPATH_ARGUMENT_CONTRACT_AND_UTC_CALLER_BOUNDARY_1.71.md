@@ -1,18 +1,18 @@
 # `makePath` argument contract and UTC-token caller boundary — 1.71
 
 **Reference:** Sensor Logger Android 1.71  
-**Evidence source:** `analysis/CONTINUED_EXPORT_TRACE.md`, reconstructed Hermes HBC99 pseudo-source.  
+**Evidence source:** `analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md`, reconstructed Hermes HBC99 pseudo-source, plus `analysis/original-apk-1.71/hbc-file-parser.txt` and `analysis/RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md`.  
 **Purpose:** Continue the UTC naming investigation by recovering the argument-to-token data flow inside `makePath`.
 
-> The source excerpt is reconstructed Hermes pseudo-source. HBC anchors are source-bundle offsets/line labels in that reconstruction, not original JavaScript line numbers. The excerpt proves the helper's parameter mapping and token behaviour; it does not include the upstream expression that supplies argument 0.
+> The source excerpt is reconstructed Hermes pseudo-source. Numeric anchors below are line labels in that reconstruction, not raw HBC bytecode offsets or original JavaScript line numbers. The producer chain for argument 0 is now recovered in `EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md`.
 
-## 1. Six-argument contract recovered
+## 1. Six-argument contract and producer recovered
 
-The helper is declared as `makePath(a0, a1, a2, a3, a4, a5)` at HBC **1059249**. It copies those arguments into closure slots before mapping the naming sequence:
+The helper is declared as `makePath(a0, a1, a2, a3, a4, a5)` at reconstructed pseudo-source line **1059249**. HBC Function #18345 is `makePath`, has 7 parameters including `this`, and begins at byte offset `0x0063720e`. It copies the six JavaScript arguments into closure slots before mapping the naming sequence:
 
 | Parameter | Captured slot | How the token mapper uses it | Evidence |
 |---|---|---|---|
-| `a0` | `_closure1_slot0` | Initial value returned by the `DATETIME_UTC_FORMATTED` branch. | 1059256–1059258; 1059278; 1059288–1059289; 1059370–1059371 |
+| `a0` | `_closure1_slot0` | `record.path`; returned unchanged by the `DATETIME_UTC_FORMATTED` branch. | makePath: 1059256–1059258, 1059278, 1059288–1059289; caller: 1060457–1060465 |
 | `a1` | `_closure1_slot1` | Tested for truthiness and sanitized for `RECORDING_NAME`. | 1059258–1059259; 1059271; 1059281–1059282; 1059360–1059369 |
 | `a2` | `_closure1_slot2` | Passed to the Date constructor used by local-formatted and epoch tokens. | 1059260–1059261; 1059273–1059277 |
 | `a3` | local `r6` | Naming-token sequence; mapped, then filtered for undefined values. | 1059252; 1059266; 1059373–1059383 |
@@ -21,16 +21,11 @@ The helper is declared as `makePath(a0, a1, a2, a3, a4, a5)` at HBC **1059249**.
 
 The argument mapping is direct: no transformation of `a0` occurs before the token mapper. The UTC token returns that same value. Conversely, the local and epoch branches construct/use a Date from `a2`.
 
-### Consequence
+### Consequence and producer
 
-This resolves a subtle but important point: **the UTC-formatted component is caller-supplied to `makePath`; it is not derived from the Date object that `makePath` constructs from `a2`.**
+**The UTC-formatted component is caller-supplied to `makePath`; it is not derived from the Date object that `makePath` constructs from `a2`.** The worker calls the captured `makePath` helper with `record.path` as `a0`, `record.title` as `a1`, `record.date` as `a2`, followed by the sequence, device ID and aggregation. The HBC function table's parameter count (7 including `this`) resolves the apparent extra call operand: the leading `0` in the reconstructed call is the `this` value, not a seventh JavaScript argument.
 
-It does not yet establish:
-- the expression used to create `a0`;
-- whether `a0` is produced from the recording timestamp, export timestamp, a UTC formatter, or a previously stored string;
-- timezone conversion, precision, separators, locale independence, or null/undefined behaviour at the call site.
-
-Do not infer those details from the token's name.
+The recording writer sets `record.path = curFileDir`. `makeCurFileDir` builds `curFileDir` from UTC date/time fields as `YYYY-MM-DD_HH-MM-SS`; `record.date` is separately `start.toISOString()`. Therefore the UTC token is the existing UTC folder-name component, second precision, with no milliseconds, `T`, offset, or trailing `Z. It is not a call-time `toISOString()` result.
 
 ## 2. Date input is a separate argument
 
@@ -105,10 +100,14 @@ This is a behavioural reconstruction. It intentionally leaves the caller's first
 
 ## 5. Next source-tracing target
 
-The next step is not to invent a formatter from the parameter name. It is to recover the caller that supplies `a0` and establish the expression and source value. The currently indexed export trace includes the `makePath` declaration and the `prepareExport` setup/worker excerpt, but the complete upstream call expression is not present in the recovered window. If the call site is in another bundle section, locate it by the closure/function identity rather than searching only for the string `makePath` (the function reference may be represented as a register/closure slot in Hermes).
+## 5. Remaining validation
 
-Until that call expression is recovered, the correct native contract is:
-- keep the UTC-formatted token as a distinct, preformatted input;
-- do not reuse the `a2` Date formatter for it;
-- do not hardcode ISO-8601;
-- add a parity fixture once the producer is known.
+The static producer chain is closed. Remaining work is runtime validation, not source discovery:
+- compare output filenames byte-for-byte on the original app;
+- validate empty titles and punctuation/non-ASCII title sanitization;
+- test recordings across UTC midnight and same-second directory collisions;
+- confirm the 1.72 runtime output remains equivalent;
+- keep the UTC folder component separate from the ISO `record.date` and millisecond epoch value in the native model.
+
+
+**Follow-up evidence:** [EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md](EXPORT_UTC_TOKEN_PRODUCER_AND_WORKER_TRACE_1.71.md) closes the upstream argument-0 producer chain and documents the exact worker call and filename reconstruction.
