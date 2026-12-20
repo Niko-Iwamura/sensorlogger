@@ -150,14 +150,12 @@ The payload's `progress` is a fraction from 0 to 1, not a 0–100 percentage. Fo
 
 ### 1.71 / 1.72 comparison
 
-After removing `.source` R8 map IDs and `.line` metadata, the following ZIP-related classes are byte-identical between 1.71 and 1.72:
-- `RNZipArchiveModule.smali`;
-- `NativeZipArchiveSpec.smali`;
-- `fy6.smali` (ZIP creation worker);
-- `ey6.smali` (unzip worker);
-- `ss0.smali` (ZIP/unzip worker wrapper).
+The extraction retains 35 ZIP-related/dependency Smali classes for each APK. After removing `.source` R8 map IDs and `.line` metadata:
+- 32 of 35 class bodies are byte-identical between 1.71 and 1.72;
+- `ta4.smali` has identical method bodies and differs only in the obfuscated interface descriptor it implements (`Lpx7;` vs. `Lqx7;`);
+- `nn.smali` and `wo1.smali` differ because they are native-module registration/provider tables; both still register `RNZipArchive` and instantiate `com.rnziparchive.RNZipArchiveModule`.
 
-The two registration/provider classes differ, but both retain the `RNZipArchive` registration. No core ZIP creation logic change was found between the APK versions.
+The ZIP module, ZIP worker, ZipFile/ZipParameters/ZipEngine dependencies, folder enumeration, compression implementation, filename encoding and archive writer are therefore unchanged across the two APK versions.
 
 ### Retained evidence
 
