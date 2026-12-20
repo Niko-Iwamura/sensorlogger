@@ -1,8 +1,8 @@
 # Original APK analysis status
 
-**Status date:** 2026-12-16  
+**Status date:** 2026-12-20  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `81f1cc40dd14a6db70cc14170ce9208a27e68b83`  
+**Last reviewed branch HEAD:** `b45d98ed28ff7ca82716c1b9e14922b5e72eb5e9`  
 **Reference applications:** Sensor Logger Android 1.71 and 1.72  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -61,7 +61,7 @@ A local Android file picker or local destination provider remains in scope where
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
 | Recordings catalogue | Partial | Path identity, rename, tags, sorting, filtering and bulk-selection quirks are documented. Delete confirmation/backup warning, selected recording.path mapping, recursive nested-media removal and derived export-variant cleanup (.json/.zip/.csv/.xlsx/.kml/.sqlite; plus .parquet.zip in 1.72) are traced. Original deletion is fire-and-forget and can report success after File.delete failures; rebuild should await and propagate failures. |
-| Naming / Smart Name / cache | Documented with validation | Token generation, presets, sanitization, priority, cache cap and matching are traced. Device/geocoder output requires fixtures. |
+| Naming / Smart Name / cache | Documented (static; output fixtures open) | Smart Name priority/cache/title hand-off is traced. All 18 export filename preset IDs and actual sequences, token transforms, path assembly and local-date locale dependence are now documented in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md). Preset 3's ID advertises PLATFORM but its sequence omits it. The DATETIME_UTC_FORMATTED producer and runtime path bytes remain unresolved. Device/geocoder output requires fixtures. |
 | Filters and Sensor Zoo | Documented (static) | Four standard categories, all built-in filters/parameters, driver/fallback inputs, outputs/replacement/append mappings, filter math paths, requirement/enabler logic, parameter-reset and invalidation prompts, System output backup and route encoding/projection are documented in SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md. Eight algorithm bodies compare as semantically stable across 1.71/1.72 after generated identifiers/branch labels are normalized. Runtime numeric parity remains untested; inherited step-window capacity and route MAX_POINTS numeric constant remain open. |
 | Annotation / Orientation Set Zero | Documented with validation | Event schema, press duration, comma normalization, empty bookmark and one-shot Orientation baseline are traced. CSV compatibility and quaternion fixtures remain needed. |
 | Bluetooth | Partial | Metadata, raw/decoded streams, timestamp alignment and teardown are documented. Physical-device permissions, GATT and decoder behaviour require validation. |
@@ -80,6 +80,7 @@ A local Android file picker or local destination provider remains in scope where
 
 - [Network, Wi-Fi and Parquet parity](NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md)
 - [Filename generation and interrupted recovery](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md)
+- [Filename preset and export-path audit](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md)
 - [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md)
 - [Checkpoint, segment and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
@@ -106,6 +107,7 @@ The static P0 native sensor acquisition path is documented, including the delaye
 The major export routes for 1.71 and 1.72 are consolidated in [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md). The remaining static/export fixture targets include ZIP entry layout, repeated-export Tags.csv interactions, malformed/quoted CSV handling, schema/type edge cases and the exact boundary rows for XLSX/Combined CSV/Parquet.
 
 Continue with:
+- trace the producer-side format of `DATETIME_UTC_FORMATTED`, resolve the free-tier subscription normalization at the preset-row gate, and run filename path fixtures;
 - controlled capture/persistence tests on the original APK (sensor rates/timestamps, background service, location permissions, Activity, Brightness, Network and media);
 - writer failure fixtures (disk full, partial write, close failure, process death, sidecar createFile collision and descriptor lifetime);
 - export format fixtures and byte/structure comparison;
