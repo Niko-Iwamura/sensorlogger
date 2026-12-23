@@ -11,7 +11,7 @@ WINDOWS = {
     "1.71": [(667900, 668430)],
     "1.72": [(668498, 669030)],
 }
-TERMS = re.compile(r"StepWindow|windowSize|capacity|samplePeriod|sampleFrequency|ring|buffer|constructor|extends|super\\(", re.I)
+TERMS = re.compile(r"StepWindow|windowSize|capacity|samplePeriod|sampleFrequency|ring|buffer|constructor|extends|super\(", re.I)
 
 def excerpt(lines, start, end):
     lo = max(0, start - 1)
