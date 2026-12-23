@@ -72,7 +72,7 @@ Recommended native design: a single serialized recording coordinator owns the cu
 ## 5. Outstanding validation (not proven by static source)
 
 The decompiled JavaScript does not establish:
-- whether the checkpoint's replacement stream targets the same path and truncates it: the shared stream helper opens with append=false and the visible path components appear unchanged, creating a high-risk truncation concern;
+- checkpoint replacement opens the same CSV path with append=false, truncating prior rows (confirmed static defect; runtime before/after fixture remains open);
 - whether all native filesystem writes are fsync'd before `close()` resolves;
 - whether a partial failure in `Promise.all` leaves some writers reopened and others closed;
 - whether checkpoint and stop can race, or how the coordinator serializes them;
