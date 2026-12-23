@@ -100,7 +100,7 @@ Evidence:
 - Microphone lookup/helper: 933875–933970.
 - Checkpoint diagnostic and function completion: 933604–934029.
 
-## 3. High-priority unresolved issue: does checkpoint reopen truncate the CSV?
+## 3. Confirmed static data-loss defect: checkpoint reopens the same CSV with append=false
 
 The source-level call chain exposes a potentially destructive inconsistency that must be fixture-tested before rebuild semantics are finalized.
 
@@ -120,9 +120,13 @@ recordingsRoot / curFileDir / (sensor.name with spaces removed) .csv
 
 The checkpoint closure invokes the stream-writer factory after closing the current writer. No append=true argument is visible in this call path.
 
-**Static implication:** if the checkpoint replacement uses the same current path, reopening with append=false truncates the just-closed CSV. That would erase rows already recorded before the checkpoint. The normal scheduled split calls `checkpointRecording({})` before its subsequent segment bookkeeping, so the order makes this a serious candidate original-app data-loss defect.
+**Static conclusion:** the checkpoint closure resolves its writer factory to the same `createStreamWriter` helper (closure slot 22) used by the recorder engine. It resolves the path components to the same recordings root and `curFileDir` closure value used for the active writer. The recorder engine assigns `curFileDir` during `makeCurFileDir`; no later assignment to that closure value appears in the inspected recording-engine source. The sensor name transformation and `.csv` suffix also match the initial writer path.
 
-**Do not silently treat this as proven final behaviour yet.** The remaining closure/path alias must be checked against raw HBC or an original-APK fixture to exclude an indirect current-directory change or a distinct native open path. The current pseudo-source strongly points to same-path truncation, but a device fixture is the release-grade proof.
+Therefore the checkpoint replacement opens the **same existing CSV path** with append=false. The native stream implementation opens ordinary local paths with `FileOutputStream(file, false)`, which truncates the file. The old writer has just been closed, so this is not merely a race with an open descriptor: the replacement open is statically destructive to the existing CSV content.
+
+The scheduled split calls `checkpointRecording({})` before its segment bookkeeping. The visible source does not create or switch to a new `curFileDir` before that call. The best-supported conclusion is that a scheduled checkpoint truncates each successfully reopened sensor CSV, losing rows recorded before the checkpoint. This is an **original 1.72 defect**, not a rebuild requirement to reproduce.
+
+A runtime fixture remains valuable to verify the user-visible file effect on the target device, but the static open-mode/path chain is now sufficiently specific to treat same-path truncation as the source-level result.
 
 Required fixture:
 - Record a known row sequence before a checkpoint.
@@ -214,7 +218,7 @@ The exact relation between the no-argument post-catalogue helper in `splitRecord
 | What does Time of Day mean? | Next local wall-clock multiple of the configured hour interval. |
 | Does failed checkpoint prevent segment catalogue update? | No; split catches and reports the error, then continues bookkeeping. |
 | How are segment titles formed? | Three-digit index plus Smart Name/cache place if available, otherwise `toDateString()` of recording date. |
-| Is checkpoint reopen append-safe? | **Unresolved high-risk contradiction:** shared stream helper uses append=false and visible path appears unchanged; original-APK fixture required. |
+| Is checkpoint reopen append-safe? | **Confirmed static defect:** the checkpoint reopens the same CSV path with append=false, so prior rows are truncated. Original-APK runtime fixture still recommended to confirm the observable file result. |
 
 ### Native rebuild requirements
 
