@@ -5,6 +5,7 @@ on:
       - inspect-original-apks
     paths:
       - ".github/workflows/inspect-sensorlogger-172.yml"
+      - "analysis/trace_stepwindow.py"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
       - "analysis/original-apk-1.71/original-app-pseudo.js.gz"
