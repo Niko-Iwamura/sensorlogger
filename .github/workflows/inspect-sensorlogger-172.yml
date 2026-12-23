@@ -1,6 +1,6 @@
 name: Extract and analyze Sensor Logger 1.72
 on:
-  push:
+  workflow_dispatch:
     branches:
       - inspect-original-apks
     paths:
