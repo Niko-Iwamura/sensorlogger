@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract StepWindow evidence from reconstructed Hermes output and raw HBC disassembly.
+"""Extract Sensor Logger 1.72 StepWindow evidence from reconstructed Hermes output and raw HBC disassembly.
 
 Pseudo-source is reconstructed output, not original JavaScript. Constructor
 arithmetic hidden by the decompiler's CreateBaseClass placeholder is retained
@@ -10,7 +10,6 @@ import re
 
 ROOT = Path("output/analysis")
 WINDOWS = {
-    "1.71": [(667900, 668430), (670950, 671120)],
     "1.72": [(668498, 669030), (671000, 671180)],
 }
 HBC_FUNCTIONS_172 = (15263, 15265, 15267, 15269)
@@ -54,7 +53,7 @@ def main():
     out = [
         "# StepWindow and step-filter constructor extraction",
         "",
-        "Pseudo-source is reconstructed Hermes decompiler output, not original JavaScript.",
+        "Scope: Sensor Logger 1.72 only. Pseudo-source is reconstructed Hermes decompiler output, not original JavaScript.",
         "Raw HBC disassembly is included for 1.72 constructors and update methods.",
         "Pseudo-source line numbers are navigation anchors; raw HBC function IDs are bundle-specific.",
         "",
