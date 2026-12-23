@@ -35,9 +35,9 @@ Confirmed operations:
 - It obtains study metadata through `getStudyMeta`, merges it into the segment's recording object, combines existing tags with extra tags, and calls `addRecording` to update the recording catalogue.
 - A camera-specific directory path is handled separately from the ordinary per-sensor CSV writer path.
 
-The UI-visible segment title pattern is therefore `NNN - <date>` when a date is available, with a three-digit sequence number. The earlier `segmentTitle` helper trace also shows the date rendered with `toDateString()`.
+The title is `NNN - <value>`: the value is the location-derived Smart Name/cache string when the closure contains one; otherwise it is `Date(recording.date).toDateString()`. The helper always appends the selected value after the three-digit index. See the [1.72 checkpoint/segment deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
 
-The split function contains separate asynchronous branches and exception capture. The static source is sufficient to establish the checkpoint call, segment indexing/title construction and catalogue update, but not to claim that every filesystem operation is crash-atomic.
+The split function catches a rejected checkpoint and reports it through the exception-capture helper, then continues with segment counter/path/title and catalogue bookkeeping. A catalogue update therefore does not prove that all source writers checkpointed successfully. The static source does not establish crash-atomic filesystem operations.
 
 ## 3. Stop closes writers concurrently
 
@@ -72,7 +72,7 @@ Recommended native design: a single serialized recording coordinator owns the cu
 ## 5. Outstanding validation (not proven by static source)
 
 The decompiled JavaScript does not establish:
-- whether the filesystem `createFile` helper truncates, appends, or otherwise reopens an existing CSV in this exact call path;
+- whether the checkpoint's replacement stream targets the same path and truncates it: the shared stream helper opens with append=false and the visible path components appear unchanged, creating a high-risk truncation concern;
 - whether all native filesystem writes are fsync'd before `close()` resolves;
 - whether a partial failure in `Promise.all` leaves some writers reopened and others closed;
 - whether checkpoint and stop can race, or how the coordinator serializes them;
@@ -85,6 +85,7 @@ These need targeted fixtures or runtime observation before claiming byte-for-byt
 ## 6. Source anchors
 
 - `checkpointRecording`: `analysis/1.72-pseudo.js`, 933604–934029.
+- Detailed corrected checkpoint order, schedule modes, failure continuation and possible truncation: [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
 - `stopRecording`: `analysis/1.72-pseudo.js`, 934030 onward.
 - `splitRecording`: `analysis/1.72-pseudo.js`, 1443883–1444160.
 - `writePerSegmentFiles`: `analysis/1.72-pseudo.js`, 1441680–1441712.
