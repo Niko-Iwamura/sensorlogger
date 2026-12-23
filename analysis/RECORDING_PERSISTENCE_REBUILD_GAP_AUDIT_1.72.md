@@ -37,7 +37,8 @@ It is **not yet recording/persistence parity**. The highest-impact gaps are:
 ### Checkpoint and segment split
 
 - Checkpoint closes and reopens each active source writer in the current segment directory; acquisition is not restarted.
-- The active writer-map entry is cleared before close completes. During the undefined interval, `onNewData` returns without buffering the event. This is a confirmed static event-loss window.
+- **Correction from the deeper 1.72 trace:** the checkpoint awaits the old writer's `close()` first, then clears the writer-map entry, then creates/installs the replacement. The event-loss interval is after close resolves and before replacement installation; `onNewData` returns without buffering during that gap.
+- The replacement uses the same visible CSV path and the shared stream factory opens with append=false. The detailed closure/path trace confirms a static original 1.72 data-loss defect: reopening truncates the previous CSV contents. See [checkpoint/segment deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
 - Per-source checkpoint operations run under `Promise.all`. A rejection does not roll back already completed or still-running operations.
 - Split awaits checkpoint, advances the segment number, derives the segment title, and updates catalogue/tag/study metadata. Microphone has a separate checkpoint/finalization path; it is not an ordinary CSV stream.
 
@@ -45,14 +46,14 @@ It is **not yet recording/persistence parity**. The highest-impact gaps are:
 
 - Stop clears each active writer-map entry before awaiting its close, also exposing the callback early-return window if acquisition is still delivering events.
 - Close operations aggregate through `Promise.all`; partial failure can leave mixed completion state and skip downstream finalization.
-- Orphan recording recovery reconstructs catalogue entries from directories with CSV-child evidence. It does not repair partial CSV rows, resume streams or prove that a file tail is complete.
+- Orphan recording recovery reconstructs catalogue entries from root-level directories with at least one immediate `.csv` child. It does not repair partial CSV rows, resume streams or prove that a file tail is complete. It does not offer a demonstrated continue-previous-recording path; the S21 behaviour reported in this project (treat old data as a past recording and start a new one) is consistent with the source.
 - Interrupted audio has a separate best-effort move path; it is not general media recovery.
 
 ### Metadata and sidecars
 
 - Metadata.csv is schema version 3, with the exact 12-column header and one data row. It is replaced (append=false), not appended; the row has no final newline.
 - Recording folder names use UTC `YYYY-MM-DD_HH-MM-SS`; the metadata epoch field is milliseconds.
-- `writeMetadata` and `rewriteMetadata` are separate helpers. Both start a writeFile operation without awaiting or returning its Promise; the timezone is re-resolved when rewriting.
+- `writeMetadata` and `rewriteMetadata` are separate helpers. Both start a writeFile operation without awaiting or returning its Promise; the timezone is re-resolved when rewriting. Their exact invocation timeline remains open; see [recovery and metadata lifecycle](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
 - The original sidecar `createFile` string path is create-only and rejects EEXIST; it is not a generic overwrite helper.
 
 ## 2. Rebuild implementation inspected
@@ -75,7 +76,7 @@ It is **not yet recording/persistence parity**. The highest-impact gaps are:
 | Basic source CSV writing | **PARTIAL** | Same broad one-file-per-source shape and truncating open. The buffering and flush trigger are not equivalent: rebuild uses a 64 KiB Java buffer and wall-clock 1 s service flush, not original per-source event-time buffering/strict threshold. |
 | Pending-buffer safety | **MISSING** | No 50 MiB pending cap or permanent per-source drop flag in RecordingWriter/RecordingService. A stalled or slow disk can grow buffered data without the original guard. |
 | Write failure semantics | **DIFFERENT** | Rebuild retains IOExceptions and stops on a later flusher tick. Original drains the JS buffer before awaiting write; native stream errors reject the flush, while a missing stream ID can look successful. Rebuild's failure policy is a deliberate safer direction, but is not original behaviour and needs explicit tests. |
-| Checkpoint | **MISSING** | No checkpoint API or writer close/reopen path in the inspected service. |
+| Checkpoint | **MISSING** | No checkpoint API or writer close/reopen path in the inspected service. Original 1.72 itself has a same-path append=false truncation defect; rebuild must preserve rows rather than copy it. |
 | Segment split | **MISSING** | No segment counter, NNN directory/title handling, segment catalogue update or scheduled checkpoint modes in the inspected service. |
 | Event/rotation serialization | **MISSING** | Sensor callbacks write directly to the shared writer map. There is no single recording coordinator/mutex or immutable event queue to serialize callback, checkpoint and stop transitions. |
 | Stop ordering | **PARTIAL / RISK** | Rebuild flushes, writes Metadata/Manifest, then closes writers. Original closes active streams as part of stop before downstream finalization. A callback or poll-thread write racing finalization is not excluded by the current structure. |
