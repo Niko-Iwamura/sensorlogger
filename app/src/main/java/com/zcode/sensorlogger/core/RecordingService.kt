@@ -37,10 +37,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
-import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
 
 /** Live state the UI polls, like the original's logger screen. */
 object RecordingState {
@@ -81,10 +78,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private var dir: File? = null
     private val writers = ConcurrentHashMap<String, RecordingWriter>()
-    /** Serializes writer access from callbacks and pollers against finalization. */
-    private val ioLock = ReentrantLock()
-    @Volatile private var acceptingEvents = false
-    private var droppedWriterCloseFailure: IOException? = null
     private val defs = HashMap<String, SensorDef>()   // sensor key -> descriptor
     private val sampleRatesUs = HashMap<String, Int>()
     private val samplePeriodsNs = HashMap<String, Long>()
@@ -105,12 +98,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private val flusher = object : Runnable {
         override fun run() {
-            if (!acceptingEvents) return
-            ioLock.withLock {
-                if (!acceptingEvents) return
-                writers.values.forEach { it.flush() }
-            }
-            val failed = writers.values.firstNotNullOfOrNull { it.ioFailure } ?: droppedWriterCloseFailure
+            writers.values.forEach { it.flush() }
+            val failed = writers.values.firstNotNullOfOrNull { it.ioFailure }
             if (failed != null) {
                 android.util.Log.e("RecordingService", "Stopping recording after a CSV write failure", failed)
                 Toast.makeText(
@@ -131,11 +120,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var tick = 0
     private val poller = object : Runnable {
         override fun run() {
-            if (!acceptingEvents) return
             pollPolledSensors()
-            if (!acceptingEvents) return
             if (tick++ % 2 == 0) pollRootChannels()
-            if (acceptingEvents) pollHandler?.postDelayed(this, 1000)
+            pollHandler?.postDelayed(this, 1000)
         }
     }
 
@@ -198,8 +185,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         selected.sortBy { SensorCatalog.ALL.indexOf(it) }
         if (selected.isEmpty()) return false
-        acceptingEvents = false
-        droppedWriterCloseFailure = null
         defs.clear()
         sampleRatesUs.clear()
         samplePeriodsNs.clear()
@@ -280,7 +265,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
             if (!registered) {
                 targets.forEach { target ->
-                    closeDroppedWriter(target.key)
+                    writers.remove(target.key)
                     defs.remove(target.key)
                     sampleRatesUs.remove(target.key)
                     samplePeriodsNs.remove(target.key)
@@ -299,10 +284,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     locationManager.requestLocationUpdates(it.name, 0, 0f, this)
                 }
             } catch (_: SecurityException) {
-                // Permission may have been revoked after GPS registration.
-                try { locationManager.removeUpdates(this) } catch (_: Exception) {}
-                closeDroppedWriter(locDef.key)
-                locationDef = null
+                // permission revoked mid-flight; drop the location writer
+                writers.remove(locDef.key)
             }
         }
 
@@ -312,29 +295,19 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
         if (pollDefKeys.isNotEmpty() || rootDefKeys.isNotEmpty()) {
             pollThread = HandlerThread("recording-poller").apply { start() }
-            pollHandler = Handler(pollThread!!.looper)
+            pollHandler = Handler(pollThread!!.looper).apply { post(poller) }
         }
 
         // Publish the active state only after the foreground service and
         // all selected writers/listeners have been initialized successfully.
         RecordingState.running = true
-        acceptingEvents = true
-        pollHandler?.post(poller)
         updateNotification()
         handler.postDelayed(flusher, 1000)
         return true
     }
 
-    /** Close a source that could not be activated; never orphan its file handle. */
-    private fun closeDroppedWriter(key: String) {
-        val writer = writers.remove(key) ?: return
-        writer.close()
-        writer.ioFailure?.let { if (droppedWriterCloseFailure == null) droppedWriterCloseFailure = it }
-    }
-
     /** Timestamped annotation event; recording-level tags live in the catalogue. */
-    private fun annotate(tag: String?) = ioLock.withLock {
-        if (!acceptingEvents) return
+    private fun annotate(tag: String?) {
         val text = tag?.trim().orEmpty()
         if (text.isEmpty()) return
         annotationWriter?.writeRow(listOf(text.replace('\n', ' ').replace('\r', ' '), "0"))
@@ -406,8 +379,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         nm.notify(NOTIF_ID, buildNotification())
     }
 
-    private fun pollPolledSensors() = ioLock.withLock {
-        if (!acceptingEvents) return
+    private fun pollPolledSensors() {
         val now = System.currentTimeMillis()
         for (key in pollDefKeys) {
             when (key) {
@@ -470,14 +442,14 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
      * Root-interface sampling: one su check at the start, then every
      * enabled channel is read via su and written to its CSV.
      */
-    private fun pollRootChannels() = ioLock.withLock {
-        if (!acceptingEvents || rootDefKeys.isEmpty()) return
+    private fun pollRootChannels() {
+        if (rootDefKeys.isEmpty()) return
         if (!rootChecked) {
             rootChecked = true
             if (Su.checkRoot(4000) != Su.ROOT_GRANTED) {
                 RecordingState.rootDenied = true
                 for (key in rootDefKeys) {
-                    closeDroppedWriter(key)
+                    writers.remove(key)
                     RecordingState.rows.remove(key)
                 }
                 rootDefKeys = emptyList()
@@ -505,24 +477,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun stopRecording() {
-        // Close the admission gate before stopping producers. Late callbacks become no-ops.
-        acceptingEvents = false
         handler.removeCallbacksAndMessages(null)
         val pt = pollThread
         if (pt != null) {
             pollHandler?.removeCallbacksAndMessages(null)
             pt.quitSafely()
-            var interrupted = false
-            // A timeout here would permit a poller to write after finalization.
-            while (pt.isAlive) {
-                try {
-                    pt.join()
-                } catch (_: InterruptedException) {
-                    // Finish quiescing producers before restoring the interrupt flag.
-                    interrupted = true
-                }
+            try {
+                pt.join(1500)
+            } catch (_: InterruptedException) {
             }
-            if (interrupted) Thread.currentThread().interrupt()
             pollThread = null
             pollHandler = null
         }
@@ -531,9 +494,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (wakeLock?.isHeld == true) wakeLock?.release()
 
         val d = dir
-        if (d != null) ioLock.withLock {
-            val activeWriters = writers.values.toList()
-            activeWriters.forEach { it.flush() }
+        if (d != null) {
+            writers.values.forEach { it.flush() }
             var finalizationFailure: Exception? = null
             try {
                 writeMetadata(d)
@@ -542,10 +504,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 finalizationFailure = error
                 android.util.Log.e("RecordingService", "Could not finalize recording metadata", error)
             } finally {
-                activeWriters.forEach { it.close() }
+                writers.values.forEach { it.close() }
             }
-            val writerFailure = activeWriters.firstNotNullOfOrNull { it.ioFailure }
-                ?: droppedWriterCloseFailure
+            val writerFailure = writers.values.firstNotNullOfOrNull { it.ioFailure }
             val failure = writerFailure ?: finalizationFailure
             if (failure != null) {
                 val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
@@ -558,7 +519,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
         }
         writers.clear()
-        droppedWriterCloseFailure = null
         defs.clear()
         sampleRatesUs.clear()
         samplePeriodsNs.clear()
@@ -678,8 +638,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     // ---- SensorEventListener ----
 
-    override fun onSensorChanged(event: SensorEvent) = ioLock.withLock {
-        if (!acceptingEvents) return
+    override fun onSensorChanged(event: SensorEvent) {
         // One hardware sample may feed multiple logical streams (Magnetometer
         // and Compass). Apply each descriptor's own 5%-early throttle.
         val targets = defs.values.filter { it.sensorType == event.sensor.type }
@@ -699,8 +658,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     // ---- LocationListener ----
 
-    override fun onLocationChanged(location: Location) = ioLock.withLock {
-        if (!acceptingEvents) return
+    override fun onLocationChanged(location: Location) {
         val def = locationDef ?: return
         val writer = writers[def.key] ?: return
         val periodNs = samplePeriodsNs[def.key] ?: 0L
