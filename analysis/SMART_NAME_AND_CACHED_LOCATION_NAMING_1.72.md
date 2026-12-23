@@ -142,3 +142,28 @@ For strict 1.72 parity:
 - Verify no-location, invalid-coordinate, no-network, empty-address and geocoder-error cases.
 - Verify boundary points around the (10^{-6}) squared-degree threshold, high latitudes, and multiple cached entries.
 - Verify whether duplicate names/coordinates are retained as separate entries.
+
+
+## 7. Follow-up: cache-hit short circuit and asynchronous result capture
+
+A closer read of the 1.72 `gotData` event handler resolves the order of operations:
+
+1. On the first valid location event, the handler stores the latitude/longitude pair in its first-location closure.
+2. If cached names are enabled, it calls `findClosestLocation(latitude, longitude, cachedNames)` and stores the returned name in a separate closure value.
+3. Only when that cache result is nullish does it test the Smart Name enablement flag.
+4. If Smart Name is enabled, it calls `reverseGeocodeAsync({latitude, longitude})`.
+5. The promise's `.then` callback scans the returned address objects against the configured priority template and stores the first acceptable value in the closure value.
+
+Consequently, a cache hit takes precedence over Smart Name and suppresses the reverse-geocoding request. A cache miss with Smart Name disabled does not invoke reverse geocoding. This is stronger than merely saying the cache can be used as a fallback: it is an explicit short-circuit in the location-event path.
+
+Evidence: pseudo-source lines 1438095–1438184, especially the branch at 1438120–1438135 and the promise callback at 1438136–1438184.
+
+The app's JS wrapper for `reverseGeocodeAsync` forwards the supplied coordinate object to the Expo Location native module's `reverseGeocodeAsync` method. It rejects inputs whose latitude or longitude is not a JavaScript number (the decompiled check is against Hermes BigInt values, followed by a TypeError for invalid coordinate objects). It does not itself implement geocoding.
+
+Evidence: pseudo-source lines 1390949–1391080; raw HBC function #? is not assigned here because the available report does not yet include a verified function-ID mapping for this wrapper.
+
+### What this still does not prove
+
+The selected cache/geocoder string is held in the event handler's closure and is not visibly assigned to a recording title in the inspected `gotData` body. The remainder of that handler processes sensor events through configured processors and writes transformed event values; that is not evidence of a recording-title mutation.
+
+Therefore the final title handoff remains **unproven**. In particular, do not implement a title mutation merely because the place string has been resolved. The next static trace must identify the consumer of this closure value (or prove it is only used for another purpose), and separately identify the title persistence API/call site.
