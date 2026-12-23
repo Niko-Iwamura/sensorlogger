@@ -30,6 +30,23 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Resolve b41.Y(list): return the first list element, or null when empty.
 - [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
+## Priority 0 — recording start/stop admission and writer coordination (1.72 static analysis complete)
+
+- [x] Trace the JS native bridge start order: install the `data` listener before invoking native start.
+- [x] Recover the default 20 ms native event-batch interval and the separate configured sampling periods.
+- [x] Trace per-descriptor native sampling-gate initialization and timestamp filtering.
+- [x] Trace Android sensor registration period/max-report-latency arguments.
+- [x] Establish failure handling: `registerListener` false is ignored; thrown exceptions are logged per source and do not abort the remaining descriptor loop.
+- [x] Trace the native shared event queue, monitor, interval flush, 500-event threshold and final batch emission.
+- [x] Trace native stop order: running flag, location removal, sensor unregister, final queue drain, delayed-flush cancellation and HandlerThread quitSafely.
+- [x] Trace the JS bridge subscription's idempotent remove path and 50 ms delayed listener removal.
+- [x] Trace the recording engine's 50 ms stop grace period, writer-map clearing, per-writer close and Promise.all failure behaviour.
+- [x] Trace `onNewData` missing-writer early return and distinguish it from the native event batch.
+- [x] Publish [RECORDING_START_STOP_ADMISSION_1.72.md](RECORDING_START_STOP_ADMISSION_1.72.md) with Hermes/Smali anchors, ordering, failure semantics and fixture requirements.
+- [ ] Run duplicate-start, immediate-stop, final-batch, registration-false/exception and late-callback-at-50-ms fixtures against the original APK.
+
+**Static-analysis exit:** source-level start/stop ordering and admission semantics are documented. Runtime callback scheduling and device registration outcomes remain open.
+
 ## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
 - [x] Recover raw HBC constructor capacity for Adaptive Threshold: `max(50, round(windowSizeSeconds * 100))`.
