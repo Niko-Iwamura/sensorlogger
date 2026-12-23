@@ -129,6 +129,12 @@ jobs:
           (root / "export-focused-comparison.txt").write_text("\n".join(reports), encoding="utf-8")
           print((root / "export-focused-comparison.txt").stat().st_size, "bytes of focused comparison")
           PY
+      - name: Extract StepWindow and step-filter constructor evidence
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 analysis/trace_stepwindow.py
       - name: Compare DEX storage and export implementation
         if: always()
         continue-on-error: true
