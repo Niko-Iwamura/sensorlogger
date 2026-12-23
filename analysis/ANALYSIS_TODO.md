@@ -114,6 +114,8 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 
 **Evidence:** [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) (including deletion, audio recovery and Promise.all failure addenda), [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md), [FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md](FILENAME_AND_INTERRUPTED_RECOVERY_1.71_1.72.md), [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md), and [EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md](EXPORT_NAMING_ENTITLEMENT_AND_PREPARATION_AUDIT_1.71.md).
 
+**New source-to-rebuild audit:** [RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md) compares the original 1.72 writer/checkpoint/metadata/recovery paths with the Kotlin service, writer and repository. It identifies implementation gaps and orders the next work: (1) writer cleanup and serialized stop/start, (2) checkpoint/segment rotation, (3) orphan recovery and metadata lifecycle, (4) deterministic failure/crash fixtures. MCP is explicitly last.
+
 **Exit criterion:** file lifecycle, failure semantics and recoverability are explicit state transitions; durability is not claimed without a fixture.
 
 ## Priority 1 — export completeness
@@ -255,11 +257,12 @@ For each fixture, record:
 
 1. Recover `Llz7` and native SensorManager behaviour.
 2. Trace BackgroundService and remaining native source adapters.
-3. Close writer/checkpoint/recovery uncertainty.
+3. Close writer/checkpoint/recovery uncertainty using [the 1.72 original-to-rebuild gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md): fix resource leaks and serialization first, then checkpoint/segments and recovery.
 4. Static export matrix and Combined CSV algorithms are documented; finish export runtime fixtures and resolve ZIP relative-temp path behaviour.
 5. Finish Records/filter/naming and UI interaction matrix.
 6. Run original-app/device fixtures.
 7. Consolidate the implementation-ready specification.
+8. MCP investigation only after all recording, persistence, capture, filters, exports and UI parity work is complete.
 
 ## Analysis hygiene
 
