@@ -1,0 +1,130 @@
+# Sensor Logger 1.72 recording and persistence — original-to-rebuild gap audit
+
+**Date:** 2026-12-23  
+**Original target:** Sensor Logger Android 1.72 only  
+**Original evidence branch:** `inspect-original-apks`  
+**Implementation inspected:** `rebuild-v3.1-parity`  
+**Scope:** local recording, stream writers, metadata, checkpoint/segment persistence, stop/failure handling and interrupted-recording catalogue recovery.  
+**Excluded:** MCP, MQTT, cloud, sync, remote upload and external sharing.
+
+This is a source-level comparison of the retained 1.72 APK evidence against the current Kotlin implementation. It is not a runtime parity claim. The original contracts are anchored in [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) and [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md). The rebuild files inspected are `RecordingService.kt`, `RecordingWriter.kt` and `RecordingsRepository.kt` on `rebuild-v3.1-parity`.
+
+## Executive result
+
+The rebuild already has a functioning basic local recording path: UTC-named directories, one CSV writer per selected source, timestamped rows, periodic flush, Metadata.csv v3 generation, annotation output, and a local catalogue sidecar.
+
+It is **not yet recording/persistence parity**. The highest-impact gaps are:
+
+1. No checkpoint/segment rotation implementation.
+2. No serialization barrier between sensor callbacks, writer rotation and stop.
+3. No original 50 MiB per-source pending-buffer cap/drop state.
+4. Interrupted-recording discovery is stricter than the original and misses directories without Metadata.csv.
+5. Metadata is currently finalized only during stop; original metadata helpers have distinct initial/rewrite behaviour and must be preserved as separate lifecycle operations.
+6. Start-time source-registration failures remove writers without closing them.
+7. The rebuild's manifest is calculated from its own writer state and is not a substitute for original recovery or durability semantics.
+
+## 1. Original 1.72 contract
+
+### Live CSV stream
+
+- One logical stream per source; UTF-8; ordinary local file path; open with `append=false` (truncate, do not resume).
+- JavaScript owns a separate pending string buffer per source. It builds the header and rows, and flushes on the source's event-time threshold: the first event takes the immediate path; later flush requires a strict crossing of the one-second threshold.
+- Pending data is capped at 52,428,800 bytes (50 MiB) per source. The row that reaches/exceeds the cap is rejected and that source enters a permanent drop state for the remainder of the recording; other sources continue.
+- Native `writeChunk` writes encoded bytes to the stream. It does not call `FileDescriptor.sync()` or `FileChannel.force()`.
+- Native close removes the UUID from the global stream registry before calling `OutputStream.close()`. A missing UUID is reported through the same empty callback shape as a successful write, so a race can become a successful-looking no-op.
+- A flush drains the JS buffer before awaiting the write; no restoration of that drained buffer is visible on write failure.
+
+### Checkpoint and segment split
+
+- Checkpoint closes and reopens each active source writer in the current segment directory; acquisition is not restarted.
+- The active writer-map entry is cleared before close completes. During the undefined interval, `onNewData` returns without buffering the event. This is a confirmed static event-loss window.
+- Per-source checkpoint operations run under `Promise.all`. A rejection does not roll back already completed or still-running operations.
+- Split awaits checkpoint, advances the segment number, derives the segment title, and updates catalogue/tag/study metadata. Microphone has a separate checkpoint/finalization path; it is not an ordinary CSV stream.
+
+### Stop and recovery
+
+- Stop clears each active writer-map entry before awaiting its close, also exposing the callback early-return window if acquisition is still delivering events.
+- Close operations aggregate through `Promise.all`; partial failure can leave mixed completion state and skip downstream finalization.
+- Orphan recording recovery reconstructs catalogue entries from directories with CSV-child evidence. It does not repair partial CSV rows, resume streams or prove that a file tail is complete.
+- Interrupted audio has a separate best-effort move path; it is not general media recovery.
+
+### Metadata and sidecars
+
+- Metadata.csv is schema version 3, with the exact 12-column header and one data row. It is replaced (append=false), not appended; the row has no final newline.
+- Recording folder names use UTC `YYYY-MM-DD_HH-MM-SS`; the metadata epoch field is milliseconds.
+- `writeMetadata` and `rewriteMetadata` are separate helpers. Both start a writeFile operation without awaiting or returning its Promise; the timezone is re-resolved when rewriting.
+- The original sidecar `createFile` string path is create-only and rejects EEXIST; it is not a generic overwrite helper.
+
+## 2. Rebuild implementation inspected
+
+### What is already present
+
+- `RecordingService.startRecording()` creates a UTC second-resolution folder under `filesDir`.
+- It opens per-source CSV files through `RecordingWriter.create()`, with UTF-8 and truncating `FileOutputStream(file)`.
+- `RecordingWriter` writes the `time,seconds_elapsed,<fields>` header and timestamped rows; it uses a 64 KiB `BufferedWriter`.
+- The service periodically flushes all writers on a one-second Handler callback and checks retained IOExceptions.
+- `stopRecording()` stops polling, unregisters sensor/location listeners, releases the wake lock, flushes writers, writes Metadata.csv and Manifest.csv, then closes writers.
+- Metadata.csv uses the v3 12-column header, comma-escapes values, and omits the final newline.
+- Display name, tags, duration and sensor count are stored in `.sensorlogger-local.json`, separate from Metadata.csv.
+- RecordingsRepository reads Metadata.csv and the local sidecar, supports sorting/tag filtering/rename/delete, and can display Manifest.csv or a file walk.
+
+### Gaps and differences
+
+| Area | Status | Evidence / consequence |
+|---|---|---|
+| Basic source CSV writing | **PARTIAL** | Same broad one-file-per-source shape and truncating open. The buffering and flush trigger are not equivalent: rebuild uses a 64 KiB Java buffer and wall-clock 1 s service flush, not original per-source event-time buffering/strict threshold. |
+| Pending-buffer safety | **MISSING** | No 50 MiB pending cap or permanent per-source drop flag in RecordingWriter/RecordingService. A stalled or slow disk can grow buffered data without the original guard. |
+| Write failure semantics | **DIFFERENT** | Rebuild retains IOExceptions and stops on a later flusher tick. Original drains the JS buffer before awaiting write; native stream errors reject the flush, while a missing stream ID can look successful. Rebuild's failure policy is a deliberate safer direction, but is not original behaviour and needs explicit tests. |
+| Checkpoint | **MISSING** | No checkpoint API or writer close/reopen path in the inspected service. |
+| Segment split | **MISSING** | No segment counter, NNN directory/title handling, segment catalogue update or scheduled checkpoint modes in the inspected service. |
+| Event/rotation serialization | **MISSING** | Sensor callbacks write directly to the shared writer map. There is no single recording coordinator/mutex or immutable event queue to serialize callback, checkpoint and stop transitions. |
+| Stop ordering | **PARTIAL / RISK** | Rebuild flushes, writes Metadata/Manifest, then closes writers. Original closes active streams as part of stop before downstream finalization. A callback or poll-thread write racing finalization is not excluded by the current structure. |
+| Registration failure cleanup | **BUG RISK** | Failed SensorManager registration removes writer entries but does not close the just-opened RecordingWriter. Location permission failure and root-denied cleanup also remove entries without closing their writers. |
+| Metadata v3 | **PARTIAL** | Header, field count/order, schema version, UTC folder name and no-final-newline layout are present. Device ID is deliberately blank pending provenance; timezone is read from TimeZone.getDefault(); sensor names/rate ordering and exact values need fixtures. |
+| Metadata lifecycle | **PARTIAL** | Current service writes Metadata.csv during stop. The original exposes distinct writeMetadata/rewriteMetadata helpers and rewrite semantics; the exact call timing must be implemented from the 1.72 call graph, not collapsed into a single stop-only write. |
+| Metadata error propagation | **DIFFERENT** | Rebuild performs synchronous File.writeText inside stop's try/catch. Original helpers fire writeFile without awaiting/returning the Promise. Preserve observed behaviour only if exact parity is desired; otherwise record the safer synchronous failure propagation as an intentional correction. |
+| Segment sidecars | **MISSING / UNVERIFIED** | No equivalent create-only per-segment sidecar writer is present in the inspected service. Do not treat Manifest.csv as proof of parity with original per-segment files. |
+| Interrupted recovery | **PARTIAL / DIFFERENT** | Original catalogue recovery indexes orphan directories with at least one CSV child. RecordingsRepository.list currently requires Metadata.csv to exist, so a crash before metadata creation can hide an otherwise recoverable recording. Neither path repairs CSV rows. |
+| Media recovery | **OUT OF CURRENT BASIC CSV PATH** | The inspected service does not implement original microphone/camera media lifecycle. Keep those distinct from CSV writer parity; do not silently fold them into ordinary source writers. |
+| Durability | **NOT TESTABLE FROM SOURCE** | Neither source establishes fsync/power-loss guarantees. Rebuild BufferedWriter.flush()/close() is not equivalent to a verified durable commit. |
+
+## 3. Concrete rebuild defects to fix before feature expansion
+
+1. **Close writers when a source is rejected.** In `startRecording()`, every `writers.remove(key)` path must close the removed writer and retain any close failure. Apply to failed sensor registration, location permission failure and root denial.
+2. **Make stop a serialized state transition.** Prevent new events and poller writes before final flush/close. Join or otherwise quiesce the poll thread deterministically; the current 1.5 s join timeout does not prove it has exited before finalization.
+3. **Introduce a recording coordinator.** One owner should serialize source events, checkpoint, segment switch and stop. Sensor callbacks should enqueue immutable timestamped events; only the coordinator should mutate the active writer registry.
+4. **Implement checkpoint without restarting acquisition.** Flush/close/reopen each active source writer at the segment boundary, and account for all source operations. Avoid reproducing the original event-loss window if the rebuild is allowed to correct it; document the intentional behavioural improvement.
+5. **Implement segment state.** Add elapsed-relative and local wall-clock Time-of-Day schedules, segment numbering/title, new segment directory, metadata/tags/catalogue update, and recovery/export enumeration across segments.
+6. **Add the per-source pending-buffer bound.** Prefer a bounded queue with explicit overflow accounting rather than silently dropping data. If strict original parity is required, match the 50 MiB threshold and permanent per-source drop state; make the chosen policy observable in the UI and manifest.
+7. **Relax catalogue recovery evidence.** Discover interrupted folders by CSV-child evidence even when Metadata.csv is absent; create a minimal recoverable catalogue entry without pretending the data is repaired.
+8. **Separate metadata lifecycle methods.** Implement initial metadata write and rewrite as separate operations with explicit call sites; test timezone changes and failure handling. Keep device-ID provenance unresolved rather than inventing a value.
+9. **Keep the manifest truthful.** Generate row/byte accounting only after writers are quiescent and closed (or after a documented flush barrier). Distinguish files present, rows counted in-process and bytes persisted; do not report an exact manifest if the source stream failed.
+
+## 4. Required fixtures and release gates
+
+The next work is not more feature breadth. It is a deterministic recording/persistence fixture suite.
+
+| Fixture | Required assertion |
+|---|---|
+| Basic recording | Folder UTC stamp, exact per-source headers, row field order, UTF-8, timestamp/elapsed units, Metadata.csv bytes. |
+| Buffer timing | First-row flush, strict one-second boundary, independent source buffers and multi-rate streams. |
+| Buffer cap | Just below, exactly at and just above 50 MiB; source drop remains permanent; other sources continue. |
+| Write failure | Disk full, partial write, missing writer handle, close failure; exact error surfaced and no false finalized state. |
+| Stop race | Sensor event and poll event concurrent with stop; no post-finalization writes or leaked handles. |
+| Checkpoint | Active listeners remain registered; each source writer rotates; injected close/open failure leaves a consistent recoverable state. |
+| Segment schedule | Relative intervals and local wall-clock boundaries, including midnight/DST; correct NNN naming and catalogue metadata. |
+| Crash recovery | Kill before first metadata write, during row write, during checkpoint, between segment directory creation and catalogue update, and during stop. Recovered rows must be described as incomplete unless verified. |
+| Metadata | Exact v3 header/row, sensor/rate order, timezone rewrite, empty values, commas/quotes/newlines, device ID provenance and write failure. |
+| Manifest/catalogue | Row/byte counts after close; orphan CSV directory without Metadata.csv; missing/corrupt local sidecar; recursive delete failure. |
+
+## 5. Work order
+
+**P0-A — stop/start writer resource correctness and serialization.** Fix unclosed writers on rejected sources; introduce a single serialized recording state machine; make stop quiesce all producers before finalization.
+
+**P0-B — checkpoint and segment persistence.** Implement writer-only checkpoint rotation, segment directory/title/catalogue state and schedule modes without restarting acquisition.
+
+**P0-C — interrupted recovery and metadata lifecycle.** Recover orphan CSV directories without requiring Metadata.csv; reproduce separate metadata write/rewrite call sites; keep metadata/device-ID unknowns explicit.
+
+**P0-D — deterministic persistence fixtures.** Exercise write/close failure, buffer cap, stop/checkpoint races and process-death boundaries. Do not claim crash durability until measured.
+
+Only after these recording/persistence gates should attention move to export-format polish. MCP remains explicitly last and is not part of this audit.
