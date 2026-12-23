@@ -30,6 +30,20 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Resolve b41.Y(list): return the first list element, or null when empty.
 - [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
+## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; cross-version/runtime checks open)
+
+- [x] Recover raw HBC constructor capacity for Adaptive Threshold: `max(50, round(windowSizeSeconds * 100))`.
+- [x] Recover raw HBC constructor capacity for Windowed Peak Detection: `max(10, round(windowSizeSeconds * 100))`.
+- [x] Trace bounded ring-buffer append-until-full and modulo overwrite behaviour.
+- [x] Distinguish Adaptive half-capacity startup from Windowed Peak full-capacity startup.
+- [x] Trace midpoint/amplitude/rising-edge/cooldown logic and delayed strict-local-maximum/prominence/cooldown logic.
+- [x] Trace fixed 0.2/0.8 magnitude smoothing and separate event-derived `dt`.
+- [x] Publish [STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md](STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md) with raw HBC function anchors and rebuild contract.
+- [ ] Cross-check both constructor formulas and update bodies against the retained 1.71 raw Hermes disassembly.
+- [ ] Run original-app step-count fixtures at multiple actual sensor rates and across window/cooldown/minimum-amplitude/prominence boundaries.
+
+**Static 1.72 exit:** constructor and update semantics are recovered from bytecode/pseudo-source. This does not prove runtime parity or that the 1.71 bytecode is identical.
+
 ## Priority 1 — native capture-source contracts (partial static analysis complete)
 
 - [x] Trace the core LocationManager/fused-location registration and callbacks in the native acquisition report.
