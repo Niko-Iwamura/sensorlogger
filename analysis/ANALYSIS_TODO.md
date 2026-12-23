@@ -47,6 +47,26 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 
 **Static-analysis exit:** source-level start/stop ordering and admission semantics are documented. Runtime callback scheduling and device registration outcomes remain open.
 
+## Priority 0 — checkpoint and segment persistence (1.72 static analysis complete; critical runtime fixture open)
+
+- [x] Recover checkpoint settings: disabled by default, 24-hour default, Relative mode default.
+- [x] Trace Relative scheduling as elapsed-hour background intervals.
+- [x] Trace Time of Day scheduling as the next local wall-clock hour multiple, including rounding, minimum interval and the 10-second near-boundary skip.
+- [x] Recover per-source checkpoint ordering: await writer close, clear the map entry only after close resolves, then reopen and reinstall the writer.
+- [x] Confirm checkpoint does not stop/re-register Android acquisition listeners.
+- [x] Trace the event-loss interval after close and before replacement writer installation.
+- [x] Trace Promise.all partial-progress semantics and microphone's separate checkpoint helper.
+- [x] Trace splitRecording checkpoint call, segment counter/path list, title, study metadata, tags and catalogue update.
+- [x] Resolve segment-title consumer: three-digit sequence plus Smart Name/cache place, falling back to recording-date toDateString().
+- [x] Trace checkpoint failure capture and continuation into segment catalogue bookkeeping.
+- [x] Trace create-only per-segment sidecar helper and its Promise.all behaviour.
+- [x] Publish [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md) and correct [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
+- [ ] Resolve the high-risk append=false checkpoint reopen path with raw HBC closure mapping and an original-APK fixture; determine whether existing CSV data is truncated or the path changes before reopen.
+- [ ] Verify post-split helper binding and exact sidecar creation for each segment.
+- [ ] Run Relative/Time-of-Day boundary, DST/timezone-change, partial writer-close failure, microphone checkpoint and crash-during-rotation fixtures.
+
+**Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. Do not treat checkpoint as transactionally safe or append-preserving until the truncation contradiction is resolved by a fixture.
+
 ## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
 - [x] Recover raw HBC constructor capacity for Adaptive Threshold: `max(50, round(windowSizeSeconds * 100))`.
