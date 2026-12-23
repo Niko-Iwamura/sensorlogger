@@ -9,7 +9,7 @@ This report follows the two custom step filters in the original Sensor Logger 1.
 
 The primary evidence for constructor arithmetic is the Hermes v99 disassembly retained by the successful Actions run, not the reconstructed pseudo-source. The decompiler emits an unsupported `CreateBaseClass` placeholder at the constructor site and therefore hides the capacity assignments. The disassembly recovers those assignments directly.
 
-The 1.71 pseudo-source contains the corresponding class implementations and matching captured constants, but the 1.71 raw Hermes disassembly was not part of this artifact. Accordingly, the exact 1.71 constructor arithmetic remains a cross-version verification item rather than being asserted solely from similar-looking decompiler output.
+This investigation is intentionally scoped to Sensor Logger 1.72. No 1.71 comparison is required for the 1.72 parity target.
 
 ## 1. Constructor capacity
 
@@ -163,17 +163,17 @@ For a parity implementation, preserve these as separate behaviours:
 
 Do not replace the two different startup gates with a shared “buffer full” rule.
 
-## 6. Version status and remaining proof
+## 6. Evidence status and remaining proof
 
-| Claim | 1.72 evidence | 1.71 status |
+| Claim | 1.72 evidence |
 |---|---|---|
-| Adaptive capacity minimum 50 and scale 100 | Direct HBC constructor disassembly, function #15263 | Matching pseudo-source structure/constants; raw HBC cross-check still required |
+| Adaptive capacity minimum 50 and scale 100 | Direct HBC constructor disassembly, function #15263 |
 | Windowed capacity minimum 10 and scale 100 | Direct HBC constructor disassembly, function #15267 | Matching pseudo-source structure/constants; raw HBC cross-check still required |
-| Ring append-then-overwrite | Reconstructed pseudo-source update bodies, cross-checked against HBC update functions #15265 and #15269 | Pseudo-source update bodies present; exact bytecode cross-check still required |
-| Adaptive half-capacity startup | Reconstructed pseudo-source update body | Same algorithm reported in existing 1.71/1.72 catalogue; raw HBC cross-check still required |
+| Ring append-then-overwrite | Reconstructed pseudo-source update bodies, cross-checked against HBC update functions #15265 and #15269 |
+| Adaptive half-capacity startup | Reconstructed pseudo-source update body |
 | Windowed full-capacity startup and delayed centre | Reconstructed pseudo-source update body | Same algorithm reported in existing 1.71/1.72 catalogue; raw HBC cross-check still required |
 
-The decompiler output is navigation evidence, not original JavaScript. The constructor arithmetic above is stronger because it is read from the HBC instruction sequence. No runtime sensor fixture has yet validated real-device cadence, startup latency, or step-count output.
+The decompiler output is navigation evidence, not original JavaScript. The constructor arithmetic above is read from the 1.72 HBC instruction sequence. No runtime sensor fixture has yet validated real-device cadence, startup latency, or step-count output.
 
 ## 7. Source locations
 
@@ -186,9 +186,5 @@ The decompiler output is navigation evidence, not original JavaScript. The const
   - Adaptive class module starts around line 668576.
   - Windowed class module starts around line 668773.
   - Step Zoo filter configuration is around lines 671000–671110.
-- 1.71 reconstructed pseudo-source: `analysis/1.71-pseudo.js`
-  - Adaptive class module starts around line 667978.
-  - Windowed class module starts around line 668175.
-  - Step Zoo filter configuration is around lines 670800–670920.
 
 HBC function IDs are bundle-specific. Do not assume the 1.72 function IDs are valid identifiers in 1.71.
