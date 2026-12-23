@@ -4,7 +4,7 @@
 **Branch:** `inspect-original-apks`  
 **Companion status:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)
 
-This is the working task list for completing the original Sensor Logger 1.71/1.72 reverse engineering. It is an analysis plan, not an implementation checklist. Do not start Kotlin implementation from an item until its behaviour is sufficiently evidenced and the relevant contract is recorded.
+This is the working task list for reverse-engineering Sensor Logger Android 1.72 only. Existing 1.71/1.72 comparison reports are retained as historical evidence, but no additional 1.71 inspection or cross-version parity work is planned unless explicitly requested. It is an analysis plan, not an implementation checklist. Do not start Kotlin implementation from an item until its behaviour is sufficiently evidenced and the relevant contract is recorded.
 
 ## Priority 0 — native sensor acquisition (static analysis complete)
 
@@ -30,7 +30,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Resolve b41.Y(list): return the first list element, or null when empty.
 - [ ] Run the sensor-rate, timestamp, duplicate-sensor, location-permission, background-service and repeated start/stop fixtures listed in the native acquisition report.
 
-## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; cross-version/runtime checks open)
+## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
 - [x] Recover raw HBC constructor capacity for Adaptive Threshold: `max(50, round(windowSizeSeconds * 100))`.
 - [x] Recover raw HBC constructor capacity for Windowed Peak Detection: `max(10, round(windowSizeSeconds * 100))`.
@@ -39,10 +39,9 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 - [x] Trace midpoint/amplitude/rising-edge/cooldown logic and delayed strict-local-maximum/prominence/cooldown logic.
 - [x] Trace fixed 0.2/0.8 magnitude smoothing and separate event-derived `dt`.
 - [x] Publish [STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md](STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md) with raw HBC function anchors and rebuild contract.
-- [ ] Cross-check both constructor formulas and update bodies against the retained 1.71 raw Hermes disassembly.
 - [ ] Run original-app step-count fixtures at multiple actual sensor rates and across window/cooldown/minimum-amplitude/prominence boundaries.
 
-**Static 1.72 exit:** constructor and update semantics are recovered from bytecode/pseudo-source. This does not prove runtime parity or that the 1.71 bytecode is identical.
+**Static 1.72 exit:** constructor and update semantics are recovered from bytecode/pseudo-source. This does not prove runtime parity on real devices.
 
 ## Priority 1 — native capture-source contracts (partial static analysis complete)
 
@@ -171,7 +170,7 @@ This is the working task list for completing the original Sensor Logger 1.71/1.7
 **Sensor Zoo residuals (static):**
 - [ ] Recover the inherited StepWindow base-class conversion from windowSize/sample cadence to ring-buffer capacity; the decompiler does not expose the CreateBaseClass constructor.
 - [x] Recover Route MAX_POINTS from both HBC bundles: 5,000 points; verify strict > checks for GeoJSON import/shared setter and >= guard for map-editor additions. The adjacent 1,000,000 value is the polyline coordinate scale, not the cap. See [ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md](ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md). Runtime boundary fixtures remain open.
-- [ ] Run deterministic input-vector fixtures against 1.71 and 1.72 for every custom algorithm, including NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
+- [ ] Run deterministic input-vector fixtures against Sensor Logger 1.72 for every custom algorithm, including NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
 
 ## Priority 1 — UI parity inventory
 
