@@ -61,11 +61,12 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Trace checkpoint failure capture and continuation into segment catalogue bookkeeping.
 - [x] Trace create-only per-segment sidecar helper and its Promise.all behaviour.
 - [x] Publish [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md) and correct [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
-- [ ] Resolve the high-risk append=false checkpoint reopen path with raw HBC closure mapping and an original-APK fixture; determine whether existing CSV data is truncated or the path changes before reopen.
+- [x] Resolve the checkpoint writer-factory/path closure mapping: it reopens the same CSV path through createStreamWriter with append=false, truncating prior rows (static original 1.72 defect).
+- [ ] Run an original-APK fixture to verify observable row loss and capture before/after file hashes; do not reproduce the destructive behaviour in the rebuild.
 - [ ] Verify post-split helper binding and exact sidecar creation for each segment.
 - [ ] Run Relative/Time-of-Day boundary, DST/timezone-change, partial writer-close failure, microphone checkpoint and crash-during-rotation fixtures.
 
-**Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. Do not treat checkpoint as transactionally safe or append-preserving until the truncation contradiction is resolved by a fixture.
+**Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. The same-path append=false reopen is a confirmed static data-loss defect; runtime fixture remains open. Checkpoint is not transactionally safe.
 
 ## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
