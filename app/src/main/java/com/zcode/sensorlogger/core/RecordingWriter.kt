@@ -31,9 +31,6 @@ class RecordingWriter private constructor(
     @Volatile var ioFailure: IOException? = null
         private set
 
-    /** Once closed, this writer cannot accept another row or be closed twice. */
-    @Volatile private var closed = false
-
     private fun rememberFailure(error: IOException) {
         if (ioFailure == null) ioFailure = error
     }
@@ -50,7 +47,7 @@ class RecordingWriter private constructor(
         values: List<String>,
         measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
     ) {
-        if (ioFailure != null || closed) return
+        if (ioFailure != null) return
         val epochNs = measurementElapsedNs + epochOffsetNs
         val elapsedSeconds = (measurementElapsedNs - startedElapsedNs) / 1_000_000_000.0
         val sb = StringBuilder(128)
@@ -70,7 +67,6 @@ class RecordingWriter private constructor(
 
     @Synchronized
     fun flush() {
-        if (closed) return
         try {
             writer.flush()
         } catch (error: IOException) {
@@ -80,14 +76,11 @@ class RecordingWriter private constructor(
 
     @Synchronized
     override fun close() {
-        if (closed) return
         flush()
         try {
             writer.close()
         } catch (error: IOException) {
             rememberFailure(error)
-        } finally {
-            closed = true
         }
     }
 
