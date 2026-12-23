@@ -1,0 +1,34 @@
+name: Trace StepWindow in both original APK bundles
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - "analysis/trace_stepwindow.py"
+      - ".github/workflows/trace-stepwindow.yml"
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout analysis evidence
+        uses: actions/checkout@v4
+        with:
+          ref: inspect-original-apks
+      - name: Decompress retained Hermes pseudo-source
+        run: |
+          set -euo pipefail
+          mkdir -p output/analysis
+          gzip -dc analysis/original-apk-1.71/original-app-pseudo.js.gz > output/analysis/1.71-pseudo.js
+          gzip -dc analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz > output/analysis/1.72-pseudo.js
+          wc -l output/analysis/*-pseudo.js
+      - name: Extract StepWindow and step-filter constructor evidence
+        run: |
+          set -euo pipefail
+          python3 analysis/trace_stepwindow.py
+      - name: Upload StepWindow trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: stepwindow-constructor-trace
+          path: output/analysis/stepwindow-constructor-trace.txt
+          if-no-files-found: error
+          retention-days: 30
