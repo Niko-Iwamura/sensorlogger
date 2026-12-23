@@ -512,11 +512,17 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (pt != null) {
             pollHandler?.removeCallbacksAndMessages(null)
             pt.quitSafely()
-            try {
-                // A timeout here would permit a poller to write after finalization.
-                while (pt.isAlive) pt.join()
-            } catch (_: InterruptedException) {
+            var interrupted = false
+            // A timeout here would permit a poller to write after finalization.
+            while (pt.isAlive) {
+                try {
+                    pt.join()
+                } catch (_: InterruptedException) {
+                    // Finish quiescing producers before restoring the interrupt flag.
+                    interrupted = true
+                }
             }
+            if (interrupted) Thread.currentThread().interrupt()
             pollThread = null
             pollHandler = null
         }
