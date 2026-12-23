@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-23  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed branch HEAD:** `756d3d4f1819f7bcb5e83f8e6bee90d41b3df4bc`  
+**Last reviewed branch HEAD:** `3d11a707db11505541f078b6b6ef5d84d62a0368`  
 **Reference application:** Sensor Logger Android 1.72 only  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -55,8 +55,8 @@ A local Android file picker or local destination provider remains in scope where
 | Android sensor acquisition | Documented (static) | `Llz7.i/e/k/l`, shared state maps, `kz7` SensorEventListener, `jz7`/`iz7` location callbacks, `ba.run` queue flush, `kx4` fused LocationRequest builder, `b41.Y` sensor fallback, handler thread, event queue and stop cleanup are traced in [the native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). Runtime delivery and platform-specific edge cases remain open. |
 | Native event bridge / JS gate | Documented | Per-source 95% timestamp gate, strict comparison, frequency update path and Compass-to-magnetometer remapping are documented. |
 | Location / battery / light / other native adapters | Partial | Location, battery and TYPE_LIGHT/lux paths are documented. ExpoBrightness effective-window/system fallback and native MotionActivityTracker Google Play services pipeline are traced in focused reports. Android Headphone permission is hardcoded false; other device-state adapters and runtime fixtures remain open. |
-| Recording lifecycle | Partial | Original 1.72 lifecycle is traced. The new [original-to-rebuild recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md) finds no Kotlin checkpoint/segment implementation and no serialized writer/event/stop coordinator; the rebuild also removes failed-source writers without closing them. These are implementation gaps, not APK-analysis gaps. |
-| CSV writer / buffering | Partial | Original 1.72 stream semantics are documented. The rebuild has a 64 KiB BufferedWriter and periodic service flush, but lacks the original 50 MiB per-source pending-buffer policy and does not match the event-time flush trigger. Failure/close behaviour differs and requires an explicit parity-versus-correction decision. See [recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md). Partial writes and crash/power-loss durability remain runtime questions. |
+| Recording lifecycle | Partial (static start/stop path documented) | [1.72 start/stop admission and event pipeline](RECORDING_START_STOP_ADMISSION_1.72.md) now traces JS listener registration/removal, native descriptor setup, per-source Android registration, native batch queue/final drain, 50 ms listener grace period, JS writer-map admission and Promise.all close semantics. Registration false/exception and late-callback races still need runtime fixtures. Kotlin implementation gaps remain separately listed in [the rebuild gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md). |
+| CSV writer / buffering | Partial (static event admission traced) | [Start/stop admission trace](RECORDING_START_STOP_ADMISSION_1.72.md) documents how native batches reach JS and how missing writer-map entries drop events; [writer/persistence report](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) documents per-source buffers, 50 MiB cap, flush threshold, stream open/write/close and error paths. Runtime race, partial-write and crash/power-loss behaviour remain open. |
 | Metadata.csv | Documented (static) | Schema version 3 and fields are recovered; writeMetadata/rewriteMetadata use writeFile with default append=false, so the file is replaced. Byte-level output and time formatting still need fixtures. |
 | Checkpoint and segment rotation | Partial | Writer close/reopen, split ordering, segment naming and catalogue updates are traced. Crash consistency and concurrent failure cases remain open. |
 | Interrupted-recording recovery | Documented, limited | Orphan-directory discovery, catalogue reconstruction and the best-effort audioPaths-to-destination move are traced. It is not CSV row repair, a media integrity audit or general camera-media recovery. |
@@ -96,6 +96,7 @@ A local Android file picker or local destination provider remains in scope where
 - [Expo Brightness native adapter](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [1.72 original-to-rebuild recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md)
+- [1.72 recording start/stop admission and event pipeline](RECORDING_START_STOP_ADMISSION_1.72.md)
 - [Consolidated implementation contracts](IMPLEMENTATION_CONTRACTS_1.71_1.72.md)
 - [Earlier recording, annotation and Bluetooth analysis](CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md)
 - [Earlier export implementation analysis](CONTINUED_EXPORT_IMPLEMENTATION_ANALYSIS.md)
