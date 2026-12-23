@@ -1,4 +1,4 @@
-name: Trace StepWindow in both original APK bundles
+name: Trace Sensor Logger 1.72 StepWindow
 on:
   push:
     branches:
@@ -6,29 +6,31 @@ on:
     paths:
       - "analysis/trace_stepwindow.py"
       - ".github/workflows/trace-stepwindow.yml"
+      - "analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz"
+      - "analysis/original-apk-1.72/original-app-1.72.hasm.gz"
 jobs:
   trace:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout analysis evidence
+      - name: Checkout 1.72 evidence
         uses: actions/checkout@v4
         with:
           ref: inspect-original-apks
-      - name: Decompress retained Hermes pseudo-source
+      - name: Decompress retained Sensor Logger 1.72 Hermes evidence
         run: |
           set -euo pipefail
           mkdir -p output/analysis
-          gzip -dc analysis/original-apk-1.71/original-app-pseudo.js.gz > output/analysis/1.71-pseudo.js
           gzip -dc analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz > output/analysis/1.72-pseudo.js
-          wc -l output/analysis/*-pseudo.js
+          gzip -dc analysis/original-apk-1.72/original-app-1.72.hasm.gz > output/analysis/1.72.hasm
+          wc -l output/analysis/1.72-pseudo.js output/analysis/1.72.hasm
       - name: Extract StepWindow and step-filter constructor evidence
         run: |
           set -euo pipefail
           python3 analysis/trace_stepwindow.py
-      - name: Upload StepWindow trace
+      - name: Upload Sensor Logger 1.72 StepWindow trace
         uses: actions/upload-artifact@v4
         with:
-          name: stepwindow-constructor-trace
+          name: sensorlogger-1.72-stepwindow-trace
           path: output/analysis/stepwindow-constructor-trace.txt
           if-no-files-found: error
           retention-days: 30
