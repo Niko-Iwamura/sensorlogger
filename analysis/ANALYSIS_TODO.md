@@ -68,6 +68,27 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 
 **Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. The same-path append=false reopen is a confirmed static data-loss defect; runtime fixture remains open. Checkpoint is not transactionally safe.
 
+## Priority 0 — interrupted recovery and metadata lifecycle (1.72 static contract documented; metadata call-site timeline open)
+
+- [x] Trace orphan-directory discovery: root-level directories not already in catalogue.
+- [x] Confirm recovery requires at least one immediate child filename ending in `.csv`; Metadata.csv is not required.
+- [x] Confirm the predicate does not validate CSV size, header, rows, integrity or tail completeness.
+- [x] Recover date reconstruction from UTC-style folder name through local Date construction, timezone-offset adjustment and ISO conversion.
+- [x] Trace reconstructed catalogue fields, study metadata merge, optional stream session metadata and special FilesReceived tagging.
+- [x] Trace per-candidate error isolation and Promise.all aggregation.
+- [x] Trace the separate missing-audio-path path and recoverAudio move helper.
+- [x] Trace reportInterruptedRecordings: last exit reasons and warning telemetry event; it is not a resume prompt.
+- [x] Confirm original recovery does not reopen CSV writers, resume sensor acquisition or repair rows. User observation on S21 (new recording rather than continue) is consistent with the source-level contract.
+- [x] Recover Metadata.csv v3 header, exact field order, separators, units, no-final-newline row, replacement open mode and timezone re-resolution on rewrite.
+- [x] Recover writeMetadata argument caching and rewriteMetadata reuse of cached device ID/sensor descriptors/standardisation.
+- [x] Confirm both metadata helpers fire writeFile without awaiting/returning its Promise; no completion barrier is provided by the helper return.
+- [x] Publish [INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
+- [ ] Trace every writeMetadata/rewriteMetadata caller and establish exact lifecycle call sites/order from raw HBC cross-reference.
+- [ ] Run orphan directory fixtures: missing Metadata.csv, zero-byte CSV, Metadata.csv only, media-only directory, malformed folder date, timezone/DST boundaries and one unreadable sibling.
+- [ ] Run metadata write failure and timezone-change rewrite fixtures; verify exact bytes and whether the app exposes a failure.
+
+**Static-analysis exit:** recovery semantics are now clear: catalogue reconstruction only, not recording continuation or file repair. Metadata helper contracts are recovered; invocation timeline and runtime failure behaviour remain open.
+
 ## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
 - [x] Recover raw HBC constructor capacity for Adaptive Threshold: `max(50, round(windowSizeSeconds * 100))`.
