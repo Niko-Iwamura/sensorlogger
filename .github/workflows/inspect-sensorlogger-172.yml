@@ -132,7 +132,6 @@ jobs:
           PY
       - name: Extract StepWindow and step-filter constructor evidence
         if: always()
-        continue-on-error: true
         run: |
           set -euo pipefail
           python3 analysis/trace_stepwindow.py
