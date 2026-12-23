@@ -220,3 +220,21 @@ Do not wire Smart Name directly into recording.title on the basis of this trace.
 | Geocoder/cache closure writes | HBC #21595; pseudo-source lines 1438120–1438181 |
 | Segment formatter reads closure slot and emits date suffix only for null | HBC #21614, 1.72.hasm lines 875792–875830; pseudo-source lines 1443690–1443727 |
 | No recovered helper invocation in enclosing region | pseudo-source lines 1443728–1454853; no reference to the stored segmentTitle closure binding in that range |
+
+
+## 8. Follow-up: segment-title consumer resolved (1.72)
+
+The previously unresolved segment-title consumer is now traced in the 1.72 recording workflow.
+
+The `segmentTitle(index, recording)` helper at pseudo-source 1443690–1443727 reads the same closure value populated by the location/cache path (closure slot 133):
+
+- It formats the segment index as a three-character zero-padded string.
+- If the location-derived closure value is non-null, it appends that value.
+- If the value is nullish, it instead derives `Date(recording.date).toDateString()`.
+- It returns `NNN - <location name>` or `NNN - <date string>`.
+
+The `splitRecording` function assigns this helper's result to the segment recording object's `title` before calling `addRecording` (pseudo-source 1443977–1444053).
+
+**Resolved distinction:** Smart Name/cache output is consumed by the segment-title path. This does **not** establish that the main recording title reducer is automatically mutated; it establishes the segment record's title handoff. The earlier conclusion that no title handoff was proven should be read narrowly as applying to the main recording title, not segment titles.
+
+Detailed lifecycle context: [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
