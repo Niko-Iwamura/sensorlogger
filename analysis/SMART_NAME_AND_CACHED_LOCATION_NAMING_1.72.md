@@ -179,3 +179,44 @@ The same recording-module environment also defines `segmentTitle(index, segment)
 The `gotData` location path assigns the cache hit or selected reverse-geocoder string into its `_closure0_slot133` closure value (lines 1438120 and 1438181). Both functions are emitted with the same enclosing environment label in the decompiler. This is a plausible downstream dependency: a resolved place value changes whether the segment title includes the date suffix.
 
 However, `segmentTitle` itself does **not** append the place-name string; it only tests nullness. Its generated function binding is at line 1443727, and no direct call site for that binding was recovered in the inspected pseudo-source. Therefore this is evidence of a conditional segment-title formatting path, not proof that Smart Name writes the main recording's persisted `title`. The latter remains open.
+
+## 9. Follow-up: title persistence API is independent of the geocoder closure
+
+The recording-name persistence reducer is updateRecordingName (raw HBC function #13690, disassembly around line 581250; pseudo-source around line 570685). Its contract is explicit:
+
+1. It receives the proposed title as its first argument, the recording object as its third argument, and the catalogue state as its fourth argument.
+2. If the proposed title strictly equals the recording's current title, it returns the state unchanged.
+3. Otherwise it copies the recording and assigns the supplied value to recording.title.
+4. It replaces the matching recording in the recordings array.
+5. For a backed-up, non-imported recording, a title or tags change clears metadataSynced.
+
+The reducer does not read the Smart Name closure slot, call the geocoder, or derive a title from coordinates. Its title mutation is a plain caller-supplied value assignment.
+
+Two callers are visible in the 1.72 pseudo-source:
+
+- The recording rename prompt passes its entered value to updateRecordingName (around lines 1065870–1065886).
+- The Integrated-workflow submit callback passes its submitted value to updateRecordingName after the optional Cache Names insertion (around lines 1450356–1450395). The cache entry uses that submitted value and the first-location coordinates; this is a manual-name cache write, not a Smart Name geocoder result being persisted.
+
+The geocoder/cache result is written to _closure0_slot133 in gotData (#21595; around lines 1438120 and 1438181). The only consumer found in the same recording-module lexical environment is segmentTitle (#21614; around lines 1443690–1443727): it checks whether the slot is nullish. When nullish, it appends " - " plus the segment date string; when non-null, it returns only the zero-padded segment index. It does not append the place string. A scan of the remainder of that enclosing pseudo-source region (lines 1443728–1454853) finds no invocation/reference to the stored segmentTitle closure binding, so the exact caller/use of this helper is still not recovered.
+
+### Current conclusion
+
+- **Proven:** the Smart Name/cache location result changes the nullness state consumed by the segment-title formatter; the formatter conditionally suppresses its date suffix.
+- **Proven:** the catalogue's persisted recording.title is changed only by updateRecordingName when a caller supplies a different title. The traced rename and Integrated-workflow callers supply user-entered/submitted text.
+- **Not proven:** whether any other caller derives a title from the geocoder/cache result, or exactly where segmentTitle is invoked to produce segment filenames/labels.
+- **Not supported by the current evidence:** automatically assigning the reverse-geocoded place string to the main persisted recording title.
+
+### Rebuild implication
+
+Do not wire Smart Name directly into recording.title on the basis of this trace. Preserve the separately evidenced manual rename/Integrated-workflow title update and the cache write. Keep the segment-title date-suffix rule as a separate compatibility behaviour, pending recovery of its call site and a runtime observation.
+
+### Evidence map
+
+| Behaviour | Evidence |
+|---|---|
+| updateRecordingName title assignment and early return | HBC #13690, 1.72.hasm lines 581250–581324; pseudo-source lines 570685–570766 |
+| Rename prompt caller | pseudo-source lines 1065870–1065886 |
+| Integrated-workflow caller and cache insertion | pseudo-source lines 1450356–1450395 |
+| Geocoder/cache closure writes | HBC #21595; pseudo-source lines 1438120–1438181 |
+| Segment formatter reads closure slot and emits date suffix only for null | HBC #21614, 1.72.hasm lines 875792–875830; pseudo-source lines 1443690–1443727 |
+| No recovered helper invocation in enclosing region | pseudo-source lines 1443728–1454853; no reference to the stored segmentTitle closure binding in that range |
