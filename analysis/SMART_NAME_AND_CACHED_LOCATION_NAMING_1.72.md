@@ -167,3 +167,15 @@ Evidence: pseudo-source lines 1390949–1391080; raw HBC function #? is not assi
 The selected cache/geocoder string is held in the event handler's closure and is not visibly assigned to a recording title in the inspected `gotData` body. The remainder of that handler processes sensor events through configured processors and writes transformed event values; that is not evidence of a recording-title mutation.
 
 Therefore the final title handoff remains **unproven**. In particular, do not implement a title mutation merely because the place string has been resolved. The next static trace must identify the consumer of this closure value (or prove it is only used for another purpose), and separately identify the title persistence API/call site.
+
+
+## 8. Follow-up: downstream title-formatting clue, but not a proven title mutation
+
+The same recording-module environment also defines `segmentTitle(index, segment)` (pseudo-source lines 1443690–1443727). It pads the supplied index to three digits. It then reads the module's `_closure0_slot133` value:
+
+- if that value is nullish, it appends `" - "` plus a date string derived from `segment.date`;
+- if it is non-null, it returns only the padded index.
+
+The `gotData` location path assigns the cache hit or selected reverse-geocoder string into its `_closure0_slot133` closure value (lines 1438120 and 1438181). Both functions are emitted with the same enclosing environment label in the decompiler. This is a plausible downstream dependency: a resolved place value changes whether the segment title includes the date suffix.
+
+However, `segmentTitle` itself does **not** append the place-name string; it only tests nullness. Its generated function binding is at line 1443727, and no direct call site for that binding was recovered in the inspected pseudo-source. Therefore this is evidence of a conditional segment-title formatting path, not proof that Smart Name writes the main recording's persisted `title`. The latter remains open.
