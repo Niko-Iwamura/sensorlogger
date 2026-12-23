@@ -137,3 +137,12 @@ This is telemetry/reporting; it is not evidence that the app can repair arbitrar
 - 1.71 `CONTINUED_RECORDING_TRACE.md`: `recoverMissingRecordings` begins at pseudo-source 1462225; `reportInterruptedRecordings` begins at 1462804.
 - 1.72 `analysis/1.72-pseudo.js`: `makePath` begins at 1060597; `recoverMissingRecordings` begins at 1464201; `reportInterruptedRecordings` begins at 1464780.
 - The normalized 1.71 and 1.72 `makePath` bodies compare identical. The existing 1.71 recording trace is an excerpt, so this report does not claim a complete byte-for-byte recovery-function comparison between versions.
+
+
+## 4. Clarification: recovery does not continue the previous recording
+
+The 1.72 recovery path is catalogue reconstruction only. It adds a recovered directory to the recordings catalogue when the directory has an immediate `.csv` child; it does not recreate the recording engine, reopen the previous CSV writers, append to those files, or restart sensor acquisition into the old directory.
+
+This matches the observed S21 UX reported during the project analysis: the interrupted data can be treated as an existing recording, while the user starts a new recording rather than continuing the old one. The static APK trace does not show a “continue previous recording” workflow.
+
+See [INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md) for the full recovery predicate, reconstructed fields, telemetry path and metadata contract.
