@@ -1,6 +1,6 @@
 # Sensor Logger 1.72 recording and persistence — original-to-rebuild gap audit
 
-**Date:** 2026-12-23  
+**Date:** 2026-12-25  
 **Original target:** Sensor Logger Android 1.72 only  
 **Original evidence branch:** `inspect-original-apks`  
 **Implementation inspected:** `rebuild-v3.1-parity`  
@@ -53,7 +53,7 @@ It is **not yet recording/persistence parity**. The highest-impact gaps are:
 
 - Metadata.csv is schema version 3, with the exact 12-column header and one data row. It is replaced (append=false), not appended; the row has no final newline.
 - Recording folder names use UTC `YYYY-MM-DD_HH-MM-SS`; the metadata epoch field is milliseconds.
-- `writeMetadata` and `rewriteMetadata` are separate helpers. Both start a writeFile operation without awaiting or returning its Promise; the timezone is re-resolved when rewriting. Their exact invocation timeline remains open; see [recovery and metadata lifecycle](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
+- `writeMetadata` and `rewriteMetadata` are separate private helpers. The completed 1.72 HBC call graph proves that `internalStartRecording` invokes the initial writer after descriptor normalization and before the per-source CSV stream setup loop; `checkpointRecording` invokes the rewrite helper on its completion path after the per-source rotation Promise.all; the direct `stopRecording` generator has no rewrite call. Both helpers start `fs.writeFile` without awaiting or returning its Promise; timezone is re-resolved on rewrite. See [Metadata writer call graph](METADATA_WRITER_CALLGRAPH_1.72.md) and [recovery and metadata lifecycle](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
 - The original sidecar `createFile` string path is create-only and rejects EEXIST; it is not a generic overwrite helper.
 
 ## 2. Rebuild implementation inspected
