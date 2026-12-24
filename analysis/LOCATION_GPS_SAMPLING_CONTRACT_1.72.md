@@ -34,9 +34,9 @@ The native 1.72 helper maps three special location descriptors to separate acqui
 
 | Native descriptor code | Provider path | Logical stream |
 |---:|---|---|
-| -1 | Google Play services fused location | Location |
-| -2 | Android LocationManager network provider | LocationNetwork |
-| -3 | Android LocationManager GPS provider | LocationGPS |
+| -1 | Google Play services fused location | `location` |
+| -2 | Android LocationManager network provider | `locationnetwork` |
+| -3 | Android LocationManager GPS provider | `locationgps` |
 
 For the fused provider, the original code constructs a high-accuracy LocationRequest with:
 
