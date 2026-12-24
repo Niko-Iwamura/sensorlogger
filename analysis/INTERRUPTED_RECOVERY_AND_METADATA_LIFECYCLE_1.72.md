@@ -139,9 +139,16 @@ Both helpers call `fs.writeFile` but do not await or return its Promise. Their o
 
 This is materially different from the rebuild's current synchronous `File.writeText` inside stop handling.
 
-### Call-site boundary — still open
+### Call-site boundary — resolved statically
 
-The helper bodies and their distinct initial/rewrite inputs are recovered. The retained pseudo-source excerpt does **not yet establish a complete, verified call-site timeline** for every invocation of `writeMetadata` and `rewriteMetadata` (e.g. exactly which state transitions trigger initial write and rewrite, and whether every recording mode uses both). Do not invent a start/stop schedule from the helper names. The remaining call-site trace is explicitly left open for raw HBC cross-reference.
+The caller trace is now documented separately in [METADATA_WRITER_CALLGRAPH_1.72.md](METADATA_WRITER_CALLGRAPH_1.72.md), using both pseudo-source and raw HBC closure-slot references.
+
+- `writeMetadata(deviceId, enabledSensors, standardisation)` is called from the `internalStartRecording` inner generator (HBC #34606, pseudo-source case 623 around 934655). The enabled descriptors have already been normalized. The call occurs before the per-source CSV stream setup loop (case 731), and the helper does not await its `fs.writeFile` Promise.
+- `rewriteMetadata()` is called from the `checkpointRecording` inner generator (HBC #34603, pseudo-source case 94 around 933649), on the checkpoint completion leg after the per-source close/reopen Promise.all workflow.
+- The direct `stopRecording` inner generator (HBC #34604) does not load the private rewrite helper from environment slot 39 and has no direct metadata rewrite call.
+- The helpers are private closures in the recording-manager factory (HBC #1994, environment slots 38 and 39); they are not methods on the returned recorder API.
+
+This closes the **static call-site timeline**. It does not prove that the asynchronous native write succeeds, that it completes before CSV callbacks, or that a stop indirectly follows a separate checkpoint. Runtime write-failure and crash-window fixtures remain open.
 
 ## 6. Recovery and metadata are independent concerns
 
