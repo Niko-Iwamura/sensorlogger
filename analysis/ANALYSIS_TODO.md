@@ -68,7 +68,7 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 
 **Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. The same-path append=false reopen is a confirmed static data-loss defect; runtime fixture remains open. Checkpoint is not transactionally safe.
 
-## Priority 0 — interrupted recovery and metadata lifecycle (1.72 static contract documented; metadata call-site timeline open)
+## Priority 0 — interrupted recovery and metadata lifecycle (1.72 static contract and metadata call-site timeline documented; runtime fixtures open)
 
 - [x] Trace orphan-directory discovery: root-level directories not already in catalogue.
 - [x] Confirm recovery requires at least one immediate child filename ending in `.csv`; Metadata.csv is not required.
@@ -83,11 +83,11 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Recover writeMetadata argument caching and rewriteMetadata reuse of cached device ID/sensor descriptors/standardisation.
 - [x] Confirm both metadata helpers fire writeFile without awaiting/returning its Promise; no completion barrier is provided by the helper return.
 - [x] Publish [INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
-- [ ] Trace every writeMetadata/rewriteMetadata caller and establish exact lifecycle call sites/order from raw HBC cross-reference.
+- [x] Trace every writeMetadata/rewriteMetadata caller in the recording-manager closure: initial write from internalStartRecording after descriptor normalization and before per-source CSV stream setup; rewrite from checkpoint completion after the per-source rotation workflow; no direct rewrite call in stopRecording. See [METADATA_WRITER_CALLGRAPH_1.72.md](METADATA_WRITER_CALLGRAPH_1.72.md).
 - [ ] Run orphan directory fixtures: missing Metadata.csv, zero-byte CSV, Metadata.csv only, media-only directory, malformed folder date, timezone/DST boundaries and one unreadable sibling.
 - [ ] Run metadata write failure and timezone-change rewrite fixtures; verify exact bytes and whether the app exposes a failure.
 
-**Static-analysis exit:** recovery semantics are now clear: catalogue reconstruction only, not recording continuation or file repair. Metadata helper contracts are recovered; invocation timeline and runtime failure behaviour remain open.
+**Static-analysis exit:** recovery semantics are clear: catalogue reconstruction only, not recording continuation or file repair. Metadata helper bodies and the recording-manager call-site timeline are documented: initial write at recording start, rewrite on checkpoint completion, and no direct rewrite in normal stop. Runtime write failures, byte-level timezone rewrite and crash-window behaviour remain open.
 
 ## Priority 0 — StepWindow and step-filter semantics (1.72 static analysis complete; runtime checks open)
 
