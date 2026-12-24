@@ -1,6 +1,6 @@
 # Original APK analysis TODO
 
-**Status date:** 2026-12-23  
+**Status date:** 2026-12-25  
 **Branch:** `inspect-original-apks`  
 **Companion status:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)
 
@@ -103,6 +103,18 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 **Static 1.72 exit:** constructor and update semantics are recovered from bytecode/pseudo-source. This does not prove runtime parity on real devices.
 
 ## Priority 1 — native capture-source contracts (partial static analysis complete)
+
+### Location/GPS interval semantics (1.72 static contract documented; default-value resolution open)
+
+- [x] Confirm the JS bridge forwards each Location descriptor's `sampleFrequencyMs` into native acquisition and applies a strict 95%-of-configured-interval timestamp gate.
+- [x] Trace fused-location request construction: HIGH_ACCURACY priority, request interval and minimum interval use `periodMs`; maxUpdateAge is separately fixed at 10,000 ms; maxUpdateDelay is builder-normalized.
+- [x] Trace GPS and network LocationManager request calls: configured period is passed as `minTimeMs`, with zero minimum-distance argument.
+- [x] Record user clarification that the 10-second Location interval in the supplied export was manually selected; do not treat it as the app default.
+- [ ] Recover the exact 1.72 settings initializer/sentinel for the user's maximum-rate default; current report records that default as user-confirmed, not as a recovered numeric constant.
+- [ ] Trace the complete in-recording Location `adjustFrequency` caller and test that each provider type is re-requested when its interval changes.
+- [ ] Run default-maximum-rate and manual-10-second fixtures; measure provider callbacks separately from JS-admitted events and CSV rows.
+
+**Evidence:** [LOCATION_GPS_SAMPLING_CONTRACT_1.72.md](LOCATION_GPS_SAMPLING_CONTRACT_1.72.md), [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md), and [NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md).
 
 - [x] Trace the core LocationManager/fused-location registration and callbacks in the native acquisition report.
 - [x] Trace battery state and telemetry:
