@@ -36,7 +36,7 @@ This file is the current work board, not a chronological research log. It separa
 | CSV writer, flush and close | **STATIC CLOSED** | Runtime disk/write/close failure and concurrency fixtures. |
 | Checkpoint and segment rotation | **PARTIAL** | Captured-object alias identity; ordinary vs active-microphone runtime fixtures; failure/crash cases. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
-| Location/GPS | **STATIC PARTIAL / RUNTIME OPEN** | Storage key `state`, StateProvider persistence, startup rehydration, Location getter fallback and explicit UI setter are traced. The exact no-saved-state `initialState` object is not fully enumerated; provider cadence/re-registration fixtures remain. |
+| Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | Network, Wi-Fi, Bluetooth, Activity, Brightness, Camera and Microphone | **MOSTLY STATIC** | Named adapter gaps and real-device output/permission/failure fixtures. |
 | StepWindow / Sensor Zoo | **STATIC CLOSED / RUNTIME OPEN** | Both concrete constructors directly calculate capacity (100 Hz scale; minima 50/10); raw HBC confirms ring overwrite and startup gates. Deterministic step-count/cadence fixtures remain. |
 | Records, filters and naming | **MOSTLY STATIC** | Remaining segment-title/Smart Name questions, runtime locale/geocoder behavior and complete UI inventory. |
@@ -106,20 +106,21 @@ Known facts:
 
 **Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
 
-### ST-03 — Finish the Location fresh-install state boundary
+### ST-03 — Recover the clean-install Location state
 
-**Status: STATIC PARTIAL — persistence and rehydration are traced; the no-saved-state initial object is not fully enumerated.**
+**Status: STATIC CLOSED — exact base state, AsyncStorage overlay and Location getter path are documented.**
 
 Known facts:
 - Settings/context module **1563**, factory HBC Function **#1570** at `0x00485b1a`, sets `STATE_KEY = "state"` (factory-relative `0x10c8`; absolute `0x00486be2`).
-- `StateProvider` is HBC Function **#13680** at `0x005dcdef`. It accepts `initialState`, initializes React state from it and writes accepted updates as JSON through AsyncStorage `setItem(STATE_KEY, ...)`.
-- Startup loader module **3029** / async generator **#39159** at `0x0091ccec` calls native `getSensors()` and AsyncStorage `getItem(STATE_KEY)`; it captures `JSON.parse` for persisted-state rehydration. The loader's traced `sensorState` additions are disabled Watch entries on the iPad branch; it does not assign physical `Location.speed`.
+- Module **3029** factory HBC Function **#3036** at `0x004f9d5c` constructs the fallback object at factory-relative offsets `0x0211–0x0225`: `sensorState: {}` and `recordings: []`.
+- Startup loader HBC Function **#39159** at `0x0091ccec` puts that fallback in its state environment (relative `0x13ae–0x13e1`), reads AsyncStorage `state` (relative `0x1370–0x1380`), parses it and overlays parsed properties over the fallback (relative `0x0d2a–0x0d63`). If the key is absent and resolves null, the parsed value is null and the overlay is skipped.
+- The loader separately calls native `getSensors()` and attaches detected hardware/source names under a separate `sensors` property. It does not construct physical per-source settings in `sensorState`. The loader's Watch-source defaults are behind a `Platform.isPad` branch and do not apply to Android.
 - The Location settings row reads `getSensorSpeed(state, "Location")`, exposes quick choices 1,000 and 10,000 ms plus a 50–1,800,000 ms range, and calls `setSensorSpeed` for explicit selection. Setter HBC Function **#13684** at `0x005dd04d`.
-- The getter HBC Function **#15329** at `0x00601ad0` returns a valid stored BigInt speed; when absent/invalid it returns numeric `0` for Location. This is the effective fastest-provider request sentinel, not a 10-second default. The 10-second value seen in an export is a manual setting as already clarified.
+- Getter HBC Function **#15329** at `0x00601ad0` returns a valid stored BigInt speed; when absent/invalid it returns numeric `0` for Location. Thus the clean-install state has no stored Location speed and uses the fastest-provider request sentinel. The 10-second value seen in an export is a manual setting, not a clean-install default.
 
-**Remaining static question:** enumerate the exact `initialState` object supplied on a clean install when AsyncStorage has no `state` value, and determine whether it contains a `sensorState.Location.speed` record. Do not infer this from the getter fallback or from hardware inventory. Move actual provider cadence and re-registration behavior to RT-05.
+There is no more static ST-03 work. Move provider cadence, permissions, background execution and mid-recording re-registration to RT-05.
 
-**Evidence:** [Location persistence, effective default and frequency adjustment](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md), [Location/GPS sampling contract](LOCATION_GPS_SAMPLING_CONTRACT_1.72.md).
+**Evidence:** [Location persistence, clean-install state and frequency adjustment](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md), [Location/GPS sampling contract](LOCATION_GPS_SAMPLING_CONTRACT_1.72.md).
 
 ### ST-04 — StepWindow capacity conversion (closed)
 
@@ -321,9 +322,8 @@ Do this after the high-risk source questions and required validation are explici
 
 1. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary.
 2. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
-3. **ST-03:** only continue the clean-install `initialState` trace if a more complete default-state contract is needed; do not redo the proven storage/getter path.
-4. **ST-05:** close remaining local adapter/naming questions that affect the local rebuild.
-5. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
+3. **ST-05:** close remaining local adapter/naming questions that affect the local rebuild.
+4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
 6. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
 7. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
 8. **Export fixtures:** validate exact output for each supported format.
