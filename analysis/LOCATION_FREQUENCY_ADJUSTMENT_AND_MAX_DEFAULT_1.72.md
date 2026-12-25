@@ -42,7 +42,36 @@ The state path is now bounded to the following source calls:
 - The loader's sensor-inventory work is separate from sensor-rate defaults. The visible startup mutations to `sensorState` in this function add disabled Watch entries on the iPad branch; the traced function does not assign a physical `Location.speed` value.
 - The Location row in the Sampling Frequency UI reads `getSensorSpeed(state, 'Location')`; it offers quick selections `1000` and `10000` ms, permits a 50–1,800,000 ms range, and calls `setSensorSpeed` for the explicit user selection. The helper is HBC Function **#13684** at `0x005dd04d`; it returns the per-source `speed` patch. Those quick selections are UI affordances, not the getter's missing-value default.
 
-**Important boundary:** this trace establishes the persistence key, provider save path, rehydration path, and the absence of a physical Location-speed assignment in the resource loader. It does not claim that every possible fresh-install/default-state constructor has been exhausted, or that a user-saved value is absent. For a state object with no valid Location speed, the concrete effective value remains the getter's numeric `0` sentinel.
+**Important boundary:** the base clean-install object is now recovered: `sensorState: {}` and `recordings: []`. The loader adds hardware inventory under a separate `sensors` field; it does not add a physical `Location.speed` preference. See the bytecode-backed clean-install trace below.
+
+### Clean-install default object and saved-state merge
+
+The startup fallback is constructed directly in the module factory:
+
+- Module **3029** factory HBC Function **#3036** at `0x004f9d5c`.
+- Factory-relative offsets `0x0211–0x0225` create an object with `sensorState` and `recordings`, assign a new empty object to `sensorState`, and assign a new empty array to `recordings`.
+
+The exact base object is:
+
+```javascript
+{
+  sensorState: {},
+  recordings: []
+}
+```
+
+The loader then places that module-level fallback into its state environment and overlays saved state:
+
+- Inner loader HBC Function **#39159** at `0x0091ccec).
+- Relative offsets `0x13ae–0x13e1` create the loader's state environment and copy module environment slot 11 (the fallback object) into its slot 0.
+- AsyncStorage `getItem(STATE_KEY)` is invoked at relative offsets `0x1370–0x1380`.
+- The returned string is passed to the captured `JSON.parse` at `0x0d2a–0x0d3b`. When the parsed value is non-null, the loader creates a new object by copying the fallback state first and the parsed saved object second (`0x0d47–0x0d63)); saved fields therefore override same-named fallback fields.
+- If the key is absent and `getItem` resolves null, `JSON.parse(null)` produces null and the merge branch is skipped. The base object remains `sensorState: {}` and `recordings: []`.
+- The loader separately calls native `getSensors()` (relative `0x0db3–0x0db9`) to construct hardware/source inventory. In its normal completion path it copies the state object, adds a `sensors` property containing that inventory, then calls the hook's state setter (relative `0x01f1–0x0214`). This hardware inventory is not a per-source setting and does not populate `sensorState.Location.speed`.
+- When the loaded state has no `uniqueId`, the loader generates one with `uuidv4()` and stores the serialized state under the same `state` key (relative `0x0179–0x01f1` in the relevant state-machine branch).
+- A separate `Platform.isPad` branch (relative `0x0367–0x0377`, with Watch entries assigned at `0x03d7–0x0467`) seeds disabled Watch-source entries such as `Watch Location` and `Watch Barometer` into `sensorState`. This is not the Android physical Location preference path. The equivalent hardware inventory is otherwise kept in the separate `sensors` array.
+
+**Clean-install conclusion:** before the user changes Location sampling, the loaded preference map is empty for Location. The Settings getter therefore takes its missing-value branch and returns numeric `0` ms. It does not read a stored 10,000 ms default. A 10-second value appears only after explicit user configuration or in an imported/saved state containing that value.
 
 ### Start-time descriptor construction
 
@@ -151,7 +180,6 @@ Proven statically:
 - the native helper replaces the listed provider registrations rather than only changing the JS timestamp gate.
 
 Not proven by this static trace:
-- the complete fresh-install `initialState` object construction before it is passed to `StateProvider` (the storage key/rehydration and getter fallback are now traced);
 - actual callback cadence after setting zero or a manual interval;
 - whether every device/provider accepts and honours a zero-interval request in the same way;
 - timing or reliability under background execution, permission changes, provider loss or device-specific throttling.
