@@ -55,7 +55,7 @@ The result is a **negative call-site finding bounded to the recovered 1.72 HBC m
 
 The 1.72 native adapter Smali was checked to determine whether acquisition starts automatically when the React Native module or service is initialized.
 
-Source file in the generated 1.72 acquisition artifact: `analysis/native-adapters-smali/1.72/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali`. The corresponding service is `analysis/native-adapters-smali/1.72/smali/com/reactlibrary/BackgroundService.smali`.
+Raw Smali is retained in the GitHub Actions artifact produced by [`extract-native-acquisition.yml`](../.github/workflows/extract-native-acquisition.yml), not as a checked-in `analysis/native-adapters-smali/` directory. The artifact's paths are `output/native-acquisition-smali/1.72/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali` and `output/native-acquisition-smali/1.72/smali/com/reactlibrary/BackgroundService.smali`. The workflow was updated in this analysis pass to retain the React Native module source alongside the service and obfuscated acquisition helpers.
 
 | Native method / callback | Recovered behavior | What it establishes |
 |---|---|---|
