@@ -52,23 +52,24 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Recover checkpoint settings: disabled by default, 24-hour default, Relative mode default.
 - [x] Trace Relative scheduling as elapsed-hour background intervals.
 - [x] Trace Time of Day scheduling as the next local wall-clock hour multiple, including rounding, minimum interval and the 10-second near-boundary skip.
-- [x] Recover per-source checkpoint ordering: await writer close, clear the map entry only after close resolves, then reopen and reinstall the writer.
+- [x] Recover per-source checkpoint ordering on the CSV-rotation branch: await writer close, clear the map entry only after close resolves, then reopen and reinstall the writer. Raw HBC also proves the conditional branch that advances curFileDir before this rotation; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
 - [x] Confirm checkpoint does not stop/re-register Android acquisition listeners.
 - [x] Trace the event-loss interval after close and before replacement writer installation.
-- [x] Trace Promise.all partial-progress semantics and microphone's separate checkpoint helper.
+- [x] Trace Promise.all partial-progress semantics and resolve the active-microphone branch: stopAudio({keepSessionActive:true}) followed by setupAudio(Microphone), with no ordinary CSV Promise.all or metadata rewrite on that branch. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
 - [x] Trace splitRecording checkpoint call, segment counter/path list, title, study metadata, tags and catalogue update.
 - [x] Resolve segment-title consumer: three-digit sequence plus Smart Name/cache place, falling back to recording-date toDateString().
 - [x] Trace checkpoint failure capture and continuation into segment catalogue bookkeeping.
 - [x] Trace create-only per-segment sidecar helper and its Promise.all behaviour.
 - [x] Publish [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md) and correct [CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md).
 - [x] Publish [CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md) with raw HBC slot bindings, both helper call sites, optional descriptor producers, exact destination construction and create-only failure semantics.
-- [x] Resolve the checkpoint writer-factory/path closure mapping: it reopens the same CSV path through createStreamWriter with append=false, truncating prior rows (static original 1.72 defect).
-- [ ] Run an original-APK fixture to verify observable row loss and capture before/after file hashes; do not reproduce the destructive behaviour in the rebuild.
+- [x] Resolve the checkpoint path branch and current-directory transition from raw HBC: ordinary CSV rotation is preceded by makeCurFileDir(new Date()), so the earlier unconditional same-path append=false truncation claim is withdrawn. The active-audio + Microphone branch does not run CSV writer rotation.
+- [ ] Run original-APK fixtures for both branches: verify directory transition and old CSV preservation on the ordinary branch; verify active-microphone CSV writers remain open and measure the resulting files on the audio branch.
 - [x] Resolve post-split helper binding from raw HBC: splitRecording loads parent slot 150 = writePerSegmentFiles (#21613) after addRecording in the non-Camera branch; runRecordingStart also invokes it. Trace optional SensorZoo.json and StudyMetadata.json descriptors, path construction and create-only Promise.all behavior. See [CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md).
 - [x] Resolve normal completed-start slot-141 state at split time: the start generator awaits the initial sidecar helper, then replaces the shared descriptor list with an empty array; the later split-side helper is therefore a no-op on the normal successful-start path. Actual optional sidecar file creation still requires configured Sensor Zoo / active-study fixtures.
-- [ ] Run Relative/Time-of-Day boundary, DST/timezone-change, partial writer-close failure, microphone checkpoint and crash-during-rotation fixtures.
+- [ ] Run Relative/Time-of-Day boundary, DST/timezone-change, partial writer-close failure and crash-during-rotation fixtures.
+- [ ] Run microphone checkpoint replacement fixture: capture Microphone.mp4 hash/duration after first checkpoint, second checkpoint and final stop; verify native mv replacement behavior and recoverability of earlier audio.
 
-**Static-analysis exit:** schedule modes, writer rotation ordering, segment catalogue update and failure continuation are documented. The same-path append=false reopen is a confirmed static data-loss defect; runtime fixture remains open. Checkpoint is not transactionally safe.
+**Static-analysis exit:** schedule modes, checkpoint state-machine branches, conditional CSV rotation, active-microphone stop/reinitialization, segment catalogue update and failure continuation are documented. The earlier unconditional same-path CSV-truncation claim is withdrawn. A separate static risk remains: repeated active-microphone moves target the same Microphone.mp4, and native mv deletes an existing destination before rename. Runtime branch, row/hash and audio replacement fixtures remain open. Checkpoint is not transactionally safe.
 
 ## Priority 0 — interrupted recovery and metadata lifecycle (1.72 static contract and metadata call-site timeline documented; runtime fixtures open)
 
