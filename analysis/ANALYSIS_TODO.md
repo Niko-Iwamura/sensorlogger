@@ -43,6 +43,7 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Trace the recording engine's 50 ms stop grace period, writer-map clearing, per-writer close and Promise.all failure behaviour.
 - [x] Trace `onNewData` missing-writer early return and distinguish it from the native event batch.
 - [x] Publish [RECORDING_START_STOP_ADMISSION_1.72.md](RECORDING_START_STOP_ADMISSION_1.72.md) with Hermes/Smali anchors, ordering, failure semantics and fixture requirements.
+- [x] Publish [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md) with raw HBC control-flow anchors proving microphone finalization is downstream of successful CSV writer Promise.all.
 - [ ] Run duplicate-start, immediate-stop, final-batch, registration-false/exception and late-callback-at-50-ms fixtures against the original APK.
 
 **Static-analysis exit:** source-level start/stop ordering and admission semantics are documented. Runtime callback scheduling and device registration outcomes remain open.
@@ -175,7 +176,9 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [ ] Validate partial-write and OutputStream.close failure handling in runtime fixtures.
 - [x] Trace checkpoint and stop writer-map ordering against onNewData; confirmed that events arriving while a source writer entry is undefined are dropped rather than buffered (see the writer persistence report).
 - [ ] Runtime-test the confirmed close/reopen event-drop window and quantify its occurrence on supported Android devices.
-- [x] Trace Promise.all partial failure and already-started close/reopen operations for checkpoint and stop; no rollback exists, and downstream microphone/metadata cleanup is skipped when the aggregate rejects.
+- [x] Trace Promise.all partial failure and already-started close/reopen operations for checkpoint and stop; no rollback exists.
+- [x] Trace stopRecording failure ordering: subscription removal + 50 ms grace, then CSV writer Promise.all, then stopAudio only after CSV closure succeeds. A writer-close rejection is rethrown before microphone stop/unload/move; see [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md).
+- [ ] Runtime-test one CSV OutputStream.close failure with microphone active; verify whether MediaRecorder remains active, whether its temp file continues growing, and whether a later lifecycle callback recovers or abandons it.
 - [x] Trace static disk-full/write-failure propagation and JS buffer retention: the pending buffer is cleared before write; native write errors reject the flush; no buffer restoration is visible.
 - [x] Establish static crash-loss boundary: pending JS buffer content is volatile and lost on process death; a partially completed native write remains filesystem-dependent.
 - [x] Trace static recovery scope: orphan directories are catalogue-reconstructed based on CSV-child evidence; audio has a metadata-directed best-effort move; no general camera/media integrity scan or CSV row repair is shown.
