@@ -1,0 +1,145 @@
+/home/runner/work/_temp/apktool-1.72/smali/com/amazon/device/iap/PurchasingService.smali:351:.method public static registerListener(Landroid/content/Context;Lcom/amazon/device/iap/PurchasingListener;)V
+/home/runner/work/_temp/apktool-1.72/smali/lz7.smali:19:    invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->getSensorList(I)Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali/lz7.smali:1515:    invoke-virtual {v0, v8, v10}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;)V
+/home/runner/work/_temp/apktool-1.72/smali/lz7.smali:1573:    invoke-virtual/range {v8 .. v13}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;IILandroid/os/Handler;)Z
+/home/runner/work/_temp/apktool-1.72/smali/lz7.smali:1981:    invoke-virtual {v2, v0}, Landroid/hardware/SensorManager;->getSensorList(I)Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali/lz7.smali:3921:    invoke-virtual {v1, v3}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+/home/runner/work/_temp/apktool-1.72/smali/xa8.smali:110:    invoke-virtual {v0, v1}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali/xa8.smali:126:    invoke-virtual {v0, v1}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali/xa8.smali:364:    invoke-virtual {v4, v3, v2, v1}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+/home/runner/work/_temp/apktool-1.72/smali/xa8.smali:373:    invoke-virtual {v4, v3}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:6:.implements Landroid/hardware/SensorEventListener;
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:146:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:150:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:158:    invoke-static {v0, p1}, Landroid/hardware/SensorManager;->getRotationMatrixFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:250:    invoke-static {v6, v1, v2, v0}, Landroid/hardware/SensorManager;->remapCoordinateSystem([FII[F)Z
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:260:    invoke-static {v0, v9, p1, v6}, Landroid/hardware/SensorManager;->remapCoordinateSystem([FII[F)Z
+/home/runner/work/_temp/apktool-1.72/smali/sy5.smali:269:    invoke-static {v6, p1}, Landroid/hardware/SensorManager;->getOrientation([F[F)[F
+/home/runner/work/_temp/apktool-1.72/smali/ta.smali:3320:    invoke-static {v2, v1}, Lcom/amazon/device/iap/PurchasingService;->registerListener(Landroid/content/Context;Lcom/amazon/device/iap/PurchasingListener;)V
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:6:.implements Landroid/hardware/SensorEventListener;
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:56:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:69:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:93:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:153:    iget-wide v0, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:182:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:209:    iget v2, p1, Landroid/hardware/SensorEvent;->accuracy:I
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:218:    iget-object v1, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:316:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:354:    iget-object v1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:386:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:462:    iget-object v9, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:466:    invoke-static {v1, v9}, Landroid/hardware/SensorManager;->getQuaternionFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:471:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:475:    invoke-static {v6, p1}, Landroid/hardware/SensorManager;->getRotationMatrixFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:480:    invoke-static {v6, v8}, Landroid/hardware/SensorManager;->getOrientation([F[F)[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:623:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:660:    iget-object v2, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:673:    invoke-static {v3, v2}, Landroid/hardware/SensorManager;->getAltitude(FF)F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:726:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:778:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:816:    iget-object v6, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:836:    iget-object v5, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/kz7.smali:856:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2566:    iget-object v3, v15, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2590:    iget-object v3, v15, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2606:    iget-object v3, v15, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2622:    iget-wide v5, v15, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2693:    iget-object v15, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2705:    iget-object v15, v5, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2741:    iget-object v8, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2749:    iget-object v9, v5, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2772:    iget-object v8, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2780:    iget-object v5, v5, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2804:    iget-wide v8, v3, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2859:    iget-object v7, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2887:    iget-object v7, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2915:    iget-object v7, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2939:    iget-wide v7, v3, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2985:    iget-object v6, v3, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:2989:    invoke-static {v5, v6}, Landroid/hardware/SensorManager;->getRotationMatrixFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:3002:    invoke-static {v5, v6}, Landroid/hardware/SensorManager;->getOrientation([F[F)[F
+/home/runner/work/_temp/apktool-1.72/smali/eg3.smali:3074:    iget-wide v3, v3, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/dz7.smali:6:.implements Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/dz7.smali:353:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:6:.implements Landroid/hardware/SensorEventListener;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:17:        "Landroid/hardware/SensorEventListener;",
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9702:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9715:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9734:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9751:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9770:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9805:    invoke-static {v0, p1, v1, v2}, Landroid/hardware/SensorManager;->getRotationMatrix([F[F[F[F)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:9824:    invoke-static {v0, p1}, Landroid/hardware/SensorManager;->getOrientation([F[F)[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:11134:    invoke-virtual {v3, v5}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:11145:    invoke-virtual {v3, v0, v5, v6}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:11158:    invoke-virtual {v3, v1}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:11166:    invoke-virtual {v3, v0, v1, v6}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/hw4.smali:11432:    invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensor.smali:583:    invoke-virtual {v0, v1, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensor.smali:803:    invoke-virtual {v0, v1}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensor.smali:835:    invoke-virtual {v1, v2, v0, p0}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:6:.implements Landroid/hardware/SensorEventListener;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:22:        "Landroid/hardware/SensorEventListener;",
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:40:        "onSensorChanged",
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:488:    invoke-static {v0, p1}, Landroid/hardware/SensorManager;->getQuaternionFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:497:    invoke-static {v0, p1}, Landroid/hardware/SensorManager;->getRotationMatrixFromVector([F[F)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:510:    invoke-static {p1, v0}, Landroid/hardware/SensorManager;->getOrientation([F[F)[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:1003:.method public onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:1051:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/com/swmansion/reanimated/sensor/ReanimatedSensorListener.smali:1129:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:175:    iget-object v10, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:191:    iget-object v5, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:207:    iget-object v3, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:223:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:290:    iget-object v10, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:306:    iget-object v5, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:322:    iget-object v3, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:338:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:405:    iget-object v1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:425:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:492:    iget-object v10, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:508:    iget-object v5, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:524:    iget-object v3, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:540:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:694:    iget-object v1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:714:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:781:    iget-object v10, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:805:    iget-object v5, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:824:    iget-object v3, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/k4.smali:843:    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/j4.smali:842:    invoke-direct/range {v6 .. v11}, Lgz7;-><init>(Lcom/facebook/react/bridge/ReactApplicationContext;ILandroid/hardware/SensorEventListener2;J)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:6:.implements Landroid/hardware/SensorEventListener;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:247:    invoke-virtual {p1, v0, v1}, Landroid/hardware/SensorManager;->getDefaultSensor(IZ)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:541:    invoke-virtual {p1, p0, v0, v1, p2}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;ILandroid/os/Handler;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:590:    invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:800:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:812:    iget-object v2, v1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:836:    iget-object v2, v1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/io/sentry/android/core/f2.smali:911:    iget-wide v8, v1, Landroid/hardware/SensorEvent;->timestamp:J
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fz7.smali:184:    invoke-virtual {p1, p0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/s3.smali:257:    iget-object v0, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/s3.smali:293:    iget-object p1, p1, Landroid/hardware/SensorEvent;->values:[F
+/home/runner/work/_temp/apktool-1.72/smali_classes2/org/webrtc/RenderSynchronizer.smali:266:    invoke-direct {p0}, Lorg/webrtc/RenderSynchronizer;->lambda$registerListener$0()V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/org/webrtc/RenderSynchronizer.smali:611:.method private synthetic lambda$registerListener$0()V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/org/webrtc/RenderSynchronizer.smali:1111:.method public registerListener(Lorg/webrtc/RenderSynchronizer$Listener;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/org/webrtc/EglThread.smali:115:    invoke-virtual {p4, p0}, Lorg/webrtc/RenderSynchronizer;->registerListener(Lorg/webrtc/RenderSynchronizer$Listener;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/r22.smali:6:.implements Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/r22.smali:17:        "Landroid/hardware/SensorEventListener2;",
+/home/runner/work/_temp/apktool-1.72/smali_classes2/r22.smali:4025:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/r22.smali:4034:    iget-object v0, p1, Landroid/hardware/SensorEvent;->sensor:Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:6:.implements Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:14:.field public final c:Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:24:.method public constructor <init>(Lcom/facebook/react/bridge/ReactApplicationContext;ILandroid/hardware/SensorEventListener2;J)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:41:    iput-object p3, p0, Lgz7;->c:Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:412:    invoke-virtual {v1, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:554:    invoke-virtual {v1, p0, v0, v5}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:614:    invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:647:    iget-object p0, p0, Lgz7;->c:Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:651:    invoke-interface {p0, p1, p2}, Landroid/hardware/SensorEventListener;->onAccuracyChanged(Landroid/hardware/Sensor;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:719:    iget-object p0, p0, Lgz7;->c:Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:723:    invoke-interface {p0, p1}, Landroid/hardware/SensorEventListener2;->onFlushCompleted(Landroid/hardware/Sensor;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:763:.method public final onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:800:    iget-object v2, p0, Lgz7;->c:Landroid/hardware/SensorEventListener2;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/gz7.smali:804:    invoke-interface {v2, p1}, Landroid/hardware/SensorEventListener;->onSensorChanged(Landroid/hardware/SensorEvent;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/p22.smali:476:    invoke-virtual {p1, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/vx4.smali:443:    invoke-direct/range {v1 .. v6}, Lgz7;-><init>(Lcom/facebook/react/bridge/ReactApplicationContext;ILandroid/hardware/SensorEventListener2;J)V
