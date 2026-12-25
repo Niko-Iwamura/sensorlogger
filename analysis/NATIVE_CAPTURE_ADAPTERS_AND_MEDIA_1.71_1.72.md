@@ -223,6 +223,23 @@ prepareAudioRecorder(ReadableMap, Promise) — Smali 10339–11073.
 
 Default JS recording options visible in HBC near 935284–935299 are MP4, AAC, 48,000 Hz, two channels and 128,000 bit/s; preset selection can choose LOW_QUALITY or HIGH_QUALITY. Metering defaults enabled in the app options.
 
+### API 31 MediaRecorder constructor selection — helper fully resolved
+
+The 1.72 method body behind the API-gated constructor call has now been checked in the extracted Smali artifact:
+
+- Caller: `ReactNativeBackgroundSensorsModule.prepareAudioRecorder(ReadableMap, Promise)`, Smali source region around lines **10484–10513** (the method begins at line 10339).
+- The caller reads `Build.VERSION.SDK_INT` and compares it with `0x1f` (31). For SDK 31 or newer it invokes `vp5.j(ReactApplicationContext)`; below 31 it calls the no-argument `MediaRecorder.<init>()`.
+- Helper: `vp5.smali`, method `j(ReactApplicationContext): MediaRecorder`. Its complete body is only:
+  1. `new-instance MediaRecorder`;
+  2. `invoke-direct {v0, p0}, MediaRecorder.<init>(Context)`;
+  3. `return-object v0`.
+
+There is no extra wrapper state, audio routing, permission check or recorder configuration in `vp5.j`; all of that remains in `prepareAudioRecorder` after the constructor returns. The helper is therefore just the Android 12+ context-aware MediaRecorder constructor bridge. It is not a custom media backend.
+
+**Evidence artifact:** [native adapter extraction run](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444), artifact `sensorlogger-1.72-export-analysis` (ID `16931404677`), files:
+- `analysis/native-adapters-smali/1.72/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali`
+- `analysis/native-adapters-smali/1.72/smali/vp5.smali`
+
 ### Start, pause, stop and duration
 
 Native bridge anchors:
@@ -561,5 +578,5 @@ Record original APK version/hash, device model, Android build, permissions, conf
 - The expanded Smali artifact is still needed for convenient line-number anchors on lp5/vb1/fm0/jp2/kp5; the DEX method and transport/refresh behaviour is now statically traced.
 - Audio stopAudio move/unlink closure flags are not fully reconstructed from Hermes pseudo-source.
 - Camera photo flag truth table is not fully reconstructed.
-- The API-31+ MediaRecorder constructor helper vp5.j(context) is a call-site lead; its internals were not part of this source pass.
+- No open static question remains for the API-31+ MediaRecorder constructor helper; `vp5.j(context)` is a direct wrapper around `MediaRecorder(Context)` (see section 4).
 - Runtime media validity and background capture are not established by static code.
