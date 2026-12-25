@@ -11,10 +11,11 @@
 
 The 10-second Location interval in the supplied export must be treated as a **manually selected interval**, not as the app's default.
 
-The user clarified that the original app's default Location setting is set to the maximum acquisition rate supported by the location source/device. This report records that distinction. The exact numerical sentinel/value used internally by 1.72 for that default has not yet been independently recovered from the settings-initialization call graph, so the user's statement is not misrepresented as a source-derived constant.
+The user clarified that the original app's default Location setting is set to the maximum acquisition rate supported by the location source/device. Static analysis now resolves the **effective getter fallback**: HBC function #15329 (`getSensorSpeed`, offset `0x00601ad0`) returns numeric `0` for Location when the stored `sensorState.Location.speed` is absent or not a valid BigInt. The recording-start workflow uses this getter result for the Location provider descriptors. This is the source-derived fallback passed to the provider request path; it is not a promise of a particular observed callback rate. The lower-level settings-store initializer that creates/populates the persisted `sensorState.Location` record has not been separately recovered. See [the Location default and frequency-adjustment trace](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
 
 Consequently:
 
+- The effective getter fallback is numeric `0` when the persisted speed is absent/invalid; a valid stored BigInt speed takes precedence.
 - The 10,000 ms value associated with the supplied capture is a manual configuration.
 - It is not evidence that 1.72 defaults to a 10-second GPS period.
 - A manual request interval is not a guarantee that a location callback or CSV row arrives at exactly that interval.
@@ -55,6 +56,12 @@ requestLocationUpdates(provider, minTimeMs, 0.0f, listener)
 
 The requested `periodMs` is passed as `minTimeMs`, and the minimum-distance argument is zero. This is a provider request constraint, not a promise of exact periodic delivery.
 
+### In-recording Location interval changes
+
+The 1.72 configuration-change callback is HBC function #36020 (`0x008b1c7d`). When the changed setting has `sensor === "location"`, it parses the selected `sampling` value and constructs three descriptors — `location`, `locationnetwork`, and `locationgps` — each carrying that `sampleFrequencyMs`. It passes the descriptor array to the recording manager's `adjustFrequency` method.
+
+The bridge helper #13040 updates the tracked per-source 95% thresholds and forwards the new descriptors to `ReactNativeBackgroundSensorsModule.adjustFrequency` only when at least one tracked threshold changes. That native bridge delegates to `Llz7.e(List)`, which removes and re-requests the listed fused/GPS/network callbacks using the new period. Thus the static caller and provider re-registration route are now traced; runtime provider cadence and behavior still require fixtures. Exact anchors and caveats are in [the Location default and frequency-adjustment trace](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
+
 ## 3. Why exported gaps can exceed the configured interval
 
 A manually requested 10-second interval does not force the platform to manufacture a fix every 10 seconds. The provider may deliver later than requested because of availability, quality, power policy, background conditions, permission state, or its own scheduling. The app writes callback timestamps; it does not create interpolated Location rows to fill missing periods.
@@ -90,14 +97,18 @@ A rebuild must surface missing/unavailable location acquisition clearly. It must
 ## 6. Remaining verification
 
 1. Recover the exact 1.72 settings/default initializer that maps the UI's maximum-rate selection to the descriptor's `sampleFrequencyMs` value.
-2. Trace the full 1.72 caller for `adjustFrequency` when the Location interval is changed while recording, and confirm whether fused/GPS/network callbacks are re-requested in-place.
-3. Run a device fixture at the default maximum-rate setting and at a manual 10-second setting; record requested descriptor values, provider callback times, JS-admitted event times and CSV rows.
+2. Identify the lower-level settings-store initializer that creates/populates the persisted `sensorState.Location.speed` record; the `getSensorSpeed` fallback is statically resolved to 0, but that initializer is not yet traced.
+3. Run a device fixture at the default (getter fallback 0) setting and at a manual 10-second setting; record requested descriptor values, provider callback times, JS-admitted event times and CSV rows.
 4. Repeat with fused, GPS-only and network-only sources where the UI allows those paths; include foreground/background and fine/coarse permission cases.
-5. Compare Metadata.csv `sampleRateMs` with observed Location.csv timestamp deltas, preserving their different meanings.
+5. Change Location sampling during an active recording and observe whether all enabled provider callbacks are removed/re-requested and how the event cadence changes.
+6. Compare Metadata.csv `sampleRateMs` with observed Location.csv timestamp deltas, preserving their different meanings.
 
 ## 7. Source anchors
 
 - 1.72 bridge descriptor forwarding and JS event gate: pseudo-source 530634–531012; the 95% threshold and strict comparison are also documented in [NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md).
+- Effective Location default getter: HBC function #15329, `0x00601ad0`, pseudo-source 672331–672462; Location fallback at case 345.
+- Start-time provider descriptors: HBC function #35908, `0x008aa77d`, pseudo-source around 1441654–1441665.
+- In-recording Location change callback: HBC function #36020, `0x008b1c7d`, pseudo-source around 1470450–1470525; bridge adjustment helper #13040, `0x005d280d`, pseudo-source 530579–530633.
 - 1.72 native `startRecording` configuration: ReactNativeBackgroundSensorsModule Smali 12564–12646.
 - 1.72 location registration: `Llz7.e(List)`, lz7.smali 881–1665.
 - Fused LocationRequest builder: `kx4` constructor and methods a/b/d, lz7.smali 1101–1277 plus the corresponding helper implementation described in [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
