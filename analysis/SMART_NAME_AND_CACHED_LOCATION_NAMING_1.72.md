@@ -238,3 +238,62 @@ The `splitRecording` function assigns this helper's result to the segment record
 **Resolved distinction:** Smart Name/cache output is consumed by the segment-title path. This does **not** establish that the main recording title reducer is automatically mutated; it establishes the segment record's title handoff. The earlier conclusion that no title handoff was proven should be read narrowly as applying to the main recording title, not segment titles.
 
 Detailed lifecycle context: [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
+
+
+## 10. Reverse-geocoder rejection and no-network behavior
+
+The asynchronous failure path is now bounded in raw 1.72 HBC. The important distinction is between what the JavaScript bundle guarantees and what the Expo/native geocoder returns on a device with no network.
+
+### 10.1 Cache miss → asynchronous geocoder
+
+The location-event callback is HBC Function **#30345** at `0x007ea903` (1,886 bytes). It is created by `gotData` Function **#21595** at `0x006b806c` (closure creation at #21595 relative offset `0x0448`).
+
+In #30345:
+
+| Relative offset | HBC operation | Meaning |
+|---:|---|---|
+| `0x010b–0x0139` | Read parent environment slot 20; if enabled, read first coordinates and call closest-cache helper; store result in slot 133 | Cache lookup precedes Smart Name. |
+| `0x013d–0x0149` | Load slot 133; compare with null; read Smart Name Boolean from parent env slot 2 | Geocoder branch is taken only when cache result is nullish and Smart Name is enabled. |
+| `0x014c–0x016a` | Create environment and load selected `locationPriorityTemplates[priority].value` | Capture the address-priority key list for the callback. |
+| `0x016e–0x019c` | Load `reverseGeocodeAsync`, create {latitude, longitude}, invoke it | Start native reverse-geocoding request. |
+| `0x01a1` | `GetById 'then'` | Attach a Promise success callback. |
+| `0x01a6–0x01ab` | Create closure #35896 and invoke `.then(success)` | Only one callback is supplied; there is no rejection callback. |
+
+The reverse-geocode call and `.then` attachment are before the first exception-table protected range in #30345 (which begins at `0x01e8`). There is no `.catch`, rejection handler, retry, timeout or explicit network-reachability check around this operation.
+
+### 10.2 What happens when the request resolves
+
+Success callback **#35896** is at `0x008aa038` (145 bytes). It iterates the returned address array and accepts the first candidate that:
+- is not null;
+- is not in the configured exclusion list;
+- does not match `^\\d+$`;
+- has non-zero length.
+
+It writes the accepted string into parent environment slot **133** at callback-relative `0x007a`. If the result array is empty or every candidate is rejected, the callback returns without writing slot 133; the slot remains nullish.
+
+That nullish value is consumed by `segmentTitle` (#21614): it formats `NNN - <date string>` when no location value is present, and `NNN - <location name>` after a valid cache/geocoder result has populated the slot. The main persisted recording title remains a separate caller-supplied value; this path does not prove a main-title rename.
+
+### 10.3 Rejection and network-off consequences
+
+The Expo JS wrapper's async generator **#35787** at `0x008a72de` calls the native Location module's `reverseGeocodeAsync` at relative `0x00ac–0x00b2`. Its exception handler stores the caught exception and rethrows it at `0x0107–0x0110`; it does not convert failure to an empty result or fallback string.
+
+Combining that wrapper with caller #30345 gives these static outcomes:
+
+| Native result | JavaScript outcome | Segment-title state |
+|---|---|---|
+| Promise resolves with acceptable address | #35896 stores the selected string in slot 133 | A later split can use `NNN - <location name>`. |
+| Promise resolves with empty array or no acceptable candidate | Success callback leaves slot 133 unchanged | A later split uses `NNN - <date string>`. |
+| Promise rejects | #35787 rethrows; caller attached only `.then(success)` and has no rejection handler | Slot 133 remains nullish; the rejected chain is not recovered here. |
+| Device has no network | Not uniquely determined by the JS bundle | Depends on whether the platform geocoder rejects or resolves empty; there is no app-level connectivity check or fallback in this caller. |
+
+The sensor-event callback does **not** await the reverse-geocode Promise. It attaches `.then` and continues to subsequent processor/event handling at #30345 offsets `0x01b0+`. This creates a timing boundary: if a checkpoint calls `segmentTitle` before the geocoder success callback has written slot 133, that segment receives the date suffix; a later checkpoint after successful resolution may receive the location label. This is a source-derived race possibility, not a demonstrated device observation.
+
+### 10.4 Rebuild implications and remaining validation
+
+- Treat reverse geocoding as optional naming enrichment, never as a prerequisite for accepting or persisting sensor events.
+- Preserve the cache-hit short circuit and the existing address-priority/exclusion rules where compatibility is required.
+- Do not let a rejected geocoder Promise abort recording or event ingestion.
+- Decide deliberately whether the rebuild should preserve the original unhandled rejection diagnostic or improve it with explicit error capture; either way, keep the segment title deterministic and define whether location enrichment is frozen at recording start or applied only to future segments.
+- Runtime fixtures still need to distinguish airplane mode/offline with location enabled, platform geocoder service unavailable, empty geocoder result, permission/provider state, delayed result crossing a checkpoint, and a successful result before the first checkpoint.
+
+**Static conclusion:** cache-hit/miss and success/failure control flow is traced. The native no-network result and the exact device-visible handling of the unhandled rejection remain platform/runtime questions. No offline/device fixture is claimed complete.
