@@ -99,6 +99,17 @@ The stopAudio helper is HBC Function #16124, with its async generator body in Fu
 
 If no active Audio.Recording URI exists, the generator skips stopAudio and proceeds directly to recording metadata/diagnostic completion.
 
+### Separate media-move failure: stopAudio can resolve without a saved MP4
+
+Do not confuse the CSV-close rejection above with a later microphone filesystem failure. The inner stopAudio generator has its own catch ranges around fs.mv and fs.unlink; the catch calls captureException, logs the error and completes its generator with undefined rather than propagating that media-file operation failure. Consequently, when CSV closes succeed but the audio move fails, the outer stopRecording generator can still continue to its normal completion/Stopped diagnostic. See [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md), section 6.
+
+The two failure boundaries therefore differ:
+
+| Failure | Stop behavior |
+|---|---|
+| CSV writer close rejects | stopRecording rethrows before stopAudio; microphone cleanup is skipped in this invocation. |
+| stopAudio fs.mv / fs.unlink rejects | stopAudio captures/logs and resolves; outer stop can continue, but media persistence/removal is not guaranteed. |
+
 ### Consequence if a CSV close rejects
 
 The control-flow dependency is:
