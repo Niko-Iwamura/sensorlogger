@@ -132,35 +132,73 @@ This proves that the split generator has a post-catalogue call to the sidecar he
 
 The helper call is **after** `addRecording`. A failure in the later sidecar step therefore occurs after the segment catalogue update has already been attempted. The split generator has exception handlers covering the helper-await region; exact user-visible handling of a createFile rejection is not established by this static call graph alone.
 
-## 5. The key unresolved point: which descriptors exist at split time?
+## 5. Descriptor-array lifetime: normal start clears it before later split
 
-Static facts:
+The producer-state question is resolved from the raw HBC instruction order and the async-generator resume path.
 
-- The shared descriptor array is parent environment slot 141.
-- The start generator conditionally inserts `SensorZoo.json` and `StudyMetadata.json`.
-- The helper reads slot 141 and attempts to create every listed file.
-- The helper does not clear the list.
-- The split generator invokes the same helper after catalogue update in its non-Camera branch.
-- The helper resolves its target using the current `curFileDir`; no segment number or title is added to the filename/path by this helper.
-- The split generator itself reads `curFileDir` for the Camera-directory branch; it does not assign a new `curFileDir` in the inspected function.
+### 5.1 Initial state and population
 
-The complete producer-state path still needs to be followed to determine whether slot 141 is empty, retained or rebuilt when the split call executes. The start generator contains initialization/reset code for slot 141 as well as the conditional pushes; because this is a Hermes async-generator state machine, textual pseudo-source order alone is not enough to assert which state mutations have occurred when a scheduled split later reads the shared slot.
+The parent component Function #3020 initializes slot 141 to a new empty array at function-relative bytecode `0x0bed`.
 
-**Therefore do not claim yet that every split definitely writes both JSON sidecars.** The call is proven; the descriptor-array contents at that call and the resulting filesystem operation remain to be verified.
+The normal `runRecordingStart` inner generator is Function #35908 at offset `0x008aa77d`. It performs these operations:
 
-### Collision risk to test
+1. At relative bytecode `0x4a7` onward, it loads slot 141 and conditionally pushes the `SensorZoo.json` descriptor when the Sensor Zoo guard is true.
+2. At `0x51d` onward, it conditionally pushes `StudyMetadata.json` when the active questionnaire length is positive.
+3. At `0x557` (pseudo-source case 1363 around 1441156–1441164), it loads parent slot 150 and awaits `writePerSegmentFiles()`.
+4. The helper maps the slot-141 array and calls createFile for each entry. It does not mutate or clear the source array.
 
-The native string-data `createFile` path is create-only and rejects with EEXIST when the destination already exists. It is not an overwrite helper; see [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), section 5, and the retained `ss0.smali` mode-5 branch.
+### 5.2 Reset after the initial helper completes
 
-Since the helper path is based on `recordingsRoot/curFileDir/name`, repeated calls with the same non-empty descriptor list and unchanged `curFileDir` would target existing files and reject. This is a **conditional static risk**, not a claim that the original app has been runtime-observed to fail here.
+The same inner generator later resumes through its subsequent initialization path. Raw HBC Function #35908 contains:
 
-A targeted original-APK fixture should record:
-1. whether SensorZoo.json and StudyMetadata.json exist after initial start;
-2. the slot-141 descriptor set at the split call (or infer it from actual createFile calls);
-3. the current `curFileDir` at both invocations;
-4. the native createFile result for the repeated path;
-5. whether the segment remains listed after a sidecar collision.
+- relative bytecode `0xf40`: `NewArray`;
+- relative bytecode `0xf4c`: `StoreToEnvironment slot 141` with that new array.
 
+This reset appears in the later start-generator phase (pseudo-source around 1442368–1442370, case 3788), after the start-side helper invocation and its await/resume path. The generator also refreshes other per-recording settings/state in this phase.
+
+The lifecycle consequence is that the shared slot-141 array used by the split closure is replaced with an empty array after the normal initial sidecar write completes. The helper itself does not clear it; the caller's later start-generator phase does.
+
+### 5.3 What the split therefore does on the normal successful-start path
+
+The split generator Function #35910 loads the same parent slot 150 and invokes `writePerSegmentFiles()` after `addRecording` in the non-Camera branch (relative bytecode `0x242–0x24a`; absolute offset `0x008ac6a8`).
+
+Because slot 141 has been reset to an empty array by the normal completed start path, the helper's later split invocation evaluates:
+
+    Promise.all([].map(writeOneSidecar))
+
+That produces no createFile calls and resolves immediately. The split-side helper invocation is real, but on the normal successful-start state it does not re-create `SensorZoo.json` or `StudyMetadata.json`.
+
+This corrects the former uncertainty about whether the same non-empty descriptor list survives until a later split. It does not prove that no unusual overlapping-start, rejected-start or interrupted state can expose a non-empty list; those are not the normal completed path.
+
+### 5.4 Split branch flag
+
+The split generator also branches on parent environment slot 137:
+
+- truthy: create `<recordingsRoot>/<curFileDir>/Camera`;
+- falsy: invoke `writePerSegmentFiles()`.
+
+The split function's branch is directly visible in HBC #35910 at relative bytecode `0x23b–0x26e`. The branch's higher-level product meaning is not inferred here. Slot 137 is manipulated by the recording-start state machine; a runtime trace would be needed to establish all transient states under camera recording and overlapping lifecycle operations.
+
+### 5.5 Supplied original export fixture
+
+The recursively inspected export artifact from [wlan.scan Actions run 51632819567](https://github.com/Niko-Iwamura/wlan.scan/actions/runs/51632819567) contains the supplied 1.72 recording directory:
+
+- 25 root-level CSV files, including Metadata.csv;
+- six JPEG files under `Camera/`;
+- one `Microphone.mp4`;
+- no `SensorZoo.json`, `StudyMetadata.json` or `Manifest.csv`.
+
+This is a concrete observation of the supplied export, not proof that the Sensor Zoo / active-study guards were enabled or disabled, and not proof that a split happened in that recording. It is consistent with the absence of those optional sidecars in this particular capture.
+
+### What remains fixture-only
+
+- Run an original recording with Sensor Zoo enabled and verify the initial SensorZoo.json.
+- Run an active study with a non-empty questionnaire and verify StudyMetadata.json.
+- Trigger a scheduled split and confirm the split-side helper is a no-op on the completed-start state.
+- Exercise camera recording to capture the truthy slot-137 branch and verify Camera directory handling.
+- Test overlapping/rejected start and split timing only if such concurrency is reachable through the UI.
+
+The native string-data createFile path remains create-only and rejects EEXIST for an existing destination; see [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), section 5. That collision risk is not expected on the normal successful-start split path with slot 141 already reset to empty.
 ## 6. Rebuild implications
 
 1. Keep Metadata.csv replacement, live CSV stream opening and create-only sidecars as separate write contracts.
@@ -172,11 +210,11 @@ A targeted original-APK fixture should record:
 
 ## 7. Remaining validation
 
-- [ ] Resolve the exact runtime state of parent environment slot 141 at the post-split helper call.
-- [ ] Determine the branch condition represented by parent slot 137 and validate when the Camera mkdir branch bypasses sidecar writing.
-- [ ] Test repeated segment splits with SensorZoo enabled and with a non-empty study questionnaire.
+- [x] Resolve normal completed-start slot-141 lifetime: the start generator awaits the initial helper, then replaces the shared descriptor list with a new empty array before later split calls.
+- [ ] Runtime-validate slot-137 branch behavior during camera capture and split, including Camera mkdir branch.
+- [ ] Runtime-test initial SensorZoo.json / StudyMetadata.json creation and confirm the later split-side helper is a no-op after slot 141 is reset.
 - [ ] Compare actual before/after directory listings, filenames, byte sizes and hashes.
 - [ ] Test createFile EEXIST and write/close error handling on the original APK.
 - [ ] Verify whether the directory path changes between initial start and split on a real recording.
 
-**Static result:** helper closure binding and both call sites are proven. **Runtime result:** sidecar contents, collision behavior and final files per segment remain untested.
+**Static result:** helper closure binding, both call sites, descriptor producers, post-start array reset and the normal split-side no-op are documented. **Runtime result:** optional sidecar contents, camera branch and physical file behavior remain untested.
