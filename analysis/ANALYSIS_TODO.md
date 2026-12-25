@@ -39,9 +39,9 @@ This file is the current work board, not a chronological research log. It separa
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | Network, Wi-Fi, Bluetooth, Activity, Brightness, Camera and Microphone | **STATIC CLOSED / RUNTIME OPEN** | The 1.72 local handset adapter surfaces are documented across native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports. Permission, cadence, payload and failure fixtures remain runtime work. |
 | StepWindow / Sensor Zoo | **STATIC CLOSED / RUNTIME OPEN** | Both concrete constructors directly calculate capacity (100 Hz scale; minima 50/10); raw HBC confirms ring overwrite and startup gates. Deterministic step-count/cadence fixtures remain. |
-| Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; major navigation and local-screen surfaces are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Nested setting controls, visual layout and geocoder/locale fixtures remain. |
+| Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; the five-tab/20-route navigation and major local screen/control surfaces, including nested sampling and sensor settings, are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Screenshot geometry, dynamic UI states and geocoder/locale fixtures remain. |
 | Export formats | **STATIC CONTRACTS DOCUMENTED** | Output fixtures, ZIP temp-path/collision behavior, SQLite/Combined CSV/Parquet edge cases. |
-| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Five tabs, 20 root stack routes, 13 All Settings groups and the major Logger/Recordings/Details/Sensor screens are mapped. Nested-control defaults, screenshot geometry and device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
+| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Static route map and major nested local settings controls are documented: five tabs, 20 root stack routes, 13 All Settings groups, five sampling groups with interval bounds/presets, and the Logger/Recordings/Details/Sensor surfaces. Exhaustive clean-install defaults, every dialog/validation state, screenshot geometry and physical-device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
 | Rebuild handoff specification | **NOT COMPLETE** | Consolidate contracts, ownership boundaries, models and acceptance criteria. |
 
 **Reality check:** the deepest original-app reverse engineering so far is in native acquisition and recording/persistence. Metadata writer internals are not an outstanding static-analysis task. The main start-path acquisition boundary, a few static edge questions, runtime validation and UI inventory are the meaningful gaps.
@@ -143,6 +143,7 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 **Status: STATIC CLOSED for the inspected local 1.72 adapter/feature surface; runtime behavior remains open.**
 
 - Android Headphone capability is statically resolved: adapter HBC #13045 always returns false; permission/status wrappers yield denied and recording gate #36040 returns false; native `mz7.w` sensor map has no Headphone entry. Do not treat it as a grantable Android permission or alias it to phone motion sensors. The other handset-side local adapters are covered by the native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports; no additional static handset adapter gap is currently identified. Runtime permissions and device payloads remain open.
+- Custom Bluetooth decoders are a genuine local extension system, not Skills/MCP: the 1.72 local file/state lifecycle, add/refresh/delete actions, parser/validator, security-pattern gate, dynamic registry and recording/preview hookup are traced in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). Runtime JS and BLE peripheral fixtures remain open. The regex gate is not a security sandbox; the rebuild must make an explicit execution/isolation decision.
 - Local processor/plugin boundary is resolved for the visible APK UI: Sensor Zoo is the bundled local category/filter system with persisted configuration; the Skills screen's `/plugin marketplace add` / `/plugin install` commands target the external `awesome-sensor-logger` agent package and `https://mcp.sensorlogger.app/mcp`, not a local sensor filter loader. No further work on that remote path is needed for local parity; keep it deferred/out of scope.
 - The `segmentTitle` consumer is resolved: the segment record receives `NNN - <location name>` when Smart Name/cache has supplied a value, otherwise `NNN - <date string>`. This does not mutate the main persisted recording title; the known title reducer callers pass explicit user-entered text. Keep this distinction in the rebuild contract.
 - Smart Name/cache miss-hit and candidate filtering are statically traced. Raw HBC now proves that reverse geocoding is asynchronous, attaches only a success `.then` callback, has no caller-level catch/retry/connectivity check, and does not block sensor event processing. If the native geocoder rejects, the segment-name closure stays unset; if it resolves empty/rejected candidates, the date-suffix fallback remains. Actual no-network native result and rejection diagnostics, plus geocoder-vs-checkpoint timing, remain runtime questions.
@@ -266,7 +267,7 @@ Static routes, schemas and option semantics have been researched. Remaining work
 - [ ] Test Smart Name/cache fallback behavior for cache hit/miss, no network, geocoder error and invalid location.
 - [ ] Test locale/timezone/DST-sensitive filename tokens.
 - [ ] Record each known original-app defect and make an explicit **preserve vs correct** decision.
-- [ ] Trace local custom processor/plugin loading only; exclude remote plugin infrastructure.
+- [x] Trace the local custom Bluetooth decoder loader and execution registry; distinguish it from remote Skills/MCP. The static source lifecycle is documented in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). Runtime decoder/GATT tests and the rebuild's safe-execution design remain open.
 
 Already documented within Records/filters/naming: sort choices/comparators (including the suspicious reversed duration comparator), tag-filter AND semantics, stale-selection pruning, bulk-selection path mapping, tag-editor normalization, rename/title and delete path mapping, duration display, all 18 filename presets, makePath argument contract and Smart Name/cache internals. Do not redo those without a specific gap.
 
@@ -284,11 +285,10 @@ For each screen/dialog, capture:
 - Screenshots/geometry separately from behavioral contracts.
 
 Minimum screen groups:
-- [ ] Sensor selection and per-sensor settings.
-- [ ] Capture configuration, recording options and naming.
-- [ ] Active recording controls, annotations and status.
-- [ ] Records list, filters, sorting, bulk actions, rename and delete.
-- [ ] Export format, options, entitlement messages and destination flows.
+- [x] Static Sensor selection/per-sensor settings and nested local settings-control inventory; actual sensor availability, visual geometry and every validation state remain open.
+- [x] Static Logger and active recording component inventory, including start/end, checkpoint labels, annotation event path, settings shortcut and tap-to-wake overlay; active-state screenshots and physical interaction tests remain open.
+- [x] Static Records list, filter/sort, Details, bulk actions, rename and delete route/action inventory; complete dialogs and visual states remain open.
+- [ ] Export screen nested controls, entitlement messages, destination and failure dialogs; static export pipelines are documented separately, but the complete screen interaction matrix remains open.
 - [x] Sensor Zoo/local processing behavior and configuration flow are statically documented; visual/interaction capture remains open.
 
 Use CardNest only as an architecture/code-organization reference. Do not copy its UI.
@@ -322,12 +322,11 @@ Do this after the high-risk source questions and required validation are explici
 
 ## 10. Recommended execution order
 
-1. **UI static inventory:** continue the nested setting/control audit from [the 1.72 screen map](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md); do not repeat already-mapped routes.
-2. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary only with new indirect-call evidence or runtime instrumentation.
-3. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
-4. **Evidence maintenance:** correct the artifact-only Smali paths and stale report references; core local adapter static inventory is otherwise closed.
+1. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary only with new indirect-call evidence or runtime instrumentation.
+2. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
+3. **UI/evidence:** finish exhaustive defaults/dialog-state review and screenshot capture when an original 1.72 device is available; keep artifact paths and report anchors reproducible.
 4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
-6. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
+5. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
 7. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
 8. **Export fixtures:** validate exact output for each supported format.
 9. **Records/UI matrix:** complete screen-by-screen functional and visual inventory.
