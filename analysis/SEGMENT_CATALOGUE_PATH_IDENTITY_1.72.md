@@ -68,7 +68,7 @@ The key negative fact: this split generator does **not** assign a new value to r
 
 The addRecording call site is pseudo-source around 1444047, within the bookkeeping range 1443977–1444053.
 
-## 3. Scheduled split callback argument flow — partially resolved
+## 3. Scheduled split callback argument flow — producer mapping partially recovered
 
 The Relative-mode timer callback is Function #38107 at offset 0x009004c6 (43 bytes). Its raw HBC:
 
@@ -81,9 +81,33 @@ The Relative-mode timer callback is Function #38107 at offset 0x009004c6 (43 byt
 
 The Time-of-Day scheduler uses scheduleNext (Function #38105 at 0x0090038f) and timer wrappers #38106/#38108; the callback path reaches the same split closure.
 
-This proves that the two split arguments are captured values from a parent environment, rather than freshly computed from the current segment counter inside Function #38107. The environment at depth 0 is supplied to the callback closure by runRecordingStart. The exact upstream producer mapping for its slots 1 and 2 is not fully proven in this report.
+### How the callback environment is built
 
-**Unresolved:** establish whether those captured values are (a) the original user ID and recording metadata object, (b) updated values whose path follows curFileDir, or (c) another object. Until the producer slots are mapped, do not claim every scheduled split passes the same recording.path.
+The timer closure is created in runRecordingStart's inner generator, HBC Function #35908 at offset 0x008aa77d:
+
+- At relative offset 0x122f, CreateClosure(function_id:38107) creates the split callback using an environment loaded from parent slot 19.
+- That parent slot-19 environment is assembled in the generator's state-machine path around 0x1831–0x18a8.
+- The generator copies argument-environment slots 0 through 10 into the callback environment. In particular:
+  - 0x1848 loads slot 1 and 0x184c stores it as callback-environment slot 1.
+  - 0x1850 loads slot 2 and 0x1854 stores it as callback-environment slot 2.
+- Thus Function #38107's slots 1 and 2 are the corresponding runRecordingStart inner-generator arguments a1 and a2. They are not constructed from segment counter/path state within the timer callback.
+
+### runRecordingStart caller mapping
+
+The outer toggleRecording function is HBC Function #35906 at offset 0x008aa476. Its case 134 calls the runRecordingStart closure (parent component slot 148) with eleven arguments. The first three are:
+
+    runRecordingStart(
+        toggleRecording.a1,  // runRecordingStart a0
+        toggleRecording.a2,  // runRecordingStart a1
+        toggleRecording.a3,  // runRecordingStart a2
+        ...
+    )
+
+The LoggerScreen component's HBC pseudo-source creates the toggleRecording call in its autoStart path (pseudo-source around 1448843). The 14 arguments passed to toggleRecording include, in positions 2 and 3, the values currently held in local registers r2 and r60. In that LoggerScreen function, r2 originated from the second useState result (pseudo-source around 1446547), while r60 is the second value returned from useStore() (around 1447034–1447044). The decompiler-level source does not label these values with stable semantic names, and the same minified register names are reused in nested closures.
+
+**Important:** this demonstrates a concrete call chain, but does not yet justify naming runRecordingStart a1/a2 as a user ID and recording object. The currently recovered LoggerScreen producer values do not obviously match those semantic roles. This means the previous shorthand description of the split callback arguments as userId and recording must be treated as an interpretation of how splitRecording consumes them, not a fully proven upstream value identity.
+
+The remaining step is to resolve the actual runtime types/values of these captured arguments at the UI/manager boundary, or establish that a different recording-start coordinator is responsible for normal scheduled splitting. Until then, the duplicate-path catalogue risk stays conditional and no duplicate-segment bug is claimed.
 
 ## 4. Why this matters with the conditional checkpoint branches
 
@@ -123,7 +147,7 @@ These are rebuild design requirements derived from the reducer contract, not cla
 
 ## 7. Remaining evidence
 
-- [ ] Trace the creation/population of the runRecordingStart parent environment slots 1 and 2 captured by Function #38107.
+- [x] Trace the raw producer path to the scheduled callback: #38107 slot1/slot2 copy runRecordingStart arguments a1/a2; #35906 passes toggleRecording arguments a2/a3 into those positions; LoggerScreen's autoStart callsite provides minified register values r2/r60. Their semantic identity remains unresolved.
 - [ ] Establish whether the scheduled split callback always reuses an original recording object or receives an updated object after a prior split.
 - [ ] On original APK, trigger multiple Relative checkpoints with microphone enabled and disabled; inspect catalogue item count, paths, titles and associated physical directories after each split.
 - [ ] Repeat Time-of-Day mode where practical, and include a restart/recovery case.
@@ -144,4 +168,4 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | Time-of-Day scheduler | HBC Function #38105 at 0x0090038f plus timer wrappers #38106/#38108 |
 | Checkpoint branch effects | [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) |
 
-**Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. **Unresolved:** whether the scheduled callback passes a stable/reused recording.path across splits. No runtime catalogue fixture was run.
+**Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. The scheduled callback's raw argument path is mapped to runRecordingStart a1/a2, but the LoggerScreen producer values are not semantically resolved. **Unresolved:** whether a real scheduled split passes an already-catalogued path. No runtime catalogue fixture was run.
