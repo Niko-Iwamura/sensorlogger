@@ -5,6 +5,9 @@ Reference: original Sensor Logger 1.72 Hermes pseudo-source, `analysis/1.72-pseu
 
 ## 1. Recording setup
 
+**Custom decoder source and lifecycle:** the active decoder registry includes both the 12 bundled decoders and user-installed dynamic decoders. The local Custom Bluetooth Decoders UI downloads a Sensor-BLE-compatible JavaScript file, validates it, saves it below `FileSystem.documentDirectory/decoders/`, persists its metadata in `state.customDecoders`, and loads the local file at startup. The full parser, source-pattern restrictions, add/refresh/delete handlers, bundle rules and registry application are documented in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). This is a local BLE extension system and is not the remote Skills/MCP marketplace.
+
+
 The recording setup constructs a Bluetooth sensor inventory from the normal sensor data plus `getBluetoothSensors(...)`. Bluetooth entries are flattened from their `data` arrays and filtered through the normal sensor-enabled setting accessor.
 
 For entries whose title starts with `bluetooth`, the recording setup derives:
