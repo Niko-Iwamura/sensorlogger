@@ -100,6 +100,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Expo Brightness native adapter](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md)
 - [Original UI navigation and screen inventory — 1.72](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md)
 - [Custom Bluetooth decoder loading and execution — 1.72](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md)
+- [Local Rule Engine runtime and UI contract — 1.72](RULE_ENGINE_RUNTIME_AND_UI_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [LoggerScreen start coordinator and scheduled split argument trace — 1.72](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md)
 - [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
