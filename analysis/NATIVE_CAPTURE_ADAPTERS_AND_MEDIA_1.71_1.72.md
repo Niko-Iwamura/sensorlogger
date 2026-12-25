@@ -578,7 +578,7 @@ Record original APK version/hash, device model, Android build, permissions, conf
 ## 11. Explicit limits
 
 - The expanded Smali artifact is still needed for convenient line-number anchors on lp5/vb1/fm0/jp2/kp5; the DEX method and transport/refresh behaviour is now statically traced.
-- Audio stopAudio move/unlink closure flags are not fully reconstructed from Hermes pseudo-source.
-- Camera photo flag truth table is not fully reconstructed.
+- Audio move/unlink branch inputs are statically reconstructed in [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md): `audioFileEnabled = quality !== "disable"`, `discardAudio = false` in the recovered setup path, and the post-stop action is move versus unlink. Runtime filesystem outcomes/failure recovery remain open.
+- Camera photo retention truth table remains partial: provider `enabled`/`sendPhotos`, HTTP Push/MQTT `skip`, and optional outer-environment guards participate; see [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
 - No open static question remains for the API-31+ MediaRecorder constructor helper; `vp5.j(context)` is a direct wrapper around `MediaRecorder(Context)` (see section 4).
 - Runtime media validity and background capture are not established by static code.
