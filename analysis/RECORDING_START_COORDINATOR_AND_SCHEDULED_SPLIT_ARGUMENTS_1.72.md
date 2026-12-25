@@ -76,7 +76,38 @@ Raw Smali anchors:
 
 The JS adapter wrapper for foreground start first registers the `data` event listener, then invokes the native `startRecording` method; its returned remove handle invokes native stop and schedules listener removal 50 ms later. Manager #16127 uses this wrapper for its foreground branch and the background wrapper for its background branch. That listener-before-native-start ordering is established **inside the adapter when it is actually called**; it does not establish that LoggerScreen calls it.
 
-### 2.4 ST-01 conclusion and remaining boundary
+### 2.4 The `internalStartRecording` callee is writer/setup, not acquisition
+
+The direct caller and callee have now both been checked in raw HBC.
+
+At the LoggerScreen call site in Function **#35908** (`0x008aa77d`):
+
+| Relative offset | Operation | Static interpretation |
+|---:|---|---|
+| `0x15a3–0x15b5` | Load enabled-source descriptor array and call `getUniqueDeviceId(settings)` | First manager argument preparation. |
+| `0x15ba–0x15c8` | Call `getUncalibrated(settings)` | Second setting value preparation. |
+| `0x15d1` | Load the component's captured `gotData` callback from parent environment slot 100. | Identifies the callback factory used by this recording start. |
+| `0x16b5` | HBC `Call` with call-arity 24 through that callback. | Invoke `gotData` (#21595); its return value is retained in register r59. |
+| `0x16b9–0x17a9` | Construct a 15-field recording/start diagnostic object. | Captures transport/study/rule/decoder/uncalibrated/Sensor Zoo state; this is not a native sensor request. |
+| `0x17b1–0x17c5` | Pass six arguments and execute the loaded method with HBC call-arity 7. | Invoke `internalStartRecording` (#16121); the fifth supplied argument is the result returned by `gotData`. |
+
+The manager method reference itself is loaded at `0x159d`. The call at `0x17c5` is the actual invocation. The six supplied values are, in order: enabled descriptors, unique device ID, the configured uncalibrated-source selection, a captured value from the LoggerScreen closure (semantic label not assigned here), the `gotData` callback result, and the 15-field diagnostic object. The call uses an undefined receiver value; do not infer receiver-bound state from this call shape.
+
+The callee chain is:
+
+- Wrapper **#16121** at `0x00619a18`; its async generator factory is **#27381** at `0x0077b5d2`.
+- Writer/setup generator **#34606** at `0x0086d284` (1,582 bytes; six parameters).
+
+Function #34606 checks the duplicate-start guard, normalizes/expands uncalibrated descriptors, filters non-recordable pseudo-sources, creates the per-source CSV output-stream/writer state, records the optional audio-path state, and emits the start diagnostic. Its retained 1.72 HBC body does **not** load or invoke the manager's exported `subscribe` function (#16127), nor the native adapter's `startRecording` / `startRecordingBackground` entry points. Those are separate methods in the manager factory: #16127 is explicitly exported alongside #16121, and its body performs the native adapter handoff.
+
+This closes an important ambiguity: calling `internalStartRecording` does not implicitly perform the operation implemented by `subscribe`. The direct LoggerScreen call has a callback result and writers readying, but no visible sensor-acquisition request in that call chain.
+
+**Raw bytecode anchors**
+- `analysis/original-apk-1.72/original-app-1.72.hasm.gz`: Function #35908 at `0x008aa77d`; relative `0x159d`, `0x16b5`, and `0x17c5`.
+- Same disassembly: wrapper #16121 at `0x00619a18`; #34606 at `0x0086d284`; manager subscribe #16127 at `0x00619d55`.
+- The raw HBC bundle is not original JavaScript. Pseudo-source is used for navigation; instruction offsets above are the primary evidence.
+
+### 2.5 ST-01 conclusion and remaining boundary
 
 The static evidence now rules out two tempting explanations:
 
