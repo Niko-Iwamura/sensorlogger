@@ -192,36 +192,52 @@ This is a **conditional source-level event-loss mechanism**, not yet a demonstra
 
 ## 5. Does the original call subscribe before or after internalStartRecording?
 
-### What is proved
+### Direct LoggerScreen start route — now traced
 
-- `subscribe()` starts native acquisition via the foreground/background native adapter.
-- The native adapter installs its JS event listener before it invokes native start.
-- `internalStartRecording()` installs the writer map entries; it does not call `subscribe()` in its own HBC body.
-- `onNewData()` discards a source event when its writer-map entry is absent.
-- The writer map is populated synchronously during writer setup, but each native stream-open Promise remains pending inside its writer wrapper.
+The direct route is toggleRecording → runRecordingStart:
 
-### What remains unresolved
+- toggleRecording: HBC Function #21610; its inner generator is #35906 at offset 0x008aa476.
+- runRecordingStart: HBC closure #21612 is stored in the LoggerScreen component environment at slot 148; its inner generator is #35908 at offset 0x008aa77d.
+- The runRecordingStart generator receives the recording-manager object through its captured component environment (parent slot 15).
 
-The public `subscribe` and `unsubscribe` methods are created by the recording-manager factory and exposed on its returned API object. A complete raw-HBC call-site trace linking the application-level start action to `subscribe()` was not recovered in this pass. The `runRecordingStart` workflow calls `internalStartRecording()`, but it does not directly invoke the manager's `subscribe()` method in the inspected body.
+The relevant raw HBC order inside #35908 is:
 
-Therefore, the evidence available here does **not** establish whether the normal application start sequence is:
+| Relative offset | Instruction / action | Meaning |
+|---:|---|---|
+| 0x151c–0x153e | Load createStream, call getStream(), create callback #38111, then Call3 | Register the Stream-provider status callback. This is not the native sensor acquisition subscription. |
+| 0x159d | GetById 'internalStartRecording' from the captured manager object | Loads the method reference into a register. It does not invoke it. |
+| 0x16b5 | Call with 24 arguments | Calls the component's gotData callback, HBC Function #21595, created by Function #3020 and stored in component environment slot 100. |
+| 0x17c5 | Call through the previously loaded method register, with 7 arguments | Actually invokes recordingManager.internalStartRecording(...). |
 
-    subscribe() -> native events may arrive -> internalStartRecording()
+This corrects a tempting but incorrect reading of the earlier excerpt: offset 0x159d is a property lookup; the invocation is at 0x17c5. The 24-argument gotData call occurs between those two instructions. The HBC offsets above, not the decompiler's register names, are the ordering evidence.
 
-or:
+The Stream-provider registration at 0x153e must not be conflated with recordingManager.subscribe(). Its callback #38111 is used for Stream state/session metadata.
 
-    internalStartRecording() -> writer entries installed -> subscribe()
+### What this resolves — and what it does not
 
-Nor does it establish whether a third lifecycle coordinator sequences both operations. Do not select one sequence from method names or intuition.
+The direct LoggerScreen start path is now established as:
+
+1. Register the Stream-provider status callback.
+2. Load the internalStartRecording method reference.
+3. Invoke gotData (#21595) with 24 arguments.
+4. Invoke internalStartRecording(#16121 wrapper / #34606 inner generator) with seven arguments.
+
+The manager factory is HBC Function #1994. It independently creates and exposes a public subscribe method (#16127, offset 0x00619d55) and unsubscribe (#16128). The body of #35908 does not read or call the manager's subscribe property. A static scan of nearby subscribe-like calls is not sufficient to identify a call to this specific manager method: many other subscribe calls belong to stores, sensor adapters, Sentry and messaging paths.
+
+Consequently, the exact application-level caller or external coordinator that invokes this manager's subscribe method remains unresolved. The evidence does not establish whether native acquisition begins before or after writer-map installation, nor whether this manager method is reached indirectly from another boundary. Do not equate gotData with subscribe.
+
+### Event-loss implication remains conditional
+
+The event gate described in section 4 is still important: onNewData() returns when a source has no writer-map entry, and it does not queue that event for later delivery. If acquisition is active before the relevant writer entries are installed, early events can be lost. The direct call route above does not prove that this ordering occurs.
 
 ### Required follow-up
 
-- Recover the exact caller or external coordinator that invokes the manager's public `subscribe()` method.
-- If the call occurs outside the visible Hermes application bundle, identify that external boundary and its arguments.
-- Instrument the original APK to record timestamps for native start request, native registration completion, JS `data` listener entry, `internalStartRecording` entry/exit, per-source writer-map insertion and first CSV append.
-- Test fast sources (for example 10 ms sensors) and immediate recording start/stop to determine whether any first events are lost.
+- Identify the actual caller or boundary for the recording manager's public #16127 subscribe method, or establish that the normal app path bypasses it and uses a different acquisition route.
+- If the caller is not inside the visible Hermes bundle, identify that external boundary and its arguments.
+- Run an original-APK fixture recording the native start request, native registration completion, JS data listener entry, internalStartRecording entry/exit, writer-map insertion and first CSV append.
+- Repeat with a fast source (for example 10 ms) and immediate start/stop.
 
-Until that caller is identified, startup data loss remains a **conditional risk**. The mechanism itself is fully supported by the source.
+Until then, startup data loss remains a conditional source-level risk, not an observed defect.
 
 ## 6. Rebuild implications
 
@@ -245,8 +261,11 @@ These are rebuild safety recommendations. They do not claim that original 1.72 p
 | createStreamWriter | HBC Function #16113, offset 0x0061977f; raw instructions 0x00–0x6b |
 | onNewData adapter | HBC Function #16118, offset 0x006198fe |
 | onNewData callback | HBC Function #27379, offset 0x0077b390; pseudo-source 931297 onward |
-| internalStartRecording | HBC Function #34606, offset 0x0086d284; pseudo-source 934381 onward; writer loop begins case 731 |
+| internalStartRecording | Manager wrapper #16121; inner generator #34606, offset 0x0086d284; pseudo-source 934381 onward; writer loop begins case 731 |
 | native bridge listener-before-start order | [RECORDING_START_STOP_ADMISSION_1.72.md](RECORDING_START_STOP_ADMISSION_1.72.md) |
 | Metadata start call order | [METADATA_WRITER_CALLGRAPH_1.72.md](METADATA_WRITER_CALLGRAPH_1.72.md) |
+| LoggerScreen coordinator order | #35906 → #35908; Stream callback at 0x153e, method lookup at 0x159d, gotData call at 0x16b5, actual internalStartRecording call at 0x17c5 |
+| gotData callback | HBC Function #21595, 24 parameters, offset 0x006b806c; created by Function #3020 and stored in component environment slot 100 |
+| Manager subscribe method | HBC Function #16127, offset 0x00619d55; separate public API method; caller not identified in direct LoggerScreen start path |
 
 **Static result:** the acquisition method, writer setup, and event admission gate are separately recovered. **Unresolved:** outer caller order between `subscribe()` and `internalStartRecording()`. **Runtime result:** no startup-loss fixture has been run.
