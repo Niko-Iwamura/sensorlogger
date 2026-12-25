@@ -130,11 +130,17 @@ Thus `quality="disable"` does **not** mean that the recorder is never prepared. 
 
 The move/unlink operation is inside a catch/report path. There is no proven fallback that preserves or relocates the file if the move fails.
 
-### Checkpoint consequence
+### Checkpoint consequence — corrected branch trace
 
-Microphone is not in the ordinary sensor CSV writer map. On checkpoint, it has its own stop/unload/move path after the sensor-writer Promise.all succeeds. A sensor close/reopen rejection prevents the later microphone checkpoint helper from being reached.
+The detailed state-machine trace is now in [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md). Checkpoint does not have one unconditional “CSV rotate, then stop microphone” sequence.
 
-The checkpoint call uses `keepSessionActive: true`, so it stops/unloads the current media segment while retaining the audio session. A later recording segment can start a new temporary audio file. The actual segment media output therefore needs to be validated as separate files, not treated as one continuous file.
+- If an active Audio.Recording URI exists, checkpoint first calls `stopAudio({keepSessionActive:true})`.
+- It then searches enabledSensors for Microphone. If found, it calls the serialized `setupAudio(microphoneDescriptor)` wrapper, which invokes `setupAudioInner` to prepare/start another Expo recording. This is the active-microphone branch; it does not reach the ordinary per-source CSV Promise.all rotation or the normal checkpoint metadata-rewrite leg.
+- If no active audio URI is available, or the active-audio path has no Microphone descriptor, checkpoint invokes `makeCurFileDir(new Date())` and then takes the ordinary CSV writer rotation path.
+
+The audio destination remains `<recordingsRoot>/<curFileDir>/Microphone.<extension>`. The active-audio branch does not advance curFileDir. Since native `fs.mv` deletes an existing destination before renaming, a later checkpoint or final stop can replace the earlier Microphone.mp4 at that same path. This is a static data-loss risk; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
+
+Do not assume the previous audio interval survives as a separate media file merely because split/catalogue bookkeeping advanced. Runtime file-hash/playability fixtures remain necessary.
 
 ## 4. Camera: photo/video files are local media, not CSV rows
 
