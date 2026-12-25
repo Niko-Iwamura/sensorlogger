@@ -214,7 +214,7 @@ The no-argument post-catalogue helper in `splitRecording` is now statically reso
 | Is the source writer map cleared before close? | No; clear occurs after close resolves. |
 | Can events be dropped during rotation? | Yes; missing-map interval after close and before reopen makes `onNewData` return. |
 | Is checkpoint atomic across sources? | No; Promise.all fan-out with no rollback. |
-| Does microphone use the same CSV path? | No; separate audio checkpoint helper after sensor Promise.all. |
+| Does microphone use the ordinary CSV checkpoint path? | No. With an active audio URI and enabled Microphone, checkpoint runs stopAudio → setupAudio and skips the CSV Promise.all; otherwise the no-active-audio / no-Microphone fallback can advance curFileDir and enter CSV rotation. |
 | What are default checkpoint settings? | Disabled, 24 hours, Relative. |
 | What does Relative mean? | Repeated elapsed-hour interval. |
 | What does Time of Day mean? | Next local wall-clock multiple of the configured hour interval. |
@@ -247,4 +247,4 @@ The no-argument post-catalogue helper in `splitRecording` is now statically reso
 - Run-start sidecar descriptor construction: 1441187–1441363.
 - Native writeStream/createFile semantics: [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md).
 
-**Scope:** This report covers 1.72 checkpoint/segment static behaviour. Runtime truncation, timing, partial-close, crash consistency and sidecar collision fixtures remain open. MCP remains deferred until all local recording, persistence, capture, filters, exports and UI parity work is complete.
+**Scope:** This report covers 1.72 checkpoint/segment static behaviour. Runtime directory-transition, active-microphone replacement, timing, partial-close, crash-consistency and sidecar fixtures remain open. The former unconditional CSV-truncation conclusion was withdrawn. MCP remains deferred until all local recording, persistence, capture, filters, exports and UI parity work is complete.
