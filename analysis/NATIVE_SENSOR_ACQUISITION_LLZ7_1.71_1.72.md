@@ -2,8 +2,8 @@
 
 **Analysis status:** static acquisition path traced; runtime/device validation remains open.  
 **Branch:** inspect-original-apks  
-**Evidence run:** [Actions run 49600273269](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49600273269)  
-**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16909736837, generated from 6e303e0bca8f13e600c6ba10c81b000e23e84fe4.
+**Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
+**Evidence artifact:** `sensorlogger-1.72-export-analysis`, artifact ID `16931404677`, generated from the native-adapter extraction pass. The artifact contains both `analysis/native-acquisition-smali/1.71/` and `analysis/native-acquisition-smali/1.72/` source sets; these paths are inside the workflow artifact, not checked-in repository directories.
 
 This document records behaviour recovered from apktool Smali and the React Native bridge. It is static analysis, not runtime validation.
 
