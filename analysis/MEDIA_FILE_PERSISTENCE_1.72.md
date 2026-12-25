@@ -1,0 +1,246 @@
+# Sensor Logger Android 1.72 — local media persistence contract
+
+**Target:** original Sensor Logger Android 1.72 only  
+**Branch:** inspect-original-apks  
+**Scope:** local camera photos/videos, microphone media, metering CSV, checkpoint interaction and interrupted-media recovery  
+**Evidence:** retained 1.72 Hermes pseudo-source, Android Smali and an original 1.72 export artifact  
+**Runtime validation:** no controlled device or failure-injection test was run
+
+This report documents media persistence separately from ordinary sensor CSV writers. Camera and microphone media are written through temporary-file / recorder APIs and then moved into the recording directory. The microphone dBFS stream is a separate event stream and does not contain the actual audio data.
+
+## 1. Export fixture: observed directory layout
+
+The source evidence was compared against the recursively extracted original export artifact:
+
+- Repository: `Niko-Iwamura/wlan.scan`
+- Actions run: [51632819567](https://github.com/Niko-Iwamura/wlan.scan/actions/runs/51632819567)
+- Artifact: `original-sensorlogger-exports-inspection-recursive`
+- Artifact ID: `17786572741`
+- Artifact SHA-256: `f09c9c8f2bc3910c6605cbfac5d8edb3f72ee7b4b8ea0168868ae578a43d5844`
+
+The complete supplied recording directory contains:
+
+| Entry | Count | Observed shape |
+|---|---:|---|
+| Root-level CSV files | 25 | One per populated/configured stream plus Metadata.csv |
+| `Camera/` JPEGs | 6 | `Camera/<millisecond-like timestamp>.jpg` |
+| `Microphone.mp4` | 1 | MP4 container |
+| `Microphone.csv` | 1 of the root CSVs | Separate dBFS metering events |
+
+The six JPEG filenames are timestamp-shaped (for example `1798028921459.jpg`); each file begins with the JPEG SOI signature `FF D8 FF`. The MP4 begins with an ISO Base Media File Format `ftyp` box and `mp42` brand. The inventory establishes that the exported recording contains actual media files, not merely media-related metadata.
+
+This is one real export fixture. It does not prove all capture modes, all failure paths, or media behavior across checkpoints.
+
+## 2. Microphone: two distinct outputs
+
+### 2.1 Native MediaRecorder preparation
+
+The original uses the native Expo Audio recorder module, not an ordinary CSV stream, to capture the audio file.
+
+Relevant 1.72 Smali anchors:
+
+| Operation | Native method / Smali lines |
+|---|---|
+| Prepare recorder | `prepareAudioRecorder(ReadableMap, Promise)`, 10339–11073 |
+| Start recorder | `startAudioRecording`, 12321–12563 |
+| Pause recorder | `pauseAudioRecording`, 10209–10338 |
+| Stop recorder | `stopAudioRecording`, 13133–13325 |
+| Remove/release recorder | `removeAudioRecorder`, 6336–6440 |
+| Duration query | `getAudioRecorderDurationMillis`, 4050–4112 |
+| Metering query | `getAudioRecorderLevels`, 4145–4208 |
+
+Preparation behavior:
+
+1. Requires `android.permission.RECORD_AUDIO`; missing permission rejects with `E_MISSING_PERMISSION`.
+2. Removes/releases a previously held recorder before creating another.
+3. Requires the options map to provide an output format and audio encoder; otherwise rejects with `E_AUDIO_RECORDERNOTCREATED`.
+4. Defaults the extension to `.mp4`.
+5. Generates a random `recording-<UUID><extension>` filename beneath `Context.getCacheDir()/Audio`.
+6. Sets the audio source, output format and encoder; optional sample rate, channel count and bitrate are applied when supplied.
+7. Calls `setOutputFile`, installs native error/info listeners, then calls `prepare()`.
+8. Retains the MediaRecorder and temporary path, and returns a `file://` URI/status to JS.
+
+The recovered default JS recording options near HBC 935284–935299 are MP4/AAC, 48,000 Hz, two channels and 128,000 bit/s. Quality presets can choose LOW_QUALITY or HIGH_QUALITY.
+
+If native `prepare()` fails, the module releases the recorder, clears its retained path and rejects. This method does not prove the failed temporary file is always deleted.
+
+### 2.2 Start, pause, stop and duration
+
+The native start path checks permission and prepared-recorder state. It calls `MediaRecorder.resume()` when paused; otherwise `start()`. A successful start records `SystemClock.elapsedRealtime()`, and marks the recorder active.
+
+Pause invokes `MediaRecorder.pause()`, sets paused state and accumulates elapsed duration. The duration calculation is monotonic-clock based:
+
+    durationMs =
+        accumulatedDurationMs
+        + (elapsedRealtimeNow - uptimeOfLastStart) when recording
+
+It is not derived from wall-clock time.
+
+Stop invokes `MediaRecorder.stop()`. On success, it accumulates duration and clears recording/paused flags, but retains the recorder object and temporary path for subsequent handling. A stop exception clears those flags and rejects with `E_AUDIO_RECORDINGSTOP`.
+
+`removeAudioRecorder()` removes listeners, attempts stop (swallowing RuntimeException), releases the recorder, clears recorder/path/error state and resets duration. That native helper does not itself guarantee deletion of the temporary file.
+
+### 2.3 Metering is not the audio file
+
+When metering is enabled and recording is active, the native amplitude is converted as:
+
+    dBFS = (int)(20 * log10(getMaxAmplitude() / 32767.0))
+
+Zero amplitude, disabled metering, non-recording state or a caught exception returns `-160`.
+
+HBC `onRecordingUpdate` (931468–931524) emits a sensor event:
+
+    { name: "microphone",
+      time: Date.now() * 1e6,
+      values: { dBFS: status.metering } }
+
+That event goes through the normal source event pipeline and becomes `Microphone.csv`. The actual audio is a separate media file moved into `Microphone.mp4` (or its selected extension).
+
+**Therefore:** `Microphone.csv` is a loudness timeline. It is not the audio recording and it cannot be used to reconstruct the audio.
+
+## 3. Microphone temporary file → recording directory
+
+HBC anchors:
+
+- `getAudioPaths(uri)`: 931255–931295.
+- `setupAudioInner`: 931888–932253.
+- `stopAudio`: 932254–932555.
+- `onRecordingUpdate`: 931468–931524.
+- checkpoint caller: 933604–934029.
+
+`getAudioPaths` strips a leading `file://`, extracts the extension, and constructs:
+
+    <recordings document root>/<curFileDir>/Microphone.<extension>
+
+The recording engine checks whether an enabled descriptor has the exact name `Microphone`. If so, and the active Expo Recording URI is non-null, checkpoint calls:
+
+    stopAudio({ keepSessionActive: true })
+
+The audio-specific stop path gets the temporary URI and final path, then calls `stopAndUnloadAsync({ keepSessionActive })`.
+
+Recovered file-retention controls:
+
+- `audioFileEnabled = (quality !== "disable")`.
+- `discardAudio = false` is hardcoded in the recovered setup path.
+- HIGH_QUALITY is selected only when `quality === "lossless"`; every other value, including `"disable"`, chooses LOW_QUALITY.
+- If `audioFileEnabled` is true, the temporary URI is moved to `Microphone.<extension>` using `fs.mv(uri, finalPath)`.
+- Otherwise, if `discardAudio` is false, the temporary URI is removed with `fs.unlink(uri)`.
+
+Thus `quality="disable"` does **not** mean that the recorder is never prepared. The source still initializes the LOW_QUALITY recorder path for metering, then removes the resulting media file when stopping. `keepSessionActive` is an Expo audio-session option, not the file-retention switch.
+
+The move/unlink operation is inside a catch/report path. There is no proven fallback that preserves or relocates the file if the move fails.
+
+### Checkpoint consequence
+
+Microphone is not in the ordinary sensor CSV writer map. On checkpoint, it has its own stop/unload/move path after the sensor-writer Promise.all succeeds. A sensor close/reopen rejection prevents the later microphone checkpoint helper from being reached.
+
+The checkpoint call uses `keepSessionActive: true`, so it stops/unloads the current media segment while retaining the audio session. A later recording segment can start a new temporary audio file. The actual segment media output therefore needs to be validated as separate files, not treated as one continuous file.
+
+## 4. Camera: photo/video files are local media, not CSV rows
+
+Relevant 1.72 native API Smali anchors:
+
+| Operation | Class method / Smali lines |
+|---|---|
+| Start video | `CameraViewModule.startRecording`, 2640–2770 |
+| Stop video | `CameraViewModule.stopRecording`, 2771–2840 |
+| Cancel video | `CameraViewModule.cancelRecording`, 1823–1892 |
+| Pause/resume video | 2382–2443 / 2570–2639 |
+| Take photo | `CameraViewModule.takePhoto`, 2841–2973 |
+| Take snapshot | `CameraViewModule.takeSnapshot`, 2974 onward |
+
+### 4.1 Photo persistence path
+
+HBC photo flow: approximately 1447925–1448145.
+
+The callback receives a temporary photo URI/path and strips `file://` for filesystem operations. It contains separate remote-publishing and local-file branches. The remote branch reads the temporary file as base64 for configured HTTP Push/MQTT/Stream features; those remote features are outside the local rebuild scope.
+
+In the local branch, the temporary photo is either:
+- moved to `<current recording directory>/Camera/<timestamp>.jpg`; or
+- unlinked from its temporary location.
+
+The UI's transport-level “Skip Writing” option describes not saving streamed data locally. The photo callback's separate move/unlink Boolean is consistent with that option, but the exact closure-slot provenance of the Boolean is not fully proven. Record this as a high-confidence inference, not a fully traced identity.
+
+For the local-only rebuild, persist captured photos beneath `Camera/` by default. Do not carry over remote base64 upload branches or remote-only skip-writing behavior.
+
+### 4.2 Video persistence path
+
+HBC video flow: approximately 1448463–1448540.
+
+The JS layer starts CameraView video capture as MP4. On completion it:
+
+1. Uses `firstFrameTimestampMs` when present; otherwise uses the captured start time.
+2. Adds `offsetNs / 1,000,000` when a recording offset is available.
+3. Strips `file://` from the returned path.
+4. Moves the completed file to:
+
+       <current recording directory>/Camera/<timestamp>.mp4
+
+Camera errors are logged. This produces ordinary MP4 media alongside CSV streams, not a new CSV source.
+
+The supplied export fixture confirms six JPEGs in `Camera/`; it does not contain a video-camera MP4. The one MP4 at the recording root is the microphone audio output. Thus the fixture validates the photo directory shape and microphone file presence, but not the Camera video path.
+
+## 5. Interrupted media recovery boundary
+
+The orphan scan is primarily a sensor-CSV catalogue reconstruction. It does not perform a generic recursive scan of Camera media or validate JPEG/MP4 integrity.
+
+There is one separate audio recovery hook:
+
+- `recoverMissingRecordings` reads known `recordingData.audioPaths`.
+- If that metadata is available, it calls `recoverAudio`.
+- `recoverAudio` reads `{ uri, audioPath }` and calls `fs.mv(uri, audioPath)`.
+- Its catch path logs `error recovering audio`.
+
+HBC anchors:
+- recovery integration: 1464277–1464292;
+- `recoverAudio`: 1464947–1465043.
+
+This is a best-effort move of a known temporary audio file to its recorded destination. It is not a general media-directory scan, not file-integrity checking and not camera-video recovery. If `audioPaths` is missing, this hook is not called.
+
+### Consequences
+
+- A recovered recording directory can be listed even if its camera media is absent or incomplete.
+- Camera photos/videos do not make a directory qualify for the orphan CSV predicate by themselves.
+- Microphone recovery depends on retained `recordingData.audioPaths`, not merely the existence of an MP4 in cache.
+- Neither the camera path nor the audio path proves power-loss durability or file-container finalization after process death.
+
+## 6. Failure behavior and runtime questions
+
+Static code establishes the intended normal paths, but not actual durability or all error outcomes.
+
+| Failure point | Static result | Still needs original-APK fixture |
+|---|---|---|
+| MediaRecorder prepare | Releases recorder, clears retained path and rejects | Whether partial cache file remains and can be reopened/recovered |
+| MediaRecorder start | RuntimeException becomes E_AUDIO_RECORDING | Device-specific error and cleanup |
+| MediaRecorder stop | Clears active flags and rejects E_AUDIO_RECORDINGSTOP | Whether partial MP4 is playable and whether later move is attempted |
+| Audio temporary-file move | Error is caught/reported | Whether source remains in cache, destination partial file exists, retry occurs |
+| Audio temporary-file unlink | Error is caught/reported | Whether temp file is left behind |
+| Camera photo move | Local move branch exists; callback's separate unlink Boolean is not fully proven | Exact destination/name and move failure cleanup |
+| Camera video completion | MP4 is moved into Camera/; errors are logged | Partial/aborted video retention and file finalization |
+| Process death | Audio path metadata may enable best-effort move | Whether audioPaths survives every crash boundary; Camera media has no generic recovery |
+
+## 7. Rebuild requirements
+
+1. Keep microphone dBFS events and microphone media files separate.
+2. Preserve distinct sensor CSV and MediaRecorder lifecycles.
+3. Use a temporary recording path, then move the finalized audio file into the recording directory.
+4. Keep microphone checkpoint/finalization separate from CSV writer rotation.
+5. Persist camera photos and videos under `Camera/` with timestamp-based filenames.
+6. Make media move outcomes explicit; do not silently claim a completed recording if move failed.
+7. Recovery should not pretend to repair missing/partial media. Surface missing media separately from recovered CSV catalogue entries.
+8. Add a bounded media-finalization state to recording stop/checkpoint; only mark a media file finalized after recorder stop/unload and successful move.
+9. Use an atomic/durable move strategy in the rebuild where platform constraints permit; this is a deliberate safety improvement, not an assertion about original behavior.
+
+## 8. Required original-APK fixtures
+
+- Record microphone enabled and disabled; inspect both Microphone.csv and media files.
+- Trigger a checkpoint during microphone capture; verify old MP4 finalization and next-segment behavior.
+- Kill the process during active audio capture; inspect cache files and recovery paths.
+- Deny RECORD_AUDIO after camera starts; verify CameraView's audio gate and photo/video behavior.
+- Capture Images, Video and Snapshot modes; compare Camera directory output and timestamps.
+- Cancel video and trigger camera errors; inventory partial temp/final files.
+- Fail or interrupt audio/photo/video moves; record source/destination existence and hashes.
+- Recover a directory with audioPaths metadata but missing sensor CSV; separately test camera-only media folder.
+- For each fixture, record APK SHA-256, device/Android build, settings, steps, file inventory, file hashes and playable/container validation.
+
+**Static exit:** the normal camera and microphone media paths, file destinations, timestamp construction, checkpoint separation and best-effort audio recovery are documented. **Runtime exit:** media finalization, move failure, process death and camera output fixtures remain open. No Kotlin implementation changed.
