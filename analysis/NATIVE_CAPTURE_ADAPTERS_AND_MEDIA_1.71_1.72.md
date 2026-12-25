@@ -567,9 +567,9 @@ Static source is insufficient to settle:
 
 - Battery current sign/availability and temperature sentinel behaviour across devices.
 - NetInfo property mapping on cellular, VPN, Ethernet, disconnected and Wi-Fi networks; exact strength and frequency sources.
-- Audio file move/unlink truth table, discardAudio meaning, pause/resume behaviour, incomplete/zero-length recordings and temporary-file cleanup.
+- Audio temporary-file cleanup and playable output after failed prepare/stop/move, pause/resume under lifecycle transitions, incomplete/zero-length recordings and crash boundaries. The normal quality/discard/move-vs-unlink branch inputs are statically traced.
 - Foreground microphone service type/permission interactions across supported Android versions.
-- Camera photo persistence flags, snapshot/video output path, first-frame timestamp correctness, failed move and interrupted recording cleanup.
+- Camera photo output integrity, cancel/error behavior, native move failure and interrupted recording cleanup. The HBC photo-retention guard is statically reduced; its apparent local unlink branch is contradictory/unreachable for ordinary stable settings objects.
 - Whether repeated audio segment stop/start preserves encoder/container correctness.
 - Actual media container metadata, codecs, sample rate, channels and playable output.
 
@@ -579,6 +579,6 @@ Record original APK version/hash, device model, Android build, permissions, conf
 
 - The expanded Smali artifact is still needed for convenient line-number anchors on lp5/vb1/fm0/jp2/kp5; the DEX method and transport/refresh behaviour is now statically traced.
 - Audio move/unlink branch inputs are statically reconstructed in [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md): `audioFileEnabled = quality !== "disable"`, `discardAudio = false` in the recovered setup path, and the post-stop action is move versus unlink. Runtime filesystem outcomes/failure recovery remain open.
-- Camera photo retention truth table remains partial: provider `enabled`/`sendPhotos`, HTTP Push/MQTT `skip`, and optional outer-environment guards participate; see [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
+- Camera photo HBC Boolean path is reduced in [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md): the remote/base64 branch is selected by HTTP/MQTT/eligible Stream `sendPhotos`; on the local branch the unlink predicate is contradictory because it requires HTTP/MQTT `sendPhotos` to be true even though those same flags being false are what selects the local branch. Under the normal stable-settings object model, local photo persistence reaches `fs.mv`; runtime move/output failure behavior remains open.
 - No open static question remains for the API-31+ MediaRecorder constructor helper; `vp5.j(context)` is a direct wrapper around `MediaRecorder(Context)` (see section 4).
 - Runtime media validity and background capture are not established by static code.
