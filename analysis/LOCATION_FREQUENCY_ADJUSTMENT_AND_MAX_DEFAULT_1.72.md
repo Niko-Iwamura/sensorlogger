@@ -1,0 +1,166 @@
+# Sensor Logger Android 1.72 — Location effective default and frequency adjustment
+
+**Date:** 2026-12-25  
+**Target:** Original Sensor Logger Android 1.72 only  
+**Branch:** `inspect-original-apks`  
+**Scope:** Effective Location sampling default, construction of the three Location provider descriptors, and the in-recording frequency-adjustment path.  
+**Evidence:** 1.72 Hermes pseudo-source, HBC function index/offsets, and the existing 1.72 native acquisition Smali trace.  
+**Evidence class:** Static. No original-device frequency-change fixture has been run.
+
+## 1. Result
+
+The exact effective fallback used by the 1.72 settings getter for Location is **0 ms**. This is a source-derived sentinel, not the 10-second value seen in the supplied export.
+
+The setting getter first returns a valid stored `sensorState.Location.speed` value when it is a BigInt. When the stored speed is absent or not a BigInt, its source-specific fallback branch returns numeric `0`. The start workflow uses the getter result when it builds the Location provider descriptors. The native request path then receives a zero interval for the fallback case: fused LocationRequest interval/minimum interval are zero; GPS/network LocationManager `minTimeMs` is zero. This asks the provider for the fastest available updates; it does not guarantee any fixed callback cadence.
+
+A separate configuration-change callback also maps a Location sampling selection to all three provider descriptor names — `location`, `locationnetwork`, and `locationgps` — and passes the selected interval through the bridge's `adjustFrequency` helper. The bridge updates its per-source 95% thresholds and delegates changed entries to native `Llz7.e(List)`, which removes and re-requests the corresponding location callbacks.
+
+Therefore, the static path from a changed Location sampling value to provider re-registration is now documented. What remains is runtime confirmation of callback timing and per-provider behaviour.
+
+## 2. Getter semantics and effective default
+
+HBC function #15329, `getSensorSpeed`, begins at `0x00601ad0` (351 bytes; three parameters). Its pseudo-source is at lines 672331–672462 of the 1.72 decompiler output.
+
+The getter:
+1. Normalizes special source names (including Compass to Magnetometer).
+2. Reads `settings.sensorState[normalizedName]`.
+3. Reads that record's `speed`.
+4. Returns the stored value when it is a BigInt (with a separate Boolean treatment for Microphone).
+5. Otherwise applies source-specific fallback cases.
+
+The fallback cases for Barometer, Location, Light, Hinge and Activity return numeric `0` (the Location branch is HBC function #15329, pseudo-source case 345). Thus, for Location, **missing/invalid stored speed → getter result 0**. If the record contains a valid BigInt speed, that configured value is returned instead.
+
+This resolves the effective getter fallback/sentinel. It does not independently identify the initial persisted `sensorState.Location` record written by the settings-store initializer; the report deliberately distinguishes the getter's proven fallback from the not-yet-traced storage initializer.
+
+### Start-time descriptor construction
+
+The recording-start workflow is HBC function #35908 at `0x008aa77d` (7,027 bytes; 12 parameters in the HBC function record). Its pseudo-source is in the 1.72 bundle around lines 1440554 onward.
+
+When it builds `LocationNetwork` and `LocationGps` descriptors, it calls `getSensorSpeed(settings, "Location")` and places the returned value in each descriptor's `sampleFrequencyMs` field (pseudo-source around lines 1441654–1441665). The native acquisition report documents the associated fused/GPS/network provider routing and request construction.
+
+The 10,000 ms value in the supplied export remains a **manual setting**, consistent with the user's clarification. It is not the getter fallback.
+
+## 3. In-recording Location frequency change
+
+### UI/configuration callback
+
+The Location sampling-change path is in HBC function #36020 at `0x008b1c7d` (1,622 bytes; three parameters). Its pseudo-source includes the branch around lines 1470450–1470525.
+
+When the changed configuration object has `sensor === "location"`, the callback sets the descriptor-name list to:
+
+```text
+location
+locationnetwork
+locationgps
+```
+
+It parses the selected `sampling` value with `parseInt`, maps the three names to descriptor objects of the form:
+
+```text
+{name, sampleFrequencyMs: parsedSampling}
+```
+
+and invokes the manager's `adjustFrequency` method with that array.
+
+The same callback has separate branches for Barometer and the grouped accelerometer/gravity/gyroscope/orientation/magnetometer sources. The Location branch is explicit and updates all three Location source names with one selected interval.
+
+### Bridge-side adjustment gate
+
+HBC function #13040, `adjustFrequency`, starts at `0x005d280d` (71 bytes; two parameters). Its pseudo-source is at lines 530579–530633.
+
+The helper:
+- filters the incoming descriptor array to source names already present in the bridge's current threshold map;
+- recalculates each tracked threshold as `sampleFrequencyMs * 1,000,000 * 0.95`;
+- compares the new threshold with the cached value and records whether any tracked value changed;
+- calls the native module's `adjustFrequency(sensorList)` only when at least one tracked threshold changed.
+
+This makes the adjustment conditional on the source already being tracked by the active bridge path. The helper is not a full enabled-source-set replacement: names omitted from the update array are not removed here.
+
+### Native provider re-registration
+
+The native bridge method `ReactNativeBackgroundSensorsModule.adjustFrequency(ReadableArray)` converts the input array to a Java List and delegates to `Llz7.e(List)` (Smali lines 6671–6700).
+
+The existing 1.72 acquisition trace establishes that `Llz7.e` processes the listed sources by replacing their current registrations:
+- fused Location: remove the previous fused callback and request a replacement using the new period;
+- GPS/network LocationManager sources: remove the old listener updates and call `requestLocationUpdates` again with the new `minTimeMs`;
+- ordinary Android sensors: unregister the prior sensor listener and register it again with the new sampling period.
+
+For the Location UI branch, all three corresponding names are in the update array. If the bridge has those names in its threshold map and at least one threshold changes, the bridge forwards them to native re-registration.
+
+The exact provider request construction is documented in [LOCATION_GPS_SAMPLING_CONTRACT_1.72.md](LOCATION_GPS_SAMPLING_CONTRACT_1.72.md) and [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
+
+## 4. Static state transition
+
+```text
+Location settings / sampling change
+    ↓
+function #36020: sensor == "location"
+    ↓
+parseInt(sampling)
+    ↓
+[{location, sampleFrequencyMs}, 
+ {locationnetwork, sampleFrequencyMs},
+ {locationgps, sampleFrequencyMs}]
+    ↓
+manager.adjustFrequency(...)
+    ↓
+function #13040: update tracked 95% JS thresholds
+    ↓
+if any tracked threshold changed
+    ↓
+ReactNativeBackgroundSensorsModule.adjustFrequency(...)
+    ↓
+Llz7.e(List)
+    ↓
+replace the listed fused / GPS / network registrations
+```
+
+The start-time default follows a separate path:
+
+```text
+settings.sensorState.Location.speed
+    ↓
+getSensorSpeed(settings, "Location") — function #15329
+    ├─ valid stored BigInt speed → return configured value
+    └─ absent / invalid speed      → return 0
+    ↓
+runRecordingStart builds Location provider descriptors
+    ↓
+native provider request receives the requested interval
+```
+
+## 5. What this does and does not prove
+
+Proven statically:
+- the effective Location getter fallback is zero;
+- the start workflow uses the getter for the Location provider descriptors;
+- the Location sampling-change callback updates the `location`, `locationnetwork`, and `locationgps` descriptors together;
+- bridge-side update is conditional on tracked names and changed thresholds;
+- the native helper replaces the listed provider registrations rather than only changing the JS timestamp gate.
+
+Not proven by this static trace:
+- the persisted settings-store initializer for the Location speed record;
+- actual callback cadence after setting zero or a manual interval;
+- whether every device/provider accepts and honours a zero-interval request in the same way;
+- timing or reliability under background execution, permission changes, provider loss or device-specific throttling.
+
+## 6. Runtime fixtures still required
+
+1. Start the original APK with the default Location setting. Record the descriptor value, fused/GPS/network request path, actual provider callback timestamps, JS-admitted timestamps and Location.csv rows.
+2. Repeat with a manually selected 10,000 ms interval.
+3. While recording, change the Location sampling value and determine whether each enabled provider is removed/re-requested and whether event cadence changes.
+4. Repeat for fused, GPS-only and network-only sources where the UI permits them, including foreground/background and fine/coarse permission states.
+5. Compare Metadata.csv requested `sampleRateMs` with actual Location.csv timestamp deltas; keep those as separate measurements.
+
+## 7. Exact source anchors
+
+| Evidence | Anchor |
+|---|---|
+| `getSensorSpeed` fallback | HBC function #15329, `0x00601ad0`, 351 bytes; pseudo-source 672331–672462; Location fallback at case 345 |
+| Start-time Location descriptor construction | HBC function #35908, `0x008aa77d`, 7,027 bytes; pseudo-source around 1441654–1441665 |
+| Configuration-change handler | HBC function #36020, `0x008b1c7d`, 1,622 bytes; pseudo-source around 1470450–1470525 |
+| Bridge `adjustFrequency` helper | HBC function #13040, `0x005d280d`, 71 bytes; pseudo-source 530579–530633 |
+| Native adjustment bridge | `ReactNativeBackgroundSensorsModule.adjustFrequency`, Smali 6671–6700 |
+| Native Location re-registration | `Llz7.e(List)`, lz7.smali 881–1665; detailed route handling in [native acquisition trace](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md) |
+
+The Hermes pseudo-source is decompiler output, not the original JavaScript. No runtime/device result is claimed by this report.
