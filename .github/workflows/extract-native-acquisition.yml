@@ -49,7 +49,10 @@ jobs:
             for rel in \
               smali/lz7.smali smali/mz7.smali smali/kz7.smali smali/jz7.smali smali/iz7.smali \
               smali/sy5.smali smali/xa8.smali smali/ba.smali smali/kx4.smali smali/l37.smali \
-              smali/ss0.smali smali/x37.smali smali/com/reactlibrary/BackgroundService.smali \
+              smali/ss0.smali smali/x37.smali \
+              smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
+              smali/com/reactlibrary/BackgroundService.smali \
+              smali_classes2/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
               smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
