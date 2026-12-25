@@ -144,7 +144,7 @@ This is materially different from the rebuild's current synchronous `File.writeT
 The caller trace is now documented separately in [METADATA_WRITER_CALLGRAPH_1.72.md](METADATA_WRITER_CALLGRAPH_1.72.md), using both pseudo-source and raw HBC closure-slot references.
 
 - `writeMetadata(deviceId, enabledSensors, standardisation)` is called from the `internalStartRecording` inner generator (HBC #34606, pseudo-source case 623 around 934655). The enabled descriptors have already been normalized. The call occurs before the per-source CSV stream setup loop (case 731), and the helper does not await its `fs.writeFile` Promise.
-- `rewriteMetadata()` is called from the `checkpointRecording` inner generator (HBC #34603, pseudo-source case 94 around 933649), on the checkpoint completion leg after the per-source close/reopen Promise.all workflow.
+- `rewriteMetadata()` is called from the `checkpointRecording` inner generator (HBC #34603, pseudo-source case 94 around 933649) **only on the ordinary CSV-rotation branch**, after `makeCurFileDir(new Date())` and successful completion of the per-source close/reopen Promise.all workflow. The active-audio URI + enabled-Microphone branch calls `stopAudio({keepSessionActive:true})` followed by `setupAudio(microphoneDescriptor)` and bypasses both CSV rotation and metadata rewrite. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
 - The direct `stopRecording` inner generator (HBC #34604) does not load the private rewrite helper from environment slot 39 and has no direct metadata rewrite call.
 - The helpers are private closures in the recording-manager factory (HBC #1994, environment slots 38 and 39); they are not methods on the returned recorder API.
 
