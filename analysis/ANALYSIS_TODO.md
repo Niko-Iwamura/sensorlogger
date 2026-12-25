@@ -39,9 +39,10 @@ This file is the current work board, not a chronological research log. It separa
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | Network, Wi-Fi, Bluetooth, Activity, Brightness, Camera and Microphone | **STATIC CLOSED / RUNTIME OPEN** | The 1.72 local handset adapter surfaces are documented across native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports. Permission, cadence, payload and failure fixtures remain runtime work. |
 | StepWindow / Sensor Zoo | **STATIC CLOSED / RUNTIME OPEN** | Both concrete constructors directly calculate capacity (100 Hz scale; minima 50/10); raw HBC confirms ring overwrite and startup gates. Deterministic step-count/cadence fixtures remain. |
-| Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; the five-tab/20-route navigation and major local screen/control surfaces, including nested sampling and sensor settings, are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Screenshot geometry, dynamic UI states and geocoder/locale fixtures remain. |
+| Rule Engine | **STATIC CLOSED / RUNTIME OPEN** | Local Rule Engine state/defaults, 7 condition types, 8 action types, 18 sensor namespaces, scheduler/cache, ordering, logs, sampling updates, trigger modes, limits and UI are documented in [the 1.72 Rule Engine report](RULE_ENGINE_RUNTIME_AND_UI_1.72.md). Runtime transition, freshness, action-race and output fixtures remain. MQTT-specific condition/template behavior is excluded from local parity. |
+| Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; the five-tab/53-route navigation and major local screen/control surfaces, including nested sampling and sensor settings, are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Screenshot geometry, dynamic UI states and geocoder/locale fixtures remain. |
 | Export formats | **STATIC CONTRACTS DOCUMENTED** | Output fixtures, ZIP temp-path/collision behavior, SQLite/Combined CSV/Parquet edge cases. |
-| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Static route map and major nested local settings controls are documented: five tabs, 20 root stack routes, 13 All Settings groups, five sampling groups with interval bounds/presets, Logger/Recordings/Details/Sensor surfaces, and the ExportScreen shell/dispatch. Exhaustive clean-install defaults, per-format export option controls, every dialog/validation state, screenshot geometry and physical-device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
+| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Static route map and major nested local settings controls are documented: five tabs, 53 root stack routes, 13 All Settings groups, five sampling groups with interval bounds/presets, Logger/Recordings/Details/Sensor surfaces, the Rule Engine routes, and the ExportScreen shell/dispatch. Exhaustive clean-install defaults, per-format export option controls, every dialog/validation state, screenshot geometry and physical-device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
 | Rebuild handoff specification | **NOT COMPLETE** | Consolidate contracts, ownership boundaries, models and acceptance criteria. |
 
 **Reality check:** the deepest original-app reverse engineering so far is in native acquisition and recording/persistence. Metadata writer internals are not an outstanding static-analysis task. The main start-path acquisition boundary, a few static edge questions, runtime validation and UI inventory are the meaningful gaps.
@@ -144,6 +145,7 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 
 - Android Headphone capability is statically resolved: adapter HBC #13045 always returns false; permission/status wrappers yield denied and recording gate #36040 returns false; native `mz7.w` sensor map has no Headphone entry. Do not treat it as a grantable Android permission or alias it to phone motion sensors. The other handset-side local adapters are covered by the native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports; no additional static handset adapter gap is currently identified. Runtime permissions and device payloads remain open.
 - Custom Bluetooth decoders are a genuine local extension system, not Skills/MCP: the 1.72 local file/state lifecycle, add/refresh/delete actions, parser/validator, security-pattern gate, dynamic registry and recording/preview hookup are traced in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). Runtime JS and BLE peripheral fixtures remain open. The regex gate is not a security sandbox; the rebuild must make an explicit execution/isolation decision.
+- The local Rule Engine is now statically closed: the seven condition families, eight action families, settings defaults, 60-second scheduler, 30-second data cache, On Change/Every Time semantics, rules.csv logging and screen routes are documented in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md). The engine only runs within the recording event path; runtime semantics and action ordering fixtures remain.
 - Local processor/plugin boundary is resolved for the visible APK UI: Sensor Zoo is the bundled local category/filter system with persisted configuration; the Skills screen's `/plugin marketplace add` / `/plugin install` commands target the external `awesome-sensor-logger` agent package and `https://mcp.sensorlogger.app/mcp`, not a local sensor filter loader. No further work on that remote path is needed for local parity; keep it deferred/out of scope.
 - The `segmentTitle` consumer is resolved: the segment record receives `NNN - <location name>` when Smart Name/cache has supplied a value, otherwise `NNN - <date string>`. This does not mutate the main persisted recording title; the known title reducer callers pass explicit user-entered text. Keep this distinction in the rebuild contract.
 - Smart Name/cache miss-hit and candidate filtering are statically traced. Raw HBC now proves that reverse geocoding is asynchronous, attaches only a success `.then` callback, has no caller-level catch/retry/connectivity check, and does not block sensor event processing. If the native geocoder rejects, the segment-name closure stays unset; if it resolves empty/rejected candidates, the date-suffix fallback remains. Actual no-network native result and rejection diagnostics, plus geocoder-vs-checkpoint timing, remain runtime questions.
@@ -151,6 +153,12 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 - Keep the existing decompiler/environment-slot uncertainty explicit.
 
 **Evidence:** [Android Headphone source capability](ANDROID_HEADPHONE_SOURCE_CAPABILITY_1.72.md), [Smart Name and cached location naming](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md), [native capture adapters and media](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [media file persistence](MEDIA_FILE_PERSISTENCE_1.72.md), and [local Sensor Zoo vs remote Skills/MCP boundary](LOCAL_SENSOR_ZOO_VS_REMOTE_SKILLS_BOUNDARY_1.72.md).
+
+### ST-06 — Recover the local Rule Engine contract
+
+**Status: STATIC CLOSED / RUNTIME OPEN.**
+
+The 1.72 local rule engine is now documented end-to-end from settings and UI through HBC evaluation, condition/action dispatch, source cache, scheduler, state transition and rules log output. Its route family includes Rules Editor, Gallery, Help, Settings, Rule Trigger, Notification Editor and Console. MQTT conditions and remote template/HTTP integrations remain excluded. Do not reopen static code archaeology without a concrete contradiction; use the focused runtime matrix in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md).
 
 ## 4. P0 — original-app recording and persistence validation
 
@@ -242,6 +250,20 @@ The original-to-rebuild audit already defines the implementation risk order. Thi
 - [ ] Step-count fixtures at multiple actual sensor rates and at window/cooldown/minimum-amplitude/prominence boundaries.
 - [ ] Deterministic vectors for each custom algorithm: NaN, missing optional magnetometer/gravity, zero vectors, invalid dt and reset paths.
 - [ ] Route MAX_POINTS boundary fixtures around 5,000 points.
+
+### RT-09 — Local Rule Engine
+
+- [ ] Test On Change and Every Time transition behavior, including false→true→true→false→true sequences.
+- [ ] Test multi-source conditions with cached events under and over the 30-second freshness limit.
+- [ ] Verify periodic 60-second evaluation when no new sensor events arrive.
+- [ ] Verify every action in sequence: sampling, tag, annotation, notification, tone, pause, resume and end.
+- [ ] Test notification/sound rate limits in Default and Unrestricted modes.
+- [ ] Check rules.csv persistence versus live Console logging when Rules Logging is disabled.
+- [ ] Test action collisions with manual stop, checkpoint, microphone operation and screen/lifecycle transitions.
+- [ ] Test timezones/DST, geofence accuracy/provider loss and Bluetooth decoded-field input.
+- [ ] Validate study guards, plan limits and process death; keep MQTT-specific triggers excluded from local scope.
+
+**Primary report:** [Rule Engine runtime and UI contract](RULE_ENGINE_RUNTIME_AND_UI_1.72.md).
 
 ## 6. P1 — export output validation
 
