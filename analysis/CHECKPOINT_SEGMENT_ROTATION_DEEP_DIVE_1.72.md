@@ -220,14 +220,14 @@ The no-argument post-catalogue helper in `splitRecording` is now statically reso
 | What does Time of Day mean? | Next local wall-clock multiple of the configured hour interval. |
 | Does failed checkpoint prevent segment catalogue update? | No; split catches and reports the error, then continues bookkeeping. |
 | How are segment titles formed? | Three-digit index plus Smart Name/cache place if available, otherwise `toDateString()` of recording date. |
-| Is checkpoint reopen append-safe? | **Confirmed static defect:** the checkpoint reopens the same CSV path with append=false, so prior rows are truncated. Original-APK runtime fixture still recommended to confirm the observable file result. |
+| Does checkpoint always reopen the same CSV path? | **No.** The ordinary CSV rotation branch first advances curFileDir with makeCurFileDir(new Date()); the active-audio + Microphone branch does not run the CSV Promise.all. The former unconditional CSV-truncation conclusion is withdrawn. Verify both branches with original-APK directory/hash fixtures. |
 
 ### Native rebuild requirements
 
 1. Keep acquisition running across checkpoint; only writer ownership changes.
 2. Serialize callback admission and writer rotation. The original missing-writer gap drops events; decide whether to correct this rather than reproduce it.
 3. Do not use Promise.all as an implicit transaction. Track per-source close/open outcomes and keep a recoverable segment state.
-4. Resolve the append/truncate contradiction before implementing checkpoint file semantics.
+4. Preserve the branch-specific checkpoint behavior: advance curFileDir before ordinary CSV rotation; model the active-microphone stop/reinitialize path separately. Do not copy the previously suspected same-path CSV truncation without fixture evidence.
 5. Model Relative and Time-of-Day scheduling separately; Time-of-Day must use local calendar boundaries and account for DST/timezone changes.
 6. Keep microphone/audio finalization separate from CSV writers.
 7. Preserve segment counter, path list, title, study metadata, tags and camera stream information.
