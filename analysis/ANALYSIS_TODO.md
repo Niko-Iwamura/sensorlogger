@@ -327,7 +327,7 @@ Do this after the high-risk source questions and required validation are explici
 3. **UI/evidence:** finish exhaustive defaults/dialog-state review and screenshot capture when an original 1.72 device is available; keep artifact paths and report anchors reproducible.
 4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
 5. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
-7. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
+6. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
 8. **Export fixtures:** validate exact output for each supported format.
 9. **Records/UI matrix:** complete screen-by-screen functional and visual inventory.
 10. **P3:** consolidate implementation-ready contracts and acceptance tests.
