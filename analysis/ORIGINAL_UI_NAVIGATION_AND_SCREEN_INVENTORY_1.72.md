@@ -173,7 +173,78 @@ Some sections configure excluded remote services; their presence in the original
 - **Storage Location** (`StorageLocationScreen`, **1520217**) is for study data region selection, not the normal recordings directory. Its copy says the region cannot be changed after study creation; selecting a specific region requires Pro or Ultimate (HBC **1520328–1520402**). Keep this separate from local recording storage settings.
 - **Studies** and **Stories** are top-level tabs, with study creation/joining, storage region, questionnaire and story-template flows. Their wider remote/team/participant functionality is not required for local sensor capture parity.
 
-## 8. Remaining UI-analysis work
+## 8. Nested local settings controls — static control inventory
+
+The generic Settings route is backed by RenderSectionInternal (HBC pseudo-source line **1181634**). It dispatches the section IDs listed above into concrete rows, pickers, switches, prompts, and navigation links. This section records the local controls whose handlers and persisted setters are visible in the 1.72 bundle. It intentionally does not restate the remote HTTP/MQTT/Stream/Meshtastic controls.
+
+### Sampling Frequencies
+
+**Component:** SamplingFrequencyView, HBC **1176428**; SamplingSelector, HBC **1176674**. This is the actual sampling editor, not just the Settings section tile.
+
+| UI source group | Minimum interval | Maximum interval | Quick intervals | Setter target |
+|---|---:|---:|---|---|
+| Accelerometer, Gravity, Gyroscope, Compass, Orientation & Magnetometer | 2 ms | 1,800,000 ms | 10, 50 ms | Accelerometer, Gravity, Gyroscope, Orientation, Magnetometer together |
+| Barometer | 50 ms | 1,800,000 ms | 1,000, 10,000 ms | Barometer |
+| Location | 50 ms | 1,800,000 ms | 1,000, 10,000 ms | Location |
+| Camera | 500 ms | 1,800,000 ms | 1,000, 10,000 ms | Camera |
+| Bluetooth | 100 ms | 10,000 ms | 200, 1,000 ms | Bluetooth |
+
+Control behavior:
+
+- The segmented selector contains **Max**, the source's quick intervals, and **Custom**. The Max selection is represented by interval 0.
+- Display formatting uses frequency (Hz) below 1 second, seconds below 1 minute, and minutes at/above 1 minute. Zero is presented as the Max label.
+- Custom mode offers **Frequency** or **Period** input. The prompt uses a decimal keypad. Frequency is converted to interval as 1000 / Hz; period is stored directly in milliseconds.
+- Frequency input is checked against the reciprocal interval bounds; period input is checked against the configured min/max interval. Invalid values raise a localized alert rather than silently clamping.
+- The grouped inertial selector calls checkFusionRequirements before committing a grouped rate change. The Location setter is one source, while the native bridge subsequently expands that interval to its fused/GPS/network provider descriptors as documented in [the Location sampling report](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
+- Camera and Bluetooth have their own warning callouts. In-study editing routes to the app's study guard rather than applying a normal local setting change.
+
+**Anchors:** SamplingFrequencyView **1176428–1176673**; SamplingSelector **1176674–1177250**; custom frequency and period validation **1176800–1177163**; input-type chooser **1177164–1177214**.
+
+### Sensor-specific local configuration
+
+| Section | Visible controls and choices | Persisted effect / notes |
+|---|---|---|
+| Bluetooth Configuration | Scanning duration; RSSI threshold: No Limit, greater than −70 dBm, greater than −60 dBm; GATT Device Info: Off, Scan, Always; Decode Values toggle; supported-device link; Custom Decoders navigation. | Uses Bluetooth scanning-duration, RSSI-threshold, GATT-mode and decoding setters. RSSI threshold is subscription-gated in this component. Custom decoder editing is a separate Settings subsection. |
+| GPS / Location Configuration | Coordinate cloaking: Precise, To 0.001°, To 0.1°, Drop; Prewarm Location toggle. | Cloaking changes the stored coordinate-cloaking mode and invokes the Sensor Zoo fusion-requirements check. Prewarm is shown only when the prewarm feature flag is unlocked. |
+| Microphone Configuration | Microphone quality: Lossless, Lossy, Loudness Only. | UI values map to lossless, lossy, and disable; the setter receives the exact Microphone source. The option is subscription-gated. This is separate from the Microphone dBFS sample-rate control and the physical media-recorder file. |
+| Camera Configuration | Camera: Front/Rear; Flash: On/Off/Auto; Image Quality: Lowest/Low/Medium/High; Mode: Images/Snapshot/Video; Max Video FPS: 15/30/60; Lens Order; Capture Depth: Image or Image+Depth. | Camera settings are independently persisted. Lens preference is reorderable. Several image/video options are marked Pro in the row props. Camera device/format availability is still hardware-dependent; see [media persistence](MEDIA_FILE_PERSISTENCE_1.72.md). |
+| Additional Data | Uncalibrated values: Calibrated Only, Both, Uncalibrated Only; Additional Location Data toggle; Additional Orientation Data toggle. | The selection changes source descriptor/payload options; changing Location or Orientation extras runs the Sensor Zoo fusion-requirements check. UI also provides source-specific help links. |
+| Watch Sampling | High-rate motion toggle and help link. | This is a Watch capability setting, not a handset Android sensor-rate row. |
+
+**Anchors:** Bluetooth **1183956–4189**; GPS/Location **1184190–4314**; Microphone **1184315–4415**; Camera **1184416–4999**; Watch **1185000–5050**; Additional Data **1185051–5313**.
+
+### Recording, workflow and persistence-facing settings
+
+| Section | Controls | Behavior recovered |
+|---|---|---|
+| Recording Mechanism | Confirm Before Ending; Live Activity; Smart Name; Keep Awake (Off, On, On & Dim, On & Black); Proximity Lock. | Separate setters are used. Proximity Lock is its own toggle; it is not the same state as Keep Awake. Smart Name controls naming behavior described in [the Smart Name report](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md). |
+| Device Settings | Inline Preview; Inline Preview History (50, 100, 200); Start Recording on Boot. | History choices are stored through a dedicated setter. Start-on-boot uses a permission/subscription-aware asynchronous path and creates/removes the boot-start marker; the component distinguishes free, Pro and Ultimate subscription tiers. |
+| Recording Workflow | Classic or Integrated; Cache Names toggle. | Workflow changes are blocked while in a study. Cache Names is independently persisted; it is not the Smart Name toggle itself. |
+| Checkpoint | Enable checkpoint; interval in hours; mode Relative or Time of Day. | Interval/mode controls are marked Pro in the row props. The UI also renders a cloud-backup callout, but that is not part of local recording parity. |
+| Audio Indicator | Start/Stop Tone toggle; Interval Tone toggle; interval selection in minutes/seconds/custom; numeric interval prompt; preview-start, preview-stop and preview buttons. | Custom interval validation shows an error rather than accepting invalid values. These are audible cues, not Microphone sensor data or MediaRecorder capture. |
+| Timestamps | Human-readable timestamp option and UTC/Local timestamp-format selector. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. |
+| Sampling Reference | Contribute Anonymously toggle and View Sampling Reference link. | Contribution preference is stored locally; the reference action is informational. |
+| Standardisation | Standardisation title/subtitle control. | The toggle is tied to the persisted standardisation state and influences source processing; event transformation details are separately documented. |
+
+**Anchors:** Device Settings **1186483–6757**; Recording Mechanism **1186758–7344**; Workflow **1186243–6373**; Checkpoint **1185791–6016**; Audio Indicator **1185314–5790**; Timestamps **1186099–6220**; NTP clock route **1186221–6242**; Sampling Reference **1186017–6098**; Standardisation **1183250–3317**.
+
+### Reordering, annotations and export/restore settings
+
+- **Sensor Sections:** OrderSensors creates a drag list from the saved sensor-section order, uses a long-press gesture to start dragging, and persists the resulting key order through setSensorSectionOrder (HBC **1175833–6008**).
+- **Camera Lens Order:** OrderCameraLenses uses the same long-press drag pattern and persists the new lens sequence through the camera-lens-order setter (HBC **1176009–6206**).
+- **Annotation Presets:** OrderAnnotations supports drag reordering and delete-with-confirmation outside study mode (HBC **1176207–6427**). Add-preset UI validates empty and duplicate names, enforces a maximum length and preset count, and shows an upgrade path when the limit is reached (HBC **1182188–2478**). The visible prompt and validation are part of the local annotations feature.
+- **Export, Share & Restore:** the settings section includes explanatory export text, copy-deep-link and restore-from-clipboard actions, with explicit failure alerts and a cannot-export-in-study branch (HBC **1183318–3641**). The remote/share wording is not itself a requirement to implement remote services; preserve only the local settings/restore behaviors included in scope.
+- **Sensor Zoo:** category-specific filter/enabler/configuration behavior remains in [the Sensor Zoo catalogue report](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md); it is not duplicated here.
+
+### Cross-cutting gates
+
+- isInStudy is passed to the generic setting rows and individual editors. Several setters route to a study-specific alert or are disabled rather than mutating global settings.
+- Some rows carry explicit pro: true props, and the subscription helper can present a subscription prompt; treat those as UI gates, not as evidence that the underlying local data format is different.
+- A section name in SettingsSections is only a navigation taxonomy. The real control semantics are in the individual section renderer and setter functions listed above.
+
+**Static conclusion:** the major local controls in the Sampling Frequencies, Bluetooth, Location, Microphone, Camera, Additional Data, Recording Mechanism, Device Settings, Workflow, Checkpoint, Audio Indicator, Timestamps, Sampling Reference, Standardisation, Sensor Sections, Annotation Presets, and Export/Restore groups are now inventoried with handlers and source anchors. **Not concluded:** every localized string/validation state, every control default on a clean install, iPad geometry, actual rendered screenshots, or interaction success on a physical device.
+
+## 9. Remaining UI-analysis work
 
 Static component/navigation reconnaissance is now sufficient to identify the major local screen families and their entry points. The following work is still open:
 
