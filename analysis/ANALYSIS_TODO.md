@@ -69,8 +69,10 @@ Known facts:
 1. Mapped LoggerScreen's manager dependency and closure environment.
 2. Enumerated manager/native-adapter call sites across the relevant HBC modules; separated MQTT and Camera calls from sensor acquisition.
 3. Identified all concrete manager `subscribe()` callers in the inspected bundle: Sensor Settings, Compass Preview and Orientation Preview.
-4. Inspected native adapter/service Smali for initialize, foreground start, background start, pause/resume and destroy behavior; ruled out automatic start during module initialization.
-5. Updated [the coordinator trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), sections 2.1–2.4, with the call-site census and native lifecycle evidence.
+4. Traced the `internalStartRecording` callee itself: wrapper #16121 → async generator #27381 → HBC body #34606. The body performs recording setup/writer work and does not invoke manager `subscribe()` or native `startRecording` / `startRecordingBackground`.
+5. Mapped the six arguments passed by #35908 at HBC relative offset `0x17c5`; the result from `gotData` (#21595) is passed as one argument to the writer/setup method. It does not convert the method call into an acquisition start.
+6. Inspected native adapter/service Smali for initialize, foreground start, background start, pause/resume and destroy behavior; ruled out automatic start during module initialization.
+7. Updated [the coordinator trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), sections 2.1–2.5, with the importer census, argument handoff, writer-only callee and native lifecycle evidence.
 
 **Remaining work**
 1. The initial native sensor-start invocation for normal LoggerScreen recording is not present in the recovered direct #35908 route or the static call-site census. Do not spend another pass repeating generic name searches.
