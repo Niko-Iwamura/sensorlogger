@@ -6,7 +6,7 @@
 **Evidence:** raw Hermes bytecode (HBC) cross-checked against decompiler-generated pseudo-source  
 **Runtime validation:** not performed
 
-This report closes the previously open question about who invokes writeMetadata() and rewriteMetadata(). They are not unused helpers: the initial writer is called from internalStartRecording; the rewrite helper is called from the checkpoint path. The direct stopRecording generator has no corresponding rewrite call.
+This report closes the previously open question about who invokes writeMetadata() and rewriteMetadata(). The initial writer is called from internalStartRecording. The rewrite helper is called only on the ordinary CSV-rotation completion path within checkpointRecording; the active-audio + enabled-Microphone checkpoint branch bypasses it. The direct stopRecording generator has no corresponding rewrite call.
 
 Pseudo-source is a navigation aid, not original JavaScript. The call-site conclusions below are cross-checked against raw HBC instruction locations and closure-slot wiring.
 
@@ -157,20 +157,20 @@ Raw HBC Function #34603 confirms:
 - bytecode 0x66: load environment slot 39;
 - bytecode 0x6a: call the loaded closure without metadata arguments.
 
-The checkpoint generator's per-sensor work is visible in pseudo-source case 285:
+The checkpoint generator has conditional state-machine branches; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) for the full dispatch trace.
 
-1. Read the enabled sensor descriptors.
-2. Map each descriptor to an asynchronous close/reopen task.
-3. For an existing source writer, clear the map entry and await its close.
-4. Construct/open the replacement stream and reinstall the source writer entry.
-5. Join these per-source tasks using Promise.all.
+The ordinary CSV-rotation branch is pseudo-source case 285:
 
-The generator yields that aggregate Promise and resumes its completion path before reaching the metadata-rewrite leg. The helper is therefore a checkpoint-side metadata refresh, not a stop-time finalizer.
+1. It is reached after the generator calls makeCurFileDir(new Date()), advancing the current output directory.
+2. Read the enabled sensor descriptors.
+3. Map each descriptor to an asynchronous close/reopen task.
+4. For an existing source writer, await its close, then clear the map entry.
+5. Construct/open the replacement stream beneath the newly selected curFileDir and reinstall the source writer entry.
+6. Join these per-source tasks using Promise.all.
 
-If the per-source Promise.all rejects, the normal post-aggregate completion path is not reached, so this call site does not provide an unconditional rewrite after a partially failed checkpoint. The sibling close/reopen tasks already started by Promise.all are not rolled back; see [CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md).
+After that aggregate resolves, the generator reaches the metadata-rewrite leg. If the per-source Promise.all rejects, the normal post-aggregate completion path is not reached; the sibling tasks already started by Promise.all are not rolled back.
 
-The same checkpoint generator has a separate microphone path. This report does not equate microphone failure with a failed CSV writer task; it records only that metadata rewrite is on the checkpoint completion leg, downstream of the asynchronous rotation workflow.
-
+The other major branch is active audio URI + enabled Microphone: the generator calls stopAudio({keepSessionActive:true}), then setupAudio(microphoneDescriptor), and completes through audio reinitialization. It does not enter case 285 and does not invoke rewriteMetadata on that branch. The report therefore describes rewriteMetadata as a checkpoint-side refresh only for the CSV-rotation branch, not every checkpoint.
 ## 6. Normal stop path — no direct Metadata.csv rewrite
 
 The direct stop generator is:
@@ -208,34 +208,41 @@ This conclusion is limited to the direct stop generator. It does not assert that
 
     checkpointRecording (#34603)
       |
-      +-- close/reopen enabled source writers
-      +-- await Promise.all(source tasks)
-      +-- checkpoint completion leg
-      |     |
-      |     +-- rewriteMetadata() [not awaited]
-      |           |
-      |           +-- reuse cached deviceId/descriptors/standardisation
-      |           +-- retain original start Date
-      |           +-- re-resolve current timezone
-      |           +-- fs.writeFile(path, replacement text)
+      +-- inspect current Audio.Recording URI
       |
-      +-- checkpoint telemetry/completion
+      +-- active URI + Microphone enabled:
+      |     |
+      |     +-- stopAudio({keepSessionActive:true})
+      |     +-- setupAudio(Microphone)
+      |     +-- no CSV writer Promise.all
+      |     +-- no rewriteMetadata()
+      |
+      +-- no active URI / no Microphone:
+            |
+            +-- makeCurFileDir(new Date())
+            +-- close/reopen enabled source writers
+            +-- await Promise.all(source tasks)
+            +-- rewriteMetadata() [not awaited]
+                  |
+                  +-- reuse cached deviceId/descriptors/standardisation
+                  +-- retain original start Date
+                  +-- re-resolve current timezone
+                  +-- fs.writeFile(path, replacement text)
 
     stopRecording (#34604)
       |
       +-- close active source writers
-      +-- microphone/audio stop handling
+      +-- stopAudio() when the current recorder has a URI
       +-- no direct rewriteMetadata() call
 
-The diagram represents the statically recovered source path. It is not a runtime timing trace.
-
+The diagram represents statically recovered branches, not a runtime timing trace.
 ## 8. Consequences and rebuild implications
 
-1. **Metadata is a snapshot, not a journal.** Initial start creates/replaces it; checkpoint completion regenerates/replaces it. There is no append-only event history.
+1. **Metadata is a snapshot, not a journal.** Initial start creates/replaces it; the ordinary CSV-rotation checkpoint branch regenerates/replaces it. The active-audio + Microphone branch bypasses the rewrite. There is no append-only event history.
 2. **The initial metadata write is not a startup barrier.** It is started before the CSV writer setup loop but is not awaited.
-3. **Checkpoint refresh is conditional on reaching its completion leg.** A failed per-source rotation aggregate prevents the normal rewrite call from being reached.
+3. **Checkpoint refresh is branch-conditional.** A failed CSV-rotation aggregate prevents the rewrite; the active-audio + Microphone branch does not call rewriteMetadata at all.
 4. **Normal stop does not directly rewrite metadata.** Do not collapse the original's distinct initial/checkpoint lifecycle into “write once at stop”.
-5. **Timezone is mutable across snapshots.** The start epoch and folder remain associated with the original start, while the timezone label is queried again during a checkpoint rewrite.
+5. **Timezone is mutable across snapshots.** The start epoch and folder remain associated with the original start, while the timezone label is queried again when the ordinary CSV-rotation checkpoint branch rewrites metadata.
 6. **Metadata reports requested/configured rates.** sampleRateMs comes from descriptor sampleFrequencyMs values. It is not a measured record of actual callbacks or rows. In particular, the supplied 10,000 ms Location descriptor was manually configured; it must not be mistaken for the app's maximum-rate default or a promise of 10-second provider delivery.
 7. **A rejected write Promise is not observed by these helper callers.** The helpers return undefined, and the lifecycle code has no await/catch boundary around the metadata write. The exact JS bridge rejection/logging manifestation still requires a runtime failure fixture.
 8. **Recovery is independent.** The orphan scanner can reconstruct a catalogue entry when an immediate CSV child exists even if Metadata.csv is missing. Metadata is not the recovery gate and is not an integrity proof.
@@ -270,4 +277,4 @@ No runtime fixture was run in this analysis step. Existing export observations c
 | Native writeFile semantics | [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), section 4 and its r37/Smali anchors |
 | Recovery predicate | [INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md), sections 2 and 6 |
 
-**Static-analysis result:** initial writer call = recording start; rewrite call = checkpoint completion; direct stop = no metadata rewrite. **Runtime result:** untested. No Kotlin implementation changes and no MCP work.
+**Static-analysis result:** initial writer call = recording start; rewrite call = ordinary CSV-rotation checkpoint completion only; active-audio + Microphone branch bypasses the rewrite; direct stop = no metadata rewrite. **Runtime result:** untested. No Kotlin implementation changes and no MCP work.
