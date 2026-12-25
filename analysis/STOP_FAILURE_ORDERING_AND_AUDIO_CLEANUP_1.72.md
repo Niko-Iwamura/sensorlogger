@@ -154,7 +154,21 @@ The raw HBC exception table includes ranges covering the writer Promise.all path
 
 The catch behavior is therefore not a “log and continue” path in this generator.
 
-## 6. Rebuild implications
+## 6. What the outer end callback skips after this rejection
+
+The stopRecording rejection propagates to the user-confirmed end callback Function #39638, whose common catch rethrows. The success-only end cleanup is now traced in [END_CALLBACK_POST_STOP_CLEANUP_1.72.md](END_CALLBACK_POST_STOP_CLEANUP_1.72.md).
+
+In particular, after a CSV close rejection:
+- the earlier catalogue add remains dispatched; no rollback is present in the end callback;
+- the interval-tone timer is not cleared;
+- keep-awake/proximity/brightness restoration is not run;
+- the false-state callback and internal isRecording=false assignment are skipped;
+- the slot-132 cleanup array is not iterated or reset, so Camera Video stop, Camera sample timer cancellation, Battery/Brightness/Network/WiFi and Activity disposers, Bluetooth teardown, checkpoint timers and Meshtastic stop are skipped;
+- pending split Promise slot 140 does not receive the later no-op catch.
+
+This is why the writer-close error is not merely a failed CSV file operation: it bypasses a larger group of resource teardown and UI-state reset operations.
+
+## 7. Rebuild implications
 
 1. Stop must quiesce sensor producers and stop/unload microphone independently of CSV close success. Cleanup should be in a finally-style phase or a structured supervisor that always attempts all source finalizers.
 2. Keep the primary failure and cleanup failures separately. A CSV close failure should not prevent audio stop/unload/move from being attempted.
@@ -166,7 +180,7 @@ The catch behavior is therefore not a “log and continue” path in this genera
 
 These are safety improvements for the native rebuild, not claims about the original implementation.
 
-## 7. Required original-APK fixtures
+## 8. Required original-APK fixtures
 
 - Inject or provoke a CSV OutputStream.close failure while Microphone recording is active; confirm stopAudio is not called by this stop generator.
 - Record whether the MediaRecorder remains active, whether its cache temp file grows, and whether a later lifecycle callback stops/releases it.
@@ -177,7 +191,7 @@ These are safety improvements for the native rebuild, not claims about the origi
 
 A device test may be difficult without a controlled fault-injection setup. Static evidence nevertheless establishes the ordering and skipped cleanup path.
 
-## 8. Source anchors
+## 9. Source anchors
 
 | Evidence | Anchor |
 |---|---|
