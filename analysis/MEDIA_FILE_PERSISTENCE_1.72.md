@@ -186,11 +186,16 @@ Define:
 ```text
 R = HTTP.sendPhotos
     OR MQTT.sendPhotos
-    OR (streamContext != null AND Stream.sendPhotos)
+    OR (streamSubscriptionHandle != null AND Stream.sendPhotos)
 
 U = (HTTP.enabled AND HTTP.skip AND HTTP.sendPhotos)
-    OR (mqttGuard129 AND MQTT.skip AND MQTT.sendPhotos)
+    OR (mqttPushTopicActive AND MQTT.skip AND MQTT.sendPhotos)
 ```
+
+The two guard values are not arbitrary feature booleans:
+
+- The Stream guard is the non-null value returned by the Stream-provider status subscription registered by `runRecordingStart`. The start coordinator stores that returned handle in the closure slot later read as slot 134; the same presence test is included in the start diagnostic's `stream` flag. If the subscription handle is absent, the Stream `sendPhotos` property is not read.
+- The MQTT guard is closure slot 129. MQTT push setup resets it to false, then sets it true only when the MQTT provider is enabled and its effective publish topic (after device/session/user token substitution) is non-null. The MQTT setup path also adds the `Skip Writes` extra tag when `skip` is set. This guard indicates an active configured MQTT push path; it is not the top-level MQTT enabled field alone.
 
 HBC Function #38127 at `0x00900784` implements these in this order:
 
