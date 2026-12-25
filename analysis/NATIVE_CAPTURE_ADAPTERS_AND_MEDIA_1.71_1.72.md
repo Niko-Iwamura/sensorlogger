@@ -227,9 +227,9 @@ Default JS recording options visible in HBC near 935284–935299 are MP4, AAC, 4
 
 The 1.72 method body behind the API-gated constructor call has now been checked in the extracted Smali artifact:
 
-- Caller: `ReactNativeBackgroundSensorsModule.prepareAudioRecorder(ReadableMap, Promise)`, Smali source region around lines **10484–10513** (the method begins at line 10339).
+- Caller: `ReactNativeBackgroundSensorsModule.prepareAudioRecorder(ReadableMap, Promise)`, Smali source region around lines **10642–10674** (the method begins at line 10339).
 - The caller reads `Build.VERSION.SDK_INT` and compares it with `0x1f` (31). For SDK 31 or newer it invokes `vp5.j(ReactApplicationContext)`; below 31 it calls the no-argument `MediaRecorder.<init>()`.
-- Helper: `vp5.smali`, method `j(ReactApplicationContext): MediaRecorder`. Its complete body is only:
+- Helper: `vp5.smali`, method `j(ReactApplicationContext): MediaRecorder` (lines **531–545** in the retained file). Its complete body is only:
   1. `new-instance MediaRecorder`;
   2. `invoke-direct {v0, p0}, MediaRecorder.<init>(Context)`;
   3. `return-object v0`.
