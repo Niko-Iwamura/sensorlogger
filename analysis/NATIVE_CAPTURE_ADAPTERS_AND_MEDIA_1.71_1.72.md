@@ -2,8 +2,8 @@
 
 **Analysis status:** substantial static source recovery; runtime validation remains open.  
 **Branch:** inspect-original-apks  
-**Evidence run:** [Actions run 49648442444](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/49648442444)  
-**Evidence artifact:** sensorlogger-1.72-export-analysis, artifact ID 16931404677.
+**Latest evidence run:** [Actions run 51321212670](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51321212670)  
+**Latest evidence artifact:** `sensorlogger-1.72-export-analysis`, artifact ID `17658805313` (includes both 1.71/1.72 selected adapter Smali, HBC output and indexes).
 
 This report covers non-SensorManager local capture adapters and how camera/audio media is associated with a recording. The native SensorManager and location path is covered separately in [NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
@@ -11,10 +11,12 @@ All conclusions are static APK/Smali/Hermes findings. They do not prove successf
 
 ## 1. Evidence inventory
 
-The P1 extraction retains selected implementation classes from both base APKs in:
+The selected implementation classes are retained inside the Actions artifact ZIP (not as checked-in repository directories) at:
 
     analysis/native-adapters-smali/1.71/
     analysis/native-adapters-smali/1.72/
+
+The earlier evidence run 49648442444/artifact 16931404677 is retained as historical provenance. The latest artifact linked above is the preferred source for reproducing the current report anchors.
 
 Important 1.72 evidence files:
 
