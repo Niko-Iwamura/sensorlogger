@@ -83,23 +83,28 @@ Known facts:
 
 ### ST-02 — Resolve split-recording captured-object identity
 
-**Status: STATIC OPEN — high priority**
+**Status: STATIC BOUNDARY DOCUMENTED / RUNTIME OPEN.** Another generic HBC environment-name pass is unlikely to settle JavaScript object aliasing. Keep this as a controlled multiple-checkpoint observation unless new direct assignment/call evidence appears.
 
 Known facts:
-- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`.
-- The successful catalogue-update branch in #35910 uses other captured lexical environments rather than wrapper argument slots 0/1.
-- The catalogue reducer deduplicates by strict `recording.path` equality and does not merge a later title/tag update when the path already exists.
-- The successful split bookkeeping branch reads a path from a captured object but does not assign a new path there. Alias identity between that object and the object passed to `addRecording` is not proven.
+- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; these are not proven to be the successful catalogue branch's owner/record object.
+- In #35910 (offset `0x008ac462`), the successful bookkeeping branch loads separate captured environment references at relative offsets `0x00be` and `0x00c2`.
+- The path appended to the segment-path accumulator is read from the object reached through the first captured frame at `0x0105`–`0x010e). The same captured object is passed to `segmentTitle` at `0x0113`–`0x0129`, which writes its `title`.
+- Study metadata and tags are updated through an object reached through the other captured frame; `addRecording` is loaded and invoked at `0x01f6`–`0x0208` with that frame's owner and recording values.
+- The successful branch contains no assignment to the captured recording object's `path`.
+- The reducer uses strict `candidate.path === incoming.path` identity and returns the original state unchanged on a match. It does not merge changed title/tags into an existing row.
 
-**Work to do**
-1. Resolve the relevant parent/child HBC environment slots and object creation/assignment sites.
-2. Determine whether the path/title object and catalogue record are the same object, copies, or related through a later mutation.
-3. Trace whether another helper changes the path between scheduled checkpoints.
-4. Keep the static conclusion conditional until identity is actually proven.
+**What cannot be concluded statically:** the fact that the successful branch reaches values through two different captured lexical environments does not establish whether those environment slots contain the same JavaScript object instance, references to copies, or related objects. The decompiler's `_env_r18` / `_env_r17` register names are not object-identity evidence. No confirmed repeated-path collision or missing catalogue row has been demonstrated.
 
-**Done when:** the report states whether repeated split calls use the same path or a new path, with raw HBC references. If the bundle cannot prove runtime aliasing, name the exact remaining runtime observation.
+**Remaining runtime fixture**
+1. Start one recording with a short Relative checkpoint interval.
+2. Capture the catalogue and filesystem immediately before and after checkpoint 1 and checkpoint 2.
+3. Record each segment directory/path, title, tags, catalogue row count and whether an existing row is updated or left unchanged.
+4. Repeat in Time-of-Day mode and, separately, with active microphone enabled.
+5. Compare the observed identities and path strings against the reducer's strict path rule.
 
-**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
+**Done when:** a runtime trace or reproducible original-app fixture proves whether successive successful checkpoint catalogue writes reuse the same path or use distinct paths. Until then retain this as a conditional risk, not a bug.
+
+**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
 
 ### ST-03 — Finish the Location settings initializer
 
