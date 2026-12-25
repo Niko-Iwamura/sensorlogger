@@ -81,7 +81,7 @@ ReactNativeBlobUtil.writeChunk (Smali 10798–10888) has two different callback 
 
 If the JS promise wrapper interprets the first callback argument as an error (the standard callback contract used by this wrapper), the missing-UUID case appears successful even though no bytes were written. Combined with closeStream removing the UUID before closing the OutputStream, a write that races after registry removal can become a successful-looking no-op. That is a static race/failure path; actual occurrence requires runtime concurrency tests.
 
-The JS flush generator also moves the per-source pending string to an empty string before awaiting the stream write (HBC createStreamWriter.flush, around 930848–930868). No restoration of the pre-write string is visible in that call path. Therefore a rejected or silently ignored write may lose the drained buffer unless a caller-level recovery path restores it. Do not claim a durable retry queue from this implementation.
+The JS flush generator moves the per-source pending string to an empty string before awaiting the native stream write (HBC Function #37533 at 0x008e8fe6; pseudo-source 930848–930868). No restoration of the pre-write string is visible. The lower-level stream.write Promise rejects when writeChunk returns an error, but the enclosing flush generator catches this asynchronous failure, calls captureException and completes its handled-error path (HBC catch target 0x02be; pseudo-source case 268 around 930767–930778). onNewData invokes flush() without awaiting it (HBC Function #27379 at 0x0077b390; pseudo-source 931297–931467). Thus the failure is reported through exception capture rather than propagated as a rejected onNewData call, but the drained batch is still not restored. See [STREAM_OPEN_READINESS_AND_FAILURE_1.72.md](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md).
 
 ### Native closeStream
 
@@ -466,7 +466,7 @@ The stream writer flush at HBC 930670 onward swaps the pending source buffer to 
 - known stream: converts the chunk to bytes and calls OutputStream.write(byte[]);
 - exception: calls back with the localized exception message.
 
-The JS wrapper rejects when it receives an error argument. No code in the flush path restores the drained buffer after a failed write. A disk-full or storage-I/O exception therefore follows the rejected-write path after the in-memory chunk has already been removed from the pending buffer. Exact native partial-write effects remain platform/filesystem dependent and require a fixture.
+The native writeChunk callback supplies an error argument for OutputStream.write exceptions, so the wrapper's inner stream.write Promise rejects. The enclosing flush generator #37533 catches that rejection at its HBC exception handler, calls captureException and completes without restoring the already-drained source buffer (catch target 0x02be; pseudo-source case 268, 930767–930778). onNewData starts flush() without awaiting it. Therefore a disk-full or storage-I/O exception is captured/reported internally, not returned as a rejected onNewData call, while the drained batch is nevertheless lost from the JS pending buffer. Exact native partial-write effects remain platform/filesystem dependent and require a fixture; see [STREAM_OPEN_READINESS_AND_FAILURE_1.72.md](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md).
 
 The empty callback for an unknown UUID is especially problematic: it can be interpreted as success even though no bytes were written, and the JS buffer has already been drained.
 
