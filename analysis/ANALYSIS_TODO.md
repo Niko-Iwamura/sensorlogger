@@ -37,11 +37,11 @@ This file is the current work board, not a chronological research log. It separa
 | Checkpoint and segment rotation | **PARTIAL** | Captured-object alias identity; ordinary vs active-microphone runtime fixtures; failure/crash cases. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
-| Network, Wi-Fi, Bluetooth, Activity, Brightness, Camera and Microphone | **MOSTLY STATIC** | Named adapter gaps and real-device output/permission/failure fixtures. |
+| Network, Wi-Fi, Bluetooth, Activity, Brightness, Camera and Microphone | **STATIC CLOSED / RUNTIME OPEN** | The 1.72 local handset adapter surfaces are documented across native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports. Permission, cadence, payload and failure fixtures remain runtime work. |
 | StepWindow / Sensor Zoo | **STATIC CLOSED / RUNTIME OPEN** | Both concrete constructors directly calculate capacity (100 Hz scale; minima 50/10); raw HBC confirms ring overwrite and startup gates. Deterministic step-count/cadence fixtures remain. |
-| Records, filters and naming | **MOSTLY STATIC** | Geocoder/device runtime behavior, export locale behavior and complete UI inventory; the segment-title consumer and main-title distinction are statically resolved. |
+| Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; major navigation and local-screen surfaces are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Nested setting controls, visual layout and geocoder/locale fixtures remain. |
 | Export formats | **STATIC CONTRACTS DOCUMENTED** | Output fixtures, ZIP temp-path/collision behavior, SQLite/Combined CSV/Parquet edge cases. |
-| Screen-by-screen UI parity | **NOT COMPLETE** | Build the interaction and visual matrix. |
+| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Five tabs, 20 root stack routes, 13 All Settings groups and the major Logger/Recordings/Details/Sensor screens are mapped. Nested-control defaults, screenshot geometry and device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
 | Rebuild handoff specification | **NOT COMPLETE** | Consolidate contracts, ownership boundaries, models and acceptance criteria. |
 
 **Reality check:** the deepest original-app reverse engineering so far is in native acquisition and recording/persistence. Metadata writer internals are not an outstanding static-analysis task. The main start-path acquisition boundary, a few static edge questions, runtime validation and UI inventory are the meaningful gaps.
@@ -140,9 +140,9 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 
 ### ST-05 — Close the small remaining local-feature static questions
 
-**Status: PARTIAL — several paths are narrowed; only named residuals remain.**
+**Status: STATIC CLOSED for the inspected local 1.72 adapter/feature surface; runtime behavior remains open.**
 
-- Android Headphone capability is now statically resolved: adapter HBC #13045 always returns false; permission/status wrappers yield denied and recording gate #36040 returns false; native `mz7.w` sensor map has no Headphone entry. Do not treat it as a grantable Android permission or alias it to phone motion sensors. Other device-state adapter gaps remain only where not already documented.
+- Android Headphone capability is statically resolved: adapter HBC #13045 always returns false; permission/status wrappers yield denied and recording gate #36040 returns false; native `mz7.w` sensor map has no Headphone entry. Do not treat it as a grantable Android permission or alias it to phone motion sensors. The other handset-side local adapters are covered by the native acquisition, capture/media, Bluetooth, Network/Wi-Fi and Activity/Brightness reports; no additional static handset adapter gap is currently identified. Runtime permissions and device payloads remain open.
 - Local processor/plugin boundary is resolved for the visible APK UI: Sensor Zoo is the bundled local category/filter system with persisted configuration; the Skills screen's `/plugin marketplace add` / `/plugin install` commands target the external `awesome-sensor-logger` agent package and `https://mcp.sensorlogger.app/mcp`, not a local sensor filter loader. No further work on that remote path is needed for local parity; keep it deferred/out of scope.
 - The `segmentTitle` consumer is resolved: the segment record receives `NNN - <location name>` when Smart Name/cache has supplied a value, otherwise `NNN - <date string>`. This does not mutate the main persisted recording title; the known title reducer callers pass explicit user-entered text. Keep this distinction in the rebuild contract.
 - Smart Name/cache miss-hit and candidate filtering are statically traced. Raw HBC now proves that reverse geocoding is asynchronous, attaches only a success `.then` callback, has no caller-level catch/retry/connectivity check, and does not block sensor event processing. If the native geocoder rejects, the segment-name closure stays unset; if it resolves empty/rejected candidates, the date-suffix fallback remains. Actual no-network native result and rejection diagnostics, plus geocoder-vs-checkpoint timing, remain runtime questions.
@@ -261,8 +261,8 @@ Static routes, schemas and option semantics have been researched. Remaining work
 
 ### Functional behavior still to finish
 
-- [ ] Complete the Recordings screen interaction inventory, including navigation, dialogs, unavailable/empty states and active-recording states.
-- [ ] Resolve remaining `segmentTitle` consumer and exact title/label destination; distinguish segment label from persisted main recording title.
+- [x] Map the major Recordings screen route/actions: Details, bulk Delete/Tags/Export, empty states, sort modes, filter and cache-clear action (see [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md)). Full dialog/state and screenshot verification remain open.
+- [x] Resolve the `segmentTitle` consumer and separate segment label from persisted main recording title; retain the Smart Name/date fallback distinction in the rebuild contract.
 - [ ] Test Smart Name/cache fallback behavior for cache hit/miss, no network, geocoder error and invalid location.
 - [ ] Test locale/timezone/DST-sensitive filename tokens.
 - [ ] Record each known original-app defect and make an explicit **preserve vs correct** decision.
@@ -272,7 +272,7 @@ Already documented within Records/filters/naming: sort choices/comparators (incl
 
 ### Screen-by-screen parity matrix
 
-**Status: NOT COMPLETE.** Existing Sensor Zoo/processing behavior is researched, but visual geometry and complete interaction coverage are not.
+**Status: STATIC PARTIAL — major route and component surfaces are inventoried; visual geometry and exhaustive nested interactions are not.** See [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md).
 
 For each screen/dialog, capture:
 - Entry point, navigation destination and back behavior.
@@ -322,9 +322,10 @@ Do this after the high-risk source questions and required validation are explici
 
 ## 10. Recommended execution order
 
-1. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary.
-2. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
-3. **ST-05:** close remaining local adapter/naming questions that affect the local rebuild.
+1. **UI static inventory:** continue the nested setting/control audit from [the 1.72 screen map](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md); do not repeat already-mapped routes.
+2. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary only with new indirect-call evidence or runtime instrumentation.
+3. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
+4. **Evidence maintenance:** correct the artifact-only Smali paths and stale report references; core local adapter static inventory is otherwise closed.
 4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
 6. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
 7. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
