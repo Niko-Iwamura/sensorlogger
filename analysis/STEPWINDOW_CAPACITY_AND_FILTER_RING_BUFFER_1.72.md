@@ -189,7 +189,7 @@ The decompiler output is navigation evidence, not original JavaScript. The const
 
 ## 7. Source locations
 
-- 1.72 raw disassembly extracted from `analysis/original-apk-1.72/original-app-1.72.hasm.gz` in the analysis workflow (local working copy: `/mnt/data/sensorlogger-1.72.hasm` during this pass):
+- 1.72 raw disassembly extracted from the checked-in compressed evidence artifact `analysis/original-apk-1.72/original-app-1.72.hasm.gz`:
   - Function #15263 at `0x005ff9fd`: AdaptiveStepCounter constructor.
   - Function #15265 at `0x005ffad4`: AdaptiveStepCounter update.
   - Function #15267 at `0x005ffd08`: WindowedPeakStepCounter constructor.
