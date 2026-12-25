@@ -27,6 +27,19 @@ The recording-manager factory is HBC Function #1994 at offset 0x004a431b. It cre
 
 Function #16127 accepts the background flag, descriptors and flush interval. It removes any existing subscription handle in manager closure slot 33, normalizes descriptor names to lowercase, then calls the native foreground startRecording or background startRecordingBackground adapter and stores the returned subscription handle. Its removal counterpart is #16128.
 
+### 2.1 Module identity and identified UI consumers
+
+The module/dependency map resolves which object is being discussed:
+
+- The recording-manager JavaScript module is module ID **1987**; its factory is HBC Function **#1994**.
+- LoggerScreen is defined by module ID **3013**. Its dependency slot 15 resolves to module **1987**, and the `runRecordingStart` closure captures that manager object through parent environment slot 15. This is the same receiver on which #35908 reads and invokes `internalStartRecording`.
+- Compass Preview and Orientation Preview also import module **1987** and call its `subscribe` / `unsubscribe` API for preview sensor feeds. These are concrete callers of #16127, but they are not evidence that the main recording route invokes it.
+- Sensor Settings uses a different module, ID **1315**, which is the `ReactNativeBackgroundSensors` native adapter wrapper. Its direct native start call must not be attributed to recording-manager Function #16127.
+- A separate `startRecordingBackground` call occurs in SandboxScreen's callback Function **#30561** (the reconstructed pseudo-source region around line 1,478,251). That is sandbox acquisition, not the LoggerScreen recording-start path.
+
+This explains why a global search for `subscribe` or `startRecordingBackground` produces false positives. At present, the public manager `subscribe` method has identified preview-screen callers; the normal LoggerScreen route is confirmed to use the manager for `internalStartRecording`, but no manager-`subscribe` invocation is present in the direct start generator #35908. The normal recorder's actual native-acquisition start boundary remains unresolved.
+
+
 This is distinct from #34606's initial writer setup. The latter creates Metadata.csv and installs per-source CSV writer objects. Its event callback, #27379, checks the writer map and immediately returns when a source writer is absent.
 
 ## 3. Direct LoggerScreen start call sequence
