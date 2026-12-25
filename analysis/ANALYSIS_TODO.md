@@ -32,7 +32,7 @@ This file is the current work board, not a chronological research log. It separa
 | Area | Static state | What remains |
 |---|---|---|
 | Android sensor acquisition | **STATIC CLOSED** | Device/rate/timestamp/lifecycle fixtures. |
-| Recording start and writer admission | **PARTIAL** | Normal LoggerScreen native-acquisition start boundary is unresolved; runtime admission and stop/failure fixtures. |
+| Recording start and writer admission | **STATIC PARTIAL / RUNTIME OPEN** | HBC importer/call-site census and native bridge lifecycle are checked; normal LoggerScreen's initial sensor-start handoff is not found in the recovered JS route. Runtime call tracing is required; event-admission and stop/failure fixtures remain. |
 | CSV writer, flush and close | **STATIC CLOSED** | Runtime disk/write/close failure and concurrency fixtures. |
 | Checkpoint and segment rotation | **PARTIAL** | Captured-object alias identity; ordinary vs active-microphone runtime fixtures; failure/crash cases. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
@@ -52,25 +52,34 @@ These are the next source-analysis tasks. Finish them before broadening the inve
 
 ### ST-01 — Resolve the normal LoggerScreen native-acquisition boundary
 
-**Status: STATIC OPEN — highest priority**
+**Status: STATIC PARTIAL — the 1.72 HBC caller census and native lifecycle checks are complete; the initial runtime/externally mediated handoff remains unresolved.**
 
 Known facts:
 - LoggerScreen is module **3013**. Its dependency slot 15 resolves to recording-manager module **1987** (factory HBC Function **#1994**).
 - The direct UI route is `toggleRecording` (#35906) → `runRecordingStart` (#35908).
 - In that generator, the Stream-provider status callback is registered, the `internalStartRecording` method reference is loaded, `gotData` (#21595) is called at relative offset `0x16b5`, and `internalStartRecording` is invoked at `0x17c5`.
 - The direct #35908 body does **not** call the manager's public `subscribe()` method.
-- Manager `subscribe()` (#16127) has identified Compass Preview and Orientation Preview consumers. Sensor Settings uses the separate native adapter module **1315**. SandboxScreen's direct background-start call is not the normal recorder path.
+- Sensor Settings is module **3125**. It imports native adapter module **1315** for `getSensorInfo` and recording-manager module **1987` for preview `subscribe()` (#16127) / `unsubscribe()` (#16128).
+- Compass Preview (module **3135**) and Orientation Preview (module **3137**) also call manager module #1987's `subscribe()` / `unsubscribe()` API. These preview subscriptions are not evidence of main recording startup.
+- SandboxScreen module **3042** has a separate `startRecordingBackground()` call (callback #30561); that is not the normal LoggerScreen path.
+- The relevant HBC call-site census found no normal LoggerScreen native sensor-start invocation. LoggerScreen's own `.subscribe` call is on the MQTT client; its `.startRecording` call is Camera Video.
+- Native Smali confirms that adapter `initialize()` does not start acquisition. Foreground acquisition requires explicit `startRecording()` (calls `Llz7.i()` then `Llz7.k()`); background acquisition requires explicit `startRecordingBackground()` / service start. Resume restarts only a previously paused active session.
 
-**Work to do**
-1. Trace the full LoggerScreen component/provider/parent lifecycle around module #3013 and the closure environment captured by #35908.
-2. Enumerate calls to the actual native background-sensor adapter from the normal recording route, not generic `subscribe` or `startRecording` name matches.
-3. Check hooks/effects, parent providers and app lifecycle callbacks that may start acquisition outside #35908.
-4. Establish whether the normal path invokes the manager `subscribe()` API, calls the native adapter through another reference, or crosses an external/native boundary.
-5. Establish the ordering of native registration, JS event listener readiness, `internalStartRecording` entry and per-source writer-map insertion.
+**Work completed in the current static pass**
+1. Mapped LoggerScreen's manager dependency and closure environment.
+2. Enumerated manager/native-adapter call sites across the relevant HBC modules; separated MQTT and Camera calls from sensor acquisition.
+3. Identified all concrete manager `subscribe()` callers in the inspected bundle: Sensor Settings, Compass Preview and Orientation Preview.
+4. Inspected native adapter/service Smali for initialize, foreground start, background start, pause/resume and destroy behavior; ruled out automatic start during module initialization.
+5. Updated [the coordinator trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), sections 2.1–2.4, with the call-site census and native lifecycle evidence.
 
-**Done when:** the normal UI-start-to-native-start route is traced to its real boundary and ordered against writer installation. If an external boundary prevents full proof, document exactly where the evidence stops; do not infer an order.
+**Remaining work**
+1. The initial native sensor-start invocation for normal LoggerScreen recording is not present in the recovered direct #35908 route or the static call-site census. Do not spend another pass repeating generic name searches.
+2. Determine whether an outer runtime/provider boundary or dynamic callback mediates the call. Prefer runtime instrumentation of native `startRecording` / `startRecordingBackground` and the JS callbacks over further broad static grep.
+3. Correlate native start, data-event delivery, #35908 entry, writer-map insertion and first CSV append. Only then conclude whether acquisition is ordered before or after writer installation.
 
-**Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md).
+**Done when:** either the normal UI-start-to-native-start route is traced to its real boundary and ordered against writer installation, or a runtime trace documents the external/dynamic boundary and leaves only a clearly named observation gap. The static 1.72 bundle census is complete; the normal path's acquisition handoff is not.
+
+**Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), and [native acquisition Smali report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
 ### ST-02 — Resolve split-recording captured-object identity
 
