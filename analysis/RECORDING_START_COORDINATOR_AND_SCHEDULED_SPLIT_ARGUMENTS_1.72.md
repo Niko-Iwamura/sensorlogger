@@ -12,7 +12,7 @@ Pseudo-source is a decompiler reconstruction used for navigation. HBC instructio
 
 Two separate pieces of the P0 recording path are now better constrained:
 
-1. The direct LoggerScreen start generator registers a Stream-provider state callback, loads the recording manager's internalStartRecording reference, calls the component's 24-argument gotData callback, and only then invokes internalStartRecording. The property lookup and the invocation are different instructions.
+1. The direct LoggerScreen start generator registers a Stream-provider state callback, loads the recording manager's internalStartRecording reference, calls the component's gotData callback (HBC call-arity 24), and only then invokes internalStartRecording. The property lookup and the invocation are different instructions.
 2. The scheduled checkpoint callback passes two captured runRecordingStart arguments to splitRecording, but the successful split/catalogue branch does not consume those wrapper arguments. It operates through other captured lexical environments. The path used for segment bookkeeping is read from a captured object; the final addRecording call also uses captured values. Exact alias identity between nested environment slots remains unresolved.
 
 Neither finding proves runtime data loss or duplicate segment rows. Both narrow which source paths and fixtures need attention.
@@ -43,14 +43,14 @@ The outer toggleRecording generator calls runRecordingStart with its argument se
 |---:|---|---|
 | 0x151c–0x153e | Obtain createStream, call getStream(), create callback #38111, then Call3 | Register callback for the Stream provider's state/session information. Not the native sensor acquisition subscription. |
 | 0x159d | GetById 'internalStartRecording' from the captured recording-manager object | Load the method reference into a register. No method call occurs at this offset. |
-| 0x16b5 | Call with 24 arguments | Invoke the gotData callback #21595. |
-| 0x17c5 | Call through the method register loaded at 0x159d, with seven arguments | Invoke recordingManager.internalStartRecording(...). |
+| 0x16b5 | Call with HBC call-arity 24 | Invoke the gotData callback #21595. |
+| 0x17c5 | Call through the method register loaded at 0x159d (HBC call-arity 7) | Invoke recordingManager.internalStartRecording(...). |
 
 The actual order in this direct route is therefore:
 
 1. Register the Stream-provider callback.
 2. Load the internalStartRecording method reference.
-3. Call gotData (#21595).
+3. Call gotData (#21595, HBC call-arity 24).
 4. Invoke internalStartRecording.
 
 The distinction between 0x159d and 0x17c5 matters: reading a property is not invoking it. Treating the earlier property lookup as the call would reverse the observed sequence around gotData.
