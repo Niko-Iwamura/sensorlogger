@@ -68,46 +68,47 @@ The key negative fact: this split generator does **not** assign a new value to r
 
 The addRecording call site is pseudo-source around 1444047, within the bookkeeping range 1443977–1444053.
 
-## 3. Scheduled split callback argument flow — producer mapping partially recovered
+## 3. Scheduled split callback argument flow — arguments are not the successful catalogue inputs
 
 The Relative-mode timer callback is Function #38107 at offset 0x009004c6 (43 bytes). Its raw HBC:
 
-    GetParentEnvironment depth 0
-    GetParentEnvironment depth 1
-    LoadFromEnvironment depth 1, slot 152  // splitRecording
-    LoadFromEnvironment depth 0, slot 1
-    LoadFromEnvironment depth 0, slot 2
-    Call3(splitRecording, slot1, slot2)
+~~~text
+GetParentEnvironment depth 0
+GetParentEnvironment depth 1
+LoadFromEnvironment depth 1, slot 152  // splitRecording
+LoadFromEnvironment depth 0, slot 1
+LoadFromEnvironment depth 0, slot 2
+Call3(splitRecording, slot1, slot2)
+~~~
 
-The Time-of-Day scheduler uses scheduleNext (Function #38105 at 0x0090038f) and timer wrappers #38106/#38108; the callback path reaches the same split closure.
+The Time-of-Day scheduler reaches the same callback through #38105 and wrappers #38106/#38108.
 
-### How the callback environment is built
+The timer closure is created in runRecordingStart inner generator #35908 at relative offset 0x122f. During callback-environment construction around 0x1831–0x18a8, #35908 copies its argument-environment slots 1 and 2 into the callback environment's slots 1 and 2. These are runRecordingStart arguments a1 and a2; the callback does not derive them from the segment counter or current directory.
 
-The timer closure is created in runRecordingStart's inner generator, HBC Function #35908 at offset 0x008aa77d:
+The split async wrapper #21616 at 0x006b8d71 uses generator wrapper #30369 at 0x007eb982. #30369 stores the two arguments it receives in its environment slots 0 and 1, then creates inner generator #35910 at 0x008ac462.
 
-- At relative offset 0x122f, CreateClosure(function_id:38107) creates the split callback using an environment loaded from parent slot 19.
-- That parent slot-19 environment is assembled in the generator's state-machine path around 0x1831–0x18a8.
-- The generator copies argument-environment slots 0 through 10 into the callback environment. In particular:
-  - 0x1848 loads slot 1 and 0x184c stores it as callback-environment slot 1.
-  - 0x1850 loads slot 2 and 0x1854 stores it as callback-environment slot 2.
-- Thus Function #38107's slots 1 and 2 are the corresponding runRecordingStart inner-generator arguments a1 and a2. They are not constructed from segment counter/path state within the timer callback.
+### 3.1 Successful split branch uses other captured environments
 
-### runRecordingStart caller mapping
+The successful bookkeeping branch of #35910 begins at relative offset 0x0be. The raw HBC for this branch reads nested captured lexical-environment frames rather than #30369's argument slots 0/1:
 
-The outer toggleRecording function is HBC Function #35906 at offset 0x008aa476. Its case 134 calls the runRecordingStart closure (parent component slot 148) with eleven arguments. The first three are:
+1. At 0x105–0x10e, it reads .path from a captured object and appends that path to the component's slot-139 segment-path list.
+2. At 0x113–0x129, it passes a captured object to segmentTitle and assigns the returned value to that object's title.
+3. At 0x12f–0x161, it may obtain Stream information and assign a stream field.
+4. At 0x17a–0x191, it merges study metadata into a captured catalogue object.
+5. At 0x19f–0x1f0, it builds and assigns the tags array.
+6. At 0x1f6–0x208, it calls the captured addRecording wrapper using owner/catalogue values loaded from captured environment slots.
 
-    runRecordingStart(
-        toggleRecording.a1,  // runRecordingStart a0
-        toggleRecording.a2,  // runRecordingStart a1
-        toggleRecording.a3,  // runRecordingStart a2
-        ...
-    )
+The normal success path does not read #30369's wrapper argument slots 0/1. The alternate/error path around #35910 0x22b onward does read a different outer environment; it must not be mistaken for the successful catalogue-write path.
 
-The LoggerScreen component's HBC pseudo-source creates the toggleRecording call in its autoStart path (pseudo-source around 1448843). The 14 arguments passed to toggleRecording include, in positions 2 and 3, the values currently held in local registers r2 and r60. In that LoggerScreen function, r2 originated from the second useState result (pseudo-source around 1446547), while r60 is the second value returned from useStore() (around 1447034–1447044). The decompiler-level source does not label these values with stable semantic names, and the same minified register names are reused in nested closures.
+**Important boundary:** static HBC proves where the path/title are read and where the final addRecording arguments are loaded. The nested decompiler environment labels do not conclusively establish whether every captured object slot aliases the same JavaScript object instance. It is therefore inaccurate to say that the timer's two arguments are themselves the owner ID and recording object, and it is premature to claim a confirmed path collision.
 
-**Important:** this demonstrates a concrete call chain, but does not yet justify naming runRecordingStart a1/a2 as a user ID and recording object. The currently recovered LoggerScreen producer values do not obviously match those semantic roles. This means the previous shorthand description of the split callback arguments as userId and recording must be treated as an interpretation of how splitRecording consumes them, not a fully proven upstream value identity.
+### 3.2 Conditional path-deduplication risk
 
-The remaining step is to resolve the actual runtime types/values of these captured arguments at the UI/manager boundary, or establish that a different recording-start coordinator is responsible for normal scheduled splitting. Until then, the duplicate-path catalogue risk stays conditional and no duplicate-segment bug is claimed.
+The successful branch reads a captured object's existing path and mutates display/catalogue metadata; it contains no assignment of a new value to that path. The catalogue reducer uses strict path equality and returns the original state unchanged when an incoming path already exists. If repeated split calls use the same still-captured path, later addRecording calls will be suppressed rather than merge the changed title/tags/metadata.
+
+This remains a conditional static risk, not a demonstrated runtime bug. An external mutation/replacement of the captured object/path or a difference in the unresolved environment aliasing could change the result. A multiple-checkpoint fixture is required before claiming that users actually see missing segment rows.
+
+The outer toggleRecording caller also needs to be kept distinct from the timer arguments: HBC Function #35906 calls runRecordingStart (#35908) with eleven arguments. The earlier attempt to label the timer arguments as userId and recording was an interpretation of how the split body consumes captured values, not a proven upstream value mapping.
 
 ## 4. The segment-path array's consumer is a Stream metadata callback
 
@@ -233,11 +234,13 @@ These are rebuild design requirements derived from the reducer contract, not cla
 
 ## 8. Remaining evidence
 
-- [x] Trace the raw producer path to the scheduled callback: #38107 slot1/slot2 copy runRecordingStart arguments a1/a2; #35906 passes toggleRecording arguments a2/a3 into those positions; LoggerScreen's autoStart callsite provides minified register values r2/r60. Their semantic identity remains unresolved.
-- [ ] Establish whether the scheduled split callback always reuses an original recording object or receives an updated object after a prior split.
-- [ ] On original APK, trigger multiple Relative checkpoints with microphone enabled and disabled; inspect catalogue item count, paths, titles and associated physical directories after each split.
-- [ ] Repeat Time-of-Day mode where practical, and include a restart/recovery case.
-- [ ] Verify whether the segment-path list is consumed by stop/end recording, exports, deletion or catalogue reconstruction; don't assume an array push alone causes a persistent path record.
+- [x] Trace the Relative and Time-of-Day callback to #38107: it loads splitRecording from parent slot 152 and passes its captured slots 1/2. Those slots are copied from runRecordingStart arguments a1/a2 by #35908 when constructing the timer closure.
+- [x] Trace the wrapper layer: #21616 invokes generator wrapper #30369, which stores the two supplied values in slots 0/1 before creating #35910.
+- [x] Determine that the successful #35910 catalogue branch does not read those wrapper argument slots 0/1; it uses separate captured lexical environments for the path/title mutation and the final addRecording call.
+- [ ] Resolve the remaining alias relationship between the nested captured environment object used for .path / .title and the captured catalogue object supplied to addRecording. Do not infer identity from the decompiler's generated environment names.
+- [ ] Run multiple Relative checkpoints with Microphone enabled and disabled; inspect catalogue count, every recording.path, titles and corresponding physical directories after each split.
+- [ ] Repeat Time-of-Day mode where practical, and include restart/recovery.
+- [x] Verify that the segment-path list's only recovered consumer is the Stream-status callback #38111 / helper #39137; it is not consumed by local CSV/media creation, filesystem recovery or deletion.
 
 ## 9. Source anchors
 
@@ -259,4 +262,4 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | Historical segment stream backfill | Function #39137 at 0x0091be94, offsets 0x32–0xe3; getRecording(ownerKey,path), skip existing stream, updateRecording with sessionId and Stream tag |
 | Checkpoint branch effects | [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) |
 
-**Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. The slot-139 segment-path list's sole recovered consumer is a remote Stream-state callback that backfills session metadata/tags onto old catalogue entries; it has no local persistence consumer. The scheduled callback's raw argument path is mapped to runRecordingStart a1/a2, but the LoggerScreen producer values are not semantically resolved. **Unresolved:** whether a real scheduled split passes an already-catalogued path. No runtime catalogue fixture was run.
+**Static result:** #38107's arguments are #35908 a1/a2, but the successful #35910 path/title/catalogue work comes from separate captured lexical environments and does not consume #30369 argument slots 0/1. It reads a captured path without assigning a new path; addRecording is strict path-keyed. **Unresolved:** exact aliasing of the nested captured objects and whether actual repeated splits reuse an already-catalogued path. The slot-139 list only backfills remote Stream metadata. No runtime catalogue fixture was run.
