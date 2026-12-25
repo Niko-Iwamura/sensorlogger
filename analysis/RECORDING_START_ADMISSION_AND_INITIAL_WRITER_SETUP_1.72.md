@@ -206,8 +206,8 @@ The relevant raw HBC order inside #35908 is:
 |---:|---|---|
 | 0x151c–0x153e | Load createStream, call getStream(), create callback #38111, then Call3 | Register the Stream-provider status callback. This is not the native sensor acquisition subscription. |
 | 0x159d | GetById 'internalStartRecording' from the captured manager object | Loads the method reference into a register. It does not invoke it. |
-| 0x16b5 | Call with 24 arguments | Calls the component's gotData callback, HBC Function #21595, created by Function #3020 and stored in component environment slot 100. |
-| 0x17c5 | Call through the previously loaded method register, with 7 arguments | Actually invokes recordingManager.internalStartRecording(...). |
+| 0x16b5 | Call with HBC call-arity 24 | Calls the component's gotData callback, HBC Function #21595, created by Function #3020 and stored in component environment slot 100. |
+| 0x17c5 | Call through the previously loaded method register (HBC call-arity 7) | Actually invokes recordingManager.internalStartRecording(...). |
 
 This corrects a tempting but incorrect reading of the earlier excerpt: offset 0x159d is a property lookup; the invocation is at 0x17c5. The 24-argument gotData call occurs between those two instructions. The HBC offsets above, not the decompiler's register names, are the ordering evidence.
 
@@ -219,8 +219,8 @@ The direct LoggerScreen start path is now established as:
 
 1. Register the Stream-provider status callback.
 2. Load the internalStartRecording method reference.
-3. Invoke gotData (#21595) with 24 arguments.
-4. Invoke internalStartRecording(#16121 wrapper / #34606 inner generator) with seven arguments.
+3. Invoke gotData (#21595) (HBC call-arity 24).
+4. Invoke internalStartRecording (#16121 wrapper / #34606 inner generator).
 
 The manager factory is HBC Function #1994. It independently creates and exposes a public subscribe method (#16127, offset 0x00619d55) and unsubscribe (#16128). The body of #35908 does not read or call the manager's subscribe property. A static scan of nearby subscribe-like calls is not sufficient to identify a call to this specific manager method: many other subscribe calls belong to stores, sensor adapters, Sentry and messaging paths.
 
