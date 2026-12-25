@@ -2,7 +2,7 @@
 
 Date: 2026-12-15  
 Reference branch: `inspect-original-apks`  
-Evidence: Hermes HBC pseudo-source, Android Smali extracted from both APKs, and the 1.72 native Parquet library.
+Evidence: Hermes HBC pseudo-source, Android Smali extracted from both APKs, and the 1.72 native Parquet library. Selected Smali is retained in [Actions run 51321212670](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51321212670), artifact `sensorlogger-1.72-export-analysis` (ID `17658805313`). The `analysis/smali-1.71-selected/` and `analysis/smali-1.72-selected/` paths below are paths inside that artifact ZIP, not checked-in directories.
 
 ## Executive summary
 
