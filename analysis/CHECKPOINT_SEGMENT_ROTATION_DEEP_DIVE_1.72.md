@@ -45,99 +45,101 @@ Evidence:
 - `scheduleNext` local boundary arithmetic: 1442594 onward.
 - Timer cleanup registration: 1442635 onward.
 
-## 2. Exact per-source checkpoint sequence
+## 2. Checkpoint state machine and conditional CSV rotation
 
-The original recording engine's `checkpointRecording` is pseudo-source 933604–934029.
+The original checkpointRecording inner generator is HBC Function #34603, offset 0x0086c9d5; pseudo-source 933604–934029.
 
-It maps over `enabledSensors` and joins the per-source asynchronous operations with `Promise.all`.
+The earlier interpretation treated the per-source CSV Promise.all as unconditional. That missed the first state-dispatch branch and the conditional makeCurFileDir call. Raw HBC establishes two paths.
 
-For each enabled sensor descriptor:
+### Active-audio path
 
-1. Derive the writer-map key from `name.toLowerCase()`.
+The initial state checks the current Expo Audio.Recording object at parent environment slot 14 and calls getURI().
+
+If the URI is non-null:
+
+1. Load parent slot 36 and call stopAudio({keepSessionActive:true}).
+2. On completion, enter the next state and search enabledSensors for the exact descriptor name Microphone.
+3. If Microphone is present, load parent slot 34 and call setupAudio(microphoneDescriptor).
+4. setupAudio is the serialized wrapper around setupAudioInner; the latter reconfigures/prepares and starts another Expo Audio.Recording.
+5. The checkpoint generator completes through this audio branch. It does not enter the ordinary per-source CSV Promise.all branch or its rewriteMetadata completion leg.
+
+If the URI exists but the enabled list no longer contains Microphone, the generator falls back to makeCurFileDir and the CSV rotation branch.
+
+### No-active-audio path
+
+If the current Audio.Recording object is absent or getURI() returns null:
+
+1. Call getRecordingMeta().
+2. Call makeCurFileDir(new Date()).
+3. makeCurFileDir creates a new UTC-named directory and updates the recording manager's curFileDir closure.
+4. Enter the per-source CSV writer-rotation stage.
+
+This path changes curFileDir before the replacement CSV stream paths are constructed.
+
+### Per-source CSV rotation — only on the directory-advance branch
+
+The writer-rotation stage is pseudo-source 933604–934029, case 285; raw HBC Function #34603 offsets 0x0115–0x0169.
+
+It maps enabledSensors and joins the per-source tasks through Promise.all. For each enabled sensor descriptor:
+
+1. Derive the writer-map key from name.toLowerCase().
 2. Read the active writer from the source-writer map.
-3. If there is no writer, skip that source.
-4. If a writer exists, invoke and await its `close()`.
-5. **Only after close resolves**, clear the writer-map entry for that key.
-6. Construct the CSV path from the recordings root, current `curFileDir`, the descriptor name with spaces removed, and `.csv`.
-7. Create a replacement stream writer and store it in the writer map.
+3. If no writer exists, skip that source.
+4. If a writer exists, invoke and await close().
+5. Only after close resolves, clear the writer-map entry for that key.
+6. Construct the CSV path using recordings root, the current curFileDir (already advanced by makeCurFileDir on this branch), the descriptor name with spaces removed, and .csv.
+7. Create the replacement stream writer and store it in the writer map.
 
-The path uses the descriptor's displayed name with spaces removed; the writer-map key is separately lowercased. Do not assume the path's case matches the map key.
+The path uses the descriptor's displayed name with spaces removed; the writer-map key is separately lowercased.
 
-This is a writer-only checkpoint. The function does not stop or re-register Android sensor listeners. The native acquisition pipeline continues while JS rotates the file handles.
+The native acquisition listeners are not stopped or re-registered. They continue delivering while JS rotates its file handles. Events delivered after the old writer closes and before the replacement writer is installed are dropped because onNewData returns when the writer-map entry is absent.
 
-### Important correction to the earlier lifecycle summary
-
-The earlier report described the writer-map entry as being cleared before awaiting close. The 1.72 pseudo-source shows the opposite for checkpoint:
-
-- the current writer is looked up and its `close()` is awaited first;
-- after that await succeeds, the map entry is set to undefined;
-- the replacement writer is then created and assigned.
-
-The no-writer interval therefore begins **after the old writer's close resolves and before the replacement is installed**, not before close begins.
-
-The JS event handler returns immediately when the writer-map entry is absent. Events delivered in that close-to-reopen gap are dropped for that source; they are not queued for replay.
-
-### Checkpoint failure behaviour
-
-The per-source operations are launched by `enabledSensors.map(...)` and joined through `Promise.all`.
+### Failure behavior on the CSV rotation branch
 
 - A source close rejection prevents that source from reaching the map-clear/reopen steps.
-- The aggregate rejects.
+- Promise.all rejects.
 - Other source operations already launched are not cancelled and may have completed their close/reopen operations.
 - There is no rollback to restore a common pre-checkpoint state.
-- The microphone checkpoint path is reached only after the sensor `Promise.all` succeeds. A sensor-side rejection therefore skips the microphone checkpoint helper.
+- splitRecording catches checkpoint errors and continues segment catalogue bookkeeping.
 
-This is a partial-progress failure model, not an atomic checkpoint transaction.
+### Metadata rewrite and Checkpoint diagnostic
 
-### Microphone is separate
-
-After the sensor-writer Promise.all succeeds, the function searches `enabledSensors` for `Microphone` and calls the audio-specific checkpoint helper. Microphone data is not handled by the ordinary per-sensor CSV writer map.
-
-After successful work, the recorder emits a `Checkpoint` diagnostic with duration information. That diagnostic is not a durable commit record.
+The rewriteMetadata call (parent slot 39) and Checkpoint diagnostic are on the normal completion leg after the per-source Promise.all resolves. They are reached by the CSV-rotation branch. The active-audio + Microphone branch completes through its audio reinitialization leg instead and does not reach that metadata-rewrite leg.
 
 Evidence:
-- Per-source close, map clear and reopen: pseudo-source 933604–933875.
-- Microphone lookup/helper: 933875–933970.
-- Checkpoint diagnostic and function completion: 933604–934029.
+- Active-audio URI test and stopAudio call: HBC #34603, 0x023e–0x02b8.
+- makeCurFileDir branch: HBC #34603, 0x025a–0x029e.
+- Microphone descriptor lookup and setupAudio call: HBC #34603, 0x0197–0x01e1.
+- Per-source Promise.all: HBC #34603, 0x0115–0x0169; pseudo-source case 285.
+- Checkpoint completion/rewriteMetadata: HBC #34603, 0x005e–0x00d0; pseudo-source case 94.
+- Helper bindings: recording-manager Function #1994, slots 23/24/32/34/35/36/39. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
+## 3. Correction: same-path CSV truncation is not established
 
-## 3. Confirmed static data-loss defect: checkpoint reopens the same CSV with append=false
+The shared createStreamWriter(name, path) helper is at pseudo-source 930646 onward. It opens through:
 
-The source-level call chain exposes a potentially destructive inconsistency that must be fixture-tested before rebuild semantics are finalized.
+    fs.writeStream(path, "utf8", false)
 
-The shared `createStreamWriter(name, path)` helper is at pseudo-source 930646 onward. It opens the path through:
+The native ordinary-file implementation uses FileOutputStream(file, append), so append=false truncates an existing path. That open-mode fact remains valid.
 
-```js
-fs.writeStream(path, "utf8", false)
-```
+However, the prior report incorrectly concluded that every checkpoint reopens the same current CSV path. It assumed curFileDir remained unchanged before the writer-rotation stage. The raw HBC state machine shows that on the branch that performs CSV rotation, makeCurFileDir(new Date()) is called first and updates curFileDir. The replacement writers therefore use the newly selected directory path, not the old segment's CSV path.
 
-The native ReactNativeBlobUtil Smali trace in [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md) establishes that the third argument is the append flag and false opens an ordinary path with truncation semantics.
+On the other normal branch, where an active audio URI exists and Microphone remains enabled, checkpoint stops/reinitializes audio and does not execute the per-source CSV Promise.all at all.
 
-The checkpoint path construction uses the same visible components as the initial per-source file path:
+**Revised static conclusion:** the available 1.72 source evidence does not establish a normal checkpoint path that both (a) reopens the existing CSV at the unchanged curFileDir and (b) uses append=false. The earlier confirmed-static-CSV-truncation claim is withdrawn. The remaining CSV fixture should verify the directory transition and preserve before/after hashes for both checkpoint branches.
 
-```text
-recordingsRoot / curFileDir / (sensor.name with spaces removed) .csv
-```
+This correction does not remove other checkpoint risks:
+- source writer-map gap and event drops during rotation;
+- Promise.all partial progress and no rollback;
+- split catalogue bookkeeping continuing after a caught checkpoint failure;
+- microphone media replacement at a fixed destination, documented separately in [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
 
-The checkpoint closure invokes the stream-writer factory after closing the current writer. No append=true argument is visible in this call path.
+Required fixtures:
+- Microphone disabled/no active audio: verify new curFileDir is created before CSV replacement writers open and that old CSV files remain in the previous directory.
+- Microphone enabled/active URI: verify audio stop/restart path, and verify sensor CSV writers are not rotated by that checkpoint branch.
+- Active audio but no Microphone descriptor: verify fallback to makeCurFileDir and CSV rotation.
+- For each case, record old/new directory paths, file hashes, source row counts and checkpoint/segment catalogue state.
 
-**Static conclusion:** the checkpoint closure resolves its writer factory to the same `createStreamWriter` helper (closure slot 22) used by the recorder engine. It resolves the path components to the same recordings root and `curFileDir` closure value used for the active writer. The recorder engine assigns `curFileDir` during `makeCurFileDir`; no later assignment to that closure value appears in the inspected recording-engine source. The sensor name transformation and `.csv` suffix also match the initial writer path.
-
-Therefore the checkpoint replacement opens the **same existing CSV path** with append=false. The native stream implementation opens ordinary local paths with `FileOutputStream(file, false)`, which truncates the file. The old writer has just been closed, so this is not merely a race with an open descriptor: the replacement open is statically destructive to the existing CSV content.
-
-The scheduled split calls `checkpointRecording({})` before its segment bookkeeping. The visible source does not create or switch to a new `curFileDir` before that call. The best-supported conclusion is that a scheduled checkpoint truncates each successfully reopened sensor CSV, losing rows recorded before the checkpoint. This is an **original 1.72 defect**, not a rebuild requirement to reproduce.
-
-A runtime fixture remains valuable to verify the user-visible file effect on the target device, but the static open-mode/path chain is now sufficiently specific to treat same-path truncation as the source-level result.
-
-Required fixture:
-- Record a known row sequence before a checkpoint.
-- Trigger one Relative checkpoint and one Time-of-Day checkpoint.
-- Inspect the original CSV immediately before and after each checkpoint.
-- Compare file inode/path, size, header and pre-checkpoint rows.
-- Confirm whether the replacement stream targets the same path or a newly selected segment path.
-- Repeat with two sources and with one source close failure.
-
-Until that fixture resolves the contradiction, a rebuild must not copy the apparent truncate-on-checkpoint behaviour without an explicit compatibility decision.
-
+Do not reproduce the earlier suspected CSV truncation as an established original defect in the rebuild contract.
 ## 4. Segment split and catalogue update
 
 The 1.72 `splitRecording` function is pseudo-source 1443883–1444170. The scheduled checkpoint callback invokes this function.
