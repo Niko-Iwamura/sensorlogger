@@ -14,9 +14,11 @@ This is a static control-flow finding. It does not prove that a particular Andro
 
 | Function | HBC ID | Offset | Role |
 |---|---:|---:|---|
-| recording manager stopRecording wrapper | #16117 | 0x00618fxx (outer closure) | Public async stop method |
+| recording manager stopRecording wrapper | #16117 | 0x006198de | Public async stop method |
 | stopRecording inner async generator | #34604 | 0x0086cd03 | Ordered shutdown generator |
-| per-source close callback created by stopRecording | #37538 | 0x008e969b | Clears writer-map entry and awaits writer.close() |
+| per-source async close callback wrapper | #37538 | 0x008e969b | Creates the per-key async generator |
+| per-source close callback generator | #38939 | 0x0091792c | Loads writer by key, clears map entry, calls close() and awaits it |
+| per-source close callback inner generator | #39558 | 0x0092796f | Performs writer-map lookup, clears entry and calls writer.close() |
 | 50 ms timer executor | #37537 | 0x008e9683 | Resolves the grace-period Promise |
 
 The decisive raw HBC disassembly for Function #34604 is in `analysis/1.72.hasm`, Function #34604 at offset `0x0086cd03` (the retained extracted listing begins around line 1431732). The corresponding pseudo-source is `analysis/1.72-pseudo.js`, `stopRecording` beginning at line 934030.
@@ -57,7 +59,7 @@ Raw HBC Function #34604:
 - `0x1b4`: calls Promise.all on those tasks;
 - `0x1b9–0x1ce`: stores the pending state and yields the aggregate Promise.
 
-The per-source callback Function #37538 is at offset `0x008e969b`. Its pseudo-source is nested inside the stopRecording listing around lines 934170 onward. The callback does:
+The per-source async callback wrapper is Function #37538 at offset `0x008e969b`; it creates generator #38939 at `0x0091792c`, whose inner generator is #39558 at `0x0092796f`. The innermost raw HBC (`0x5f–0xad`) loads the writer by key, clears the map entry, calls `close()` and yields its Promise. The corresponding pseudo-source is nested inside the stopRecording listing around lines 934170 onward. The callback does:
 
     writer = writerMap[key]
     if (writer === undefined):
@@ -171,7 +173,7 @@ A device test may be difficult without a controlled fault-injection setup. Stati
 | Stop generator | HBC Function #34604, offset 0x0086cd03; pseudo-source 934030 onward |
 | 50 ms Promise and subscription remove | HBC #34604 raw offsets 0x1fa–0x25d; timer executor #37537 at 0x008e9683 |
 | Writer-map Promise.all | HBC #34604 raw offsets 0x17b–0x1ce |
-| Per-source close callback | HBC Function #37538 at 0x008e969b; nested pseudo-source around 934170 onward |
+| Per-source close callback wrapper / generator | HBC #37538 at 0x008e969b → #38939 at 0x0091792c → #39558 at 0x0092796f; innermost body looks up writer, clears entry, calls close() and awaits it |
 | Current Audio.Recording URI check | HBC #34604 raw offsets 0x07b–0x09b |
 | stopAudio call | HBC #34604 raw offsets 0x132–0x14b |
 | stopAudio implementation | HBC Function #16124 and inner Function #34609 at 0x0086de3f; pseudo-source 932254–932555 |
