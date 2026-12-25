@@ -43,8 +43,11 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Trace the recording engine's 50 ms stop grace period, writer-map clearing, per-writer close and Promise.all failure behaviour.
 - [x] Trace `onNewData` missing-writer early return and distinguish it from the native event batch.
 - [x] Publish [RECORDING_START_STOP_ADMISSION_1.72.md](RECORDING_START_STOP_ADMISSION_1.72.md) with Hermes/Smali anchors, ordering, failure semantics and fixture requirements.
+- [x] Trace the separate acquisition subscription helper and initial writer creation: subscribe() normalizes descriptors and invokes native start; internalStartRecording() installs per-source writer-map entries; onNewData() returns immediately for a missing writer. See [RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md).
+- [ ] Resolve the outer application caller order between manager subscribe() and internalStartRecording(); instrument or trace external coordinator to determine whether startup events can arrive before writer-map installation.
 - [x] Publish [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md) with raw HBC control-flow anchors proving microphone finalization is downstream of successful CSV writer Promise.all.
 - [ ] Run duplicate-start, immediate-stop, final-batch, registration-false/exception and late-callback-at-50-ms fixtures against the original APK.
+- [ ] Run startup-admission fixture with event timestamps around subscribe/native registration and writer-map installation; quantify first-row loss or confirm writer setup always precedes acquisition.
 
 **Static-analysis exit:** source-level start/stop ordering and admission semantics are documented. Runtime callback scheduling and device registration outcomes remain open.
 
