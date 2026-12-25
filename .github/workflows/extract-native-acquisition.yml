@@ -63,9 +63,12 @@ jobs:
             done
             for package in \
               smali/com/ReactNativeBlobUtil \
+              smali/com/reactlibrary/rnwifi \
               smali/com/reactnativecommunity/netinfo \
               smali/com/mrousavy/camera/react \
+              smali_classes2/expo/modules/audio \
               smali_classes2/expo/modules/battery \
+              smali_classes2/expo/modules/brightness \
               smali_classes2/expo/modules/motionactivitytracker; do
               if [ -d "$decoded/$package" ]; then
                 mkdir -p "$dest/$(dirname "$package")"
@@ -156,6 +159,46 @@ jobs:
             output/native-zip-smali/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Commit 1.72 native acquisition and adapter source evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          evidence_dir="$RUNNER_TEMP/native-smali-172"
+          mkdir -p "$evidence_dir"
+          cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"
+          python3 - "$evidence_dir/acquisition" "$evidence_dir/METHOD_INDEX.md" <<'PY'
+          from pathlib import Path
+          import re, sys
+          root, output = Path(sys.argv[1]), Path(sys.argv[2])
+          rows = [
+              "# Sensor Logger Android 1.72 — native Smali source index",
+              "",
+              "Generated from the original 1.72 base APK using apktool.",
+              "These are DEX/Smali disassembly files, not original Java/Kotlin source.",
+              "The files are retained for source verification; the human-readable contracts remain in the adjacent analysis reports.",
+              "",
+          ]
+          for path in sorted(root.rglob("*.smali")):
+              body = path.read_text(encoding="utf-8", errors="replace")
+              descriptor = next((line.strip() for line in body.splitlines() if line.startswith(".class ")), "descriptor unknown")
+              methods = [match.group(1) for match in re.finditer(r"^\\.method\\s+(.+)$", body, re.M)]
+              rows += [f"## {path.relative_to(root)}", f"- {descriptor}", "- methods:"]
+              rows += [f"  - `{method}`" for method in methods]
+              rows.append("")
+          output.write_text("\\n".join(rows), encoding="utf-8")
+          PY
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard "origin/$GITHUB_REF_NAME"
+          mkdir -p analysis/original-apk-1.72/native-smali
+          cp -a "$evidence_dir/acquisition" analysis/original-apk-1.72/native-smali/
+          cp "$evidence_dir/METHOD_INDEX.md" analysis/original-apk-1.72/native-smali/METHOD_INDEX.md
+          git add analysis/original-apk-1.72/native-smali
+          if ! git diff --cached --quiet; then
+            git commit -m "Retain 1.72 native acquisition and adapter Smali evidence"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
 
       - name: Commit ZIP native implementation trace
         run: |
