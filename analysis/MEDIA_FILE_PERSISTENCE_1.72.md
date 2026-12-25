@@ -177,7 +177,42 @@ The LoggerScreen camera callback captures the HTTP Push, MQTT and Stream setting
 3. Separately builds an internal local-retention flag from provider state. The visible bytecode reads HTTP Push `enabled`, `skip` and `sendPhotos`, and contains a guarded MQTT `skip`/`sendPhotos` branch (relative offsets `0x010b–0x014a)); the Stream and MQTT guards read outer module-environment slots 134 and 129 respectively.
 4. In the local-file branch, calls `fs.unlink(tempPath)` at `0x0205–0x0214` when that internal flag is true; otherwise calls `fs.mv(tempPath, recordingRoot/curFileDir/Camera/<timestamp>.jpg)` at `0x017f–0x01c6`.
 
-This proves that the transport `skip` setting participates in the photo retention decision; it is **not** enough to reduce the logic to “Skip Writing on ⇒ always unlink Camera photos.” The code has separate remote `sendPhotos` handling, provider-enabled checks, and optional outer-environment guards. The meaning/availability of the latter guards and the complete truth table have not been independently resolved. The original source path therefore does not justify a simple global Camera Boolean or a universal unlink rule. No device fixture was run to settle the observed combinations.
+### 4.1.1 Raw-HBC Boolean reduction: the local unlink edge is contradictory
+
+The branch can be simplified from the actual instructions, rather than treating the optional guards as an unexplained truth table.
+
+Define:
+
+```text
+R = HTTP.sendPhotos
+    OR MQTT.sendPhotos
+    OR (streamContext != null AND Stream.sendPhotos)
+
+U = (HTTP.enabled AND HTTP.skip AND HTTP.sendPhotos)
+    OR (mqttGuard129 AND MQTT.skip AND MQTT.sendPhotos)
+```
+
+HBC Function #38127 at `0x00900784` implements these in this order:
+
+| Function-relative offsets | Raw instruction behavior | Consequence |
+|---|---|---|
+| `0x00d3–0x0108` | Read HTTP `sendPhotos`; if false read MQTT `sendPhotos`; if still false, check outer Stream-context slot 134 and then Stream `sendPhotos`. | Compute `R`. |
+| `0x010b–0x014a` | Compute HTTP enabled/skip/sendPhotos condition; if not true, check outer MQTT guard slot 129, MQTT skip and MQTT sendPhotos. | Compute `U`. |
+| `0x0150` | `JmpTrueLong` on `R` to `0x022e`. | When any provider sends photos, read the temporary image as base64 and return the remote payload. The local move/unlink block is skipped. |
+| `0x0179–0x020f` | When `R` is false, branch on `U`: true calls `fs.unlink(tempPath)`; false calls `fs.mv(tempPath, recordingRoot/curFileDir/Camera/<timestamp>.jpg)`. | This is the local file-persistence block. |
+
+There is a Boolean contradiction in the local unlink condition:
+
+- Reaching the local file-operation block requires `R == false`.
+- Since `R` includes both `HTTP.sendPhotos` and `MQTT.sendPhotos`, `R == false` implies both are false.
+- But `U` can only be true through HTTP or MQTT, and each disjunct explicitly requires the corresponding same provider's `sendPhotos` to be true.
+- Stream `sendPhotos` can make `R` true and select the base64 branch, but Stream does not participate in `U`.
+
+Therefore, for ordinary stable settings objects, **`R == false` implies `U == false`**. The `fs.unlink` edge at `0x0205–0x0214` is unreachable under the captured configuration values; the local branch proceeds to `fs.mv` at `0x017f–0x01c6`. No `await`, callback or state mutation occurs between reading `R` and computing `U` that would ordinarily change those plain settings fields.
+
+This is stronger than the previous “Skip Writing participates” interpretation: the `skip` reads are present in bytecode, but their unlink outcome is gated by a condition that has already routed those same `sendPhotos` configurations away from the local file block. Treat the unlink block as **statically dead/contradictory for the normal object model**, not as evidence that enabling Skip Writing deletes local Camera photos.
+
+**Confidence boundary:** this conclusion assumes the settings values are ordinary stable objects as created by the app's settings/state layer. It does not claim a runtime test of exotic mutation/proxy behavior, nor does it prove every possible error/cancel path. The raw HBC branch structure itself is direct evidence.
 
 For the local-only rebuild, persist captured photos beneath `Camera/` by default. Remote base64 upload and transport-specific skip-writing behavior are outside the local rebuild contract; do not let an omitted remote service accidentally suppress local Camera persistence.
 
