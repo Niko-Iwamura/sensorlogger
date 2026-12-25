@@ -137,13 +137,13 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 
 ### ST-05 — Close the small remaining local-feature static questions
 
-**Status: PARTIAL — do after ST-01/ST-02**
+**Status: PARTIAL — several paths are narrowed; only named residuals remain.**
 
 - Trace remaining device-state adapters not covered by the native acquisition helper.
 - Trace custom processor/plugin loading only where it affects local processing; exclude remote plugin services.
 - Resolve any remaining `segmentTitle` caller and its exact filename/label consumer. Current evidence does not establish automatic main-title assignment.
 - Trace Smart Name behavior for geocoder errors, no network and cache misses/hits.
-- Resolve the local Camera temp-file unlink Boolean against the Skip Writing setting.
+- Camera photo persistence now traces the HBC branch and proves that HTTP Push/MQTT `skip` fields participate in the unlink-vs-move decision, alongside provider `enabled`/`sendPhotos` checks and optional outer-environment guards. The simplistic “Skip Writing always unlinks Camera photos” interpretation is not proven; exact truth table/runtime combinations remain open.
 - Keep the existing decompiler/environment-slot uncertainty explicit.
 
 **Evidence:** [Smart Name and cached location naming](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md), [native capture adapters and media](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [media file persistence](MEDIA_FILE_PERSISTENCE_1.72.md).
