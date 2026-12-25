@@ -165,9 +165,21 @@ In the local branch, the temporary photo is either:
 - moved to `<current recording directory>/Camera/<timestamp>.jpg`; or
 - unlinked from its temporary location.
 
-The UI's transport-level “Skip Writing” option describes not saving streamed data locally. The photo callback's separate move/unlink Boolean is consistent with that option, but the exact closure-slot provenance of the Boolean is not fully proven. Record this as a high-confidence inference, not a fully traced identity.
+The “Skip Writing” switch is not a standalone Camera preference. The Settings UI writes a `skip` field into the transport configuration object:
 
-For the local-only rebuild, persist captured photos beneath `Camera/` by default. Do not carry over remote base64 upload branches or remote-only skip-writing behavior.
+- MQTT settings: the switch handler copies the current MQTT object, assigns `skip = value`, and calls `setMqtt(...)` (pseudo-source 1179152–1179168). The switch value is read from the MQTT object's `skip` field.
+- HTTP Push settings: the corresponding handler assigns `skip = value` and calls `setHttpPush(...)` (pseudo-source 1180312–1180328); the switch value is read from the HTTP Push object's `skip` field at 1180369.
+
+The LoggerScreen camera callback captures the HTTP Push, MQTT and Stream settings objects from `getHttpPush`, `getMqtt` and `getStream` (component HBC #21628, environment slots 30–32; assignments at function-relative offsets `0x0702`, `0x0711`, `0x0720`). Its photo post-processing generator is HBC function **#38127** at `0x00900784` (681 bytes). That function:
+
+1. Strips `file://` from the temporary photo path (relative offsets `0x00b7–0x00cf`).
+2. Reads the configured `sendPhotos` flags from the HTTP Push/MQTT objects and, behind an outer-environment guard, the Stream object (`0x00d3–0x0108`). When the remote photo-send branch is selected, it reads the file as base64 and returns the image payload with width/height (`0x022e–0x0269`).
+3. Separately builds an internal local-retention flag from provider state. The visible bytecode reads HTTP Push `enabled`, `skip` and `sendPhotos`, and contains a guarded MQTT `skip`/`sendPhotos` branch (relative offsets `0x010b–0x014a)); the Stream and MQTT guards read outer module-environment slots 134 and 129 respectively.
+4. In the local-file branch, calls `fs.unlink(tempPath)` at `0x0205–0x0214` when that internal flag is true; otherwise calls `fs.mv(tempPath, recordingRoot/curFileDir/Camera/<timestamp>.jpg)` at `0x017f–0x01c6`.
+
+This proves that the transport `skip` setting participates in the photo retention decision; it is **not** enough to reduce the logic to “Skip Writing on ⇒ always unlink Camera photos.” The code has separate remote `sendPhotos` handling, provider-enabled checks, and optional outer-environment guards. The meaning/availability of the latter guards and the complete truth table have not been independently resolved. The original source path therefore does not justify a simple global Camera Boolean or a universal unlink rule. No device fixture was run to settle the observed combinations.
+
+For the local-only rebuild, persist captured photos beneath `Camera/` by default. Remote base64 upload and transport-specific skip-writing behavior are outside the local rebuild contract; do not let an omitted remote service accidentally suppress local Camera persistence.
 
 ### 4.2 Video persistence path
 
