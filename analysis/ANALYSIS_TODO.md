@@ -143,13 +143,13 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 **Status: PARTIAL — several paths are narrowed; only named residuals remain.**
 
 - Trace remaining device-state adapters not covered by the native acquisition helper.
-- Trace custom processor/plugin loading only where it affects local processing; exclude remote plugin services.
+- Local processor/plugin boundary is resolved for the visible APK UI: Sensor Zoo is the bundled local category/filter system with persisted configuration; the Skills screen's `/plugin marketplace add` / `/plugin install` commands target the external `awesome-sensor-logger` agent package and `https://mcp.sensorlogger.app/mcp`, not a local sensor filter loader. No further work on that remote path is needed for local parity; keep it deferred/out of scope.
 - The `segmentTitle` consumer is resolved: the segment record receives `NNN - <location name>` when Smart Name/cache has supplied a value, otherwise `NNN - <date string>`. This does not mutate the main persisted recording title; the known title reducer callers pass explicit user-entered text. Keep this distinction in the rebuild contract.
 - Smart Name/cache miss-hit and candidate filtering are statically traced. Raw HBC now proves that reverse geocoding is asynchronous, attaches only a success `.then` callback, has no caller-level catch/retry/connectivity check, and does not block sensor event processing. If the native geocoder rejects, the segment-name closure stays unset; if it resolves empty/rejected candidates, the date-suffix fallback remains. Actual no-network native result and rejection diagnostics, plus geocoder-vs-checkpoint timing, remain runtime questions.
 - Camera photo persistence now traces the HBC branch and proves that HTTP Push/MQTT `skip` fields participate in the unlink-vs-move decision, alongside provider `enabled`/`sendPhotos` checks and optional outer-environment guards. The simplistic “Skip Writing always unlinks Camera photos” interpretation is not proven; exact truth table/runtime combinations remain open.
 - Keep the existing decompiler/environment-slot uncertainty explicit.
 
-**Evidence:** [Smart Name and cached location naming](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md), [native capture adapters and media](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [media file persistence](MEDIA_FILE_PERSISTENCE_1.72.md).
+**Evidence:** [Smart Name and cached location naming](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md), [native capture adapters and media](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [media file persistence](MEDIA_FILE_PERSISTENCE_1.72.md), and [local Sensor Zoo vs remote Skills/MCP boundary](LOCAL_SENSOR_ZOO_VS_REMOTE_SKILLS_BOUNDARY_1.72.md).
 
 ## 4. P0 — original-app recording and persistence validation
 
