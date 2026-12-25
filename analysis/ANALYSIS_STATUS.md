@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-25  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed source HEAD before this status update:** `335ce37ffb2f278a54f60e227baadf66ea636392`  
+**Last reviewed source HEAD before this status update:** `b4142ad45152b596931e3ac87841e75f25c012ea`  
 **Reference application:** Sensor Logger Android 1.72 only  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -10,7 +10,7 @@
 
 The active analysis target is Sensor Logger Android 1.72 only. Existing 1.71/1.72 comparison reports remain historical context, not a requirement for further work. The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for much of the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, battery telemetry, native Activity Recognition and Expo Brightness adapters, Network/NetInfo and interface inventory, microphone/camera media paths, live CSV stream semantics, metadata replacement, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Wi-Fi capture, and several export paths.
 
-It is **not yet a complete parity specification**. A new source-to-source audit now compares the original 1.72 recording/persistence contracts with the Kotlin implementation on `rebuild-v3.1-parity`. It identifies concrete gaps in writer resource cleanup, event/stop serialization, checkpoint and segment rotation, the per-source pending-buffer cap, metadata lifecycle and interrupted-recording discovery. The immediate work order is recording integrity and persistence first, then deterministic failure/crash fixtures. Export polish follows; MCP is explicitly deferred to the very last stage. Static findings are not runtime validation.
+It is **not yet a complete parity specification**. A new source-to-source audit now compares the original 1.72 recording/persistence contracts with the Kotlin implementation on `rebuild-v3.1-parity`. It identifies concrete gaps in writer resource cleanup, event/stop serialization, checkpoint and segment rotation, the per-source pending-buffer cap, metadata lifecycle, interrupted-recording discovery and the end callback's success-only/unawaited resource teardown. The immediate work order is recording integrity and persistence first, then deterministic failure/crash fixtures. Export polish follows; MCP is explicitly deferred to the very last stage. Static findings are not runtime validation.
 
 Do not treat this document as a claim that the rebuild is implemented or runtime-validated.
 
