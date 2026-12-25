@@ -189,6 +189,9 @@ jobs:
           PY
           git fetch origin "$GITHUB_REF_NAME"
           git reset --hard "origin/$GITHUB_REF_NAME"
+          # Replace the prior selected-source snapshot so stale MISSING.txt
+          # entries or removed classes cannot survive by overlay-copy.
+          rm -rf analysis/original-apk-1.72/native-smali/acquisition
           mkdir -p analysis/original-apk-1.72/native-smali
           cp -a "$evidence_dir/acquisition" analysis/original-apk-1.72/native-smali/
           cp "$evidence_dir/METHOD_INDEX.md" analysis/original-apk-1.72/native-smali/METHOD_INDEX.md
