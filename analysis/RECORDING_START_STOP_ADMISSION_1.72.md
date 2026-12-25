@@ -174,9 +174,11 @@ The static control flow shows:
 - It then waits through a 50 ms timer.
 - It enumerates active writer-map keys and closes them through `Promise.all`.
 - For each source, it clears the writer-map entry before awaiting that writer's `close()`.
-- It only reaches downstream finalization after the aggregate close stage succeeds.
+- Only after the aggregate close stage succeeds does it inspect the current Audio.Recording URI and invoke `stopAudio()` when needed; it then emits the normal Stopped recording diagnostic.
 
-The bridge `remove()` itself calls native stop and schedules listener removal 50 ms later. The engine's 50 ms wait gives the native final-batch/event-listener path a short grace interval before it begins closing the JS writers.
+The bridge `remove()` itself calls native stop and schedules listener removal 50 ms later. The engine's separate 50 ms wait gives the native final-batch/event-listener path a short grace interval before it begins closing the JS writers.
+
+**Important failure dependency:** if any per-source close rejects, the Promise.all rejects and the stop generator's common catch block rethrows. It does not continue to `stopAudio()`. Thus native sensor acquisition may already be stopped while an active Expo Audio.Recording remains un-stopped in its temporary cache location. This is traced in [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md).
 
 **Confirmed JS close-window:** once a source's writer-map entry is cleared and before its close finishes, a late `onNewData` event for that source returns without buffering. The native stop/final-drain plus 50 ms grace period is the mitigation visible in the call path, but the code does not establish a formal barrier proving that every queued React Native event callback has completed before writer-map clearing. This is a static ordering observation; actual interleaving frequency needs runtime instrumentation.
 
