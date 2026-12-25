@@ -308,6 +308,98 @@ The screen passes an `exporting` progress value to its progress component. When 
 
 The Rules Editor and its child routes are not just a set of remote service screens. The Rule Engine runs in the local recording event path and supports local sensor/time/weekday/duration/geofence/Bluetooth conditions plus sampling, tag, annotation, pause/resume/end, notification and tone actions. Its cache, 60-second scheduler, 30-second freshness window, defaults, limits and failure/test boundaries are documented in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md). MQTT condition and remote template branches remain outside the local baseline.
 
+## 9B. Export format and transformation controls
+
+The ExportScreen format list is not just a format label. It exposes seven format choices, each with a separate entitlement gate and (for Combined CSV / Parquet) a dedicated settings screen.
+
+### Available output formats and access gates
+
+The `getFormatOptions()` producer (HBC around **1067481–1067585**) constructs:
+
+| Display name | Format identifier | Access flag | Notes |
+|---|---|---|---|
+| CSV in Zip File | `.zip` | `proOnly: false` | Standard archive export |
+| JSON | `.json` | `proOnly: false` | JSON export |
+| Combined CSV | `.csv` | `proOnly: true` | Resampled/aggregated multi-source table; opens Aggregation Settings |
+| Parquet in Zip File | `PARQUET_FORMAT` constant | `proOnly: true` | Parquet conversion inside a ZIP; opens Parquet Settings |
+| Excel Sheets | `.xlsx` | `proOnly: true` | XLSX workbook export |
+| KML | `.kml` | `proOnly: true` | Geographic KML export |
+| SQLite | `.sqlite` | `proOnly: true` | SQLite database export |
+
+The format list is rendered by the ExportScreen `fileFormat` section. `RenderFileFormat` displays the selected checkmark, title, description and Pro badge. Selecting a pro-only option routes through the subscription prompt before it is accepted (HBC **1374310–1374450** and the seven option producer around **1067481–1067585**).
+
+### Naming-pattern compatibility and selection
+
+The naming-pattern list is generated as 18 built-in sequences (also inventoried in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md)). Two behaviors are enforced in the ExportScreen picker:
+
+- Any preset whose ID contains `AGGREGATION_OPTION` is compatible only with Combined CSV (`.csv`). Selecting such a name with another format shows the localized incompatible-naming-pattern alert.
+- Selecting a naming preset containing `AGGREGATION_OPTION` while the selected format is `.csv` does not use it as an ordinary token. It can select that preset; the combined export then includes the aggregation-option token in the output naming sequence.
+
+Custom filename selection is separately gated through the subscription prompt. The built-in pattern list and `AGGREGATION_OPTION` check are in HBC **1374140–1374460**. Format selection rejects advanced formats through the corresponding entitlement guard; the option list's `proOnly` flags are not merely decorative.
+
+### Combined CSV — Aggregation Settings
+
+**Component:** `AggregationSettingsScreen`, HBC **1054490**. It edits five persisted state keys:
+
+| Setting key | UI title | Available values | Missing-value default |
+|---|---|---|---|
+| `resampling` | Resampling | `0.01s`, `0.1s`, `1s`, `10s`, `1min`, `10min` | `1s` |
+| `numericDownsampling` | Numeric Downsampling | `avg`, `median`, `min`, `max` | `avg` |
+| `categoricalDownsampling` | Non-Numeric Downsampling | `mode`, `first`, `last` | `mode` |
+| `upsampling` | Upsampling | `null`, `forward fill` | `null` |
+| `numericDownsamplingAbs` | Absolute Before Downsampling | `yes`, `no` | `no` |
+
+The options have explanatory descriptions and a question-mark help affordance that opens a fuller Alert explanation. The top of the screen renders an illustration based on the current resampling interval and aggregators, followed by the editable options. The help text defines left-labelled, closed-left/open-right resampling bins (for example a label at 2 seconds represents [2 s, 3 s)).
+
+The screen's state is initialized using the settings getters, so the defaults above also apply when the corresponding preference is absent. Its `beforeRemove` listener only persists its draft values in the `RESET` action branch, deferring the store setter call by 1 ms. The exact navigation action used by every caller should be confirmed in a UI fixture rather than assumed to be equivalent to a normal back/pop.
+
+The export screen converts these labels into worker arguments in `getAggregationFromState` (HBC around **1055419–1055460**):
+
+- `resamplingInterval`: seconds, mapped to 0.01, 0.1, 1, 10, 60 or 600.
+- `numericalGrouping`: selected numeric aggregator string.
+- `groupingAbsolute`: Boolean mapped from yes/no.
+- `categoricalGrouping`: selected categorical aggregator string.
+- `upsampling`: `forwardFill` or `null`.
+
+The export worker receives these options only for the Combined CSV route. The transform settings must not be conflated with per-sensor recording rates; they are export-time resampling and aggregation controls.
+
+**Anchors:** screen initialization/options and listener **1054490–1055555**; settings getters/defaults **573744–573838**; export conversion **1055419–1055460**.
+
+### Parquet in ZIP — Parquet Settings
+
+**Component:** `ParquetSettingsScreen`, HBC **1056940**. It exposes two settings:
+
+| Setting key | UI title | Available values | Missing-value default |
+|---|---|---|---|
+| `parquetPrecision` | Precision | Full, Compact | Full |
+| `parquetCompression` | Compression | Balanced, Smallest | Balanced |
+
+Help text explains:
+- **Full** stores decimal values without reducing precision. **Compact** stores numeric values as 32-bit floats (about seven significant digits). The app says time, `seconds_elapsed`, timestamp, latitude and longitude always retain full precision; it also notes that Android sensor values are already 32-bit, so the compact setting is expected to change Android export size very little.
+- Both compression choices use Zstandard. **Balanced** is faster to prepare; **Smallest** takes longer and makes the files a few percent smaller.
+
+The UI draft is initialized from `getParquetPrecision` and `getParquetCompression`, whose missing-value fallbacks are Full and Balanced. The screen's `beforeRemove` listener persists only on a `RESET` navigation action and defers the store update by 1 ms, like Aggregation Settings.
+
+The exporter maps the display values to native worker options via `getParquetOptionsFromState` (HBC around **1057242–1057260**):
+
+- `parquetCompressionLevel`: Balanced → 3; Smallest → 9.
+- `parquetCompact`: Full → false; Compact → true.
+
+The Parquet screen's footer warns that temporary files are created on-device and sufficient free storage is needed. The help text says convertible CSVs are written as `.parquet`; empty CSVs and files whose rows do not match their header remain CSV; audio, images and other non-converted files are included unchanged in the ZIP.
+
+**Anchors:** Parquet screen/options/listener **1056940–1057385**; settings getters/defaults **573706–573743**; exporter option conversion **1057242–1057260**.
+
+### Local rebuild implications
+
+1. Preserve the format IDs separately from display labels; `.csv` is Combined CSV, not ordinary CSV-in-ZIP.
+2. Keep the two free formats (CSV ZIP and JSON) separate from the five pro-gated formats in UI state, while making the rebuild's entitlement policy an explicit product decision.
+3. Treat Combined CSV resampling as an export pipeline setting with seconds-based bin widths and typed numeric/categorical aggregators.
+4. Preserve Parquet's fixed precision exceptions and Zstandard compression-level mapping if byte/schema parity is required.
+5. Keep naming-token compatibility tied to the selected output format; especially do not silently allow `AGGREGATION_OPTION` on JSON/ZIP/Parquet/XLSX/KML/SQLite.
+6. Verify how the nested settings routes return to ExportScreen and trigger the `RESET` save listeners. Static code shows that branch; physical navigation/dirty-state behavior remains untested.
+
+**Static conclusion:** all seven format choices, their pro flags, the two advanced-settings screens, option values/defaults, worker argument mappings, naming-format compatibility check and the UI's save-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
+
 ## 10. Remaining UI-analysis work
 
 Static component/navigation reconnaissance is now sufficient to identify the major local screen families and their entry points. The following work is still open:
