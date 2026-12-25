@@ -209,7 +209,7 @@ The splitRecording function's recording object path is not assigned from the upd
 A new current file directory does not automatically prove that the recording object passed to addRecording has a new path. Conversely, an unchanged current directory does not by itself prove a reducer collision unless the callback continues passing an already-catalogued path.
 
 
-## 5. Conditional behavior table
+## 6. Conditional behavior table
 
 | Input to addRecording | Reducer result | Consequence |
 |---|---|---|
@@ -220,7 +220,7 @@ A new current file directory does not automatically prove that the recording obj
 
 Path matching is strict equality; normalization, case folding, date comparison and segment-number comparison are not part of this reducer.
 
-## 6. Rebuild implications
+## 7. Rebuild implications
 
 1. Give each persisted segment a stable unique path or segment ID. Do not rely on the display title to distinguish segments.
 2. Keep the catalogue entry path aligned with the actual directory containing that segment's CSV/media files.
@@ -231,7 +231,7 @@ Path matching is strict equality; normalization, case folding, date comparison a
 
 These are rebuild design requirements derived from the reducer contract, not claims about the original UI's visible behavior under repeated scheduled splits.
 
-## 7. Remaining evidence
+## 8. Remaining evidence
 
 - [x] Trace the raw producer path to the scheduled callback: #38107 slot1/slot2 copy runRecordingStart arguments a1/a2; #35906 passes toggleRecording arguments a2/a3 into those positions; LoggerScreen's autoStart callsite provides minified register values r2/r60. Their semantic identity remains unresolved.
 - [ ] Establish whether the scheduled split callback always reuses an original recording object or receives an updated object after a prior split.
@@ -239,7 +239,7 @@ These are rebuild design requirements derived from the reducer contract, not cla
 - [ ] Repeat Time-of-Day mode where practical, and include a restart/recovery case.
 - [ ] Verify whether the segment-path list is consumed by stop/end recording, exports, deletion or catalogue reconstruction; don't assume an array push alone causes a persistent path record.
 
-## 8. Source anchors
+## 9. Source anchors
 
 | Behavior | Evidence |
 |---|---|
@@ -252,6 +252,11 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | Exact path predicate | HBC Function #32609 at 0x00829c42 |
 | Relative timer callback | HBC Function #38107 at 0x009004c6; raw call uses parent slot 152 and captured slots 1/2 |
 | Time-of-Day scheduler | HBC Function #38105 at 0x0090038f plus timer wrappers #38106/#38108 |
+| Segment-path list initialization | Component Function #3020 at 0x004f8251, offsets 0x0bdd–0x0be1 (slot 139); runRecordingStart #35908 at 0x008aa77d, offsets 0x0f40–0x0f44 resets slot 139 and 0x0f48–0x0f4c resets sidecar slot 141 |
+| Segment-path append | splitRecording Function #35910 at 0x008ac462, offsets 0x0fc–0x10e load slot 139 and push the supplied recording.path |
+| Stream-status callback registration | runRecordingStart Function #35908, offsets around 0x1520–0x153e calls createStream(getStream(), callback #38111) |
+| Stream callback guard and path-list read | Function #38111 at 0x00900559, offsets 0x11–0x1a (state === "streaming"), 0x55–0x60 (slot 139 length), 0x64–0x8e (sessionId and helper call) |
+| Historical segment stream backfill | Function #39137 at 0x0091be94, offsets 0x32–0xe3; getRecording(ownerKey,path), skip existing stream, updateRecording with sessionId and Stream tag |
 | Checkpoint branch effects | [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) |
 
 **Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. The slot-139 segment-path list's sole recovered consumer is a remote Stream-state callback that backfills session metadata/tags onto old catalogue entries; it has no local persistence consumer. The scheduled callback's raw argument path is mapped to runRecordingStart a1/a2, but the LoggerScreen producer values are not semantically resolved. **Unresolved:** whether a real scheduled split passes an already-catalogued path. No runtime catalogue fixture was run.
