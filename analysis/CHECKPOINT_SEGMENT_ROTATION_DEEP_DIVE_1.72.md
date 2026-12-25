@@ -1,7 +1,7 @@
 # Sensor Logger 1.72 — checkpoint and segment rotation deep dive
 
 **Target:** original Android APK 1.72 only  
-**Date:** 2026-12-23  
+**Date:** 2026-12-25  
 **Evidence:** retained 1.72 Hermes pseudo-source from Actions artifact `sensorlogger-1.72-export-analysis` (run [51320931877](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51320931877)); native file-writer Smali trace already retained in [RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md).
 
 This is static reverse engineering. Hermes pseudo-source is reconstructed output, not original JavaScript. No runtime checkpoint fixture was run.
@@ -202,7 +202,7 @@ The run-start path prepares optional `SensorZoo.json` and `StudyMetadata.json` d
 
 The native `createFile` path is create-only: it rejects when the destination already exists. It is not a safe overwrite or append primitive. A repeated sidecar write to the same directory can therefore reject rather than update an existing file.
 
-The exact relation between the no-argument post-catalogue helper in `splitRecording` and this sidecar helper remains a closure-binding item to verify; do not claim every split rewrites both sidecars until that binding is confirmed.
+The no-argument post-catalogue helper in `splitRecording` is now statically resolved: it loads parent environment slot 150, which Function #3020 stores as `writePerSegmentFiles` (HBC #21613). The split invokes it in the non-Camera-directory branch after `addRecording`; the alternate branch creates the Camera directory. The helper reads the shared slot-141 descriptor list and writes `<recordingsRoot>/<curFileDir>/<name>` with create-only `fs.createFile`. `runRecordingStart` also populates that list with optional `SensorZoo.json` and `StudyMetadata.json` entries and calls the same helper. The exact slot-141 contents at split time remain unresolved because the start generator has multiple state-dependent reset/build paths; do not claim every split definitely writes both sidecars. See [CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md).
 
 ## 6. P0-B conclusions and implementation implications
 
