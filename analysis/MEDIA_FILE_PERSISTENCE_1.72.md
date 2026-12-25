@@ -161,9 +161,7 @@ HBC photo flow: approximately 1447925–1448145.
 
 The callback receives a temporary photo URI/path and strips `file://` for filesystem operations. It contains separate remote-publishing and local-file branches. The remote branch reads the temporary file as base64 for configured HTTP Push/MQTT/Stream features; those remote features are outside the local rebuild scope.
 
-In the local branch, the temporary photo is either:
-- moved to `<current recording directory>/Camera/<timestamp>.jpg`; or
-- unlinked from its temporary location.
+In the local branch, the raw HBC contains both an `fs.mv` and an `fs.unlink` edge. The Boolean reduction below shows that the unlink edge is contradictory under the app's normal stable settings objects; the reachable local path is `fs.mv` to `<current recording directory>/Camera/<timestamp>.jpg`.
 
 The “Skip Writing” switch is not a standalone Camera preference. The Settings UI writes a `skip` field into the transport configuration object:
 
@@ -174,8 +172,8 @@ The LoggerScreen camera callback captures the HTTP Push, MQTT and Stream setting
 
 1. Strips `file://` from the temporary photo path (relative offsets `0x00b7–0x00cf`).
 2. Reads the configured `sendPhotos` flags from the HTTP Push/MQTT objects and, behind an outer-environment guard, the Stream object (`0x00d3–0x0108`). When the remote photo-send branch is selected, it reads the file as base64 and returns the image payload with width/height (`0x022e–0x0269`).
-3. Separately builds an internal local-retention flag from provider state. The visible bytecode reads HTTP Push `enabled`, `skip` and `sendPhotos`, and contains a guarded MQTT `skip`/`sendPhotos` branch (relative offsets `0x010b–0x014a)); the Stream and MQTT guards read outer module-environment slots 134 and 129 respectively.
-4. In the local-file branch, calls `fs.unlink(tempPath)` at `0x0205–0x0214` when that internal flag is true; otherwise calls `fs.mv(tempPath, recordingRoot/curFileDir/Camera/<timestamp>.jpg)` at `0x017f–0x01c6`.
+3. Computes a nominal local-unlink predicate from HTTP Push `enabled`, `skip`, `sendPhotos` and the guarded MQTT `skip`/`sendPhotos` values (relative offsets `0x010b–0x014a)); the Stream and MQTT guards read outer module-environment slots 134 and 129 respectively.
+4. At the raw branch level, a true predicate calls `fs.unlink(tempPath)` at `0x0205–0x0214`; false calls `fs.mv(tempPath, recordingRoot/curFileDir/Camera/<timestamp>.jpg)` at `0x017f–0x01c6`. Section 4.1.1 demonstrates why the unlink predicate cannot be true on the local-file branch for ordinary stable settings objects.
 
 ### 4.1.1 Raw-HBC Boolean reduction: the local unlink edge is contradictory
 
@@ -308,7 +306,7 @@ Static code establishes the intended normal paths, but not actual durability or 
 | MediaRecorder stop | Clears active flags and rejects E_AUDIO_RECORDINGSTOP | Whether partial MP4 is playable and whether later move is attempted |
 | Audio temporary-file move | Error is caught/reported | Whether source remains in cache, destination partial file exists, retry occurs |
 | Audio temporary-file unlink | Error is caught/reported | Whether temp file is left behind |
-| Camera photo move | Local move branch exists; callback's separate unlink Boolean is not fully proven | Exact destination/name and move failure cleanup |
+| Camera photo move | Local branch resolves to `fs.mv`; raw-HBC unlink predicate is contradictory/unreachable for ordinary stable settings objects | Move failure cleanup, output integrity and cancel/interruption behavior |
 | Camera video completion | MP4 is moved into Camera/; errors are logged | Partial/aborted video retention and file finalization |
 | Process death | Audio path metadata may enable best-effort move | Whether audioPaths survives every crash boundary; Camera media has no generic recovery |
 
