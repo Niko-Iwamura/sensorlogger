@@ -109,7 +109,92 @@ The LoggerScreen component's HBC pseudo-source creates the toggleRecording call 
 
 The remaining step is to resolve the actual runtime types/values of these captured arguments at the UI/manager boundary, or establish that a different recording-start coordinator is responsible for normal scheduled splitting. Until then, the duplicate-path catalogue risk stays conditional and no duplicate-segment bug is claimed.
 
-## 4. Why this matters with the conditional checkpoint branches
+## 4. The segment-path array's consumer is a Stream metadata callback
+
+The split generator appends each segment's supplied `recording.path` to parent environment slot 139 (the path list). This list is not used to construct local CSV/media filenames. Its recovered consumer is the stream-status callback created by `runRecordingStart`.
+
+### 4.1 Array initialization and reset
+
+The containing component is HBC Function #3020 at offset `0x004f8251`. Its constructor initializes slot 139 to an empty array at function-relative offsets:
+
+- `0x0bd9`: `StoreNPToEnvironment slot 138` (segment counter initial value);
+- `0x0bdd`: `NewArray`;
+- `0x0be1`: `StoreToEnvironment slot 139`;
+- `0x0be5`: `StoreNPToEnvironment slot 140`;
+- `0x0be9`: `NewArray`;
+- `0x0bed`: `StoreToEnvironment slot 141` (the separate sidecar descriptor array).
+
+At the start workflow, inner generator #35908 (offset `0x008aa77d`) resets both arrays again:
+
+- `0x0f40`: `NewArray`;
+- `0x0f44`: store new array in parent slot 139;
+- `0x0f48`: `NewArray`;
+- `0x0f4c`: store new array in parent slot 141.
+
+Thus slot 139 (segment paths) and slot 141 (optional JSON sidecar descriptors) are distinct arrays with distinct consumers. Do not conflate them.
+
+### 4.2 splitRecording appends the previous path
+
+The split generator is HBC Function #35910 at offset `0x008ac462`. On its segment bookkeeping path, raw bytecode at relative offsets `0x0fc–0x10e`:
+
+1. Loads parent slot 139.
+2. Reads its `push` method.
+3. Loads the supplied recording object's `path`.
+4. Pushes that path into slot 139.
+
+This occurs before the split code computes the new segment title and calls `addRecording` (around offsets `0x123–0x208`). Pseudo-source around 1443977–1444053 shows the same sequence.
+
+### 4.3 The sole recovered consumer: stream state becomes "streaming"
+
+The start workflow installs a callback when it creates a stream subscription:
+
+- Inner generator: HBC Function #35908 at offset `0x008aa77d`.
+- Loads `createStream` from its stream provider and obtains the current stream object with `getStream()` (relative offsets around `0x1520–0x1534)).
+- Creates callback HBC Function #38111 at relative offset `0x1539`.
+- Calls `createStream(getStream(), callback)` at relative offset `0x153e`.
+- Stores the returned subscription handle in parent slot 134.
+
+Callback #38111 is HBC Function #38111 at offset `0x00900559`, 171 bytes, 2 parameters.
+
+Its raw HBC control flow:
+
+| Function-relative offset | Operation |
+|---:|---|
+| `0x11–0x1a` | Read callback argument `state`; return unless it equals literal `"streaming"` |
+| `0x1e–0x34` | Add literal `"Stream"` to the captured `extraTags` set |
+| `0x39–0x50` | Read `sessionId`; if non-null, call the helper that updates the current recording object's `recordingStream.sessionId` |
+| `0x55–0x60` | Read parent slot 139 and check its `length`; return if no prior segment paths exist |
+| `0x64–0x6a` | Require callback `sessionId` to be non-null |
+| `0x6e–0x7f` | Copy slot 139 to a new array using array spread |
+| `0x83–0x8e` | Create and call helper #39137 with that path-array copy and the captured owner key |
+
+The helper #39137 is HBC Function #39137 at offset `0x0091be94`, 236 bytes. It iterates the copied paths. For each path:
+
+1. Calls the captured catalogue manager's `getRecording(ownerKey, path)`.
+2. Skips the path if there is no catalogue entry.
+3. Skips the entry if its `stream` field is already non-null.
+4. Otherwise calls `updateRecording(ownerKey, path, patch)`, where the patch:
+   - sets `stream: { sessionId: callback.sessionId }`;
+   - preserves existing tags (or starts with an empty list);
+   - adds literal `"Stream"` only if it is not already present.
+
+The helper uses `updateRecording`, not `addRecording`. The update is catalogue metadata only; it does not touch CSV writers, Metadata.csv, media file paths, file deletion or interrupted-recording recovery.
+
+### 4.4 Meaning for the local recording/saving pipeline
+
+The exact static purpose of slot 139 is now established: it retains segment path identifiers so that, if the associated Stream provider later reports a live `streaming` state with a session ID, the app can backfill that stream-session metadata and Stream tag onto already-created segment catalogue entries.
+
+This behavior belongs to remote streaming/session metadata. It is outside the local-only rebuild scope (no cloud synchronization, HTTP streaming, external sharing or remote publishing). For local recording persistence:
+
+- slot 139 is not the list that drives file creation or segment-directory rotation;
+- it is not consumed by CSV writer close/open logic;
+- it is not used by orphan recovery;
+- it is not used by local camera/microphone file finalization;
+- its only recovered consumer in this component is the `state === "streaming"` callback.
+
+This is why the segment path list should be documented for completeness but does not add a local filesystem persistence requirement.
+
+## 5. Why path identity still matters to addRecording
 
 The checkpoint generator has two main branches; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md):
 
@@ -122,6 +207,7 @@ The splitRecording function's recording object path is not assigned from the upd
 - catalogue object identity (recording.path), which addRecording uses to suppress duplicate entries.
 
 A new current file directory does not automatically prove that the recording object passed to addRecording has a new path. Conversely, an unchanged current directory does not by itself prove a reducer collision unless the callback continues passing an already-catalogued path.
+
 
 ## 5. Conditional behavior table
 
@@ -168,4 +254,4 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | Time-of-Day scheduler | HBC Function #38105 at 0x0090038f plus timer wrappers #38106/#38108 |
 | Checkpoint branch effects | [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) |
 
-**Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. The scheduled callback's raw argument path is mapped to runRecordingStart a1/a2, but the LoggerScreen producer values are not semantically resolved. **Unresolved:** whether a real scheduled split passes an already-catalogued path. No runtime catalogue fixture was run.
+**Static result:** addRecording is path-keyed and does not merge an existing path; splitRecording changes display metadata but does not assign recording.path in its own bookkeeping path. The slot-139 segment-path list's sole recovered consumer is a remote Stream-state callback that backfills session metadata/tags onto old catalogue entries; it has no local persistence consumer. The scheduled callback's raw argument path is mapped to runRecordingStart a1/a2, but the LoggerScreen producer values are not semantically resolved. **Unresolved:** whether a real scheduled split passes an already-catalogued path. No runtime catalogue fixture was run.
