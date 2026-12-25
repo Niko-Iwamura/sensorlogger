@@ -76,7 +76,7 @@ The stopRecording implementation is the separately traced HBC inner generator #3
 4. Only after CSV writer closure succeeds, stop/unload microphone audio and move/unlink its temporary media file.
 5. Continue its normal stop/diagnostic completion path.
 
-See [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md) for the exact inner stop order and writer-close failure behavior.
+See [STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md) for the exact inner stop order and writer-close failure behavior. The outer end callback's success-only resource teardown is separately traced in [END_CALLBACK_POST_STOP_CLEANUP_1.72.md](END_CALLBACK_POST_STOP_CLEANUP_1.72.md): failure to stop skips the callback array, timer cancellation, camera stop, polling/Bluetooth/checkpoint teardown, keep-awake/proximity restoration and recording-state reset.
 
 The key order is therefore:
 
