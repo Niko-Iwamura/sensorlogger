@@ -33,14 +33,66 @@ The module/dependency map resolves which object is being discussed:
 
 - The recording-manager JavaScript module is module ID **1987**; its factory is HBC Function **#1994**.
 - LoggerScreen is defined by module ID **3013**. Its dependency slot 15 resolves to module **1987**, and the `runRecordingStart` closure captures that manager object through parent environment slot 15. This is the same receiver on which #35908 reads and invokes `internalStartRecording`.
-- Compass Preview and Orientation Preview also import module **1987** and call its `subscribe` / `unsubscribe` API for preview sensor feeds. These are concrete callers of #16127, but they are not evidence that the main recording route invokes it.
-- Sensor Settings uses a different module, ID **1315**, which is the `ReactNativeBackgroundSensors` native adapter wrapper. Its direct native start call must not be attributed to recording-manager Function #16127.
+- Sensor Settings is module **3125**. It imports both the native adapter module **1315** and the manager module **1987**. The Settings preview path reads sensor information through the adapter's `getSensorInfo`, but obtains its live preview feed through manager `subscribe()` (#16127) and cleans it up through manager `unsubscribe()` (#16128). The call supplies `false`, a one-source descriptor (including `sampleFrequencyMs: 0` in the recovered path), and an event callback.
+- Compass Preview (module **3135**) and Orientation Preview (module **3137**) also import manager module **1987** and call its `subscribe()` / `unsubscribe()` API for preview sensor feeds.
 - A separate `startRecordingBackground` call occurs in SandboxScreen's callback Function **#30561** (the reconstructed pseudo-source region around line 1,478,251). That is sandbox acquisition, not the LoggerScreen recording-start path.
 
-This explains why a global search for `subscribe` or `startRecordingBackground` produces false positives. At present, the public manager `subscribe` method has identified preview-screen callers; the normal LoggerScreen route is confirmed to use the manager for `internalStartRecording`, but no manager-`subscribe` invocation is present in the direct start generator #35908. The normal recorder's actual native-acquisition start boundary remains unresolved.
+**Correction to the earlier draft:** Sensor Settings does not use module #1315 as a substitute for manager `subscribe()`. It uses #1315 for sensor information and #1987 for the subscription. All three identified preview screens use the manager API.
 
+### 2.2 Call-site census for the normal LoggerScreen route
 
-This is distinct from #34606's initial writer setup. The latter creates Metadata.csv and installs per-source CSV writer objects. Its event callback, #27379, checks the writer map and immediately returns when a source writer is absent.
+The 1.72 Hermes dependency/call-site census was extended across every module importing recording-manager module #1987 and native adapter module #1315.
+
+- In LoggerScreen module #3013, the only `.subscribe` property call is on the MQTT client (the `subscribeTopics` path); it is not the recording manager's method.
+- LoggerScreen's `.startRecording` call is `cameraRef.current.startRecording(...)` in its Camera Video callback. The other textual hit is the translation key `logger.startRecording`. Neither is a sensor bridge call.
+- The direct LoggerScreen recording generator #35908 calls `internalStartRecording`, but does not call manager `subscribe()`, native adapter `startRecording()`, or `startRecordingBackground()`.
+- Across the other modules importing #1987, the recovered actual manager-`subscribe()` call sites are Sensor Settings #3125, Compass Preview #3135 and Orientation Preview #3137. The call-site census did not find a normal-recorder subscription hidden in another static importer.
+- The native adapter's explicit foreground/background start wrappers are called by manager #1987's `subscribe()` implementation and by the separate SandboxScreen #3042 background-start route. No additional normal LoggerScreen start invocation was recovered.
+
+The result is a **negative call-site finding bounded to the recovered 1.72 HBC module graph**, not proof that the original application never starts normal recording sensors. The direct LoggerScreen route and its imported manager object are known; the acquisition-starting call is not located in that route.
+
+### 2.3 Android bridge lifecycle does not supply an implicit initial start
+
+The 1.72 native adapter Smali was checked to determine whether acquisition starts automatically when the React Native module or service is initialized.
+
+Source file in the generated 1.72 acquisition artifact: `analysis/native-adapters-smali/1.72/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali`. The corresponding service is `analysis/native-adapters-smali/1.72/smali/com/reactlibrary/BackgroundService.smali`.
+
+| Native method / callback | Recovered behavior | What it establishes |
+|---|---|---|
+| `initialize()` | Saves the React context, obtains the JS event emitter and Android `SensorManager`, constructs listener/helper objects, and registers lifecycle/activity listeners. | Module initialization does **not** call `Llz7.i()` or `Llz7.k()`; it is not the initial acquisition start. |
+| `startRecording(ReadableArray, double)` | Normalizes the batch interval (negative input falls back to 20 ms), stores interval state, calls `Llz7.i(descriptors)`, then `Llz7.k()`. | Foreground acquisition has an explicit native bridge entry point. |
+| `startRecordingBackground(...)` | Acquires the CPU wake lock, sets interval/background state, calls `Llz7.i(descriptors)`, and explicitly starts `BackgroundService` (foreground service on Android O+). | Background acquisition also requires an explicit bridge call. |
+| `BackgroundService.onStartCommand()` | Builds/posts the foreground notification, then calls `Llz7.k()`. | The service starts the already-configured sensor helper; it is not an independent trigger unless the service is started. |
+| `onHostPause()` | When the native helper is already active and the background service is not active, marks `didPause` and calls `Llz7.l()`. | This is teardown of an active foreground session on pause. |
+| `onHostResume()` | Calls `Llz7.k()` only when `didPause` was set by that pause path. | Resume can restart a previously active session; it does not explain the first start. |
+| `onHostDestroy()` / service `onDestroy()` | Call `Llz7.l()`. | Lifecycle destruction is cleanup, not acquisition start. |
+
+Raw Smali anchors:
+- `ReactNativeBackgroundSensorsModule.initialize()`: after wiring the context/emitter/SensorManager, it invokes `addLifecycleEventListener(this)` and `addActivityEventListener(this)`; there is no sensor start in this method.
+- `ReactNativeBackgroundSensorsModule.startRecording(ReadableArray, double)`: invokes `Llz7.i(ReadableArray)` followed by `Llz7.k()`.
+- `ReactNativeBackgroundSensorsModule.startRecordingBackground(...)`: invokes `Llz7.i(ReadableArray)`, starts the service through `startForegroundService` (or `startService` on older Android), and handles service-start failure by calling `Llz7.k()` directly.
+- `BackgroundService.onStartCommand()`: after notification setup, invokes `Llz7.k()`; `onDestroy()` invokes `Llz7.l()`.
+- `onHostPause()`, `onHostResume()` and `onHostDestroy()`: pause/resume/destroy handling as summarized above.
+
+The JS adapter wrapper for foreground start first registers the `data` event listener, then invokes the native `startRecording` method; its returned remove handle invokes native stop and schedules listener removal 50 ms later. Manager #16127 uses this wrapper for its foreground branch and the background wrapper for its background branch. That listener-before-native-start ordering is established **inside the adapter when it is actually called**; it does not establish that LoggerScreen calls it.
+
+### 2.4 ST-01 conclusion and remaining boundary
+
+The static evidence now rules out two tempting explanations:
+
+1. The native module does not start sensors merely because it was initialized.
+2. The normal LoggerScreen route is not shown calling the manager's public `subscribe()` method, while the identified preview and sandbox routes are distinct.
+
+The unresolved seam is therefore specific: **LoggerScreen's direct start path installs the recording-side writer state through `internalStartRecording`, but the recovered HBC call graph does not show the explicit native foreground/background start request that activates `Llz7`.** The corresponding native methods require an explicit call; lifecycle resume only restarts a session that was already active.
+
+Do not turn this into a claim that recording is impossible or that first-row loss is proven. The bundle/decompiler/caller inventory may still be missing a dynamic or externally mediated edge, and no original-device runtime trace was performed in this pass. The user's observed recordings are consistent with a functioning runtime path, but do not identify its entry point.
+
+**Remaining proof required**
+- Capture the original 1.72 runtime call sequence for native `startRecording` / `startRecordingBackground`, data event delivery, `internalStartRecording` entry/exit, writer-map insertion and first CSV append.
+- If runtime instrumentation is unavailable, inspect the outermost app/provider/navigation boundary and native bridge registration again, preserving the fact that the direct LoggerScreen generator has no such call.
+- Only after that, determine whether acquisition precedes writer-map installation and whether the conditional missing-writer event-drop path is reached.
+
+Until then, first-event loss remains a conditional source-level risk, not an observed defect.
 
 ## 3. Direct LoggerScreen start call sequence
 
