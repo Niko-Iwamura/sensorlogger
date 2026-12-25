@@ -125,8 +125,10 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Trace the Network recording polling path and native NetInfo lifecycle.
 - [x] Trace the separate native interface inventory helper (up/non-loopback IPv4, address and netmask).
 - [x] Trace microphone MediaRecorder permission, prepare, start, pause/resume, stop, duration, metering and release paths.
+- [x] Consolidate 1.72 microphone temporary-file move, checkpoint-specific finalization, dBFS CSV separation and interrupted-audio recovery into [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
 - [x] Trace temporary microphone file path and the checkpoint-time stop/unload + conditional move/unlink path.
 - [x] Trace camera module permission/status and start/stop/pause/resume/photo/snapshot APIs.
+- [x] Document local photo/video temporary-file handling, timestamp naming and Camera/ destinations in [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md); keep remote base64 upload paths out of local rebuild scope.
 - [x] Trace local camera photo/video media paths and video timestamp-to-destination move.
 - [x] Trace the JS Brightness polling getter and distinguish display brightness from TYPE_LIGHT illuminance.
 - [x] Trace the JS Activity enablement check, native motion event subscription/start/stop wrapper, timestamp and recorded payload.
