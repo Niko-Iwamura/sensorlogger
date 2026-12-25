@@ -52,7 +52,6 @@ jobs:
               smali/ss0.smali smali/x37.smali \
               smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
               smali/com/reactlibrary/BackgroundService.smali \
-              smali_classes2/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
               smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
@@ -68,7 +67,6 @@ jobs:
               smali/com/mrousavy/camera/react \
               smali_classes2/expo/modules/audio \
               smali_classes2/expo/modules/battery \
-              smali_classes2/expo/modules/brightness \
               smali_classes2/expo/modules/motionactivitytracker; do
               if [ -d "$decoded/$package" ]; then
                 mkdir -p "$dest/$(dirname "$package")"
@@ -146,9 +144,9 @@ jobs:
                   body = path.read_text(encoding="utf-8", errors="replace")
                   descriptor = next((x.strip() for x in body.splitlines() if x.startswith(".class ")), "descriptor unknown")
                   rows += [f"### {path.relative_to(root / version)}", f"- {descriptor}", "- methods:"]
-                  rows += [f"  - `{m.group(1)}`" for m in re.finditer(r"^\\.method\\s+(.+)$", body, re.M)]
+                  rows += [f"  - `{m.group(1)}`" for m in re.finditer(r"^\.method\s+(.+)$", body, re.M)]
                   rows.append("")
-          (root / "METHOD_INDEX.md").write_text("\\n".join(rows), encoding="utf-8")
+          (root / "METHOD_INDEX.md").write_text("\n".join(rows), encoding="utf-8")
           PY
       - name: Upload native acquisition source evidence
         uses: actions/upload-artifact@v4
@@ -183,11 +181,11 @@ jobs:
           for path in sorted(root.rglob("*.smali")):
               body = path.read_text(encoding="utf-8", errors="replace")
               descriptor = next((line.strip() for line in body.splitlines() if line.startswith(".class ")), "descriptor unknown")
-              methods = [match.group(1) for match in re.finditer(r"^\\.method\\s+(.+)$", body, re.M)]
+              methods = [match.group(1) for match in re.finditer(r"^\.method\s+(.+)$", body, re.M)]
               rows += [f"## {path.relative_to(root)}", f"- {descriptor}", "- methods:"]
               rows += [f"  - `{method}`" for method in methods]
               rows.append("")
-          output.write_text("\\n".join(rows), encoding="utf-8")
+          output.write_text("\n".join(rows), encoding="utf-8")
           PY
           git fetch origin "$GITHUB_REF_NAME"
           git reset --hard "origin/$GITHUB_REF_NAME"
