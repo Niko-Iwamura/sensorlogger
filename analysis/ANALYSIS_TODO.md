@@ -346,7 +346,7 @@ Do this after the high-risk source questions and required validation are explici
 
 1. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary only with new indirect-call evidence or runtime instrumentation.
 2. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
-3. **UI/evidence:** finish exhaustive defaults/dialog-state review and screenshot capture when an original 1.72 device is available; keep artifact paths and report anchors reproducible.
+3. **UI/evidence:** finish remaining captured-constant/locale defaults, entitlement/destination/failure dialog states and screenshot capture when an original 1.72 device is available; keep artifact paths and report anchors reproducible.
 4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
 5. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
 6. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
