@@ -30,7 +30,19 @@ The getter:
 
 The fallback cases for Barometer, Location, Light, Hinge and Activity return numeric `0` (the Location branch is HBC function #15329, pseudo-source case 345). Thus, for Location, **missing/invalid stored speed → getter result 0**. If the record contains a valid BigInt speed, that configured value is returned instead.
 
-This resolves the effective getter fallback/sentinel. It does not independently identify the initial persisted `sensorState.Location` record written by the settings-store initializer; the report deliberately distinguishes the getter's proven fallback from the not-yet-traced storage initializer.
+This resolves the effective getter fallback/sentinel. The saved setting and the effective fallback are separate layers: the app stores its whole settings object under AsyncStorage key `state`, while this getter supplies `0` when the loaded `sensorState.Location.speed` is absent or not a BigInt.
+
+### State persistence and startup rehydration
+
+The state path is now bounded to the following source calls:
+
+- Settings/context module **1563**, factory HBC Function **#1570** at `0x00485b1a`, assigns the literal `'state'` to its `STATE_KEY` environment slot (factory-relative offset `0x10c8`; absolute instruction offset `0x00486be2`).
+- Its `StateProvider` is HBC Function **#13680** at `0x005dcdef`. It initializes React state from its `initialState` prop and persists accepted state updates through AsyncStorage `setItem(STATE_KEY, JSON.stringify(nextState))`.
+- Startup resource loader module **3029** creates the initial-state flow; async generator **#39159** at `0x0091ccec` calls the native adapter's `getSensors()` (relative `0x12fe–0x1304`) and reads the saved state using AsyncStorage `getItem(STATE_KEY)` (relative `0x1370–0x1385`). It captures `JSON.parse` at relative `0x1359` and uses the returned JSON as persisted state input.
+- The loader's sensor-inventory work is separate from sensor-rate defaults. The visible startup mutations to `sensorState` in this function add disabled Watch entries on the iPad branch; the traced function does not assign a physical `Location.speed` value.
+- The Location row in the Sampling Frequency UI reads `getSensorSpeed(state, 'Location')`; it offers quick selections `1000` and `10000` ms, permits a 50–1,800,000 ms range, and calls `setSensorSpeed` for the explicit user selection. The helper is HBC Function **#13684** at `0x005dd04d`; it returns the per-source `speed` patch. Those quick selections are UI affordances, not the getter's missing-value default.
+
+**Important boundary:** this trace establishes the persistence key, provider save path, rehydration path, and the absence of a physical Location-speed assignment in the resource loader. It does not claim that every possible fresh-install/default-state constructor has been exhausted, or that a user-saved value is absent. For a state object with no valid Location speed, the concrete effective value remains the getter's numeric `0` sentinel.
 
 ### Start-time descriptor construction
 
@@ -139,7 +151,7 @@ Proven statically:
 - the native helper replaces the listed provider registrations rather than only changing the JS timestamp gate.
 
 Not proven by this static trace:
-- the persisted settings-store initializer for the Location speed record;
+- the complete fresh-install `initialState` object construction before it is passed to `StateProvider` (the storage key/rehydration and getter fallback are now traced);
 - actual callback cadence after setting zero or a manual interval;
 - whether every device/provider accepts and honours a zero-interval request in the same way;
 - timing or reliability under background execution, permission changes, provider loss or device-specific throttling.
