@@ -126,9 +126,9 @@ The helper is HBC Function **#16113**, offset `0x0061977f`, 109 bytes. Its raw H
 
 For the live recording call, the third argument is literal false. The underlying normal local-file branch therefore opens with truncation semantics.
 
-Critically, the helper does not await the stream-open Promise before returning the writer object. The map receives a writer object whose stream UUID Promise is still pending. Its flush/close closures await that Promise when they need the handle.
+Critically, the helper does not await the stream-open Promise before returning the writer object. The inline per-source callback #37549 likewise attaches a then handler and stores the Promise in the writer closure, but returns the descriptor from Array.map rather than returning/awaiting the Promise. The map receives a writer object whose stream UUID Promise is still pending. Its flush/close closures await that Promise when they need the handle.
 
-The ordinary CSV writer map is therefore installed synchronously as entries are constructed, while the native stream handles may still be opening asynchronously.
+The ordinary CSV writer map is therefore installed synchronously as entries are constructed, while the native stream handles may still be opening asynchronously. The consequences are traced in [STREAM_OPEN_READINESS_AND_FAILURE_1.72.md](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md): onNewData can admit rows to the pending buffer while open is unresolved; open failure is captured before buffer drain; a later native write failure occurs after buffer drain and the original flush path does not restore that chunk.
 
 ### 3.2 Sources excluded from ordinary CSV writers
 
