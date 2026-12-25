@@ -439,7 +439,9 @@ The Android MotionActivityTracker implementation is now traced from DEX: it uses
 
 ### Android Headphone source boundary
 
-The Android platform bridge's hasHeadphonePermission() returns the literal false in Hermes pseudo-source around 531135–531139. The permission-status path consequently marks Headphone denied on Android. There is no Android headphone sensor acquisition path in the inspected bridge. The app's microphone capture and microphone dBFS stream are separate features; do not reinterpret them as headphone capture.
+The Android platform bridge's `hasHeadphonePermission()` returns the literal false (HBC #13045 at `0x0050db38`); the permission-status and request wrappers map it to denied, and the recording permission gate returns false without prompting. The native `mz7.w` source map also has no Headphone entry, and `getSensors()` only returns names from that map that resolve through `Llz7.g(name)`. The source is therefore unavailable in this Android APK, not a permission that can be enabled by the user. See [the dedicated Android Headphone capability trace](ANDROID_HEADPHONE_SOURCE_CAPABILITY_1.72.md) for all HBC offsets and the exact false/denied branches.
+
+The app's Microphone capture and microphone dBFS stream are separate features; do not reinterpret them as Headphone capture.
 
 ## 7. MotionEventStore: bounded native sidecar spool and reachability
 
