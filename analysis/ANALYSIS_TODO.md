@@ -42,7 +42,7 @@ This file is the current work board, not a chronological research log. It separa
 | Rule Engine | **STATIC CLOSED / RUNTIME OPEN** | Local Rule Engine state/defaults, 7 condition types, 8 action types, 18 sensor namespaces, scheduler/cache, ordering, logs, sampling updates, trigger modes, limits and UI are documented in [the 1.72 Rule Engine report](RULE_ENGINE_RUNTIME_AND_UI_1.72.md). Runtime transition, freshness, action-race and output fixtures remain. MQTT-specific condition/template behavior is excluded from local parity. |
 | Records, filters and naming | **STATIC PARTIAL / RUNTIME OPEN** | Records/catalogue sort, tag, rename/delete and naming contracts are documented; the five-tab/53-route navigation and major local screen/control surfaces, including nested sampling and sensor settings, are mapped in [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). Screenshot geometry, dynamic UI states and geocoder/locale fixtures remain. |
 | Export formats | **STATIC CONTRACTS DOCUMENTED** | Output fixtures, ZIP temp-path/collision behavior, SQLite/Combined CSV/Parquet edge cases. |
-| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Static route map and major nested local settings controls are documented: five tabs, 53 root stack routes, 13 All Settings groups, five sampling groups with interval bounds/presets, Logger/Recordings/Details/Sensor surfaces, the Rule Engine routes, and the ExportScreen shell/dispatch. Exhaustive clean-install defaults, per-format export option controls, every dialog/validation state, screenshot geometry and physical-device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
+| Screen-by-screen UI parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Static route map and major nested local settings controls are documented: five tabs, 53 root stack routes, 13 All Settings groups, five sampling groups with interval bounds/presets, Logger/Recordings/Details/Sensor surfaces, Rule Engine routes, seven output formats, Combined CSV aggregation settings and Parquet precision/compression settings, plus ExportScreen dispatch. Exhaustive clean-install defaults, entitlement prompts, destination/failure dialogs, screenshot geometry and physical-device interaction states remain. See [the 1.72 UI inventory](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md). |
 | Rebuild handoff specification | **NOT COMPLETE** | Consolidate contracts, ownership boundaries, models and acceptance criteria. |
 
 **Reality check:** the deepest original-app reverse engineering so far is in native acquisition and recording/persistence. Metadata writer internals are not an outstanding static-analysis task. The main start-path acquisition boundary, a few static edge questions, runtime validation and UI inventory are the meaningful gaps.
@@ -310,7 +310,7 @@ Minimum screen groups:
 - [x] Static Sensor selection/per-sensor settings and nested local settings-control inventory; actual sensor availability, visual geometry and every validation state remain open.
 - [x] Static Logger and active recording component inventory, including start/end, checkpoint labels, annotation event path, settings shortcut and tap-to-wake overlay; active-state screenshots and physical interaction tests remain open.
 - [x] Static Records list, filter/sort, Details, bulk actions, rename and delete route/action inventory; complete dialogs and visual states remain open.
-- [x] Static ExportScreen shell, File Format/Naming Pattern section navigation, selected filename/format state, progress display and sharePaths dispatch documented in the 1.72 UI inventory. [ ] Per-format nested options, entitlement prompts, destination and failure dialogs remain open; the static export pipelines are documented separately.
+- [x] Static ExportScreen shell, File Format/Naming Pattern section navigation, selected filename/format state, progress display and sharePaths dispatch documented in the 1.72 UI inventory. [x] The seven format choices/entitlement flags, naming-pattern compatibility, Combined CSV options/defaults/worker mapping, and Parquet precision/compression options/defaults/worker mapping are now documented. [ ] Remaining UI work: rendered selection states, exact entitlement prompts, destination picker behavior, and error/failure dialogs.
 - [x] Sensor Zoo/local processing behavior and configuration flow are statically documented; visual/interaction capture remains open.
 
 Use CardNest only as an architecture/code-organization reference. Do not copy its UI.
@@ -349,10 +349,10 @@ Do this after the high-risk source questions and required validation are explici
 3. **UI/evidence:** finish exhaustive defaults/dialog-state review and screenshot capture when an original 1.72 device is available; keep artifact paths and report anchors reproducible.
 4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
 5. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
-6. **RT-05–RT-08:** validate sensors, Location, network, media and Sensor Zoo algorithms.
-8. **Export fixtures:** validate exact output for each supported format.
-9. **Records/UI matrix:** complete screen-by-screen functional and visual inventory.
-10. **P3:** consolidate implementation-ready contracts and acceptance tests.
+6. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
+7. **Export fixtures:** validate exact output for each supported format.
+8. **Records/UI matrix:** complete remaining dialogs, entitlement/destination/failure states and visual inventory.
+9. **P3:** consolidate implementation-ready contracts and acceptance tests.
 11. **MCP/remote integrations:** only after the local-only scope is complete.
 
 This order deliberately puts recording integrity ahead of export polish and UI cosmetics.
