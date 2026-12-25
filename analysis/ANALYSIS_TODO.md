@@ -141,7 +141,7 @@ There is no more static ST-04 work. Keep only the real-device/numeric algorithm 
 
 - Trace remaining device-state adapters not covered by the native acquisition helper.
 - Trace custom processor/plugin loading only where it affects local processing; exclude remote plugin services.
-- Resolve any remaining `segmentTitle` caller and its exact filename/label consumer. Current evidence does not establish automatic main-title assignment.
+- The `segmentTitle` consumer is resolved: the segment record receives `NNN - <location name>` when Smart Name/cache has supplied a value, otherwise `NNN - <date string>`. This does not mutate the main persisted recording title; the known title reducer callers pass explicit user-entered text. Keep this distinction in the rebuild contract.
 - Smart Name/cache miss-hit and candidate filtering are statically traced. Raw HBC now proves that reverse geocoding is asynchronous, attaches only a success `.then` callback, has no caller-level catch/retry/connectivity check, and does not block sensor event processing. If the native geocoder rejects, the segment-name closure stays unset; if it resolves empty/rejected candidates, the date-suffix fallback remains. Actual no-network native result and rejection diagnostics, plus geocoder-vs-checkpoint timing, remain runtime questions.
 - Camera photo persistence now traces the HBC branch and proves that HTTP Push/MQTT `skip` fields participate in the unlink-vs-move decision, alongside provider `enabled`/`sendPhotos` checks and optional outer-environment guards. The simplistic “Skip Writing always unlinks Camera photos” interpretation is not proven; exact truth table/runtime combinations remain open.
 - Keep the existing decompiler/environment-slot uncertainty explicit.
