@@ -244,7 +244,33 @@ Control behavior:
 
 **Static conclusion:** the major local controls in the Sampling Frequencies, Bluetooth, Location, Microphone, Camera, Additional Data, Recording Mechanism, Device Settings, Workflow, Checkpoint, Audio Indicator, Timestamps, Sampling Reference, Standardisation, Sensor Sections, Annotation Presets, and Export/Restore groups are now inventoried with handlers and source anchors. **Not concluded:** every localized string/validation state, every control default on a clean install, iPad geometry, actual rendered screenshots, or interaction success on a physical device.
 
-## 9. Remaining UI-analysis work
+## 9. Export route UI — format, naming and execution
+
+**Component:** `ExportScreen`, HBC pseudo-source **1374671**. The screen receives the selected recording array in its route params and initializes its local output name/format from the saved export preferences (`getFileName` / `getFileFormat`).
+
+### Visible structure
+
+- A Help action in the header opens the Sensor Logger resources URL (HBC **1374915–1375028**).
+- The main `SectionList` contains two settings sections:
+  - **File Format** (`fileFormat`)
+  - **Naming Pattern** (`fileNaming`)
+  These section rows navigate to the generic Settings route, with the selected section ID and current route context (HBC **1375033–1375171**).
+- A footer note is displayed below the settings sections (HBC **1375085–1375171**).
+- If the local File Server feature is available, a tip/action navigates to the File Server route. This is separate from selecting an export format (HBC **1375172–1375234**); its sharing/serving behavior is not part of the local export writer contract.
+- The bottom primary button is labelled according to singular/plural recording count. Its label changes to a progress indicator while export is in progress (HBC **1375235–1375324**).
+- When export completes successfully, the route calls `goBack()`; the export pipeline itself is covered in the export reports.
+
+### Action contract and state
+
+The primary button invokes `sharePaths` with the selected recordings and the current file format/name, plus aggregation, internal-file options and the state/settings inputs needed by the export worker (HBC **1375172–1375234**). The route-level action resolves back to the caller after the export Promise completes.
+
+A before-remove listener handles a navigation RESET by committing the current output format and filename through their setters (HBC **1374795–1374914**). This means a route reset and ordinary back navigation are not interchangeable for preference persistence.
+
+The screen passes an `exporting` progress value to its progress component. When the value is a BigInt, it is displayed as a percentage with one decimal place (HBC component `MaybeProgress`, **1375326–1375383**). The screen also calculates the absolute total duration across the selected recordings and compares it with a configured threshold to decide whether to render a hint bar (HBC **1375000–1375032**).
+
+**Static boundary:** the Export screen shell, format/naming navigation, selected filename/format state, progress presentation and export dispatch are mapped. The underlying option controls live in the `fileFormat` and `fileNaming` Settings sections; exact per-format nested toggles, entitlement messages, destination-picker behavior and failure-dialog states still require a dedicated control-by-control pass. Native output compatibility is documented separately in [the export format matrix](EXPORT_FORMAT_MATRIX_1.71_1.72.md).
+
+## 10. Remaining UI-analysis work
 
 Static component/navigation reconnaissance is now sufficient to identify the major local screen families and their entry points. The following work is still open:
 
