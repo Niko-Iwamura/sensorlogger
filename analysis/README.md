@@ -53,6 +53,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and 50 MiB cap, Metadata.csv replacement, createFile string-versus-URI branch semantics, checkpoint partial failure and durability limits. |
 | `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, derived export-variant cleanup, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics and nested media removal. |
 | `EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md` | ExpoBrightness native API, effective window/system brightness fallback and normalization, global Settings.System write permission, window overrides, JS polling path and version comparison. |
+| `ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md` | 1.72 five-tab navigation, 20 registered root-stack routes, 13 All Settings groups, and static interaction inventory for Logger, Recordings, Details, Sensor Settings and related local routes; nested control and screenshot work remains open. |
 
 ## Important interpretation notes
 
@@ -66,7 +67,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 
 ## Reproduce
 
-Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to regenerate the original APK/Hermes evidence and native Smali reports, including `original-apk-1.71/native-network-smali-trace.txt`. Run `.github/workflows/trace-recording-unresolved.yml` to regenerate the line-numbered recording, export, and catalogue/network HBC source traces and upload the combined Actions artifact. The human-readable continuation reports are maintained alongside the evidence.
+Run `.github/workflows/inspect-original-apks.yml` on `inspect-original-apks` to regenerate the original APK/Hermes evidence and native Smali reports. Run `.github/workflows/trace-recording-unresolved.yml` to regenerate the line-numbered recording, export, and catalogue/network HBC source traces. The 1.72 Hermes/native adapter extraction was last retained in [Actions run 51321212670](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51321212670); its artifact includes `analysis/native-adapters-smali/1.72/` and `analysis/smali-1.72-selected/`. The focused native-acquisition extraction is in [Actions run 51839391868](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51839391868), with `native-acquisition-smali/1.72/`. **These are artifact-internal paths, not directories checked into the current Git tree.** Actions artifacts are temporary; rerun the documented workflows to regenerate them. The human-readable findings are checked in alongside this evidence index.
 
 Tool versions, exit codes, logs and source inventories are retained so later reviewers can distinguish successful outputs from failed or unsupported decompiler passes.
 
@@ -95,8 +96,9 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Local battery, network, microphone and camera adapters](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md)
 - [Android Activity Recognition native pipeline](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md)
 - [Expo Brightness native adapter](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md)
+- [Original UI navigation and screen inventory — 1.72](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [LoggerScreen start coordinator and scheduled split argument trace — 1.72](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md)
 - [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
 
-Static evidence and runtime validation are deliberately distinguished. Reports identify unresolved behaviour rather than presenting inferred native implementation details as established facts. The core native sensor acquisition helper behind `Llz7` is documented in `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md`. Residual helper details (`ba`, `kx4`, `b41.Y`) and runtime/device validation remain open.
+Static evidence and runtime validation are deliberately distinguished. Reports identify unresolved behaviour rather than presenting inferred native implementation details as established facts. The core native sensor acquisition helper behind `Llz7` is documented in `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md`, including the `ba.run` delayed-queue dispatch, `kx4` fused LocationRequest builder and `b41.Y` sensor fallback selector. Those helpers are no longer static-analysis gaps; hardware delivery, provider throttling/batching, foreground-service policy, lifecycle outcomes and runtime/device validation remain open.
