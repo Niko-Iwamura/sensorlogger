@@ -147,6 +147,7 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Resolve fm0.c(int) transport-code mapping and the shared jp2 dispatch-key-25 refresh Runnable: onAvailable and onLinkPropertiesChanged schedule a main-Looper refresh after 250 ms; initial setup uses 0 ms.
 - [ ] Validate permission denial, captive portal, VPN, Ethernet, disconnected, Wi-Fi and cellular generation results on Android versions in scope.
 - [x] Resolve microphone stopAudio file disposition: quality !== disable moves to Microphone.<extension>; quality=disable with discardAudio=false unlinks; discardAudio is hardcoded false; keepSessionActive is a separate Audio session option.
+- [x] Trace media finalization error propagation: fs.mv and fs.unlink are in stopAudio HBC catch ranges; the catch calls captureException + console.log then completes, so a failed media move/unlink can be swallowed while outer stop continues. See [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
 - [x] Confirm Camera's remote sendPhotos branch reads base64 for HTTP Push/MQTT/Stream; these publishing features are excluded from the rebuild.
 - [x] Recover Camera settings fallbacks and CameraView props: Rear, Low, Images, 30 FPS, depth=false, flash=Off; format-based FPS clamp, photo/video/snapshot mode, microphone-permission audio gate and depth support gate.
 - [x] Recover exact Camera quality/resolution/lens defaults from HBC: Lowest/Low/Medium/High JPEG quality 20/40/80/90, preferred resolutions 640×480 / 1280×720 / 1920×1080 / max, lens order wide-angle → ultra-wide-angle → telephoto; confirmed identical in 1.71/1.72.
@@ -158,6 +159,7 @@ This is the working task list for reverse-engineering Sensor Logger Android 1.72
 - [x] Resolve MotionEventStore reachability: append is called by the manifest receiver only; no direct readAllAndClear caller exists and the receiver has no intent-filter, so the spool is not proven active.
 - [x] Trace Expo Battery receiver side-effects and prove the recorder uses getPowerStateAsync polling rather than battery event subscriptions; map state/level/power-mode events and observer registration/cleanup.
 - [ ] Validate MediaRecorder and CameraView output on actual Android devices, including background execution and permission denial.
+- [ ] Runtime-test microphone media move/unlink failure: force destination collision/rename failure, inspect source temp and destination bytes, and confirm whether stopRecording still emits its normal completion diagnostic.
 - [ ] Validate Activity state/confidence events and Brightness values against the original app on Android.
 
 **Evidence:** [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md](ACTIVITY_RECOGNITION_NATIVE_PIPELINE_1.71_1.72.md), [EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md](EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md), plus the native acquisition report for Location and SensorManager.
