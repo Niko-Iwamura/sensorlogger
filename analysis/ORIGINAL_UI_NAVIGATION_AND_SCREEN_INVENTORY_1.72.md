@@ -25,33 +25,67 @@ The navigator uses the app's bold font for header titles and regular font for ba
 
 ### Root stack routes
 
-The root `App` component registers the following native-stack routes at HBC lines **221642–222092**. The tab navigator is itself the `TopLevelTabBar` route.
+The root App native stack registers **53 Screen routes** (including the five-tab navigator as one route), in the declaration order below. The exact route-name literals were counted from HBC declarations at **221643–222677**; the earlier 20-route table was incomplete because it stopped after Aggregation Settings.
 
-| Route name | Identified component / purpose | Scope note |
-|---|---|---|
-| `TopLevelTabBar` | Five-tab navigator | Local entry point |
-| `View Sensor` | Sensor detail/settings view (`SensorSettings`) | Local |
-| `Details` | Recording directory details (`DetailsScreen`) | Local |
-| `Stream` | `StreamScreen` | Remote streaming; deferred |
-| `Settings Preview` | Preview settings view | Local preview |
-| `Questionnaire` | `QuestionnaireScreen` | Study workflow; optional study feature |
-| `Whats New` | `WhatsNewScreen` | Informational |
-| `Health Check` | `HealthCheckScreen` | Local diagnostics |
-| `Settings` | `SettingsSections` / section list | Local settings entry |
-| `Plot` | Plot view (`PlotsScreen`) | Local |
-| `Tags` | `TagsScreen` | Local catalogue/tag editing |
-| `Subscribe` | Subscription/pro screen | Entitlement UI |
-| `App Icon` | `AppIconScreen` | Presentation setting |
-| `Export` | `ExportScreen` | Local export plus excluded remote branches |
-| `Add Study` | `AddStudyScreen` | Study workflow |
-| `Create Study` | `CreateStudyScreen` | Study workflow |
-| `Storage Location` | `StorageLocationScreen` | Study-region selection; entitlement-gated |
-| `Study Detail` | `StudyDetailScreen` | Study workflow |
-| `Info Editor` | `InfoEditorScreen` | Recording/study metadata |
-| `Aggregation Settings` | `AggregationSettingsScreen` | Study/export aggregation |
+| # | Route name | Functional family / local scope |
+|---:|---|---|
+| 1 | TopLevelTabBar | Five-tab navigator; primary local entry point |
+| 2 | View Sensor | Per-sensor settings and preview; local |
+| 3 | Details | Recording directory details; local |
+| 4 | Stream | Remote streaming; deferred |
+| 5 | Settings Preview | Sensor preview/settings helper; local |
+| 6 | Questionnaire | Study workflow; optional |
+| 7 | Whats New | Informational |
+| 8 | Health Check | Local diagnostics |
+| 9 | Settings | Generic settings-section renderer; local |
+| 10 | Plot | Recording stream plot; local |
+| 11 | Tags | Recording tags editor; local |
+| 12 | Subscribe | Subscription/entitlement UI |
+| 13 | App Icon | Presentation setting |
+| 14 | Export | Recording export; local pipeline with separate remote/share branches |
+| 15 | Add Study | Study workflow; optional |
+| 16 | Create Study | Study workflow; optional |
+| 17 | Storage Location | Study data region; entitlement-gated |
+| 18 | Study Detail | Study workflow; optional |
+| 19 | Info Editor | Recording/study metadata editor |
+| 20 | Aggregation Settings | Aggregation/export configuration |
+| 21 | Parquet Settings | Parquet export configuration |
+| 22 | Join Study | Study workflow; optional |
+| 23 | All Settings | Settings-section index; local |
+| 24 | Sensor Zoo | Local Sensor Zoo/filter configuration |
+| 25 | Data Streaming | Remote transport configuration; deferred |
+| 26 | Rules Editor | Local Rule Engine; local |
+| 27 | Map Selector | Rule/geofence map selection; local Rule Engine support |
+| 28 | Rules Gallery | Local Rule Engine templates |
+| 29 | Rules Help | Local Rule Engine help |
+| 30 | Rules Settings | Local Rule Engine logging/rate-limit settings |
+| 31 | Rule Trigger | Local Rule Engine trigger mode |
+| 32 | Notification Editor | Rule notification text/icon editing |
+| 33 | Console | Live rule/debug console; local |
+| 34 | Cloud | Cloud account/features; deferred |
+| 35 | File Server | Local file-serving/share utility; separate from export writer |
+| 36 | Backups | Cloud backup management; deferred |
+| 37 | Cloud Recording | Cloud recording feature; deferred |
+| 38 | Cloud Recording Upload | Cloud upload flow; deferred |
+| 39 | Skills | Remote Skills/MCP feature; deferred |
+| 40 | Citations | Citation/resource screen |
+| 41 | Sandbox Hub | Sandbox/demo entry |
+| 42 | Sandbox | Sandbox/demo feature |
+| 43 | QR Scanner | QR/deep-link utility |
+| 44 | Story Details | Story workflow; optional/remote |
+| 45 | Add Story | Story workflow; optional/remote |
+| 46 | Create Story | Story workflow; optional/remote |
+| 47 | Story Template | Story workflow; optional/remote |
+| 48 | Story Template Details | Story workflow; optional/remote |
+| 49 | Story Wizard | Story workflow; optional/remote |
+| 50 | Orientation Preview | Local sensor preview |
+| 51 | Compass Preview | Local sensor preview |
+| 52 | Route | Route/map utility; local |
+| 53 | Update | Informational/update screen |
 
-**Evidence boundary:** these are registered route names from the root stack. Some screens are part of remote Studies/Stories/Streaming or subscription features and are not requirements for the local recording rebuild. HBC component declarations are indexed at AboutScreen **673647**, DetailsScreen **1065043**, RecordingsScreen **1157330**, StudiesScreen **1347030**, StoriesScreen **1362915**, LoggerScreen **1446436**, StorageLocationScreen **1520217**, SettingsSections **1520819**, SensorSettings **1530066**, SensorZooSectionsScreen **1534932**, and StudyDetailScreen **1149464**.
+These names are the registered route literals; the functional labels above are a scope guide, not a claim that every route is part of the recording workflow. Remote Cloud/Streaming/Skills, study/story collaboration and subscription services remain outside the local recording parity target. The five Rule Engine child routes (Rules Editor, Rules Gallery, Rules Help, Rules Settings, Rule Trigger) plus Notification Editor and Console are relevant to the local automation feature and are documented in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md).
 
+**Evidence boundary:** HBC route declarations **221643–222677**. Component declarations also include AboutScreen **673647**, DetailsScreen **1065043**, RecordingsScreen **1157330**, StudiesScreen **1347030**, StoriesScreen **1362915**, LoggerScreen **1446436**, StorageLocationScreen **1520217**, SettingsSections **1520819**, SensorSettings **1530066**, SensorZooSectionsScreen **1534932**, StudyDetailScreen **1149464**, RulesEditorScreen **1526596**, RulesGalleryScreen **1527631**, RulesHelpScreen **1528391**, RulesSettingsScreen **1528908**, RuleTriggerScreen **1529106**, and NotificationEditorScreen **1529336**.
 ## 2. Logger tab — recording and capture surface
 
 **Component:** `LoggerScreen`, HBC line **1446436** (component factory/module identity documented in the recording call-graph reports).
@@ -269,6 +303,10 @@ A before-remove listener handles a navigation RESET by committing the current ou
 The screen passes an `exporting` progress value to its progress component. When the value is a BigInt, it is displayed as a percentage with one decimal place (HBC component `MaybeProgress`, **1375326–1375383**). The screen also calculates the absolute total duration across the selected recordings and compares it with a configured threshold to decide whether to render a hint bar (HBC **1375000–1375032**).
 
 **Static boundary:** the Export screen shell, format/naming navigation, selected filename/format state, progress presentation and export dispatch are mapped. The underlying option controls live in the `fileFormat` and `fileNaming` Settings sections; exact per-format nested toggles, entitlement messages, destination-picker behavior and failure-dialog states still require a dedicated control-by-control pass. Native output compatibility is documented separately in [the export format matrix](EXPORT_FORMAT_MATRIX_1.71_1.72.md).
+
+## 9A. Local Rule Engine
+
+The Rules Editor and its child routes are not just a set of remote service screens. The Rule Engine runs in the local recording event path and supports local sensor/time/weekday/duration/geofence/Bluetooth conditions plus sampling, tag, annotation, pause/resume/end, notification and tone actions. Its cache, 60-second scheduler, 30-second freshness window, defaults, limits and failure/test boundaries are documented in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md). MQTT condition and remote template branches remain outside the local baseline.
 
 ## 10. Remaining UI-analysis work
 
