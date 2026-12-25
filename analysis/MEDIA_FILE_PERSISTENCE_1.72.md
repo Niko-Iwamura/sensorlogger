@@ -210,6 +210,41 @@ This is a best-effort move of a known temporary audio file to its recorded desti
 - Microphone recovery depends on retained `recordingData.audioPaths`, not merely the existence of an MP4 in cache.
 - Neither the camera path nor the audio path proves power-loss durability or file-container finalization after process death.
 
+## 6. Audio move/unlink failures are caught and logged by stopAudio
+
+The inner stopAudio generator is HBC Function #34609 at offset 0x0086de3f. Its raw HBC declares a single catch target at function-relative offset 0x305, with multiple protected ranges. Two ranges cover the actual media filesystem operations:
+
+| HBC protected range | Operation inside range | Catch target |
+|---|---|---|
+| 0x00ca–0x0120 | `fs.unlink(tempUri)` branch (call at 0x010c–0x0110) | 0x0305 |
+| 0x012c–0x0167 | `fs.mv(tempUri, audioPath)` branch (call at 0x014e–0x0156) | 0x0305 |
+
+The decompiler maps the catch target to pseudo-source case 411. That handler:
+
+1. Retrieves the caught error.
+2. Calls the captured `captureException(error)` helper.
+3. Calls `console.log(error)`.
+4. Falls through to case 473, which returns a completed generator result with `undefined`.
+
+In other words, a rejected media move or unlink is not rethrown through the stopAudio Promise on this path. The helper records/logs the failure, then completes.
+
+### Consequence for stop status
+
+The normal stopRecording generator awaits stopAudio after its CSV writer Promise.all succeeds. Because the media move/unlink rejection is swallowed by stopAudio's own catch path, the outer stop generator can continue to its downstream getRecordingMeta / "Stopped recording" diagnostic even though the audio file did not reach its intended destination or a temporary file was not removed.
+
+**Therefore, a successful stopRecording completion or Stopped recording diagnostic is not proof that Microphone.mp4 exists, is complete, or is playable.** File presence, size, hash and container validity must be checked independently.
+
+This is different from the earlier stop failure dependency: a rejected CSV writer close is rethrown by stopRecording before stopAudio is reached, whereas an audio move/unlink error is caught inside stopAudio and does not propagate through that helper's returned Promise.
+
+The source does not establish whether a failed move leaves the cache source intact, creates a partial destination, or can be retried later. Those are filesystem/runtime questions.
+
+**Evidence:**
+- HBC Function #34609 at 0x0086de3f.
+- Exception table entries `[0x00ca,0x0120,target=0x0305]` and `[0x012c,0x0167,target=0x0305]`.
+- Raw HBC catch block 0x0305–0x0333.
+- Pseudo-source stopAudio catch handler: case 411 (captureException + console.log), then case 473 (completed generator return).
+- Native mv failure behavior: ReactNativeBlobUtil.mv Smali 7961–8128, summarized in section 5.
+
 ## 6. Failure behavior and runtime questions
 
 Static code establishes the intended normal paths, but not actual durability or all error outcomes.
