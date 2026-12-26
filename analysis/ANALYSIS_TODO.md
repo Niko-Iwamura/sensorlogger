@@ -61,6 +61,7 @@ Known facts:
 - LoggerScreen is module **3013**. Its dependency slot 15 resolves to recording-manager module **1987** (factory HBC Function **#1994**).
 - The direct UI route is `toggleRecording` (#35906) → `runRecordingStart` (#35908).
 - In that generator, the Stream-provider status callback is registered, the `internalStartRecording` method reference is loaded, `gotData` (#21595) is called at relative offset `0x16b5`, and `internalStartRecording` is invoked at `0x17c5`.
+- `gotData` (#21595, `0x006b806c`) is a callback factory: it prepares Sensor Zoo/rule context and returns event-processing closure #30345 (`CreateClosure`/`Ret` at relative `0x442–0x44d`). That returned handler is passed to `internalStartRecording`; it does not start native acquisition.
 - The direct #35908 body does **not** call the manager's public `subscribe()` method.
 - Sensor Settings is module **3125**. It imports native adapter module **1315** for `getSensorInfo` and recording-manager module **1987` for preview `subscribe()` (#16127) / `unsubscribe()` (#16128).
 - Compass Preview (module **3135**) and Orientation Preview (module **3137**) also call manager module #1987's `subscribe()` / `unsubscribe()` API. These preview subscriptions are not evidence of main recording startup.
