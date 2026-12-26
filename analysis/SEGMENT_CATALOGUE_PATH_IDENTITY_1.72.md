@@ -102,7 +102,20 @@ The raw instructions therefore show two access paths: **slot 6 → nested slot 2
 
 **Boundary:** within-call object identity between the slot-6 path/title/stream object and the slot-5 catalogue object remains unproven. Nor does this trace establish whether either nested object or its `.path` is replaced between scheduled checkpoint callbacks. The timer's two arguments are not the direct values used by the successful branch.
 
-### 3.2 Conditional path-deduplication risk
+### 3.2 Provenance of the two captured frame references
+
+The raw wrapper/generator chain narrows the unresolved alias question but does not yet resolve it:
+
+- `splitRecording` is async wrapper #21616 at `0x006b8d71`. It obtains the closure environment with `GetParentEnvironment 0` and creates wrapper closure #30369 from that environment.
+- Wrapper #30369 at `0x007eb982` creates an 11-slot function environment (`CreateFunctionEnvironment ... 11`). It explicitly stores the two wrapper arguments in slots 0 and 1, then initializes generator bookkeeping slots 8, 9 and 10. Its 38-byte body has no explicit store to slots 5, 6 or 7 before it passes this environment to `CreateGenerator` for #35910.
+- Inner generator #35910 at `0x008ac462` reads slot 10 as its generator state, then reads slots 5, 6 and 7 at relative offsets `0x00be–0x00c6`. Slot 5 and slot 6 are subsequently treated as environment references; slot 7 is used in the error-reporting path. The path/title/Stream access path starts at slot 6 → nested slot 2; study metadata/tags/`addRecording` uses slot 5 → nested slot 2.
+- #35910 also executes `GetParentEnvironment 1` at relative offset `0x22`, which reaches the wrapper's parent environment for outer component/module values. Do not confuse this depth-1 scope with the depth-0 slot-5/6 references.
+
+**Interpretation limit:** the HBC proves the reads and the explicit stores listed above. It does not show where the values read from depth-0 slots 5/6/7 are supplied. Therefore it is not safe to call those slots undefined, and it is not safe to call the slot-5/nested-2 and slot-6/nested-2 objects aliases. This is now a specific closure-environment provenance gap rather than a vague decompiler-variable-name concern. The Hermes opcode reference describes `CreateFunctionEnvironment` as a new environment with the current enclosing environment as parent, `CreateGenerator` as taking a parent environment, and `GetParentEnvironment` level 0 as the closure environment (level 1 its parent); the v99 opcode table is available at [hermes-dec opcode reference](https://p1sec.github.io/hermes-dec/opcodes_table.html), with the corresponding environment model in [Hermes IR frames](https://github.com/facebook/hermes/blob/static_h/doc/IR.md).
+
+**Next static target:** inspect the relevant HBC scope metadata and caller/closure environment construction to identify how the depth-0 slots 5/6/7 are populated or represented. If the 1.72 bytecode contains no additional initializer/mapping evidence, keep the alias unresolved and move the question to runtime rather than inferring object identity.
+
+### 3.3 Conditional path-deduplication risk
 
 The successful branch reads a path from the slot-6/nested-slot-2 object, but passes the slot-5/nested-slot-2 object to `addRecording`. It does not assign a new `.path` to either object in this branch. The reducer compares `candidate.path` against the incoming slot-5/nested-slot-2 object's path and returns the original state unchanged on a match. Whether that catalogue object's path equals the separately appended slot-6 object's path, and whether later callbacks reuse either value, is not established by this call-site trace.
 
@@ -256,6 +269,7 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | addRecording reducer | HBC Function #25687 at 0x0072d78d; pseudo-source 570767–570800 |
 | Exact path predicate | HBC Function #32609 at 0x00829c42 |
 | Relative timer callback | HBC Function #38107 at 0x009004c6; raw call uses parent slot 152 and captured slots 1/2 |
+| Split wrapper/generator environments | #21616 at 0x006b8d71 creates #30369; #30369 at 0x007eb982 creates an 11-slot environment, explicitly stores slots 0/1/8/9/10, then creates #35910; #35910 reads depth-0 slots 5/6/7 at 0x00be–0x00c6 and depth-1 parent at 0x22 |
 | Time-of-Day scheduler | HBC Function #38105 at 0x0090038f plus timer wrappers #38106/#38108 |
 | Segment-path list initialization | Component Function #3020 at 0x004f8251, offsets 0x0bdd–0x0be1 (slot 139); runRecordingStart #35908 at 0x008aa77d, offsets 0x0f40–0x0f44 resets slot 139 and 0x0f48–0x0f4c resets sidecar slot 141 |
 | Segment-path append | splitRecording Function #35910 at 0x008ac462, offsets 0x0fc–0x10e load slot 139 and push the supplied recording.path |
