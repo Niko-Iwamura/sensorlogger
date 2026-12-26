@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Extract 1.72 recording-start and split closure evidence from checked-in HBC pseudo-source.
-
-The source is Hermes decompiler output, not original JavaScript. This report is an
-index of source windows and candidate environment assignments; raw HBC offsets
-remain primary wherever decompiler register names disagree.
-"""
+"""Extract focused 1.72 recording closure evidence from HBC disassembly and pseudo-source."""
 import gzip
 import re
 from pathlib import Path
 
-SOURCE = Path("analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz")
+PSEUDO = Path("analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz")
+HASM = Path("analysis/original-apk-1.72/original-app-1.72.hasm.gz")
 OUT = Path("analysis/CONTINUED_RECORDING_TRACE_1.72.md")
 
 def find_hits(lines, needle):
@@ -25,10 +21,24 @@ def add_window(out, lines, title, index, before, after):
                 render(lines, index - before, index + after),
                 "~~~", ""])
 
+def extract_hasm(function_ids):
+    """Stream the gzip disassembly and retain selected complete function blocks."""
+    found = {fid: [] for fid in function_ids}
+    current_id = None
+    with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            match = re.match(r"=> \[(?:Async )?function #(\d+)\b", line, re.I)
+            if match:
+                current_id = int(match.group(1))
+            if current_id in found:
+                found[current_id].append(line.rstrip("\n"))
+    return found
+
 def main():
-    if not SOURCE.is_file():
-        raise SystemExit(f"missing source archive: {SOURCE}")
-    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+    if not PSEUDO.is_file() or not HASM.is_file():
+        raise SystemExit("missing 1.72 Hermes pseudo-source or raw HBC disassembly archive")
+
+    with gzip.open(PSEUDO, "rt", encoding="utf-8", errors="replace") as stream:
         lines = stream.read().splitlines()
 
     names = {
@@ -40,10 +50,10 @@ def main():
     out = [
         "# Sensor Logger Android 1.72 — continued recording source trace",
         "",
-        "Generated from analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz.",
-        "This is reconstructed Hermes pseudo-source, not original JavaScript. The output is a navigation aid; raw HBC offsets and explicit bytecode operations remain primary.",
+        "Generated from the checked-in 1.72 Hermes pseudo-source and raw HBC disassembly.",
+        "The pseudo-source is reconstructed output, not original JavaScript. Raw HBC instruction listings below are the controlling evidence.",
         "",
-        f"Source line count: {len(lines)}",
+        f"Pseudo-source line count: {len(lines)}",
         "",
         "## Function marker inventory",
         "",
@@ -58,7 +68,7 @@ def main():
         markers = [(i, line.strip()) for i, line in enumerate(lines[lo:hi], lo)
                    if "Original name:" in line]
         out.extend(["## Enclosing component function-marker neighborhood", "",
-                    "The following marker list shows nested function declarations in the source region containing the start and split callbacks. It is not, by itself, proof of lexical identity.", ""])
+                    "Nested function declarations around runRecordingStart/splitRecording; navigation only, not proof of lexical identity.", ""])
         for i, line in markers[:180]:
             out.append(f"- line {i + 1}: {line[:240]}")
         out.append("")
@@ -66,13 +76,11 @@ def main():
     for name in ("runRecordingStart", "splitRecording", "toggleRecording", "checkpoint"):
         hits = names[name]
         for n, index in enumerate(hits[:3], 1):
-            before = 14
             after = 320 if name == "splitRecording" else (500 if name == "runRecordingStart" else 180)
-            add_window(out, lines, f"{name} occurrence {n}", index, before, after)
+            add_window(out, lines, f"{name} occurrence {n}", index, 14, after)
 
     if names["runRecordingStart"] and names["splitRecording"]:
-        a = names["runRecordingStart"][0]
-        b = names["splitRecording"][0]
+        a, b = names["runRecordingStart"][0], names["splitRecording"][0]
         lo, hi = max(0, a - 3000), min(len(lines), b + 1800)
         rx = re.compile(r"(?:_closure\d+|_env_r\d+)_slot(?:5|6|7)\b")
         candidate = [(i, line.strip()) for i, line in enumerate(lines[lo:hi], lo)
@@ -80,7 +88,7 @@ def main():
         out.extend([
             "## Candidate lexical environment slot 5/6/7 references",
             "",
-            f"Scanned source lines {lo + 1}-{hi}; found {len(candidate)} lines. "
+            f"Scanned pseudo-source lines {lo + 1}-{hi}; found {len(candidate)} lines. "
             "These decompiler variable names are leads only, not a bytecode-level slot map.",
             "",
         ])
@@ -90,30 +98,58 @@ def main():
             out.append(f"- ... {len(candidate) - 240} additional matching lines omitted.")
         out.append("")
 
-        rx = re.compile(r"(?:_closure\d+|_env_r\d+)_slot(?:5|6|7)\s*=")
-        stores = [(i, line.strip()) for i, line in enumerate(lines[lo:hi], lo)
-                  if rx.search(line)]
-        out.extend(["## Candidate stores to lexical environment slots 5/6/7", "",
-                    f"Scanned source lines {lo + 1}-{hi}; found {len(stores)} matching assignments.", ""])
-        for i, line in stores[:160]:
-            out.append(f"- {i + 1}: {line[:360]}")
-        if len(stores) > 160:
-            out.append(f"- ... {len(stores) - 160} additional assignments omitted.")
-        out.append("")
+    # Raw HBC functions central to the unresolved split environment chain.
+    targets = [3020, 21616, 30369, 35910, 35908, 38107]
+    blocks = extract_hasm(targets)
+    out.extend([
+        "## Raw HBC function extraction",
+        "",
+        "The raw disassembly uses explicit function IDs, bytecode offsets and environment operands. Function #3020 is filtered to closure/environment instructions; the smaller wrapper/generator functions are shown in full.",
+        "",
+    ])
+    for fid in targets:
+        block = blocks[fid]
+        if not block:
+            out.extend([f"### Function #{fid}", "", "No matching function header was found in the raw disassembly.", ""])
+            continue
+        header = next((x for x in block if x.startswith("=> [")), block[0])
+        out.extend([f"### Function #{fid}", "", f"Header: {header.strip()}", ""])
+        if fid == 3020:
+            keep = []
+            for i, line in enumerate(block):
+                if any(op in line for op in (
+                    "<CreateFunctionEnvironment>", "<GetParentEnvironment>",
+                    "<CreateClosure>", "<StoreToEnvironment>",
+                    "<LoadFromEnvironment>", "<CreateGenerator>"
+                )):
+                    lo, hi = max(0, i - 2), min(len(block), i + 3)
+                    for j in range(lo, hi):
+                        if j not in keep:
+                            keep.append(j)
+            out.append("Environment/closure instruction windows (with two adjacent lines):")
+            out.append("")
+            out.append("~~~text")
+            out.extend(block[i] for i in keep)
+            out.append("~~~")
+            out.append("")
+        else:
+            out.extend(["~~~text", *block, "~~~", ""])
 
     out.extend([
         "## Interpretation boundary",
         "",
-        "- The split generator wrapper/environment mechanics are separately documented in RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md and SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md.",
-        "- A pseudo-source closure variable name must not be equated automatically with raw HBC LoadFromEnvironment depth/slot coordinates.",
-        "- A match in this report is a candidate producer only. It must be cross-checked against the corresponding raw HBC function's environment creation and store/load instructions before changing the alias conclusion.",
-        "- If the parent frame references remain opaque after that check, preserve the unresolved boundary and use a multi-checkpoint original-APK fixture.",
+        "- Function #3020 creates and stores the splitRecording closure; its environment stores must be mapped against Function #21616 and the generator wrapper #30369.",
+        "- Function #30369's local environment and Function #35910's environment loads must be read as explicit HBC depth/slot operands, not inferred from pseudo-source closure variable names.",
+        "- Do not declare parent slot 5/nested slot 2 and parent slot 6/nested slot 2 aliases unless the raw closure/environment producer path proves object identity or assignment from the same register/reference.",
+        "- If raw HBC leaves the references opaque, preserve the unresolved boundary and use a multi-checkpoint original-APK fixture.",
         "",
     ])
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
     for name, hits in names.items():
-        print(f"{name}: {len(hits)} marker(s)")
+        print(f"{name}: {len(hits)} pseudo-source marker(s)")
+    for fid, block in blocks.items():
+        print(f"Function #{fid}: {len(block)} raw-disassembly line(s)")
 
 if __name__ == "__main__":
     main()
