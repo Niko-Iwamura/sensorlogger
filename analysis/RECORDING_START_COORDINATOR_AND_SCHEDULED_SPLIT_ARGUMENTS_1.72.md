@@ -188,6 +188,8 @@ The successful bookkeeping path in #35910 begins at relative offset 0x0be and co
 
 Thus the path/title/Stream operations and the catalogue metadata/addRecording operations use distinct captured frame slots. The bytecode does not prove whether the nested JavaScript objects alias. The success branch assigns no new `.path` to either captured object. The successful path does not read #30369's wrapper argument slots 0/1; the error/alternate branch around #35910 offset 0x22b onward uses a different outer environment and should not be projected onto the success path.
 
+The closure chain narrows where the unknown references live. Async wrapper #21616 (`0x006b8d71`) gets its closure environment with `GetParentEnvironment 0` and creates wrapper #30369. Wrapper #30369 (`0x007eb982`) creates an 11-slot function environment, writes argument slots 0/1 and generator bookkeeping slots 8/9/10, then passes that environment to `CreateGenerator` for #35910. The inner #35910 generator reads depth-0 slots 5/6/7 at relative `0x00be–0x00c6`, treating slots 5 and 6 as environment references, and separately reads depth-1 parent at `0x22`. No explicit store to depth-0 slots 5/6/7 appears in #30369's 38-byte wrapper body. This leaves an exact source-level provenance question: where those frame references are supplied or represented. The bytecode still does not justify calling them undefined or assuming slot-5/nested-2 and slot-6/nested-2 alias. See the [segment identity report](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), section 3.2, for the raw instruction evidence and boundary.
+
 ### 4.3 Catalogue identity consequence
 
 The catalogue reducer uses strict path equality:
@@ -213,7 +215,7 @@ The segment-path accumulator at parent slot 139 is separate: its only recovered 
 | Does direct LoggerScreen start call manager #16127 subscribe? | No direct read/call appears in #35908. | Identify any indirect/external caller or establish the actual native acquisition route. |
 | What occurs before internalStartRecording in the direct route? | Stream-provider registration and gotData execute first; method invocation is at #35908 0x17c5. | Runtime event timing and whether acquisition has already begun. |
 | Which object supplies the segment-path string and which is catalogued? | Parent slot 6/nested slot 2 supplies the `.path` appended to slot 139; parent slot 5/nested slot 2 is passed as the recording argument to addRecording. | Whether those two nested object values alias/share a path, and whether they refresh between callbacks. |
-| Can repeated splits be suppressed by the reducer? | Yes. A repeated path is strictly deduplicated; the same within-call object is passed to addRecording and its path is not changed by the split-success branch. | Multiple-checkpoint fixture to establish whether successive invocations reuse or refresh the path/object and what catalogue rows result. |
+| Can repeated splits be suppressed by the reducer? | Yes, if the path on the incoming parent-slot-5/nested-slot-2 catalogue object already exists; the reducer is strict path-keyed. | Resolve whether this incoming path equals the separately read parent-slot-6/nested-slot-2 path and whether either value changes between callbacks. |
 
 ### Required original-APK fixtures
 
@@ -245,6 +247,7 @@ No runtime fixture is claimed complete by this report.
 | Relative split callback | #38107 at 0x009004c6; loads split closure slot 152 and arguments slots 1/2, then calls #21616. |
 | Split callback creation / environment | #35908 at 0x008aa77d, relative offset 0x122f; argument slot copies around 0x1848–0x1854. |
 | Split wrapper and argument storage | #21616 at 0x006b8d71; #30369 at 0x007eb982, stores callback arguments into its environment slots 0/1. |
+| Split environment provenance | #30369 uses `CreateFunctionEnvironment` size 11; writes 0/1/8/9/10; #35910 reads depth-0 slots 5/6/7 (0x00be–0x00c6) and parent depth 1 (0x22). |
 | Split success bookkeeping | #35910 at 0x008ac462, offsets 0x0be–0x208; path read 0x105, title write 0x129, metadata/tags and reducer call 0x17a–0x208. |
 | addRecording identity predicate | Reducer #25687 at 0x0072d78d; strict path predicate #32609 at 0x00829c42. |
 | Segment-path Stream metadata consumer | Callback #38111 at 0x00900559; historical update helper #39137 at 0x0091be94. |
