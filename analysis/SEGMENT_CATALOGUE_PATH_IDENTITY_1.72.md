@@ -123,6 +123,18 @@ The async wrapper #21616 at 0x006b8d71 creates wrapper closure #30369 from its p
 
 **Still open:** the exact producer/reassignment lifecycle for the captured parent-slot-5 frame's nested slot 2 between separate scheduled checkpoint callbacks. This matters because the addRecording reducer deduplicates on strict path equality and splitRecording does not assign a new path in the successful branch. The current raw trace proves same-object identity within one callback, but does not yet prove whether a later callback receives a refreshed recording object/path or reuses the same one.
 
+### 3.2A Wrapper and generator environment chain
+
+The raw wrapper bodies are now available in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md); the earlier apparent absence was caused by the extraction script failing to recognize Generator function headers.
+
+- Async wrapper #21616 at 0x006b8d71 obtains its depth-0 parent environment and creates the #30369 closure from it.
+- Generator wrapper #30369 at 0x007eb982 creates an 11-slot function environment. It stores parameter 1 at slot 0, parameter 2 at slot 1, and generator bookkeeping values at slots 9, 10 and 8, then creates inner generator #35910. No explicit store to wrapper slots 5, 6 or 7 occurs in that 38-byte body.
+- Inner generator #35910 reads its depth-0 slots 5/6/7 at 0x00be–0x00c6. The successful path reloads slots 5/6 at 0x00e8/0x00ec; slot 5 is the recording-side frame, slot 6 is the supporting helper/state frame, and slot 7 is used by the catch/error path. The depth-1 parent is separately loaded at 0x22.
+
+**Checkpoint control:** wrapper #30368 at 0x007eb95c creates a 7-slot environment, stores args0/1 and bookkeeping slots3/6/5, and creates #35909. The checkpoint inner generator explicitly writes its depth-1 parent into its own slot2 at 0x00ae. This is a different generated layout and does not establish the binding for split slots5/6/7.
+
+**Interpretation limit:** absence of explicit stores in #30369 is an observed instruction fact. It does not prove that the values later read by #35910 are undefined, inherited in a particular way, or erroneous. The exact lexical-scope binding/provenance of #35910's depth-0 slots5/6/7 remains open pending scope metadata mapping or runtime observation. Do not equate these environment slots with slots5/6/7 in Function #3020's separate module-import environment.
+
 ### 3.3 Conditional path-deduplication risk across callbacks
 
 The within-call identity is now resolved: the path appended to slot 139 and the recording.path evaluated by addRecording come from the same parent-slot-5 / nested-slot-2 object. The catalogue reducer therefore compares the path of that same object; there is no longer an unresolved slot-5-versus-slot-6 object-alias question.
