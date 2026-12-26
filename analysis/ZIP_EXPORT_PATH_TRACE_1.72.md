@@ -12,6 +12,131 @@ The pseudo-source is reconstructed output, not original JavaScript. Raw HBC inst
 - Function #37753: => [Function #37753  of 32 bytes]: 2 params @ offset 0x008f06c2
 - Function #39957: => [Function #39957 ?anon_0_ of 24 bytes]: 1 params @ offset 0x009358b5
 
+## Raw creators of seed functions
+
+This census scans the full HBC listing for CreateClosure/CreateGenerator references to the selected seed functions and records the enclosing function identity.
+
+### Creators of function #15492
+
+References: 1
+
+#### Raw line 164336 — parent #1860
+
+Parent header: => [Function #1860 "" of 2038 bytes]: 8 params, frame size=32, strict=1, exc handler=0, debug info=0  @ offset 0x0049cef4
+
+
+~~~text
+
+Bytecode listing:
+
+==> 00000000: <CreateFunctionEnvironment>: <Reg8: 4, UInt8: 57>
+==> 00000003: <LoadParam>: <Reg8: 8, UInt8: 2>
+==> 00000006: <LoadParam>: <Reg8: 6, UInt8: 6>
+==> 00000009: <LoadParam>: <Reg8: 7, UInt8: 7>
+==> 0000000c: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 15492>  # Function: [#15492 processQueue of 32 bytes]: 1 params @ offset 0x00604b7f
+~~~
+
+### Creators of function #15493
+
+References: 1
+
+#### Raw line 164390 — parent #1860
+
+Parent header: => [Function #1860 "" of 2038 bytes]: 8 params, frame size=32, strict=1, exc handler=0, debug info=0  @ offset 0x0049cef4
+
+
+~~~text
+==> 000000e0: <TryGetById>: <Reg8: 20, Reg8: 3, UInt8: 0, string_id: 41>  # String: 'Object' (Identifier)
+==> 000000e6: <GetByIdShort>: <Reg8: 19, Reg8: 20, UInt8: 1, string_id: 34>  # String: 'defineProperty' (Identifier)
+==> 000000eb: <NewObjectWithBuffer>: <Reg8: 18, UInt16: 27, UInt16: 46561>  # Object: {'enumerable': true, 'get': null}
+==> 000000f1: <CreateClosure>: <Reg8: 17, Reg8: 4, function_id: 15554>  # Function: [#15554 get of 15 bytes]: 1 params @ offset 0x00607ed7
+==> 000000f6: <PutOwnBySlotIdx>: <Reg8: 18, Reg8: 17, UInt8: 1>
+==> 000000fa: <LoadConstString>: <Reg8: 17, string_id: 55681>  # String: 'formatSpeed' (Identifier)
+==> 000000fe: <Call4>: <Reg8: 17, Reg8: 19, Reg8: 20, Reg8: 6, Reg8: 17, Reg8: 18>
+==> 00000105: <CreateClosure>: <Reg8: 17, Reg8: 4, function_id: 15493>  # Function: [#15493 queueExportTask of 40 bytes]: 2 params @ offset 0x00604b9f
+~~~
+
+### Creators of function #18497
+
+References: 1
+
+#### Raw line 215048 — parent #2488
+
+Parent header: => [Function #2488 "" of 675 bytes]: 8 params, frame size=21, strict=1, exc handler=0, debug info=0  @ offset 0x004ce15c
+
+
+~~~text
+==> 0000025e: <StoreToEnvironment>: <Reg8: 4, UInt8: 9, Reg8: 3>
+==> 00000262: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 18494>  # Function: [#18494 isPasswordProtected of 211 bytes]: 2 params @ offset 0x0063f90b
+==> 00000267: <StoreToEnvironment>: <Reg8: 4, UInt8: 10, Reg8: 3>
+==> 0000026b: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 18495>  # Function: [#18495 unzipWithPassword of 247 bytes]: 4 params @ offset 0x0063f9de
+==> 00000270: <StoreToEnvironment>: <Reg8: 4, UInt8: 11, Reg8: 3>
+==> 00000274: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 18496>  # Function: [#18496 zipWithPassword of 403 bytes]: 4 params @ offset 0x0063fad5
+==> 00000279: <StoreToEnvironment>: <Reg8: 4, UInt8: 12, Reg8: 3>
+==> 0000027d: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 18497>  # Function: [#18497 zip of 356 bytes]: 3 params @ offset 0x0063fc68
+~~~
+
+### Creators of function #34916
+
+References: 1
+
+#### Raw line 1162361 — parent #28269
+
+Parent header: => [Generator function #28269 "?anon_2_prepareExport" of 62 bytes]: 7 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0079b929
+
+
+~~~text
+==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+==> 0000002d: <LoadConstZero>: <Reg8: 0>
+==> 0000002f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 0>
+==> 00000033: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 0>
+==> 00000037: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 34916>  # Function: [#34916 ?anon_2_prepareExport of 755 bytes]: 7 params @ offset 0x00876158
+~~~
+
+### Creators of function #37753
+
+References: 1
+
+#### Raw line 1444620 — parent #34916
+
+Parent header: => [Function #34916 "?anon_2_prepareExport" of 755 bytes]: 7 params, frame size=31, strict=1, exc handler=1, debug info=0  @ offset 0x00876158
+
+
+~~~text
+==> 00000254: <StoreToEnvironment>: <Reg8: 7, UInt8: 9, Reg8: 8>
+==> 00000258: <NewArray>: <Reg8: 8, UInt16: 0>
+==> 0000025c: <StoreToEnvironment>: <Reg8: 7, UInt8: 10, Reg8: 8>
+==> 00000260: <GetGlobalObject>: <Reg8: 8>
+==> 00000262: <TryGetById>: <Reg8: 9, Reg8: 8, UInt8: 16, string_id: 44>  # String: 'Promise' (Identifier)
+==> 00000268: <GetById>: <Reg8: 8, Reg8: 9, UInt8: 17, string_id: 41101>  # String: 'all' (Identifier)
+==> 0000026e: <GetByIdShort>: <Reg8: 10, Reg8: 11, UInt8: 18, string_id: 187>  # String: 'map' (Identifier)
+==> 00000273: <CreateClosure>: <Reg8: 7, Reg8: 7, function_id: 37753>  # Function: [#37753  of 32 bytes]: 2 params @ offset 0x008f06c2
+~~~
+
+### Creators of function #39957
+
+References: 1
+
+#### Raw line 1679774 — parent #39830
+
+Parent header: => [Async function #39830 "" of 32 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x0093110b
+
+
+~~~text
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39957>  # Function: [#39957 ?anon_0_ of 24 bytes]: 1 params @ offset 0x009358b5
+~~~
+
+
 ## Nested function graph
 
 Extracted 15 functions total (seed count 6; bounded descendants up to 36).
