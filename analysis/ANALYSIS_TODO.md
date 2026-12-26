@@ -86,28 +86,28 @@ Known facts:
 
 **Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), and [native acquisition Smali report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
-### ST-02 — Resolve split-recording captured-object identity
+### ST-02 — Resolve split-recording path reuse across checkpoints
 
-**Status: STATIC BOUNDARY DOCUMENTED / RUNTIME OPEN.** Another generic HBC environment-name pass is unlikely to settle JavaScript object aliasing. Keep this as a controlled multiple-checkpoint observation unless new direct assignment/call evidence appears.
+**Status: STATIC IDENTITY CLOSED / RUNTIME PATH-REUSE OPEN.** The within-call recording-object alias is now proven from raw HBC. The only remaining question is whether successive scheduled checkpoint callbacks reuse the same recording object/path or observe a refreshed object/path.
 
 Known facts:
-- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; these are not proven to be the successful catalogue branch's owner/record object.
-- In #35910 (offset `0x008ac462`), the successful bookkeeping branch loads separate captured environment references at relative offsets `0x00be` and `0x00c2`.
-- The path appended to the segment-path accumulator is read from the object reached through the first captured frame at `0x0105`–`0x010e). The same captured object is passed to `segmentTitle` at `0x0113`–`0x0129`, which writes its `title`.
-- Study metadata and tags are updated through an object reached through the other captured frame; `addRecording` is loaded and invoked at `0x01f6`–`0x0208` with that frame's owner and recording values.
-- The successful branch contains no assignment to the captured recording object's `path`.
-- The reducer uses strict `candidate.path === incoming.path` identity and returns the original state unchanged on a match. It does not merge changed title/tags into an existing row.
+- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; these are stored by wrapper #30369 in slots 0/1. The successful #35910 branch does not read those wrapper argument slots.
+- In successful #35910, frame A is loaded from the parent environment's slot 5 and frame B from slot 6. Frame A holds the owner and recording object; frame B supplies the helper/manager references.
+- The same nested **A.slot2** reference is loaded for every recording-object operation in the successful branch: `.path` read and segment-path append (0x105–0x10e), argument to `segmentTitle` and `.title` assignment (0x113–0x129), optional `.stream` assignment (0x12f–0x161), `Object.assign` target for study metadata (0x17a–0x191), `.tags` assignment (0x19f–0x1f0), and final `addRecording` recording argument (0x204). The final owner argument is A.slot1 at 0x200.
+- Therefore, the path/title/metadata/tag object is the **same JavaScript object reference** passed to `addRecording` during that split invocation. This is directly evidenced by repeated loads from the same captured frame slot, not inferred from decompiler variable names.
+- The successful branch does not assign a new value to A.slot2's `.path`.
+- The reducer uses strict `candidate.path === incoming.path` identity. If the next call supplies a path already in the catalogue, it returns the original state unchanged and does not merge changed title/tags/study metadata.
 
-**What cannot be concluded statically:** the fact that the successful branch reaches values through two different captured lexical environments does not establish whether those environment slots contain the same JavaScript object instance, references to copies, or related objects. The decompiler's `_env_r18` / `_env_r17` register names are not object-identity evidence. No confirmed repeated-path collision or missing catalogue row has been demonstrated.
+**What cannot be concluded statically:** the within-call alias is no longer uncertain. The remaining gap is cross-call state: the static trace does not establish whether A.slot2 or its `.path` field is refreshed/replaced between successive #38107 callbacks, or whether the same already-catalogued path is supplied again. Thus repeated-path suppression is a conditional risk, not a proven missing-row defect.
 
 **Remaining runtime fixture**
 1. Start one recording with a short Relative checkpoint interval.
 2. Capture the catalogue and filesystem immediately before and after checkpoint 1 and checkpoint 2.
 3. Record each segment directory/path, title, tags, catalogue row count and whether an existing row is updated or left unchanged.
 4. Repeat in Time-of-Day mode and, separately, with active microphone enabled.
-5. Compare the observed identities and path strings against the reducer's strict path rule.
+5. Correlate each callback's recording-object/path value with the reducer result.
 
-**Done when:** a runtime trace or reproducible original-app fixture proves whether successive successful checkpoint catalogue writes reuse the same path or use distinct paths. Until then retain this as a conditional risk, not a bug.
+**Done when:** a runtime trace confirms whether successive scheduled callbacks reuse or refresh the recording object/path and establishes the actual catalogue-row behavior. Until then retain path reuse as a conditional risk, not a confirmed bug.
 
 **Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
 
