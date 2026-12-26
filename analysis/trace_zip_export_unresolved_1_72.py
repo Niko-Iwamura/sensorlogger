@@ -41,14 +41,14 @@ def extract_function_graph():
     ring = []
     with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as f:
         for lineno, line in enumerate(f, 1):
-            ring.append(line.rstrip("\\n"))
+            ring.append(line.rstrip("\n"))
             if len(ring) > 8:
                 ring.pop(0)
-            hm = re.match(r"=> \\[(?:(?:Async|Generator) )?function #(\\d+)\\b", line, re.I)
+            hm = re.match(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b", line, re.I)
             if hm:
                 current_id = int(hm.group(1))
                 current_header = line.rstrip("\\n")
-            cm = re.search(r"function_id: (\\d+)\\b", line)
+            cm = re.search(r"function_id: (\d+)\b", line)
             if cm and int(cm.group(1)) in creator_census:
                 creator_census[int(cm.group(1))].append({
                     "parent_id": current_id,
