@@ -31,7 +31,7 @@ def extract_hasm(function_ids, target_offsets):
     headers_near = []
     with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
         for line in stream:
-            match = re.match(r"=> \[(?:Async )?function #(\d+)\b", line, re.I)
+            match = re.match(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b", line, re.I)
             if match:
                 current_id = int(match.group(1))
                 offset_match = re.search(r"@ offset (0x[0-9a-f]+)", line, re.I)
