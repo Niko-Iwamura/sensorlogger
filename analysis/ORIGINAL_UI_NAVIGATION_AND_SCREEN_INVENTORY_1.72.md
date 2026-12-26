@@ -80,7 +80,7 @@ The root App native stack registers **53 Screen routes** (including the five-tab
 | 49 | Story Wizard | Story workflow; optional/remote |
 | 50 | Orientation Preview | Local sensor preview |
 | 51 | Compass Preview | Local sensor preview |
-| 52 | Route | Route/map utility; local |
+| 52 | Route | Location Sensor Zoo Route Editor; linear-referencing polyline, labels/mileposts, GeoJSON import and bundled samples; local |
 | 53 | Update | Informational/update screen |
 
 These names are the registered route literals; the functional labels above are a scope guide, not a claim that every route is part of the recording workflow. Remote Cloud/Streaming/Skills, study/story collaboration and subscription services remain outside the local recording parity target. The five Rule Engine child routes (Rules Editor, Rules Gallery, Rules Help, Rules Settings, Rule Trigger) plus Notification Editor and Console are relevant to the local automation feature and are documented in [RULE_ENGINE_RUNTIME_AND_UI_1.72.md](RULE_ENGINE_RUNTIME_AND_UI_1.72.md).
@@ -209,9 +209,19 @@ The screen acquires temporary preview data through the recording manager's `subs
 
 Some sections configure excluded remote services; their presence in the original UI does not make them in-scope for local parity. The Settings list conditionally marks Data Streaming/Standardisation/Sensor Zoo as active based on their current store settings, and Rule Engine based on its enable flag (HBC **1521105–1521185**).
 
+### Route Editor — Location linear referencing
+
+**Component:** `RouteEditorScreen`, HBC around **1542280–1545622**; bundled sample declarations continue to approximately **1546900**. The Route root-stack entry is the Location Sensor Zoo route editor, not just a generic map utility.
+
+The editor loads the saved `zooLocation.Route`, validates/decodes its polyline and per-point labels, and provides map point-add, marker drag, sortable-point reorder, point label, delete, Undo, Clear, GeoJSON import and 17 bundled samples. It is read-only in study mode. Unsaved changes have a discard/back guard; Save writes through the shared route setter only when the Location filter is enabled and not in System mode.
+
+Its persisted model separates encoded polyline geometry from per-point values. The shared Route contract enforces a 5,000-point cap; text labels have a separate 32 UTF-16 code-unit limit and spreadsheet-formula-prefix restriction. During recording, the Location filter projects fixes onto the route and appends `distance`, `marker` and `offset` to Location output.
+
+The detailed behavior and the apparent GeoJSON importer file-size/state-slot defect are documented in [ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md). The defect remains a static candidate pending an original-app import fixture.
+
 ### Sensor Zoo screens
 
-`SensorZooSectionsScreen` begins at HBC **1534932**. The local categories are Orientation (AHRS), Step Counter, Compass and Location; the category/configuration behaviors and filter defaults are covered in [SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md). The screen is a local configuration route, distinct from the Skills/MCP marketplace path.
+`SensorZooSectionsScreen` begins at HBC **1534932**. The local categories are Orientation (AHRS), Step Counter, Compass and Location; the category/configuration behaviors and filter defaults are covered in [SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md). The Route Editor is the Location category's local linear-referencing tool, documented separately above. The screen is a local configuration route, distinct from the Skills/MCP marketplace path.
 
 ## 7. Other local and informational routes
 
