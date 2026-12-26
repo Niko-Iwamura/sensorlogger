@@ -34,7 +34,7 @@ This file is the current work board, not a chronological research log. It separa
 | Android sensor acquisition | **STATIC CLOSED** | Device/rate/timestamp/lifecycle fixtures. |
 | Recording start and writer admission | **STATIC PARTIAL / RUNTIME OPEN** | HBC importer/call-site census and native bridge lifecycle are checked; normal LoggerScreen's initial sensor-start handoff is not found in the recovered JS route. Runtime call tracing is required; event-admission and stop/failure fixtures remain. |
 | CSV writer, flush and close | **STATIC CLOSED** | Runtime disk/write/close failure and concurrency fixtures. |
-| Checkpoint and segment rotation | **STATIC PARTIAL / RUNTIME OPEN** | Successful split reads path/title/Stream through parent slot 6/nested slot 2 but updates study metadata/tags and calls addRecording with parent slot 5/nested slot 2; alias and cross-checkpoint reuse remain unresolved. Ordinary vs active-microphone, failure and crash fixtures also remain. |
+| Checkpoint and segment rotation | **STATIC CONTRACT DOCUMENTED / RUNTIME OPEN** | Normal CSV branch: splitRecording awaits checkpointRecording, which snapshots the just-finished curFileDir via getRecordingMeta, advances curFileDir, then opens replacement writers. Subsequent ordinary checkpoints therefore receive distinct paths. Active-audio + enabled-Microphone bypasses the metadata snapshot and CSV rotation; its catalogue/media identity remains a targeted fixture. Partial-close, crash, schedule/DST and Microphone.mp4 replacement tests remain. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | NTP timestamp correction | **STATIC CLOSED / RUNTIME OPEN** | NTP preference/default/UI gates, UDP4 NTP exchange, 8-attempt success-only median, offset/delay formula, three-hour refresh, session-state retention, non-system event timestamp correction and Camera timestamp fallback are documented in [the NTP report](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). Network accuracy, failure timing and clock-change fixtures remain. |
@@ -362,16 +362,15 @@ Do this after the high-risk source questions and required validation are explici
 
 ## 10. Recommended execution order
 
-1. **ST-01:** resolve the normal LoggerScreen native-acquisition boundary only with new indirect-call evidence or runtime instrumentation.
-2. **ST-02:** resolve segment captured-object/path identity with a controlled multiple-checkpoint fixture.
-3. **UI/evidence:** the first-install accent index remains unknown; finish entitlement/destination/failure dialog states and screenshot capture when an original 1.72 device is available; runtime-check whether an OS locale change affects an already-running app; keep artifact paths and report anchors reproducible.
-4. **RT-01/RT-02:** validate start admission, stop, checkpoint and segment behavior.
-5. **RT-03/RT-04:** validate recovery, metadata and writer failure/crash boundaries.
-6. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
-7. **Export fixtures:** validate exact output for each supported format.
-8. **Records/UI matrix:** complete remaining dialogs, entitlement/destination/failure states and visual inventory.
-9. **P3:** consolidate implementation-ready contracts and acceptance tests.
-11. **MCP/remote integrations:** only after the local-only scope is complete.
+1. **RT-01 — Start/admission/stop:** obtain a device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate start, immediate stop, final batch, registration failure and stop cleanup.
+2. **RT-02 — Checkpoint/segment:** verify ordinary CSV directory and catalogue progression; separately test active-audio + Microphone checkpoint behavior, Microphone.mp4 replacement, sidecars, schedule boundaries and partial rotation failure.
+3. **RT-03 — Recovery/Metadata.csv:** test orphan-directory discovery, metadata bytes, timezone rewrite and metadata-write failure/crash windows.
+4. **RT-04 — Writer durability:** inject disk-full/partial-write/close failures and process death; record exact persisted bytes without claiming power-loss durability unless measured.
+5. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
+6. **Export fixtures:** validate exact output for each supported format.
+7. **Records/UI matrix:** complete remaining dialogs, entitlement/destination/failure states and visual inventory.
+8. **P3:** consolidate implementation-ready contracts and acceptance tests.
+9. **MCP/remote integrations:** only after the local-only scope is complete.
 
 This order deliberately puts recording integrity ahead of export polish and UI cosmetics.
 
