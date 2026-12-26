@@ -5244,10 +5244,10 @@ Function #30368 (checkpoint wrapper) and #30369 (split wrapper) are both 38-byte
 1258532: => [Function #30370 "onPress" of 53 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9a8
 ~~~
 
-## HBC parser references to wrapper #30369 / offset 0x007eb982
+## HBC parser references to split wrapper #30369 / offset 0x007eb982
 
 Scanned 110676 parser-output lines; recorded 1 bounded matches (maximum 80).
-This section is an index only; it does not substitute for the raw instruction body.
+This section is an index cross-check; the raw wrapper body is extracted in Function #30369 above.
 
 ### Parser output around line 100930
 
@@ -5433,8 +5433,9 @@ This section is an index only; it does not substitute for the raw instruction bo
 
 ## Interpretation boundary
 
-- Function #3020 is the enclosing component/module factory. Its own environment slots 5/6/7 are imported dependency wrappers and must not be equated automatically with the depth-0 slots read by #35910 through the async-wrapper/generator environment chain.
-- Function #35910's successful branch reloads parent slot 5 for path/title/stream/study metadata/tags and the addRecording recording argument. This establishes same-object use within one successful split call.
-- The remaining question is whether parent-slot-5 nested slot 2 is mutated or replaced between separate scheduled callbacks; do not infer runtime catalogue outcomes without that producer/callback lifecycle mapping or a multi-checkpoint fixture.
-- The wrapper is searched both by function ID and its recorded bytecode offset, because the current disassembly extraction did not return a block labelled #30369.
+- Function #21616 obtains its parent environment at depth 0 and creates closure #30369 from it. Function #30369 creates an 11-slot function environment, stores wrapper arguments in slots 0/1 and generator bookkeeping in slots 8/9/10, then creates generator #35910. No explicit store to wrapper slots 5/6/7 appears in #30369's 38-byte body.
+- Generator #35910 reads its depth-0 environment slots 5/6/7 at 0x00be-0x00c6. On the success path, slots 5/6 are reloaded at 0x00e8/0x00ec and slot 5 supplies the recording frame used for path/title/stream/study metadata/tags and addRecording. Its depth-1 parent is separately loaded at 0x22.
+- As a control, checkpoint wrapper #30368 uses a 7-slot environment and stores args0/1 plus bookkeeping slots 3/6/5. Its inner generator #35909 explicitly writes its depth-0 slot 2 from the depth-1 parent at 0x00ae. This is a different generated layout; it does not by itself explain split slots 5/6/7.
+- The absence of explicit slot5/6/7 stores in #30369's body is an observed instruction fact, not proof that those runtime values are undefined or that recording fails. Their producer/capture binding remains unresolved until the compiler's environment layout/scope metadata or runtime values are mapped.
+- Within one successful split callback, #35910 uses the same slot5/nested2 recording object for the appended path and final addRecording argument. Whether that captured object/path is refreshed between distinct scheduled callbacks remains open; use a multi-checkpoint fixture before asserting catalogue duplication or loss.
 
