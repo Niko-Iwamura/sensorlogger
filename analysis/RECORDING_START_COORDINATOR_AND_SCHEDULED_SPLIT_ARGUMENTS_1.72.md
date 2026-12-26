@@ -206,6 +206,18 @@ else:
 
 The path appended to slot 139 and the recording.path seen by the reducer are now statically tied to the same object within the successful callback. The split branch does not assign a new path, so the reducer can still suppress a later insertion when a subsequent callback passes an object with a path already in the catalogue. Whether that happens in practice depends on the still-unresolved cross-callback refresh/reuse behavior.
 
+### 4.4 Raw split-wrapper environment chain and checkpoint control
+
+The wrapper bodies are now recovered in the generated trace report. The earlier missing-body report was caused by the extraction regex not recognizing Generator function headers, not by missing bytes in the HBC artifact.
+
+- Async wrapper #21616 (0x006b8d71) obtains its parent environment at depth 0 and creates closure #30369 from it.
+- Split generator wrapper #30369 (0x007eb982) creates an 11-slot function environment; it stores its two parameters in slots0/1 and generator bookkeeping in slots8/9/10, then creates inner generator #35910. No explicit stores to wrapper slots5/6/7 appear in this 38-byte body.
+- Inner generator #35910 reads depth-0 slots5/6/7 at 0x00be–0x00c6. On the success path, slots5/6 are reloaded at 0x00e8/0x00ec; slot5 supplies the recording-side frame, slot6 supporting helpers/state, while slot7 participates in the error path. Its depth-1 parent is loaded separately at 0x22.
+
+Checkpoint control differs: wrapper #30368 (0x007eb95c) creates a 7-slot environment and writes args0/1 plus bookkeeping slots3/6/5. Its inner generator #35909 explicitly stores the depth-1 parent environment into its own slot2 at 0x00ae. This comparison does not, by itself, explain split's slots5/6/7.
+
+**Boundary:** the lack of explicit stores to split wrapper slots5/6/7 is a bytecode observation, not proof that the runtime values are undefined or that the split operation fails. Their exact lexical-scope binding remains unresolved. Function #3020's own slots5/6/7 belong to a separate module environment and cannot be used to fill in this mapping. The next static target is Hermes scope/environment metadata for #30369/#35910; otherwise capture those values at runtime.
+
 ## 5. Static conclusions and open work
 
 | Question | Static result | Still open |
