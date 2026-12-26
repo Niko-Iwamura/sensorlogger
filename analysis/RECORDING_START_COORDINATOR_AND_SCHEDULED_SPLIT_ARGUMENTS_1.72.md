@@ -177,18 +177,20 @@ The async splitRecording wrapper is #21616 at 0x006b8d71. Its generator wrapper 
 
 ### 4.2 What the successful split branch actually reads
 
-The successful bookkeeping path in #35910 begins at relative offset 0x0be and completes around 0x208. It reads two different captured frame references from parent environment slots 5 and 6:
+The successful bookkeeping path in #35910 begins at relative offset 0x00be. Its register values must be followed through the later explicit reloads:
 
-- At 0x105–0x10e, parent slot 6/nested slot 2 supplies `.path`, which is appended to the component's segment-path list (parent slot 139).
-- At 0x113–0x129, parent slot 6/nested slot 2 is passed to `segmentTitle`; the returned value is assigned to that object's `.title`.
-- At 0x12f–0x161, optional Stream metadata is assigned to the parent-slot-6/nested-slot-2 object.
-- At 0x17a–0x191, `Object.assign` instead uses parent slot 5/nested slot 2 as its target for study metadata.
-- At 0x19f–0x1f0, combined tags are assigned to the parent-slot-5/nested-slot-2 object's `.tags` field.
-- At 0x1f6–0x208, `addRecording` is loaded from parent slot 6/nested slot 38; owner comes from parent slot 5/nested slot 1 and the recording argument comes from parent slot 5/nested slot 2 (loaded at 0x204).
+- 0x00e8: load parent slot **5** into r18.
+- 0x00ec: load parent slot **6** into r17.
+- 0x0105: load nested slot 2 through r18, so path comes from **parent slot 5 / nested slot 2**; append it to the component's slot-139 path accumulator.
+- 0x0113–0x0129: reload parent slot 5 / nested slot 2, pass it to segmentTitle, and assign the returned value to the same object's title.
+- 0x0137–0x0161: reload the same parent-slot-5 / nested-slot-2 object and assign optional stream metadata. Parent slot 6 provides the camera recorder object.
+- 0x0167–0x0191: reload parent slot 5 / nested slot 2 as the Object.assign target for study metadata. Parent slot 6 provides getStudyMeta.
+- 0x0197–0x01f0: read and replace tags on the same parent-slot-5 / nested-slot-2 object.
+- 0x01f6–0x0208: load addRecording from parent slot 6 / nested slot 38; load owner from parent slot 5 / nested slot 1; load the recording argument from **parent slot 5 / nested slot 2**.
 
-Thus the path/title/Stream operations and the catalogue metadata/addRecording operations use distinct captured frame slots. The bytecode does not prove whether the nested JavaScript objects alias. The success branch assigns no new `.path` to either captured object. The successful path does not read #30369's wrapper argument slots 0/1; the error/alternate branch around #35910 offset 0x22b onward uses a different outer environment and should not be projected onto the success path.
+**Conclusion:** path/title/stream, study metadata, tags, and the catalogue recording argument all use the same parent-slot-5 / nested-slot-2 object. Parent slot 6 is a supporting helper/state frame. The earlier conclusion that the path/title/stream object was parent-slot-6 / nested-slot-2 is withdrawn; it followed stale register assignments before the reloads at 0x00e8–0x00ec.
 
-The closure chain narrows where the unknown references live. Async wrapper #21616 (`0x006b8d71`) gets its closure environment with `GetParentEnvironment 0` and creates wrapper #30369. Wrapper #30369 (`0x007eb982`) creates an 11-slot function environment, writes argument slots 0/1 and generator bookkeeping slots 8/9/10, then passes that environment to `CreateGenerator` for #35910. The inner #35910 generator reads depth-0 slots 5/6/7 at relative `0x00be–0x00c6`, treating slots 5 and 6 as environment references, and separately reads depth-1 parent at `0x22`. No explicit store to depth-0 slots 5/6/7 appears in #30369's 38-byte wrapper body. This leaves an exact source-level provenance question: where those frame references are supplied or represented. The bytecode still does not justify calling them undefined or assuming slot-5/nested-2 and slot-6/nested-2 alias. See the [segment identity report](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), section 3.2, for the raw instruction evidence and boundary.
+The successful path still does not read #30369's wrapper argument slots 0/1. The error/alternate branch around #35910 offset 0x022b uses a different environment and should not be projected onto the successful path.
 
 ### 4.3 Catalogue identity consequence
 
@@ -202,11 +204,7 @@ else:
     prepend incoming recording
 ~~~
 
-The predicate is HBC Function #32609 at 0x00829c42; the reducer is #25687 at 0x0072d78d. A duplicate path does not merge an updated title, tags, stream metadata or study metadata.
-
-The reducer deduplicates on the incoming catalogue object's `path`; this invocation passes parent-slot-5/nested-slot-2 as that object. The `.path` appended to slot 139 came from a different reference, parent-slot-6/nested-slot-2. Unless those values are proven to alias or share the same path, the segment-path append is not evidence for the reducer's incoming path. The success branch assigns no new `.path` to either object. Both the within-call object relationship and the cross-callback refresh/reuse behavior remain unresolved.
-
-The segment-path accumulator at parent slot 139 is separate: its only recovered consumer is the Stream-state callback #38111, which uses the paths to backfill Stream session IDs/tags via #39137. It is not a local CSV-writer or filesystem-rotation list and remains outside the local-only rebuild requirement.
+The path appended to slot 139 and the recording.path seen by the reducer are now statically tied to the same object within the successful callback. The split branch does not assign a new path, so the reducer can still suppress a later insertion when a subsequent callback passes an object with a path already in the catalogue. Whether that happens in practice depends on the still-unresolved cross-callback refresh/reuse behavior.
 
 ## 5. Static conclusions and open work
 
