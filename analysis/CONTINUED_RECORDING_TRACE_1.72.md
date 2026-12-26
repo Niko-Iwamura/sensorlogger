@@ -5039,9 +5039,196 @@ offset=0x007ebd7d function_id=#30388: => [Function #30388 "" of 60 bytes]: 1 par
 offset=0x007eb566 function_id=#30359: => [Function #30359 "" of 138 bytes]: 2 params, frame size=18, strict=1, exc handler=0, debug info=0  @ offset 0x007eb566
 ~~~
 
+## HBC parser references to wrapper #30369 / offset 0x007eb982
+
+Scanned 110676 parser-output lines; recorded 1 bounded matches (maximum 80).
+This section is an index only; it does not substitute for the raw instruction body.
+
+### Parser output around line 100930
+
+~~~text
+=> [Function #30367  of 96 bytes]: 2 params @ offset 0x007eb8fc
+=> [Function #30368 ?anon_0_checkpoint of 38 bytes]: 3 params @ offset 0x007eb95c
+=> [Function #30369 ?anon_0_splitRecording of 38 bytes]: 3 params @ offset 0x007eb982
+=> [Function #30370 onPress of 53 bytes]: 1 params @ offset 0x007eb9a8
+=> [Function #30371 onPress of 24 bytes]: 1 params @ offset 0x007eb9dd
+~~~
+
+## Pseudo-source wrapper/generator declarations
+
+### splitRecording nested generator declaration 1 (source line 1443889)
+
+~~~text
+ 1443879:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1443880:                 return r2;
+ 1443881:             };
+ 1443882:             var _closure0_slot152 = r7;
+ 1443883:             r7 = async function(a0, a1) { // Original name: splitRecording, environment: r6
+ 1443884:                 r0 = undefined;
+ 1443885:                 r2 = undefined;
+ 1443886:                 r2 = arguments;
+ 1443887:                 r4 = r2;
+ 1443888:                 r3 = makeAsyncIterator;
+ 1443889:                 r2 = function* (a0, a1) { // Original name: ?anon_0_splitRecording, environment: r2
+ 1443890:                     r2 = a0;
+ 1443891:                     var _closure1_slot0 = r2;
+ 1443892:                     r2 = a1;
+ 1443893:                     var _closure1_slot1 = r2;
+ 1443894:                     r0 = 0;
+ 1443895:                     var _closure1_slot9 = r0;
+ 1443896:                     var _closure1_slot10 = r0;
+ 1443897:                     var _closure1_slot8 = r0;
+ 1443898:                     r1 = function* (a0, a1) { // Original name: ?anon_0_splitRecording, environment: r1
+ 1443899:                         _fun35910: for(var _fun35910_ip = 0; ; ) switch(_fun35910_ip) {
+ 1443900: case 0:
+ 1443901:                             r0 = _closure1_slot10;
+ 1443902:                             r2 = r0;
+ 1443903:                             r4 = 2;
+ 1443904:                             if(!(r0 !== r4)) { _fun35910_ip = 903; continue _fun35910 }
+ 1443905: case 20:
+ 1443906:                             r0 = a1;
+ 1443907:                             r3 = a0;
+ 1443908:                             r17 = r2;
+ 1443909:                             r7 = 3;
+ 1443910:                             r16 = 0;
+ 1443911:                             r14 = undefined;
+ 1443912:                             r5 = 1;
+ 1443913:                             r13 = global;
+ 1443914:                             r12 = '/Camera';
+ 1443915:                             r11 = '/';
+ 1443916:                             r10 = '';
+ 1443917:                             r9 = 4;
+ 1443918:                             r8 = null;
+ 1443919:                             if(!(r17 !== r7)) { _fun35910_ip = 873; continue _fun35910 }
+ 1443920: case 68: // try_start_0
+ 1443921:                             r2 = r4;
+ 1443922:                             _closure1_slot10 = r4;
+ 1443923:                             r17 = _closure1_slot9;
+ 1443924:                             if(!(r16 !== r17)) { _fun35910_ip = 728; continue _fun35910 }
+ 1443925: case 86:
+ 1443926:                             if(!(r5 !== r17)) { _fun35910_ip = 541; continue _fun35910 }
+ 1443927: case 93:
+ 1443928:                             if(!(r4 !== r17)) { _fun35910_ip = 190; continue _fun35910 }
+ 1443929: case 97:
+ 1443930:                             if(!(r7 !== r17)) { _fun35910_ip = 147; continue _fun35910 }
+ 1443931: case 101:
+ 1443932:                             if(!(r3 !== r5)) { _fun35910_ip = 138; continue _fun35910 }
+ 1443933: case 105:
+ 1443934:                             if(!(r3 !== r4)) { _fun35910_ip = 115; continue _fun35910 }
+ 1443935: case 109:
+ 1443936:                             _closure1_slot8 = r16;
+ 1443937:                             _fun35910_ip = 232; continue _fun35910;
+ 1443938: case 115:
+ 1443939:                             _closure1_slot8 = r16;
+ 1443940:                             r2 = r7;
+ 1443941:                             _closure1_slot10 = r7;
+ 1443942: case 126: // try_end0
+ 1443943:                             r17 = {'value': null, 'done': true};
+ 1443944:                             r17[0] = r0;
+ 1443945:                             return r17;
+ 1443946: case 138: // try_start_1
+ 1443947:                             r2 = r7;
+ 1443948:                             _closure1_slot10 = r7;
+ 1443949:                             throw r0;
+ 1443950: case 147:
+ 1443951:                             if(!(r3 !== r5)) { _fun35910_ip = 181; continue _fun35910 }
+ 1443952: case 151:
+ 1443953:                             if(!(r3 === r4)) { _fun35910_ip = 578; continue _fun35910 }
+ 1443954: case 158:
+ 1443955:                             _closure1_slot8 = r16;
+ 1443956:                             r2 = r7;
+ 1443957:                             _closure1_slot10 = r7;
+ 1443958: case 169: // try_end1
+~~~
+
+### splitRecording nested generator declaration 2 (source line 1443898)
+
+~~~text
+ 1443888:                 r3 = makeAsyncIterator;
+ 1443889:                 r2 = function* (a0, a1) { // Original name: ?anon_0_splitRecording, environment: r2
+ 1443890:                     r2 = a0;
+ 1443891:                     var _closure1_slot0 = r2;
+ 1443892:                     r2 = a1;
+ 1443893:                     var _closure1_slot1 = r2;
+ 1443894:                     r0 = 0;
+ 1443895:                     var _closure1_slot9 = r0;
+ 1443896:                     var _closure1_slot10 = r0;
+ 1443897:                     var _closure1_slot8 = r0;
+ 1443898:                     r1 = function* (a0, a1) { // Original name: ?anon_0_splitRecording, environment: r1
+ 1443899:                         _fun35910: for(var _fun35910_ip = 0; ; ) switch(_fun35910_ip) {
+ 1443900: case 0:
+ 1443901:                             r0 = _closure1_slot10;
+ 1443902:                             r2 = r0;
+ 1443903:                             r4 = 2;
+ 1443904:                             if(!(r0 !== r4)) { _fun35910_ip = 903; continue _fun35910 }
+ 1443905: case 20:
+ 1443906:                             r0 = a1;
+ 1443907:                             r3 = a0;
+ 1443908:                             r17 = r2;
+ 1443909:                             r7 = 3;
+ 1443910:                             r16 = 0;
+ 1443911:                             r14 = undefined;
+ 1443912:                             r5 = 1;
+ 1443913:                             r13 = global;
+ 1443914:                             r12 = '/Camera';
+ 1443915:                             r11 = '/';
+ 1443916:                             r10 = '';
+ 1443917:                             r9 = 4;
+ 1443918:                             r8 = null;
+ 1443919:                             if(!(r17 !== r7)) { _fun35910_ip = 873; continue _fun35910 }
+ 1443920: case 68: // try_start_0
+ 1443921:                             r2 = r4;
+ 1443922:                             _closure1_slot10 = r4;
+ 1443923:                             r17 = _closure1_slot9;
+ 1443924:                             if(!(r16 !== r17)) { _fun35910_ip = 728; continue _fun35910 }
+ 1443925: case 86:
+ 1443926:                             if(!(r5 !== r17)) { _fun35910_ip = 541; continue _fun35910 }
+ 1443927: case 93:
+ 1443928:                             if(!(r4 !== r17)) { _fun35910_ip = 190; continue _fun35910 }
+ 1443929: case 97:
+ 1443930:                             if(!(r7 !== r17)) { _fun35910_ip = 147; continue _fun35910 }
+ 1443931: case 101:
+ 1443932:                             if(!(r3 !== r5)) { _fun35910_ip = 138; continue _fun35910 }
+ 1443933: case 105:
+ 1443934:                             if(!(r3 !== r4)) { _fun35910_ip = 115; continue _fun35910 }
+ 1443935: case 109:
+ 1443936:                             _closure1_slot8 = r16;
+ 1443937:                             _fun35910_ip = 232; continue _fun35910;
+ 1443938: case 115:
+ 1443939:                             _closure1_slot8 = r16;
+ 1443940:                             r2 = r7;
+ 1443941:                             _closure1_slot10 = r7;
+ 1443942: case 126: // try_end0
+ 1443943:                             r17 = {'value': null, 'done': true};
+ 1443944:                             r17[0] = r0;
+ 1443945:                             return r17;
+ 1443946: case 138: // try_start_1
+ 1443947:                             r2 = r7;
+ 1443948:                             _closure1_slot10 = r7;
+ 1443949:                             throw r0;
+ 1443950: case 147:
+ 1443951:                             if(!(r3 !== r5)) { _fun35910_ip = 181; continue _fun35910 }
+ 1443952: case 151:
+ 1443953:                             if(!(r3 === r4)) { _fun35910_ip = 578; continue _fun35910 }
+ 1443954: case 158:
+ 1443955:                             _closure1_slot8 = r16;
+ 1443956:                             r2 = r7;
+ 1443957:                             _closure1_slot10 = r7;
+ 1443958: case 169: // try_end1
+ 1443959:                             r17 = {'value': null, 'done': true};
+ 1443960:                             r17[0] = r0;
+ 1443961:                             return r17;
+ 1443962: case 181: // try_start_2
+ 1443963:                             r2 = r7;
+ 1443964:                             _closure1_slot10 = r7;
+ 1443965:                             throw r0;
+ 1443966: case 190:
+ 1443967:                             r17 = _closure1_slot5;
+~~~
+
 ## Interpretation boundary
 
-- Function #3020 is shown in full so component-scope assignments to slots 5/6/7 can be compared directly with the split generator's depth-0 loads.
+- Function #3020 is the enclosing component/module factory. Its own environment slots 5/6/7 are imported dependency wrappers and must not be equated automatically with the depth-0 slots read by #35910 through the async-wrapper/generator environment chain.
 - Function #35910's successful branch reloads parent slot 5 for path/title/stream/study metadata/tags and the addRecording recording argument. This establishes same-object use within one successful split call.
 - The remaining question is whether parent-slot-5 nested slot 2 is mutated or replaced between separate scheduled callbacks; do not infer runtime catalogue outcomes without that producer/callback lifecycle mapping or a multi-checkpoint fixture.
 - The wrapper is searched both by function ID and its recorded bytecode offset, because the current disassembly extraction did not return a block labelled #30369.
