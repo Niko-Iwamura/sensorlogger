@@ -90,30 +90,30 @@ Known facts:
 
 ### ST-02 — Resolve split-recording captured-frame alias and path reuse
 
-**Status: STATIC PARTIAL / RUNTIME OPEN.** A closer raw-HBC pass corrected the previous within-call alias claim: the successful split branch reads path/title/optional Stream through parent slot 6/nested slot 2, but applies study metadata/tags and passes a different parent slot 5/nested slot 2 object to `addRecording`. Their object identity is not proven.
+**Status: WITHIN-CALL ALIAS RESOLVED / CROSS-CALL PATH REUSE STATIC PARTIAL / RUNTIME OPEN.**
 
-Known facts:
-- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; wrapper #30369 stores them in slots 0/1. Successful #35910 does not read those wrapper arguments.
-- In #35910 (base `0x008ac462`), the successful branch loads parent-frame references from slots 5, 6 and 7 at relative offsets `0x00be–0x00c2`.
-- Parent slot 6/nested slot 2 supplies `.path` (0x105–0x10e), `.title` via `segmentTitle` (0x113–0x129), and optional `.stream` (0x12f–0x161). The path from this object is appended to the component's slot-139 list.
-- Parent slot 5/nested slot 2 is the `Object.assign` target for study metadata (0x17a–0x191), receives the combined `.tags` value (0x19f–0x1f0), and is passed as the recording argument to `addRecording` at 0x204. The owner argument is parent slot 5/nested slot 1 at 0x200.
-- The success branch assigns no new `.path` to either nested object. The catalogue reducer uses strict `candidate.path === incoming.path` and returns unchanged state on a match.
-- The successful branch does not consume #30369 wrapper slots 0/1. The alternate/error branch around #35910 offset `0x22b` reads a different environment and must not be conflated with the success branch.
+The raw 1.72 HBC was re-read with register reloads tracked across the successful #35910 branch. The earlier report had the parent-slot-5 and parent-slot-6 roles reversed. The actual successful path uses one object throughout:
 
-**What cannot be concluded statically yet:** parent slot 5/nested slot 2 and parent slot 6/nested slot 2 are different captured access paths. They may refer to the same JS object or related objects, but the current raw-HBC trace does not prove it. The slot-139 path string therefore cannot be assumed to be the incoming `addRecording` object's path. The between-checkpoint lifecycle of both references is also unresolved.
+- Parent slot 5 / nested slot 2 supplies path, title via segmentTitle, optional stream, the study-metadata target, tags, and the recording argument to addRecording.
+- Parent slot 5 / nested slot 1 supplies the owner argument.
+- Parent slot 6 supplies supporting state/helpers: segment counter, segmentTitle, camera recorder, getStudyMeta, extraTags, and addRecording.
+- Parent slot 7 is used in the catch/error path.
+- The timer still passes two runRecordingStart arguments to splitRecording; the successful branch does not use wrapper slots 0/1 as the recording identity.
 
-**Remaining static work:** inspect the creation and assignment sites for the parent slot-5 and slot-6 environment references, including whether the recording manager/state object is replaced or mutated after each successful checkpoint. If the HBC only exposes distinct opaque captures without an identity-producing assignment, mark the alias boundary as unresolved and stop repeating generic name searches.
+**Resolved:** within-call alias identity. The path appended to slot 139 belongs to the same object passed to addRecording; there are not two competing recording objects within this success branch.
 
-**Runtime fixture if static binding remains opaque**
+**Still open:** whether the parent-slot-5 recording frame's nested slot 2, or its path, is refreshed/mutated between scheduled checkpoint callbacks. The split-success branch does not assign a new path. The catalogue reducer uses strict path equality and returns unchanged state on a duplicate, so repeated path reuse can still suppress a later segment catalogue entry. This remains a conditional static risk, not a demonstrated runtime loss.
+
+**Next static target:** trace the producer and mutation sites for parent slot 5 / nested slot 2, including the scope/environment creation path and any assignment between checkpoint callbacks. The raw HBC closure wrapper #30369 is not yet included in the targeted extraction, so locate it by its referenced function ID/offset and verify the function environment's parent-slot mapping. If the producer mapping remains opaque, stop static inference and leave a narrowly scoped multi-checkpoint original-APK fixture.
+
+**Runtime fixture if the cross-call path remains opaque**
 1. Start one recording with a short Relative checkpoint interval.
 2. Capture the catalogue and filesystem immediately before and after checkpoint 1 and checkpoint 2.
 3. Record each segment directory/path, title, tags, catalogue row count and whether an existing row is updated or left unchanged.
 4. Repeat in Time-of-Day mode and, separately, with active microphone enabled.
-5. Correlate each callback's slot-6 `.path` with the slot-5 object passed to `addRecording` and the reducer result.
+5. Correlate each callback's parent-slot-5 / nested-slot-2 path with the reducer result.
 
-**Done when:** raw HBC proves whether the two nested references alias and how their path fields change across callbacks, or a runtime trace documents the remaining boundary and actual catalogue-row behavior.
-
-**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
+**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), and raw HBC Function #35910 in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
 
 ### ST-03 — Recover the clean-install Location state
 
