@@ -48,7 +48,7 @@ The add handler (nested in TagsScreen, HBC **1161040–1161169**) runs these che
 
 1. Trim leading/trailing whitespace.
 2. If the trimmed string is empty, do nothing.
-3. Compare its length against the imported `MAX_TAG_LENGTH` constant. If larger, show `tagsScreen.tagTooLong` / `tagsScreen.tagTooLongMessage`.
+3. Compare its length against the imported `MAX_TAG_LENGTH` property. If larger, show `tagsScreen.tagTooLong` / `tagsScreen.tagTooLongMessage`. Raw HBC later shows this property is backed by the i18n module namespace object rather than a number, so the greater-than check is predicted to be ineffective (see the static defect analysis below).
 4. Call `checkReserved(tag)`. If reserved, show `tagsScreen.invalidTag` / `tagsScreen.invalidTagMessage`.
 5. For each selected recording, add the tag only when its current tag list does not already contain it, then call `updateRecording` with the copied recording and updated `tags` array.
 6. Clear the input field after the add operation.
@@ -113,7 +113,7 @@ This is a **last-occurrence confirmation**, not a generic confirmation every tim
 2. Derive the tag picker vocabulary across the entire catalogue; derive bulk state only across the current selection.
 3. Preserve the visible none/partial/full states. A partial bulk tap should add to the entire selection; a full tap should remove from the entire selection.
 4. Keep reserved tags separate from user tags. At minimum reserve the `studyName:` prefix and the five exact names listed above.
-5. Trim user input before validating. Reject empty, over-limit and reserved tag names; do not silently truncate them.
+5. Trim user input before validating. Reject empty and reserved tag names. Do not copy the broken original over-length guard: `MAX_TAG_LENGTH` resolves to the i18n module object, not a number. Choose and document an intentional numeric limit for the rebuild rather than assuming the translated 20-character copy is the original enforced value.
 6. Preserve duplicate suppression when adding a tag to a record.
 7. Consider the last-occurrence confirmation a UI behavior, not a persistence invariant: it prevents accidental loss of the final visible tag token but does not guard the bulk path.
 8. Keep study/cloud/story-specific semantics outside the local baseline where they require remote functionality, while ensuring system tags already present in imported recordings are not accidentally deleted or presented as user tags.
