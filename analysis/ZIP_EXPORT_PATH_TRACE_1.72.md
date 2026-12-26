@@ -305,6 +305,12 @@ Bytecode listing:
 ~~~
 
 
+## Global HBC prepareExport property-reference census
+
+Found 0 raw string-identifier references to 'prepareExport' across the full disassembly.
+The factory's property export and any dynamic caller access are shown with the enclosing function identity.
+
+
 ## Nested function graph
 
 Extracted 36 functions total (seed count 14; bounded descendants up to 36).
