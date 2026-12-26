@@ -135,6 +135,26 @@ def main():
             out.append(f"- ... {len(candidate) - 240} additional matching lines omitted.")
         out.append("")
 
+    # Locate all source-level references to the manager's getRecordingMeta
+    # closure and its decompiler slot alias. This determines whether the snapshot
+    # helper is actually called on the checkpoint return path.
+    meta_refs = []
+    for i, line in enumerate(lines):
+        if "getRecordingMeta" in line or "_closure0_slot23" in line:
+            lo, hi = max(0, i - 6), min(len(lines), i + 9)
+            meta_refs.append((i + 1, render(lines, lo, hi)))
+            if len(meta_refs) >= 80:
+                break
+    out.extend([
+        "## getRecordingMeta source reference census",
+        "",
+        f"Found {len(meta_refs)} references (maximum 80) to getRecordingMeta or its decompiler closure slot alias.",
+        "A function declaration/manager property export is not evidence that the helper is called; inspect each caller window.",
+        "",
+    ])
+    for line_no, context in meta_refs:
+        out.extend([f"### Source around line {line_no}", "", "~~~text", context, "~~~", ""])
+
     # Show the enclosing recorder-manager source context around the
     # checkpointRecording helper. This is necessary to identify the captured
     # recording object (parent env slots 1/2) and the lifecycle of its path.
