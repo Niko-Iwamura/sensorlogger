@@ -146,7 +146,7 @@ The helper then calls makeCurFileDir(new Date()) (manager closure slot 32). make
 
 splitRecording awaits the checkpoint result and uses that fresh metadata object. The first normal split therefore catalogues the directory that has just been written; the following checkpoint sees the already-advanced curFileDir, creates a new metadata object with that next path, and catalogs the next segment. Strict path-based deduplication does not suppress successive ordinary CSV segments on this branch.
 
-**Active-audio + enabled-Microphone exception:** when the Audio.Recording URI is active and a Microphone descriptor is enabled, checkpoint follows the audio-specific stop/reinitialize branch and bypasses getRecordingMeta, makeCurFileDir, and ordinary CSV writer rotation. Do not project the ordinary path progression onto this branch. Its catalogue identity and media replacement behavior remain subject to a targeted active-Microphone fixture.
+**Active-audio + enabled-Microphone continuation:** when the Audio.Recording URI is active and a Microphone descriptor is enabled, checkpoint first stops/finalizes audio and reinitializes the recorder. On normal Promise fulfillment it resumes through the common getRecordingMeta → makeCurFileDir → CSV writer rotation and Metadata rewrite path. The metadata snapshot describes the directory that received the audio file just finalized; curFileDir then advances before the next audio interval is later finalized. The same segment-path progression therefore applies to active Microphone. Runtime checks remain necessary for MP4 playability, native move failures and interruption windows, not to decide whether the normal path advances the directory.
 
 ## 4. The segment-path array's consumer is a Stream metadata callback
 
