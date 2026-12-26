@@ -9,7 +9,13 @@ This document turns the remaining P0 runtime questions in ANALYSIS_TODO.md into 
 
 ## 1. Test environment and artifact hygiene
 
-Use a disposable emulator or a dedicated test device/profile with no valuable recordings. Do not fill the storage of a primary phone to provoke disk-full behavior. Keep the original 1.72 APK set intact; the repository contains the base APK and split APKs in analysis/original-apk-1.72/.
+Use a disposable emulator or a dedicated test device/profile with no valuable recordings. Do not fill the storage of a primary phone to provoke disk-full behavior. Keep the original 1.72 APK set intact. The checked-in evidence identifies the source archive commit as 57d0483fd6b1a47840ffaca1a4c3ed2b06649bce. The focused input digests in analysis/original-apk-1.72/SHA256SUMS.txt include:
+
+- base APK: 19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87
+- Hermes bundle: 4f8ec3f5a2c588c55245f2b817512ff820449c96945d0dae1af715504709985f
+- raw HBC disassembly: 29f4a9fbc408d09d0a51b1799579578669bafab155f7f43aa6e88329dc94c614
+
+The full APK inventory lists base, ARM64, locale and density splits, but individual split hashes are not included in the checked-in SHA256SUMS.txt. Calculate and record the installed split hashes from the exact files used for the test; do not infer them from file sizes.
 
 Before each test series, record:
 
