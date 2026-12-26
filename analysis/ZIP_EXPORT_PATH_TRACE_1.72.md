@@ -307,8 +307,56 @@ Bytecode listing:
 
 ## Global HBC prepareExport property-reference census
 
-Found 0 raw string-identifier references to 'prepareExport' across the full disassembly.
+Found 3 raw references to prepareExport string ID 49793 (the property key exported by module factory #2467) across the full disassembly.
 The factory's property export and any dynamic caller access are shown with the enclosing function identity.
+
+### Raw line 213106 — parent #2467
+
+Parent header: => [Function #2467 "" of 1730 bytes]: 8 params, frame size=27, strict=1, exc handler=0, debug info=0  @ offset 0x004cc296
+
+
+~~~text
+==> 0000011a: <NewObjectWithBuffer>: <Reg8: 13, UInt16: 27, UInt16: 46561>  # Object: {'enumerable': true, 'get': null}
+==> 00000120: <CreateClosure>: <Reg8: 12, Reg8: 2, function_id: 18380>  # Function: [#18380 get of 9 bytes]: 1 params @ offset 0x0050acc5
+==> 00000125: <PutOwnBySlotIdx>: <Reg8: 13, Reg8: 12, UInt8: 1>
+==> 00000129: <LoadConstString>: <Reg8: 12, string_id: 54576>  # String: 'namingOptions' (Identifier)
+==> 0000012d: <Call4>: <Reg8: 12, Reg8: 14, Reg8: 15, Reg8: 5, Reg8: 12, Reg8: 13>
+==> 00000134: <PutByIdStrict>: <Reg8: 5, Reg8: 11, UInt8: 0, string_id: 56394>  # String: 'TouchIcon' (Identifier)
+==> 0000013a: <PutByIdStrict>: <Reg8: 5, Reg8: 10, UInt8: 1, string_id: 64649>  # String: 'sharePaths' (Identifier)
+==> 00000140: <PutByIdStrict>: <Reg8: 5, Reg8: 9, UInt8: 2, string_id: 49793>  # String: 'prepareExport' (Identifier)
+~~~
+
+### Raw line 1497455 — parent #35690
+
+Parent header: => [Function #35690 "?anon_2_uploadItem" of 1109 bytes]: 8 params, frame size=45, strict=1, exc handler=1, debug info=0  @ offset 0x008a488f
+
+
+~~~text
+==> 000002f9: <LoadFromEnvironment>: <Reg8: 26, Reg8: 13, UInt8: 21>
+==> 000002fd: <JGreaterEqual>: <Addr8: 87, Reg8: 26, Reg8: 7>  # Address: 00000354
+==> 00000301: <Call2>: <Reg8: 25, Reg8: 25, Reg8: 16, Reg8: 17>
+==> 00000306: <LoadFromEnvironment>: <Reg8: 25, Reg8: 13, UInt8: 21>
+==> 0000030a: <Add>: <Reg8: 25, Reg8: 25, Reg8: 5>
+==> 0000030e: <StoreNPToEnvironment>: <Reg8: 13, UInt8: 21, Reg8: 25>
+==> 00000312: <LoadFromEnvironment>: <Reg8: 25, Reg8: 13, UInt8: 11>
+==> 00000316: <GetById>: <Reg8: 26, Reg8: 25, UInt8: 12, string_id: 49793>  # String: 'prepareExport' (Identifier)
+~~~
+
+### Raw line 1681436 — parent #39851
+
+Parent header: => [Function #39851 "?anon_0_prepareZip" of 398 bytes]: 2 params, frame size=28, strict=1, exc handler=1, debug info=0  @ offset 0x00932744
+
+
+~~~text
+==> 000000c5: <CreateTopLevelEnvironment>: <Reg8: 7, UInt32: 1>
+==> 000000cb: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 7>
+==> 000000cf: <LoadFromEnvironment>: <Reg8: 8, Reg8: 1, UInt8: 0>
+==> 000000d3: <LoadConstUndefined>: <Reg8: 13>
+==> 000000d5: <StoreNPToEnvironment>: <Reg8: 7, UInt8: 0, Reg8: 13>
+==> 000000d9: <GetEnvironment>: <Reg8: 7, Reg8: 5, UInt8: 2>
+==> 000000dd: <LoadFromEnvironment>: <Reg8: 9, Reg8: 7, UInt8: 13>
+==> 000000e1: <GetById>: <Reg8: 12, Reg8: 9, UInt8: 2, string_id: 49793>  # String: 'prepareExport' (Identifier)
+~~~
 
 
 ## Nested function graph
