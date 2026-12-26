@@ -7,7 +7,7 @@
 
 This report corrects an earlier oversimplification of checkpointRecording in both directions. The active-audio + enabled-Microphone route has an audio stop/reinitialize stage, but that stage is not terminal: after setupAudio resolves, the generator rejoins the common getRecordingMeta → makeCurFileDir → per-source CSV Promise.all → rewriteMetadata path. The current temporary audio file is moved into the directory that is current before the advance; after the recorder is restarted, curFileDir advances before the next checkpoint. Successive microphone intervals therefore normally land in different segment directories even though each directory uses the same basename Microphone.mp4.
 
-The audio final path is built from the current curFileDir and has no segment-specific filename. The native move helper deletes an existing destination before renaming the new temporary file. Repeated microphone checkpoints can therefore replace the previous Microphone.mp4 in the same directory. This is a static data-loss risk requiring an original-device fixture.
+The audio final path is built from the current curFileDir and uses the basename Microphone.<extension> within that segment directory. The native move helper deletes an existing destination before renaming the new temporary file. However, the successful checkpoint state machine advances curFileDir after each audio stop/restart; the next audio interval is later finalized under the next segment directory. Therefore the repeated basename normally resolves to different full paths. Replacement is possible only when the same full destination is reused, such as a failure/retry edge, and requires a targeted failure fixture.
 
 ## 1. Recording-manager closure bindings
 
