@@ -106,7 +106,7 @@ This is a **last-occurrence confirmation**, not a generic confirmation every tim
 1. Store tags as part of the recording catalogue record, preserving path-keyed update semantics unless the rebuild deliberately replaces the catalogue model.
 2. Derive the tag picker vocabulary across the entire catalogue; derive bulk state only across the current selection.
 3. Preserve the visible none/partial/full states. A partial bulk tap should add to the entire selection; a full tap should remove from the entire selection.
-4. Keep reserved tags separate from user tags. At minimum reserve the `studyName:` prefix and the exact six names listed above.
+4. Keep reserved tags separate from user tags. At minimum reserve the `studyName:` prefix and the five exact names listed above.
 5. Trim user input before validating. Reject empty, over-limit and reserved tag names; do not silently truncate them.
 6. Preserve duplicate suppression when adding a tag to a record.
 7. Consider the last-occurrence confirmation a UI behavior, not a persistence invariant: it prevents accidental loss of the final visible tag token but does not guard the bulk path.
