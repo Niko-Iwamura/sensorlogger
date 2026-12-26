@@ -9487,6 +9487,13 @@ Bytecode listing:
 
 ~~~
 
+## Functions that create the checkpointRecording inner generator (#34603)
+
+Found 0 raw HBC CreateClosure reference(s) to function_id 34603.
+The enclosing function header and preceding bytecode lines are shown for each reference; use these to trace the lexical environment object supplied to the closure.
+
+No CreateClosure reference to function_id 34603 was found.
+
 ## Split-wrapper lookup by bytecode offset
 
 ### Exact offset 0x007eb982
