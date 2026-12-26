@@ -147,7 +147,7 @@ Seven condition families are declared by the 1.72 engine:
 | Time | {type:"time", operator, value, timezone} | Compare the current time to a configured time, in Local or UTC mode. |
 | Weekday | {type:"weekday", operator, value, timezone} | Compare the current weekday (Sunday–Saturday), with timezone. |
 | Recording Duration | {type:"duration", operator, value} | Compare elapsed recording duration. |
-| Location Geofence | {type:"geofence", operator, longitude, latitude, radius} | Test whether the latest Location fix is inside/outside a circular or polygonal region. The basic schema stores a centre and radius; the UI/gallery also expose polygon geofencing. |
+| Location Geofence | {type:"geofence", operator, longitude, latitude, radius} plus optional polygon | Circle conditions use Haversine distance; polygon conditions use even-odd ray casting. The latest Location event must be no older than 30 seconds. Circle radius is km; Inside is inclusive and Outside is strict. Malformed truthy polygon data can satisfy Outside. Full geometry/UI details are in [the Map Selector and geofence report](GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md). |
 | MQTT | {type:"mqtt", operator, value, messageWindow} | Match an incoming MQTT message, either on receipt or within a 30-second receipt window. Remote feature; excluded from local core. |
 | Bluetooth | {type:"bluetooth", field, operator, value} | Compare a decoded Bluetooth field. |
 
@@ -199,6 +199,19 @@ The engine declares these operator sets:
 - MQTT: message exactly matches, message contains.
 
 The shared isOperatorMet helper implements numeric ordering/equality, strict match/equality and substring contains. The Bluetooth reported as operator is equality against the selected decoded field. The UI option catalog is in HBC **1471805–1471820**; helper #21772 begins at **1469007**.
+
+### Location geofence behavior
+
+The Map Selector is a local Rules Editor child screen for circular and polygonal geofence geometry. Its route, defaults, coordinate/address search, radius slider, vertex editing, beforeRemove save behavior and raw HBC evidence are detailed in [GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md](GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md).
+
+The evaluator branch itself is now statically closed:
+
+- It requires a cached Location source whose receivedAt is within 30 seconds of current engine time. Missing or stale Location makes the condition false for both operators.
+- Circle mode calculates Haversine distance in metres using Earth radius 6,371,000 m, converts the stored radius from km to metres, then compares distance <= radius for Inside and distance > radius for Outside. Equal-to-radius is Inside.
+- Polygon mode checks an array with at least three points and uses even-odd ray casting over latitude/longitude edges. The Outside operator negates the computed inside flag.
+- A truthy malformed polygon (non-array or fewer than three points) leaves the inside flag false; on a fresh Location fix that means Outside can pass. Ordinary Map Selector UI blocks returning fewer than three vertices, but malformed imported data can still reach this evaluator.
+
+**Source:** evaluateRules inner function #36018, HBC geofence branch **1469596–1469764**, raw function offset 0x008b0f04; isOperatorMet #21772 at offset 0x006bfa2a.
 
 ### Sensor availability filtering
 
