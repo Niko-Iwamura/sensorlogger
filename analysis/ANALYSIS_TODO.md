@@ -182,7 +182,7 @@ These tests validate the highest-risk paths. They are separate from static sourc
 - [ ] Test callback delivery around the 50 ms delayed listener removal.
 - [ ] Test writer-close rejection and inspect catalogue state, UI error, remaining files and resource cleanup.
 
-**Primary reports:** [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [stream-open readiness and failure](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md), [stop failure and audio cleanup](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md), [end-callback catalogue ordering](RECORDING_END_CATALOGUE_COMMIT_ORDER_1.72.md), [post-stop cleanup](END_CALLBACK_POST_STOP_CLEANUP_1.72.md).
+**Primary reports:** [runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [stream-open readiness and failure](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md), [stop failure and audio cleanup](STOP_FAILURE_ORDERING_AND_AUDIO_CLEANUP_1.72.md), [end-callback catalogue ordering](RECORDING_END_CATALOGUE_COMMIT_ORDER_1.72.md), [post-stop cleanup](END_CALLBACK_POST_STOP_CLEANUP_1.72.md).
 
 ### RT-02 — Checkpoint and segment rotation
 
@@ -194,7 +194,7 @@ These tests validate the highest-risk paths. They are separate from static sourc
 - [ ] Compare `Microphone.mp4` hash and duration after the first checkpoint, second checkpoint and final stop; verify whether an earlier destination is replaced and recoverable.
 - [ ] Exercise optional SensorZoo.json and StudyMetadata.json sidecar creation with the corresponding settings/study enabled.
 
-**Primary reports:** [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), [microphone checkpoint persistence](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md), [segment sidecar call graph](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md), [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md).
+**Primary reports:** [runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md), [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), [microphone checkpoint persistence](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md), [segment sidecar call graph](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md), [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md).
 
 ### RT-03 — Interrupted recovery and Metadata.csv
 
@@ -205,7 +205,7 @@ These tests validate the highest-risk paths. They are separate from static sourc
 - [ ] Induce metadata write failure and determine whether any UI/error path exposes it.
 - [ ] Test process death at initial metadata write and checkpoint rewrite boundaries.
 
-**Primary reports:** [interrupted recovery and metadata lifecycle](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md), [Metadata.csv writer call graph](METADATA_WRITER_CALLGRAPH_1.72.md).
+**Primary reports:** [runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md), [interrupted recovery and metadata lifecycle](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md), [Metadata.csv writer call graph](METADATA_WRITER_CALLGRAPH_1.72.md).
 
 ### RT-04 — Writer durability and failure matrix
 
@@ -215,7 +215,7 @@ These tests validate the highest-risk paths. They are separate from static sourc
 - [ ] Compare persisted bytes and tail-row shape; inspect whether a failed write is retried or lost.
 - [ ] Verify whether the rebuild's intended safety corrections differ from original behavior.
 
-**Primary reports:** [recording writer persistence](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), [stream-open readiness and failure](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md), [rebuild gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md).
+**Primary reports:** [runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md), [recording writer persistence](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md), [stream-open readiness and failure](STREAM_OPEN_READINESS_AND_FAILURE_1.72.md), [rebuild gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md).
 
 ### P0 rebuild gates — keep aligned with the source-to-rebuild audit
 
