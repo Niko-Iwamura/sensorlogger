@@ -120,11 +120,11 @@ Use a disposable device. Enable Microphone and verify that the original app has 
 3. Trigger checkpoint 1 and record the same state afterward.
 4. Trigger checkpoint 2 and repeat.
 5. Stop normally and export all segment/media folders.
-6. Compare Microphone.csv, Microphone.mp4 hashes, sizes and playable duration after checkpoint 1, checkpoint 2 and final stop. Also record catalogue row count and each item's path/title/tags.
+6. Compare the Microphone.mp4 under each segment directory (hash, size and playable duration) after checkpoint 1, checkpoint 2 and final stop. Verify earlier files remain present, and record Microphone.csv, ordinary CSVs, Metadata.csv, catalogue row count and each item's path/title/tags.
 
-**Static expectation:** active Audio.Recording URI + enabled Microphone follows the separate audio stop/reinitialize path. It bypasses the normal getRecordingMeta() snapshot, makeCurFileDir() directory advance, ordinary per-source CSV Promise.all and ordinary checkpoint metadata-rewrite leg. The fixed Microphone.mp4 destination has a separate replacement risk: native mv deletes an existing destination before rename.
+**Static expectation:** active Audio.Recording URI + enabled Microphone first runs stopAudio({keepSessionActive:true}) and setupAudio(microphoneDescriptor). After setupAudio resolves normally, checkpoint continues through getRecordingMeta(), makeCurFileDir(new Date()), the shared per-source CSV Promise.all and the common metadata-rewrite leg. stopAudio moves the just-finished audio file under the old current segment directory before curFileDir advances; the next audio interval is later moved under the next segment directory. Each segment folder uses the basename Microphone.mp4, but the normal full paths differ. Native mv still deletes an existing destination before rename, so same-full-path replacement remains a failure/reuse edge rather than the expected successful behavior.
 
-**Open observation:** determine whether the catalogue item identity/path is kept as one audio session, replaced, or otherwise updated across audio checkpoints. Do not generalize ordinary CSV path progression to this branch.
+**Open observation:** verify that each finalized Microphone.mp4 exists, is playable, and matches the catalogue path for its completed segment. Also verify the shared CSV and Metadata rewrite output after active-audio checkpoints, and test stop/move/directory-advance failures separately.
 
 ### RT-02C — Time-of-Day and sidecars
 
