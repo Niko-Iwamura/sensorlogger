@@ -8,6 +8,7 @@ The pseudo-source is reconstructed output, not original JavaScript. Raw HBC inst
 - Function #15492: => [Function #15492 processQueue of 32 bytes]: 1 params @ offset 0x00604b7f
 - Function #15493: => [Function #15493 queueExportTask of 40 bytes]: 2 params @ offset 0x00604b9f
 - Function #18497: => [Function #18497 zip of 356 bytes]: 3 params @ offset 0x0063fc68
+- Function #28269: => [Function #28269 ?anon_2_prepareExport of 62 bytes]: 7 params @ offset 0x0079b929
 - Function #34916: => [Function #34916 ?anon_2_prepareExport of 755 bytes]: 7 params @ offset 0x00876158
 - Function #37753: => [Function #37753  of 32 bytes]: 2 params @ offset 0x008f06c2
 - Function #39957: => [Function #39957 ?anon_0_ of 24 bytes]: 1 params @ offset 0x009358b5
@@ -76,6 +77,26 @@ Parent header: => [Function #2488 "" of 675 bytes]: 8 params, frame size=21, str
 ==> 0000027d: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 18497>  # Function: [#18497 zip of 356 bytes]: 3 params @ offset 0x0063fc68
 ~~~
 
+### Creators of function #28269
+
+References: 1
+
+#### Raw line 719123 — parent #18362
+
+Parent header: => [Async function #18362 "prepareExport" of 32 bytes]: 7 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x0063cfea
+
+
+~~~text
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 28269>  # Function: [#28269 ?anon_2_prepareExport of 62 bytes]: 7 params @ offset 0x0079b929
+~~~
+
 ### Creators of function #34916
 
 References: 1
@@ -139,7 +160,7 @@ Parent header: => [Async function #39830 "" of 32 bytes]: 1 params, frame size=1
 
 ## Nested function graph
 
-Extracted 15 functions total (seed count 6; bounded descendants up to 36).
+Extracted 16 functions total (seed count 7; bounded descendants up to 36).
 Each CreateClosure operand in a selected body is listed under its parent. Descendant functions are included so the per-record worker and queued ZIP task are not guessed from decompiler labels.
 
 ### Function #15492
@@ -354,6 +375,42 @@ Bytecode listing:
 ==> 00000034: <LoadConstUndefined>: <Reg8: 0>
 ==> 00000036: <Call1>: <Reg8: 1, Reg8: 1, Reg8: 0>
 ==> 0000003a: <Ret>: <Reg8: 0>
+
+
+===============
+
+~~~
+
+### Function #28269
+
+Parser record: => [Function #28269 ?anon_2_prepareExport of 62 bytes]: 7 params @ offset 0x0079b929
+
+CreateClosure/CreateGenerator function references:
+- line 1162361: function #34916 — ==> 00000037: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 34916>  # Function: [#34916 ?anon_2_prepareExport of 755 bytes]: 7 params @ offset 0x00876158
+
+~~~text
+=> [Generator function #28269 "?anon_2_prepareExport" of 62 bytes]: 7 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0079b929
+
+Bytecode listing:
+
+==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 10>
+==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+==> 00000011: <LoadParam>: <Reg8: 2, UInt8: 3>
+==> 00000014: <StoreToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 2>
+==> 00000018: <LoadParam>: <Reg8: 2, UInt8: 4>
+==> 0000001b: <StoreToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 2>
+==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+==> 0000002d: <LoadConstZero>: <Reg8: 0>
+==> 0000002f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 0>
+==> 00000033: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 0>
+==> 00000037: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 34916>  # Function: [#34916 ?anon_2_prepareExport of 755 bytes]: 7 params @ offset 0x00876158
+==> 0000003c: <Ret>: <Reg8: 1>
 
 
 ===============
