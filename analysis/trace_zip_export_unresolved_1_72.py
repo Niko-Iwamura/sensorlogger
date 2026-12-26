@@ -9,52 +9,68 @@ HASM = Path("analysis/original-apk-1.72/original-app-1.72.hasm.gz")
 PARSER = Path("analysis/original-apk-1.72/hbc-file-parser-1.72.txt")
 OUT = Path("analysis/ZIP_EXPORT_PATH_TRACE_1.72.md")
 
-FUNCTION_IDS = [18482, 34916, 39516, 39519]
-CREATOR_IDS = {18482, 34916, 39516, 39519}
+# Verified HBC function-map entries:
+# 15492 processQueue, 15493 queueExportTask, 18497 zip,
+# 34916 nested prepareExport generator, and 37753 per-record Promise.all callback.
+SEED_IDS = [15492, 15493, 18497, 34916, 37753]
+MAX_DESCENDANT_IDS = 36
 
 def read_pseudo():
     with gzip.open(PSEUDO, "rt", encoding="utf-8", errors="replace") as f:
         return f.read().splitlines()
 
-def extract_functions():
-    wanted = {fid: [] for fid in FUNCTION_IDS}
-    current = None
-    creators = {fid: [] for fid in CREATOR_IDS}
-    current_header = ""
-    ring = []
-    with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as f:
-        for lineno, line in enumerate(f, 1):
-            ring.append(line.rstrip("\n"))
-            if len(ring) > 8:
-                ring.pop(0)
-            m = re.match(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b", line, re.I)
-            if m:
-                current = int(m.group(1))
-                current_header = line.rstrip("\n")
-                if current in wanted:
-                    wanted[current].append(line.rstrip("\n"))
-            cm = re.search(r"function_id: (\d+)\b", line)
-            if cm and int(cm.group(1)) in creators:
-                creators[int(cm.group(1))].append({
-                    "line": lineno,
-                    "header": current_header or "(no enclosing function header)",
-                    "context": list(ring),
-                })
-            if current in wanted:
-                wanted[current].append(line.rstrip("\n"))
-    return wanted, creators
-
-def parser_function_records():
+def parser_function_records(wanted):
     records = {}
-    rx = re.compile(r"=> \[(?:Async )?function #(\d+)\b.*")
+    rx = re.compile(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b.*", re.I)
     with PARSER.open("r", encoding="utf-8", errors="replace") as f:
         for line in f:
             m = rx.match(line)
-            if m and int(m.group(1)) in FUNCTION_IDS:
+            if m and int(m.group(1)) in wanted:
                 records[int(m.group(1))] = line.rstrip("\n")
     return records
 
-def source_windows(lines, patterns, before=12, after=90, max_per=8):
+def extract_function_graph():
+    """Extract seed bodies and a bounded graph of their nested CreateClosure functions."""
+    wanted = set(SEED_IDS)
+    bodies = {}
+    refs_by_parent = {}
+    headers = {}
+    for depth in range(4):
+        missing = wanted - set(bodies)
+        if not missing:
+            break
+        current = None
+        capture = False
+        with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as f:
+            for lineno, line in enumerate(f, 1):
+                m = re.match(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b", line, re.I)
+                if m:
+                    current = int(m.group(1))
+                    capture = current in missing
+                    if capture:
+                        bodies[current] = []
+                        headers[current] = line.rstrip("\n")
+                        refs_by_parent[current] = []
+                if capture:
+                    stripped = line.rstrip("\n")
+                    bodies[current].append(stripped)
+                    cm = re.search(r"function_id: (\d+)\b", line)
+                    if cm:
+                        child = int(cm.group(1))
+                        refs_by_parent[current].append((child, lineno, stripped))
+        discovered = set()
+        for parent in missing:
+            discovered.update(child for child, _, _ in refs_by_parent.get(parent, []))
+        discovered -= wanted
+        if not discovered:
+            break
+        room = MAX_DESCENDANT_IDS - len(wanted)
+        if room <= 0:
+            break
+        wanted.update(sorted(discovered)[:room])
+    return bodies, refs_by_parent, headers, wanted
+
+def source_windows(lines, patterns, before=12, after=95, max_per=10):
     out = {}
     for label, pattern in patterns.items():
         rx = re.compile(pattern, re.I)
@@ -73,18 +89,17 @@ def main():
         if not path.is_file():
             raise SystemExit(f"missing input: {path}")
     pseudo = read_pseudo()
-    functions, creators = extract_functions()
-    parser = parser_function_records()
+    bodies, refs_by_parent, headers, wanted = extract_function_graph()
+    parser = parser_function_records(wanted)
 
     patterns = {
         "prepareExport declaration": r"Original name: prepareExport",
         "nested prepareExport generator": r"Original name: \?anon_2_prepareExport",
         "recording source and temp suffix": r"_closure1_slot33|\.tmp|\.zip",
-        "ZIP wrapper call": r"r\d+\.zip|Original name: zip, environment",
-        "queue task closure": r"queueExportTask",
-        "final move and cleanup": r"safeUnlink|\.mv|Original name: .*move",
+        "ZIP wrapper declaration": r"Original name: zip, environment",
+        "queue task declaration": r"Original name: queueExportTask|Original name: processQueue",
     }
-    windows = source_windows(pseudo, patterns, before=10, after=95, max_per=10)
+    windows = source_windows(pseudo, patterns, before=10, after=110, max_per=10)
 
     out = [
         "# Sensor Logger Android 1.72 — ZIP export path trace",
@@ -92,42 +107,28 @@ def main():
         "Inputs: checked-in 1.72 Hermes pseudo-source, raw HBC disassembly, and HBC parser output.",
         "The pseudo-source is reconstructed output, not original JavaScript. Raw HBC instruction operands are the primary evidence for call/closure flow.",
         "",
-        "## Function map",
+        "## Verified seed function map",
         "",
     ]
-    for fid in FUNCTION_IDS:
+    for fid in SEED_IDS:
         out.append(f"- Function #{fid}: {parser.get(fid, 'not found in parser output')}")
-    out.extend(["", "## Raw HBC function bodies", ""])
-    for fid in FUNCTION_IDS:
-        body = functions.get(fid, [])
-        out.extend([f"### Function #{fid}", ""])
-        if body:
-            out.extend(["~~~text", *body, "~~~", ""])
-        else:
-            out.extend(["No function header/body matched the extraction regex.", ""])
-
     out.extend([
-        "## Raw CreateClosure creator census",
         "",
-        "Each entry shows the enclosing HBC function header and the bytecode lines preceding the closure creation.",
+        "## Nested function graph",
+        "",
+        f"Extracted {len(bodies)} functions total (seed count {len(SEED_IDS)}; bounded descendants up to {MAX_DESCENDANT_IDS}).",
+        "Each CreateClosure operand in a selected body is listed under its parent. Descendant functions are included so the per-record worker and queued ZIP task are not guessed from decompiler labels.",
         "",
     ])
-    for fid, refs in creators.items():
-        out.extend([f"### function_id {fid}", "", f"References: {len(refs)}", ""])
-        if refs:
-            for ref in refs[:120]:
-                out.extend([
-                    f"#### Raw disassembly line {ref['line']}",
-                    "",
-                    f"Enclosing function: {ref['header']}",
-                    "",
-                    "~~~text",
-                    *ref["context"],
-                    "~~~",
-                    "",
-                ])
+    for fid in sorted(bodies):
+        out.extend([f"### Function #{fid}", "", f"Parser record: {parser.get(fid, 'not found')}", ""])
+        children = refs_by_parent.get(fid, [])
+        out.append("CreateClosure/CreateGenerator function references:")
+        if children:
+            out.extend(f"- line {line_no}: function #{child} — {instruction}" for child, line_no, instruction in children)
         else:
-            out.extend(["No CreateClosure reference found.", ""])
+            out.append("- none")
+        out.extend(["", "~~~text", *bodies[fid], "~~~", ""])
 
     out.extend(["## Pseudo-source source windows", ""])
     for label, matches in windows.items():
@@ -143,16 +144,18 @@ def main():
         "",
         "- Source-folder base, recording.path, temporary ZIP destination, final filename, equality guards and fs.mv arguments must be followed as separate values. Similar suffixes do not prove alias identity.",
         "- A bare .zip.tmp argument is relative unless a prior string concatenation or native path-normalization step makes it absolute. Do not assign a directory base without evidence.",
-        "- Java File(String) receives the exact destination string supplied by RNZipArchive. The native trace contains no visible DocumentDirectoryPath join in processZip/zipFolder.",
-        "- If the raw HBC shows a final-move source derived from a different captured variable than the ZIP destination, preserve that as a possible alias/path mismatch rather than silently equating them.",
+        "- RNZipArchive.zip strips a leading file:// prefix but does not itself prepend DocumentDirectoryPath to a relative destination.",
+        "- The native worker constructs java.io.File from the destination string it receives. The native trace contains no visible DocumentDirectoryPath join in processZip/zipFolder.",
         "- Static bytecode cannot reveal the process working directory used to resolve a relative Java File path on the original device. That last base-directory question requires a runtime observation.",
         "",
     ])
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
-    for fid in FUNCTION_IDS:
-        print(f"Function #{fid}: {len(functions.get(fid, []))} lines")
-    print("Creators:", {fid: len(refs) for fid, refs in creators.items()})
+    print("Functions extracted:", sorted(bodies))
+    for fid in SEED_IDS:
+        print(f"Seed #{fid}: {len(bodies.get(fid, []))} lines")
+    print("CreateClosure/CreateGenerator references:",
+          sum(len(v) for v in refs_by_parent.values()))
 
 if __name__ == "__main__":
     main()
