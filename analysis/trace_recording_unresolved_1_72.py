@@ -29,11 +29,18 @@ def extract_hasm(function_ids, target_offsets):
     current_id = None
     current_bucket = None
     headers_near = []
+    creator_hits = []
+    current_header = None
+    recent = []
     with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
-        for line in stream:
+        for line_no, line in enumerate(stream, 1):
+            recent.append(line.rstrip("\\n"))
+            if len(recent) > 8:
+                recent.pop(0)
             match = re.match(r"=> \[(?:(?:Async|Generator) )?function #(\d+)\b", line, re.I)
             if match:
                 current_id = int(match.group(1))
+                current_header = line.rstrip("\\n")
                 offset_match = re.search(r"@ offset (0x[0-9a-f]+)", line, re.I)
                 offset = offset_match.group(1).lower() if offset_match else None
                 current_bucket = None
@@ -49,13 +56,19 @@ def extract_hasm(function_ids, target_offsets):
                             headers_near.append((numeric, current_id, line.rstrip("\n")))
                     except ValueError:
                         pass
+            if re.search(r"function_id: 34603\\b", line):
+                creator_hits.append({
+                    "line_no": line_no,
+                    "header": current_header or "(no current function header)",
+                    "context": list(recent),
+                })
             if current_bucket:
                 kind, key = current_bucket
                 if kind == "id":
                     found[key].append(line.rstrip("\n"))
                 else:
                     offsets[key].append(line.rstrip("\n"))
-    return found, offsets, sorted(headers_near, key=lambda x: abs(x[0] - int("0x007eb982", 16)))[:20]
+    return found, offsets, sorted(headers_near, key=lambda x: abs(x[0] - int("0x007eb982", 16)))[:20], creator_hits
 
 def main():
     if not PSEUDO.is_file() or not HASM.is_file() or not PARSER.is_file():
@@ -132,7 +145,7 @@ def main():
     # Raw HBC functions central to the unresolved split environment chain.
     targets = [3020, 21616, 30368, 30369, 30370, 34602, 34603, 35909, 35910, 35908, 38107]
     offset_targets = ["0x007eb982"]
-    blocks, offset_blocks, nearby_headers = extract_hasm(targets, offset_targets)
+    blocks, offset_blocks, nearby_headers, creator_hits = extract_hasm(targets, offset_targets)
     out.extend([
         "## Raw HBC function extraction",
         "",
@@ -153,6 +166,29 @@ def main():
             out.extend(["Full component-function bytecode (focus on environment slots 5/6/7):", "", "~~~text", *block, "~~~", ""])
         else:
             out.extend(["~~~text", *block, "~~~", ""])
+
+    out.extend([
+        "## Functions that create the checkpointRecording inner generator (#34603)",
+        "",
+        f"Found {len(creator_hits)} raw HBC CreateClosure reference(s) to function_id 34603.",
+        "The enclosing function header and preceding bytecode lines are shown for each reference; use these to trace the lexical environment object supplied to the closure.",
+        "",
+    ])
+    if creator_hits:
+        for hit in creator_hits:
+            out.extend([
+                f"### Creator reference at raw disassembly line {hit['line_no']}",
+                "",
+                f"Enclosing function: {hit['header']}",
+                "",
+                "~~~text",
+                *hit["context"],
+                "~~~",
+                "",
+            ])
+    else:
+        out.append("No CreateClosure reference to function_id 34603 was found.")
+        out.append("")
 
     out.extend(["## Split-wrapper lookup by bytecode offset", ""])
     for key, block in offset_blocks.items():
@@ -248,6 +284,7 @@ def main():
     for offset, block in offset_blocks.items():
         print(f"Function at {offset}: {len(block)} raw-disassembly line(s)")
     print(f"Nearby headers around 0x007eb982: {len(nearby_headers)}")
+    print(f"CreateClosure references to function #34603: {len(creator_hits)}")
 
 if __name__ == "__main__":
     main()
