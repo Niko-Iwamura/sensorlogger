@@ -211,6 +211,10 @@ The relevant raw HBC order inside #35908 is:
 
 This corrects a tempting but incorrect reading of the earlier excerpt: offset 0x159d is a property lookup; the invocation is at 0x17c5. The 24-argument gotData call occurs between those two instructions. The HBC offsets above, not the decompiler's register names, are the ordering evidence.
 
+The intermediate `gotData` invocation is a **callback factory**, not a native start request. Raw HBC Function #21595 (`gotData`, 24 parameters, base `0x006b806c`) prepares the enabled Sensor Zoo processor list and related rule/notification context, then at relative offsets `0x442–0x44d` creates closure **#30345** and returns it. Closure #30345 accepts an event object, reads/modifies its `name`, `time` and `values`, runs the configured processing path, and can dispatch data through `recordNewData`. #35908 passes that returned handler as one of the arguments to `internalStartRecording`. Therefore the visible #35908 sequence is Stream callback setup → event-handler construction → writer/setup call; it still contains no call to manager `subscribe()` or native sensor `startRecording()`.
+
+Raw anchors: #21595 at `0x006b806c`, especially `CreateClosure #30345` / `Ret` at relative `0x442–0x44d`; #30345 at `0x007ea903`.
+
 The Stream-provider registration at 0x153e must not be conflated with recordingManager.subscribe(). Its callback #38111 is used for Stream state/session metadata.
 
 ### What this resolves — and what it does not
