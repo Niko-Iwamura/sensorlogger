@@ -363,7 +363,7 @@ Do this after the high-risk source questions and required validation are explici
 ## 10. Recommended execution order
 
 1. **RT-01 — Start/admission/stop:** obtain a device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate start, immediate stop, final batch, registration failure and stop cleanup.
-2. **RT-02 — Checkpoint/segment:** verify ordinary CSV directory and catalogue progression; separately test active-audio + Microphone checkpoint behavior, Microphone.mp4 replacement, sidecars, schedule boundaries and partial rotation failure.
+2. **RT-02 — Checkpoint/segment:** verify both successful branches' directory/catalogue progression; for active Microphone, check separate per-segment MP4 existence/playability and shared CSV/Metadata rotation. Test native move/directory-advance failures, sidecars, schedule boundaries and partial rotation failure.
 3. **RT-03 — Recovery/Metadata.csv:** test orphan-directory discovery, metadata bytes, timezone rewrite and metadata-write failure/crash windows.
 4. **RT-04 — Writer durability:** inject disk-full/partial-write/close failures and process death; record exact persisted bytes without claiming power-loss durability unless measured.
 5. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
