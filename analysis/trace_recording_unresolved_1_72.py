@@ -122,11 +122,14 @@ def main():
         out.append("")
 
     # Raw HBC functions central to the unresolved split environment chain.
-    targets = [3020, 21616, 30368, 30369, 30370, 35909, 35910, 35908, 38107]
+    targets = [3020, 21616, 30368, 30369, 30370, 34602, 34603, 35909, 35910, 35908, 38107]
     offset_targets = ["0x007eb982"]
     blocks, offset_blocks, nearby_headers = extract_hasm(targets, offset_targets)
     out.extend([
         "## Raw HBC function extraction",
+        "",
+        "The checkpointRecording helper is included as Functions #34602/#34603 because splitRecording stores its awaited return value in the recording frame before the catalogue path is read.",
+        "",
         "",
         "The raw disassembly uses explicit function IDs, bytecode offsets and environment operands. Function #3020 is shown in full because its component environment initializes the captured slots 5/6/7. The split wrapper is also searched by its previously recorded exact offset 0x007eb982 in case its disassembler function ID differs from the HBC function-map label.",
         "",
