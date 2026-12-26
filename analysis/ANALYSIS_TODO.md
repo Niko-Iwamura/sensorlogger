@@ -55,7 +55,7 @@ These are the next source-analysis tasks. Finish them before broadening the inve
 
 ### ST-01 — Resolve the normal LoggerScreen native-acquisition boundary
 
-**Status: STATIC PARTIAL — the 1.72 HBC caller census and native lifecycle checks are complete; the initial runtime/externally mediated handoff remains unresolved.**
+**Status: STATIC CENSUS CLOSED / RUNTIME HANDOFF OPEN.** The direct LoggerScreen route, all relevant HBC call sites and native adapter lifecycle semantics have been checked. The unresolved initial native-start invocation is not present in the recovered normal UI call graph; further static keyword searches are not useful.
 
 Known facts:
 - LoggerScreen is module **3013**. Its dependency slot 15 resolves to recording-manager module **1987** (factory HBC Function **#1994**).
@@ -79,12 +79,11 @@ Known facts:
 6. Inspected native adapter/service Smali for initialize, foreground start, background start, pause/resume and destroy behavior; ruled out automatic start during module initialization.
 7. Updated [the coordinator trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), sections 2.1–2.5, with the importer census, argument handoff, writer-only callee and native lifecycle evidence.
 
-**Remaining work**
-1. The initial native sensor-start invocation for normal LoggerScreen recording is not present in the recovered direct #35908 route or the static call-site census. Do not spend another pass repeating generic name searches.
-2. Determine whether an outer runtime/provider boundary or dynamic callback mediates the call. Prefer runtime instrumentation of native `startRecording` / `startRecordingBackground` and the JS callbacks over further broad static grep.
-3. Correlate native start, data-event delivery, #35908 entry, writer-map insertion and first CSV append. Only then conclude whether acquisition is ordered before or after writer installation.
+**Remaining work — runtime only**
+1. Instrument native `startRecording()` / `startRecordingBackground()` and the JS callbacks while starting a normal LoggerScreen recording. Determine whether an outer provider, runtime registration or dynamic callback mediates the call.
+2. Correlate native start, data-event delivery, #35908 entry, writer-map insertion and first CSV append. Only then conclude whether acquisition is ordered before or after writer installation.
 
-**Done when:** either the normal UI-start-to-native-start route is traced to its real boundary and ordered against writer installation, or a runtime trace documents the external/dynamic boundary and leaves only a clearly named observation gap. The static 1.72 bundle census is complete; the normal path's acquisition handoff is not.
+**Static conclusion:** the recovered 1.72 bundle census is complete. The normal route's initial acquisition handoff is absent from the statically recovered direct call graph; do not repeat broad name searches.
 
 **Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), and [native acquisition Smali report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
