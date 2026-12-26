@@ -8851,7 +8851,7 @@ Source line 685160
 **Proven statically:**
 - ZIP input folder is rooted at DocumentDirectoryPath and the recording's stored path.
 - The temporary string is formed from a captured value plus '.tmp'; no Documents-directory join is visible in that expression.
-- The archive final path is a separate makePath(...) result plus the selected format extension.
+- The archive final path is a separate makePath(...) result plus the selected format extension. The makePath prefix is proven to be `default.fs.dirs.DocumentDir`: module factory #2467 loads `default`, then `fs`, then `dirs`, then `DocumentDir` at 0x069f–0x06b0 and stores that value in environment slot 33 at 0x06b6; makePath #18360 reads parent-environment slot 33 and appends '/'.
 - RNZipArchive receives the source/destination strings from JavaScript; its wrapper strips a leading file:// prefix but does not prepend DocumentDirectoryPath.
 - The native worker constructs java.io.File directly from the destination string. No Documents-directory join is present in processZip/zipFolder.
 - After ZIP completion, the HBC worker invokes fs.mv(captured slot4, captured slot1) only on the ZIP branch and when the captured slot2/slot4 equality guard passes.
