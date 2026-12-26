@@ -1,0 +1,24 @@
+name: Validate original APK fixture helper
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - analysis/scripts/capture_original_apk_fixture.sh
+      - .github/workflows/validate-fixture-helper.yml
+
+permissions:
+  contents: read
+
+jobs:
+  bash-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: inspect-original-apks
+
+      - name: Validate Bash syntax
+        run: bash -n analysis/scripts/capture_original_apk_fixture.sh
