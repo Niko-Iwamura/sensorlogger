@@ -127,7 +127,7 @@ def main():
     # recording object (parent env slots 1/2) and the lifecycle of its path.
     for n, index in enumerate(names["checkpointRecording"][:3], 1):
         add_window(out, lines, f"checkpointRecording enclosing manager context {n}",
-                   index, 1400, 40)
+                   index, 4000, 40)
 
     # Raw HBC functions central to the unresolved split environment chain.
     targets = [3020, 21616, 30368, 30369, 30370, 34602, 34603, 35909, 35910, 35908, 38107]
