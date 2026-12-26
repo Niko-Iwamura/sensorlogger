@@ -1,5 +1,7 @@
 # Original Sensor Logger 1.71 / 1.72 — analysis evidence
 
+- [Original APK 1.72 runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md)
+
 This directory contains the recoverable research outputs produced while inspecting the original Sensor Logger 1.71 and 1.72 Android packages. The original 1.71 evidence remains the baseline; the dated 1.72 reports capture the additional version-specific investigations.
 
 ## Primary sources
