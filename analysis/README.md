@@ -116,6 +116,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Tags screen and recording tag semantics — 1.72](TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [LoggerScreen start coordinator and scheduled split argument trace — 1.72](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md)
+- [Recording start admission and initial writer installation — 1.72](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md)
 - [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
 
 Static evidence and runtime validation are deliberately distinguished. Reports identify unresolved behaviour rather than presenting inferred native implementation details as established facts. The core native sensor acquisition helper behind `Llz7` is documented in `NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md`, including the `ba.run` delayed-queue dispatch, `kx4` fused LocationRequest builder and `b41.Y` sensor fallback selector. Those helpers are no longer static-analysis gaps; hardware delivery, provider throttling/batching, foreground-service policy, lifecycle outcomes and runtime/device validation remain open.
