@@ -57,6 +57,18 @@ find exported-recording -type f -printf '%P\t%s bytes\n' | sort > FILES.txt
 
 For each fixture, create a folder such as analysis/fixtures/RT-01-start-stop/<device>-<date>/ containing the environment record, procedure, raw logs, exported files (or a link to a stored artifact), FILES.txt, SHA256SUMS.txt, and the completed result table. Do not commit private location recordings or unrelated personal sensor data.
 
+### Automated host-side capture helper
+
+For repeatable \`adb\` collection, use [capture_original_apk_fixture.sh](scripts/capture_original_apk_fixture.sh). It does not tap controls, start/stop recording or modify app data; it only captures the device state when the operator reaches each prompt.
+
+~~~sh
+PACKAGE=<installed-package-id> ./analysis/scripts/capture_original_apk_fixture.sh ./fixture-RT01
+~~~
+
+For multiple connected devices, pass the desired serial as the second argument or set \`ADB_SERIAL\`. Set \`CAPTURE_SCREENSHOTS=1\` to opt into screenshots; screenshots are off by default. Checkpoint prompts can be skipped with \`s\` for a start/stop-only fixture. The helper captures the installed base/split APK files and SHA-256 values, device/build information, timestamped \`dumpsys\` snapshots, logcat from the current buffer position, and a local artifact hash manifest. It does not clear logcat.
+
+Keep the resulting folder local until it has been reviewed for personal data. Add the exported recording directory separately; the helper cannot read private app recording data automatically. Never commit raw location/sensor logs or screenshots without checking them for sensitive content.
+
 ## 2. RT-01 — normal start, first event, stop and teardown
 
 ### RT-01A — first-event admission and start ordering
