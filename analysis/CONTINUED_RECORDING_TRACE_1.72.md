@@ -3101,11 +3101,55 @@ Bytecode listing:
 
 ### Function #30368
 
-No matching function header was found in the raw disassembly.
+Header: => [Generator function #30368 "?anon_0_checkpoint" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb95c
+
+~~~text
+=> [Generator function #30368 "?anon_0_checkpoint" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb95c
+
+Bytecode listing:
+
+==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>
+==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+==> 00000011: <LoadConstZero>: <Reg8: 0>
+==> 00000013: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+==> 00000017: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+==> 0000001b: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+==> 0000001f: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35909>  # Function: [#35909 ?anon_0_checkpoint of 370 bytes]: 3 params @ offset 0x008ac2f0
+==> 00000024: <Ret>: <Reg8: 1>
+
+
+===============
+
+~~~
 
 ### Function #30369
 
-No matching function header was found in the raw disassembly.
+Header: => [Generator function #30369 "?anon_0_splitRecording" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb982
+
+~~~text
+=> [Generator function #30369 "?anon_0_splitRecording" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb982
+
+Bytecode listing:
+
+==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 11>
+==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+==> 00000011: <LoadConstZero>: <Reg8: 0>
+==> 00000013: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 0>
+==> 00000017: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 10, Reg8: 0>
+==> 0000001b: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 0>
+==> 0000001f: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35910>  # Function: [#35910 ?anon_0_splitRecording of 921 bytes]: 3 params @ offset 0x008ac462
+==> 00000024: <Ret>: <Reg8: 1>
+
+
+===============
+
+~~~
 
 ### Function #30370
 
@@ -5048,26 +5092,26 @@ No function header matched this exact offset.
 ### Nearby raw function headers around 0x007eb982
 
 ~~~text
+offset=0x007eb982 function_id=#30369: => [Generator function #30369 "?anon_0_splitRecording" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb982
+offset=0x007eb95c function_id=#30368: => [Generator function #30368 "?anon_0_checkpoint" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb95c
 offset=0x007eb9a8 function_id=#30370: => [Function #30370 "onPress" of 53 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9a8
 offset=0x007eb9dd function_id=#30371: => [Function #30371 "onPress" of 24 bytes]: 1 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9dd
+offset=0x007eb9f5 function_id=#30372: => [Generator function #30372 "?anon_2_toggleRecordingEnd" of 58 bytes]: 7 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9f5
 offset=0x007eb8fc function_id=#30367: => [Function #30367 "" of 96 bytes]: 2 params, frame size=22, strict=1, exc handler=0, debug info=0  @ offset 0x007eb8fc
+offset=0x007eba2f function_id=#30373: => [Generator function #30373 "?anon_2_clearEmptyAndroidWatchFiles" of 31 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eba2f
 offset=0x007eba4e function_id=#30374: => [Function #30374 "headerRight" of 155 bytes]: 1 params, frame size=22, strict=1, exc handler=0, debug info=0  @ offset 0x007eba4e
+offset=0x007eb897 function_id=#30366: => [Generator function #30366 "?anon_2_runRecordingStart" of 101 bytes]: 12 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb897
+offset=0x007eb86c function_id=#30365: => [Generator function #30365 "?anon_0_toggleRecordingStart" of 43 bytes]: 1 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007eb86c
 offset=0x007ebae9 function_id=#30375: => [Function #30375 "" of 16 bytes]: 1 params, frame size=10, strict=1, exc handler=0, debug info=0  @ offset 0x007ebae9
 offset=0x007ebaf9 function_id=#30376: => [Function #30376 "" of 66 bytes]: 1 params, frame size=17, strict=1, exc handler=0, debug info=0  @ offset 0x007ebaf9
+offset=0x007eb7fa function_id=#30364: => [Generator function #30364 "?anon_0_toggleRecording" of 114 bytes]: 15 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb7fa
+offset=0x007eb7dc function_id=#30363: => [Generator function #30363 "?anon_0_keepAwakeOn" of 30 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb7dc
 offset=0x007ebb3b function_id=#30377: => [Function #30377 "" of 21 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007ebb3b
 offset=0x007ebb50 function_id=#30378: => [Function #30378 "" of 21 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007ebb50
 offset=0x007ebb65 function_id=#30379: => [Function #30379 "" of 50 bytes]: 2 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007ebb65
+offset=0x007ebb97 function_id=#30380: => [Generator function #30380 "?anon_2_checkWatchFiles" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007ebb97
 offset=0x007ebbbd function_id=#30381: => [Function #30381 "" of 25 bytes]: 2 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007ebbbd
 offset=0x007ebbd6 function_id=#30382: => [Function #30382 "" of 235 bytes]: 4 params, frame size=25, strict=1, exc handler=0, debug info=0  @ offset 0x007ebbd6
-offset=0x007eb643 function_id=#30362: => [Function #30362 "" of 409 bytes]: 2 params, frame size=24, strict=1, exc handler=1, debug info=0  @ offset 0x007eb643
-offset=0x007ebcc1 function_id=#30383: => [Function #30383 "onPress" of 18 bytes]: 1 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007ebcc1
-offset=0x007ebcd3 function_id=#30384: => [Function #30384 "onScroll" of 28 bytes]: 1 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007ebcd3
-offset=0x007ebcef function_id=#30385: => [Function #30385 "" of 102 bytes]: 3 params, frame size=19, strict=1, exc handler=0, debug info=0  @ offset 0x007ebcef
-offset=0x007eb5f0 function_id=#30360: => [Function #30360 "" of 83 bytes]: 2 params, frame size=18, strict=1, exc handler=0, debug info=0  @ offset 0x007eb5f0
-offset=0x007ebd55 function_id=#30386: => [Function #30386 "onPressOut" of 19 bytes]: 2 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007ebd55
-offset=0x007ebd68 function_id=#30387: => [Function #30387 "" of 21 bytes]: 1 params, frame size=10, strict=1, exc handler=0, debug info=0  @ offset 0x007ebd68
-offset=0x007ebd7d function_id=#30388: => [Function #30388 "" of 60 bytes]: 1 params, frame size=15, strict=1, exc handler=0, debug info=0  @ offset 0x007ebd7d
-offset=0x007eb566 function_id=#30359: => [Function #30359 "" of 138 bytes]: 2 params, frame size=18, strict=1, exc handler=0, debug info=0  @ offset 0x007eb566
 ~~~
 
 ## Saved-disassembly checks for adjacent wrappers
