@@ -34,7 +34,7 @@ This file is the current work board, not a chronological research log. It separa
 | Android sensor acquisition | **STATIC CLOSED** | Device/rate/timestamp/lifecycle fixtures. |
 | Recording start and writer admission | **STATIC PARTIAL / RUNTIME OPEN** | HBC importer/call-site census and native bridge lifecycle are checked; normal LoggerScreen's initial sensor-start handoff is not found in the recovered JS route. Runtime call tracing is required; event-admission and stop/failure fixtures remain. |
 | CSV writer, flush and close | **STATIC CLOSED** | Runtime disk/write/close failure and concurrency fixtures. |
-| Checkpoint and segment rotation | **STATIC CONTRACT DOCUMENTED / RUNTIME OPEN** | Normal CSV branch: splitRecording awaits checkpointRecording, which snapshots the just-finished curFileDir via getRecordingMeta, advances curFileDir, then opens replacement writers. Subsequent ordinary checkpoints therefore receive distinct paths. Active-audio + enabled-Microphone bypasses the metadata snapshot and CSV rotation; its catalogue/media identity remains a targeted fixture. Partial-close, crash, schedule/DST and Microphone.mp4 replacement tests remain. |
+| Checkpoint and segment rotation | **SUCCESS PATHS STATICALLY TRACED / RUNTIME OPEN** | Both ordinary and active-audio + enabled-Microphone paths reach getRecordingMeta → makeCurFileDir → shared CSV Promise.all → rewriteMetadata after any audio stop/restart. The audio file being finalized is moved under the old current directory before curFileDir advances; the next audio interval uses the next segment directory. Runtime work remains for per-segment MP4 existence/playability, move failures, partial close, crash, schedule/DST and sidecars. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | NTP timestamp correction | **STATIC CLOSED / RUNTIME OPEN** | NTP preference/default/UI gates, UDP4 NTP exchange, 8-attempt success-only median, offset/delay formula, three-hour refresh, session-state retention, non-system event timestamp correction and Camera timestamp fallback are documented in [the NTP report](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). Network accuracy, failure timing and clock-change fixtures remain. |
@@ -89,30 +89,30 @@ Known facts:
 
 ### ST-02 — Resolve split-recording record identity and cross-checkpoint path reuse
 
-**Status: NORMAL CSV-ROTATION PATH STATICALLY RESOLVED / ACTIVE-MICROPHONE CATALOGUE PATH STILL A SPECIAL CASE / RUNTIME OPEN.**
+**Status: NORMAL AND ACTIVE-MICROPHONE SUCCESS PATHS STATICALLY RESOLVED / MEDIA OUTPUT AND FAILURE RUNTIME OPEN.**
 
-The raw HBC and generated 1.72 pseudo-source now establish the complete normal split-record path:
+The raw HBC and generated 1.72 pseudo-source establish the checkpoint-return identity and directory progression:
 
 1. On its first resume, splitRecording (#35910) initializes its recording-side/helper frames and calls checkpointRecording({}).
 2. It yields that Promise. On resume, the resolved return value is stored into the recording frame's nested slot 2.
-3. The successful split branch uses that exact object for path, title, optional stream, study metadata, tags, and the addRecording recording argument. This is same-object identity within the callback.
-4. In the ordinary CSV-rotation checkpoint branch, checkpointRecording calls the manager's getRecordingMeta() (slot 23). That creates a fresh {path, title, duration, date} snapshot, with path copied from the current curFileDir.
-5. It then calls makeCurFileDir(new Date()) (slot 32), which advances the manager's curFileDir before the replacement per-source CSV writers are opened.
-6. Therefore the record returned for a normal split identifies the just-finished directory; the next ordinary checkpoint snapshots the newly advanced directory. Strict addRecording path deduplication does not suppress normal successive CSV segments on this route.
+3. The successful split branch uses that exact object for path, title, optional stream, study metadata, tags, and the addRecording recording argument.
+4. With no active audio, checkpointRecording calls getRecordingMeta() (manager slot 23), then makeCurFileDir(new Date()) (slot 32), then enters CSV rotation.
+5. With an active Audio.Recording URI and enabled Microphone, checkpoint first calls stopAudio({keepSessionActive:true}), then setupAudio(microphoneDescriptor). It yields at HBC 0x01d6–0x01eb.
+6. On normal Promise fulfillment, generator state 3 resumes through the ordinary .next() continuation (0x00ee–0x00f2) and falls through to 0x025a. It then calls getRecordingMeta() and makeCurFileDir(new Date()) (0x025a–0x029e), enters the shared CSV Promise.all after the directory await (0x0115–0x0169), and reaches the common rewriteMetadata / Checkpoint completion leg (0x005e–0x00d0).
+7. stopAudio has already moved the just-finished audio file under the old current curFileDir before that directory advances. The next audio interval is later finalized under the newly current segment directory. Repeated Microphone.mp4 basenames therefore reside under different segment directories on the successful path.
 
-**Resolved:** within-call object identity and cross-checkpoint path progression for the ordinary CSV-rotation branch. The previous theory that repeated checkpoints might reuse the same recording path on the normal route is withdrawn.
+**Resolved:** within-call object identity and successive segment path progression for both the ordinary CSV and active-audio + enabled-Microphone success paths. The previous claim that active Microphone bypasses CSV rotation/Metadata rewrite and repeatedly uses the same full Microphone.mp4 destination is withdrawn.
 
-**Special branch — active audio + enabled Microphone:** the helper checks the current Audio.Recording URI and the enabled Microphone descriptor. When an active URI and Microphone are both present, it follows the separate audio stop/reinitialize route (stopAudio({keepSessionActive:true}) / microphone setup) and bypasses the ordinary getRecordingMeta() + makeCurFileDir() + CSV Promise.all branch. Do not apply the normal CSV path-progression conclusion to this audio-specific branch. Its catalogue-record identity and fixed Microphone.mp4 lifecycle remain a focused runtime-validation item.
+**Remaining runtime validation — media bytes and failure edges**
+1. Start a recording with Microphone enabled and confirm an active audio URI.
+2. Trigger two checkpoints; verify the first and second finalized MP4 files exist under distinct segment directories, and record their hashes/playable durations.
+3. Confirm each catalogue path matches the directory receiving its finalized audio file.
+4. Stop normally and verify the last active interval is finalized under the current segment directory without replacing earlier segments.
+5. Use an instrumented failure case to test directory-advance, stopAudio/mv and rename failures; do not infer failure behavior from the normal successful path.
 
 **Wrapper/generator environment notes:** async wrapper #21616 creates #30369; #30369 stores its arguments and generator bookkeeping before creating #35910. The missing wrapper-local slot stores were initially mistaken for an unexplained capture gap. The inner split generator's first-resume branch initializes its own recording/helper frames (source window 1444116 onward), then awaits checkpointRecording; the resolved object is what populates nested slot 2. There is no need to infer those values from similarly numbered slots in Function #3020's separate module environment.
 
-**Runtime fixture still required — active microphone only**
-1. Start a recording with Microphone enabled and an active audio URI.
-2. Trigger two checkpoints and snapshot catalogue entries, recording.path, segment directories, and Microphone.mp4 hashes/duration after each.
-3. Confirm whether audio checkpointing creates a distinct catalogue object/path or intentionally keeps one audio session identity while replacing/continuing the fixed media destination.
-4. Repeat with Microphone disabled as a control; ordinary CSV path progression is already established statically.
-
-**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), and raw HBC/pseudo-source in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
+**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), [microphone checkpoint persistence](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md), and raw HBC/pseudo-source in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
 
 ### ST-03 — Recover the clean-install Location state
 
@@ -187,11 +187,11 @@ These tests validate the highest-risk paths. They are separate from static sourc
 ### RT-02 — Checkpoint and segment rotation
 
 - [ ] Ordinary CSV branch: verify directory transition, prior CSV preservation, replacement writer headers and rows.
-- [ ] Active-microphone branch: verify writer state, file contents and whether CSV rotation/metadata rewrite is bypassed as statically traced.
+- [ ] Active-microphone branch: verify stop/restart, shared CSV rotation and Metadata rewrite, distinct segment directories, per-segment Microphone.mp4 contents and final-stop output.
 - [ ] Run multiple Relative and Time-of-Day checkpoints; compare segment paths, titles, catalogue row count and duplicate-path behavior.
 - [ ] Test schedule boundaries, local midnight, timezone change and DST.
 - [ ] Inject/induce partial writer-close failure and crash during rotation.
-- [ ] Compare `Microphone.mp4` hash and duration after the first checkpoint, second checkpoint and final stop; verify whether an earlier destination is replaced and recoverable.
+- [ ] Compare each segment directory's `Microphone.mp4` hash/playability after checkpoints 1 and 2 and final stop; verify earlier segment files remain present. Test same-destination replacement only under an induced directory-advance/finalization failure.
 - [ ] Exercise optional SensorZoo.json and StudyMetadata.json sidecar creation with the corresponding settings/study enabled.
 
 **Primary reports:** [runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md), [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), [microphone checkpoint persistence](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md), [segment sidecar call graph](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md), [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md).
