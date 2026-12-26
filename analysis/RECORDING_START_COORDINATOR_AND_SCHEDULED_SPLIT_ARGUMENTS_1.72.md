@@ -13,7 +13,7 @@ Pseudo-source is a decompiler reconstruction used for navigation. HBC instructio
 Two separate pieces of the P0 recording path are now better constrained:
 
 1. The direct LoggerScreen start generator registers a Stream-provider state callback, loads the recording manager's internalStartRecording reference, calls the component's gotData callback (HBC call-arity 24), and only then invokes internalStartRecording. The property lookup and the invocation are different instructions.
-2. The scheduled checkpoint callback passes two captured runRecordingStart arguments to splitRecording, but the successful split/catalogue branch does not consume those wrapper arguments. The success branch reads path/title/optional Stream through parent slot 6/nested slot 2; it merges study metadata/tags and passes a recording argument to addRecording through parent slot 5/nested slot 2. Whether those captured values alias, and whether either is refreshed between callbacks, remains open.
+2. The scheduled checkpoint callback passes two captured runRecordingStart arguments to splitRecording, but the successful split/catalogue branch does not consume those wrapper arguments as the recording identity. The first-resume inner generator awaits checkpointRecording({}) and stores its result in the recording frame. The successful branch uses the resulting parent-slot-5 / nested-slot-2 object for path/title/optional Stream/study metadata/tags and as the addRecording argument. The helper's ordinary CSV path returns a fresh getRecordingMeta snapshot before advancing curFileDir, so successive ordinary checkpoints receive distinct paths.
 
 Neither finding proves runtime data loss or duplicate segment rows. Both narrow which source paths and fixtures need attention.
 
@@ -116,7 +116,7 @@ The static evidence now rules out two tempting explanations:
 1. The native module does not start sensors merely because it was initialized.
 2. The normal LoggerScreen route is not shown calling the manager's public `subscribe()` method, while the identified preview and sandbox routes are distinct.
 
-The unresolved seam is therefore specific: **LoggerScreen's direct start path installs the recording-side writer state through `internalStartRecording`, but the recovered HBC call graph does not show the explicit native foreground/background start request that activates `Llz7`.** The corresponding native methods require an explicit call; lifecycle resume only restarts a session that was already active.
+The unresolved start seam is specific: **LoggerScreen's direct start path installs recording-side writer state through `internalStartRecording`, but the recovered HBC call graph does not show the explicit native foreground/background start request that activates Llz7.** The corresponding native methods require an explicit call; lifecycle resume only restarts a session that was already active. This is a separate runtime/provider-boundary question; it is not the split-recording object identity question.
 
 Do not turn this into a claim that recording is impossible or that first-row loss is proven. The bundle/decompiler/caller inventory may still be missing a dynamic or externally mediated edge, and no original-device runtime trace was performed in this pass. The user's observed recordings are consistent with a functioning runtime path, but do not identify its entry point.
 
@@ -224,7 +224,7 @@ The wrapper bodies are now recovered in the generated trace report. The earlier 
 
 Checkpoint control differs: wrapper #30368 (0x007eb95c) creates a 7-slot environment and writes args0/1 plus bookkeeping slots3/6/5. Its inner generator #35909 explicitly stores the depth-1 parent environment into its own slot2 at 0x00ae. This comparison does not, by itself, explain split's slots5/6/7.
 
-**Boundary:** the lack of explicit stores to split wrapper slots5/6/7 is a bytecode observation, not proof that the runtime values are undefined or that the split operation fails. Their exact lexical-scope binding remains unresolved. Function #3020's own slots5/6/7 belong to a separate module environment and cannot be used to fill in this mapping. The next static target is Hermes scope/environment metadata for #30369/#35910; otherwise capture those values at runtime.
+**Boundary:** the lack of explicit stores to split wrapper slots5/6/7 is an observation about wrapper #30369 only; it does not indicate missing values in the successful split path. The inner #35910 first-resume state creates its own recording/helper frames, awaits checkpointRecording, and stores the resolved result into the recording frame before the success branch reads it. Function #3020's own module-import slots5/6/7 are a separate environment and must not be conflated with these generator-local frames. The source-to-source path is now statically traced for ordinary CSV rotation; only the active-Microphone branch and runtime behavior remain open.
 
 ## 5. Static conclusions and open work
 
@@ -232,7 +232,7 @@ Checkpoint control differs: wrapper #30368 (0x007eb95c) creates a 7-slot environ
 |---|---|---|
 | Does direct LoggerScreen start call manager #16127 subscribe? | No direct read/call appears in #35908. | Identify any indirect/external caller or establish the actual native acquisition route. |
 | What occurs before internalStartRecording in the direct route? | Stream-provider registration and gotData execute first; method invocation is at #35908 0x17c5. | Runtime event timing and whether acquisition has already begun. |
-| Which object supplies the segment-path string and which is catalogued? | Parent slot 6/nested slot 2 supplies the `.path` appended to slot 139; parent slot 5/nested slot 2 is passed as the recording argument to addRecording. | Whether those two nested object values alias/share a path, and whether they refresh between callbacks. |
+| Which object supplies the segment-path string and which is catalogued? | Parent slot 5/nested slot 2 supplies both the path appended to slot 139 and the addRecording recording argument. | Resolved for ordinary CSV rotation: checkpoint returns a fresh snapshot before advancing curFileDir. Active-audio + enabled-Microphone remains a separate runtime branch. |
 | Can repeated splits be suppressed by the reducer? | Yes, if the path on the incoming parent-slot-5/nested-slot-2 catalogue object already exists; the reducer is strict path-keyed. | Resolve whether this incoming path equals the separately read parent-slot-6/nested-slot-2 path and whether either value changes between callbacks. |
 
 ### Required original-APK fixtures
