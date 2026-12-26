@@ -233,14 +233,14 @@ Checkpoint control differs: wrapper #30368 (0x007eb95c) creates a 7-slot environ
 | Does direct LoggerScreen start call manager #16127 subscribe? | No direct read/call appears in #35908. | Identify any indirect/external caller or establish the actual native acquisition route. |
 | What occurs before internalStartRecording in the direct route? | Stream-provider registration and gotData execute first; method invocation is at #35908 0x17c5. | Runtime event timing and whether acquisition has already begun. |
 | Which object supplies the segment-path string and which is catalogued? | Parent slot 5/nested slot 2 supplies both the path appended to slot 139 and the addRecording recording argument. | Resolved for ordinary CSV rotation: checkpoint returns a fresh snapshot before advancing curFileDir. Active-audio + enabled-Microphone remains a separate runtime branch. |
-| Can repeated splits be suppressed by the reducer? | Yes, if the path on the incoming parent-slot-5/nested-slot-2 catalogue object already exists; the reducer is strict path-keyed. | Resolve whether this incoming path equals the separately read parent-slot-6/nested-slot-2 path and whether either value changes between callbacks. |
+| Can repeated ordinary CSV splits be suppressed by the reducer? | No on the statically traced normal path: each checkpoint returns a fresh getRecordingMeta snapshot before curFileDir advances, so successive segment paths differ. | Active-audio + enabled-Microphone bypasses the normal snapshot/rotation and needs its own runtime catalogue/media observation. |
 
 ### Required original-APK fixtures
 
 1. **Start admission:** trace native start request/registration completion, JS data listener, #35908 entry, gotData, #34606 entry, writer installation and first row append. Use a fast (10 ms) source and immediate stop.
-2. **Relative splits:** trigger multiple checkpoints with Microphone disabled and enabled; inspect catalogue item count, recording.path, display titles, physical segment directories and per-segment CSV bytes after every split.
+2. **Ordinary Relative splits:** with Microphone disabled, compare the catalogue paths/titles with the physical segment directories and CSV bytes. This validates output; the distinct path progression is already statically established. Separately, with an active Microphone URI, inspect catalogue item count/path and Microphone.mp4 state after two checkpoints.
 3. **Time-of-Day splits:** repeat around a local time boundary where practical; also test a restart/recovery case.
-4. **Media branch:** for active Microphone, inspect whether the unchanged-path catalogue object and fixed Microphone.mp4 destination produce a visible catalogue or media overwrite effect.
+4. **Media branch:** for active Microphone, inspect the checkpoint-return object, catalogue path changes (if any), and the fixed Microphone.mp4 destination for replacement/continuation.
 
 No runtime fixture is claimed complete by this report.
 
