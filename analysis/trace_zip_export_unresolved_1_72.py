@@ -52,7 +52,7 @@ def extract_function_graph():
             if hm:
                 current_id = int(hm.group(1))
                 current_header = line.rstrip("\\n")
-            if re.search(r"# String: 'prepareExport'\\b", line):
+            if re.search(r"string_id: 49793\\b|# String: 'prepareExport'", line):
                 prepare_export_string_refs.append({
                     "parent_id": current_id,
                     "parent_header": current_header,
@@ -180,7 +180,7 @@ def main():
         "",
         "## Global HBC prepareExport property-reference census",
         "",
-        f"Found {len(prepare_export_string_refs)} raw string-identifier references to 'prepareExport' across the full disassembly.",
+        f"Found {len(prepare_export_string_refs)} raw references to prepareExport string ID 49793 (the property key exported by module factory #2467) across the full disassembly.",
         "The factory's property export and any dynamic caller access are shown with the enclosing function identity.",
         "",
     ])
