@@ -206,6 +206,14 @@ else:
 
 The path appended to slot 139 and the recording.path seen by the reducer are now statically tied to the same object within the successful callback. The split branch does not assign a new path, so the reducer can still suppress a later insertion when a subsequent callback passes an object with a path already in the catalogue. Whether that happens in practice depends on the still-unresolved cross-callback refresh/reuse behavior.
 
+### 4.3A Split first-resume handoff and checkpoint-return identity
+
+The successful #35910 split path does not take its catalogue object from either timer argument. Its first-resume setup (pseudo-source 1444116–1444133) creates the recording-side and supporting frames, initializes nested slot 2 to undefined, calls checkpointRecording({}), and yields. When the Promise resolves, #35910 stores the resolved value into recording-frame nested slot 2 (relative HBC offset 0x022f / pseudo-source around 1444061). The success branch then uses that exact object for path, title, optional stream, study metadata, tags and addRecording.
+
+For ordinary CSV rotation, checkpoint's manager-side no-active-audio/no-Microphone path calls getRecordingMeta (manager closure slot 23) before makeCurFileDir(new Date()) (slot 32). The returned object therefore describes the segment directory that has just finished. makeCurFileDir advances curFileDir before replacement CSV writers are opened. The next ordinary checkpoint snapshots the newly advanced directory. Thus strict addRecording path dedupe does not suppress normal successive CSV segments.
+
+The active-audio + enabled-Microphone branch is an exception: it follows the audio stop/reinitialize path and bypasses the fresh metadata snapshot, directory advance and ordinary CSV writer rotation. Its catalogue/media identity remains a distinct runtime-validation item.
+
 ### 4.4 Raw split-wrapper environment chain and checkpoint control
 
 The wrapper bodies are now recovered in the generated trace report. The earlier missing-body report was caused by the extraction regex not recognizing Generator function headers, not by missing bytes in the HBC artifact.
