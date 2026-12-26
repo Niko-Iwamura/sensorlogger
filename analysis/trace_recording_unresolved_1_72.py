@@ -21,18 +21,40 @@ def add_window(out, lines, title, index, before, after):
                 render(lines, index - before, index + after),
                 "~~~", ""])
 
-def extract_hasm(function_ids):
-    """Stream the gzip disassembly and retain selected complete function blocks."""
+def extract_hasm(function_ids, target_offsets):
+    """Stream HBC disassembly, retaining function blocks by ID and by exact offset."""
     found = {fid: [] for fid in function_ids}
+    offsets = {value.lower(): [] for value in target_offsets}
     current_id = None
+    current_bucket = None
+    headers_near = []
     with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
         for line in stream:
             match = re.match(r"=> \[(?:Async )?function #(\d+)\b", line, re.I)
             if match:
                 current_id = int(match.group(1))
-            if current_id in found:
-                found[current_id].append(line.rstrip("\n"))
-    return found
+                offset_match = re.search(r"@ offset (0x[0-9a-f]+)", line, re.I)
+                offset = offset_match.group(1).lower() if offset_match else None
+                current_bucket = None
+                if current_id in found:
+                    current_bucket = ("id", current_id)
+                elif offset in offsets:
+                    current_bucket = ("offset", offset)
+                if offset:
+                    try:
+                        numeric = int(offset, 16)
+                        target = int("0x007eb982", 16)
+                        if abs(numeric - target) <= 0x1000:
+                            headers_near.append((numeric, current_id, line.rstrip("\n")))
+                    except ValueError:
+                        pass
+            if current_bucket:
+                kind, key = current_bucket
+                if kind == "id":
+                    found[key].append(line.rstrip("\n"))
+                else:
+                    offsets[key].append(line.rstrip("\n"))
+    return found, offsets, sorted(headers_near, key=lambda x: abs(x[0] - int("0x007eb982", 16)))[:20]
 
 def main():
     if not PSEUDO.is_file() or not HASM.is_file():
@@ -100,11 +122,12 @@ def main():
 
     # Raw HBC functions central to the unresolved split environment chain.
     targets = [3020, 21616, 30369, 35910, 35908, 38107]
-    blocks = extract_hasm(targets)
+    offset_targets = ["0x007eb982"]
+    blocks, offset_blocks, nearby_headers = extract_hasm(targets, offset_targets)
     out.extend([
         "## Raw HBC function extraction",
         "",
-        "The raw disassembly uses explicit function IDs, bytecode offsets and environment operands. Function #3020 is filtered to closure/environment instructions; the smaller wrapper/generator functions are shown in full.",
+        "The raw disassembly uses explicit function IDs, bytecode offsets and environment operands. Function #3020 is shown in full because its component environment initializes the captured slots 5/6/7. The split wrapper is also searched by its previously recorded exact offset 0x007eb982 in case its disassembler function ID differs from the HBC function-map label.",
         "",
     ])
     for fid in targets:
@@ -115,33 +138,29 @@ def main():
         header = next((x for x in block if x.startswith("=> [")), block[0])
         out.extend([f"### Function #{fid}", "", f"Header: {header.strip()}", ""])
         if fid == 3020:
-            keep = []
-            for i, line in enumerate(block):
-                if any(op in line for op in (
-                    "<CreateFunctionEnvironment>", "<GetParentEnvironment>",
-                    "<CreateClosure>", "<StoreToEnvironment>",
-                    "<LoadFromEnvironment>", "<CreateGenerator>"
-                )):
-                    lo, hi = max(0, i - 2), min(len(block), i + 3)
-                    for j in range(lo, hi):
-                        if j not in keep:
-                            keep.append(j)
-            out.append("Environment/closure instruction windows (with two adjacent lines):")
-            out.append("")
-            out.append("~~~text")
-            out.extend(block[i] for i in keep)
-            out.append("~~~")
-            out.append("")
+            out.extend(["Full component-function bytecode (focus on environment slots 5/6/7):", "", "~~~text", *block, "~~~", ""])
         else:
             out.extend(["~~~text", *block, "~~~", ""])
+
+    out.extend(["## Split-wrapper lookup by bytecode offset", ""])
+    for key, block in offset_blocks.items():
+        out.extend([f"### Exact offset {key}", ""])
+        if block:
+            out.extend(["~~~text", *block, "~~~", ""])
+        else:
+            out.append("No function header matched this exact offset.")
+            out.append("")
+    out.extend(["### Nearby raw function headers around 0x007eb982", "", "~~~text"])
+    out.extend(f"offset=0x{off:08x} function_id=#{fid}: {header}" for off, fid, header in nearby_headers)
+    out.extend(["~~~", ""])
 
     out.extend([
         "## Interpretation boundary",
         "",
-        "- Function #3020 creates and stores the splitRecording closure; its environment stores must be mapped against Function #21616 and the generator wrapper #30369.",
-        "- Function #30369's local environment and Function #35910's environment loads must be read as explicit HBC depth/slot operands, not inferred from pseudo-source closure variable names.",
-        "- Do not declare parent slot 5/nested slot 2 and parent slot 6/nested slot 2 aliases unless the raw closure/environment producer path proves object identity or assignment from the same register/reference.",
-        "- If raw HBC leaves the references opaque, preserve the unresolved boundary and use a multi-checkpoint original-APK fixture.",
+        "- Function #3020 is shown in full so component-scope assignments to slots 5/6/7 can be compared directly with the split generator's depth-0 loads.",
+        "- Function #35910's successful branch reloads parent slot 5 for path/title/stream/study metadata/tags and the addRecording recording argument. This establishes same-object use within one successful split call.",
+        "- The remaining question is whether parent-slot-5 nested slot 2 is mutated or replaced between separate scheduled callbacks; do not infer runtime catalogue outcomes without that producer/callback lifecycle mapping or a multi-checkpoint fixture.",
+        "- The wrapper is searched both by function ID and its recorded bytecode offset, because the current disassembly extraction did not return a block labelled #30369.",
         "",
     ])
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -150,6 +169,9 @@ def main():
         print(f"{name}: {len(hits)} pseudo-source marker(s)")
     for fid, block in blocks.items():
         print(f"Function #{fid}: {len(block)} raw-disassembly line(s)")
+    for offset, block in offset_blocks.items():
+        print(f"Function at {offset}: {len(block)} raw-disassembly line(s)")
+    print(f"Nearby headers around 0x007eb982: {len(nearby_headers)}")
 
 if __name__ == "__main__":
     main()
