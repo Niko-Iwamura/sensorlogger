@@ -95,11 +95,22 @@ def main():
     patterns = {
         "prepareExport declaration": r"Original name: prepareExport",
         "nested prepareExport generator": r"Original name: \?anon_2_prepareExport",
-        "recording source and temp suffix": r"_closure1_slot33|\.tmp|\.zip",
+        "temporary directory suffix": r"\.dir\.tmp",
+        "ZIP extension constant": r"'\.zip'|\.zip",
         "ZIP wrapper declaration": r"Original name: zip, environment",
         "queue task declaration": r"Original name: queueExportTask|Original name: processQueue",
     }
-    windows = source_windows(pseudo, patterns, before=10, after=110, max_per=10)
+    windows = source_windows(pseudo, patterns, before=20, after=180, max_per=12)
+
+    # The per-record worker is very large. Preserve a longer bounded view from
+    # its exact generator marker instead of relying on a global slot-name grep.
+    prepare_generator = source_windows(
+        pseudo,
+        {"prepareExport generator full path/ZIP/move region": r"Original name: \?anon_2_prepareExport"},
+        before=10,
+        after=780,
+        max_per=1,
+    )
 
     out = [
         "# Sensor Logger Android 1.72 — ZIP export path trace",
@@ -129,6 +140,10 @@ def main():
         else:
             out.append("- none")
         out.extend(["", "~~~text", *bodies[fid], "~~~", ""])
+
+    out.extend(["## Extended prepareExport generator window", ""])
+    for line_no, text in prepare_generator["prepareExport generator full path/ZIP/move region"]:
+        out.extend([f"Source line {line_no}", "", "~~~text", text, "~~~", ""])
 
     out.extend(["## Pseudo-source source windows", ""])
     for label, matches in windows.items():
