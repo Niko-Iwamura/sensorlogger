@@ -267,13 +267,20 @@ Eight action families are declared:
 |---|---|---|
 | Sensor | {type:"sensor", sensor, sampling} | Changes sampling for a supported source group using the recording manager's adjustFrequency. |
 | Notification | {type:"notification", message:"conditionTriggered", icon:DEFAULT_NOTIFICATION_ICON} | Resolves title/body/icon, triggers a notification and writes a live rule-log line. |
-| Tag | {type:"tag", tag} | Resolves a template if configured; rejects reserved or over-length tags; adds accepted tags to the active recording tag Set. |
+| Tag | {type:"tag", tag} | Resolves a template if configured; calls the shared reserved-tag check and then compares string length with MAX_TAG_LENGTH before adding to the active recording tag Set. Static HBC traces that export to the i18n module namespace (module 1319), not a numeric limit, so the length guard is likely ineffective by JavaScript object-to-number coercion; see [Tags screen and recording tag semantics](TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md). |
 | Annotation | {type:"annotation", annotation} | Resolves the text and emits recordNewData({name:"annotation", time, values:{text}}). |
 | End recording | {type:"end"} | Uses a one-shot guard and invokes the captured recording-end route; the engine schedules a user-facing end alert. |
 | Pause recording | {type:"pause"} | Uses the pause-state guard and invokes the captured recording pause method. |
 | Resume recording | {type:"resume"} | Uses the resume-state guard and invokes the captured recording resume/start method. |
 | Play sound | {type:"tone", tone} | Plays the selected tone; rate-limit logic can suppress repeat sounds. |
 
+### Shared tag-length guard — apparent source defect
+
+The Rule Engine tag action obtains MAX_TAG_LENGTH from the same helper module as TagsScreen. That helper's factory is module 1814 / HBC function #1821; dependency slot 29 resolves to module 1319, the i18n module. The exported MAX_TAG_LENGTH getter #15555 returns that slot directly. The tag action compares tag.length > MAX_TAG_LENGTH before adding the value, and the shared Tags screen performs the same comparison.
+
+Because module 1319 exports language/i18n functions and no numeric MAX_TAG_LENGTH, the shared value is an ordinary module namespace object. Standard JavaScript relational coercion converts it to NaN, making the greater-than test false. Static source therefore predicts that neither the Tags editor nor the Rule Engine tag action rejects over-length strings through this guard. This is a likely original-app defect, not a confirmed runtime observation. The intended numeric limit remains unknown; do not borrow the separate Route Editor label limit of 32.
+
+**Raw proof:** module 1814 dependency ID list at pseudo-source **673639**; raw factory #1821 dependency index 29 at offset 0x08fb and environment store slot29 at 0x0904; getter #15555 at offset 0x00607ee6; module 1319 exports at **532662–532441**; Rule Engine tag-action comparison around **1470419–1470430**.
 ### Sensor sampling action values
 
 The UI/engine defines four sampling targets:
