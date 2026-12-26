@@ -12,7 +12,7 @@ OUT = Path("analysis/ZIP_EXPORT_PATH_TRACE_1.72.md")
 # Verified HBC function-map entries:
 # 15492 processQueue, 15493 queueExportTask, 18497 zip,
 # 34916 nested prepareExport generator, and 37753 per-record Promise.all callback.
-SEED_IDS = [15492, 15493, 18497, 34916, 37753]
+SEED_IDS = [15492, 15493, 18497, 34916, 37753, 39957]
 MAX_DESCENDANT_IDS = 36
 
 def read_pseudo():
@@ -35,7 +35,7 @@ def extract_function_graph():
     bodies = {}
     refs_by_parent = {}
     headers = {}
-    for depth in range(4):
+    for depth in range(6):
         missing = wanted - set(bodies)
         if not missing:
             break
