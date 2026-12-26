@@ -5,7 +5,7 @@
 **Evidence:** raw Hermes bytecode cross-checked against pseudo-source; native ReactNativeBlobUtil Smali  
 **Runtime validation:** not performed
 
-This report corrects an earlier oversimplification of checkpointRecording. The 1.72 checkpoint generator is a state machine with distinct active-audio and no-active-audio paths. If an active Expo Audio.Recording URI exists and the enabled descriptor list includes Microphone, the generator finalizes the current audio file and reinitializes the recorder; it does not enter the ordinary per-source CSV close/reopen Promise.all path. If there is no active audio URI, it creates a new current recording directory and then takes the CSV writer rotation path.
+This report corrects an earlier oversimplification of checkpointRecording in both directions. The active-audio + enabled-Microphone route has an audio stop/reinitialize stage, but that stage is not terminal: after setupAudio resolves, the generator rejoins the common getRecordingMeta → makeCurFileDir → per-source CSV Promise.all → rewriteMetadata path. The current temporary audio file is moved into the directory that is current before the advance; after the recorder is restarted, curFileDir advances before the next checkpoint. Successive microphone intervals therefore normally land in different segment directories even though each directory uses the same basename Microphone.mp4.
 
 The audio final path is built from the current curFileDir and has no segment-specific filename. The native move helper deletes an existing destination before renaming the new temporary file. Repeated microphone checkpoints can therefore replace the previous Microphone.mp4 in the same directory. This is a static data-loss risk requiring an original-device fixture.
 
@@ -59,19 +59,29 @@ Raw HBC Function #34603 anchors:
 
 ### 2.1 Active audio URI branch
 
-When the current Audio.Recording exists and getURI() returns a value, checkpoint calls:
+When the current Audio.Recording exists and getURI() returns a value, checkpoint first calls:
 
     stopAudio({ keepSessionActive: true })
 
-It then resumes through the state-1 branch. That branch searches enabledSensors for a descriptor whose name equals the literal Microphone.
+It then resumes through the state-1 branch and searches enabledSensors for the exact descriptor name Microphone.
 
-- If Microphone exists, it calls parent slot 34: setupAudio(microphoneDescriptor). It sets the generator to the audio-reinitialization completion state.
-- If Microphone is absent, it falls back to makeCurFileDir and continues into CSV writer rotation.
+- If Microphone exists, it calls parent slot 34: setupAudio(microphoneDescriptor), stores checkpoint program state 3, and yields that Promise.
+- After setupAudio resolves normally, the generator does not return. The state-3 continuation resumes through the ordinary checkpoint continuation at HBC 0x00ee–0x00f2 and falls through to 0x025a for a normal .next() resume.
+- That continuation calls getRecordingMeta() (parent slot 23), then makeCurFileDir(new Date()) (parent slot 32), stores the next program state and yields the directory operation.
+- On the next normal resume, the state-2 continuation enters the shared per-source CSV Promise.all at 0x0115–0x0169. After it resolves, the common completion leg runs rewriteMetadata and emits the Checkpoint diagnostic (0x005e–0x00d0).
+- If Microphone is absent, the active-audio branch falls through to the same getRecordingMeta / makeCurFileDir / CSV-rotation path without reinitializing Microphone.
 
-Raw HBC:
-- enabledSensors.find with name === Microphone: Function #34603, 0x0197–0x01ba.
-- load parent slot 34 and call setupAudio with the found descriptor: 0x01c9–0x01d1.
-- set the generator state to 3: 0x01d6–0x01e1.
+Raw HBC Function #34603:
+- enabledSensors.find with name === Microphone: 0x0197–0x01ba.
+- load parent slot 34 and call setupAudio: 0x01c9–0x01d1.
+- store program state 3 and yield setupAudio: 0x01d6–0x01eb.
+- state-3 dispatch target: 0x004c → 0x00ee.
+- normal continuation after the setupAudio await: 0x00ee–0x00f2 → 0x025a.
+- common getRecordingMeta and makeCurFileDir: 0x025a–0x029e.
+- shared CSV writer rotation after the directory await: state-2 dispatch to 0x0115–0x0169.
+- shared rewriteMetadata / Checkpoint diagnostic completion: 0x005e–0x00d0.
+
+The normal-resume mode is distinct from generator throw/return modes: the branch at 0x00ee sends a thrown await into the error path and a generator return into the return path; ordinary Promise fulfillment continues to 0x025a. This is why the active-audio branch rejoins the ordinary directory and CSV rotation rather than terminating after setupAudio.
 
 ### 2.2 No-active-audio / no-Microphone branch
 
@@ -84,26 +94,40 @@ The makeCurFileDir helper creates the new UTC-named directory and updates the re
 
 The generator then enters the sensor-writer rotation state.
 
-### 2.3 Ordinary CSV writer rotation is a separate state
+### 2.3 Shared directory and CSV writer rotation after audio handling
 
-The per-source CSV Promise.all is reached from checkpoint generator state 2, not unconditionally from the active-audio path.
+The per-source CSV Promise.all is a shared later state. All successful paths reach it:
+
+- No active audio URI: call getRecordingMeta(), then makeCurFileDir(new Date()), then rotate CSV writers.
+- Active audio URI + enabled Microphone: stop the current audio file, restart Microphone capture, then call getRecordingMeta(), makeCurFileDir(new Date()), and rotate CSV writers.
+- Active audio URI but no enabled Microphone descriptor: fall through to getRecordingMeta(), makeCurFileDir(new Date()), and rotate CSV writers.
 
 Raw HBC Function #34603:
+- Audio restart state is set and yielded at 0x01d6–0x01eb.
+- State-3 normal resume branches to 0x025a; it is not a terminal return.
+- Common metadata snapshot and directory advance: 0x025a–0x029e.
+- Shared per-source CSV Promise.all: 0x0115–0x0169.
+- Shared rewriteMetadata and Checkpoint diagnostic after Promise.all: 0x005e–0x00d0.
 
-- At 0x0115–0x0169, loads enabledSensors, maps the per-source close/reopen operation and calls Promise.all.
-- The per-source callback is HBC Function #37536 at offset 0x008e9663.
-- After starting the aggregate, it stores state 4 at 0x0151–0x015f and yields.
-- When that aggregate resolves, the default completion leg loads parent slot 39 and calls rewriteMetadata, then emits the Checkpoint diagnostic (0x005e–0x00d0).
+The per-source callback is HBC Function #37536 at offset 0x008e9663. It closes/clears existing writer-map entries, opens replacement CSV streams under the newly advanced curFileDir, and stores the new writers.
 
-### 2.4 Correction: the earlier unconditional CSV-truncation conclusion was wrong
+### 2.4 Correction: the earlier active-Microphone bypass conclusion was wrong
 
-The previous checkpoint report assumed every checkpoint ran the CSV Promise.all and reopened the same curFileDir path. The HBC state dispatch disproves that unconditional assumption:
+The first analysis stopped at the setupAudio yield and treated it as a terminal audio-only branch. The generator state machine shows another normal continuation:
 
-- If the no-audio branch is taken, makeCurFileDir(new Date()) runs before CSV rotation. The replacement writers use the newly updated curFileDir, not the prior directory.
-- If the active-audio + Microphone branch is taken, the generator finalizes/reinitializes audio and exits through its audio branch; it does not execute the ordinary CSV writer Promise.all branch or the rewriteMetadata completion leg.
-- If active audio exists but no Microphone descriptor is found, the generator creates a new curFileDir and then takes the ordinary CSV rotation path.
+1. At 0x01c9–0x01d1, checkpoint calls setupAudio(microphoneDescriptor).
+2. At 0x01d6–0x01eb, it stores state 3 and yields that Promise.
+3. On ordinary Promise fulfillment, state-3 dispatch reaches 0x00ee. The throw/return-mode guards do not match a normal .next() resume, so execution continues to 0x025a.
+4. At 0x025a–0x0268, it calls getRecordingMeta() and stores the fresh metadata snapshot.
+5. At 0x0270–0x029e, it constructs Date, calls makeCurFileDir(new Date()), stores state 2 and yields.
+6. State 2 subsequently enters the shared CSV Promise.all at 0x0115–0x0169.
+7. After Promise.all resolves, the common rewriteMetadata / Checkpoint diagnostic completion leg runs at 0x005e–0x00d0.
 
-Therefore the static evidence does **not** support the earlier statement that every scheduled checkpoint truncates existing CSV files. The shared writer factory still uses append=false, but the normal CSV-rotation branch first changes curFileDir. The suspected same-path CSV truncation must be removed as a confirmed defect and retained only as a regression fixture for unusual states where the path has not advanced.
+The no-active-audio branch enters the same common metadata/directory path directly. Thus every successful checkpoint branch in the recovered state machine reaches directory advance and ordinary CSV writer rotation. The active-Microphone route adds audio stop/restart before that shared continuation; it does not bypass it.
+
+The common metadata snapshot is captured before curFileDir advances. stopAudio has already moved the just-finished audio file to <recordingsRoot>/<old-curFileDir>/Microphone.mp4; makeCurFileDir then advances curFileDir before the next audio interval is later finalized. Therefore normal successive microphone checkpoints use different full paths (different segment directories), although each segment folder contains a file named Microphone.mp4.
+
+The shared writer factory still opens CSV streams with append=false. The earlier unconditional same-path CSV truncation theory remains disproven because the shared directory transition occurs before replacement writer creation.
 
 ## 3. setupAudio is a serialized wrapper around setupAudioInner
 
@@ -167,21 +191,23 @@ The code does not append new audio bytes to the old Microphone.mp4. It attempts 
 
 The File.delete() Boolean is ignored. If deletion succeeds, the previous Microphone.mp4 is removed before the new file is moved. If deletion fails, renameTo may fail and produce "mv failed for unknown reasons". Therefore native fs.mv has destination-replacement semantics, not segment-preserving semantics.
 
-## 6. Repeated microphone checkpoint: static data-loss risk
+## 6. Repeated microphone checkpoint: normal per-segment directory progression
 
-In the active-audio + Microphone branch:
+On a successful active-audio + enabled-Microphone checkpoint:
 
 1. checkpoint calls stopAudio({keepSessionActive:true});
 2. stopAudio moves the current temporary audio file to <recordingsRoot>/<curFileDir>/Microphone.mp4;
-3. checkpoint calls setupAudio(microphoneDescriptor), preparing/starting another temporary audio recording;
-4. the checkpoint state machine completes through its audio branch, without the ordinary CSV Promise.all rotation or Metadata rewrite leg;
-5. splitRecording then continues its segment counter/path/title/catalogue bookkeeping after the checkpoint Promise resolves.
+3. checkpoint calls setupAudio(microphoneDescriptor), preparing/starting the next temporary audio recording;
+4. after setupAudio resolves, checkpoint resumes through getRecordingMeta() and makeCurFileDir(new Date());
+5. curFileDir advances to the next segment directory;
+6. the shared CSV writer Promise.all and rewriteMetadata completion path then run;
+7. splitRecording continues its segment counter/path/title/study/tag/catalogue bookkeeping using the metadata snapshot for the directory just completed.
 
-The splitRecording function does not call makeCurFileDir itself. In the active-audio branch of checkpointRecording, the state machine calls stopAudio and setupAudio; it does not call makeCurFileDir. The curFileDir used by getAudioPaths therefore remains unchanged on that branch.
+At the following checkpoint, the next temporary audio file is moved under the then-current (new) curFileDir. Thus the usual successful sequence does not repeatedly target the same <recordingsRoot>/<curFileDir>/Microphone.mp4 full path. The basename repeats, but the segment directory changes.
 
-On a later checkpoint or final stop, the next temporary audio file is again moved to the same Microphone.mp4 path. Native mv attempts to delete that destination before rename. This can replace the prior checkpoint's audio file rather than preserve a separate media file for each catalogue segment.
+**Corrected conclusion:** the static evidence does not establish a normal repeated-checkpoint audio overwrite defect. The native mv implementation still deletes an existing destination before rename, so reuse of the same full destination path would replace prior contents; however, the ordinary successful state machine advances the directory between audio finalizations. Treat destination replacement as a conditional failure/reuse edge, not the expected successful path.
 
-This is a **static, branch-specific data-loss risk**. Actual file deletion, rename success and user-visible segment contents require an original-APK fixture. It is not a runtime-observed loss.
+A directory-advance failure, an interrupted/failed checkpoint, duplicate checkpoint execution within the same timestamp directory, or finalization retry could still leave a same-destination collision. Those are failure-path questions, not evidence that normal successive microphone checkpoints overwrite one another.
 
 ### Supplied export observation
 
@@ -196,29 +222,32 @@ splitRecording (HBC #35910; pseudo-source 1443883–1444170):
 3. continues segment counter/path/title/study/tag/catalogue bookkeeping;
 4. in its non-Camera branch invokes writePerSegmentFiles; in the alternative branch creates the Camera directory.
 
-The segment catalogue update is not proof that audio for every preceding segment still exists. In the active-microphone path, checkpoint media finalization and split catalogue bookkeeping are separate operations, and a later same-destination move can replace an earlier MP4.
+The value returned by checkpointRecording on the successful active-Microphone route is the same fresh getRecordingMeta snapshot returned by the shared directory-advance path, not the result of setupAudio. The setupAudio await is an intermediate state. The snapshot identifies the directory that just received the finalized audio file, and the next directory is made current before the next audio interval is captured/finalized.
+
+The segment catalogue update still does not prove that the media file is playable or that native mv succeeded. Keep media finalization errors, destination delete/rename failures and process-death windows as runtime checks. But do not infer normal same-path replacement from the repeated basename alone: the enclosing segment directory is part of the full destination path.
 
 The sidecar helper's closure binding and empty descriptor state on the normal completed-start path are documented in [CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md](CHECKPOINT_SEGMENT_SIDECAR_CALLGRAPH_1.72.md).
 
 ## 8. Required original-APK fixtures
 
-1. Microphone enabled, normal quality: record audio, trigger one checkpoint, hash Microphone.mp4; continue, trigger a second checkpoint, hash the same destination; determine whether the first audio interval remains recoverable.
-2. Microphone enabled, normal stop after one checkpoint: compare checkpoint output and final-stop output at the same Microphone.mp4 path.
+1. Microphone enabled, normal quality: record audio, trigger checkpoint 1, export/hash the first segment directory's Microphone.mp4; continue, trigger checkpoint 2, export/hash the second segment directory's Microphone.mp4. Verify that both distinct files exist and are playable.
+2. After checkpoint 2, normal-stop the recording. Verify the currently active audio interval is finalized into the latest segment directory and does not replace the earlier segment file.
 3. Microphone quality=disable: confirm temp media is unlinked and no durable Microphone.mp4 is retained.
-4. Microphone disabled: verify makeCurFileDir runs before ordinary per-source writer rotation and old CSV files remain in the previous directory.
+4. Microphone disabled: verify the same common metadata/directory advance and CSV rotation occur without audio stop/restart.
 5. Active audio recorder with getURI()==null: capture which branch is taken and whether a fresh directory is created.
-6. Record sensor writer file hashes, Metadata.csv timestamps, directory listings and segment catalogue entries before/after each branch.
-7. Test destination-delete and rename failure only with a controlled test harness.
+6. Force or instrument a makeCurFileDir failure after audio stop/restart; determine whether the next attempt can reuse the same full Microphone.mp4 destination. Do this only in a controlled harness.
+7. Test native destination-delete and rename failure only with a controlled test harness.
+8. Record sensor writer hashes, Metadata.csv timestamps, directory listings, segment catalogue entries, each MP4 hash and playable duration before/after every branch.
 
 For each fixture record APK SHA-256, device/Android build, microphone quality, enabled descriptors, checkpoint mode, operation sequence, directory inventory, audio playback/duration and file hashes.
 
 ## 9. Static result and rebuild implications
 
 - Checkpoint has distinct active-audio and no-active-audio branches; do not model it as one unconditional Promise.all.
-- In the active-audio + Microphone branch, audio is finalized to one fixed Microphone.<extension> path and the recorder is reinitialized; the ordinary CSV Promise.all and Metadata rewrite branch are not reached in the recovered state machine.
-- In the no-active-audio branch, a new curFileDir is created before ordinary CSV writers rotate to the new segment directory. This corrects the former same-path CSV truncation conclusion.
-- The native move operation deletes an existing destination before rename; it does not preserve previous checkpoint audio as a separately numbered segment.
-- The rebuild should use unique per-segment media names or explicit segment directories, preserve previous media, and make finalization/move failure visible.
+- The active-audio + enabled-Microphone branch stops/finalizes the current audio file, restarts recording, then rejoins getRecordingMeta → makeCurFileDir → CSV Promise.all → rewriteMetadata.
+- Successful audio checkpointing uses the old current segment directory for the file being finalized, then advances curFileDir before the next audio interval is later finalized. The repeated Microphone.mp4 basename is scoped by distinct segment directories.
+- Native mv still deletes an existing destination before rename. Preserve each segment directory and surface finalization/move failures; do not rely on basename uniqueness alone.
+- A rebuild should preserve the original per-segment directory structure or use an equally collision-safe media naming scheme and propagate failure/rollback information.
 - Keep microphone dBFS events and audio media as separate outputs.
 - Do not claim segment durability based only on the catalogue update.
 
