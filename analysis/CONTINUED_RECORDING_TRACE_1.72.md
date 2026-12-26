@@ -2297,6 +2297,1611 @@ Scanned pseudo-source lines 1437554-1445682; found 165 lines. These decompiler v
 - 1445260: r3 = _closure0_slot5;
 - 1445337: r4 = _closure0_slot5;
 
+## getRecordingMeta source reference census
+
+Found 80 references (maximum 80) to getRecordingMeta or its decompiler closure slot alias.
+A function declaration/manager property export is not evidence that the helper is called; inspect each caller window.
+
+### Source around line 3148
+
+~~~text
+    3142:                 r1 = Object.create(r2.prototype);
+    3143:                 r7 = r1;
+    3144:                 r0 = new r8[r2](r7, r6);
+    3145:                 r0 = r0 instanceof Object ? r0 : r1;
+    3146:                 return r0;
+    3147:             };
+    3148:             var _closure0_slot23 = r6;
+    3149:             r6 = function(a0, a1) { // Original name: V
+    3150:                 r1 = a0;
+    3151:                 r1 = r1._reader;
+    3152:                 r3 = r1._readRequests;
+    3153:                 r2 = r3.push;
+    3154:                 r1 = a1;
+    3155:                 r1 = r2.bind(r3)(r1);
+    3156:                 r0 = undefined;
+~~~
+
+### Source around line 13064
+
+~~~text
+   13058:                     r14 = r6;
+   13059:                     r13 = r4;
+   13060:                     r4 = r18[r5](r17, r16, r15, r14, r13);
+   13061:                     return r3;
+   13062: case 355:
+   13063:                     r4 = _closure0_slot9;
+   13064:                     r5 = _closure0_slot23;
+   13065:                     r3 = 'read from';
+   13066:                     r3 = r5.bind(r2)(r3);
+   13067:                     r3 = r4.bind(r2)(r3);
+   13068:                     return r3;
+   13069: case 379:
+   13070:                     r4 = _closure0_slot9;
+   13071:                     r6 = r0.RangeError;
+   13072:                     r5 = Object.create(r6.prototype);
+~~~
+
+### Source around line 26201
+
+~~~text
+   26195:         r86 = 'disableSubviewClippingAndroid';
+   26196:         r6 = r7.bind(r8)(r111, r86, r6);
+   26197:         r8 = r4.Object;
+   26198:         r7 = r8.defineProperty;
+   26199:         r6 = {'enumerable': true, 'get': null};
+   26200:         r9 = function() { // Original name: get, environment: r5
+   26201:             r0 = _closure0_slot23;
+   26202:             return r0;
+   26203:         };
+   26204:         r6[1] = r9;
+   26205:         r85 = 'disableTextLayoutManagerCacheAndroid';
+   26206:         r6 = r7.bind(r8)(r111, r85, r6);
+   26207:         r8 = r4.Object;
+   26208:         r7 = r8.defineProperty;
+   26209:         r6 = {'enumerable': true, 'get': null};
+~~~
+
+### Source around line 27075
+
+~~~text
+   27069:         var _closure0_slot21 = r6;
+   27070:         r6 = r4.createNativeFlagGetter;
+   27071:         r6 = r6.bind(r1)(r86, r2);
+   27072:         var _closure0_slot22 = r6;
+   27073:         r6 = r4.createNativeFlagGetter;
+   27074:         r6 = r6.bind(r1)(r85, r2);
+   27075:         var _closure0_slot23 = r6;
+   27076:         r6 = r4.createNativeFlagGetter;
+   27077:         r6 = r6.bind(r1)(r84, r2);
+   27078:         var _closure0_slot24 = r6;
+   27079:         r6 = r4.createNativeFlagGetter;
+   27080:         r6 = r6.bind(r1)(r83, r2);
+   27081:         var _closure0_slot25 = r6;
+   27082:         r6 = r4.createNativeFlagGetter;
+   27083:         r6 = r6.bind(r1)(r82, r2);
+~~~
+
+### Source around line 57224
+
+~~~text
+   57218:                     r2 = _closure0_slot18;
+   57219:                     if(!(r2 !== r4)) { _fun4076_ip = 324; continue _fun4076 }
+   57220: case 155:
+   57221:                     r2 = _closure0_slot20;
+   57222:                     if(!(r2 !== r4)) { _fun4076_ip = 257; continue _fun4076 }
+   57223: case 163:
+   57224:                     r2 = _closure0_slot23;
+   57225:                     if(!(r2 !== r4)) { _fun4076_ip = 215; continue _fun4076 }
+   57226: case 171:
+   57227:                     r2 = _closure0_slot24;
+   57228:                     if(!(r2 === r4)) { _fun4076_ip = 213; continue _fun4076 }
+   57229: case 179:
+   57230:                     r6 = r3._payload;
+   57231:                     r4 = r3._init;
+   57232: case 191: // try_start_0
+~~~
+
+### Source around line 63142
+
+~~~text
+   63136:                     r9 = r11.memoizedState;
+   63137:                     if(!(r7 !== r9)) { _fun4150_ip = 65; continue _fun4150 }
+   63138: case 59:
+   63139:                     r9 = _closure0_slot240;
+   63140:                     _fun4150_ip = 69; continue _fun4150;
+   63141: case 65:
+   63142:                     r9 = _closure0_slot239;
+   63143: case 69:
+   63144:                     r14 = a2;
+   63145:                     r13 = a3;
+   63146:                     r12 = a4;
+   63147:                     r16['H'] = r9;
+   63148:                     r8 = false;
+   63149:                     _closure0_slot198 = r8;
+   63150:                     r6 = undefined;
+~~~
+
+### Source around line 63210
+
+~~~text
+   63204:             };
+   63205:             var _closure0_slot203 = r3;
+   63206:             r3 = function(a0) { // Original name: finishRenderingHooks, environment: r1
+   63207:                 _fun4151: for(var _fun4151_ip = 0; ; ) switch(_fun4151_ip) {
+   63208: case 0:
+   63209:                     r9 = _closure0_slot3;
+   63210:                     r8 = _closure0_slot238;
+   63211:                     r9['H'] = r8;
+   63212:                     r8 = _closure0_slot194;
+   63213:                     r6 = null;
+   63214:                     r1 = r6 !== r8;
+   63215:                     if(!r1) { _fun4151_ip = 39; continue _fun4151 }
+   63216: case 30:
+   63217:                     r8 = r8.next;
+   63218:                     r1 = r6 !== r8;
+~~~
+
+### Source around line 63328
+
+~~~text
+   63322:                     r7 = r7.memoizedState;
+   63323:                     if(!(r2 !== r7)) { _fun4152_ip = 146; continue _fun4152 }
+   63324: case 140:
+   63325:                     r7 = _closure0_slot240;
+   63326:                     _fun4152_ip = 150; continue _fun4152;
+   63327: case 146:
+   63328:                     r7 = _closure0_slot239;
+   63329: case 150:
+   63330:                     r8['H'] = r7;
+   63331:                     r3 = r5;
+   63332: case 159:
+   63333:                     r5 = r6.useState;
+   63334:                     r5 = r5.bind(r6)();
+   63335:                     r6 = r5[r0];
+   63336:                     r7 = _closure0_slot194;
+~~~
+
+### Source around line 63536
+
+~~~text
+   63530:                     r4 = r4.memoizedState;
+   63531:                     if(!(r2 !== r4)) { _fun4156_ip = 111; continue _fun4156 }
+   63532: case 105:
+   63533:                     r4 = _closure0_slot240;
+   63534:                     _fun4156_ip = 115; continue _fun4156;
+   63535: case 111:
+   63536:                     r4 = _closure0_slot239;
+   63537: case 115:
+   63538:                     r5['H'] = r4;
+   63539: case 121:
+   63540:                     return r3;
+   63541:                 }
+   63542:             };
+   63543:             var _closure0_slot209 = r3;
+   63544:             r3 = function(a0, a1) { // Original name: basicStateReducer
+~~~
+
+### Source around line 64877
+
+~~~text
+   64871:                     r12 = a0;
+   64872:                     r11 = a1;
+   64873:                     r16 = a2;
+   64874:                     r3 = {};
+   64875:                     r3['types'] = r10;
+   64876:                     r2['T'] = r3;
+   64877:                     r14 = _closure0_slot234;
+   64878:                     r18 = false;
+   64879:                     r20 = undefined;
+   64880:                     r19 = r12;
+   64881:                     r17 = r11;
+   64882:                     r10 = r21[r14](r20, r19, r18, r17, r16);
+   64883: case 112: // try_start_0 // try_start_1
+   64884:                     r10 = a4;
+   64885:                     r8 = r10.bind(r0)();
+~~~
+
+### Source around line 64905
+
+~~~text
+   64899:                     if(!((typeof r9 === 'function' || r9 === null))) { _fun4193_ip = 181; continue _fun4193 }
+   64900: case 165:
+   64901:                     r9 = r8;
+   64902:                     r9 = r9.then;
+   64903:                     if(!(typeof r9 !== 'object')) { _fun4193_ip = 212; continue _fun4193 }
+   64904: case 181:
+   64905:                     r14 = _closure0_slot233;
+   64906:                     r9 = _closure0_slot366;
+   64907:                     r16 = r9.bind(r13)(r12);
+   64908:                     r20 = 0;
+   64909:                     r19 = r12;
+   64910:                     r18 = r11;
+   64911:                     r17 = r10;
+   64912:                     r9 = r21[r14](r20, r19, r18, r17, r16);
+   64913:                     _fun4193_ip = 248; continue _fun4193;
+~~~
+
+### Source around line 64917
+
+~~~text
+   64911:                     r17 = r10;
+   64912:                     r9 = r21[r14](r20, r19, r18, r17, r16);
+   64913:                     _fun4193_ip = 248; continue _fun4193;
+   64914: case 212:
+   64915:                     r9 = _closure0_slot155;
+   64916:                     r17 = r9.bind(r13)(r8, r10);
+   64917:                     r9 = _closure0_slot233;
+   64918:                     r8 = _closure0_slot366;
+   64919:                     r16 = r8.bind(r13)(r12);
+   64920:                     r20 = 0;
+   64921:                     r19 = r12;
+   64922:                     r18 = r11;
+   64923:                     r8 = r21[r9](r20, r19, r18, r17, r16);
+   64924: case 248:
+   64925:                     _fun4193_ip = 300; continue _fun4193;
+~~~
+
+### Source around line 64928
+
+~~~text
+   64922:                     r18 = r11;
+   64923:                     r8 = r21[r9](r20, r19, r18, r17, r16);
+   64924: case 248:
+   64925:                     _fun4193_ip = 300; continue _fun4193;
+   64926: case 250: // try_end0 // catch_target0
+   64927:                     CatchBlockStart(arg_register=8);
+   64928:                     r10 = _closure0_slot233;
+   64929:                     r9 = {'then': null, 'status': 'rejected', 'reason': null};
+   64930:                     r14 = function() { // Original name: then
+   64931:                         r0 = undefined;
+   64932:                         return r0;
+   64933:                     };
+   64934:                     r9[0] = r14;
+   64935:                     r9[2] = r8;
+   64936:                     r8 = _closure0_slot366;
+~~~
+
+### Source around line 65071
+
+~~~text
+   65065:                     r7[0] = r9;
+   65066:                     r8['payload'] = r7;
+   65067:                     r5 = undefined;
+   65068:                     return r5;
+   65069:                 }
+   65070:             };
+   65071:             var _closure0_slot230 = r3;
+   65072:             r3 = function(a0, a1, a2) { // Original name: dispatchReducerAction, environment: r1
+   65073:                 _fun4198: for(var _fun4198_ip = 0; ; ) switch(_fun4198_ip) {
+   65074: case 0:
+   65075:                     r14 = a0;
+   65076:                     r8 = _closure0_slot366;
+   65077:                     r3 = 0;
+   65078:                     r13 = r8.bind(r3)(r14);
+   65079:                     r9 = {'lane': null, 'revertLane': 0, 'gesture': null, 'action': null, 'hasEagerState': false, 'eagerState': null, 'next': null};
+~~~
+
+### Source around line 65170
+
+~~~text
+   65164:                     r8['pending'] = r9;
+   65165: case 313:
+   65166:                     r5 = undefined;
+   65167:                     return r5;
+   65168:                 }
+   65169:             };
+   65170:             var _closure0_slot231 = r3;
+   65171:             r3 = function(a0, a1, a2) { // Original name: dispatchSetState, environment: r1
+   65172:                 r6 = a0;
+   65173:                 r3 = _closure0_slot366;
+   65174:                 r0 = 0;
+   65175:                 r7 = r3.bind(r0)(r6);
+   65176:                 r4 = _closure0_slot233;
+   65177:                 r8 = a2;
+   65178:                 r9 = a1;
+~~~
+
+### Source around line 65176
+
+~~~text
+   65170:             var _closure0_slot231 = r3;
+   65171:             r3 = function(a0, a1, a2) { // Original name: dispatchSetState, environment: r1
+   65172:                 r6 = a0;
+   65173:                 r3 = _closure0_slot366;
+   65174:                 r0 = 0;
+   65175:                 r7 = r3.bind(r0)(r6);
+   65176:                 r4 = _closure0_slot233;
+   65177:                 r8 = a2;
+   65178:                 r9 = a1;
+   65179:                 r11 = 0;
+   65180:                 r10 = r6;
+   65181:                 r1 = r12[r4](r11, r10, r9, r8, r7);
+   65182:                 r1 = undefined;
+   65183:                 return r1;
+   65184:             };
+~~~
+
+### Source around line 65185
+
+~~~text
+   65179:                 r11 = 0;
+   65180:                 r10 = r6;
+   65181:                 r1 = r12[r4](r11, r10, r9, r8, r7);
+   65182:                 r1 = undefined;
+   65183:                 return r1;
+   65184:             };
+   65185:             var _closure0_slot232 = r3;
+   65186:             r3 = function(a0, a1, a2, a3) { // Original name: dispatchSetStateInternal, environment: r1
+   65187:                 _fun4200: for(var _fun4200_ip = 0; ; ) switch(_fun4200_ip) {
+   65188: case 0:
+   65189:                     r7 = a0;
+   65190:                     r3 = a1;
+   65191:                     r8 = a2;
+   65192:                     r6 = a3;
+   65193:                     r2 = {'lane': null, 'revertLane': 0, 'gesture': null, 'action': null, 'hasEagerState': false, 'eagerState': null, 'next': null};
+~~~
+
+### Source around line 65196
+
+~~~text
+   65190:                     r3 = a1;
+   65191:                     r8 = a2;
+   65192:                     r6 = a3;
+   65193:                     r2 = {'lane': null, 'revertLane': 0, 'gesture': null, 'action': null, 'hasEagerState': false, 'eagerState': null, 'next': null};
+   65194:                     r2[0] = r6;
+   65195:                     r2[3] = r8;
+   65196:                     r4 = _closure0_slot235;
+   65197:                     r1 = 0;
+   65198:                     r4 = r4.bind(r1)(r7);
+   65199:                     if(r4) { _fun4200_ip = 235; continue _fun4200 }
+   65200: case 50:
+   65201:                     r4 = r7.alternate;
+   65202:                     r5 = r7.lanes;
+   65203:                     if(!(r1 === r5)) { _fun4200_ip = 176; continue _fun4200 }
+   65204: case 64:
+~~~
+
+### Source around line 65256
+
+~~~text
+   65250:                     r5 = r16[r4](r15, r14, r13, r12, r11);
+   65251:                     r4 = null;
+   65252:                     if(!(r4 !== r5)) { _fun4200_ip = 245; continue _fun4200 }
+   65253: case 204:
+   65254:                     r4 = _closure0_slot368;
+   65255:                     r4 = r4.bind(r1)(r5, r7, r6);
+   65256:                     r4 = _closure0_slot237;
+   65257:                     r4 = r4.bind(r1)(r5, r3, r6);
+   65258:                     r4 = true;
+   65259:                     return r4;
+   65260: case 231: // catch_target1 // catch_target2
+   65261:                     CatchBlockStart(arg_register=4);
+   65262:                     throw r4;
+   65263: case 235:
+   65264:                     r0 = _closure0_slot236;
+~~~
+
+### Source around line 65264
+
+~~~text
+   65258:                     r4 = true;
+   65259:                     return r4;
+   65260: case 231: // catch_target1 // catch_target2
+   65261:                     CatchBlockStart(arg_register=4);
+   65262:                     throw r4;
+   65263: case 235:
+   65264:                     r0 = _closure0_slot236;
+   65265:                     r0 = r0.bind(r1)(r3, r2);
+   65266: case 245:
+   65267:                     r0 = false;
+   65268:                     return r0;
+   65269:                 }
+   65270:             };
+   65271:             var _closure0_slot233 = r3;
+   65272:             r3 = function(a0, a1, a2, a3) { // Original name: dispatchOptimisticSetState, environment: r1
+~~~
+
+### Source around line 65271
+
+~~~text
+   65265:                     r0 = r0.bind(r1)(r3, r2);
+   65266: case 245:
+   65267:                     r0 = false;
+   65268:                     return r0;
+   65269:                 }
+   65270:             };
+   65271:             var _closure0_slot233 = r3;
+   65272:             r3 = function(a0, a1, a2, a3) { // Original name: dispatchOptimisticSetState, environment: r1
+   65273:                 _fun4201: for(var _fun4201_ip = 0; ; ) switch(_fun4201_ip) {
+   65274: case 0:
+   65275:                     r3 = _closure0_slot144;
+   65276:                     r1 = 0;
+   65277:                     if(!(r1 === r3)) { _fun4201_ip = 73; continue _fun4201 }
+   65278: case 13:
+   65279:                     r4 = _closure0_slot152;
+~~~
+
+### Source around line 65347
+
+~~~text
+   65341:                     r6 = 'Cannot update optimistic state while rendering.';
+   65342:                     r3 = undefined;
+   65343:                     r6 = r7.bind(r3)(r6);
+   65344:                     throw r6;
+   65345:                 }
+   65346:             };
+   65347:             var _closure0_slot234 = r3;
+   65348:             r3 = function(a0) { // Original name: isRenderPhaseUpdate, environment: r1
+   65349:                 _fun4202: for(var _fun4202_ip = 0; ; ) switch(_fun4202_ip) {
+   65350: case 0:
+   65351:                     r5 = a0;
+   65352:                     r4 = r5.alternate;
+   65353:                     r3 = _closure0_slot193;
+   65354:                     r1 = r5 === r3;
+   65355:                     if(r1) { _fun4202_ip = 38; continue _fun4202 }
+~~~
+
+### Source around line 65368
+
+~~~text
+   65362: case 35:
+   65363:                     r1 = r0;
+   65364: case 38:
+   65365:                     return r1;
+   65366:                 }
+   65367:             };
+   65368:             var _closure0_slot235 = r3;
+   65369:             r3 = function(a0, a1) { // Original name: enqueueRenderPhaseUpdate, environment: r1
+   65370:                 _fun4203: for(var _fun4203_ip = 0; ; ) switch(_fun4203_ip) {
+   65371: case 0:
+   65372:                     r2 = a0;
+   65373:                     r1 = a1;
+   65374:                     r0 = true;
+   65375:                     _closure0_slot196 = r0;
+   65376:                     _closure0_slot197 = r0;
+~~~
+
+### Source around line 65393
+
+~~~text
+   65387: case 55:
+   65388:                     r2['pending'] = r1;
+   65389:                     r0 = undefined;
+   65390:                     return r0;
+   65391:                 }
+   65392:             };
+   65393:             var _closure0_slot236 = r3;
+   65394:             r3 = function(a0, a1, a2) { // Original name: entangleTransitionUpdate, environment: r1
+   65395:                 _fun4204: for(var _fun4204_ip = 0; ; ) switch(_fun4204_ip) {
+   65396: case 0:
+   65397:                     r10 = a2;
+   65398:                     r3 = 4194048;
+   65399:                     r4 = r10 & r3;
+   65400:                     r3 = 0;
+   65401:                     if(!(r3 !== r4)) { _fun4204_ip = 150; continue _fun4204 }
+~~~
+
+### Source around line 65442
+
+~~~text
+   65436:                     if(r7) { _fun4204_ip = 89; continue _fun4204 }
+   65437: case 150:
+   65438:                     r5 = undefined;
+   65439:                     return r5;
+   65440:                 }
+   65441:             };
+   65442:             var _closure0_slot237 = r3;
+   65443:             r3 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: checkShouldComponentUpdate, environment: r1
+   65444:                 _fun4205: for(var _fun4205_ip = 0; ; ) switch(_fun4205_ip) {
+   65445: case 0:
+   65446:                     r14 = a3;
+   65447:                     r13 = a5;
+   65448:                     r9 = a0;
+   65449:                     r12 = r9.stateNode;
+   65450:                     r9 = r12.shouldComponentUpdate;
+~~~
+
+### Source around line 72308
+
+~~~text
+   72302:                     if(!(r8 !== r18)) { _fun4225_ip = 7002; continue _fun4225 }
+   72303: case 6966:
+   72304:                     r17 = r18["$$typeof"];
+   72305:                     r15 = _closure0_slot20;
+   72306:                     if(!(r17 !== r15)) { _fun4225_ip = 7202; continue _fun4225 }
+   72307: case 6983:
+   72308:                     r15 = _closure0_slot23;
+   72309:                     if(!(r17 !== r15)) { _fun4225_ip = 7164; continue _fun4225 }
+   72310: case 6994:
+   72311:                     r15 = _closure0_slot19;
+   72312:                     if(!(r17 !== r15)) { _fun4225_ip = 7048; continue _fun4225 }
+   72313: case 7002:
+   72314:                     r15 = _closure0_slot33;
+   72315:                     r21 = r15.bind(r2)(r18);
+   72316:                     if(r21) { _fun4225_ip = 7017; continue _fun4225 }
+~~~
+
+### Source around line 79521
+
+~~~text
+   79515:                 _fun4286: for(var _fun4286_ip = 0; ; ) switch(_fun4286_ip) {
+   79516: case 0:
+   79517:                     r11 = a1;
+   79518:                     r3 = null;
+   79519:                     _closure0_slot193 = r3;
+   79520:                     r6 = _closure0_slot3;
+   79521:                     r5 = _closure0_slot238;
+   79522:                     r6['H'] = r5;
+   79523:                     r5 = _closure0_slot159;
+   79524:                     if(!(r11 !== r5)) { _fun4286_ip = 160; continue _fun4286 }
+   79525: case 37:
+   79526:                     r5 = _closure0_slot161;
+   79527:                     if(!(r11 !== r5)) { _fun4286_ip = 160; continue _fun4286 }
+   79528: case 45:
+   79529:                     r5 = _closure0_slot160;
+~~~
+
+### Source around line 79637
+
+~~~text
+   79631:             var _closure0_slot375 = r3;
+   79632:             r3 = function() { // Original name: pushDispatcher, environment: r1
+   79633:                 _fun4287: for(var _fun4287_ip = 0; ; ) switch(_fun4287_ip) {
+   79634: case 0:
+   79635:                     r3 = _closure0_slot3;
+   79636:                     r1 = r3.H;
+   79637:                     r2 = _closure0_slot238;
+   79638:                     r3['H'] = r2;
+   79639:                     r0 = null;
+   79640:                     if(!(r0 === r1)) { _fun4287_ip = 32; continue _fun4287 }
+   79641: case 29:
+   79642:                     r1 = r2;
+   79643: case 32:
+   79644:                     return r1;
+   79645:                 }
+~~~
+
+### Source around line 84176
+
+~~~text
+   84170:                     r0 = 11;
+   84171:                     r11 = r15;
+   84172:                     r9 = r10;
+   84173:                     r12 = r14;
+   84174:                     if(!(r16 !== r21)) { _fun4315_ip = 1500; continue _fun4315 }
+   84175: case 223:
+   84176:                     r16 = _closure0_slot23;
+   84177:                     r0 = 14;
+   84178:                     r11 = r15;
+   84179:                     r9 = r10;
+   84180:                     r12 = r14;
+   84181:                     if(!(r16 !== r21)) { _fun4315_ip = 1500; continue _fun4315 }
+   84182: case 246:
+   84183:                     r16 = _closure0_slot24;
+   84184:                     r0 = 16;
+~~~
+
+### Source around line 85911
+
+~~~text
+   85905:             r3 = r6.bind(r7)(r3);
+   85906:             var _closure0_slot22 = r3;
+   85907:             r7 = r0.Symbol;
+   85908:             r6 = r7.for;
+   85909:             r3 = 'react.memo';
+   85910:             r3 = r6.bind(r7)(r3);
+   85911:             var _closure0_slot23 = r3;
+   85912:             r7 = r0.Symbol;
+   85913:             r6 = r7.for;
+   85914:             r3 = 'react.lazy';
+   85915:             r3 = r6.bind(r7)(r3);
+   85916:             var _closure0_slot24 = r3;
+   85917:             r7 = r0.Symbol;
+   85918:             r6 = r7.for;
+   85919:             r3 = 'react.scope';
+~~~
+
+### Source around line 91049
+
+~~~text
+   91043:                     r4 = r4.memoizedState;
+   91044:                     if(!(r2 !== r4)) { _fun4157_ip = 319; continue _fun4157 }
+   91045: case 313:
+   91046:                     r4 = _closure0_slot240;
+   91047:                     _fun4157_ip = 323; continue _fun4157;
+   91048: case 319:
+   91049:                     r4 = _closure0_slot239;
+   91050: case 323:
+   91051:                     r5['H'] = r4;
+   91052: case 329:
+   91053:                     return r3;
+   91054:                 }
+   91055:             };
+   91056:             r14 = function(a0) { // Original name: useMemoCache, environment: r1
+   91057:                 _fun4158: for(var _fun4158_ip = 0; ; ) switch(_fun4158_ip) {
+~~~
+
+### Source around line 91387
+
+~~~text
+   91381:                     r6['memoizedState'] = r5;
+   91382:                     r3 = {'pending': null, 'lanes': 0, 'dispatch': null, 'lastRenderedReducer': null, 'lastRenderedState': null};
+   91383:                     r7 = _closure0_slot221;
+   91384:                     r3[3] = r7;
+   91385:                     r3[4] = r5;
+   91386:                     r6['queue'] = r3;
+   91387:                     r8 = _closure0_slot232;
+   91388:                     r7 = r8.bind;
+   91389:                     r6 = _closure0_slot193;
+   91390:                     r11 = r7.bind(r8)(r1, r6, r3);
+   91391:                     r3['dispatch'] = r11;
+   91392:                     r3 = _closure0_slot216;
+   91393:                     r2 = false;
+   91394:                     r0 = 0;
+   91395:                     r3 = r3.bind(r0)(r2);
+~~~
+
+### Source around line 91396
+
+~~~text
+   91390:                     r11 = r7.bind(r8)(r1, r6, r3);
+   91391:                     r3['dispatch'] = r11;
+   91392:                     r3 = _closure0_slot216;
+   91393:                     r2 = false;
+   91394:                     r0 = 0;
+   91395:                     r3 = r3.bind(r0)(r2);
+   91396:                     r8 = _closure0_slot234;
+   91397:                     r7 = r8.bind;
+   91398:                     r15 = _closure0_slot193;
+   91399:                     r13 = r3.queue;
+   91400:                     r17 = r8;
+   91401:                     r16 = null;
+   91402:                     r14 = false;
+   91403:                     r10 = r18[r7](r17, r16, r15, r14, r13);
+   91404:                     r6 = {'memoizedState': null, 'baseState': null, 'baseQueue': null, 'queue': null, 'next': null};
+~~~
+
+### Source around line 92111
+
+~~~text
+   92105:             r11[18] = r34;
+   92106:             r11[19] = r34;
+   92107:             r11[20] = r34;
+   92108:             r11[21] = r34;
+   92109:             r11[22] = r34;
+   92110:             r11[23] = r34;
+   92111:             var _closure0_slot238 = r11;
+   92112:             r11 = {'readContext': null, 'use': null, 'useCallback': null, 'useContext': null, 'useEffect': null, 'useImperativeHandle': null, 'useLayoutEffect': null, 'useInsertionEffect': null, 'useMemo': null, 'useReducer': null, 'useRef': null, 'useState': null, 'useDebugValue': null, 'useDeferredValue': null, 'useTransition': null, 'useSyncExternalStore': null, 'useId': null, 'useHostTransitionStatus': null, 'useFormState': null, 'useActionState': null, 'useOptimistic': null, 'useMemoCache': null, 'useCacheRefresh': null, 'useEffectEvent': null};
+   92113:             r11[0] = r27;
+   92114:             r11[1] = r29;
+   92115:             r34 = function(a0, a1) { // Original name: useCallback, environment: r1
+   92116:                 _fun4355: for(var _fun4355_ip = 0; ; ) switch(_fun4355_ip) {
+   92117: case 0:
+   92118:                     r3 = {'memoizedState': null, 'baseState': null, 'baseQueue': null, 'queue': null, 'next': null};
+   92119:                     r1 = _closure0_slot195;
+~~~
+
+### Source around line 92281
+
+~~~text
+   92275:                     r0['baseState'] = r5;
+   92276:                     r0['memoizedState'] = r5;
+   92277:                     r4 = {'pending': null, 'lanes': 0, 'dispatch': null, 'lastRenderedReducer': null, 'lastRenderedState': null};
+   92278:                     r4[3] = r6;
+   92279:                     r4[4] = r5;
+   92280:                     r0['queue'] = r4;
+   92281:                     r7 = _closure0_slot231;
+   92282:                     r6 = r7.bind;
+   92283:                     r5 = _closure0_slot193;
+   92284:                     r1 = null;
+   92285:                     r1 = r6.bind(r7)(r1, r5, r4);
+   92286:                     r4['dispatch'] = r1;
+   92287:                     r4 = r0.memoizedState;
+   92288:                     r0 = new Array(2);
+   92289:                     r0[0] = r4;
+~~~
+
+### Source around line 92331
+
+~~~text
+   92325:             r33 = function(a0) { // Original name: useState, environment: r1
+   92326:                 r4 = _closure0_slot216;
+   92327:                 r0 = 0;
+   92328:                 r2 = a0;
+   92329:                 r2 = r4.bind(r0)(r2);
+   92330:                 r4 = r2.queue;
+   92331:                 r6 = _closure0_slot232;
+   92332:                 r5 = r6.bind;
+   92333:                 r3 = _closure0_slot193;
+   92334:                 r1 = null;
+   92335:                 r3 = r5.bind(r6)(r1, r3, r4);
+   92336:                 r4['dispatch'] = r3;
+   92337:                 r4 = r2.memoizedState;
+   92338:                 r2 = new Array(2);
+   92339:                 r2[0] = r4;
+~~~
+
+### Source around line 92657
+
+~~~text
+   92651:                     r4 = a0;
+   92652:                     r5 = _closure0_slot195;
+   92653:                     r5['baseState'] = r4;
+   92654:                     r5['memoizedState'] = r4;
+   92655:                     r2 = {'pending': null, 'lanes': 0, 'dispatch': null, 'lastRenderedReducer': null, 'lastRenderedState': null};
+   92656:                     r5['queue'] = r2;
+   92657:                     r6 = _closure0_slot234;
+   92658:                     r5 = r6.bind;
+   92659:                     r9 = _closure0_slot193;
+   92660:                     r8 = true;
+   92661:                     r11 = r6;
+   92662:                     r10 = null;
+   92663:                     r7 = r2;
+   92664:                     r3 = r12[r5](r11, r10, r9, r8, r7);
+   92665:                     r2['dispatch'] = r3;
+~~~
+
+### Source around line 92691
+
+~~~text
+   92685: case 31:
+   92686:                     r2 = _closure0_slot193;
+   92687:                     _closure0_slot195 = r3;
+   92688:                     r2['memoizedState'] = r3;
+   92689: case 45:
+   92690:                     r2 = _closure0_slot195;
+   92691:                     r4 = _closure0_slot230;
+   92692:                     r3 = r4.bind;
+   92693:                     r1 = _closure0_slot193;
+   92694:                     r1 = r3.bind(r4)(r0, r1);
+   92695:                     r2['memoizedState'] = r1;
+   92696:                     return r1;
+   92697:                 }
+   92698:             };
+   92699:             r11[22] = r32;
+~~~
+
+### Source around line 92759
+
+~~~text
+   92753:                         }
+   92754:                     };
+   92755:                     return r1;
+   92756:                 }
+   92757:             };
+   92758:             r11[23] = r32;
+   92759:             var _closure0_slot239 = r11;
+   92760:             r11 = {'readContext': null, 'use': null, 'useCallback': null, 'useContext': null, 'useEffect': null, 'useImperativeHandle': null, 'useInsertionEffect': null, 'useLayoutEffect': null, 'useMemo': null, 'useReducer': null, 'useRef': null, 'useState': null, 'useDebugValue': null, 'useDeferredValue': null, 'useTransition': null, 'useSyncExternalStore': null, 'useId': null, 'useHostTransitionStatus': null, 'useFormState': null, 'useActionState': null, 'useOptimistic': null, 'useMemoCache': null, 'useCacheRefresh': null, 'useEffectEvent': null};
+   92761:             r11[0] = r27;
+   92762:             r11[1] = r29;
+   92763:             r11[2] = r28;
+   92764:             r11[3] = r27;
+   92765:             r11[4] = r26;
+   92766:             r11[5] = r25;
+   92767:             r11[6] = r24;
+~~~
+
+### Source around line 92850
+
+~~~text
+   92844:                     r7 = r7.memoizedState;
+   92845:                     if(!(r3 !== r7)) { _fun4372_ip = 162; continue _fun4372 }
+   92846: case 156:
+   92847:                     r7 = _closure0_slot240;
+   92848:                     _fun4372_ip = 166; continue _fun4372;
+   92849: case 162:
+   92850:                     r7 = _closure0_slot239;
+   92851: case 166:
+   92852:                     r8['H'] = r7;
+   92853:                     r6 = r4;
+   92854: case 175:
+   92855:                     r4 = new Array(2);
+   92856:                     r4[0] = r6;
+   92857:                     r4[1] = r5;
+   92858:                     return r4;
+~~~
+
+### Source around line 93154
+
+~~~text
+   93148:                     r7 = r7.memoizedState;
+   93149:                     if(!(r3 !== r7)) { _fun4376_ip = 316; continue _fun4376 }
+   93150: case 310:
+   93151:                     r7 = _closure0_slot240;
+   93152:                     _fun4376_ip = 320; continue _fun4376;
+   93153: case 316:
+   93154:                     r7 = _closure0_slot239;
+   93155: case 320:
+   93156:                     r8['H'] = r7;
+   93157:                     r6 = r4;
+   93158: case 329:
+   93159:                     r4 = new Array(2);
+   93160:                     r4[0] = r6;
+   93161:                     r4[1] = r5;
+   93162:                     return r4;
+~~~
+
+### Source around line 96173
+
+~~~text
+   96167: case 41:
+   96168:                     r2 = r1;
+   96169: case 44:
+   96170:                     return r2;
+   96171:                 }
+   96172:             };
+   96173:             var _closure0_slot23 = r6;
+   96174:             r8 = function() { // Original name: performWorkUntilDeadline, environment: r5
+   96175:                 _fun4415: for(var _fun4415_ip = 0; ; ) switch(_fun4415_ip) {
+   96176: case 0:
+   96177:                     r2 = undefined;
+   96178:                     r8 = undefined;
+   96179:                     r4 = undefined;
+   96180:                     r5 = undefined;
+   96181:                     r14 = undefined;
+~~~
+
+### Source around line 96228
+
+~~~text
+   96222: case 144:
+   96223:                     r13 = r7;
+   96224:                     r16 = r13.expirationTime;
+   96225:                     r13 = r8;
+   96226:                     if(!(r16 > r13)) { _fun4415_ip = 177; continue _fun4415 }
+   96227: case 160:
+   96228:                     r13 = _closure0_slot23;
+   96229:                     r13 = r13.bind(r2)();
+   96230:                     r10 = r15;
+   96231:                     if(r13) { _fun4415_ip = 433; continue _fun4415 }
+   96232: case 177:
+   96233:                     r13 = _closure0_slot9;
+   96234:                     r7 = r13;
+   96235:                     r13 = r13.callback;
+   96236:                     r14 = r13;
+~~~
+
+### Source around line 96290
+
+~~~text
+   96284: case 366:
+   96285:                     r13 = r7;
+   96286:                     r16 = r13.expirationTime;
+   96287:                     r13 = r8;
+   96288:                     if(!(r16 > r13)) { _fun4415_ip = 177; continue _fun4415 }
+   96289: case 385:
+   96290:                     r13 = _closure0_slot23;
+   96291:                     r13 = r13.bind(r2)();
+   96292:                     r10 = r15;
+   96293:                     if(r13) { _fun4415_ip = 433; continue _fun4415 }
+   96294: case 399:
+   96295:                     _fun4415_ip = 177; continue _fun4415;
+   96296: case 404:
+   96297:                     r13 = _closure0_slot9;
+   96298:                     r7 = r13;
+~~~
+
+### Source around line 127650
+
+~~~text
+  127644:                     return r1;
+  127645: case 389:
+  127646:                     r1 = 'σ';
+  127647:                     return r1;
+  127648:                 }
+  127649:             };
+  127650:             var _closure0_slot23 = r4;
+  127651:             r4 = function(a0, a1) { // Original name: hasCodePointInRanges
+  127652:                 _fun5112: for(var _fun5112_ip = 0; ; ) switch(_fun5112_ip) {
+  127653: case 0:
+  127654:                     r8 = a0;
+  127655:                     r7 = a1;
+  127656:                     r6 = r8.length;
+  127657:                     r0 = 0;
+  127658:                     r5 = r0 < r6;
+~~~
+
+### Source around line 128098
+
+~~~text
+  128092:                             r14 = /\p{Default_Ignorable_Code_Point}/u;
+  128093:                             r13 = r14.test;
+  128094:                             r12 = r10;
+  128095:                             r12 = r13.bind(r14)(r12);
+  128096:                             if(r12) { _fun31364_ip = 201; continue _fun31364 }
+  128097: case 112:
+  128098:                             r14 = _closure0_slot23;
+  128099:                             r13 = r10;
+  128100:                             r12 = r9;
+  128101:                             r12 = r14.bind(r4)(r13, r12);
+  128102:                             r8 = r12;
+  128103:                             if(r12) { _fun31364_ip = 186; continue _fun31364 }
+  128104: case 134:
+  128105:                             r14 = _closure0_slot16;
+  128106:                             r13 = r14.indexOf;
+~~~
+
+### Source around line 141951
+
+~~~text
+  141945: case 201:
+  141946:                     if(!(r8 == r2)) { _fun5261_ip = 215; continue _fun5261 }
+  141947: case 205:
+  141948:                     r7 = _closure0_slot19;
+  141949:                     r8 = r7.printFunctionName;
+  141950: case 215:
+  141951:                     r7 = _closure0_slot23;
+  141952:                     if(!(typeof r7 !== 'object')) { _fun5261_ip = 235; continue _fun5261 }
+  141953: case 227:
+  141954:                     r19 = 'Trying to call a non-function';
+  141955:                     r7 = throwTypeError(r20);
+  141956: case 235:
+  141957:                     r3 = r5 == r2;
+  141958:                     r7 = undefined;
+  141959:                     if(r3) { _fun5261_ip = 250; continue _fun5261 }
+~~~
+
+### Source around line 142201
+
+~~~text
+  142195:             var _closure0_slot21 = r3;
+  142196:             r3 = function(a0) { // Original name: getPrintFunctionName, environment: r10
+  142197:             };
+  142198:             var _closure0_slot22 = r3;
+  142199:             r3 = function(a0) { // Original name: getEscapeRegex, environment: r10
+  142200:             };
+  142201:             var _closure0_slot23 = r3;
+  142202:             r3 = function(a0) { // Original name: getEscapeString, environment: r10
+  142203:             };
+  142204:             var _closure0_slot24 = r3;
+  142205:             r3 = function(a0) { // Original name: getConfig, environment: r10
+  142206:                 _fun5270: for(var _fun5270_ip = 0; ; ) switch(_fun5270_ip) {
+  142207: case 0:
+  142208:                     r7 = a0;
+  142209:                     r1 = null;
+~~~
+
+### Source around line 142349
+
+~~~text
+  142343:                     r4 = r4.compareKeys;
+  142344:                     _fun5270_ip = 258; continue _fun5270;
+  142345: case 252:
+  142346:                     r4 = r7.compareKeys;
+  142347: case 258:
+  142348:                     r3[2] = r4;
+  142349:                     r4 = _closure0_slot23;
+  142350:                     if(!(typeof r4 !== 'object')) { _fun5270_ip = 282; continue _fun5270 }
+  142351: case 274:
+  142352:                     r14 = 'Trying to call a non-function';
+  142353:                     r4 = throwTypeError(r15);
+  142354: case 282:
+  142355:                     r2 = r7 == r1;
+  142356:                     r4 = undefined;
+  142357:                     if(r2) { _fun5270_ip = 297; continue _fun5270 }
+~~~
+
+### Source around line 155610
+
+~~~text
+  155604:                     r2[4] = r3;
+  155605:                     r1 = r2;
+  155606: case 147:
+  155607:                     return r1;
+  155608:                 }
+  155609:             };
+  155610:             var _closure0_slot23 = r9;
+  155611:             r1 = {'Value': null, 'ValueXY': null, 'Color': null, 'Interpolation': null, 'Node': null, 'decay': null, 'timing': null, 'spring': null, 'add': null, 'subtract': null, 'divide': null, 'multiply': null, 'modulo': null, 'diffClamp': null, 'delay': null, 'sequence': null, 'parallel': null, 'stagger': null, 'loop': null, 'event': null, 'createAnimatedComponent': null, 'attachNativeEvent': null, 'forkEvent': null, 'unforkEvent': null, 'Event': null};
+  155612:             r17 = r17.default;
+  155613:             r1[0] = r17;
+  155614:             r16 = r16.default;
+  155615:             r1[1] = r16;
+  155616:             r15 = r15.default;
+  155617:             r1[2] = r15;
+  155618:             r14 = r14.default;
+~~~
+
+### Source around line 155713
+
+~~~text
+  155707:                     r3 = _closure0_slot22;
+  155708:                     r4 = r5.map;
+  155709:                     r2 = function(a0, a1) { // Environment: r2
+  155710:                         _fun23325: for(var _fun23325_ip = 0; ; ) switch(_fun23325_ip) {
+  155711: case 0:
+  155712:                             r3 = _closure0_slot21;
+  155713:                             r4 = _closure0_slot23;
+  155714:                             r6 = _closure1_slot0;
+  155715:                             r5 = a1;
+  155716:                             r8 = r6 * r5;
+  155717:                             if(!(typeof r4 !== 'object')) { _fun23325_ip = 41; continue _fun23325 }
+  155718: case 33:
+  155719:                             r11 = 'Trying to call a non-function';
+  155720:                             r4 = throwTypeError(r12);
+  155721: case 41:
+~~~
+
+### Source around line 172667
+
+~~~text
+  172661:             r0 = 0.001;
+  172662:             var _closure0_slot18 = r0;
+  172663:             r2 = false;
+  172664:             var _closure0_slot19 = r2;
+  172665:             r7 = '';
+  172666:             var _closure0_slot20 = r7;
+  172667:             var _closure0_slot23 = r1;
+  172668:             r3 = r3.default;
+  172669:             // Unsupported instruction: 000002b8: <CreateDerivedClass>: <Reg8: 3, Reg8: 7, Reg8: 4, Reg8: 3, UInt16: 5937>;
+  172670:             r9 = r7;
+  172671:             r8 = 'scrollToEnd';
+  172672:             r7 = function(a0) { // Original name: scrollToEnd
+  172673:                 _fun5938: for(var _fun5938_ip = 0; ; ) switch(_fun5938_ip) {
+  172674: case 0:
+  172675:                     r3 = a0;
+~~~
+
+### Source around line 173234
+
+~~~text
+  173228: case 34:
+  173229:                     r1 = 0;
+  173230:                     if(!(r6 >= r1)) { _fun5952_ip = 64; continue _fun5952 }
+  173231: case 40:
+  173232:                     if(!(r6 < r7)) { _fun5952_ip = 64; continue _fun5952 }
+  173233: case 44:
+  173234:                     r12 = _closure0_slot23;
+  173235:                     r11 = r12._getItemKey;
+  173236:                     r11 = r11.bind(r12)(r9, r6);
+  173237:                     if(!(r11 !== r8)) { _fun5952_ip = 111; continue _fun5952 }
+  173238: case 64:
+  173239:                     r0 = 0;
+  173240:                     r4 = r0 < r7;
+  173241:                     r2 = 1;
+  173242:                     if(!r4) { _fun5952_ip = 107; continue _fun5952 }
+~~~
+
+### Source around line 173244
+
+~~~text
+  173238: case 64:
+  173239:                     r0 = 0;
+  173240:                     r4 = r0 < r7;
+  173241:                     r2 = 1;
+  173242:                     if(!r4) { _fun5952_ip = 107; continue _fun5952 }
+  173243: case 76:
+  173244:                     r12 = _closure0_slot23;
+  173245:                     r11 = r12._getItemKey;
+  173246:                     r11 = r11.bind(r12)(r9, r0);
+  173247:                     r1 = r0;
+  173248:                     if(!(r11 !== r8)) { _fun5952_ip = 109; continue _fun5952 }
+  173249: case 99:
+  173250:                     r0 = r1 + r2;
+  173251:                     if(r0 < r7) { _fun5952_ip = 76; continue _fun5952 }
+  173252: case 107:
+~~~
+
+### Source around line 173268
+
+~~~text
+  173262:             r7 = function(a0, a1) { // Original name: _getItemKey, environment: r4
+  173263:                 r4 = a0;
+  173264:                 r3 = a1;
+  173265:                 r1 = r4.getItem;
+  173266:                 r0 = r4.data;
+  173267:                 r2 = r1.bind(r4)(r0, r3);
+  173268:                 r1 = _closure0_slot23;
+  173269:                 r0 = r1._keyExtractor;
+  173270:                 r0 = r0.bind(r1)(r2, r3, r4);
+  173271:                 return r0;
+  173272:             };
+  173273:             r3[8] = r7;
+  173274:             r8 = '_createRenderMask';
+  173275:             r7 = function(a0, a1, a2) { // Original name: _createRenderMask, environment: r4
+  173276:                 _fun5954: for(var _fun5954_ip = 0; ; ) switch(_fun5954_ip) {
+~~~
+
+### Source around line 173356
+
+~~~text
+  173350:                     r4 = r5.initialScrollIndex;
+  173351:                     if(!(r4 != r3)) { _fun5954_ip = 263; continue _fun5954 }
+  173352: case 253:
+  173353:                     r4 = r5.initialScrollIndex;
+  173354:                     if(!(r4 <= r6)) { _fun5954_ip = 289; continue _fun5954 }
+  173355: case 263:
+  173356:                     r7 = _closure0_slot23;
+  173357:                     r4 = r7._initialRenderRegion;
+  173358:                     r7 = r4.bind(r7)(r5);
+  173359:                     r4 = r0.addCells;
+  173360:                     r4 = r4.bind(r0)(r7);
+  173361: case 289:
+  173362:                     r4 = r5.stickyHeaderIndices;
+  173363:                     if(!(r4 != r3)) { _fun5954_ip = 340; continue _fun5954 }
+  173364: case 299:
+~~~
+
+### Source around line 173368
+
+~~~text
+  173362:                     r4 = r5.stickyHeaderIndices;
+  173363:                     if(!(r4 != r3)) { _fun5954_ip = 340; continue _fun5954 }
+  173364: case 299:
+  173365:                     r3 = r4.length;
+  173366:                     if(!(r3 > r6)) { _fun5954_ip = 340; continue _fun5954 }
+  173367: case 308:
+  173368:                     r3 = _closure0_slot23;
+  173369:                     r2 = r3._ensureClosestStickyHeader;
+  173370:                     r13 = r1.first;
+  173371:                     r17 = r3;
+  173372:                     r16 = r5;
+  173373:                     r15 = r4;
+  173374:                     r14 = r0;
+  173375:                     r1 = r18[r2](r17, r16, r15, r14, r13);
+  173376: case 340:
+~~~
+
+### Source around line 173554
+
+~~~text
+  173548: case 227:
+  173549:                     r17 = r7.last;
+  173550:                     r16 = r4.bind(r2)(r6);
+  173551:                     r15 = r7;
+  173552:                     if(!(r17 >= r16)) { _fun5957_ip = 261; continue _fun5957 }
+  173553: case 245:
+  173554:                     r17 = _closure0_slot23;
+  173555:                     r16 = r17._constrainToItemCount;
+  173556:                     r15 = r16.bind(r17)(r7, r8);
+  173557: case 261:
+  173558:                     return r15;
+  173559: case 263:
+  173560:                     r11 = r14 * r11;
+  173561:                     r15 = 0;
+  173562:                     if(!(r12 < r11)) { _fun5957_ip = 290; continue _fun5957 }
+~~~
+
+### Source around line 173604
+
+~~~text
+  173598: case 407:
+  173599:                     r9 = r7.last;
+  173600:                     r6 = r4.bind(r2)(r6);
+  173601:                     r4 = r7;
+  173602:                     if(!(r9 >= r6)) { _fun5957_ip = 441; continue _fun5957 }
+  173603: case 425:
+  173604:                     r6 = _closure0_slot23;
+  173605:                     r5 = r6._constrainToItemCount;
+  173606:                     r4 = r5.bind(r6)(r7, r8);
+  173607: case 441:
+  173608:                     return r4;
+  173609:                 }
+  173610:             };
+  173611:             r9[8] = r7;
+  173612:             r8 = '_findFirstChildWithMore';
+~~~
+
+### Source around line 173744
+
+~~~text
+  173738:                     r5 = r9.data;
+  173739:                     r5 = r6.bind(r9)(r5);
+  173740:                     r2 = r5 > r8;
+  173741:                     r5 = null;
+  173742:                     if(!r2) { _fun5961_ip = 124; continue _fun5961 }
+  173743: case 108:
+  173744:                     r10 = _closure0_slot23;
+  173745:                     r6 = r10._getItemKey;
+  173746:                     r5 = r6.bind(r10)(r9, r8);
+  173747: case 124:
+  173748:                     r6 = r9.maintainVisibleContentPosition;
+  173749:                     r2 = r6 != r1;
+  173750:                     r11 = null;
+  173751:                     if(!r2) { _fun5961_ip = 220; continue _fun5961 }
+  173752: case 139:
+~~~
+
+### Source around line 173769
+
+~~~text
+  173763: case 163:
+  173764:                     r10 = r3.renderMask;
+  173765:                     r6 = r10.numCells;
+  173766:                     r6 = r6.bind(r10)();
+  173767:                     r6 = r7 - r6;
+  173768:                     r10 = r6 + r8;
+  173769:                     r7 = _closure0_slot23;
+  173770:                     r6 = r7._findItemIndexWithKey;
+  173771:                     r7 = r6.bind(r7)(r9, r12, r10);
+  173772:                     r2 = r7 != r1;
+  173773:                     r6 = null;
+  173774:                     if(!r2) { _fun5961_ip = 217; continue _fun5961 }
+  173775: case 213:
+  173776:                     r6 = r7 - r8;
+  173777: case 217:
+~~~
+
+### Source around line 173780
+
+~~~text
+  173774:                     if(!r2) { _fun5961_ip = 217; continue _fun5961 }
+  173775: case 213:
+  173776:                     r6 = r7 - r8;
+  173777: case 217:
+  173778:                     r11 = r6;
+  173779: case 220:
+  173780:                     r8 = _closure0_slot23;
+  173781:                     r6 = r8._constrainToItemCount;
+  173782:                     r1 = r11 != r1;
+  173783:                     r10 = r3.cellsAroundViewport;
+  173784:                     if(r1) { _fun5961_ip = 248; continue _fun5961 }
+  173785: case 243:
+  173786:                     r4 = r10;
+  173787:                     _fun5961_ip = 291; continue _fun5961;
+  173788: case 248:
+~~~
+
+### Source around line 173863
+
+~~~text
+  173857:                     r7 = r5;
+  173858:                     r6 = undefined;
+  173859:                     r5 = r7;
+  173860:                     if(!r3) { _fun5962_ip = 469; continue _fun5962 }
+  173861: case 164:
+  173862:                     r34 = r12.bind(r2)(r14, r7);
+  173863:                     r27 = _closure0_slot23;
+  173864:                     r26 = r27._keyExtractor;
+  173865:                     r25 = r24.props;
+  173866:                     r26 = r26.bind(r27)(r34, r7, r25);
+  173867:                     var _closure2_slot0 = r26;
+  173868:                     r27 = r24._indicesToKeys;
+  173869:                     r25 = r27.set;
+  173870:                     r25 = r25.bind(r27)(r7, r26);
+  173871:                     r27 = r19.has;
+~~~
+
+### Source around line 175524
+
+~~~text
+  175518: case 103:
+  175519:                     r0 = undefined;
+  175520:                     return r0;
+  175521:                 }
+  175522:             };
+  175523:             r9[8] = r7;
+  175524:             _closure0_slot23 = r3;
+  175525:             var _closure0_slot24 = r3;
+  175526:             r6 = r6.VirtualizedListContext;
+  175527:             r3['contextType'] = r6;
+  175528:             r7 = r5.StyleSheet;
+  175529:             r6 = r7.create;
+  175530:             r5 = {'verticallyInverted': null, 'horizontallyInverted': null, 'debug': null, 'debugOverlayBase': null, 'debugOverlay': null, 'debugOverlayFrame': null, 'debugOverlayFrameLast': null, 'debugOverlayFrameVis': null};
+  175531:             r8 = {'transform': null};
+  175532:             r9 = new Array(1);
+~~~
+
+### Source around line 181925
+
+~~~text
+  181919:             r8[0] = r9;
+  181920:             r5 = r8;
+  181921: case 856:
+  181922:             var _closure0_slot22 = r5;
+  181923:             r5 = r6[r22];
+  181924:             r9 = r7.bind(r1)(r5);
+  181925:             var _closure0_slot23 = r9;
+  181926:             var _closure0_slot0 = r9;
+  181927:             var _closure0_slot1 = r1;
+  181928:             if(!r9) { _fun397_ip = 898; continue _fun397 }
+  181929: case 887:
+  181930:             r8 = r9.__esModule;
+  181931:             r5 = r9;
+  181932:             if(r8) { _fun397_ip = 947; continue _fun397 }
+  181933: case 898:
+~~~
+
+### Source around line 182656
+
+~~~text
+  182650:                     r17 = r9.default;
+  182651:                     r9 = r16.style;
+  182652:                     r9 = r17.bind(r3)(r9);
+  182653:                     r9 = r11.bind(r3)(r9);
+  182654:                     r20 = r9.outer;
+  182655:                     r17 = r9.inner;
+  182656:                     r8 = _closure0_slot23;
+  182657:                     r9 = r8.cloneElement;
+  182658:                     r8 = {'style': null};
+  182659:                     r19 = r15.default;
+  182660:                     r11 = r19.compose;
+  182661:                     r11 = r11.bind(r19)(r18, r20);
+  182662:                     r8[0] = r11;
+  182663:                     r11 = r7.jsx;
+  182664:                     r7 = {};
+~~~
+
+### Source around line 222563
+
+~~~text
+  222557:                     r17[2] = r21;
+  222558:                     r17 = r20.bind(r0)(r19, r17);
+  222559:                     r14[44] = r17;
+  222560:                     r20 = r16.jsx;
+  222561:                     r19 = r15.Screen;
+  222562:                     r17 = {'name': 'Create Story', 'component': null, 'options': null};
+  222563:                     r21 = _closure0_slot23;
+  222564:                     r21 = r21.default;
+  222565:                     r17[1] = r21;
+  222566:                     r21 = function() { // Original name: options, environment: r18
+  222567:                         r0 = {'title': null};
+  222568:                         r1 = _closure0_slot75;
+  222569:                         r3 = r1.i18n;
+  222570:                         r2 = r3.t;
+  222571:                         r1 = 'screenTitle.createStory';
+~~~
+
+### Source around line 223107
+
+~~~text
+  223101:             if(r11) { _fun620_ip = 1267; continue _fun620 }
+  223102: case 1254:
+  223103:             r11 = {'default': null};
+  223104:             r11[0] = r12;
+  223105:             r10 = r11;
+  223106: case 1267:
+  223107:             var _closure0_slot23 = r10;
+  223108:             r10 = r7[r26];
+  223109:             r12 = r8.bind(r0)(r10);
+  223110:             if(!r12) { _fun620_ip = 1294; continue _fun620 }
+  223111: case 1283:
+  223112:             r11 = r12.__esModule;
+  223113:             r10 = r12;
+  223114:             if(r11) { _fun620_ip = 1307; continue _fun620 }
+  223115: case 1294:
+~~~
+
+### Source around line 225744
+
+~~~text
+  225738:         r5 = 'useTheme';
+  225739:         r5 = r7.bind(r8)(r9, r5, r6);
+  225740:         r8 = r2.Object;
+  225741:         r7 = r8.defineProperty;
+  225742:         r6 = {'enumerable': true, 'get': null};
+  225743:         r5 = function() { // Original name: get, environment: r1
+  225744:             r0 = _closure0_slot23;
+  225745:             r0 = r0.useFocusEffect;
+  225746:             return r0;
+  225747:         };
+  225748:         r6[1] = r5;
+  225749:         r5 = 'useFocusEffect';
+  225750:         r5 = r7.bind(r8)(r9, r5, r6);
+  225751:         r8 = r2.Object;
+  225752:         r7 = r8.defineProperty;
+~~~
+
+### Source around line 225985
+
+~~~text
+  225979:                 return r0;
+  225980:             }
+  225981:         };
+  225982:         r5 = r6.bind(r7)(r5);
+  225983:         r5 = r3[r22];
+  225984:         r5 = r4.bind(r0)(r5);
+  225985:         var _closure0_slot23 = r5;
+  225986:         r5 = r3[r23];
+  225987:         r5 = r4.bind(r0)(r5);
+  225988:         var _closure0_slot24 = r5;
+  225989:         r5 = r3[r24];
+  225990:         r5 = r4.bind(r0)(r5);
+  225991:         var _closure0_slot25 = r5;
+  225992:         r5 = r3[r25];
+  225993:         r5 = r4.bind(r0)(r5);
+~~~
+
+### Source around line 226088
+
+~~~text
+  226082:             r4 = {'value': true};
+  226083:             r4 = r6.bind(r7)(r9, r5, r4);
+  226084:             r7 = r8.Object;
+  226085:             r6 = r7.defineProperty;
+  226086:             r5 = {'enumerable': true, 'get': null};
+  226087:             r4 = function() { // Original name: get, environment: r2
+  226088:                 r0 = _closure0_slot23;
+  226089:                 return r0;
+  226090:             };
+  226091:             r5[1] = r4;
+  226092:             r4 = 'BaseNavigationContainer';
+  226093:             r4 = r6.bind(r7)(r9, r4, r5);
+  226094:             r4 = r1[r0];
+  226095:             r0 = undefined;
+  226096:             r4 = r3.bind(r0)(r4);
+~~~
+
+### Source around line 227143
+
+~~~text
+  227137:                     r2[1] = r5;
+  227138:                     r2 = r4.bind(r0)(r3, r2);
+  227139:                     return r2;
+  227140:                 }
+  227141:             };
+  227142:             r1 = r3.bind(r4)(r1);
+  227143:             var _closure0_slot23 = r1;
+  227144:             return r0;
+  227145:         }
+  227146:     };
+  227147:     r3 = r8.bind(r2)(r3, r7, r6);
+  227148:     r8 = r0.__d;
+  227149:     r7 = 620;
+  227150:     r6 = [621, 622, 624, 628, 627, 630];
+  227151:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+~~~
+
+### Source around line 248760
+
+~~~text
+  248754:                             r7 = {'state': null, 'getState': null, 'children': null};
+  248755:                             r15 = _closure1_slot34;
+  248756:                             r7[0] = r15;
+  248757:                             r10 = r10.getState;
+  248758:                             r7[1] = r10;
+  248759:                             r12 = r14.jsx;
+  248760:                             r10 = _closure0_slot23;
+  248761:                             r10 = r10.FocusedRouteKeyContext;
+  248762:                             r11 = r10.Provider;
+  248763:                             r10 = {'value': null, 'children': null};
+  248764:                             r17 = r15.routes;
+  248765:                             r15 = r15.index;
+  248766:                             r15 = r17[r15];
+  248767:                             r15 = r15.key;
+  248768:                             r10[0] = r15;
+~~~
+
+### Source around line 248955
+
+~~~text
+  248949:             var _closure0_slot21 = r5;
+  248950:             r5 = r3[r24];
+  248951:             r5 = r4.bind(r0)(r5);
+  248952:             var _closure0_slot22 = r5;
+  248953:             r5 = r3[r25];
+  248954:             r5 = r4.bind(r0)(r5);
+  248955:             var _closure0_slot23 = r5;
+  248956:             r5 = r3[r26];
+  248957:             r5 = r4.bind(r0)(r5);
+  248958:             var _closure0_slot24 = r5;
+  248959:             r5 = r3[r27];
+  248960:             r5 = r4.bind(r0)(r5);
+  248961:             var _closure0_slot25 = r5;
+  248962:             r5 = r3[r28];
+  248963:             r5 = r4.bind(r0)(r5);
+~~~
+
+### Source around line 261102
+
+~~~text
+  261096:             r1 = 'SafeAreaProviderCompat';
+  261097:             r1 = r4.bind(r5)(r6, r1, r3);
+  261098:             r5 = r7.Object;
+  261099:             r4 = r5.defineProperty;
+  261100:             r3 = {'enumerable': true, 'get': null};
+  261101:             r1 = function() { // Original name: get, environment: r2
+  261102:                 r0 = _closure0_slot23;
+  261103:                 r0 = r0.Screen;
+  261104:                 return r0;
+  261105:             };
+  261106:             r3[1] = r1;
+  261107:             r1 = 'Screen';
+  261108:             r1 = r4.bind(r5)(r6, r1, r3);
+  261109:             r5 = r7.Object;
+  261110:             r4 = r5.defineProperty;
+~~~
+
+### Source around line 261270
+
+~~~text
+  261264:             var _closure0_slot21 = r10;
+  261265:             r10 = r8[r26];
+  261266:             r10 = r9.bind(r0)(r10);
+  261267:             var _closure0_slot22 = r10;
+  261268:             r10 = r8[r27];
+  261269:             r10 = r9.bind(r0)(r10);
+  261270:             var _closure0_slot23 = r10;
+  261271:             r10 = r8[r28];
+  261272:             r10 = r9.bind(r0)(r10);
+  261273:             var _closure0_slot24 = r10;
+  261274:             r10 = r8[r29];
+  261275:             r10 = r9.bind(r0)(r10);
+  261276:             var _closure0_slot25 = r10;
+  261277:             r8 = r8[r30];
+  261278:             r9 = r9.bind(r0)(r8);
+~~~
+
+### Source around line 286929
+
+~~~text
+  286923:             r4 = 'getMainCarrier';
+  286924:             r4 = r6.bind(r7)(r9, r4, r5);
+  286925:             r7 = r8.Object;
+  286926:             r6 = r7.defineProperty;
+  286927:             r5 = {'enumerable': true, 'get': null};
+  286928:             r4 = function() { // Original name: get, environment: r2
+  286929:                 r0 = _closure0_slot23;
+  286930:                 r0 = r0.closeSession;
+  286931:                 return r0;
+  286932:             };
+  286933:             r5[1] = r4;
+  286934:             r4 = 'closeSession';
+  286935:             r4 = r6.bind(r7)(r9, r4, r5);
+  286936:             r7 = r8.Object;
+  286937:             r6 = r7.defineProperty;
+~~~
+
+### Source around line 286940
+
+~~~text
+  286934:             r4 = 'closeSession';
+  286935:             r4 = r6.bind(r7)(r9, r4, r5);
+  286936:             r7 = r8.Object;
+  286937:             r6 = r7.defineProperty;
+  286938:             r5 = {'enumerable': true, 'get': null};
+  286939:             r4 = function() { // Original name: get, environment: r2
+  286940:                 r0 = _closure0_slot23;
+  286941:                 r0 = r0.makeSession;
+  286942:                 return r0;
+  286943:             };
+  286944:             r5[1] = r4;
+  286945:             r4 = 'makeSession';
+  286946:             r4 = r6.bind(r7)(r9, r4, r5);
+  286947:             r7 = r8.Object;
+  286948:             r6 = r7.defineProperty;
+~~~
+
+### Source around line 286951
+
+~~~text
+  286945:             r4 = 'makeSession';
+  286946:             r4 = r6.bind(r7)(r9, r4, r5);
+  286947:             r7 = r8.Object;
+  286948:             r6 = r7.defineProperty;
+  286949:             r5 = {'enumerable': true, 'get': null};
+  286950:             r4 = function() { // Original name: get, environment: r2
+  286951:                 r0 = _closure0_slot23;
+  286952:                 r0 = r0.updateSession;
+  286953:                 return r0;
+  286954:             };
+  286955:             r5[1] = r4;
+  286956:             r4 = 'updateSession';
+  286957:             r4 = r6.bind(r7)(r9, r4, r5);
+  286958:             r7 = r8.Object;
+  286959:             r6 = r7.defineProperty;
+~~~
+
+### Source around line 291021
+
+~~~text
+  291015:             var _closure0_slot21 = r4;
+  291016:             r4 = r1[r22];
+  291017:             r4 = r3.bind(r0)(r4);
+  291018:             var _closure0_slot22 = r4;
+  291019:             r4 = r1[r23];
+  291020:             r4 = r3.bind(r0)(r4);
+  291021:             var _closure0_slot23 = r4;
+  291022:             r4 = r1[r24];
+  291023:             r4 = r3.bind(r0)(r4);
+  291024:             var _closure0_slot24 = r4;
+  291025:             r4 = r1[r25];
+  291026:             r4 = r3.bind(r0)(r4);
+  291027:             var _closure0_slot25 = r4;
+  291028:             r4 = r1[r26];
+  291029:             r4 = r3.bind(r0)(r4);
+~~~
+
 ### checkpointRecording enclosing manager context 1 (source line 933604)
 
 ~~~text
