@@ -100,11 +100,13 @@ The callee chain is:
 
 Function #34606 checks the duplicate-start guard, normalizes/expands uncalibrated descriptors, filters non-recordable pseudo-sources, creates the per-source CSV output-stream/writer state, records the optional audio-path state, and emits the start diagnostic. Its retained 1.72 HBC body does **not** load or invoke the manager's exported `subscribe` function (#16127), nor the native adapter's `startRecording` / `startRecordingBackground` entry points. Those are separate methods in the manager factory: #16127 is explicitly exported alongside #16121, and its body performs the native adapter handoff.
 
+The `gotData` call immediately before #16121 is also not a hidden start request. HBC Function #21595 (`gotData`, base `0x006b806c`) prepares the enabled Sensor Zoo processor/rule context and returns a per-event closure #30345 (`CreateClosure` + `Ret` at relative offsets `0x442–0x44d`). That closure accepts an event object and transforms/dispatches it through the data path. #35908 passes the returned closure into `internalStartRecording`; it does not call `subscribe()` by constructing it. This narrows the intermediate call at #35908 `0x16b5` to event-handler preparation rather than native acquisition.
+
 This closes an important ambiguity: calling `internalStartRecording` does not implicitly perform the operation implemented by `subscribe`. The direct LoggerScreen call has a callback result and writers readying, but no visible sensor-acquisition request in that call chain.
 
 **Raw bytecode anchors**
 - `analysis/original-apk-1.72/original-app-1.72.hasm.gz`: Function #35908 at `0x008aa77d`; relative `0x159d`, `0x16b5`, and `0x17c5`.
-- Same disassembly: wrapper #16121 at `0x00619a18`; #34606 at `0x0086d284`; manager subscribe #16127 at `0x00619d55`.
+- Same disassembly: wrapper #16121 at `0x00619a18`; #34606 at `0x0086d284`; manager subscribe #16127 at `0x00619d55`; `gotData` #21595 at `0x006b806c` creates event-processing closure #30345 at relative `0x442–0x44d`.
 - The raw HBC bundle is not original JavaScript. Pseudo-source is used for navigation; instruction offsets above are the primary evidence.
 
 ### 2.5 ST-01 conclusion and remaining boundary
