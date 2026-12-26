@@ -35,6 +35,27 @@ def extract_function_graph():
     bodies = {}
     refs_by_parent = {}
     headers = {}
+    creator_census = {fid: [] for fid in SEED_IDS}
+    current_id = None
+    current_header = "(no function header)"
+    ring = []
+    with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as f:
+        for lineno, line in enumerate(f, 1):
+            ring.append(line.rstrip("\\n"))
+            if len(ring) > 8:
+                ring.pop(0)
+            hm = re.match(r"=> \\[(?:(?:Async|Generator) )?function #(\\d+)\\b", line, re.I)
+            if hm:
+                current_id = int(hm.group(1))
+                current_header = line.rstrip("\\n")
+            cm = re.search(r"function_id: (\\d+)\\b", line)
+            if cm and int(cm.group(1)) in creator_census:
+                creator_census[int(cm.group(1))].append({
+                    "parent_id": current_id,
+                    "parent_header": current_header,
+                    "line_no": lineno,
+                    "context": list(ring),
+                })
     for depth in range(6):
         missing = wanted - set(bodies)
         if not missing:
@@ -68,7 +89,7 @@ def extract_function_graph():
         if room <= 0:
             break
         wanted.update(sorted(discovered)[:room])
-    return bodies, refs_by_parent, headers, wanted
+    return bodies, refs_by_parent, headers, wanted, creator_census
 
 def source_windows(lines, patterns, before=12, after=95, max_per=10):
     out = {}
@@ -89,7 +110,7 @@ def main():
         if not path.is_file():
             raise SystemExit(f"missing input: {path}")
     pseudo = read_pseudo()
-    bodies, refs_by_parent, headers, wanted = extract_function_graph()
+    bodies, refs_by_parent, headers, wanted, creator_census = extract_function_graph()
     parser = parser_function_records(wanted)
 
     patterns = {
@@ -123,6 +144,27 @@ def main():
     ]
     for fid in SEED_IDS:
         out.append(f"- Function #{fid}: {parser.get(fid, 'not found in parser output')}")
+    out.extend([
+        "",
+        "## Raw creators of seed functions",
+        "",
+        "This census scans the full HBC listing for CreateClosure/CreateGenerator references to the selected seed functions and records the enclosing function identity.",
+        "",
+    ])
+    for fid, refs in creator_census.items():
+        out.extend([f"### Creators of function #{fid}", "", f"References: {len(refs)}", ""])
+        for ref in refs[:60]:
+            out.extend([
+                f"#### Raw line {ref['line_no']} — parent #{ref['parent_id']}",
+                "",
+                f"Parent header: {ref['parent_header']}",
+                "",
+                "~~~text",
+                *ref["context"],
+                "~~~",
+                "",
+            ])
+
     out.extend([
         "",
         "## Nested function graph",
@@ -171,6 +213,7 @@ def main():
         print(f"Seed #{fid}: {len(bodies.get(fid, []))} lines")
     print("CreateClosure/CreateGenerator references:",
           sum(len(v) for v in refs_by_parent.values()))
+    print("Seed creators:", {fid: len(refs) for fid, refs in creator_census.items()})
 
 if __name__ == "__main__":
     main()
