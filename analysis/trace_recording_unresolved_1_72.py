@@ -110,10 +110,17 @@ def main():
             out.append(f"- line {i + 1}: {line[:240]}")
         out.append("")
 
-    for name in ("runRecordingStart", "splitRecording", "toggleRecording", "checkpoint"):
+    for name in ("runRecordingStart", "splitRecording", "toggleRecording", "checkpoint", "checkpointRecording"):
         hits = names[name]
         for n, index in enumerate(hits[:3], 1):
-            after = 320 if name == "splitRecording" else (500 if name == "runRecordingStart" else 180)
+            if name == "checkpointRecording":
+                after = 520
+            elif name == "splitRecording":
+                after = 320
+            elif name == "runRecordingStart":
+                after = 500
+            else:
+                after = 180
             add_window(out, lines, f"{name} occurrence {n}", index, 14, after)
 
     if names["runRecordingStart"] and names["splitRecording"]:
