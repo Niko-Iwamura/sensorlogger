@@ -129,7 +129,9 @@ This is why the restore path returns to the device locale rather than preserving
 7. Preserve Restore Settings' explicit language reset/device-locale behavior if that restore feature is retained.
 8. Test empty locale arrays, missing languageCode, unsupported language codes, region variants, explicit saved preference, malformed saved values and OS locale changes separately. Static code shows the first-item lookup but does not establish all native-library guarantees.
 
-## 8. Validation still open
+## 8. OS locale-change listener audit and validation
+
+Expo Localization's wrapper module exposes a useLocales() hook that subscribes to onLocaleSettingsChanged and removes the subscription on unmount (HBC **564893–564970**). The 1.72 Hermes bundle contains the hook definition and addLocaleListener wrapper, but no other use-site of useLocales or addLocaleListener was found in the recovered bundle. The root App also has no recovered locale-listener registration. Therefore the visible JS does not automatically observe an OS locale change while the app remains alive; its locale is initialized when the language module is loaded, and it can be reset by the explicit Restore Settings call. This is a static call-site-census conclusion, not a device observation.
 
 - [ ] Verify first-install selection on supported and unsupported Android locales.
 - [ ] Verify Chinese region mapping for TW/HK/MO and non-special Chinese regions.
@@ -137,6 +139,6 @@ This is why the restore path returns to the device locale rather than preserving
 - [ ] Verify changing language persists the code and survives process restart.
 - [ ] Verify unsupported saved language values and empty/missing preference behavior.
 - [ ] Verify Restore Settings resets to device locale and clears the saved language.
-- [ ] Verify whether an OS locale change is observed while the app remains alive; the module has locale-listener support, but the root screen's use of that listener needs a separate caller audit.
+- [x] Static caller audit for OS locale changes: the bundle defines useLocales/addLocaleListener but has no recovered JS consumer; root App does not register a locale listener. Runtime confirmation after an OS language change remains open.
 
 **Static conclusion:** the 13-language catalogue, Expo device-locale import, first-locale selection, Chinese-region mapping, English fallback configuration, nullish saved-preference override, Settings selection/persistence and Restore Settings reset are traced. OS locale-change behavior and live device selection remain runtime/UI validation.
