@@ -54,9 +54,11 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, derived export-variant cleanup, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics and nested media removal. |
 | `EXPO_BRIGHTNESS_NATIVE_ADAPTER_1.71_1.72.md` | ExpoBrightness native API, effective window/system brightness fallback and normalization, global Settings.System write permission, window overrides, JS polling path and version comparison. |
 | `ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md` | 1.72 five-tab navigation, **53 registered root-stack routes**, 13 All Settings groups, Logger/Recordings/Details/Sensor Settings, nested local settings controls, per-source sampling bounds/presets, Rule Engine routes, ExportScreen dispatch, all seven output format choices and Combined CSV/Parquet option controls. Screenshot geometry and exhaustive dialogs remain open. |
+| `TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md` | Tags route single/bulk parameters, catalogue-wide vocabulary, none/partial/full bulk state, add/validation/duplicate suppression, reserved system tags and last-occurrence deletion confirmation. |
 | `CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md` | Local custom BLE decoder source lifecycle: persisted entry metadata and local JavaScript file copies, startup offline load, add/refresh/delete, source parser and validator, restricted-code regex gate, dynamic registry, bundled decoder precedence, and recording/preview integration. Includes explicit security limitations and runtime fixture plan. |
 | `RULE_ENGINE_RUNTIME_AND_UI_1.72.md` | Local 1.72 Rule Engine settings/defaults, Rules Editor/Gallery/Help/Advanced/Trigger/Notification Editor route family, seven condition and eight action families, 18 source namespaces and measurement catalogue, rule ordering/AND/OR semantics, 60-second scheduler, 30-second source cache, On Change/Every Time behavior, rate limits, actions and rules.csv/Console logging; includes runtime validation matrix and excludes MQTT remote triggers. |
 | `SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md` | 1.72 clean-install state shape and effective getter fallbacks for local recording, camera, Bluetooth, checkpoint, tones, exports, Rule Engine, timestamps and Sensor Zoo settings; distinguishes sparse persisted state, captured-constant defaults and selectors with no fallback. |
+| `NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md` | 1.72 NTP settings/UI gate, UDP4 NTP request packet and offset/delay formula, eight-attempt successful-sample median, three-hour offset refresh, session-state retention, and timestamp correction for sensor events and Camera media paths. |
 
 ## Important interpretation notes
 
@@ -103,6 +105,8 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Custom Bluetooth decoder loading and execution — 1.72](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md)
 - [Local Rule Engine runtime and UI contract — 1.72](RULE_ENGINE_RUNTIME_AND_UI_1.72.md)
 - [Settings getter defaults and clean-install state — 1.72](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md)
+- [NTP synchronization and timestamp correction — 1.72](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md)
+- [Tags screen and recording tag semantics — 1.72](TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md)
 - [Recording stream, metadata and persistence semantics](RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md)
 - [LoggerScreen start coordinator and scheduled split argument trace — 1.72](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md)
 - [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
