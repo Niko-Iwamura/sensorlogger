@@ -12,6 +12,7 @@ on:
       - analysis/trace_recording_unresolved.py
       - analysis/trace_recording_unresolved_1_72.py
       - analysis/trace_export_unresolved.py
+      - analysis/trace_zip_export_unresolved_1_72.py
       - analysis/trace_catalogue_network_unresolved.py
       - .github/workflows/trace-recording-unresolved.yml
 
@@ -34,6 +35,7 @@ jobs:
           python3 analysis/trace_recording_unresolved.py
           python3 analysis/trace_recording_unresolved_1_72.py
           python3 analysis/trace_export_unresolved.py
+          python3 analysis/trace_zip_export_unresolved_1_72.py
           python3 analysis/trace_catalogue_network_unresolved.py
 
       - name: Publish extracted source windows
@@ -41,7 +43,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_RECORDING_TRACE_1.72.md analysis/CONTINUED_EXPORT_TRACE.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt analysis/original-apk-1.71/export-hasm-closure-trace.txt
+          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_RECORDING_TRACE_1.72.md analysis/CONTINUED_EXPORT_TRACE.md analysis/ZIP_EXPORT_PATH_TRACE_1.72.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt analysis/original-apk-1.71/export-hasm-closure-trace.txt
           if ! git diff --cached --quiet; then
             git commit -m "Add continued original recording source traces"
             git fetch origin inspect-original-apks
@@ -57,6 +59,7 @@ jobs:
             analysis/CONTINUED_RECORDING_TRACE.md
             analysis/CONTINUED_RECORDING_TRACE_1.72.md
             analysis/CONTINUED_EXPORT_TRACE.md
+            analysis/ZIP_EXPORT_PATH_TRACE_1.72.md
             analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md
             analysis/original-apk-1.71/export-hasm-probe.txt
             analysis/original-apk-1.71/export-hasm-closure-trace.txt
