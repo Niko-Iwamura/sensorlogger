@@ -89,24 +89,24 @@ The split async wrapper #21616 at 0x006b8d71 uses generator wrapper #30369 at 0x
 
 ### 3.1 Successful branch uses separate helper and recording frames, but one recording object
 
-The successful bookkeeping branch of #35910 begins at relative offset 0x0be. It loads two captured lexical-environment frames: frame **A** (parent slot 5) holds the recording and owner values; frame **B** (parent slot 6) supplies helpers and the catalogue manager. The decisive point is that the success branch repeatedly reloads the same nested **A.slot2** value:
+The successful bookkeeping branch of #35910 begins at relative offset 0x0be. It loads captured frame references from parent slots **5** and **6**, plus the extra-tag set from slot **7**. The success path uses two different nested object references, and the raw HBC must not be collapsed into one presumed recording object:
 
-1. At 0x105–0x10e, it reads `A.slot2.path` and appends that path to the component's slot-139 segment-path list.
-2. At 0x113–0x129, it passes the same `A.slot2` reference to `segmentTitle` and assigns the returned value to that object's `title`.
-3. At 0x12f–0x161, the optional Stream metadata is assigned to the same `A.slot2` object.
-4. At 0x17a–0x191, `Object.assign` uses the same `A.slot2` as its target while merging study metadata.
-5. At 0x19f–0x1f0, the combined tags are assigned to the same `A.slot2.tags` field.
-6. At 0x1f6–0x208, the addRecording method is loaded from frame B, but its owner argument is `A.slot1` and its recording argument is reloaded from **`A.slot2`** at 0x204.
+1. At 0x105–0x10e, it loads **parent slot 6, nested slot 2**, reads that object's `.path`, and appends the value to the component's slot-139 segment-path list.
+2. At 0x113–0x129, it reloads **parent slot 6, nested slot 2**, passes that object to `segmentTitle`, and assigns the returned value to its `.title`.
+3. At 0x12f–0x161, optional Stream metadata is assigned to the same **parent-slot-6 / nested-slot-2** object.
+4. At 0x17a–0x191, `Object.assign` instead loads its target from **parent slot 5, nested slot 2**, then merges study metadata into that object.
+5. At 0x19f–0x1f0, the combined tags are assigned to the **parent-slot-5 / nested-slot-2** object's `.tags` field.
+6. At 0x1f6–0x208, `addRecording` is loaded from parent slot 6, nested slot 38; its owner argument comes from parent slot 5, nested slot 1, and its recording argument comes from **parent slot 5, nested slot 2** (reloaded at 0x204).
 
-Therefore, within one successful #35910 invocation, the object whose path is read and whose title/stream/study metadata/tags are updated is **the exact same object reference passed as the recording argument to `addRecording`**. This follows from the raw HBC reloading the same parent-frame slot, not from decompiler-generated variable names. The successful path still does not read #30369's wrapper argument slots 0/1. The alternate/error path around #35910 0x22b onward reads a different outer environment and must not be projected onto the successful catalogue-write path.
+The raw instructions therefore show two access paths: **slot 6 → nested slot 2** supplies `.path`, `.title` and optional `.stream`; **slot 5 → nested slot 2** supplies the study-metadata/tag mutations and the recording argument passed to `addRecording`. These are distinct captured frame references. The bytecode establishes that each operation reloads its stated frame/slot, but it does not establish whether the two resulting JavaScript object values alias the same object. The successful path also does not read #30369's wrapper argument slots 0/1. The alternate/error path around #35910 0x22b onward reads a different outer environment and must not be projected onto the successful catalogue-write path.
 
-**Boundary:** this resolves aliasing within one split call. It does not establish whether frame A's slot 2, or its `.path` field, is replaced or updated between successive scheduled split callbacks. The timer's two arguments are not the recording/owner values consumed by the successful branch.
+**Boundary:** within-call object identity between the slot-6 path/title/stream object and the slot-5 catalogue object remains unproven. Nor does this trace establish whether either nested object or its `.path` is replaced between scheduled checkpoint callbacks. The timer's two arguments are not the direct values used by the successful branch.
 
 ### 3.2 Conditional path-deduplication risk
 
-The successful branch reads a captured object's existing path and mutates display/catalogue metadata; it contains no assignment of a new value to that path. The catalogue reducer uses strict path equality and returns the original state unchanged when an incoming path already exists. If repeated split calls use the same still-captured path, later addRecording calls will be suppressed rather than merge the changed title/tags/metadata.
+The successful branch reads a path from the slot-6/nested-slot-2 object, but passes the slot-5/nested-slot-2 object to `addRecording`. It does not assign a new `.path` to either object in this branch. The reducer compares `candidate.path` against the incoming slot-5/nested-slot-2 object's path and returns the original state unchanged on a match. Whether that catalogue object's path equals the separately appended slot-6 object's path, and whether later callbacks reuse either value, is not established by this call-site trace.
 
-This remains a conditional static risk, not a demonstrated runtime bug. The within-call alias is now resolved; the remaining uncertainty is whether a later scheduled callback observes a refreshed recording object/path or reuses the already-catalogued path. A multiple-checkpoint fixture is required before claiming that users actually see missing segment rows.
+This remains a conditional static risk, not a demonstrated runtime bug. The within-call frame/object alias is not resolved, and the cross-call lifecycle of both captured values is also unknown. A multiple-checkpoint fixture is required before claiming that users actually see missing segment rows.
 
 The outer toggleRecording caller also needs to be kept distinct from the timer arguments: HBC Function #35906 calls runRecordingStart (#35908) with eleven arguments. The earlier attempt to label the timer arguments as userId and recording was an interpretation of how the split body consumes captured values, not a proven upstream value mapping.
 
@@ -237,8 +237,9 @@ These are rebuild design requirements derived from the reducer contract, not cla
 - [x] Trace the Relative and Time-of-Day callback to #38107: it loads splitRecording from parent slot 152 and passes its captured slots 1/2. Those slots are copied from runRecordingStart arguments a1/a2 by #35908 when constructing the timer closure.
 - [x] Trace the wrapper layer: #21616 invokes generator wrapper #30369, which stores the two supplied values in slots 0/1 before creating #35910.
 - [x] Determine that the successful #35910 catalogue branch does not read those wrapper argument slots 0/1; it uses separate captured lexical environments for the path/title mutation and the final addRecording call.
-- [x] Raw HBC establishes that frame A's slot 2 is the same recording object for `.path`, `segmentTitle`/`.title`, optional Stream metadata, study metadata, tags and the final `addRecording` recording argument (offsets 0x105, 0x113, 0x11f, 0x129, 0x17a, 0x19f, 0x1f0 and 0x204).
-- [ ] Determine whether frame A's slot 2 or its `.path` is refreshed between successive scheduled split callbacks; verify actual catalogue rows with multiple-checkpoint fixtures.
+- [ ] Resolve whether parent slot 6/nested slot 2 (path/title/Stream operations) aliases parent slot 5/nested slot 2 (study metadata/tags/`addRecording` recording argument). Do not infer identity merely because both are named nested slot 2.
+- [ ] Trace how those two captured values are created/updated in the parent component and whether either is refreshed between scheduled checkpoint callbacks.
+- [ ] Verify actual catalogue rows, incoming paths and physical segment directories with multiple-checkpoint fixtures.
 - [ ] Run multiple Relative checkpoints with Microphone enabled and disabled; inspect catalogue count, every recording.path, titles and corresponding physical directories after each split.
 - [ ] Repeat Time-of-Day mode where practical, and include restart/recovery.
 - [x] Verify that the segment-path list's only recovered consumer is the Stream-status callback #38111 / helper #39137; it is not consumed by local CSV/media creation, filesystem recovery or deletion.
@@ -263,4 +264,4 @@ These are rebuild design requirements derived from the reducer contract, not cla
 | Historical segment stream backfill | Function #39137 at 0x0091be94, offsets 0x32–0xe3; getRecording(ownerKey,path), skip existing stream, updateRecording with sessionId and Stream tag |
 | Checkpoint branch effects | [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) |
 
-**Static result:** #38107's arguments are #35908 a1/a2, but the successful #35910 branch does not consume #30369 argument slots 0/1. Raw HBC proves that the same frame-A slot-2 recording object is used for path/title/stream/study metadata/tags and is passed to `addRecording`; the successful branch does not assign a new `.path`. The reducer is strict path-keyed, so a repeated path would suppress the later insertion. **Unresolved:** whether separate checkpoint invocations reuse the same captured object/path or refresh it. The slot-139 list only backfills remote Stream metadata. No runtime catalogue fixture was run.
+**Static result:** #38107's arguments are #35908 a1/a2, but the successful #35910 branch does not consume #30369 argument slots 0/1. Raw HBC reads `.path`/`.title`/optional `.stream` through parent slot 6/nested slot 2, while study metadata/tags and the `addRecording` recording argument come through parent slot 5/nested slot 2. Those references are not proven to alias. The successful branch assigns no new `.path`; the reducer is strict path-keyed, so a repeated incoming catalogue path would suppress insertion. **Unresolved:** the relationship between the two captured objects and their values across successive callbacks. The slot-139 list only backfills remote Stream metadata. No runtime catalogue fixture was run.
