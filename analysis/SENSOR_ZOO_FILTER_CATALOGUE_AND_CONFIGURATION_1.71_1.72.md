@@ -187,11 +187,13 @@ Route validation:
 - unusable coordinates and unreadable/incomplete geometry produce explicit validation errors;
 - the shared Route utility exports `MAX_POINTS = 5000` in both 1.71 and 1.72. Its neighbouring `1_000_000` constant is the polyline coordinate scale, not the route cap. The constant is consumed by GeoJSON parsing and route editing; the behaviours and error paths are described in [ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md](ROUTE_POSITION_FILTER_MAX_POINTS_1.71_1.72.md).
 
-Route editor behaviour:
+Route editor behaviour (the 1.72 screen, importer and sample catalogue are traced in [ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md)):
 - the map editor refuses a new point once the current route has 5,000 points; it opens the “Maximum Points Reached” alert. The shared `setRoutePoints` helper also rejects arrays longer than 5,000.
 - replacing an existing route uses an “Import This Route?” confirmation; new routes offer “Use”, existing routes offer destructive “Replace”;
 - saved route values are encoded into zooLocation.Route only when the category is not in System mode;
-- invalid saved routes produce an editor call-to-action rather than being silently accepted.
+- invalid saved routes produce an editor call-to-action rather than being silently accepted;
+- the Route Editor's point-label text has a separate maximum of 32 JavaScript UTF-16 code units, with additional leading-character/comma/CR/LF validation. This is not a second route point cap;
+- 1.72's GeoJSON importer contains an apparent closure-state defect: it compares positive `asset.size` against the same `useState(null)` slot later used for selected label-point index. Raw HBC predicts the “too large” branch for any positive-size asset; picker metadata and user-visible behavior still need a device fixture.
 
 RoutePositionFilter mechanics (HBC pseudo-source around 669518–669849):
 - precomputes per-segment lengths and cumulative route distance;
