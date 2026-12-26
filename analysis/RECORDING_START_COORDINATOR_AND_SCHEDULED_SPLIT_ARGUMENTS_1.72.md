@@ -204,15 +204,15 @@ else:
     prepend incoming recording
 ~~~
 
-The path appended to slot 139 and the recording.path seen by the reducer are statically tied to the same object within the successful callback. The successful split branch itself does not assign a new path; instead, it uses the object returned by checkpointRecording. On ordinary CSV rotation, getRecordingMeta snapshots the current curFileDir before makeCurFileDir advances it, so subsequent ordinary checkpoints supply distinct paths. The active-audio + enabled-Microphone branch bypasses that snapshot and remains the only split-path catalogue identity fixture.
+The path appended to slot 139 and the recording.path seen by the reducer are statically tied to the same object within the successful callback. The successful split branch itself does not assign a new path; instead, it uses the object returned by checkpointRecording. On ordinary CSV rotation, getRecordingMeta snapshots the current curFileDir before makeCurFileDir advances it. The active-audio + enabled-Microphone route first runs stopAudio and setupAudio, then resumes through that same getRecordingMeta / makeCurFileDir continuation. Both successful paths therefore supply distinct successive segment paths.
 
 ### 4.3A Split first-resume handoff and checkpoint-return identity
 
 The successful #35910 split path does not take its catalogue object from either timer argument. Its first-resume setup (pseudo-source 1444116–1444133) creates the recording-side and supporting frames, initializes nested slot 2 to undefined, calls checkpointRecording({}), and yields. When the Promise resolves, #35910 stores the resolved value into recording-frame nested slot 2 (relative HBC offset 0x022f / pseudo-source around 1444061). The success branch then uses that exact object for path, title, optional stream, study metadata, tags and addRecording.
 
-For ordinary CSV rotation, checkpoint's manager-side no-active-audio/no-Microphone path calls getRecordingMeta (manager closure slot 23) before makeCurFileDir(new Date()) (slot 32). The returned object therefore describes the segment directory that has just finished. makeCurFileDir advances curFileDir before replacement CSV writers are opened. The next ordinary checkpoint snapshots the newly advanced directory. Thus strict addRecording path dedupe does not suppress normal successive CSV segments.
+For ordinary CSV rotation, checkpoint's manager-side no-active-audio/no-Microphone path calls getRecordingMeta (manager closure slot 23) before makeCurFileDir(new Date()) (slot 32). The active-audio + enabled-Microphone path first stops/restarts audio, then rejoins the same getRecordingMeta → makeCurFileDir continuation. In both paths the returned object describes the segment directory that has just finished; makeCurFileDir advances curFileDir before replacement CSV writers are opened. The next successful checkpoint snapshots the newly advanced directory. Thus strict addRecording path dedupe does not suppress normal successive segments, including active Microphone.
 
-The active-audio + enabled-Microphone branch is an exception: it follows the audio stop/reinitialize path and bypasses the fresh metadata snapshot, directory advance and ordinary CSV writer rotation. Its catalogue/media identity remains a distinct runtime-validation item.
+The active-audio + enabled-Microphone branch adds an audio stop/reinitialize stage, then rejoins the fresh metadata snapshot, directory advance and ordinary CSV writer rotation. Its MP4 file output, native move failures and crash windows remain runtime-validation items.
 
 ### 4.4 Raw split-wrapper environment chain and checkpoint control
 
@@ -232,15 +232,15 @@ Checkpoint control differs: wrapper #30368 (0x007eb95c) creates a 7-slot environ
 |---|---|---|
 | Does direct LoggerScreen start call manager #16127 subscribe? | No direct read/call appears in #35908. | Identify any indirect/external caller or establish the actual native acquisition route. |
 | What occurs before internalStartRecording in the direct route? | Stream-provider registration and gotData execute first; method invocation is at #35908 0x17c5. | Runtime event timing and whether acquisition has already begun. |
-| Which object supplies the segment-path string and which is catalogued? | Parent slot 5/nested slot 2 supplies both the path appended to slot 139 and the addRecording recording argument. | Resolved for ordinary CSV rotation: checkpoint returns a fresh snapshot before advancing curFileDir. Active-audio + enabled-Microphone remains a separate runtime branch. |
-| Can repeated ordinary CSV splits be suppressed by the reducer? | No on the statically traced normal path: each checkpoint returns a fresh getRecordingMeta snapshot before curFileDir advances, so successive segment paths differ. | Active-audio + enabled-Microphone bypasses the normal snapshot/rotation and needs its own runtime catalogue/media observation. |
+| Which object supplies the segment-path string and which is catalogued? | Parent slot 5/nested slot 2 supplies both the path appended to slot 139 and the addRecording recording argument. | Resolved for both successful branches: active Microphone rejoins getRecordingMeta and makeCurFileDir after audio reinitialization. Runtime checks remain for media bytes and failures. |
+| Can repeated successful splits be suppressed by the reducer? | No on the statically traced success path, including active Microphone: after optional audio reinitialization, each checkpoint returns a fresh getRecordingMeta snapshot before curFileDir advances. | Runtime-check the distinct segment directories and MP4 content; test failure/reuse paths separately. |
 
 ### Required original-APK fixtures
 
 1. **Start admission:** trace native start request/registration completion, JS data listener, #35908 entry, gotData, #34606 entry, writer installation and first row append. Use a fast (10 ms) source and immediate stop.
 2. **Ordinary Relative splits:** with Microphone disabled, compare the catalogue paths/titles with the physical segment directories and CSV bytes. This validates output; the distinct path progression is already statically established. Separately, with an active Microphone URI, inspect catalogue item count/path and Microphone.mp4 state after two checkpoints.
 3. **Time-of-Day splits:** repeat around a local time boundary where practical; also test a restart/recovery case.
-4. **Media branch:** for active Microphone, inspect the checkpoint-return object, catalogue path changes (if any), and the fixed Microphone.mp4 destination for replacement/continuation.
+4. **Media branch:** for active Microphone, inspect the checkpoint-return snapshot, distinct segment directory for every finalized MP4, file hashes/playability, and native move failure behavior.
 
 No runtime fixture is claimed complete by this report.
 
