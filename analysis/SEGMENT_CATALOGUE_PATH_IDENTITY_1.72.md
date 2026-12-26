@@ -240,12 +240,14 @@ The checkpoint generator has two main branches; see [MICROPHONE_CHECKPOINT_PERSI
 - No active audio URI, or no enabled Microphone after the active-audio stop: makeCurFileDir(new Date()) runs before ordinary CSV writer rotation and changes the recording manager's curFileDir.
 - Active audio URI + enabled Microphone: stopAudio({keepSessionActive:true}) followed by setupAudio(Microphone); this branch does not advance curFileDir and does not rotate ordinary sensor CSV writers.
 
-The splitRecording function's recording object path is not assigned from the updated curFileDir in the inspected function. Therefore two separate concepts must not be conflated:
+The splitRecording function does not mutate recording.path itself. Instead, it obtains the catalogue object from the awaited checkpointRecording result. On the ordinary CSV-rotation branch, checkpointRecording calls getRecordingMeta() before makeCurFileDir(new Date()) advances curFileDir. That snapshot carries the old/current path (the directory just completed); the next checkpoint snapshots the new curFileDir. Thus the catalogue path is refreshed by object creation in checkpointRecording, not by splitRecording assigning the new manager directory.
 
-- recording manager current output directory (curFileDir), which controls where new file writers/media destinations are created;
-- catalogue object identity (recording.path), which addRecording uses to suppress duplicate entries.
+Keep two separate concepts explicit:
 
-A new current file directory does not automatically prove that the recording object passed to addRecording has a new path. Conversely, an unchanged current directory does not by itself prove a reducer collision unless the callback continues passing an already-catalogued path.
+- manager current output directory (curFileDir), which determines where subsequent writers are created;
+- the finalized segment object (recording.path), which identifies the directory that has just been completed and is passed to the path-keyed catalogue reducer.
+
+The active-audio + enabled-Microphone checkpoint branch bypasses getRecordingMeta() and makeCurFileDir(); it is the only branch still requiring a targeted observation of the catalogue/media identity.
 
 
 ## 6. Conditional behavior table
@@ -276,9 +278,9 @@ These are rebuild design requirements derived from the reducer contract, not cla
 - [x] Trace the wrapper layer: #21616 invokes generator wrapper #30369, which stores the two supplied values in slots 0/1 before creating #35910.
 - [x] Determine that the successful #35910 catalogue branch does not read those wrapper argument slots 0/1; it uses separate captured lexical environments for the path/title mutation and the final addRecording call.
 - [x] Resolve within-call alias identity from raw HBC: parent slot 5/nested slot 2 supplies path, title, optional stream, study metadata, tags and the addRecording argument. Parent slot 6 supplies supporting helpers/state.
-- [ ] Trace how the parent-slot-5 recording frame is created/updated and whether its nested slot 2 or path is refreshed between scheduled checkpoint callbacks.
+- [x] Trace the split generator's first-resume frame creation, checkpointRecording await, and storage of the resolved result into nested slot 2.
 - [ ] Verify actual catalogue rows, incoming paths and physical segment directories with multiple-checkpoint fixtures.
-- [ ] Run multiple Relative checkpoints with Microphone enabled and disabled; inspect catalogue count, every recording.path, titles and corresponding physical directories after each split.
+- [ ] Run multiple Relative checkpoints with active Microphone/audio URI; inspect catalogue count, recording.path, titles, physical directories, and Microphone.mp4 replacement. The ordinary CSV path progression is statically resolved; its physical output comparison remains part of RT-02 fixture validation.
 - [ ] Repeat Time-of-Day mode where practical, and include restart/recovery.
 - [x] Verify that the segment-path list's only recovered consumer is the Stream-status callback #38111 / helper #39137; it is not consumed by local CSV/media creation, filesystem recovery or deletion.
 
