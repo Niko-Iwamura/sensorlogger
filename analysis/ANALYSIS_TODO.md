@@ -87,40 +87,32 @@ Known facts:
 
 **Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), and [native acquisition Smali report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
-### ST-02 — Resolve split-recording captured-frame alias and path reuse
+### ST-02 — Resolve split-recording record identity and cross-checkpoint path reuse
 
-**Status: WITHIN-CALL RECORDING IDENTITY RESOLVED / CROSS-CALL PATH REUSE STATIC PARTIAL / RUNTIME OPEN.**
+**Status: NORMAL CSV-ROTATION PATH STATICALLY RESOLVED / ACTIVE-MICROPHONE CATALOGUE PATH STILL A SPECIAL CASE / RUNTIME OPEN.**
 
-The raw HBC success branch of Function #35910 proves that one recording object is used throughout a successful split callback:
-- Parent slot 5 / nested slot 2 supplies path, title via segmentTitle, optional stream, the study-metadata target, tags and the recording argument to addRecording.
-- Parent slot 5 / nested slot 1 supplies the owner key.
-- Parent slot 6 supplies supporting state/helpers (segment counter, segmentTitle, camera recorder, getStudyMeta, extraTags and addRecording).
-- Parent slot 7 is used by the catch/error path.
-- The timer wrapper's arguments are not used as the recording identity in the successful branch.
+The raw HBC and generated 1.72 pseudo-source now establish the complete normal split-record path:
 
-**Resolved:** within-call identity. The object whose path is appended to the slot-139 accumulator is the same object whose title/stream/study metadata/tags are updated and passed to addRecording. The earlier parent-slot-5/slot-6 role interpretation is withdrawn.
+1. On its first resume, splitRecording (#35910) initializes its recording-side/helper frames and calls checkpointRecording({}).
+2. It yields that Promise. On resume, the resolved return value is stored into the recording frame's nested slot 2.
+3. The successful split branch uses that exact object for path, title, optional stream, study metadata, tags, and the addRecording recording argument. This is same-object identity within the callback.
+4. In the ordinary CSV-rotation checkpoint branch, checkpointRecording calls the manager's getRecordingMeta() (slot 23). That creates a fresh {path, title, duration, date} snapshot, with path copied from the current curFileDir.
+5. It then calls makeCurFileDir(new Date()) (slot 32), which advances the manager's curFileDir before the replacement per-source CSV writers are opened.
+6. Therefore the record returned for a normal split identifies the just-finished directory; the next ordinary checkpoint snapshots the newly advanced directory. Strict addRecording path deduplication does not suppress normal successive CSV segments on this route.
 
-**Wrapper and generator environment evidence (raw HBC now recovered):**
+**Resolved:** within-call object identity and cross-checkpoint path progression for the ordinary CSV-rotation branch. The previous theory that repeated checkpoints might reuse the same recording path on the normal route is withdrawn.
 
-- Async wrapper #21616 (0x006b8d71) obtains its parent environment at depth 0 and creates closure #30369 from that environment.
-- Split wrapper #30369 (0x007eb982) creates an 11-slot function environment. It stores its two parameters in slots 0/1 and generator bookkeeping values in slots 8/9/10, then creates inner generator #35910. Its 38-byte body contains **no explicit stores to slots 5/6/7**.
-- Inner generator #35910 obtains its depth-0 environment and reads slots 5/6/7 at 0x00be–0x00c6. On the successful path, it reloads slots 5/6 at 0x00e8/0x00ec; slot 5 supplies the recording-side frame, while slot 6 supplies supporting state/helpers. It obtains the depth-1 parent separately at 0x22.
-- Control: checkpoint wrapper #30368 (0x007eb95c) creates a 7-slot environment, stores args0/1 and bookkeeping slots3/6/5, then creates #35909. The checkpoint inner generator explicitly stores its depth-1 parent into its own slot2 at 0x00ae. This is a different generated layout and does not, by itself, explain split slots5/6/7.
+**Special branch — active audio + enabled Microphone:** the helper checks the current Audio.Recording URI and the enabled Microphone descriptor. When an active URI and Microphone are both present, it follows the separate audio stop/reinitialize route (stopAudio({keepSessionActive:true}) / microphone setup) and bypasses the ordinary getRecordingMeta() + makeCurFileDir() + CSV Promise.all branch. Do not apply the normal CSV path-progression conclusion to this audio-specific branch. Its catalogue-record identity and fixed Microphone.mp4 lifecycle remain a focused runtime-validation item.
 
-**Interpretation limit:** absence of explicit stores to split wrapper slots5/6/7 is an observed bytecode fact. It does **not** prove those runtime values are undefined or that the split path fails. The exact producer/capture binding remains unresolved until the relevant Hermes scope/environment metadata is mapped or runtime values are observed. Do not equate Function #3020's own module-import slots5/6/7 with #30369's generator-environment slots of the same indices.
+**Wrapper/generator environment notes:** async wrapper #21616 creates #30369; #30369 stores its arguments and generator bookkeeping before creating #35910. The missing wrapper-local slot stores were initially mistaken for an unexplained capture gap. The inner split generator's first-resume branch initializes its own recording/helper frames (source window 1444116 onward), then awaits checkpointRecording; the resolved object is what populates nested slot 2. There is no need to infer those values from similarly numbered slots in Function #3020's separate module environment.
 
-**Still open:** whether the parent-slot-5 recording frame's nested slot2, or its path, is refreshed/mutated between scheduled checkpoint callbacks. The split-success branch does not assign a new path; the catalogue reducer uses strict path equality and does not merge a duplicate. The single-callback object identity is resolved, but it does not establish cross-callback object reuse.
+**Runtime fixture still required — active microphone only**
+1. Start a recording with Microphone enabled and an active audio URI.
+2. Trigger two checkpoints and snapshot catalogue entries, recording.path, segment directories, and Microphone.mp4 hashes/duration after each.
+3. Confirm whether audio checkpointing creates a distinct catalogue object/path or intentionally keeps one audio session identity while replacing/continuing the fixed media destination.
+4. Repeat with Microphone disabled as a control; ordinary CSV path progression is already established statically.
 
-**Next static target:** map the lexical binding/scope metadata that supplies #35910's depth-0 slots5/6/7 through #21616 → #30369 → #35910. The raw wrapper bodies are now available; do not repeat broad name searches or try to regenerate the same disassembly. If the HBC metadata does not encode this binding clearly, keep it as a narrowly scoped runtime observation.
-
-**Runtime fixture**
-1. Start one recording with a short Relative checkpoint interval.
-2. Snapshot the catalogue and recording directory before checkpoint 1, after checkpoint 1 and after checkpoint 2.
-3. Record each callback's recording.path, segment title, tags, catalogue row count, directory names and CSV/Metadata.csv hashes.
-4. Repeat with Time-of-Day mode and, separately, active microphone enabled.
-5. Establish whether the second callback presents a refreshed path/object and whether addRecording inserts a new item or returns the unchanged state.
-
-**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), and parser/disassembly comparison in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
+**Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [checkpoint/segment rotation deep dive](CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), and raw HBC/pseudo-source in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
 
 ### ST-03 — Recover the clean-install Location state
 
