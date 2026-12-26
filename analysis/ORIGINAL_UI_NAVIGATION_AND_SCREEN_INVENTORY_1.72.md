@@ -140,6 +140,19 @@ The selected-row toolbar exposes:
 
 The local deletion, recursive media cleanup and error semantics are separately documented in [RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md). This report records the screen interaction contract, not a claim that deletion is atomic.
 
+### Tags route — single and bulk editing
+
+**Component:** `TagsScreen`, HBC **1160720–1161446**. Recordings opens this route with `path` for one item or `paths` for a selected set.
+
+- Bulk mode is enabled only when the supplied `paths` array contains more than one path. A missing `paths` value is normalized to a one-item array containing `path`; a one-item array still uses single-recording mode.
+- The vocabulary is collected from every recording in the catalogue, then sorted. In bulk mode each tag is marked **none**, **partial** or **full** depending on how many selected recordings contain it.
+- Adding a tag trims the text, rejects empty values, checks the shared `MAX_TAG_LENGTH` and reserved-tag predicate, then adds it to every selected recording that lacks it through `updateRecording`. The add path suppresses duplicates.
+- Tapping a bulk tag normalizes the entire selection: none/partial becomes full; full becomes none. It does not merely invert each record separately.
+- In single-recording mode, toggling a tag adds/removes it from that recording. Removing the final occurrence of a tag in the entire catalogue raises a confirmation; removing a tag that remains on another recording does not require that last-occurrence confirmation.
+- Reserved names (including the `studyName:` prefix) are filtered from the ordinary visible tag list and rejected by the add flow. The precise length limit is imported from a shared utility; the localized copy says “less than 20 characters”, while the component compares against the imported constant.
+
+**Evidence:** [Tags screen and recording tag semantics](TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md).
+
 ## 4. Details route — one recording directory
 
 **Component:** `DetailsScreen`, HBC line **1065043**.
@@ -256,7 +269,7 @@ Control behavior:
 | Recording Workflow | Classic or Integrated; Cache Names toggle. | Workflow changes are blocked while in a study. Cache Names is independently persisted; it is not the Smart Name toggle itself. |
 | Checkpoint | Enable checkpoint; interval in hours; mode Relative or Time of Day. | Interval/mode controls are marked Pro in the row props. The UI also renders a cloud-backup callout, but that is not part of local recording parity. |
 | Audio Indicator | Start/Stop Tone toggle; Interval Tone toggle; interval selection in minutes/seconds/custom; numeric interval prompt; preview-start, preview-stop and preview buttons. | Custom interval validation shows an error rather than accepting invalid values. These are audible cues, not Microphone sensor data or MediaRecorder capture. |
-| Timestamps | Human-readable timestamp option and UTC/Local timestamp-format selector. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. |
+| Timestamps | Human-readable timestamp option, UTC/Local timestamp-format selector, and NTP subsection. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. NTP's disabled/default-server getter, Device Clock/NTP toggle, server editor, Fetch NTP test and subscription/study gates are traced in [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). |
 | Sampling Reference | Contribute Anonymously toggle and View Sampling Reference link. | Contribution preference is stored locally; the reference action is informational. |
 | Standardisation | Standardisation title/subtitle control. | The toggle is tied to the persisted standardisation state and influences source processing; event transformation details are separately documented. |
 
