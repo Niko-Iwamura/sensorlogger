@@ -100,16 +100,18 @@ The raw HBC success branch of Function #35910 proves that one recording object i
 
 **Resolved:** within-call identity. The object whose path is appended to the slot-139 accumulator is the same object whose title/stream/study metadata/tags are updated and passed to addRecording. The earlier parent-slot-5/slot-6 role interpretation is withdrawn.
 
-**New wrapper evidence:** HBC parser output indexes:
-- Function #30368, checkpoint wrapper, 38 bytes at 0x007eb95c.
-- Function #30369, split wrapper, 38 bytes at 0x007eb982.
-- Function #30370, ordinary onPress, 53 bytes at 0x007eb9a8.
+**Wrapper and generator environment evidence (raw HBC now recovered):**
 
-The saved 1.72 .hasm artifact contains CreateClosure references to #30368/#30369 but no disassembled function-body headers for either wrapper. It does contain the adjacent #30370 body. The pseudo-source shows the split wrapper generator initializes argument slots 0/1 and generator bookkeeping slots 8/9/10, then creates the inner #35910 generator; it does not explicitly initialize slots 5/6/7 in that wrapper body. Do not equate Function #3020's own imported-dependency slots 5/6/7 with the generator's closure slots. The parser confirms the wrapper functions exist; the saved raw instruction artifact is incomplete for these two functions. See the adjacent-wrapper comparison and parser index in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md).
+- Async wrapper #21616 (0x006b8d71) obtains its parent environment at depth 0 and creates closure #30369 from that environment.
+- Split wrapper #30369 (0x007eb982) creates an 11-slot function environment. It stores its two parameters in slots 0/1 and generator bookkeeping values in slots 8/9/10, then creates inner generator #35910. Its 38-byte body contains **no explicit stores to slots 5/6/7**.
+- Inner generator #35910 obtains its depth-0 environment and reads slots 5/6/7 at 0x00be–0x00c6. On the successful path, it reloads slots 5/6 at 0x00e8/0x00ec; slot 5 supplies the recording-side frame, while slot 6 supplies supporting state/helpers. It obtains the depth-1 parent separately at 0x22.
+- Control: checkpoint wrapper #30368 (0x007eb95c) creates a 7-slot environment, stores args0/1 and bookkeeping slots3/6/5, then creates #35909. The checkpoint inner generator explicitly stores its depth-1 parent into its own slot2 at 0x00ae. This is a different generated layout and does not, by itself, explain split slots5/6/7.
 
-**Still open:** whether the parent-slot-5 recording frame's nested slot 2 or its path is refreshed/mutated between scheduled checkpoint callbacks. The split-success branch does not assign a new path; the catalogue reducer uses strict path equality and does not merge a duplicate. The current artifact cannot map the wrapper's omitted raw body to a definitive cross-callback object lifecycle.
+**Interpretation limit:** absence of explicit stores to split wrapper slots5/6/7 is an observed bytecode fact. It does **not** prove those runtime values are undefined or that the split path fails. The exact producer/capture binding remains unresolved until the relevant Hermes scope/environment metadata is mapped or runtime values are observed. Do not equate Function #3020's own module-import slots5/6/7 with #30369's generator-environment slots of the same indices.
 
-**Next static option:** regenerate the 1.72 raw HBC disassembly with a Hermes-v99-capable extraction path that emits the #30368/#30369 function bodies. Do not repeat generic source-name searches. If the code body remains unavailable, keep this a narrowly scoped runtime observation.
+**Still open:** whether the parent-slot-5 recording frame's nested slot2, or its path, is refreshed/mutated between scheduled checkpoint callbacks. The split-success branch does not assign a new path; the catalogue reducer uses strict path equality and does not merge a duplicate. The single-callback object identity is resolved, but it does not establish cross-callback object reuse.
+
+**Next static target:** map the lexical binding/scope metadata that supplies #35910's depth-0 slots5/6/7 through #21616 → #30369 → #35910. The raw wrapper bodies are now available; do not repeat broad name searches or try to regenerate the same disassembly. If the HBC metadata does not encode this binding clearly, keep it as a narrowly scoped runtime observation.
 
 **Runtime fixture**
 1. Start one recording with a short Relative checkpoint interval.
