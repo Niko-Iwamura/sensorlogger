@@ -39,6 +39,7 @@ def extract_function_graph():
     refs_by_parent = {}
     headers = {}
     creator_census = {fid: [] for fid in SEED_IDS}
+    prepare_export_string_refs = []
     current_id = None
     current_header = "(no function header)"
     ring = []
@@ -51,6 +52,13 @@ def extract_function_graph():
             if hm:
                 current_id = int(hm.group(1))
                 current_header = line.rstrip("\\n")
+            if re.search(r"# String: 'prepareExport'\\b", line):
+                prepare_export_string_refs.append({
+                    "parent_id": current_id,
+                    "parent_header": current_header,
+                    "line_no": lineno,
+                    "context": list(ring),
+                })
             cm = re.search(r"function_id: (\d+)\b", line)
             if cm and int(cm.group(1)) in creator_census:
                 creator_census[int(cm.group(1))].append({
@@ -92,7 +100,7 @@ def extract_function_graph():
         if room <= 0:
             break
         wanted.update(sorted(discovered)[:room])
-    return bodies, refs_by_parent, headers, wanted, creator_census
+    return bodies, refs_by_parent, headers, wanted, creator_census, prepare_export_string_refs
 
 def source_windows(lines, patterns, before=12, after=95, max_per=10):
     out = {}
@@ -113,7 +121,7 @@ def main():
         if not path.is_file():
             raise SystemExit(f"missing input: {path}")
     pseudo = read_pseudo()
-    bodies, refs_by_parent, headers, wanted, creator_census = extract_function_graph()
+    bodies, refs_by_parent, headers, wanted, creator_census, prepare_export_string_refs = extract_function_graph()
     parser = parser_function_records(wanted)
 
     patterns = {
@@ -167,6 +175,26 @@ def main():
                 "~~~",
                 "",
             ])
+
+    out.extend([
+        "",
+        "## Global HBC prepareExport property-reference census",
+        "",
+        f"Found {len(prepare_export_string_refs)} raw string-identifier references to 'prepareExport' across the full disassembly.",
+        "The factory's property export and any dynamic caller access are shown with the enclosing function identity.",
+        "",
+    ])
+    for ref in prepare_export_string_refs[:100]:
+        out.extend([
+            f"### Raw line {ref['line_no']} — parent #{ref['parent_id']}",
+            "",
+            f"Parent header: {ref['parent_header']}",
+            "",
+            "~~~text",
+            *ref["context"],
+            "~~~",
+            "",
+        ])
 
     out.extend([
         "",
@@ -233,6 +261,7 @@ def main():
     print("CreateClosure/CreateGenerator references:",
           sum(len(v) for v in refs_by_parent.values()))
     print("Seed creators:", {fid: len(refs) for fid, refs in creator_census.items()})
+    print("prepareExport string refs:", len(prepare_export_string_refs))
 
 if __name__ == "__main__":
     main()
