@@ -6,6 +6,7 @@ from pathlib import Path
 
 PSEUDO = Path("analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz")
 HASM = Path("analysis/original-apk-1.72/original-app-1.72.hasm.gz")
+PARSER = Path("analysis/original-apk-1.72/hbc-file-parser-1.72.txt")
 OUT = Path("analysis/CONTINUED_RECORDING_TRACE_1.72.md")
 
 def find_hits(lines, needle):
@@ -57,8 +58,8 @@ def extract_hasm(function_ids, target_offsets):
     return found, offsets, sorted(headers_near, key=lambda x: abs(x[0] - int("0x007eb982", 16)))[:20]
 
 def main():
-    if not PSEUDO.is_file() or not HASM.is_file():
-        raise SystemExit("missing 1.72 Hermes pseudo-source or raw HBC disassembly archive")
+    if not PSEUDO.is_file() or not HASM.is_file() or not PARSER.is_file():
+        raise SystemExit("missing 1.72 Hermes pseudo-source, raw HBC disassembly, or HBC parser output")
 
     with gzip.open(PSEUDO, "rt", encoding="utf-8", errors="replace") as stream:
         lines = stream.read().splitlines()
@@ -154,10 +155,47 @@ def main():
     out.extend(f"offset=0x{off:08x} function_id=#{fid}: {header}" for off, fid, header in nearby_headers)
     out.extend(["~~~", ""])
 
+    # The disassembler omitted a body for the async wrapper referenced at 0x007eb982.
+    # Search parser output for its ID/offset and report only bounded context.
+    parser_hits = []
+    parser_terms = re.compile(r"30369|007eb982|7eb982", re.I)
+    with PARSER.open("r", encoding="utf-8", errors="replace") as stream:
+        parser_lines = stream.readlines()
+    for i, line in enumerate(parser_lines):
+        if parser_terms.search(line):
+            lo, hi = max(0, i - 2), min(len(parser_lines), i + 3)
+            parser_hits.append((i + 1, "".join(parser_lines[lo:hi]).rstrip()))
+            if len(parser_hits) >= 80:
+                break
+
+    out.extend([
+        "## HBC parser references to wrapper #30369 / offset 0x007eb982",
+        "",
+        f"Scanned {len(parser_lines)} parser-output lines; recorded {len(parser_hits)} bounded matches (maximum 80).",
+        "This section is an index only; it does not substitute for the raw instruction body.",
+        "",
+    ])
+    if parser_hits:
+        for line_no, context in parser_hits:
+            out.extend([f"### Parser output around line {line_no}", "", "~~~text", context, "~~~", ""])
+    else:
+        out.extend(["No matching function-ID or offset strings were present in the parser output.", ""])
+
+    # Search for the wrapper's pseudo-source signature as an independent identity
+    # check, retaining its exact source window and the immediately enclosing code.
+    wrapper_marker = find_hits(lines, "Original name: ?anon_0_splitRecording")
+    out.extend(["## Pseudo-source wrapper/generator declarations", ""])
+    if wrapper_marker:
+        for n, index in enumerate(wrapper_marker[:4], 1):
+            add_window(out, lines, f"splitRecording nested generator declaration {n}", index, 10, 70)
+    else:
+        out.append("No nested splitRecording marker found.")
+        out.append("")
+
     out.extend([
         "## Interpretation boundary",
         "",
-        "- Function #3020 is shown in full so component-scope assignments to slots 5/6/7 can be compared directly with the split generator's depth-0 loads.",
+        "- Function #3020 is the enclosing component/module factory. Its own environment slots 5/6/7 are imported dependency wrappers and must not be equated automatically with the depth-0 slots read by #35910 through the async-wrapper/generator environment chain.",
         "- Function #35910's successful branch reloads parent slot 5 for path/title/stream/study metadata/tags and the addRecording recording argument. This establishes same-object use within one successful split call.",
         "- The remaining question is whether parent-slot-5 nested slot 2 is mutated or replaced between separate scheduled callbacks; do not infer runtime catalogue outcomes without that producer/callback lifecycle mapping or a multi-checkpoint fixture.",
         "- The wrapper is searched both by function ID and its recorded bytecode offset, because the current disassembly extraction did not return a block labelled #30369.",
