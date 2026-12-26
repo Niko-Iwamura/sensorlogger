@@ -34,7 +34,7 @@ This file is the current work board, not a chronological research log. It separa
 | Android sensor acquisition | **STATIC CLOSED** | Device/rate/timestamp/lifecycle fixtures. |
 | Recording start and writer admission | **STATIC PARTIAL / RUNTIME OPEN** | HBC importer/call-site census and native bridge lifecycle are checked; normal LoggerScreen's initial sensor-start handoff is not found in the recovered JS route. Runtime call tracing is required; event-admission and stop/failure fixtures remain. |
 | CSV writer, flush and close | **STATIC CLOSED** | Runtime disk/write/close failure and concurrency fixtures. |
-| Checkpoint and segment rotation | **STATIC CLOSED / RUNTIME OPEN** | Same recording-object identity within each successful split is proven from raw HBC; whether a later checkpoint callback reuses or refreshes the object/path remains runtime-open, alongside ordinary vs active-microphone, failure and crash fixtures. |
+| Checkpoint and segment rotation | **STATIC PARTIAL / RUNTIME OPEN** | Successful split reads path/title/Stream through parent slot 6/nested slot 2 but updates study metadata/tags and calls addRecording with parent slot 5/nested slot 2; alias and cross-checkpoint reuse remain unresolved. Ordinary vs active-microphone, failure and crash fixtures also remain. |
 | Interrupted recovery and Metadata.csv | **STATIC CLOSED** | Runtime orphan-directory, metadata-byte and write-failure fixtures. |
 | Location/GPS | **STATIC CLOSED / RUNTIME OPEN** | Clean-install base object is `{sensorState: {}, recordings: []}`; persisted JSON overlays it, detected hardware inventory is a separate `sensors` field, and no physical `Location.speed` is initialized. Missing/invalid speed reaches getter fallback `0` ms. Manual interval and provider re-registration/cadence fixtures remain. |
 | NTP timestamp correction | **STATIC CLOSED / RUNTIME OPEN** | NTP preference/default/UI gates, UDP4 NTP exchange, 8-attempt success-only median, offset/delay formula, three-hour refresh, session-state retention, non-system event timestamp correction and Camera timestamp fallback are documented in [the NTP report](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). Network accuracy, failure timing and clock-change fixtures remain. |
@@ -87,28 +87,30 @@ Known facts:
 
 **Evidence:** [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md), [start admission and initial writer setup](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md), [start/stop admission](RECORDING_START_STOP_ADMISSION_1.72.md), [native acquisition bridge](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), and [native acquisition Smali report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
 
-### ST-02 — Resolve split-recording path reuse across checkpoints
+### ST-02 — Resolve split-recording captured-frame alias and path reuse
 
-**Status: STATIC IDENTITY CLOSED / RUNTIME PATH-REUSE OPEN.** The within-call recording-object alias is now proven from raw HBC. The only remaining question is whether successive scheduled checkpoint callbacks reuse the same recording object/path or observe a refreshed object/path.
+**Status: STATIC PARTIAL / RUNTIME OPEN.** A closer raw-HBC pass corrected the previous within-call alias claim: the successful split branch reads path/title/optional Stream through parent slot 6/nested slot 2, but applies study metadata/tags and passes a different parent slot 5/nested slot 2 object to `addRecording`. Their object identity is not proven.
 
 Known facts:
-- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; these are stored by wrapper #30369 in slots 0/1. The successful #35910 branch does not read those wrapper argument slots.
-- In successful #35910, frame A is loaded from the parent environment's slot 5 and frame B from slot 6. Frame A holds the owner and recording object; frame B supplies the helper/manager references.
-- The same nested **A.slot2** reference is loaded for every recording-object operation in the successful branch: `.path` read and segment-path append (0x105–0x10e), argument to `segmentTitle` and `.title` assignment (0x113–0x129), optional `.stream` assignment (0x12f–0x161), `Object.assign` target for study metadata (0x17a–0x191), `.tags` assignment (0x19f–0x1f0), and final `addRecording` recording argument (0x204). The final owner argument is A.slot1 at 0x200.
-- Therefore, the path/title/metadata/tag object is the **same JavaScript object reference** passed to `addRecording` during that split invocation. This is directly evidenced by repeated loads from the same captured frame slot, not inferred from decompiler variable names.
-- The successful branch does not assign a new value to A.slot2's `.path`.
-- The reducer uses strict `candidate.path === incoming.path` identity. If the next call supplies a path already in the catalogue, it returns the original state unchanged and does not merge changed title/tags/study metadata.
+- Scheduled callback #38107 passes two captured `runRecordingStart` arguments to `splitRecording`; wrapper #30369 stores them in slots 0/1. Successful #35910 does not read those wrapper arguments.
+- In #35910 (base `0x008ac462`), the successful branch loads parent-frame references from slots 5, 6 and 7 at relative offsets `0x00be–0x00c2`.
+- Parent slot 6/nested slot 2 supplies `.path` (0x105–0x10e), `.title` via `segmentTitle` (0x113–0x129), and optional `.stream` (0x12f–0x161). The path from this object is appended to the component's slot-139 list.
+- Parent slot 5/nested slot 2 is the `Object.assign` target for study metadata (0x17a–0x191), receives the combined `.tags` value (0x19f–0x1f0), and is passed as the recording argument to `addRecording` at 0x204. The owner argument is parent slot 5/nested slot 1 at 0x200.
+- The success branch assigns no new `.path` to either nested object. The catalogue reducer uses strict `candidate.path === incoming.path` and returns unchanged state on a match.
+- The successful branch does not consume #30369 wrapper slots 0/1. The alternate/error branch around #35910 offset `0x22b` reads a different environment and must not be conflated with the success branch.
 
-**What cannot be concluded statically:** the within-call alias is no longer uncertain. The remaining gap is cross-call state: the static trace does not establish whether A.slot2 or its `.path` field is refreshed/replaced between successive #38107 callbacks, or whether the same already-catalogued path is supplied again. Thus repeated-path suppression is a conditional risk, not a proven missing-row defect.
+**What cannot be concluded statically yet:** parent slot 5/nested slot 2 and parent slot 6/nested slot 2 are different captured access paths. They may refer to the same JS object or related objects, but the current raw-HBC trace does not prove it. The slot-139 path string therefore cannot be assumed to be the incoming `addRecording` object's path. The between-checkpoint lifecycle of both references is also unresolved.
 
-**Remaining runtime fixture**
+**Remaining static work:** inspect the creation and assignment sites for the parent slot-5 and slot-6 environment references, including whether the recording manager/state object is replaced or mutated after each successful checkpoint. If the HBC only exposes distinct opaque captures without an identity-producing assignment, mark the alias boundary as unresolved and stop repeating generic name searches.
+
+**Runtime fixture if static binding remains opaque**
 1. Start one recording with a short Relative checkpoint interval.
 2. Capture the catalogue and filesystem immediately before and after checkpoint 1 and checkpoint 2.
 3. Record each segment directory/path, title, tags, catalogue row count and whether an existing row is updated or left unchanged.
 4. Repeat in Time-of-Day mode and, separately, with active microphone enabled.
-5. Correlate each callback's recording-object/path value with the reducer result.
+5. Correlate each callback's slot-6 `.path` with the slot-5 object passed to `addRecording` and the reducer result.
 
-**Done when:** a runtime trace confirms whether successive scheduled callbacks reuse or refresh the recording object/path and establishes the actual catalogue-row behavior. Until then retain path reuse as a conditional risk, not a confirmed bug.
+**Done when:** raw HBC proves whether the two nested references alias and how their path fields change across callbacks, or a runtime trace documents the remaining boundary and actual catalogue-row behavior.
 
 **Evidence:** [segment catalogue path identity](SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md), [LoggerScreen start coordinator and scheduled split trace](RECORDING_START_COORDINATOR_AND_SCHEDULED_SPLIT_ARGUMENTS_1.72.md).
 
