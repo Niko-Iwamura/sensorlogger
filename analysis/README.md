@@ -58,6 +58,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md` | Local custom BLE decoder source lifecycle: persisted entry metadata and local JavaScript file copies, startup offline load, add/refresh/delete, source parser and validator, restricted-code regex gate, dynamic registry, bundled decoder precedence, and recording/preview integration. Includes explicit security limitations and runtime fixture plan. |
 | `RULE_ENGINE_RUNTIME_AND_UI_1.72.md` | Local 1.72 Rule Engine settings/defaults, Rules Editor/Gallery/Help/Advanced/Trigger/Notification Editor route family, seven condition and eight action families, 18 source namespaces and measurement catalogue, rule ordering/AND/OR semantics, 60-second scheduler, 30-second source cache, On Change/Every Time behavior, rate limits, actions and rules.csv/Console logging; includes runtime validation matrix and excludes MQTT remote triggers. |
 | `SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md` | 1.72 clean-install state shape and effective getter fallbacks for local recording, camera, Bluetooth, checkpoint, tones, exports, Rule Engine, timestamps and Sensor Zoo settings; distinguishes sparse persisted state, captured-constant defaults and selectors with no fallback. |
+| `LANGUAGE_SELECTION_AND_DEVICE_LOCALE_FALLBACK_1.72.md` | 1.72 supported-language catalogue, Expo device-locale initialization, Chinese TW/HK/MO normalization, English translation fallback, saved-language override, Settings selection and Restore Settings reset; static audit finds no caller of the exported OS-locale-change listener hook. |
 | `LANGUAGE_SELECTION_AND_DEVICE_LOCALE_FALLBACK_1.72.md` | 1.72 supported-language catalogue, Expo device-locale initialization, Chinese TW/HK/MO normalization, English translation fallback, saved-language override, Settings selection and Restore Settings reset. |
 | `NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md` | 1.72 NTP settings/UI gate, UDP4 NTP request packet and offset/delay formula, eight-attempt successful-sample median, three-hour offset refresh, session-state retention, and timestamp correction for sensor events and Camera media paths. |
 
@@ -106,6 +107,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Custom Bluetooth decoder loading and execution — 1.72](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md)
 - [Local Rule Engine runtime and UI contract — 1.72](RULE_ENGINE_RUNTIME_AND_UI_1.72.md)
 - [Settings getter defaults and clean-install state — 1.72](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md)
+- [Language selection and device-locale fallback — 1.72](LANGUAGE_SELECTION_AND_DEVICE_LOCALE_FALLBACK_1.72.md)
 - [Language selection and device-locale fallback — 1.72](LANGUAGE_SELECTION_AND_DEVICE_LOCALE_FALLBACK_1.72.md)
 - [NTP synchronization and timestamp correction — 1.72](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md)
 - [Tags screen and recording tag semantics — 1.72](TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md)
