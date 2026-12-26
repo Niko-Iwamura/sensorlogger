@@ -111,17 +111,15 @@ The successful path does not consume #30369's wrapper argument slots 0/1. The al
 
 ### 3.2 Provenance of the recording and helper frames
 
-The inner generator #35910 begins by loading three captured frame references from its closure environment:
+The first-resume branch of split generator #35910 initializes the recording/helper frames before calling the checkpoint helper. The relevant pseudo-source window is analysis/CONTINUED_RECORDING_TRACE_1.72.md, lines 1444116–1444133:
 
-- Parent slot 5 is the recording-side lexical frame; nested slot 2 is the recording object, and nested slot 1 is the owner key.
-- Parent slot 6 is the supporting component/helper frame; this supplies segment counter slot 138, segmentTitle slot 151, camera recorder slot 134, getStudyMeta slot 51, extraTags slot 59, and the catalogue manager/action surface at slot 38.
-- Parent slot 7 is used in the catch/error path.
+- It creates the recording-side frame and supporting helper frame.
+- It initializes the nested recording value as undefined.
+- It calls the manager's checkpointRecording({}) and yields the returned Promise.
+- On the next resume, it stores the resolved value into recording-frame nested slot 2 (relative offset 0x022f / pseudo-source around 1444061).
+- The successful branch then reads that object's path/title/stream/study metadata/tags and passes the same object to addRecording.
 
-The raw HBC extraction in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md), Function #35910 at offset 0x008ac462, records the exact instructions. The relevant reload sequence is 0x00e8–0x00ec; the recording-object reloads then occur at 0x0105, 0x0113/0x011f, 0x0137/0x013f, 0x0167/0x017a, 0x0197–0x01a3, and 0x0200–0x0204.
-
-The async wrapper #21616 at 0x006b8d71 creates wrapper closure #30369 from its parent environment. The scheduled callback's two arguments are stored by the wrapper in its argument slots 0/1, but the successful #35910 bookkeeping path does not use those values to supply the recording object. The object is obtained through the captured parent-slot-5 frame.
-
-**Still open:** the exact producer/reassignment lifecycle for the captured parent-slot-5 frame's nested slot 2 between separate scheduled checkpoint callbacks. This matters because the addRecording reducer deduplicates on strict path equality and splitRecording does not assign a new path in the successful branch. The current raw trace proves same-object identity within one callback, but does not yet prove whether a later callback receives a refreshed recording object/path or reuses the same one.
+Thus the recording object used by splitRecording is the checkpoint helper's result, not a timer argument or a stale preconstructed wrapper object.
 
 ### 3.2A Wrapper and generator environment chain
 
@@ -135,20 +133,20 @@ The raw wrapper bodies are now available in [CONTINUED_RECORDING_TRACE_1.72.md](
 
 **Interpretation limit:** absence of explicit stores in #30369 is an observed instruction fact. It does not prove that the values later read by #35910 are undefined, inherited in a particular way, or erroneous. The exact lexical-scope binding/provenance of #35910's depth-0 slots5/6/7 remains open pending scope metadata mapping or runtime observation. Do not equate these environment slots with slots5/6/7 in Function #3020's separate module-import environment.
 
-### 3.3 Conditional path-deduplication risk across callbacks
+### 3.3 Cross-checkpoint path progression — ordinary CSV branch resolved
 
-The within-call identity is now resolved: the path appended to slot 139 and the recording.path evaluated by addRecording come from the same parent-slot-5 / nested-slot-2 object. The catalogue reducer therefore compares the path of that same object; there is no longer an unresolved slot-5-versus-slot-6 object-alias question.
+The checkpoint manager's no-active-audio / no-Microphone fallback calls its captured getRecordingMeta function (manager closure slot 23). That helper constructs a fresh object with:
 
-The remaining risk is **cross-callback state reuse**:
+- path = curFileDir
+- title = undefined
+- duration = start - Date.now()
+- date = start.toISOString()
 
-- splitRecording does not assign a new path to the captured recording object in its successful bookkeeping branch.
-- The ordinary checkpoint path can advance the recording manager's curFileDir, but that does not itself mutate the captured object's path.
-- addRecording prepends the object only when no existing catalogue entry has the exact same path. On a match, it returns the original state unchanged and does not merge the new title/tags/study metadata.
-- Whether the next scheduled callback sees a newly populated recording object with a new path, a mutated object, or the same object/path is not yet established.
+The helper then calls makeCurFileDir(new Date()) (manager closure slot 32). makeCurFileDir creates the next UTC-named directory and updates the manager's curFileDir before the per-source replacement CSV paths are opened.
 
-Therefore, the catalogue-deduplication risk remains conditional on the path value supplied by later callbacks. A multi-checkpoint original-APK fixture is still required before claiming that segment rows are actually omitted in runtime behavior.
+splitRecording awaits the checkpoint result and uses that fresh metadata object. The first normal split therefore catalogues the directory that has just been written; the following checkpoint sees the already-advanced curFileDir, creates a new metadata object with that next path, and catalogs the next segment. Strict path-based deduplication does not suppress successive ordinary CSV segments on this branch.
 
-The outer toggleRecording caller must also remain distinct from the timer arguments: HBC Function #35906 calls runRecordingStart (#35908) with eleven arguments. The timer callback copies runRecordingStart arguments a1/a2 into its own slots 1/2, but the successful #35910 catalogue branch does not consume wrapper slots 0/1 as its recording identity source.
+**Active-audio + enabled-Microphone exception:** when the Audio.Recording URI is active and a Microphone descriptor is enabled, checkpoint follows the audio-specific stop/reinitialize branch and bypasses getRecordingMeta, makeCurFileDir, and ordinary CSV writer rotation. Do not project the ordinary path progression onto this branch. Its catalogue identity and media replacement behavior remain subject to a targeted active-Microphone fixture.
 
 ## 4. The segment-path array's consumer is a Stream metadata callback
 
