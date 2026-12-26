@@ -32,6 +32,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md` | Writer checkpoint/reopen behaviour, segment rotation, stop/finalization ordering, concurrency caveats and durability questions. |
 | `EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md` | Ordered event transformation pipeline, compass conversion, location cloaking, Sensor Zoo processor output mapping and decoded Bluetooth expansion. |
 | `SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md` | Four-category Sensor Zoo inventory, algorithm-level implementation notes, parameter/input/output mappings, requirement/enabler rules, mode-reset UX, System backup, route storage/validation/projection and 1.71/1.72 algorithm-body comparison. |
+| `ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md` | 1.72 Location Route Editor UI and interactions, polyline/value storage, GeoJSON import/parser, 5,000-point route cap vs 32-unit label limit, 17 bundled samples, route validation/setter guards, linear-referencing projection outputs, and an apparent importer file-size/selected-label-state collision requiring device confirmation. |
 | `ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md` | 1.72 Location Route Editor UI, polyline/value storage, GeoJSON importer/parser, 5,000-point and 32-code-unit label limits, 17 bundled samples, route projection outputs, and an apparent file-size check closure-state collision with device confirmation still open. |
 | `ANDROID_HEADPHONE_SOURCE_CAPABILITY_1.72.md` | Android Headphone source permission/capability boundary: hardcoded false adapter, denied status/request wrappers, false recording gate and absence from the native SensorManager source map. |
 | `LOCAL_SENSOR_ZOO_VS_REMOTE_SKILLS_BOUNDARY_1.72.md` | Distinguishes the bundled local Sensor Zoo filter system and sidecar from the Skills/MCP remote agent-plugin installation screen. |
@@ -98,6 +99,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Checkpoint, segment rotation and stop lifecycle](CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md)
 - [Event ingestion, transformations and Sensor Zoo](EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md)
 - [Sensor Zoo filter catalogue and configuration parity](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md)
+- [Route Editor and linear referencing — 1.72](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md)
 - [Route Editor and linear referencing — 1.72](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md)
 - [Reproducible Sensor Zoo algorithm bundle comparison](../scripts/compare_sensor_zoo_algorithms.py)
 - [Native sensor acquisition bridge and JS event gate](NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md)
