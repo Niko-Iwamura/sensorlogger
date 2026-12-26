@@ -67,6 +67,7 @@ Known facts:
 - Compass Preview (module **3135**) and Orientation Preview (module **3137**) also call manager module #1987's `subscribe()` / `unsubscribe()` API. These preview subscriptions are not evidence of main recording startup.
 - SandboxScreen module **3042** has a separate `startRecordingBackground()` call (callback #30561); that is not the normal LoggerScreen path.
 - The relevant HBC call-site census found no normal LoggerScreen native sensor-start invocation. LoggerScreen's own `.subscribe` call is on the MQTT client; its `.startRecording` call is Camera Video.
+- LoggerScreen #35908 does call a similarly named `startRecordingActivity` helper on one branch, but this resolves to module **3019**, whose four activity-recording exports are empty `LoadConstUndefined; Ret` stubs (#21694–#21697). It does not start Android sensors; see the coordinator trace for the exact call and function offsets.
 - Native Smali confirms that adapter `initialize()` does not start acquisition. Foreground acquisition requires explicit `startRecording()` (calls `Llz7.i()` then `Llz7.k()`); background acquisition requires explicit `startRecordingBackground()` / service start. Resume restarts only a previously paused active session.
 
 **Work completed in the current static pass**
