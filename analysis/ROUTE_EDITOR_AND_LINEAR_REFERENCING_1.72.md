@@ -212,23 +212,31 @@ Picker failure shows **Could Not Open the File Picker**. File-read or parse fail
 
 The importer also contains a “That File Is Too Large” branch. Its warning text computes a KB display value and refers to the maximum route point count, but the actual comparison is not against an independent byte-limit constant.
 
-The importer reads the selected file's `asset.size` and compares it with the outer closure state `_closure1_slot24`. In the RouteEditor component, that same state slot is initialized as undefined and is also used to hold the index of the point whose label prompt is open:
+The importer checks that `asset.size` is not nullish and compares it with the outer closure state `_closure1_slot24`. The same RouteEditor state slot is initialized with **null**, holds the index of the point whose label prompt is open, and is cleared back to **null** when the prompt is submitted or cancelled:
 
-- initial component state: `useState(undefined)`;
-- tapping a point's label editor sets the state to that point's index;
-- label prompt submit/cancel clears it back to null;
-- `importGeoJSON` compares the file size against that same captured state.
+- Initial component state: `useState(null)`.
+- Tapping a point's label editor sets the state to that point's index.
+- Label prompt submit/cancel sets the state back to null.
+- `importGeoJSON` compares `asset.size > _closure1_slot24`.
 
 JavaScript comparison consequences:
-- initial undefined: `asset.size > undefined` is false because undefined converts to NaN;
-- selected point index: any ordinary non-zero file size is greater than a small point index;
-- after the label prompt clears the state to null: any non-empty file size is greater than zero.
 
-Therefore the apparent behavior is that a non-empty GeoJSON can pass the size check before the label editor has been used, but can be rejected as “too large” after a label prompt has set and then cleared the selected-point state. This is a closure-state reuse bug, not a meaningful maximum file-size policy. **No independent numeric byte cap was recovered in this path.**
+- **Initial null:** a positive `asset.size` compares greater than null (null converts to 0), so any non-empty file with a reported size is sent to the “too large” branch.
+- **Selected point index:** a normal GeoJSON byte size is also greater than the small selected point index.
+- **After the prompt closes:** the state is null again, so any positive size is still rejected.
 
-This is a strong static defect candidate because the component state initialization, label-button setter, prompt clear handler and importer comparison all reference the same closure slot. A device fixture should still confirm the observable behavior before labeling it a confirmed runtime bug.
+Therefore this is not merely a post-label-editor regression: the visible code predicts that a non-empty GeoJSON with a reported size is rejected as “too large” from a fresh editor as well. If the picker omits `size` or reports null, the size comparison is skipped and the file proceeds to the read/parse path. This closure-state reuse is not a meaningful maximum file-size policy. **No independent numeric byte cap was recovered in this path.**
 
-**Source anchors:** RouteEditor initial `slot24` state initialization around **1542710–1542726**; point-label button sets the state to the selected index around **1544744–1544756**; Label prompt submit/cancel clears it to null around **1543530 onward**; `importGeoJSON` reads `asset.size` and compares against the captured slot around **1543740–1544255**.
+This is a strong static defect candidate because the raw component bytecode initializes state slot 24 from a register explicitly loaded with null, the label-button handler writes the selected index through state setter slot 25, the label submit handler clears it to null, and the importer reads the same captured slot for the size comparison. A device fixture should still confirm the picker metadata and observable behavior before labeling it a confirmed runtime bug.
+
+**Raw HBC proof:**
+
+- RouteEditor function **#22686**, base offset `0x006e0404`: `LoadConstNull` at function-relative `0x012a`; `useState` receives that null at `0x03dc`; returned state is stored in environment slot 24 at `0x03fd`.
+- Point-label button closure **#36282**, offset `0x008b9d62`: loads the setter from parent environment slot 25 and selected point index from parent environment slot 0, then calls the setter with the index.
+- Label submit closure **#31069**, offset `0x007f9aef`: loads current selection from slot 24 and setter from slot 25, then calls the setter with null.
+- Importer generator **#38246**, base offset `0x0090488f`: obtains `asset.size` at function-relative `0x046f`, loads captured slot 24 at `0x0478`, then applies `JGreaterLong` at `0x047c`.
+
+Pseudo-source anchors: RouteEditor initial state around **1542710–1542726**; label button around **1544744–1544756**; label prompt submit/clear around **1543530 onward**; importer around **1543740–1544255**.
 
 ## 6. Bundled sample routes
 
