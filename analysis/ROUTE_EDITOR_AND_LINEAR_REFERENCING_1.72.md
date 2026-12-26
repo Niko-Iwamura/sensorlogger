@@ -305,7 +305,7 @@ The Location processor derives `dt` from event timestamp differences in nanoseco
 
 **Source anchors:** RoutePositionFilter HBC pseudo-source around **669518–669849**; route codec and geometry validation around **670107–670659**; Location route output mapping is also summarized in [the Sensor Zoo pipeline report](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md).
 
-**Not claimed:** the exact configured `maxSpeed` and `maxOffset` numeric defaults are not asserted here. They are separate processor configuration inputs; confirm their initial values from the dedicated Location filter settings/parameter path before hardcoding them in the rebuild.
+The processor tuning defaults are recovered in the Location Sensor Zoo settings contract: **Maximum Offset = 50 m** (range 5–500 m, step 5 m) and **Maximum Speed = 90 m/s** (range 1–150 m/s, step 1 m/s). These values define the projection search envelope and maximum accepted cross-track offset; they are not the route point cap or the Location sensor sampling interval. See the Location section of [the Sensor Zoo filter catalogue](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md).
 
 ## 8. Shared route setter and final validation
 
