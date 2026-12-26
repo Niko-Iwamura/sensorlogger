@@ -7,7 +7,7 @@
 
 This report records how splitRecording's segment updates reach the recordings catalogue, and how the reducer decides whether to add an entry. The reducer uses exact path-string identity only. It does not use segment number, title, timestamp or object identity.
 
-The source proves a conditional deduplication risk: if repeated split calls pass a recording object whose path already exists in state.recordings, addRecording returns the unchanged state, so the changed title/tags/study metadata are not inserted as another catalogue entry. The path producer for every scheduled split callback argument is not yet fully mapped, so this report does not claim that every real split collides.
+The source proves strict path-based deduplication and now proves that, within one successful split callback, the path read and the recording object passed to addRecording are the same object (parent slot 5 / nested slot 2). Whether later callbacks reuse that object/path remains unresolved, so this report does not claim that every real split collides.
 
 ## 1. addRecording reducer: exact identity rule
 
@@ -87,41 +87,56 @@ The timer closure is created in runRecordingStart inner generator #35908 at rela
 
 The split async wrapper #21616 at 0x006b8d71 uses generator wrapper #30369 at 0x007eb982. #30369 stores the two arguments it receives in its environment slots 0 and 1, then creates inner generator #35910 at 0x008ac462.
 
-### 3.1 Successful branch uses separate helper and recording frames, but one recording object
+### 3.1 Successful branch uses one recording object
 
-The successful bookkeeping branch of #35910 begins at relative offset 0x0be. It loads captured frame references from parent slots **5** and **6**, plus the extra-tag set from slot **7**. The success path uses two different nested object references, and the raw HBC must not be collapsed into one presumed recording object:
+The raw HBC register reloads establish **same-object identity within the successful split call**. The critical point is that registers are overwritten after the initial slot-5/6/7 loads at relative offsets 0x00be–0x00c6; later operations must be mapped from the actual reloads, not from stale register labels.
 
-1. At 0x105–0x10e, it loads **parent slot 6, nested slot 2**, reads that object's `.path`, and appends the value to the component's slot-139 segment-path list.
-2. At 0x113–0x129, it reloads **parent slot 6, nested slot 2**, passes that object to `segmentTitle`, and assigns the returned value to its `.title`.
-3. At 0x12f–0x161, optional Stream metadata is assigned to the same **parent-slot-6 / nested-slot-2** object.
-4. At 0x17a–0x191, `Object.assign` instead loads its target from **parent slot 5, nested slot 2**, then merges study metadata into that object.
-5. At 0x19f–0x1f0, the combined tags are assigned to the **parent-slot-5 / nested-slot-2** object's `.tags` field.
-6. At 0x1f6–0x208, `addRecording` is loaded from parent slot 6, nested slot 38; its owner argument comes from parent slot 5, nested slot 1, and its recording argument comes from **parent slot 5, nested slot 2** (reloaded at 0x204).
+On the normal success path:
 
-The raw instructions therefore show two access paths: **slot 6 → nested slot 2** supplies `.path`, `.title` and optional `.stream`; **slot 5 → nested slot 2** supplies the study-metadata/tag mutations and the recording argument passed to `addRecording`. These are distinct captured frame references. The bytecode establishes that each operation reloads its stated frame/slot, but it does not establish whether the two resulting JavaScript object values alias the same object. The successful path also does not read #30369's wrapper argument slots 0/1. The alternate/error path around #35910 0x22b onward reads a different outer environment and must not be projected onto the successful catalogue-write path.
+1. At 0x00e8, parent environment slot **5** is loaded into r18; at 0x00ec, parent slot **6** is loaded into r17.
+2. At 0x0105, the code loads nested slot **2** from r18 (therefore **parent slot 5 → nested slot 2**) and reads its path. That value is appended to the component's slot-139 path accumulator.
+3. At 0x0113–0x0129, nested slot 2 is reloaded from the same parent-slot-5 environment and passed to segmentTitle; the returned string is assigned to that object's title.
+4. At 0x0137–0x0161, the same parent-slot-5 / nested-slot-2 object receives optional stream metadata. Parent slot 6 supplies the camera recorder object used to obtain info().
+5. At 0x0167–0x0191, nested slot 2 is again loaded from parent slot 5 and used as the Object.assign target for study metadata. Parent slot 6 supplies the getStudyMeta helper.
+6. At 0x0197–0x01f0, the code reads tags from that same parent-slot-5 / nested-slot-2 recording object and assigns the combined tags back to it.
+7. At 0x01f6–0x0208, addRecording is loaded from parent slot 6, nested slot 38; the owner argument comes from parent slot 5, nested slot 1; and the recording argument is loaded from **parent slot 5, nested slot 2**.
 
-**Boundary:** within-call object identity between the slot-6 path/title/stream object and the slot-5 catalogue object remains unproven. Nor does this trace establish whether either nested object or its `.path` is replaced between scheduled checkpoint callbacks. The timer's two arguments are not the direct values used by the successful branch.
+Thus path, title, optional stream, study metadata, tags, and the addRecording recording argument all resolve through the **same parent slot 5 → nested slot 2 reference**. Parent slot 6 is a supporting component/helper/state frame in this path; it is not the separate recording object previously attributed to the path/title operations.
 
-### 3.2 Provenance of the two captured frame references
+The earlier interpretation reversed the slot-5 and slot-6 roles because it followed register names from the initial loads without accounting for the explicit reloads at 0x00e8 and 0x00ec. That interpretation is withdrawn.
 
-The raw wrapper/generator chain narrows the unresolved alias question but does not yet resolve it:
+The successful path does not consume #30369's wrapper argument slots 0/1. The alternate/error branch around #35910 offset 0x022b uses a different environment and must not be projected onto this successful bookkeeping path.
 
-- `splitRecording` is async wrapper #21616 at `0x006b8d71`. It obtains the closure environment with `GetParentEnvironment 0` and creates wrapper closure #30369 from that environment.
-- Wrapper #30369 at `0x007eb982` creates an 11-slot function environment (`CreateFunctionEnvironment ... 11`). It explicitly stores the two wrapper arguments in slots 0 and 1, then initializes generator bookkeeping slots 8, 9 and 10. Its 38-byte body has no explicit store to slots 5, 6 or 7 before it passes this environment to `CreateGenerator` for #35910.
-- Inner generator #35910 at `0x008ac462` reads slot 10 as its generator state, then reads slots 5, 6 and 7 at relative offsets `0x00be–0x00c6`. Slot 5 and slot 6 are subsequently treated as environment references; slot 7 is used in the error-reporting path. The path/title/Stream access path starts at slot 6 → nested slot 2; study metadata/tags/`addRecording` uses slot 5 → nested slot 2.
-- #35910 also executes `GetParentEnvironment 1` at relative offset `0x22`, which reaches the wrapper's parent environment for outer component/module values. Do not confuse this depth-1 scope with the depth-0 slot-5/6 references.
+**Resolved:** within-call object identity. The object whose path is added to slot 139 is the same object mutated with title/stream/study metadata/tags and passed to addRecording.
 
-**Interpretation limit:** the HBC proves the reads and the explicit stores listed above. It does not show where the values read from depth-0 slots 5/6/7 are supplied. Therefore it is not safe to call those slots undefined, and it is not safe to call the slot-5/nested-2 and slot-6/nested-2 objects aliases. This is now a specific closure-environment provenance gap rather than a vague decompiler-variable-name concern. The Hermes opcode reference describes `CreateFunctionEnvironment` as a new environment with the current enclosing environment as parent, `CreateGenerator` as taking a parent environment, and `GetParentEnvironment` level 0 as the closure environment (level 1 its parent); the v99 opcode table is available at [hermes-dec opcode reference](https://p1sec.github.io/hermes-dec/opcodes_table.html), with the corresponding environment model in [Hermes IR frames](https://github.com/facebook/hermes/blob/static_h/doc/IR.md).
+### 3.2 Provenance of the recording and helper frames
 
-**Next static target:** inspect the relevant HBC scope metadata and caller/closure environment construction to identify how the depth-0 slots 5/6/7 are populated or represented. If the 1.72 bytecode contains no additional initializer/mapping evidence, keep the alias unresolved and move the question to runtime rather than inferring object identity.
+The inner generator #35910 begins by loading three captured frame references from its closure environment:
 
-### 3.3 Conditional path-deduplication risk
+- Parent slot 5 is the recording-side lexical frame; nested slot 2 is the recording object, and nested slot 1 is the owner key.
+- Parent slot 6 is the supporting component/helper frame; this supplies segment counter slot 138, segmentTitle slot 151, camera recorder slot 134, getStudyMeta slot 51, extraTags slot 59, and the catalogue manager/action surface at slot 38.
+- Parent slot 7 is used in the catch/error path.
 
-The successful branch reads a path from the slot-6/nested-slot-2 object, but passes the slot-5/nested-slot-2 object to `addRecording`. It does not assign a new `.path` to either object in this branch. The reducer compares `candidate.path` against the incoming slot-5/nested-slot-2 object's path and returns the original state unchanged on a match. Whether that catalogue object's path equals the separately appended slot-6 object's path, and whether later callbacks reuse either value, is not established by this call-site trace.
+The raw HBC extraction in [CONTINUED_RECORDING_TRACE_1.72.md](CONTINUED_RECORDING_TRACE_1.72.md), Function #35910 at offset 0x008ac462, records the exact instructions. The relevant reload sequence is 0x00e8–0x00ec; the recording-object reloads then occur at 0x0105, 0x0113/0x011f, 0x0137/0x013f, 0x0167/0x017a, 0x0197–0x01a3, and 0x0200–0x0204.
 
-This remains a conditional static risk, not a demonstrated runtime bug. The within-call frame/object alias is not resolved, and the cross-call lifecycle of both captured values is also unknown. A multiple-checkpoint fixture is required before claiming that users actually see missing segment rows.
+The async wrapper #21616 at 0x006b8d71 creates wrapper closure #30369 from its parent environment. The scheduled callback's two arguments are stored by the wrapper in its argument slots 0/1, but the successful #35910 bookkeeping path does not use those values to supply the recording object. The object is obtained through the captured parent-slot-5 frame.
 
-The outer toggleRecording caller also needs to be kept distinct from the timer arguments: HBC Function #35906 calls runRecordingStart (#35908) with eleven arguments. The earlier attempt to label the timer arguments as userId and recording was an interpretation of how the split body consumes captured values, not a proven upstream value mapping.
+**Still open:** the exact producer/reassignment lifecycle for the captured parent-slot-5 frame's nested slot 2 between separate scheduled checkpoint callbacks. This matters because the addRecording reducer deduplicates on strict path equality and splitRecording does not assign a new path in the successful branch. The current raw trace proves same-object identity within one callback, but does not yet prove whether a later callback receives a refreshed recording object/path or reuses the same one.
+
+### 3.3 Conditional path-deduplication risk across callbacks
+
+The within-call identity is now resolved: the path appended to slot 139 and the recording.path evaluated by addRecording come from the same parent-slot-5 / nested-slot-2 object. The catalogue reducer therefore compares the path of that same object; there is no longer an unresolved slot-5-versus-slot-6 object-alias question.
+
+The remaining risk is **cross-callback state reuse**:
+
+- splitRecording does not assign a new path to the captured recording object in its successful bookkeeping branch.
+- The ordinary checkpoint path can advance the recording manager's curFileDir, but that does not itself mutate the captured object's path.
+- addRecording prepends the object only when no existing catalogue entry has the exact same path. On a match, it returns the original state unchanged and does not merge the new title/tags/study metadata.
+- Whether the next scheduled callback sees a newly populated recording object with a new path, a mutated object, or the same object/path is not yet established.
+
+Therefore, the catalogue-deduplication risk remains conditional on the path value supplied by later callbacks. A multi-checkpoint original-APK fixture is still required before claiming that segment rows are actually omitted in runtime behavior.
+
+The outer toggleRecording caller must also remain distinct from the timer arguments: HBC Function #35906 calls runRecordingStart (#35908) with eleven arguments. The timer callback copies runRecordingStart arguments a1/a2 into its own slots 1/2, but the successful #35910 catalogue branch does not consume wrapper slots 0/1 as its recording identity source.
 
 ## 4. The segment-path array's consumer is a Stream metadata callback
 
@@ -250,8 +265,8 @@ These are rebuild design requirements derived from the reducer contract, not cla
 - [x] Trace the Relative and Time-of-Day callback to #38107: it loads splitRecording from parent slot 152 and passes its captured slots 1/2. Those slots are copied from runRecordingStart arguments a1/a2 by #35908 when constructing the timer closure.
 - [x] Trace the wrapper layer: #21616 invokes generator wrapper #30369, which stores the two supplied values in slots 0/1 before creating #35910.
 - [x] Determine that the successful #35910 catalogue branch does not read those wrapper argument slots 0/1; it uses separate captured lexical environments for the path/title mutation and the final addRecording call.
-- [ ] Resolve whether parent slot 6/nested slot 2 (path/title/Stream operations) aliases parent slot 5/nested slot 2 (study metadata/tags/`addRecording` recording argument). Do not infer identity merely because both are named nested slot 2.
-- [ ] Trace how those two captured values are created/updated in the parent component and whether either is refreshed between scheduled checkpoint callbacks.
+- [x] Resolve within-call alias identity from raw HBC: parent slot 5/nested slot 2 supplies path, title, optional stream, study metadata, tags and the addRecording argument. Parent slot 6 supplies supporting helpers/state.
+- [ ] Trace how the parent-slot-5 recording frame is created/updated and whether its nested slot 2 or path is refreshed between scheduled checkpoint callbacks.
 - [ ] Verify actual catalogue rows, incoming paths and physical segment directories with multiple-checkpoint fixtures.
 - [ ] Run multiple Relative checkpoints with Microphone enabled and disabled; inspect catalogue count, every recording.path, titles and corresponding physical directories after each split.
 - [ ] Repeat Time-of-Day mode where practical, and include restart/recovery.
