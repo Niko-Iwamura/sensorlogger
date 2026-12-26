@@ -55,7 +55,7 @@ The root App native stack registers **53 Screen routes** (including the five-tab
 | 24 | Sensor Zoo | Local Sensor Zoo/filter configuration |
 | 25 | Data Streaming | Remote transport configuration; deferred |
 | 26 | Rules Editor | Local Rule Engine; local |
-| 27 | Map Selector | Rule/geofence map selection; local Rule Engine support |
+| 27 | Map Selector | Circle/polygon geofence editor; coordinate/address search, radius and vertex editing; local Rule Engine support |
 | 28 | Rules Gallery | Local Rule Engine templates |
 | 29 | Rules Help | Local Rule Engine help |
 | 30 | Rules Settings | Local Rule Engine logging/rate-limit settings |
@@ -412,6 +412,12 @@ The Parquet screen's footer warns that temporary files are created on-device and
 6. Verify how the nested settings routes return to ExportScreen and trigger the `RESET` save listeners. Static code shows that branch; physical navigation/dirty-state behavior remains untested.
 
 **Static conclusion:** all seven format choices, their pro flags, the two advanced-settings screens, option values/defaults, worker argument mappings, naming-format compatibility check and the UI's save-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
+
+### Map Selector and geofence evaluator
+
+The Map Selector is the geometry editor launched from a Rule Engine Location Geofence condition. It returns either a circle tuple (longitude, latitude, radius in km) or a polygon vertex array, not both. The static route contract, search/permission flow, radius bounds and polygon editing controls are documented in [GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md](GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md).
+
+The same report traces the evaluator's 30-second Location-cache gate, Haversine circle distance, even-odd polygon containment and strict Inside/Outside boundary semantics. Map tile rendering still requires network access; the rule evaluator itself is local and does not depend on remote services.
 
 ## 10. Remaining UI-analysis work
 
