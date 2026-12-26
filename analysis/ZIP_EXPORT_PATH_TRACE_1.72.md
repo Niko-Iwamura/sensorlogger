@@ -17,9 +17,11 @@ The pseudo-source is reconstructed output, not original JavaScript. Raw HBC inst
 - Function #37753: => [Function #37753  of 32 bytes]: 2 params @ offset 0x008f06c2
 - Function #39000: => [Function #39000 ?anon_0_ of 31 bytes]: 2 params @ offset 0x0091953f
 - Function #39578: => [Function #39578 ?anon_0_ of 926 bytes]: 2 params @ offset 0x00927f7b
+- Function #39611: => [Function #39611 ?anon_0_prepareZip of 27 bytes]: 2 params @ offset 0x0092a278
 - Function #39830: => [Function #39830  of 32 bytes]: 1 params @ offset 0x0093110b
 - Function #39851: => [Function #39851 ?anon_0_prepareZip of 398 bytes]: 2 params @ offset 0x00932744
 - Function #39957: => [Function #39957 ?anon_0_ of 24 bytes]: 1 params @ offset 0x009358b5
+- Function #39960: => [Function #39960  of 4 bytes]: 1 params @ offset 0x003fff86
 - Function #39997: => [Function #39997 ?anon_0_ of 3211 bytes]: 1 params @ offset 0x00936a8b
 
 ## Raw creators of seed functions
@@ -266,6 +268,26 @@ Parent header: => [Generator function #39000 "?anon_0_" of 31 bytes]: 2 params, 
 ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39578>  # Function: [#39578 ?anon_0_ of 926 bytes]: 2 params @ offset 0x00927f7b
 ~~~
 
+### Creators of function #39611
+
+References: 1
+
+#### Raw line 1650068 — parent #39089
+
+Parent header: => [Async function #39089 "prepareZip" of 32 bytes]: 2 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x0091b14b
+
+
+~~~text
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39611>  # Function: [#39611 ?anon_0_prepareZip of 27 bytes]: 2 params @ offset 0x0092a278
+~~~
+
 ### Creators of function #39830
 
 References: 1
@@ -324,6 +346,26 @@ Parent header: => [Async function #39830 "" of 32 bytes]: 1 params, frame size=1
 ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
 ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
 ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39957>  # Function: [#39957 ?anon_0_ of 24 bytes]: 1 params @ offset 0x009358b5
+~~~
+
+### Creators of function #39960
+
+References: 1
+
+#### Raw line 1681451 — parent #39851
+
+Parent header: => [Function #39851 "?anon_0_prepareZip" of 398 bytes]: 2 params, frame size=28, strict=1, exc handler=1, debug info=0  @ offset 0x00932744
+
+
+~~~text
+==> 00000106: <Call2>: <Reg8: 17, Reg8: 9, Reg8: 13, Reg8: 8>
+==> 0000010b: <LoadFromEnvironment>: <Reg8: 7, Reg8: 7, UInt8: 14>
+==> 0000010f: <GetById>: <Reg8: 8, Reg8: 7, UInt8: 5, string_id: 63199>  # String: 'getAggregationFromState' (Identifier)
+==> 00000115: <GetByIdShort>: <Reg8: 7, Reg8: 5, UInt8: 4, string_id: 131>  # String: 'current' (Identifier)
+==> 0000011a: <Call2>: <Reg8: 16, Reg8: 8, Reg8: 13, Reg8: 7>
+==> 0000011f: <GetByIdShort>: <Reg8: 14, Reg8: 5, UInt8: 4, string_id: 131>  # String: 'current' (Identifier)
+==> 00000124: <LoadConstString>: <Reg8: 18, string_id: 44636>  # String: '.zip' (Identifier)
+==> 00000128: <CreateClosure>: <Reg8: 15, Reg8: 13, function_id: 39960>  # Function: [#39960  of 4 bytes]: 1 params @ offset 0x003fff86
 ~~~
 
 ### Creators of function #39997
@@ -403,7 +445,7 @@ Parent header: => [Function #39851 "?anon_0_prepareZip" of 398 bytes]: 2 params,
 
 ## Nested function graph
 
-Extracted 36 functions total (seed count 16; bounded descendants up to 36).
+Extracted 36 functions total (seed count 18; bounded descendants up to 36).
 Each CreateClosure operand in a selected body is listed under its parent. Descendant functions are included so the per-record worker and queued ZIP task are not guessed from decompiler labels.
 
 ### Function #2467
@@ -2594,48 +2636,6 @@ Bytecode listing:
 
 ~~~
 
-### Function #18379
-
-Parser record: => [Function #18379 get of 9 bytes]: 1 params @ offset 0x0050acbc
-
-CreateClosure/CreateGenerator function references:
-- none
-
-~~~text
-=> [Function #18379 "get" of 9 bytes]: 1 params, frame size=1, strict=1, exc handler=0, debug info=0  @ offset 0x0050acbc
-
-Bytecode listing:
-
-==> 00000000: <GetParentEnvironment>: <Reg8: 0, UInt8: 0>
-==> 00000003: <LoadFromEnvironment>: <Reg8: 0, Reg8: 0, UInt8: 31>
-==> 00000007: <Ret>: <Reg8: 0>
-
-
-===============
-
-~~~
-
-### Function #18380
-
-Parser record: => [Function #18380 get of 9 bytes]: 1 params @ offset 0x0050acc5
-
-CreateClosure/CreateGenerator function references:
-- none
-
-~~~text
-=> [Function #18380 "get" of 9 bytes]: 1 params, frame size=1, strict=1, exc handler=0, debug info=0  @ offset 0x0050acc5
-
-Bytecode listing:
-
-==> 00000000: <GetParentEnvironment>: <Reg8: 0, UInt8: 0>
-==> 00000003: <LoadFromEnvironment>: <Reg8: 0, Reg8: 0, UInt8: 32>
-==> 00000007: <Ret>: <Reg8: 0>
-
-
-===============
-
-~~~
-
 ### Function #18497
 
 Parser record: => [Function #18497 zip of 356 bytes]: 3 params @ offset 0x0063fc68
@@ -3562,6 +3562,32 @@ Bytecode listing:
 
 ~~~
 
+### Function #39611
+
+Parser record: => [Function #39611 ?anon_0_prepareZip of 27 bytes]: 2 params @ offset 0x0092a278
+
+CreateClosure/CreateGenerator function references:
+- line 1670513: function #39851 — ==> 00000014: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39851>  # Function: [#39851 ?anon_0_prepareZip of 398 bytes]: 2 params @ offset 0x00932744
+
+~~~text
+=> [Generator function #39611 "?anon_0_prepareZip" of 27 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0092a278
+
+Bytecode listing:
+
+==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 4>
+==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+==> 0000000a: <LoadConstZero>: <Reg8: 0>
+==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 0>
+==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+==> 00000014: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39851>  # Function: [#39851 ?anon_0_prepareZip of 398 bytes]: 2 params @ offset 0x00932744
+==> 00000019: <Ret>: <Reg8: 1>
+
+
+===============
+
+~~~
+
 ### Function #39830
 
 Parser record: => [Function #39830  of 32 bytes]: 1 params @ offset 0x0093110b
@@ -3727,6 +3753,26 @@ Bytecode listing:
 ==> 0000000d: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 10, Reg8: 0>
 ==> 00000011: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39997>  # Function: [#39997 ?anon_0_ of 3211 bytes]: 1 params @ offset 0x00936a8b
 ==> 00000016: <Ret>: <Reg8: 1>
+
+
+===============
+
+~~~
+
+### Function #39960
+
+Parser record: => [Function #39960  of 4 bytes]: 1 params @ offset 0x003fff86
+
+CreateClosure/CreateGenerator function references:
+- none
+
+~~~text
+=> [Function #39960 "" of 4 bytes]: 1 params, frame size=1, strict=1, exc handler=0, debug info=0  @ offset 0x003fff86
+
+Bytecode listing:
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <Ret>: <Reg8: 0>
 
 
 ===============
