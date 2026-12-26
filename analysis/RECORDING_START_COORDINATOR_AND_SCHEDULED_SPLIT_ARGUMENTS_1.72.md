@@ -204,7 +204,7 @@ else:
     prepend incoming recording
 ~~~
 
-The path appended to slot 139 and the recording.path seen by the reducer are now statically tied to the same object within the successful callback. The split branch does not assign a new path, so the reducer can still suppress a later insertion when a subsequent callback passes an object with a path already in the catalogue. Whether that happens in practice depends on the still-unresolved cross-callback refresh/reuse behavior.
+The path appended to slot 139 and the recording.path seen by the reducer are statically tied to the same object within the successful callback. The successful split branch itself does not assign a new path; instead, it uses the object returned by checkpointRecording. On ordinary CSV rotation, getRecordingMeta snapshots the current curFileDir before makeCurFileDir advances it, so subsequent ordinary checkpoints supply distinct paths. The active-audio + enabled-Microphone branch bypasses that snapshot and remains the only split-path catalogue identity fixture.
 
 ### 4.3A Split first-resume handoff and checkpoint-return identity
 
