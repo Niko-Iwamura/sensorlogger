@@ -10,6 +10,7 @@ on:
       - inspect-original-apks
     paths:
       - analysis/trace_recording_unresolved.py
+      - analysis/trace_recording_unresolved_1_72.py
       - analysis/trace_export_unresolved.py
       - analysis/trace_catalogue_network_unresolved.py
       - .github/workflows/trace-recording-unresolved.yml
@@ -31,6 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 analysis/trace_recording_unresolved.py
+          python3 analysis/trace_recording_unresolved_1_72.py
           python3 analysis/trace_export_unresolved.py
           python3 analysis/trace_catalogue_network_unresolved.py
 
@@ -39,9 +41,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_EXPORT_TRACE.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt analysis/original-apk-1.71/export-hasm-closure-trace.txt
+          git add analysis/CONTINUED_RECORDING_TRACE.md analysis/CONTINUED_RECORDING_TRACE_1.72.md analysis/CONTINUED_EXPORT_TRACE.md analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md analysis/original-apk-1.71/export-hasm-probe.txt analysis/original-apk-1.71/export-hasm-closure-trace.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Add continued original catalogue and network source trace"
+            git commit -m "Add continued original recording source traces"
             git fetch origin inspect-original-apks
             git rebase origin/inspect-original-apks
             git push origin HEAD:refs/heads/inspect-original-apks
@@ -53,6 +55,7 @@ jobs:
           name: continued-original-source-traces
           path: |
             analysis/CONTINUED_RECORDING_TRACE.md
+            analysis/CONTINUED_RECORDING_TRACE_1.72.md
             analysis/CONTINUED_EXPORT_TRACE.md
             analysis/CONTINUED_CATALOGUE_NETWORK_TRACE.md
             analysis/original-apk-1.71/export-hasm-probe.txt
