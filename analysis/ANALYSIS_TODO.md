@@ -299,6 +299,7 @@ Static routes, schemas and option semantics have been researched. Remaining work
 - [x] Resolve the `segmentTitle` consumer and separate segment label from persisted main recording title; retain the Smart Name/date fallback distinction in the rebuild contract.
 - [ ] Test Smart Name/cache fallback behavior for cache hit/miss, no network, geocoder error and invalid location.
 - [ ] Test locale/timezone/DST-sensitive filename tokens.
+- [ ] Test very long user tags in TagsScreen and Rule Engine tag actions; static HBC predicts the shared MAX_TAG_LENGTH getter yields the i18n module object and the greater-than check is ineffective. Capture validation UI/logging and persisted tag bytes.
 - [ ] Record each known original-app defect and make an explicit **preserve vs correct** decision.
 - [x] Trace the local custom Bluetooth decoder loader and execution registry; distinguish it from remote Skills/MCP. The static source lifecycle is documented in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). Runtime decoder/GATT tests and the rebuild's safe-execution design remain open.
 
