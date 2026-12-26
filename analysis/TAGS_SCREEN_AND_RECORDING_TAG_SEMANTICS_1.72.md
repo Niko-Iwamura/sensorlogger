@@ -53,7 +53,7 @@ The add handler (nested in TagsScreen, HBC **1161040–1161169**) runs these che
 5. For each selected recording, add the tag only when its current tag list does not already contain it, then call `updateRecording` with the copied recording and updated `tags` array.
 6. Clear the input field after the add operation.
 
-The localized over-length message says tags must be **less than 20 characters**. The component compares against `MAX_TAG_LENGTH` imported from the shared utility; the precise value is not redefined in the TagsScreen module itself, so this report does not infer a maximum from the localized copy alone.
+The code trims the input first, then reads JavaScript string length and compares it with the imported MAX_TAG_LENGTH. The rejection branch runs only when input.length > MAX_TAG_LENGTH, so the code-level boundary is inclusive: a string whose length equals the constant is accepted. JavaScript string length counts UTF-16 code units, not user-perceived grapheme clusters. The exact numeric value of MAX_TAG_LENGTH is still opaque in the decompiler-visible closure: the shared utility exports a getter for a captured environment slot, but no assignment/value for that slot was recovered in the inspected pseudo-source. Do not hardcode 19 or 20 from UI copy alone. The English localization says “less than 20 characters”, while the Japanese localization says the equivalent of “20 characters or less”; this wording discrepancy does not override the actual greater-than comparison.
 
 Adding a tag in bulk mode adds it to every selected recording that lacks it. In single mode it adds it to the one selected recording. Repeating an add does not create duplicates.
 
@@ -72,7 +72,7 @@ The shared helper `checkReserved` (HBC **685198–685233**) returns true for:
 
 These names are application-managed metadata/status tags and are hidden from the normal TagView list. They must not be offered as ordinary user-created tags.
 
-The imported `MAX_TAG_LENGTH` is exposed through a getter on the shared utility module. The visible localized rejection copy states “less than 20 characters”; the actual numeric constant is not reconstructed from the TagsScreen closure in this report.
+The imported MAX_TAG_LENGTH is exposed through a getter on the shared utility module (HBC export getter **685188–685197**). TagsScreen reads it at **1161064–1161067** and compares input.length > MAX_TAG_LENGTH. The constant's captured value remains unresolved in the current pseudo-source; the localized boundary wording differs by language, so no exact integer is asserted.
 
 ## 6. Toggle behavior and last-occurrence confirmation
 
