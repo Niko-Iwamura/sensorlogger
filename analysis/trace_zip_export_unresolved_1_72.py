@@ -10,10 +10,10 @@ PARSER = Path("analysis/original-apk-1.72/hbc-file-parser-1.72.txt")
 OUT = Path("analysis/ZIP_EXPORT_PATH_TRACE_1.72.md")
 
 # Verified HBC function-map entries:
-# 15492 processQueue, 15493 queueExportTask, 18362 async prepareExport wrapper,
-# 18497 zip, 28269 prepareExport generator wrapper, 34916 inner generator,
+# 15492 processQueue, 15493 queueExportTask, 18360 makePath, 18362 async prepareExport,
+# 18497 zip, 2467 module factory, 28269 prepareExport generator wrapper, 34916 inner generator,
 # 37753 per-record Promise.all callback.
-SEED_IDS = [15492, 15493, 18362, 18497, 28269, 34916, 37753, 39957]
+SEED_IDS = [15492, 15493, 18360, 18362, 18497, 2467, 28269, 34916, 37753, 39957]
 MAX_DESCENDANT_IDS = 36
 
 def read_pseudo():
