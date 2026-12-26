@@ -76,6 +76,14 @@ If the current Audio.Recording object is absent or getURI() returns null:
 
 This path changes curFileDir before the replacement CSV stream paths are constructed.
 
+### Recording object returned to splitRecording
+
+The same checkpoint helper supplies the segment catalogue object. Its manager-side getRecordingMeta closure (slot 23) builds a fresh snapshot using the current curFileDir, start time and current duration. On the ordinary CSV-rotation branch this snapshot is created before makeCurFileDir(new Date()) (slot 32) advances the directory.
+
+splitRecording awaits this helper and stores the resolved object into its recording-side frame before its success branch reads path and calls addRecording. The object therefore points to the segment directory just finished. The following ordinary checkpoint snapshots the newly advanced directory, so consecutive normal CSV segments have different catalogue paths; strict path deduplication does not collapse them on this branch.
+
+This path progression is not universal: active Audio.Recording URI + enabled Microphone takes the separate stop/reinitialize branch and bypasses getRecordingMeta, makeCurFileDir and the CSV writer Promise.all. Keep that audio-specific branch separate in both the static contract and runtime fixtures.
+
 ### Per-source CSV rotation — only on the directory-advance branch
 
 The writer-rotation stage is pseudo-source 933604–934029, case 285; raw HBC Function #34603 offsets 0x0115–0x0169.
