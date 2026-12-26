@@ -3099,9 +3099,40 @@ Bytecode listing:
 
 ~~~
 
+### Function #30368
+
+No matching function header was found in the raw disassembly.
+
 ### Function #30369
 
 No matching function header was found in the raw disassembly.
+
+### Function #30370
+
+Header: => [Function #30370 "onPress" of 53 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9a8
+
+~~~text
+=> [Function #30370 "onPress" of 53 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9a8
+
+Bytecode listing:
+
+==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+==> 00000003: <LoadFromEnvironment>: <Reg8: 4, Reg8: 1, UInt8: 1>
+==> 00000007: <GetById>: <Reg8: 3, Reg8: 4, UInt8: 0, string_id: 48161>  # String: 'navigate' (Identifier)
+==> 0000000d: <NewObjectWithBuffer>: <Reg8: 2, UInt16: 5092, UInt16: 46560>  # Object: {'sessionId': null, 'recording': true, 'study': null}
+==> 00000013: <LoadFromEnvironment>: <Reg8: 5, Reg8: 1, UInt8: 0>
+==> 00000017: <GetById>: <Reg8: 5, Reg8: 5, UInt8: 1, string_id: 41479>  # String: 'sessionId' (Identifier)
+==> 0000001d: <PutOwnBySlotIdx>: <Reg8: 2, Reg8: 5, UInt8: 0>
+==> 00000021: <LoadFromEnvironment>: <Reg8: 0, Reg8: 1, UInt8: 2>
+==> 00000025: <PutOwnBySlotIdx>: <Reg8: 2, Reg8: 0, UInt8: 2>
+==> 00000029: <LoadConstString>: <Reg8: 1, string_id: 41488>  # String: 'Stream' (Identifier)
+==> 0000002d: <Call3>: <Reg8: 1, Reg8: 3, Reg8: 4, Reg8: 1, Reg8: 2>
+==> 00000033: <Ret>: <Reg8: 1>
+
+
+===============
+
+~~~
 
 ### Function #35910
 
@@ -5037,6 +5068,20 @@ offset=0x007ebd55 function_id=#30386: => [Function #30386 "onPressOut" of 19 byt
 offset=0x007ebd68 function_id=#30387: => [Function #30387 "" of 21 bytes]: 1 params, frame size=10, strict=1, exc handler=0, debug info=0  @ offset 0x007ebd68
 offset=0x007ebd7d function_id=#30388: => [Function #30388 "" of 60 bytes]: 1 params, frame size=15, strict=1, exc handler=0, debug info=0  @ offset 0x007ebd7d
 offset=0x007eb566 function_id=#30359: => [Function #30359 "" of 138 bytes]: 2 params, frame size=18, strict=1, exc handler=0, debug info=0  @ offset 0x007eb566
+~~~
+
+## Saved-disassembly checks for adjacent wrappers
+
+Scanned the raw hasm stream; recorded 6 matching lines (maximum 80).
+Function #30368 (checkpoint wrapper) and #30369 (split wrapper) are both 38-byte parser-indexed functions; #30370 is the adjacent ordinary onPress function.
+
+~~~text
+875841: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30368>  # Function: [#30368 ?anon_0_checkpoint of 38 bytes]: 3 params @ offset 0x007eb95c
+875859: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30369>  # Function: [#30369 ?anon_0_splitRecording of 38 bytes]: 3 params @ offset 0x007eb982
+875947: ==> 00000161: <CreateClosure>: <Reg8: 4, Reg8: 4, function_id: 30370>  # Function: [#30370 onPress of 53 bytes]: 1 params @ offset 0x007eb9a8
+1258494: => [Generator function #30368 "?anon_0_checkpoint" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb95c
+1258513: => [Generator function #30369 "?anon_0_splitRecording" of 38 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb982
+1258532: => [Function #30370 "onPress" of 53 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9a8
 ~~~
 
 ## HBC parser references to wrapper #30369 / offset 0x007eb982
