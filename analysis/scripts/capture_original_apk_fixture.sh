@@ -132,6 +132,22 @@ prompt_snapshot() {
   snapshot "$label"
 }
 
+optional_snapshot() {
+  local label="$1"
+  local instruction="$2"
+  local answer=""
+  printf '\n%s\n' "$instruction"
+  read -r -p "Press Enter to capture '$label', or type 's' to skip it: " answer
+  if [[ "$answer" == "s" || "$answer" == "S" ]]; then
+    mkdir -p "$OUTPUT_DIR/snapshots/$label"
+    printf 'skipped by operator at %s\n' "$(date --iso-8601=seconds 2>/dev/null || date)" \
+      > "$OUTPUT_DIR/snapshots/$label/SKIPPED.txt"
+    echo "Skipped snapshot: $label"
+  else
+    snapshot "$label"
+  fi
+}
+
 echo "Target package: $PACKAGE"
 echo "Output directory: $OUTPUT_DIR"
 echo "Device: $("${ADB[@]}" shell getprop ro.product.model | tr -d '\r')"
@@ -183,10 +199,10 @@ prompt_snapshot "recording-started" \
   "Start a normal LoggerScreen recording. Wait until the UI indicates recording has begun."
 prompt_snapshot "first-data-visible" \
   "Wait until the first source row/file is visible or otherwise confirmable, then capture."
-prompt_snapshot "checkpoint-1" \
-  "Allow checkpoint 1 to complete. If checkpointing is disabled or not configured, record that in fixture-notes.txt and skip/stop this run."
-prompt_snapshot "checkpoint-2" \
-  "Allow checkpoint 2 to complete, then capture the second checkpoint state."
+optional_snapshot "checkpoint-1" \
+  "Allow checkpoint 1 to complete. Skip this snapshot if checkpointing is not configured."
+optional_snapshot "checkpoint-2" \
+  "Allow checkpoint 2 to complete. Skip this snapshot if a second checkpoint is not part of this fixture."
 prompt_snapshot "after-stop" \
   "Stop recording normally and wait for finalization to finish."
 snapshot "post-stop"
