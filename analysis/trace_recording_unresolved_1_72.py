@@ -122,7 +122,7 @@ def main():
         out.append("")
 
     # Raw HBC functions central to the unresolved split environment chain.
-    targets = [3020, 21616, 30369, 35910, 35908, 38107]
+    targets = [3020, 21616, 30368, 30369, 30370, 35910, 35908, 38107]
     offset_targets = ["0x007eb982"]
     blocks, offset_blocks, nearby_headers = extract_hasm(targets, offset_targets)
     out.extend([
@@ -154,6 +154,30 @@ def main():
     out.extend(["### Nearby raw function headers around 0x007eb982", "", "~~~text"])
     out.extend(f"offset=0x{off:08x} function_id=#{fid}: {header}" for off, fid, header in nearby_headers)
     out.extend(["~~~", ""])
+
+    # Compare parser-indexed adjacent 38-byte async wrappers against the saved
+    # disassembly artifact. This tests whether the missing split wrapper is isolated
+    # or part of a broader output gap.
+    hasm_hits = []
+    hasm_terms = re.compile(r"(?:#30368|#30369|#30370|0x007eb95c|0x007eb982|0x007eb9a8)", re.I)
+    with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if hasm_terms.search(line):
+                hasm_hits.append((line_no, line.rstrip()))
+                if len(hasm_hits) >= 80:
+                    break
+    out.extend([
+        "## Saved-disassembly checks for adjacent wrappers",
+        "",
+        f"Scanned the raw hasm stream; recorded {len(hasm_hits)} matching lines (maximum 80).",
+        "Function #30368 (checkpoint wrapper) and #30369 (split wrapper) are both 38-byte parser-indexed functions; #30370 is the adjacent ordinary onPress function.",
+        "",
+    ])
+    if hasm_hits:
+        out.extend(["~~~text", *(f"{line_no}: {line}" for line_no, line in hasm_hits), "~~~", ""])
+    else:
+        out.append("No matching wrapper IDs or bytecode offsets were present in the saved disassembly.")
+        out.append("")
 
     # The disassembler omitted a body for the async wrapper referenced at 0x007eb982.
     # Search parser output for its ID/offset and report only bounded context.
