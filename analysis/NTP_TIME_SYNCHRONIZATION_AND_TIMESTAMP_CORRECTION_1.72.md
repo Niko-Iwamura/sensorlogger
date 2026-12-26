@@ -109,7 +109,7 @@ The `updateNtpOffset(ntpConfig)` helper (HBC **1434885–1435103**) behaves as f
 
 A LoggerScreen effect triggers an initial update when the enabled state is active and no prior update exists, then installs a repeating **10,800,000 ms** interval. The helper also checks the last-update age, so a delayed callback does not force an unnecessary second fetch immediately after a recent success.
 
-**HBC anchors:** `updateNtpOffset` **1434885–1435103**; initial fetch and three-hour interval effect **144?** (the effect is in the LoggerScreen closure immediately after its NTP helper; exact function-relative offset is visible in raw HBC). The explicit interval literal is 10,800,000 ms.
+**HBC anchors:** `updateNtpOffset` **1434885–1435103**; LoggerScreen's NTP `useEffect` **1447866–1447915**. The effect checks the enabled preference, immediately calls the updater when `lastUpdated` is unset, and installs/cleans up the 10,800,000 ms interval. The explicit interval literal is at **1447892–1447902**.
 
 ## 6. Timestamp correction points
 
