@@ -13,7 +13,7 @@ Pseudo-source is a decompiler reconstruction used for navigation. HBC instructio
 Two separate pieces of the P0 recording path are now better constrained:
 
 1. The direct LoggerScreen start generator registers a Stream-provider state callback, loads the recording manager's internalStartRecording reference, calls the component's gotData callback (HBC call-arity 24), and only then invokes internalStartRecording. The property lookup and the invocation are different instructions.
-2. The scheduled checkpoint callback passes two captured runRecordingStart arguments to splitRecording, but the successful split/catalogue branch does not consume those wrapper arguments. It operates through other captured lexical environments. The path used for segment bookkeeping is read from a captured object; the final addRecording call also uses captured values. Exact alias identity between nested environment slots remains unresolved.
+2. The scheduled checkpoint callback passes two captured runRecordingStart arguments to splitRecording, but the successful split/catalogue branch does not consume those wrapper arguments. It operates through captured frames A and B. Raw HBC proves that the same A.slot2 recording object is used for path/title/stream/study metadata/tags and then passed to addRecording. Whether that object/path is refreshed between separate checkpoint callbacks remains open.
 
 Neither finding proves runtime data loss or duplicate segment rows. Both narrow which source paths and fixtures need attention.
 
@@ -175,18 +175,18 @@ The async splitRecording wrapper is #21616 at 0x006b8d71. Its generator wrapper 
 
 ### 4.2 What the successful split branch actually reads
 
-The successful bookkeeping path in #35910 begins at relative offset 0x0be and reaches its completion around 0x208. It uses captured lexical-environment frames:
+The successful bookkeeping path in #35910 begins at relative offset 0x0be and completes around 0x208. It uses two captured lexical-environment frames: frame A (loaded from parent slot 5) holds the owner and recording object; frame B (parent slot 6) supplies helpers and the catalogue manager.
 
-- At 0x105–0x10e, it reads .path from a captured object and appends that path to the component's segment-path list (parent slot 139).
-- At 0x113–0x129, it passes a captured object to segmentTitle and assigns the returned value to its title.
-- At 0x12f–0x161, it may attach Stream information from the captured recording-stream object.
-- At 0x17a–0x191, it merges study metadata into a captured catalogue object.
-- At 0x19f–0x1f0, it constructs and assigns tags using captured tags and the extra-tag set.
-- At 0x1f6–0x208, it calls the captured addRecording wrapper with owner/catalogue values loaded from captured environment slots.
+- At 0x105–0x10e, it reads `A.slot2.path` and appends that path to the component's segment-path list (parent slot 139).
+- At 0x113–0x129, it reloads the same `A.slot2`, passes it to `segmentTitle` and assigns the returned value to that object's `title`.
+- At 0x12f–0x161, it assigns optional Stream information to the same `A.slot2` recording object.
+- At 0x17a–0x191, `Object.assign` uses the same `A.slot2` as the target while merging study metadata.
+- At 0x19f–0x1f0, it assigns the combined tags to the same object's `tags` field.
+- At 0x1f6–0x208, it loads the `addRecording` method from frame B, then calls it with owner `A.slot1` and recording **`A.slot2`** (reloaded at 0x204).
 
-The normal success path does not read #30369's wrapper argument slots 0/1. It reaches the path/title/tag/catalogue work through other captured lexical environments. The error/alternate branch at #35910 offsets 0x22b onward consults a different outer environment, so do not project its argument use onto the normal success path.
+This resolves the within-call alias question: the exact same `A.slot2` object whose path is read and whose title/Stream/study metadata/tags are updated is passed as the recording argument to `addRecording`. The proof is the repeated load from the same captured frame slot in raw HBC, rather than a similarity between decompiler-generated names. The successful path does not read #30369's wrapper argument slots 0/1. The error/alternate branch at #35910 offsets 0x22b onward consults a different outer environment and should not be projected onto the normal success path.
 
-The HBC proves that the segment path is read from a captured object's path field and that #35910 does not assign a new value to that field in the successful bookkeeping branch. It also proves that the final addRecording call takes its owner and recording values from captured environments rather than directly from #38107's two timer arguments. The decompiler's nested environment labels do not, by themselves, prove whether every captured object slot aliases the same object instance; that precise alias relationship remains unresolved.
+The successful branch does not assign a new value to `A.slot2.path`. What remains unknown is whether frame A's slot 2, or its path field, is replaced or updated between successive scheduled callbacks.
 
 ### 4.3 Catalogue identity consequence
 
@@ -202,7 +202,7 @@ else:
 
 The predicate is HBC Function #32609 at 0x00829c42; the reducer is #25687 at 0x0072d78d. A duplicate path does not merge an updated title, tags, stream metadata or study metadata.
 
-Because the split-success path mutates display/catalogue metadata without assigning a new recording.path, repeated calls with the same captured path would be deduplicated. That is a conditional static risk, not a demonstrated runtime duplicate: external mutation or replacement of a captured object/path is not excluded by this trace, and the nested closure-slot alias identity has not been fully resolved.
+Because the split-success path mutates display/catalogue metadata without assigning a new recording.path, a later call that supplies the same path will be deduplicated by the reducer. The object passed to addRecording is now proven to be the same object whose path/title/metadata are mutated within that call. The remaining conditional is cross-call state: static evidence here does not establish whether the next scheduled callback sees a refreshed object/path or reuses the already-catalogued path.
 
 The segment-path accumulator at parent slot 139 is separate: its only recovered consumer is the Stream-state callback #38111, which uses the paths to backfill Stream session IDs/tags via #39137. It is not a local CSV-writer or filesystem-rotation list and remains outside the local-only rebuild requirement.
 
@@ -212,8 +212,8 @@ The segment-path accumulator at parent slot 139 is separate: its only recovered 
 |---|---|---|
 | Does direct LoggerScreen start call manager #16127 subscribe? | No direct read/call appears in #35908. | Identify any indirect/external caller or establish the actual native acquisition route. |
 | What occurs before internalStartRecording in the direct route? | Stream-provider registration and gotData execute first; method invocation is at #35908 0x17c5. | Runtime event timing and whether acquisition has already begun. |
-| Do timer callback arguments supply the successful catalogue path object? | #38107 passes #35908 args a1/a2 through #30369; the successful #35910 branch does not read #30369 slots 0/1. | Exact semantic identity/aliasing of the captured outer objects. |
-| Can repeated splits be suppressed by the reducer? | Yes, if the captured path remains unchanged; reducer is strict path equality and split branch does not assign a new path. | Multiple-checkpoint fixture to inspect actual paths, rows, titles and catalogue count. |
+| Do timer callback arguments supply the successful catalogue path object? | No. #38107 passes #35908 args a1/a2 through #30369, but success #35910 does not read wrapper slots 0/1; it uses frame A.slot2. The same A.slot2 is used for path/title/metadata/tags and passed to addRecording. | Whether frame A.slot2 or its path is refreshed between separate checkpoint invocations. |
+| Can repeated splits be suppressed by the reducer? | Yes. A repeated path is strictly deduplicated; the same within-call object is passed to addRecording and its path is not changed by the split-success branch. | Multiple-checkpoint fixture to establish whether successive invocations reuse or refresh the path/object and what catalogue rows result. |
 
 ### Required original-APK fixtures
 
