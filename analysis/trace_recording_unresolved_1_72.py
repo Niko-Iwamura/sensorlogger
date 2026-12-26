@@ -69,6 +69,7 @@ def main():
         "splitRecording": find_hits(lines, "Original name: splitRecording"),
         "toggleRecording": find_hits(lines, "Original name: toggleRecording"),
         "checkpoint": find_hits(lines, "Original name: checkpoint"),
+        "checkpointRecording": find_hits(lines, "Original name: checkpointRecording"),
     }
     out = [
         "# Sensor Logger Android 1.72 — continued recording source trace",
@@ -120,6 +121,13 @@ def main():
         if len(candidate) > 240:
             out.append(f"- ... {len(candidate) - 240} additional matching lines omitted.")
         out.append("")
+
+    # Show the enclosing recorder-manager source context around the
+    # checkpointRecording helper. This is necessary to identify the captured
+    # recording object (parent env slots 1/2) and the lifecycle of its path.
+    for n, index in enumerate(names["checkpointRecording"][:3], 1):
+        add_window(out, lines, f"checkpointRecording enclosing manager context {n}",
+                   index, 1400, 40)
 
     # Raw HBC functions central to the unresolved split environment chain.
     targets = [3020, 21616, 30368, 30369, 30370, 34602, 34603, 35909, 35910, 35908, 38107]
