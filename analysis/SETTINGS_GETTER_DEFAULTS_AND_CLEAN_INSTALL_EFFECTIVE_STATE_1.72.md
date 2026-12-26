@@ -118,12 +118,13 @@ HBC anchors: **573992–574275**. The Rule Engine's behavior and defaults are de
 
 | Getter | Stored key | Missing/null fallback |
 |---|---|---|
+| `getNtp` | `ntp` | `{enabled: false, server: "time.google.com"}` |
 | `getHumanReadableTimestampsFormat` | `humanReadableTimestampsFormat` | `off` |
 | `getContributeSamplingReference` | `contributeSamplingReference` | `true` |
 | `getStudyStorage` | `storage` | `{used: 0, limit: 0}` |
 | `getStudies` | `studies.ownedStudies` / `studies.participatingStudies` | Each list `[]` |
 
-Anchors: **573556–573617** and **574247–574304**. The studies/storage fields are study-context metadata, not local recording storage configuration.
+Anchors: `getNtp` **571023–571042**; human-readable timestamp and sampling reference **573556–573617**; studies/storage **574247–574304**. The studies/storage fields are study-context metadata, not local recording storage configuration. The NTP getter's fallback object uses `server`, while the NTP editor and timestamp updater consume `url`; both consumers provide their own `time.google.com` fallback. NTP's network offset is session state and is not included in the persisted preference object; see [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md).
 
 ## 8. Selectors without a local fallback
 
