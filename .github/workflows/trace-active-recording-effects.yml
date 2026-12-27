@@ -1,0 +1,36 @@
+name: Trace active-recording settings effects (1.72)
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - "analysis/trace_active_recording_settings_1_72.py"
+      - ".github/workflows/trace-active-recording-effects.yml"
+permissions:
+  contents: write
+concurrency:
+  group: active-recording-effects-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout analysis branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Generate full 1.72 settings source trace
+        run: python3 analysis/trace_active_recording_settings_1_72.py
+      - name: Commit generated evidence report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Add 1.72 active-recording settings source trace"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
