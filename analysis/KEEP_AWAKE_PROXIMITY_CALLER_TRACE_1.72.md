@@ -6893,6 +6893,19 @@ This section uses the complete checked-in raw HBC disassembly, not only pseudo-s
 
 ### Raw function body cross-reference
 
+#### Function #21608 — => [Async function #21608 "keepAwakeOn" of 32 bytes]: 3 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8bbb
+
+~~~text
+875673: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+875674: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+875675: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30363>  # Function: [#30363 ?anon_0_keepAwakeOn of 30 bytes]: 3 params @ offset 0x007eb7dc
+875676: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+875677: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+875678: ==> 0000001e: <Ret>: <Reg8: 2>
+875679: 
+875680: 
+~~~
+
 #### Function #21609 — => [Function #21609 "keepAwakeOff" of 109 bytes]: 2 params, frame size=14, strict=1, exc handler=0, debug info=0  @ offset 0x006b8bdb
 
 ~~~text
@@ -6928,6 +6941,58 @@ This section uses the complete checked-in raw HBC disassembly, not only pseudo-s
 875715: ==> 0000006b: <Ret>: <Reg8: 0>
 875716: 
 875717: 
+~~~
+
+#### Function #21610 — => [Async function #21610 "toggleRecording" of 32 bytes]: 15 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c48
+
+~~~text
+875728: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+875729: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+875730: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30364>  # Function: [#30364 ?anon_0_toggleRecording of 114 bytes]: 15 params @ offset 0x007eb7fa
+875731: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+875732: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+875733: ==> 0000001e: <Ret>: <Reg8: 2>
+875734: 
+875735: 
+~~~
+
+#### Function #21611 — => [Async function #21611 "toggleRecordingStart" of 32 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c68
+
+~~~text
+875746: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+875747: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+875748: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30365>  # Function: [#30365 ?anon_0_toggleRecordingStart of 43 bytes]: 1 params @ offset 0x007eb86c
+875749: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+875750: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+875751: ==> 0000001e: <Ret>: <Reg8: 2>
+875752: 
+875753: 
+~~~
+
+#### Function #21612 — => [Async function #21612 "runRecordingStart" of 32 bytes]: 12 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c88
+
+~~~text
+875764: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+875765: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+875766: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 30366>  # Function: [#30366 ?anon_2_runRecordingStart of 101 bytes]: 12 params @ offset 0x007eb897
+875767: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+875768: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+875769: ==> 0000001e: <Ret>: <Reg8: 1>
+875770: 
+875771: 
+~~~
+
+#### Function #21618 — => [Async function #21618 "toggleRecordingEnd" of 32 bytes]: 7 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f67
+
+~~~text
+875985: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+875986: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+875987: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30372>  # Function: [#30372 ?anon_2_toggleRecordingEnd of 58 bytes]: 7 params @ offset 0x007eb9f5
+875988: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+875989: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+875990: ==> 0000001e: <Ret>: <Reg8: 2>
+875991: 
+875992: 
 ~~~
 
 #### Function #21628 — => [Function #21628 "LoggerScreen" of 6552 bytes]: 2 params, frame size=88, strict=1, exc handler=1, debug info=0  @ offset 0x006b98e7
@@ -7633,6 +7698,100 @@ This section uses the complete checked-in raw HBC disassembly, not only pseudo-s
 877626: ==> 00000fc7: <JmpFalse>: <Addr8: 36, Reg8: 0>  # Address: 00000feb
 877627: ==> 00000fca: <GetByIdShort>: <Reg8: 18, Reg8: 31, UInt8: 42, string_id: 216>  # String: 'push' (Identifier)
 877628: ==> 00000fcf: <LoadFromEnvironment>: <Reg8: 0, Reg8: 6, UInt8: 29>
+~~~
+
+#### Function #30363 — => [Generator function #30363 "?anon_0_keepAwakeOn" of 30 bytes]: 3 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb7dc
+
+~~~text
+1258353: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 3>
+1258354: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+1258355: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+1258356: ==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+1258357: ==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+1258358: ==> 00000011: <LoadConstZero>: <Reg8: 0>
+1258359: ==> 00000013: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 0>
+1258360: ==> 00000017: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35905>  # Function: [#35905 ?anon_0_keepAwakeOn of 277 bytes]: 3 params @ offset 0x008aa361
+1258361: ==> 0000001c: <Ret>: <Reg8: 1>
+1258362: 
+1258363: 
+~~~
+
+#### Function #30365 — => [Generator function #30365 "?anon_0_toggleRecordingStart" of 43 bytes]: 1 params, frame size=12, strict=1, exc handler=0, debug info=0  @ offset 0x007eb86c
+
+~~~text
+1258412: ==> 00000003: <LoadConstZero>: <Reg8: 0>
+1258413: ==> 00000005: <LoadConstZero>: <Reg8: 3>
+1258414: ==> 00000007: <CallBuiltin>: <Reg8: 2, UInt8: 47, UInt8: 2>  # Built-in function: [#47 copyRestArgs]
+1258415: ==> 0000000b: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+1258416: ==> 0000000f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+1258417: ==> 00000013: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+1258418: ==> 00000017: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>
+1258419: ==> 0000001b: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35907>  # Function: [#35907 ?anon_0_toggleRecordingStart of 463 bytes]: 1 params @ offset 0x008aa5ae
+1258420: ==> 00000020: <GetByIdShort>: <Reg8: 2, Reg8: 1, UInt8: 0, string_id: 101>  # String: 'next' (Identifier)
+1258421: ==> 00000025: <Call1>: <Reg8: 2, Reg8: 2, Reg8: 1>
+1258422: ==> 00000029: <Ret>: <Reg8: 1>
+1258423: 
+1258424: 
+~~~
+
+#### Function #30366 — => [Generator function #30366 "?anon_2_runRecordingStart" of 101 bytes]: 12 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb897
+
+~~~text
+1258431: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 25>
+1258432: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+1258433: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+1258434: ==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+1258435: ==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+1258436: ==> 00000011: <LoadParam>: <Reg8: 2, UInt8: 3>
+1258437: ==> 00000014: <StoreToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 2>
+1258438: ==> 00000018: <LoadParam>: <Reg8: 2, UInt8: 4>
+1258439: ==> 0000001b: <StoreToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 2>
+1258440: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+1258441: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+1258442: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+1258443: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+1258444: ==> 0000002d: <LoadParam>: <Reg8: 2, UInt8: 7>
+1258445: ==> 00000030: <StoreToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 2>
+1258446: ==> 00000034: <LoadParam>: <Reg8: 2, UInt8: 8>
+1258447: ==> 00000037: <StoreToEnvironment>: <Reg8: 1, UInt8: 7, Reg8: 2>
+1258448: ==> 0000003b: <LoadParam>: <Reg8: 2, UInt8: 9>
+1258449: ==> 0000003e: <StoreToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 2>
+1258450: ==> 00000042: <LoadParam>: <Reg8: 2, UInt8: 10>
+1258451: ==> 00000045: <StoreToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 2>
+1258452: ==> 00000049: <LoadParam>: <Reg8: 2, UInt8: 11>
+1258453: ==> 0000004c: <StoreToEnvironment>: <Reg8: 1, UInt8: 10, Reg8: 2>
+1258454: ==> 00000050: <LoadConstZero>: <Reg8: 0>
+1258455: ==> 00000052: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 23, Reg8: 0>
+1258456: ==> 00000056: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 24, Reg8: 0>
+1258457: ==> 0000005a: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 22, Reg8: 0>
+1258458: ==> 0000005e: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35908>  # Function: [#35908 ?anon_2_runRecordingStart of 7027 bytes]: 12 params @ offset 0x008aa77d
+1258459: ==> 00000063: <Ret>: <Reg8: 1>
+1258460: 
+1258461: 
+~~~
+
+#### Function #30372 — => [Generator function #30372 "?anon_2_toggleRecordingEnd" of 58 bytes]: 7 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eb9f5
+
+~~~text
+1258570: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>
+1258571: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+1258572: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+1258573: ==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+1258574: ==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+1258575: ==> 00000011: <LoadParam>: <Reg8: 2, UInt8: 3>
+1258576: ==> 00000014: <StoreToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 2>
+1258577: ==> 00000018: <LoadParam>: <Reg8: 2, UInt8: 4>
+1258578: ==> 0000001b: <StoreToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 2>
+1258579: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+1258580: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+1258581: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+1258582: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+1258583: ==> 0000002d: <LoadConstZero>: <Reg8: 0>
+1258584: ==> 0000002f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+1258585: ==> 00000033: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35911>  # Function: [#35911 ?anon_2_toggleRecordingEnd of 327 bytes]: 7 params @ offset 0x008ac7fb
+1258586: ==> 00000038: <Ret>: <Reg8: 1>
+1258587: 
+1258588: 
 ~~~
 
 #### Function #35905 — => [Function #35905 "?anon_0_keepAwakeOn" of 277 bytes]: 3 params, frame size=20, strict=1, exc handler=1, debug info=0  @ offset 0x008aa361
@@ -8679,6 +8838,19 @@ This section uses the complete checked-in raw HBC disassembly, not only pseudo-s
 1507526: ==> 00000143: <CallBuiltin>: <Reg8: 0, UInt8: 44, UInt8: 2>  # Built-in function: [#44 throwTypeError]
 1507527: 
 1507528: 
+~~~
+
+#### Function #38117 — => [Async function #38117 "" of 32 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x00900687
+
+~~~text
+1613355: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+1613356: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+1613357: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39139>  # Function: [#39139 ?anon_0_ of 20 bytes]: 1 params @ offset 0x0091bf98
+1613358: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+1613359: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+1613360: ==> 0000001e: <Ret>: <Reg8: 1>
+1613361: 
+1613362: 
 ~~~
 
 ### Closure creation references to the Keep Awake helpers
