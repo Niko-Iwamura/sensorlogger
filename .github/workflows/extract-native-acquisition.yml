@@ -106,6 +106,13 @@ jobs:
             rm -f "$zip_dest/smali_classes2/io/sentry/h3.smali"
           done
 
+          # The acquisition decode uses -r (no resources), which preserves
+          # AndroidManifest.xml as binary AXML. Decode the 1.72 manifest
+          # separately without disassembling DEX, then replace only that file
+          # in the full Smali tree consumed by trace_boot_start_1_72.py.
+          apktool d -f -s -o "$RUNNER_TEMP/apktool-1.72-manifest" "output/payload172/base.apk"
+          cp "$RUNNER_TEMP/apktool-1.72-manifest/AndroidManifest.xml" "$RUNNER_TEMP/apktool-1.72/AndroidManifest.xml"
+
           python3 - <<'PY'
           from pathlib import Path
           root = Path("output/native-zip-smali")
