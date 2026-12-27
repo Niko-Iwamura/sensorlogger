@@ -1,0 +1,53 @@
+name: Trace original Sensor Logger 1.72 subscription and entitlement
+
+concurrency:
+  group: original-apk-entitlement-172
+  cancel-in-progress: false
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - analysis/trace_entitlement_1_72.py
+      - .github/workflows/trace-entitlement-1-72.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out 1.72 analysis branch
+        uses: actions/checkout@v7
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 0
+
+      - name: Extract entitlement and subscription source windows
+        run: |
+          set -euo pipefail
+          python3 analysis/trace_entitlement_1_72.py
+
+      - name: Publish 1.72-only source trace
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace original 1.72 subscription and entitlement paths"
+            git fetch origin inspect-original-apks
+            git rebase origin/inspect-original-apks
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
+
+      - name: Upload source trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-sensorlogger-172-subscription-trace
+          path: analysis/SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md
+          if-no-files-found: error
+          retention-days: 30
