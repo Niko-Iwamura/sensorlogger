@@ -15446,6 +15446,143 @@ Function markers near range start: get (line 1181392); RenderSectionInternal (li
  1181755:                     r21 = r1.bind(r3)(r15);
 ~~~
 
+## setupRecordOnBoot helper implementation and callback context
+
+Pseudo-source range: 1,173,550–1,173,675
+
+The named 1.72 helper's full local branch and captured environment: it clears recordOnBoot or writes the sensorlogger://boot marker. Compare its capture environment with the Settings component's enabled-path closure call; do not equate synthetic closure-slot numbers across modules.
+
+Function markers near range start: onChange (line 1173311); BaseBadge (line 1173345); onPress (line 1173359); sortOverlayPermissions (line 1173410); ?anon_2_sortOverlayPermissions (line 1173416); ?anon_2_sortOverlayPermissions (line 1173420); onPress (line 1173474)
+
+~~~text
+ 1173550:                             r2 = r6;
+ 1173551:                             _closure1_slot2 = r6;
+ 1173552:                             throw r0;
+ 1173553: case 272: // try_end5 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4 // catch_target5
+ 1173554:                             CatchBlockStart(arg_register=5);
+ 1173555:                             r2 = r6;
+ 1173556:                             _closure1_slot2 = r6;
+ 1173557:                             throw r5;
+ 1173558: case 283:
+ 1173559:                             r5 = 1;
+ 1173560:                             if(!(r3 !== r5)) { _fun35279_ip = 314; continue _fun35279 }
+ 1173561: case 290:
+ 1173562:                             if(!(r3 !== r4)) { _fun35279_ip = 302; continue _fun35279 }
+ 1173563: case 294:
+ 1173564:                             r3 = {'value': undefined, 'done': true};
+ 1173565:                             return r3;
+ 1173566: case 302:
+ 1173567:                             r3 = {'value': null, 'done': true};
+ 1173568:                             r3[0] = r0;
+ 1173569:                             return r3;
+ 1173570: case 314:
+ 1173571:                             throw r0;
+ 1173572: case 316:
+ 1173573:                             r0 = 3;
+ 1173574:                             r2 = r0;
+ 1173575:                             _closure1_slot2 = r0;
+ 1173576:                             r10 = 'Generator functions may not be called on executing generators';
+ 1173577:                             r0 = throwTypeError(r11);
+ 1173578:                         }
+ 1173579:                     };
+ 1173580:                     return r1;
+ 1173581:                 };
+ 1173582:                 r1 = this;
+ 1173583:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1173584:                 return r2;
+ 1173585:             };
+ 1173586:             var _closure0_slot52 = r2;
+ 1173587:             r2 = async function(a0) { // Original name: setupRecordOnBoot, environment: r3
+ 1173588:                 r0 = undefined;
+ 1173589:                 r2 = undefined;
+ 1173590:                 r2 = arguments;
+ 1173591:                 r4 = r2;
+ 1173592:                 r3 = makeAsyncIterator;
+ 1173593:                 r2 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r2
+ 1173594:                     r2 = a0;
+ 1173595:                     var _closure1_slot0 = r2;
+ 1173596:                     r0 = 0;
+ 1173597:                     var _closure1_slot3 = r0;
+ 1173598:                     var _closure1_slot4 = r0;
+ 1173599:                     r1 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r1
+ 1173600:                         _fun35280: for(var _fun35280_ip = 0; ; ) switch(_fun35280_ip) {
+ 1173601: case 0:
+ 1173602:                             r0 = _closure1_slot4;
+ 1173603:                             r2 = r0;
+ 1173604:                             r4 = 2;
+ 1173605:                             if(!(r0 !== r4)) { _fun35280_ip = 344; continue _fun35280 }
+ 1173606: case 20:
+ 1173607:                             r0 = arguments[1];
+ 1173608:                             r3 = a0;
+ 1173609:                             r5 = r2;
+ 1173610:                             r6 = 3;
+ 1173611:                             if(!(r5 !== r6)) { _fun35280_ip = 311; continue _fun35280 }
+ 1173612: case 39: // try_start_0
+ 1173613:                             r2 = r4;
+ 1173614:                             _closure1_slot4 = r4;
+ 1173615:                             r7 = _closure1_slot3;
+ 1173616:                             r5 = 0;
+ 1173617:                             if(!(r5 !== r7)) { _fun35280_ip = 199; continue _fun35280 }
+ 1173618: case 59:
+ 1173619:                             r5 = 1;
+ 1173620:                             if(!(r3 !== r5)) { _fun35280_ip = 190; continue _fun35280 }
+ 1173621: case 69:
+ 1173622:                             if(!(r3 !== r4)) { _fun35280_ip = 171; continue _fun35280 }
+ 1173623: case 73:
+ 1173624:                             r7 = _closure1_slot1;
+ 1173625:                             _env_r7_slot1 = r0;
+ 1173626:                             r8 = _env_r7_slot1;
+ 1173627:                             r5 = _closure1_slot2;
+ 1173628:                             if(r8) { _fun35280_ip = 116; continue _fun35280 }
+ 1173629: case 92:
+ 1173630:                             r8 = _env_r5_slot26;
+ 1173631:                             r9 = r8.setRecordOnBoot;
+ 1173632:                             r8 = _env_r7_slot0;
+ 1173633:                             r7 = undefined;
+ 1173634:                             r7 = r9.bind(r7)(r8, r7);
+ 1173635:                             _fun35280_ip = 156; continue _fun35280;
+ 1173636: case 116:
+ 1173637:                             r7 = _env_r5_slot8;
+ 1173638:                             r7 = r7.default;
+ 1173639:                             r10 = r7.fs;
+ 1173640:                             r9 = r10.writeFile;
+ 1173641:                             r8 = _env_r5_slot43;
+ 1173642:                             r7 = 'utf8';
+ 1173643:                             r5 = 'sensorlogger://boot';
+ 1173644:                             r5 = r9.bind(r10)(r8, r5, r7);
+ 1173645: case 156:
+ 1173646:                             r2 = r6;
+ 1173647:                             _closure1_slot4 = r6;
+ 1173648: case 163: // try_end0
+ 1173649:                             r5 = {'value': undefined, 'done': true};
+ 1173650:                             return r5;
+ 1173651: case 171: // try_start_1
+ 1173652:                             r2 = r6;
+ 1173653:                             _closure1_slot4 = r6;
+ 1173654: case 178: // try_end1
+ 1173655:                             r5 = {'value': null, 'done': true};
+ 1173656:                             r5[0] = r0;
+ 1173657:                             return r5;
+ 1173658: case 190: // try_start_2
+ 1173659:                             r2 = r6;
+ 1173660:                             _closure1_slot4 = r6;
+ 1173661:                             throw r0;
+ 1173662: case 199:
+ 1173663:                             r5 = 1;
+ 1173664:                             if(!(r3 !== r5)) { _fun35280_ip = 291; continue _fun35280 }
+ 1173665: case 206:
+ 1173666:                             if(!(r3 !== r4)) { _fun35280_ip = 272; continue _fun35280 }
+ 1173667: case 210:
+ 1173668:                             var _closure1_slot2 = r7;
+ 1173669:                             var _closure1_slot1 = r9;
+ 1173670:                             r8 = _closure1_slot0;
+ 1173671:                             var _closure2_slot0 = r8;
+ 1173672:                             r8 = undefined;
+ 1173673:                             var _closure2_slot1 = r8;
+ 1173674:                             r7 = _closure0_slot52;
+ 1173675:                             r7 = r7.bind(r8)();
+~~~
+
 ## Exact Keep Awake and boot-handler symbol/reference census
 
 These names/closure slots are indexed across the entire reconstructed bundle. Definitions are separated from other references so that the component that actually invokes the behavior can be located.
@@ -24489,6 +24626,130 @@ Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 6
 ~~~
 
 Omitted 53 further hits.
+
+### \`setupRecordOnBoot\`
+
+Source-line hits: **3**
+
+#### Hit 1: pseudo-source line 1173587
+
+Nearby function markers: onChange (line 1173311); BaseBadge (line 1173345); onPress (line 1173359); sortOverlayPermissions (line 1173410); ?anon_2_sortOverlayPermissions (line 1173416); ?anon_2_sortOverlayPermissions (line 1173420); onPress (line 1173474); setupRecordOnBoot (line 1173587)
+
+~~~text
+ 1173573:                             r0 = 3;
+ 1173574:                             r2 = r0;
+ 1173575:                             _closure1_slot2 = r0;
+ 1173576:                             r10 = 'Generator functions may not be called on executing generators';
+ 1173577:                             r0 = throwTypeError(r11);
+ 1173578:                         }
+ 1173579:                     };
+ 1173580:                     return r1;
+ 1173581:                 };
+ 1173582:                 r1 = this;
+ 1173583:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1173584:                 return r2;
+ 1173585:             };
+ 1173586:             var _closure0_slot52 = r2;
+ 1173587:             r2 = async function(a0) { // Original name: setupRecordOnBoot, environment: r3
+ 1173588:                 r0 = undefined;
+ 1173589:                 r2 = undefined;
+ 1173590:                 r2 = arguments;
+ 1173591:                 r4 = r2;
+ 1173592:                 r3 = makeAsyncIterator;
+ 1173593:                 r2 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r2
+ 1173594:                     r2 = a0;
+ 1173595:                     var _closure1_slot0 = r2;
+ 1173596:                     r0 = 0;
+ 1173597:                     var _closure1_slot3 = r0;
+ 1173598:                     var _closure1_slot4 = r0;
+ 1173599:                     r1 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r1
+ 1173600:                         _fun35280: for(var _fun35280_ip = 0; ; ) switch(_fun35280_ip) {
+ 1173601: case 0:
+ 1173602:                             r0 = _closure1_slot4;
+ 1173603:                             r2 = r0;
+ 1173604:                             r4 = 2;
+ 1173605:                             if(!(r0 !== r4)) { _fun35280_ip = 344; continue _fun35280 }
+~~~
+
+#### Hit 2: pseudo-source line 1173593
+
+Nearby function markers: BaseBadge (line 1173345); onPress (line 1173359); sortOverlayPermissions (line 1173410); ?anon_2_sortOverlayPermissions (line 1173416); ?anon_2_sortOverlayPermissions (line 1173420); onPress (line 1173474); setupRecordOnBoot (line 1173587); ?anon_0_setupRecordOnBoot (line 1173593)
+
+~~~text
+ 1173579:                     };
+ 1173580:                     return r1;
+ 1173581:                 };
+ 1173582:                 r1 = this;
+ 1173583:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1173584:                 return r2;
+ 1173585:             };
+ 1173586:             var _closure0_slot52 = r2;
+ 1173587:             r2 = async function(a0) { // Original name: setupRecordOnBoot, environment: r3
+ 1173588:                 r0 = undefined;
+ 1173589:                 r2 = undefined;
+ 1173590:                 r2 = arguments;
+ 1173591:                 r4 = r2;
+ 1173592:                 r3 = makeAsyncIterator;
+ 1173593:                 r2 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r2
+ 1173594:                     r2 = a0;
+ 1173595:                     var _closure1_slot0 = r2;
+ 1173596:                     r0 = 0;
+ 1173597:                     var _closure1_slot3 = r0;
+ 1173598:                     var _closure1_slot4 = r0;
+ 1173599:                     r1 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r1
+ 1173600:                         _fun35280: for(var _fun35280_ip = 0; ; ) switch(_fun35280_ip) {
+ 1173601: case 0:
+ 1173602:                             r0 = _closure1_slot4;
+ 1173603:                             r2 = r0;
+ 1173604:                             r4 = 2;
+ 1173605:                             if(!(r0 !== r4)) { _fun35280_ip = 344; continue _fun35280 }
+ 1173606: case 20:
+ 1173607:                             r0 = arguments[1];
+ 1173608:                             r3 = a0;
+ 1173609:                             r5 = r2;
+ 1173610:                             r6 = 3;
+ 1173611:                             if(!(r5 !== r6)) { _fun35280_ip = 311; continue _fun35280 }
+~~~
+
+#### Hit 3: pseudo-source line 1173599
+
+Nearby function markers: onPress (line 1173359); sortOverlayPermissions (line 1173410); ?anon_2_sortOverlayPermissions (line 1173416); ?anon_2_sortOverlayPermissions (line 1173420); onPress (line 1173474); setupRecordOnBoot (line 1173587); ?anon_0_setupRecordOnBoot (line 1173593); ?anon_0_setupRecordOnBoot (line 1173599)
+
+~~~text
+ 1173585:             };
+ 1173586:             var _closure0_slot52 = r2;
+ 1173587:             r2 = async function(a0) { // Original name: setupRecordOnBoot, environment: r3
+ 1173588:                 r0 = undefined;
+ 1173589:                 r2 = undefined;
+ 1173590:                 r2 = arguments;
+ 1173591:                 r4 = r2;
+ 1173592:                 r3 = makeAsyncIterator;
+ 1173593:                 r2 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r2
+ 1173594:                     r2 = a0;
+ 1173595:                     var _closure1_slot0 = r2;
+ 1173596:                     r0 = 0;
+ 1173597:                     var _closure1_slot3 = r0;
+ 1173598:                     var _closure1_slot4 = r0;
+ 1173599:                     r1 = function* (a0) { // Original name: ?anon_0_setupRecordOnBoot, environment: r1
+ 1173600:                         _fun35280: for(var _fun35280_ip = 0; ; ) switch(_fun35280_ip) {
+ 1173601: case 0:
+ 1173602:                             r0 = _closure1_slot4;
+ 1173603:                             r2 = r0;
+ 1173604:                             r4 = 2;
+ 1173605:                             if(!(r0 !== r4)) { _fun35280_ip = 344; continue _fun35280 }
+ 1173606: case 20:
+ 1173607:                             r0 = arguments[1];
+ 1173608:                             r3 = a0;
+ 1173609:                             r5 = r2;
+ 1173610:                             r6 = 3;
+ 1173611:                             if(!(r5 !== r6)) { _fun35280_ip = 311; continue _fun35280 }
+ 1173612: case 39: // try_start_0
+ 1173613:                             r2 = r4;
+ 1173614:                             _closure1_slot4 = r4;
+ 1173615:                             r7 = _closure1_slot3;
+ 1173616:                             r5 = 0;
+ 1173617:                             if(!(r5 !== r7)) { _fun35280_ip = 199; continue _fun35280 }
+~~~
 
 ### \`setRecordOnBoot\`
 
