@@ -169,18 +169,54 @@ def main() -> None:
                     "android.intent.action.LOCKED_BOOT_COMPLETED",
                     "android.intent.action.QUICKBOOT_POWERON"}
     boot_receivers = [c for c in components if c["kind"] == "receiver" and set(c["actions"]) & boot_actions]
-    report += ["", "## 4. Static conclusion", ""]
-    if boot_receivers:
-        report.append("The decoded 1.72 manifest declares a receiver with a standard boot action. Its DEX implementation still needs to be followed before claiming that it starts recording.")
+    report += ["", "## 4. App-owned boot receiver DEX implementation", ""]
+    app_receiver_name = "com.reactlibrary.SenBootReceiver"
+    app_receiver = next((c for c in boot_receivers if c["name"] == app_receiver_name), None)
+    receiver_path = None
+    if app_receiver:
+        descriptor = "L" + app_receiver_name.replace(".", "/") + ";"
+        receiver_body = None
+        for candidate in smali_files:
+            try:
+                candidate_body = candidate.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if descriptor in candidate_body.splitlines()[0:20]:
+                receiver_path, receiver_body = candidate, candidate_body
+                break
+        if receiver_path and receiver_body is not None:
+            receiver_lines = receiver_body.splitlines()
+            report += [
+                f"- Manifest component: {app_receiver_name}",
+                f"- Enabled: {app_receiver['enabled']}; exported: {app_receiver['exported']}",
+                f"- Intent actions: {', '.join(app_receiver['actions'])}",
+                f"- Declared RECEIVE_BOOT_COMPLETED: {'yes' if 'android.permission.RECEIVE_BOOT_COMPLETED' in permissions else 'no'}",
+                f"- DEX source: {receiver_path.relative_to(args.decoded_apk)} ({len(receiver_lines)} lines)",
+                "",
+                "~~~smali",
+                *receiver_lines,
+                "~~~",
+                "",
+            ]
+        else:
+            report += [f"- Manifest declares {app_receiver_name}, but its Smali descriptor was not located in the decoded base APK.", ""]
+    else:
+        report += ["- No app-owned com.reactlibrary.SenBootReceiver with a standard boot action is declared.", ""]
+
+    report += ["", "## 5. Static conclusion", ""]
+    if app_receiver and receiver_path:
+        report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED; the receiver's full DEX/Smali implementation is reproduced above. Follow its method calls before deciding whether it consumes the marker, launches an Activity, or starts acquisition.")
+    elif boot_receivers:
+        report.append("The decoded 1.72 manifest declares standard boot-action receivers, but the app-owned Sensor Logger receiver implementation was not found in the decoded base APK. Do not equate framework/library receivers with the app's recording feature.")
     else:
         report.append("The decoded 1.72 manifest declares no receiver with a standard Android boot action. A RECEIVE_BOOT_COMPLETED permission by itself does not register a receiver.")
     report += [
         "",
         "The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDirectory/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.",
         "",
-        "The marker is application data, not an Android boot event registration. The sensorlogger://boot URI may be a deep-link payload or integration token; its presence alone does not establish that Android launches the app after reboot.",
+        "The marker file alone is not Android broadcast registration; in this APK, the manifest separately declares the custom SenBootReceiver. The sensorlogger://boot payload must be followed through the receiver/Activity/JS path before claiming that boot actually starts a recording.",
         "",
-        "**Rebuild scope:** do not reproduce the original Study/subscription gate or treat the original marker convention as a feature requirement. Any local boot-start implementation must be designed independently around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.",
+        "**Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.",
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
