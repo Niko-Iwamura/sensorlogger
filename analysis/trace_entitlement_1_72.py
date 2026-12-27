@@ -185,20 +185,59 @@ def main() -> None:
             report += [f"#### Occurrence {n}: pseudo-source line {index+1}", "",
                        "~~~text", clip(lines, index, 10, after), "~~~", ""]
 
-    report += ["## 4. Subscription state write-call census", ""]
-    write_patterns = re.compile(
-        r"(?:\\.setSubscription\\b|\\['setSubscription'\\]|\\.subscription\\s*=|"
-        r"\\['subscription'\\]\\s*=|\\.setState\\b|\\.updateState\\b)",
-        re.I,
-    )
-    write_hits = [i for i, line in enumerate(lines) if write_patterns.search(line)]
-    report += [f"Direct candidate state-write lines: {len(write_hits)}", "",
-               "Each candidate is shown with nearby context. Internal RevenueCat SDK customer-info fields are included by the broad scan and must not be confused with the app's shared subscription state.", ""]
-    for n, index in enumerate(write_hits[:240], 1):
-        report += [f"### Write candidate {n}: source line {index+1}", "",
-                   f"Nearby function markers: {marker_context(lines, index)}", "",
-                   "~~~text", clip(lines, index, 7, 12), "~~~", ""]
 
+    report += [
+        "## 4. Exact 1.72 shared-subscription call-site census",
+        "",
+        "This section narrows the search to the app's own `getSubscription`, `setSubscription`, `reloadRevenueCat`, `useCustomerInfoSync` and `subscriptionNag` symbols. RevenueCat SDK-internal `subscription` properties and unrelated React `setState` calls are not treated as writes to the app's shared state.",
+        "",
+    ]
+    exact_terms = [
+        "setSubscription", "reloadRevenueCat", "useCustomerInfoSync",
+        "getSubscription", "subscriptionNag",
+    ]
+    exact_hits: dict[str, list[int]] = {}
+    for term in exact_terms:
+        hits = [i for i, line in enumerate(lines) if term in line]
+        exact_hits[term] = hits
+        report += [f"### `{term}`", "", f"Source-line hits: **{len(hits)}**", ""]
+        for index in hits[:180]:
+            report += [
+                f"#### Source line {index+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, index)}",
+                "",
+                "~~~text",
+                clip(lines, index, 7, 12),
+                "~~~",
+                "",
+            ]
+
+    report += [
+        "## 5. Targeted 1.72 call-chain and feature-state windows",
+        "",
+        "The windows below are numeric locations in the reconstructed 1.72 pseudo-source. They are source-position locators, not raw HBC byte offsets. Each must be interpreted with the nearest function markers and checked against the raw HBC before treating register-level decompiler output as definitive.",
+        "",
+    ]
+    TARGET_WINDOWS = [
+        ("Entitlement state helpers", 573400, 573555),
+        ("subscriptionNag definition", 685680, 685780),
+        ("Purchases provider hooks and RevenueCat sync", 711420, 711675),
+        ("Shared application state default with subscription/customerId fields", 1443250, 1443375),
+        ("Application boot or settings path referencing reloadRevenueCat", 684575, 684640),
+        ("Additional RevenueCat refresh call site", 1447710, 1447775),
+        ("Restore purchase button and success/failure handling", 1366420, 1366755),
+        ("Purchase screen and current product state", 1475080, 1476175),
+        ("Manage subscription and current subscription presentation", 1476170, 1476520),
+        ("Recording admission and maximum recordings feature gate", 1440320, 1440635),
+        ("Bluetooth and subscription gates", 1451120, 1451245),
+        ("Export format and filename subscription gates", 1374020, 1374685),
+        ("Rule engine subscriber gate", 1526780, 1526860),
+    ]
+    for title, lo, hi in TARGET_WINDOWS:
+        report += [f"### {title}", "", f"Pseudo-source positions: {lo:,}–{hi:,}", "", "~~~text"]
+        report += [f"{i+1:>8}: {lines[i][:1800]}" for i in range(max(0, lo-1), min(len(lines), hi))]
+        report += ["~~~", ""]
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(report), encoding="utf-8")
