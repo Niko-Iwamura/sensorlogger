@@ -7,6 +7,594 @@
 - Input: analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz
 - Pseudo-source lines: 1,552,155
 
+## LoggerScreen Keep Awake mode application and restoration
+
+Pseudo-source range: 1,440,037–1,440,210
+
+The exact keepAwakeOn/keepAwakeOff functions, their mode dispatch, Proximity Lock bridge call, ExpoKeepAwake calls and system brightness operations.
+
+Function markers near range start: disconnectMqtt (line 1440037)
+
+~~~text
+ 1440037:             r7 = function() { // Original name: disconnectMqtt, environment: r6
+ 1440038:                 _fun21607: for(var _fun21607_ip = 0; ; ) switch(_fun21607_ip) {
+ 1440039: case 0:
+ 1440040:                     r3 = _closure0_slot126;
+ 1440041:                     r1 = null;
+ 1440042:                     if(!(r3 != r1)) { _fun21607_ip = 38; continue _fun21607 }
+ 1440043: case 13:
+ 1440044:                     r3 = _closure0_slot46;
+ 1440045:                     r4 = r3.disconnect;
+ 1440046:                     r3 = _closure0_slot126;
+ 1440047:                     r0 = undefined;
+ 1440048:                     r3 = r4.bind(r0)(r3);
+ 1440049:                     _closure0_slot126 = r1;
+ 1440050: case 38:
+ 1440051:                     r1 = undefined;
+ 1440052:                     return r1;
+ 1440053:                 }
+ 1440054:             };
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+ 1440075:                             if(!(r0 !== r4)) { _fun35905_ip = 259; continue _fun35905 }
+ 1440076: case 20:
+ 1440077:                             r0 = a1;
+ 1440078:                             r3 = a0;
+ 1440079:                             r5 = r2;
+ 1440080:                             r6 = 3;
+ 1440081:                             if(!(r5 !== r6)) { _fun35905_ip = 226; continue _fun35905 }
+ 1440082: case 39: // try_start_0
+ 1440083:                             r2 = r4;
+ 1440084:                             _closure1_slot2 = r4;
+ 1440085:                             r5 = 1;
+ 1440086:                             if(!(r3 !== r5)) { _fun35905_ip = 206; continue _fun35905 }
+ 1440087: case 56:
+ 1440088:                             if(!(r3 !== r4)) { _fun35905_ip = 187; continue _fun35905 }
+ 1440089: case 63:
+ 1440090:                             r8 = _closure1_slot0;
+ 1440091:                             r10 = _closure1_slot1;
+ 1440092:                             r7 = _closure0_slot14;
+ 1440093:                             r7 = r7.setProximityLock;
+ 1440094:                             r9 = undefined;
+ 1440095:                             r7 = r7.bind(r9)(r10);
+ 1440096:                             _closure0_slot143 = r8;
+ 1440097:                             r7 = 'Off';
+ 1440098:                             if(!(r8 !== r7)) { _fun35905_ip = 172; continue _fun35905 }
+ 1440099: case 103:
+ 1440100:                             r7 = _closure0_slot9;
+ 1440101:                             r7 = r7.activateKeepAwakeAsync;
+ 1440102:                             r7 = r7.bind(r9)();
+ 1440103:                             r7 = 'On';
+ 1440104:                             if(!(r8 !== r7)) { _fun35905_ip = 157; continue _fun35905 }
+ 1440105: case 125:
+ 1440106:                             r8 = _closure0_slot7;
+ 1440107:                             r7 = r8.setBrightnessAsync;
+ 1440108:                             r5 = 0;
+ 1440109:                             r5 = r7.bind(r8)(r5);
+ 1440110:                             r2 = r6;
+ 1440111:                             _closure1_slot2 = r6;
+ 1440112: case 149: // try_end0
+ 1440113:                             r5 = {'value': undefined, 'done': true};
+ 1440114:                             return r5;
+ 1440115: case 157: // try_start_1
+ 1440116:                             r2 = r6;
+ 1440117:                             _closure1_slot2 = r6;
+ 1440118: case 164: // try_end1
+ 1440119:                             r5 = {'value': undefined, 'done': true};
+ 1440120:                             return r5;
+ 1440121: case 172: // try_start_2
+ 1440122:                             r2 = r6;
+ 1440123:                             _closure1_slot2 = r6;
+ 1440124: case 179: // try_end2
+ 1440125:                             r5 = {'value': undefined, 'done': true};
+ 1440126:                             return r5;
+ 1440127: case 187: // try_start_3
+ 1440128:                             r2 = r6;
+ 1440129:                             _closure1_slot2 = r6;
+ 1440130: case 194: // try_end3
+ 1440131:                             r5 = {'value': null, 'done': true};
+ 1440132:                             r5[0] = r0;
+ 1440133:                             return r5;
+ 1440134: case 206: // try_start_4
+ 1440135:                             r2 = r6;
+ 1440136:                             _closure1_slot2 = r6;
+ 1440137:                             throw r0;
+ 1440138: case 215: // try_end4 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+ 1440139:                             CatchBlockStart(arg_register=5);
+ 1440140:                             r2 = r6;
+ 1440141:                             _closure1_slot2 = r6;
+ 1440142:                             throw r5;
+ 1440143: case 226:
+ 1440144:                             r5 = 1;
+ 1440145:                             if(!(r3 !== r5)) { _fun35905_ip = 257; continue _fun35905 }
+ 1440146: case 233:
+ 1440147:                             if(!(r3 !== r4)) { _fun35905_ip = 245; continue _fun35905 }
+ 1440148: case 237:
+ 1440149:                             r3 = {'value': undefined, 'done': true};
+ 1440150:                             return r3;
+ 1440151: case 245:
+ 1440152:                             r3 = {'value': null, 'done': true};
+ 1440153:                             r3[0] = r0;
+ 1440154:                             return r3;
+ 1440155: case 257:
+ 1440156:                             throw r0;
+ 1440157: case 259:
+ 1440158:                             r0 = 3;
+ 1440159:                             r2 = r0;
+ 1440160:                             _closure1_slot2 = r0;
+ 1440161:                             r11 = 'Generator functions may not be called on executing generators';
+ 1440162:                             r0 = throwTypeError(r12);
+ 1440163:                         }
+ 1440164:                     };
+ 1440165:                     return r1;
+ 1440166:                 };
+ 1440167:                 r1 = this;
+ 1440168:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1440169:                 return r2;
+ 1440170:             };
+ 1440171:             var _closure0_slot144 = r7;
+ 1440172:             r7 = function(a0) { // Original name: keepAwakeOff, environment: r6
+ 1440173:                 _fun21609: for(var _fun21609_ip = 0; ; ) switch(_fun21609_ip) {
+ 1440174: case 0:
+ 1440175:                     r3 = _closure0_slot14;
+ 1440176:                     r3 = r3.setProximityLock;
+ 1440177:                     r1 = false;
+ 1440178:                     r0 = undefined;
+ 1440179:                     r3 = r3.bind(r0)(r1);
+ 1440180:                     r1 = null;
+ 1440181:                     _closure0_slot143 = r1;
+ 1440182:                     r3 = _closure0_slot142;
+ 1440183:                     if(!r3) { _fun21609_ip = 56; continue _fun21609 }
+ 1440184: case 35:
+ 1440185:                     r3 = global;
+ 1440186:                     r4 = r3.clearTimeout;
+ 1440187:                     r3 = _closure0_slot142;
+ 1440188:                     r3 = r4.bind(r0)(r3);
+ 1440189:                     _closure0_slot142 = r1;
+ 1440190: case 56:
+ 1440191:                     r4 = a0;
+ 1440192:                     r3 = 'Off';
+ 1440193:                     if(!(r4 !== r3)) { _fun21609_ip = 107; continue _fun21609 }
+ 1440194: case 67:
+ 1440195:                     r3 = _closure0_slot9;
+ 1440196:                     r3 = r3.deactivateKeepAwake;
+ 1440197:                     r3 = r3.bind(r0)();
+ 1440198:                     r3 = 'On';
+ 1440199:                     if(!(r4 !== r3)) { _fun21609_ip = 105; continue _fun21609 }
+ 1440200: case 89:
+ 1440201:                     r3 = _closure0_slot7;
+ 1440202:                     r2 = r3.restoreSystemBrightnessAsync;
+ 1440203:                     r2 = r2.bind(r3)();
+ 1440204:                     return r0;
+ 1440205: case 105:
+ 1440206:                     return r0;
+ 1440207: case 107:
+ 1440208:                     return r0;
+ 1440209:                 }
+ 1440210:             };
+~~~
+
+## LoggerScreen recording-end and Keep Awake state capture
+
+Pseudo-source range: 1,444,324–1,444,450
+
+The recording-end handler captures the saved Keep Awake mode and its active-study context. Check where keepAwakeOff is invoked during stop/cleanup.
+
+Function markers near range start: getStreamHintBar (line 1444186); onPress (line 1444257); onPress (line 1444279); toggleRecordingEnd (line 1444324)
+
+~~~text
+ 1444324:             r7 = async function(a0, a1, a2, a3, a4, a5) { // Original name: toggleRecordingEnd, environment: r6
+ 1444325:                 r0 = undefined;
+ 1444326:                 r2 = undefined;
+ 1444327:                 r2 = arguments;
+ 1444328:                 r4 = r2;
+ 1444329:                 r3 = makeAsyncIterator;
+ 1444330:                 r2 = function* (a0, a1, a2, a3, a4, a5) { // Original name: ?anon_2_toggleRecordingEnd, environment: r2
+ 1444331:                     r2 = a0;
+ 1444332:                     var _closure1_slot0 = r2;
+ 1444333:                     r2 = a1;
+ 1444334:                     var _closure1_slot1 = r2;
+ 1444335:                     r2 = a2;
+ 1444336:                     var _closure1_slot2 = r2;
+ 1444337:                     r2 = a3;
+ 1444338:                     var _closure1_slot3 = r2;
+ 1444339:                     r2 = a4;
+ 1444340:                     var _closure1_slot4 = r2;
+ 1444341:                     r2 = a5;
+ 1444342:                     var _closure1_slot5 = r2;
+ 1444343:                     r0 = 0;
+ 1444344:                     var _closure1_slot6 = r0;
+ 1444345:                     r1 = function* (a0, a1, a2, a3, a4, a5) { // Original name: ?anon_2_toggleRecordingEnd, environment: r1
+ 1444346:                         _fun35911: for(var _fun35911_ip = 0; ; ) switch(_fun35911_ip) {
+ 1444347: case 0:
+ 1444348:                             r0 = _closure1_slot6;
+ 1444349:                             r2 = r0;
+ 1444350:                             r4 = 2;
+ 1444351:                             if(!(r0 !== r4)) { _fun35911_ip = 309; continue _fun35911 }
+ 1444352: case 20:
+ 1444353:                             r0 = a1;
+ 1444354:                             r3 = a0;
+ 1444355:                             r5 = r2;
+ 1444356:                             r6 = 3;
+ 1444357:                             if(!(r5 !== r6)) { _fun35911_ip = 276; continue _fun35911 }
+ 1444358: case 39: // try_start_0
+ 1444359:                             r2 = r4;
+ 1444360:                             _closure1_slot6 = r4;
+ 1444361:                             r5 = 1;
+ 1444362:                             if(!(r3 !== r5)) { _fun35911_ip = 256; continue _fun35911 }
+ 1444363: case 56:
+ 1444364:                             if(!(r3 !== r4)) { _fun35911_ip = 237; continue _fun35911 }
+ 1444365: case 63:
+ 1444366:                             r8 = _closure1_slot0;
+ 1444367:                             var _closure1_slot0 = r8;
+ 1444368:                             r12 = _closure1_slot1;
+ 1444369:                             var _closure1_slot1 = r12;
+ 1444370:                             r8 = _closure1_slot2;
+ 1444371:                             var _closure1_slot2 = r8;
+ 1444372:                             r9 = _closure1_slot3;
+ 1444373:                             r8 = _closure1_slot4;
+ 1444374:                             var _closure1_slot3 = r8;
+ 1444375:                             r8 = _closure1_slot5;
+ 1444376:                             r10 = _closure0_slot38;
+ 1444377:                             r13 = r10.getWorkflow;
+ 1444378:                             r11 = undefined;
+ 1444379:                             r13 = r13.bind(r11)(r12);
+ 1444380:                             var _closure1_slot4 = r13;
+ 1444381:                             r13 = r10.getKeepAwake;
+ 1444382:                             r13 = r13.bind(r11)(r12);
+ 1444383:                             var _closure1_slot5 = r13;
+ 1444384:                             r10 = r10.getActiveStudy;
+ 1444385:                             r10 = r10.bind(r11)(r12);
+ 1444386:                             var _closure1_slot6 = r10;
+ 1444387:                             if(!r8) { _fun35911_ip = 205; continue _fun35911 }
+ 1444388: case 167:
+ 1444389:                             r8 = null;
+ 1444390:                             if(!(r10 != r8)) { _fun35911_ip = 205; continue _fun35911 }
+ 1444391: case 173:
+ 1444392:                             r8 = _closure0_slot72;
+ 1444393:                             if(!r8) { _fun35911_ip = 205; continue _fun35911 }
+ 1444394: case 180:
+ 1444395:                             r8 = _closure0_slot18;
+ 1444396:                             r10 = r8.sendMessage;
+ 1444397:                             r8 = {'alert': 'Recording saved. Upload it from your phone to contribute to the study.'};
+ 1444398:                             r8 = r10.bind(r11)(r8);
+ 1444399: case 205:
+ 1444400:                             r8 = _closure0_slot97;
+ 1444401:                             r7 = 0;
+ 1444402:                             r5 = async function() { // Environment: r5
+ 1444403:                                 r0 = undefined;
+ 1444404:                                 r1 = undefined;
+ 1444405:                                 r1 = arguments;
+ 1444406:                                 r4 = r1;
+ 1444407:                                 r3 = makeAsyncIterator;
+ 1444408:                                 r2 = function* () { // Original name: ?anon_0_, environment: r1
+ 1444409:                                     r0 = 0;
+ 1444410:                                     var _closure2_slot5 = r0;
+ 1444411:                                     var _closure2_slot6 = r0;
+ 1444412:                                     r1 = function* () { // Original name: ?anon_0_, environment: r1
+ 1444413:                                         _fun39638: for(var _fun39638_ip = 0; ; ) switch(_fun39638_ip) {
+ 1444414: case 0:
+ 1444415:                                             r0 = _closure2_slot6;
+ 1444416:                                             r2 = r0;
+ 1444417:                                             r4 = 2;
+ 1444418:                                             if(!(r0 !== r4)) { _fun39638_ip = 1134; continue _fun39638 }
+ 1444419: case 20:
+ 1444420:                                             r0 = arguments[1];
+ 1444421:                                             r3 = arguments[0];
+ 1444422:                                             r5 = r2;
+ 1444423:                                             r6 = 3;
+ 1444424:                                             if(!(r5 !== r6)) { _fun39638_ip = 1101; continue _fun39638 }
+ 1444425: case 39: // try_start_0
+ 1444426:                                             r2 = r4;
+ 1444427:                                             _closure2_slot6 = r4;
+ 1444428:                                             r7 = _closure2_slot5;
+ 1444429:                                             r11 = 0;
+ 1444430:                                             if(!(r11 !== r7)) { _fun39638_ip = 859; continue _fun39638 }
+ 1444431: case 59:
+ 1444432:                                             r5 = 1;
+ 1444433:                                             if(!(r5 !== r7)) { _fun39638_ip = 691; continue _fun39638 }
+ 1444434: case 69:
+ 1444435:                                             if(!(r3 !== r5)) { _fun39638_ip = 682; continue _fun39638 }
+ 1444436: case 76:
+ 1444437:                                             if(!(r3 !== r4)) { _fun39638_ip = 663; continue _fun39638 }
+ 1444438: case 83:
+ 1444439:                                             r7 = _closure2_slot3;
+ 1444440:                                             _env_r7_slot1 = r0;
+ 1444441:                                             r10 = _env_r7_slot0;
+ 1444442:                                             r8 = null;
+ 1444443:                                             if(!(r10 != r8)) { _fun39638_ip = 134; continue _fun39638 }
+ 1444444: case 101:
+ 1444445:                                             r7 = _closure2_slot3;
+ 1444446:                                             r9 = r10.finish;
+ 1444447:                                             r10 = r9.bind(r10)();
+ 1444448:                                             r9 = r10.catch;
+ 1444449:                                             r7 = function(a0) { // Environment: r7
+ 1444450:                                                 r2 = _closure1_slot4;
+~~~
+
+## Recording-screen Keep Awake state read and related capture setup
+
+Pseudo-source range: 1,447,140–1,447,260
+
+A second consumer of the Keep Awake state near the recording UI; identify whether it affects microphone/camera preview or recording lifecycle.
+
+Function markers near range start: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+ 1447140:                             r3 = _closure0_slot105;
+ 1447141:                             r5 = r4.bind(r5)(r3);
+ 1447142:                             r4 = r5.forEach;
+ 1447143:                             r3 = /* fn#30347 already emitted */;
+ 1447144:                             r3 = r4.bind(r5)(r3);
+ 1447145:                             r2 = _closure0_slot106;
+ 1447146:                             r0 = 0;
+ 1447147:                             r2['global'] = r0;
+ 1447148: case 66:
+ 1447149:                             r1 = undefined;
+ 1447150:                             return r1;
+ 1447151:                         }
+ 1447152:                     };
+ 1447153:                     r5 = r11.bind(r49)(r5, r7);
+ 1447154:                     r7 = r49.useEffect;
+ 1447155:                     r5 = new Array(1);
+ 1447156:                     r5[0] = r0;
+ 1447157:                     r0 = function() { // Environment: r22
+ 1447158:                         r3 = _closure1_slot26;
+ 1447159:                         _closure0_slot108 = r3;
+ 1447160:                         r3 = global;
+ 1447161:                         r4 = r3.Object;
+ 1447162:                         r3 = r4.keys;
+ 1447163:                         r2 = _closure0_slot105;
+ 1447164:                         r3 = r3.bind(r4)(r2);
+ 1447165:                         r2 = r3.forEach;
+ 1447166:                         r1 = function(a0) { // Environment: r1
+ 1447167:                             _fun35921: for(var _fun35921_ip = 0; ; ) switch(_fun35921_ip) {
+ 1447168: case 0:
+ 1447169:                                 r3 = a0;
+ 1447170:                                 r2 = _closure0_slot105;
+ 1447171:                                 r1 = r2[r3];
+ 1447172:                                 r4 = r1.length;
+ 1447173:                                 r1 = _closure1_slot26;
+ 1447174:                                 if(!(r4 > r1)) { _fun35921_ip = 51; continue _fun35921 }
+ 1447175: case 30:
+ 1447176:                                 r5 = r2[r3];
+ 1447177:                                 r4 = r5.slice;
+ 1447178:                                 r1 = -r1;
+ 1447179:                                 r1 = r4.bind(r5)(r1);
+ 1447180:                                 r2[r3] = r1;
+ 1447181: case 51:
+ 1447182:                                 r0 = undefined;
+ 1447183:                                 return r0;
+ 1447184:                             }
+ 1447185:                         };
+ 1447186:                         r1 = r2.bind(r3)(r1);
+ 1447187:                         r0 = undefined;
+ 1447188:                         return r0;
+ 1447189:                     };
+ 1447190:                     r0 = r7.bind(r49)(r0, r5);
+ 1447191:                     r0 = r3.getConfirmEnding;
+ 1447192:                     r0 = r0.bind(r4)(r2);
+ 1447193:                     _closure1_slot28 = r0;
+ 1447194:                     r0 = r3.getAccentColor;
+ 1447195:                     r28 = r0.bind(r4)(r2);
+ 1447196:                     _closure1_slot29 = r28;
+ 1447197:                     r0 = r3.getHttpPush;
+ 1447198:                     r55 = r0.bind(r4)(r2);
+ 1447199:                     _closure1_slot30 = r55;
+ 1447200:                     r0 = r3.getMqtt;
+ 1447201:                     r53 = r0.bind(r4)(r2);
+ 1447202:                     _closure1_slot31 = r53;
+ 1447203:                     r0 = r3.getStream;
+ 1447204:                     r54 = r0.bind(r4)(r2);
+ 1447205:                     _closure1_slot32 = r54;
+ 1447206:                     r0 = r3.getNtp;
+ 1447207:                     r18 = r0.bind(r4)(r2);
+ 1447208:                     _closure1_slot33 = r18;
+ 1447209:                     r0 = r49.useRef;
+ 1447210:                     r0 = r0.bind(r49)(r27);
+ 1447211:                     _closure1_slot34 = r0;
+ 1447212:                     r0 = _closure0_slot21;
+ 1447213:                     r0 = r0.useSharedValue;
+ 1447214:                     r59 = r0.bind(r4)(r25);
+ 1447215:                     _closure1_slot35 = r59;
+ 1447216:                     r0 = r3.getImageQuality;
+ 1447217:                     r63 = r0.bind(r4)(r2);
+ 1447218:                     _closure1_slot36 = r63;
+ 1447219:                     r0 = r3.getActiveStudy;
+ 1447220:                     r48 = r0.bind(r4)(r2);
+ 1447221:                     _closure1_slot37 = r48;
+ 1447222:                     r0 = r3.getKeepAwake;
+ 1447223:                     r0 = r0.bind(r4)(r2);
+ 1447224:                     _closure1_slot38 = r0;
+ 1447225:                     r0 = r3.getSensorEnabled;
+ 1447226:                     r7 = 'Microphone';
+ 1447227:                     r0 = r0.bind(r4)(r2, r7);
+ 1447228:                     if(!r0) { _fun21628_ip = 1960; continue _fun21628 }
+ 1447229: case 1940:
+ 1447230:                     r5 = r3.getSensorSpeed;
+ 1447231:                     r7 = r5.bind(r4)(r2, r7);
+ 1447232:                     r5 = 'disable';
+ 1447233:                     r0 = r7 !== r5;
+ 1447234: case 1960:
+ 1447235:                     _closure1_slot39 = r0;
+ 1447236:                     r0 = r3.getRulesEnabled;
+ 1447237:                     r24 = r0.bind(r4)(r2);
+ 1447238:                     _closure1_slot40 = r24;
+ 1447239:                     r0 = r3.getRules;
+ 1447240:                     r15 = r0.bind(r4)(r2);
+ 1447241:                     r17 = r15.length;
+ 1447242:                     _closure1_slot41 = r17;
+ 1447243:                     r0 = r3.getSensorSectionOrder;
+ 1447244:                     r11 = r0.bind(r4)(r2);
+ 1447245:                     r0 = r3.getCheckpoint;
+ 1447246:                     r0 = r0.bind(r4)(r2);
+ 1447247:                     r5 = r3.getAnnotationPresets;
+ 1447248:                     r5 = r5.bind(r4)(r2);
+ 1447249:                     r7 = r3.getCustomerId;
+ 1447250:                     r45 = r7.bind(r4)(r2);
+ 1447251:                     _closure1_slot42 = r45;
+ 1447252:                     r39 = r48 != r27;
+ 1447253:                     _closure1_slot43 = r39;
+ 1447254:                     r23 = r14 == r27;
+ 1447255:                     r7 = undefined;
+ 1447256:                     if(r23) { _fun21628_ip = 2070; continue _fun21628 }
+ 1447257: case 2064:
+ 1447258:                     r7 = r14.Watch;
+ 1447259: case 2070:
+ 1447260:                     var _closure0_slot72 = r7;
+~~~
+
+## Settings renderer setup and boot helper closure environment
+
+Pseudo-source range: 1,181,634–1,181,755
+
+The parent Settings renderer and captured helper environment surrounding the Start Recording on Boot state. Use this to identify the closure called after the subscription branch (which will be ignored).
+
+Function markers near range start: get (line 1181392); RenderSectionInternal (line 1181634)
+
+~~~text
+ 1181634:             r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3
+ 1181635:                 _fun18701: for(var _fun18701_ip = 0; ; ) switch(_fun18701_ip) {
+ 1181636: case 0:
+ 1181637:                     r0 = a0;
+ 1181638:                     r40 = r0.sectionId;
+ 1181639:                     r10 = r0.navigation;
+ 1181640:                     var _closure1_slot0 = r10;
+ 1181641:                     r8 = r0.isInStudy;
+ 1181642:                     var _closure1_slot1 = r8;
+ 1181643:                     r1 = r0.hintTitle;
+ 1181644:                     var _closure1_slot2 = r1;
+ 1181645:                     r1 = r0.hintMessage;
+ 1181646:                     var _closure1_slot3 = r1;
+ 1181647:                     r15 = r0.state;
+ 1181648:                     var _closure1_slot4 = r15;
+ 1181649:                     r13 = r0.setState;
+ 1181650:                     var _closure1_slot5 = r13;
+ 1181651:                     r5 = r0.decoderLink;
+ 1181652:                     r3 = undefined;
+ 1181653:                     var _closure1_slot6 = r3;
+ 1181654:                     var _closure1_slot7 = r3;
+ 1181655:                     var _closure1_slot8 = r3;
+ 1181656:                     var _closure1_slot9 = r3;
+ 1181657:                     var _closure1_slot10 = r3;
+ 1181658:                     var _closure1_slot11 = r3;
+ 1181659:                     var _closure1_slot12 = r3;
+ 1181660:                     r68 = undefined;
+ 1181661:                     r64 = undefined;
+ 1181662:                     var _closure1_slot13 = r3;
+ 1181663:                     var _closure1_slot14 = r3;
+ 1181664:                     var _closure1_slot15 = r3;
+ 1181665:                     var _closure1_slot16 = r3;
+ 1181666:                     var _closure1_slot17 = r3;
+ 1181667:                     var _closure1_slot18 = r3;
+ 1181668:                     var _closure1_slot19 = r3;
+ 1181669:                     var _closure1_slot20 = r3;
+ 1181670:                     r4 = _closure0_slot26;
+ 1181671:                     r1 = r4.getSensorSpeed;
+ 1181672:                     r0 = 'Microphone';
+ 1181673:                     r58 = r1.bind(r3)(r15, r0);
+ 1181674:                     r0 = r4.getAdditionalLocation;
+ 1181675:                     r43 = r0.bind(r3)(r15);
+ 1181676:                     r0 = r4.getAdditionalOrientation;
+ 1181677:                     r48 = r0.bind(r3)(r15);
+ 1181678:                     r0 = r4.getUncalibrated;
+ 1181679:                     r36 = r0.bind(r3)(r15);
+ 1181680:                     r0 = r4.getWatchHighRateMotion;
+ 1181681:                     r42 = r0.bind(r3)(r15);
+ 1181682:                     r0 = r4.getCheckpoint;
+ 1181683:                     r35 = r0.bind(r3)(r15);
+ 1181684:                     r0 = r4.getCheckpointHours;
+ 1181685:                     r39 = r0.bind(r3)(r15);
+ 1181686:                     r0 = r4.getCheckpointMode;
+ 1181687:                     r37 = r0.bind(r3)(r15);
+ 1181688:                     r0 = r4.getConfirmEnding;
+ 1181689:                     r16 = r0.bind(r3)(r15);
+ 1181690:                     r0 = r4.getInlinePreview;
+ 1181691:                     r27 = r0.bind(r3)(r15);
+ 1181692:                     r0 = r4.getLiveActivity;
+ 1181693:                     r22 = r0.bind(r3)(r15);
+ 1181694:                     r0 = r4.getInlinePreviewHistory;
+ 1181695:                     r31 = r0.bind(r3)(r15);
+ 1181696:                     r0 = r4.getHttpPush;
+ 1181697:                     r26 = r0.bind(r3)(r15);
+ 1181698:                     r0 = r4.getMqtt;
+ 1181699:                     r38 = r0.bind(r3)(r15);
+ 1181700:                     r0 = r4.getAccentColor;
+ 1181701:                     r11 = r0.bind(r3)(r15);
+ 1181702:                     _closure1_slot6 = r11;
+ 1181703:                     r0 = r4.getWorkflow;
+ 1181704:                     r32 = r0.bind(r3)(r15);
+ 1181705:                     r0 = r4.getCamera;
+ 1181706:                     r56 = r0.bind(r3)(r15);
+ 1181707:                     r0 = r4.getKeepAwake;
+ 1181708:                     r18 = r0.bind(r3)(r15);
+ 1181709:                     r0 = r4.getProximityLock;
+ 1181710:                     r0 = r0.bind(r3)(r15);
+ 1181711:                     r1 = r4.getFlash;
+ 1181712:                     r60 = r1.bind(r3)(r15);
+ 1181713:                     r1 = r4.getImageQuality;
+ 1181714:                     r59 = r1.bind(r3)(r15);
+ 1181715:                     r1 = r4.getCameraMode;
+ 1181716:                     r55 = r1.bind(r3)(r15);
+ 1181717:                     _closure1_slot7 = r55;
+ 1181718:                     r1 = r4.getCameraFps;
+ 1181719:                     r52 = r1.bind(r3)(r15);
+ 1181720:                     r1 = r4.getCameraDepth;
+ 1181721:                     r2 = r1.bind(r3)(r15);
+ 1181722:                     r1 = r4.getSubscription;
+ 1181723:                     r9 = r1.bind(r3)(r15);
+ 1181724:                     _closure1_slot8 = r9;
+ 1181725:                     r1 = r4.getCoordinatesCloaking;
+ 1181726:                     r61 = r1.bind(r3)(r15);
+ 1181727:                     r1 = r4.getLocationNavigation;
+ 1181728:                     r1 = r1.bind(r3)(r15);
+ 1181729:                     r1 = r4.getLocationPrewarm;
+ 1181730:                     r51 = r1.bind(r3)(r15);
+ 1181731:                     r1 = r4.getRssiThreshold;
+ 1181732:                     r67 = r1.bind(r3)(r15);
+ 1181733:                     r1 = r4.getBluetoothScanningDuration;
+ 1181734:                     r49 = r1.bind(r3)(r15);
+ 1181735:                     r1 = r4.getEnableSmartName;
+ 1181736:                     r7 = r1.bind(r3)(r15);
+ 1181737:                     r1 = r4.getCachedNamesEnabled;
+ 1181738:                     r29 = r1.bind(r3)(r15);
+ 1181739:                     r1 = r4.getRecordOnBoot;
+ 1181740:                     r24 = r1.bind(r3)(r15);
+ 1181741:                     r1 = r4.getStandardise;
+ 1181742:                     r66 = r1.bind(r3)(r15);
+ 1181743:                     r1 = r4.getSmartNamePriority;
+ 1181744:                     r19 = r1.bind(r3)(r15);
+ 1181745:                     r1 = r4.getHumanReadableTimestampsFormat;
+ 1181746:                     r30 = r1.bind(r3)(r15);
+ 1181747:                     _closure1_slot9 = r30;
+ 1181748:                     r1 = r4.getContributeSamplingReference;
+ 1181749:                     r28 = r1.bind(r3)(r15);
+ 1181750:                     r1 = r4.getDecodingEnabled;
+ 1181751:                     r63 = r1.bind(r3)(r15);
+ 1181752:                     r1 = r4.getGattMode;
+ 1181753:                     r65 = r1.bind(r3)(r15);
+ 1181754:                     r1 = r4.getNtp;
+ 1181755:                     r21 = r1.bind(r3)(r15);
+~~~
+
 ## Record on Boot and boot-marker state
 
 The Settings callback stores recordOnBoot, removes DocumentDirectory/boot when disabled, and delegates enabled behavior through a captured closure. The closure must be identified before specifying the rebuild boot integration.
@@ -255,7 +843,7 @@ Nearby function markers: onLayout (line 1189162); onContentSizeChange (line 1189
 
 Separate the persisted UI value from any actual Android screen-on/wake-lock operation. Do not equate Keep Awake and Proximity Lock.
 
-Matched source lines: **59**
+Matched source lines: **93**
 
 ### Hit 1: pseudo-source line 531198
 
@@ -359,7 +947,449 @@ Nearby function markers: getSensors (line 531128); hasHeadphonePermission (line 
   531219:             r7['hasOverlayPermission'] = r3;
 ~~~
 
-### Hit 4: pseudo-source line 571593
+### Hit 4: pseudo-source line 565341
+
+Nearby function markers: useCalendars (line 564971); get (line 565099); get (line 565137); addLocaleListener (line 565144); addCalendarListener (line 565153); removeSubscription (line 565163); get (line 565197); get (line 565207)
+
+~~~text
+  565329:         r2[17] = r1;
+  565330:         r1 = {'startRecording': 'Start Recording', 'end': 'End', 'endRecording': 'End Recording', 'paused': 'Paused', 'seconds': 'seconds', 'note': 'Note:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Dropped', 'skipWriting': 'Stream Only, No Local Recording', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Dropped', 'pushInterruptionNotificationBody': 'Data is not getting through. Check your connection and server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (Last Sent %{time})', 'coordinatesCloaked': 'Coordinates Cloaked', 'checkpointEnabledHour': 'Checkpoint Enabled Every Hour', 'checkpointEnabledHours': 'Checkpoint Enabled Every %{value} Hours', 'checkpointEnabledSchedule': 'Checkpoint Enabled: %{value}', 'ntpEnabled': 'NTP Enabled', 'locationPrewarming': 'Location Pre-Warming (Waiting)', 'locationPrewarmingAccuracy': 'Location Pre-Warming (±%{accuracy} m)', 'oneRuleEnabled': '1 Rule Enabled', 'nRulesEnabled': '%{count} Rules Enabled', 'endRecordingConfirm
+  565331:         r3 = {'studyActive': 'Study Active', 'studyActiveMessage': 'Participating in "%{studyName}". Settings are prescribed. Tap for more.', 'studySettingsLocked': 'The configuration here is prescribed by the investigator. Leave the Study to change these.', 'exporting': 'Exporting Recording...', 'uploading': 'Uploading Recording: %{progress}%', 'keepAppOpen': 'Keep the app open until the upload is complete.'};
+  565332:         r1[93] = r3;
+  565333:         r3 = {'inertialSensors': 'Inertial Sensors', 'nonInertialSensors': 'Non-inertial Sensors', 'vision': 'Vision', 'watch': 'Watch', 'otherSensors': 'Other Sensors', 'deviceProperties': 'Device Properties', 'bluetoothBeacons': 'Bluetooth Beacons'};
+  565334:         r1[94] = r3;
+  565335:         r2[18] = r1;
+  565336:         r1 = {'language': 'Language', 'troubleshooting': 'For troubleshooting, tap to visit tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Reset to Defaults', 'restoreSettingsTitle': 'Restore Settings to Defaults', 'restoreSettingsMessage': 'Are you sure you want to restore all settings to their defaults? This will not affect any data you have collected.', 'restore': 'Restore', 'sendPhotos': 'Send Images', 'sendPhotosSubtitle': 'Include images in the payload when Camera enabled. Images encoded in base64 string of the JPEG bytes. Video mode not supported.', 'streamDescription': 'During recording, data is streamed to Sensor Logger Cloud, where you can watch it live in Mission Control and download it as hourly zip files, during and after the recording.', 'streamEnableSubtitle': 'Each recording gets a private link to its Stream. Anyone with the link can see it, and it counts towards your cloud storage.', 'streamSendImagesSubtitle': 'Include images in the Stream when Camera is enabled. Video mode not supported.', 'manageStreamsDescription': "Open a recording's details to view, shar
+  565337:         r3 = {'enable': 'Enable Stream', 'storageExplanation': 'Stored Streams count towards your cloud storage.', 'tipAccess': 'Watch live online in Mission Control. Download hourly files or access everything with an API.', 'tipPrivacy': 'Streams are private, but anyone with the link can view them, both during and after. Reset the link to revoke access.', 'tipStorage': 'If your cloud storage fills up, streaming stops but your recording continues.', 'tipConnection': 'If the connection drops, a few minutes of data is buffered and sent when it returns. The local copy is always complete.', 'learnMore': 'Learn More About Streams'};
+  565338:         r1[12] = r3;
+  565339:         r3 = {'recordingMechanism': 'Recording Mechanism', 'recordingWorkflow': 'Recording Workflow', 'timestamps': 'Timestamps', 'clock': 'Clock', 'microphone': 'Microphone', 'location': 'Location', 'bluetooth': 'Bluetooth', 'customDecoders': 'Custom Decoders', 'additionalData': 'Additional Data', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Sampling Frequencies', 'samplingReference': 'Sampling Reference', 'sensorSections': 'Sensor Sections', 'annotationPresets': 'Annotation Presets', 'exportShareRestore': 'Export, Share & Restore', 'deviceSettings': 'Device Settings', 'language': 'Language', 'manageStreams': 'Manage Streams', 'streamTips': 'Stream Tips', 'audioIndicator': 'Audio Indicator'};
+  565340:         r1[16] = r3;
+  565341:         r3 = {'confirmBeforeEnding': 'Confirm Before Ending', 'confirmBeforeEndingSubtitle': 'Displays a dialogue when tapping the "End Recording" button to prevent accidental inputs.', 'smartName': 'Smart Name', 'smartNameSubtitle': 'Automatically name recordings based on location, if the Location sensor is enabled.', 'keepAwake': 'Keep Awake', 'keepAwakeSubtitle': 'Keeps the screen on and prevents the device from locking. Useful for Camera and Bluetooth recordings which may not work in the background.', 'keepAwakeOff': 'Off', 'keepAwakeOn': 'On', 'keepAwakeOnDim': 'On & Dim', 'keepAwakeOnBlack': 'On & Black', 'proximityLock': 'Proximity Lock', 'proximityLockSubtitle': 'Turns the screen off, even if Keep Awake is on, during recording when the proximity sensor is triggered. Avoid accidental inputs and save battery when the phone is in pocket. Otherwise behaves as if the screen is on.', 'inlinePreview': 'Inline Preview', 'inlinePreviewSubtitle': 'Display live sensor data during recording. May impact performance on resource-constrained devices.', 'liveActivity': 'Live Activity', 'liveA
+  565342:         r1[17] = r3;
+  565343:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': "In classic mode, data is saved in the background for management and exporting when a recording ends. In integrated mode, you'll be prompted to rename and export. Data is always saved regardless. Recordings ended on the watch app always follow the classic workflow.", 'workflowClassic': 'Classic', 'workflowIntegrated': 'Integrated', 'cacheNames': 'Cache Names', 'cacheNamesSubtitle': 'When a recording is named in the Integrated workflow, cache the name and location so that future recordings made within ~100m default to it.', 'cannotChangeInStudy': 'You cannot change workflow settings whilst in a Study.'};
+  565344:         r1[18] = r3;
+  565345:         r3 = {'humanReadable': 'Human Readable', 'humanReadableSubtitle': 'Epoch nanosecond and seconds elapsed are always logged. Additionally log timestamps in human readable format.', 'humanReadableSubscription': 'You need a paid subscription to enable human readable timestamps. Alternatively, you can parse the epoch timestamps in post-processing yourself.', 'timestampFormat': 'Timestamp Format', 'timestampFormatSubtitle': 'Whether the timestamp column should be in local time or UTC.'};
+  565346:         r1[19] = r3;
+  565347:         r3 = {'infoText': 'Choose how timestamps are generated for measurements.', 'deviceClockSubtitle': 'Use the device clock for timestamps. May drift over time or vary between devices.', 'networkTimeProtocolSubtitle': 'Synchronise timestamps to a Network Time Protocol (NTP) server. Useful for aligning measurements across devices.', 'ntpSubscription': 'You need a paid subscription to enable NTP Time synchronisation.'};
+  565348:         r1[20] = r3;
+  565349:         r3 = {'checkpoint': 'Enable Checkpoint', 'checkpointSubtitle': 'Recordings will be automatically chunked at the specified interval, with no interruption.', 'interval': 'Interval', 'hour': '1 hour', 'hours': '{{value}} hours', 'backupCallout': 'Use together with Backup to chunk and upload long recordings automatically, with no manual steps.', 'mode': 'Timing', 'modeRelative': 'Relative', 'modeTimeOfDay': 'Time of Day', 'modeSubtitle': "In Relative, the interval counts from the moment the recording starts. In Time of Day, the interval counts from midnight in this device's local time.", 'scheduleDay': 'At Midnight', 'scheduleHalfDay': 'At Midnight and Noon', 'scheduleHour': 'On the Hour', 'scheduleEvery': 'Every {{value}} Hours Starting at Midnight'};
+  565350:         r1[21] = r3;
+  565351:         r3 = {'startStopTone': 'Start & Stop Tone', 'startStopToneSubtitle': 'Plays a chime when recording starts and stops.', 'previewStart': 'Recording Start', 'previewStop': 'Recording End', 'intervalTone': 'Interval Reminder', 'intervalToneSubtitle': 'Plays a periodic tone during recording as a reminder. May interfere with the Microphone sensor.', 'toneType': 'Tone Type', 'preview': 'Preview Tone', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Custom', 'change': 'Change', 'everySeconds': 'Every {{value}} seconds', 'everyMinutes': 'Every {{value}} minutes', 'intervalPromptTitle': 'Interval (seconds)', 'intervalPromptMessage': 'Enter an interval between 1 and 86,400 seconds (24 hours).', 'invalidInterval': 'Invalid Interval', 'invalidIntervalMessage': 'Please enter a whole number between 1 and 86,400.'};
+  565352:         r1[22] = r3;
+  565353:         r3 = {'uncalibratedValues': 'Uncalibrated Values', 'uncalibratedValuesSubtitle': 'Choose which accelerometer, gyroscope and magnetometer streams are saved. Uncalibrated logs raw values for low-level post-processing or custom fusion. Other sensors and fused streams like orientation and gravity are unaffected.', 'calibratedOnly': 'Calibrated Only', 'both': 'Both', 'uncalibratedOnly': 'Uncalibrated Only', 'uncalibratedOnlyWarning': 'Calibrated streams are not saved. Most tools expect these files.', 'uncalibratedUnavailableWarning': 'This device has no uncalibrated accelerometer, so no accelerometer data will be recorded at all. Choose Both or Calibrated Only.', 'additionalLocationData': 'Additional Location Data', 'additionalLocationDataSubtitle': 'By default, only fused location is logged. Log additional measurements from GPS-only and from network-only.', 'learnMoreLocation': 'Learn More About Location Data', 'additionalOrientationData': 'Additional Orientation Data', 'additionalOrientationDataSubtitle': 'When enabled, the following orientation sensors are recorded:', 'learnMor
+  565354:         r1[23] = r3;
+  565355:         r3 = {'highRateMotion': 'High-Rate Wrist Motion', 'highRateMotionSubtitle': 'Latest Apple Watch models only. Higher-rate wrist motion and even higher-rate uncalibrated data. Larger files and more battery use.', 'learnMoreHighRateMotion': 'Learn More About High-Rate Wrist Motion'};
+~~~
+
+### Hit 5: pseudo-source line 565622
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  565610:         r2[16] = r1;
+  565611:         r1 = {'startRecording': 'Iniciar Grabación', 'end': 'Fin', 'endRecording': 'Fin grabación', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Datos descartados', 'skipWriting': 'Solo Transmitir, Sin Grabación Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Datos descartados', 'pushInterruptionNotificationBody': 'Los datos no están llegando. Revisa tu conexión y tu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envío %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint activado cada hora', 'checkpointEnabledHours': 'Checkpoint activado cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint activado: %{value}', 'ntpEnabled': 'NTP activado', 'locationPrewarming': 'Precalentamiento de Location (Esperando)', 'locationPrewarmingAccuracy': 'Precalentamiento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regla activada', 'nRulesEnabled': '%
+  565612:         r3 = {'studyActive': 'Estudio activo', 'studyActiveMessage': 'Participando en "%{studyName}". La configuración está prescrita. Toca para más.', 'studySettingsLocked': 'La configuración aquí está prescrita por el investigador. Abandona el estudio para cambiarla.', 'exporting': 'Exportando grabación...', 'uploading': 'Subiendo grabación: %{progress}%', 'keepAppOpen': 'Mantén la aplicación abierta hasta que se complete la carga.'};
+  565613:         r1[93] = r3;
+  565614:         r3 = {'inertialSensors': 'Sensores inerciales', 'nonInertialSensors': 'Sensores no inerciales', 'vision': 'Visión', 'watch': 'Reloj', 'otherSensors': 'Otros sensores', 'deviceProperties': 'Propiedades del dispositivo', 'bluetoothBeacons': 'Balizas Bluetooth'};
+  565615:         r1[94] = r3;
+  565616:         r2[17] = r1;
+  565617:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solucionar problemas, toca para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Restablecer', 'restoreSettingsTitle': 'Restaurar ajustes predeterminados', 'restoreSettingsMessage': '¿Está seguro de que desea restaurar todos los ajustes a sus valores predeterminados? Los datos recopilados no se verán afectados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imágenes', 'sendPhotosSubtitle': 'Incluir imágenes en los datos cuando la cámara está activada. Imágenes codificadas en cadena base64 de los bytes JPEG. El modo de vídeo no es compatible.', 'streamDescription': 'Durante la grabación, los datos se transmiten a Sensor Logger Cloud, donde puedes verlos en directo en Mission Control y descargarlos como archivos zip por horas, durante y después de la grabación.', 'streamEnableSubtitle': 'Cada grabación recibe un enlace privado a su Stream. Cualquiera con el enlace puede verlo, y cuenta para tu almacenamiento en la nube.', 'streamSendImagesSubtitle': 'Incluye imágenes en el Stream cuando la cámara está activada. 
+  565618:         r3 = {'enable': 'Activar Stream', 'storageExplanation': 'Los Streams guardados cuentan para tu almacenamiento en la nube.', 'tipAccess': 'Mira en directo en línea en Mission Control. Descarga los archivos por hora o accede a todo con una API.', 'tipPrivacy': 'Los Streams son privados, pero cualquiera con el enlace puede verlos, durante y después. Restablece el enlace para revocar el acceso.', 'tipStorage': 'Si tu almacenamiento en la nube se llena, la transmisión se detiene, pero tu grabación continúa.', 'tipConnection': 'Si se pierde la conexión, se guardan unos minutos de datos y se envían cuando vuelve. La copia local siempre está completa.', 'learnMore': 'Más información sobre Streams'};
+  565619:         r1[12] = r3;
+  565620:         r3 = {'recordingMechanism': 'Mecanismo de Grabación', 'recordingWorkflow': 'Flujo de Grabación', 'timestamps': 'Tiempo', 'clock': 'Reloj', 'microphone': 'Micrófono', 'location': 'Ubicación', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores personalizados', 'additionalData': 'Datos Adicionales', 'camera': 'Cámara', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Estandarización', 'httpPush': 'Envío HTTP', 'mqttPublishing': 'Publicación MQTT', 'mqttSubscription': 'Suscripción MQTT', 'pushInterruptions': 'Interrupciones', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frec. de Muestreo', 'samplingReference': 'Ref. de Muestreo', 'sensorSections': 'Sensores', 'annotationPresets': 'Anotaciones', 'exportShareRestore': 'Exportar y Restaurar', 'deviceSettings': 'Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gestionar Streams', 'streamTips': 'Consejos de Stream', 'audioIndicator': 'Indicador de Audio'};
+  565621:         r1[16] = r3;
+  565622:         r3 = {'confirmBeforeEnding': 'Confirmar Antes', 'confirmBeforeEndingSubtitle': 'Muestra un diálogo al tocar "Finalizar" para evitar entradas accidentales.', 'smartName': 'Nombre Inteligente', 'smartNameSubtitle': 'Nombra grabaciones automáticamente según ubicación si el sensor está activo.', 'keepAwake': 'Mantener Activo', 'keepAwakeSubtitle': 'Mantiene la pantalla encendida. Útil para cámara y Bluetooth que pueden no funcionar en segundo plano.', 'keepAwakeOff': 'Apagado', 'keepAwakeOn': 'Encendido', 'keepAwakeOnDim': 'Encendido y Atenuado', 'keepAwakeOnBlack': 'Encendido y Negro', 'proximityLock': 'Bloqueo por Proximidad', 'proximityLockSubtitle': 'Apaga la pantalla durante grabación cuando se activa el sensor de proximidad. Evita entradas accidentales.', 'inlinePreview': 'Vista en Vivo', 'inlinePreviewSubtitle': 'Muestra datos en tiempo real. Puede afectar rendimiento en dispositivos limitados.', 'liveActivity': 'Actividad en vivo', 'liveActivitySubtitle': 'Muestra el temporizador de grabación en la pantalla de bloqueo y la Dynamic Island, con botones para anotar o detener
+  565623:         r1[17] = r3;
+  565624:         r3 = {'workflow': 'Flujo de Trabajo', 'workflowSubtitle': 'En modo clásico, datos se guardan en segundo plano. En modo integrado, se te pedirá renombrar y exportar. Los datos siempre se guardan.', 'workflowClassic': 'Clásico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Guardar Nombres', 'cacheNamesSubtitle': 'Guarda el nombre y ubicación en modo integrado para futuras grabaciones en ~100m.', 'cannotChangeInStudy': 'No puedes cambiar la configuración del flujo de trabajo mientras estás en un estudio.'};
+  565625:         r1[18] = r3;
+  565626:         r3 = {'humanReadable': 'Legible', 'humanReadableSubtitle': 'Los nanosegundos de época y los segundos transcurridos siempre se registran. Registrar además marcas de tiempo en formato legible.', 'humanReadableSubscription': 'Necesita una suscripción de pago para habilitar las marcas de tiempo legibles. Alternativamente, puede analizar las marcas de tiempo de época en el posprocesamiento por su cuenta.', 'timestampFormat': 'Formato de marca de tiempo', 'timestampFormatSubtitle': 'Si la columna de marca de tiempo debe estar en hora local o UTC.'};
+  565627:         r1[19] = r3;
+  565628:         r3 = {'infoText': 'Elija cómo se generan las marcas de tiempo para las mediciones.', 'deviceClockSubtitle': 'Usar el reloj del dispositivo para las marcas de tiempo. Puede desviarse con el tiempo o variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar las marcas de tiempo con un servidor Network Time Protocol (NTP). Útil para alinear mediciones entre dispositivos.', 'ntpSubscription': 'Necesita una suscripción de pago para habilitar la sincronización de tiempo NTP.'};
+  565629:         r1[20] = r3;
+  565630:         r3 = {'checkpoint': 'Activar Checkpoint', 'checkpointSubtitle': 'Las grabaciones se dividirán automáticamente en el intervalo especificado, sin interrupción.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Úsalo junto con Respaldo para dividir y subir grabaciones largas automáticamente, sin pasos manuales.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora del día', 'modeSubtitle': 'En Relativo, el intervalo se cuenta desde que empieza la grabación. En Hora del día, el intervalo se cuenta desde la medianoche en la hora local de este dispositivo.', 'scheduleDay': 'a medianoche', 'scheduleHalfDay': 'a medianoche y al mediodía', 'scheduleHour': 'cada hora en punto', 'scheduleEvery': 'cada {{value}} horas a partir de la medianoche'};
+  565631:         r1[21] = r3;
+  565632:         r3 = {'startStopTone': 'Tono de Inicio y Parada', 'startStopToneSubtitle': 'Reproduce un sonido cuando la grabación comienza y se detiene.', 'previewStart': 'Inicio de Grabación', 'previewStop': 'Fin de Grabación', 'intervalTone': 'Recordatorio de Intervalo', 'intervalToneSubtitle': 'Reproduce un tono periódico durante la grabación como recordatorio. Puede interferir con el sensor de micrófono.', 'toneType': 'Tipo de Tono', 'preview': 'Vista Previa del Tono', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Cambiar', 'everySeconds': 'Cada {{value}} segundos', 'everyMinutes': 'Cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Ingrese un intervalo entre 1 y 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Ingrese un número entero entre 1 y 86.400.'};
+  565633:         r1[22] = r3;
+  565634:         r3 = {'uncalibratedValues': 'Valores Sin Calibrar', 'uncalibratedValuesSubtitle': 'Elige qué flujos del acelerómetro, giroscopio y magnetómetro se guardan. Sin Calibrar registra valores brutos para post-procesamiento de bajo nivel o fusión personalizada. Los demás sensores y los flujos fusionados como orientación y gravedad no se ven afectados.', 'calibratedOnly': 'Solo Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Solo Sin Calibrar', 'uncalibratedOnlyWarning': 'Los flujos calibrados no se guardan. La mayoría de las herramientas esperan estos archivos.', 'uncalibratedUnavailableWarning': 'Este dispositivo no tiene acelerómetro sin calibrar, por lo que no se registrará ningún dato de acelerómetro. Elige Ambos o Solo Calibrado.', 'additionalLocationData': 'Datos Adicionales de Ubicación', 'additionalLocationDataSubtitle': 'Por defecto, solo se registra ubicación fusionada. Registra mediciones adicionales de GPS y red.', 'learnMoreLocation': 'Más Sobre Datos de Ubicación', 'additionalOrientationData': 'Datos Adicionales de Orientación', 'additionalOrientationDataSubtitle': '
+  565635:         r1[23] = r3;
+  565636:         r3 = {'highRateMotion': 'Movimiento de la Muñeca de Alta Frecuencia', 'highRateMotionSubtitle': 'Solo en los modelos más recientes de Apple Watch. Movimiento de la muñeca a mayor frecuencia y datos sin calibrar a una frecuencia aún mayor. Archivos más grandes y mayor consumo de batería.', 'learnMoreHighRateMotion': 'Más Sobre Movimiento de la Muñeca de Alta Frecuencia'};
+~~~
+
+### Hit 6: pseudo-source line 565907
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  565895:         r2[17] = r1;
+  565896:         r1 = {'startRecording': '开始记录', 'end': '结束', 'endRecording': '结束记录', 'paused': '已暂停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：数据已丢弃', 'skipWriting': '仅串流，不在本地保存记录', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：数据已丢弃', 'pushInterruptionNotificationBody': '数据未能送达。请检查你的网络连接和服务器。', 'mqttSubscribe': 'MQTT 订阅', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次发送 %{time}）', 'coordinatesCloaked': '坐标已隐藏', 'checkpointEnabledHour': '检查点已启用（每小时）', 'checkpointEnabledHours': '检查点已启用（每%{value}小时）', 'checkpointEnabledSchedule': '检查点已启用（%{value}触发）', 'ntpEnabled': 'NTP 已启用', 'locationPrewarming': 'Location 预热（等待中）', 'locationPrewarmingAccuracy': 'Location 预热 (±%{accuracy} m)', 'oneRuleEnabled': '1 条规则已启用', 'nRulesEnabled': '%{count} 条规则已启用', 'endRecordingConfirm': '确定要结束此记录吗？', 'continueRecording': '继续记录', 'recordingTapToWake': '记录中（点击唤醒）', 'endNow': '立即结束', 'renameRecording': '重新命名数据记录', 'saveAndExport': '保存并导出', 'annotations': '注释', 'annotationPanelHint': '点击预设以记录带有时间戳的注释，或输入自定义注释。', 'annot
+  565897:         r3 = {'studyActive': '研究活动中', 'studyActiveMessage': '参与“%{studyName}”。设置已规定。点击了解更多。', 'studySettingsLocked': '此处的配置由研究者指定。退出研究以更改这些设置。', 'exporting': '正在导出记录...', 'uploading': '正在上传记录：%{progress}%', 'keepAppOpen': '保持应用程序打开，直到上传完成。'};
+  565898:         r1[93] = r3;
+  565899:         r3 = {'inertialSensors': '惯性传感器', 'nonInertialSensors': '非惯性传感器', 'vision': '视觉', 'watch': '手表', 'otherSensors': '其他传感器', 'deviceProperties': '设备属性', 'bluetoothBeacons': '蓝牙设备'};
+  565900:         r1[94] = r3;
+  565901:         r2[18] = r1;
+  565902:         r1 = {'language': '语言', 'troubleshooting': '如需故障排除，点击访问 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置为预设值', 'restoreSettingsTitle': '恢复默认设置', 'restoreSettingsMessage': '确定要将所有设置恢复为默认值吗？已收集的数据不会受到影响。', 'restore': '恢复', 'sendPhotos': '发送图像', 'sendPhotosSubtitle': '启用相机时将图像包含在数据中。图像以 JPEG 字节的 base64 字符串编码。不支持录像模式。', 'streamDescription': '数据记录期间，数据会传输到 Sensor Logger Cloud，您可以在 Mission Control 中实时观看，并在记录期间和结束后以每小时的 zip 文件下载。', 'streamEnableSubtitle': '每条数据记录都会获得一个指向其 Stream 的私密链接。任何拥有该链接的人都可以查看，并且会计入您的云存储空间。', 'streamSendImagesSubtitle': '启用相机时，在 Stream 中包含图像。不支持视频模式。', 'manageStreamsDescription': '打开数据记录详情即可查看、分享或删除其 Stream。如需查看您的所有 Stream（包括已从本设备删除的数据记录的 Stream），请在 Sensor Logger Cloud 中验证一个邮箱，然后使用该邮箱访问 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不保存到本地', 'skipWritingSubtitle': '不将数据保存到设备以节省空间，仅串流至服务器。若传输失败，数据将会丢失。', 'paid': '付费', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': null,
+  565903:         r3 = {'enable': '启用 Stream', 'storageExplanation': '已存储的 Stream 会计入您的云存储空间。', 'tipAccess': '在 Mission Control 在线实时观看。下载每小时的文件，或通过 API 访问所有数据。', 'tipPrivacy': 'Stream 是私密的，但任何拥有链接的人都可以在记录期间和之后查看。重置链接即可撤销访问权限。', 'tipStorage': '如果云存储空间已满，流式传输会停止，但您的数据记录会继续。', 'tipConnection': '如果连接中断，几分钟的数据会先缓存，待连接恢复后发送。本地副本始终是完整的。', 'learnMore': '了解有关 Streams 的更多信息'};
+  565904:         r1[12] = r3;
+  565905:         r3 = {'recordingMechanism': '记录机制', 'recordingWorkflow': '记录工作流', 'timestamps': '时间戳', 'clock': '时钟', 'microphone': '麦克风', 'location': '位置', 'bluetooth': '蓝牙', 'customDecoders': '自定义解码器', 'additionalData': '附加数据', 'camera': '相机', 'watch': 'Apple Watch', 'checkpoint': '检查点', 'standardisation': '标准化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT发布', 'mqttSubscription': 'MQTT订阅', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '采样频率', 'samplingReference': '采样参考', 'sensorSections': '传感器部分', 'annotationPresets': '注释预设', 'exportShareRestore': '导出、分享和恢复', 'deviceSettings': '设备设置', 'language': '语言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音频指示器'};
+  565906:         r1[16] = r3;
+  565907:         r3 = {'confirmBeforeEnding': '结束前确认', 'confirmBeforeEndingSubtitle': '点击"结束记录"按钮时显示对话框，防止意外操作。', 'smartName': '智能命名', 'smartNameSubtitle': '如果启用位置传感器，根据位置自动命名数据记录。', 'keepAwake': '屏幕常亮', 'keepAwakeSubtitle': '保持屏幕开启，防止设备锁定。对于可能无法在后台工作的相机和蓝牙数据记录很有用。', 'keepAwakeOff': '关闭', 'keepAwakeOn': '开启', 'keepAwakeOnDim': '开启并调暗', 'keepAwakeOnBlack': '开启并全黑', 'proximityLock': '接近锁定', 'proximityLockSubtitle': '记录期间触发接近传感器时关闭屏幕，即使保持唤醒已启用。避免意外操作并节省电量。', 'inlinePreview': '实时预览', 'inlinePreviewSubtitle': '记录期间显示实时传感器数据。可能影响资源有限设备的性能。', 'liveActivity': '实时活动', 'liveActivitySubtitle': '在锁定屏幕和灵动岛显示记录计时器，并提供注释或停止按钮。按钮会打开 App。', 'inlinePreviewHistory': '预览历史', 'inlinePreviewHistorySubtitle': '控制内联预览中显示的数据量。较长的历史记录可能会降低性能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '长', 'startRecordingOnBoot': '启动时开始记录', 'startRecordingOnBootSubtitle': '设备启动时开始记录。适用于长期数据收集。', 'extraPermissionRequired': '需要额外权限', 'extraPermissionMessage': '要启动时开始记录，必须授予"显示在顶部"权限。请在下一个屏幕上授予权限。'};
+  565908:         r1[17] = r3;
+  565909:         r3 = {'workflow': '工作流', 'workflowSubtitle': '经典模式下，数据在后台保存。集成模式下，将提示重新命名和导出。数据始终会保存。', 'workflowClassic': '经典', 'workflowIntegrated': '集成', 'cacheNames': '缓存名称', 'cacheNamesSubtitle': '在集成工作流中命名数据记录时，缓存名称和位置，以便在约100米内的未来数据记录预设使用它。', 'cannotChangeInStudy': '在研究中时无法更改工作流设置。'};
+  565910:         r1[18] = r3;
+  565911:         r3 = {'humanReadable': '易读格式', 'humanReadableSubtitle': '纪元时间（纳秒）和经过秒数始终会被记录。额外以易读格式记录时间戳。', 'humanReadableSubscription': '您需要付费订阅才能启用易读时间戳。或者，您可以自行在后处理中解析纪元时间戳。', 'timestampFormat': '时间戳格式', 'timestampFormatSubtitle': '时间戳列应使用本地时间还是 UTC。'};
+  565912:         r1[19] = r3;
+  565913:         r3 = {'infoText': '选择如何为测量生成时间戳。', 'deviceClockSubtitle': '使用设备时钟生成时间戳。可能随时间漂移或因设备而异。', 'networkTimeProtocolSubtitle': '将时间戳同步到 Network Time Protocol (NTP) 服务器。适用于跨设备对齐测量。', 'ntpSubscription': '您需要付费订阅才能启用 NTP 时间同步。'};
+  565914:         r1[20] = r3;
+  565915:         r3 = {'checkpoint': '启用检查点', 'checkpointSubtitle': '记录将按指定间隔自动分段，不会中断。', 'interval': '间隔', 'hour': '1小时', 'hours': '{{value}}小时', 'backupCallout': '与备份一起使用，可自动分段并上传长时间记录，无需手动操作。', 'mode': '时机', 'modeRelative': '相对', 'modeTimeOfDay': '每日时刻', 'modeSubtitle': '在相对模式下，间隔从记录开始的时刻起算。在每日时刻模式下，间隔从本设备本地时间的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每个整点', 'scheduleEvery': '从午夜起每{{value}}小时'};
+  565916:         r1[21] = r3;
+  565917:         r3 = {'startStopTone': '开始与停止提示音', 'startStopToneSubtitle': '录制开始和停止时播放提示音。', 'previewStart': '录制开始', 'previewStop': '录制结束', 'intervalTone': '间隔提醒', 'intervalToneSubtitle': '录制期间定期播放提示音作为提醒。可能会干扰麦克风传感器。', 'toneType': '提示音类型', 'preview': '预览提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自定义', 'change': '更改', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分钟', 'intervalPromptTitle': '间隔（秒）', 'intervalPromptMessage': '请输入 1 到 86,400 秒（24 小时）之间的间隔。', 'invalidInterval': '无效的间隔', 'invalidIntervalMessage': '请输入 1 到 86,400 之间的整数。'};
+  565918:         r1[22] = r3;
+  565919:         r3 = {'uncalibratedValues': '未校准值', 'uncalibratedValuesSubtitle': '选择保存加速度计、陀螺仪和磁力计的哪些数据流。未校准记录原始值，适用于底层后处理或自定义融合。其他传感器以及方向、重力等融合数据流不受影响。', 'calibratedOnly': '仅已校准', 'both': '两者', 'uncalibratedOnly': '仅未校准', 'uncalibratedOnlyWarning': '已校准数据流将不会保存。大多数工具需要这些文件。', 'uncalibratedUnavailableWarning': '此设备没有未校准的加速度计，因此不会记录任何加速度计数据。请选择两者或仅已校准。', 'additionalLocationData': '额外位置数据', 'additionalLocationDataSubtitle': '预设情况下，仅记录融合位置。记录来自仅GPS和仅网络的额外测量。', 'learnMoreLocation': '了解更多位置数据', 'additionalOrientationData': '额外方向数据', 'additionalOrientationDataSubtitle': '启用后，将记录以下方向传感器：', 'learnMoreOrientation': '了解更多方向数据'};
+  565920:         r1[23] = r3;
+  565921:         r3 = {'highRateMotion': '高频率手腕动作', 'highRateMotionSubtitle': '仅限最新的 Apple Watch 机型。以更高频率记录手腕动作，未校准数据的频率更高。文件更大，耗电量也会增加。', 'learnMoreHighRateMotion': '了解更多高频率手腕动作'};
+~~~
+
+### Hit 7: pseudo-source line 566190
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566178:         r2[17] = r1;
+  566179:         r1 = {'startRecording': '開始記錄', 'end': '結束', 'endRecording': '結束記錄', 'paused': '已暫停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：資料已丟棄', 'skipWriting': '僅串流，不儲存本機錄音', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：資料已丟棄', 'pushInterruptionNotificationBody': '資料未能送達。請檢查你的連線和伺服器。', 'mqttSubscribe': 'MQTT 訂閱', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次傳送 %{time}）', 'coordinatesCloaked': '座標已隱藏', 'checkpointEnabledHour': '檢查點已啟用（每小時）', 'checkpointEnabledHours': '檢查點已啟用（每%{value}小時）', 'checkpointEnabledSchedule': '檢查點已啟用（%{value}觸發）', 'ntpEnabled': 'NTP 已啟用', 'locationPrewarming': 'Location 預熱（等待中）', 'locationPrewarmingAccuracy': 'Location 預熱 (±%{accuracy} m)', 'oneRuleEnabled': '1 條規則已啟用', 'nRulesEnabled': '%{count} 條規則已啟用', 'endRecordingConfirm': '確定要結束此記錄嗎？', 'continueRecording': '繼續記錄', 'recordingTapToWake': '記錄中（點擊喚醒）', 'endNow': '立即結束', 'renameRecording': '重新命名數據記錄', 'saveAndExport': '保存並匯出', 'annotations': '標註', 'annotationPanelHint': '點擊預設以記錄帶有時間戳的標註，或輸入自定義標註。', 'annotati
+  566180:         r3 = {'studyActive': '研究活動中', 'studyActiveMessage': '參與 %{studyName}。點擊瞭解更多相關設定。', 'studySettingsLocked': '此處的設定由研究者指定。退出研究以變更這些設定。', 'exporting': '正在匯出記錄...', 'uploading': '正在上傳記錄：%{progress}%', 'keepAppOpen': '保持應用程式打開，直到上傳完成。'};
+  566181:         r1[93] = r3;
+  566182:         r3 = {'inertialSensors': '慣性感測器', 'nonInertialSensors': '非慣性感測器', 'vision': '視覺', 'watch': '手錶', 'otherSensors': '其他感測器', 'deviceProperties': '裝置屬性', 'bluetoothBeacons': '藍牙裝置'};
+  566183:         r1[94] = r3;
+  566184:         r2[18] = r1;
+  566185:         r1 = {'language': '語言', 'troubleshooting': '如需排除故障，點擊訪問 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置為預設值', 'restoreSettingsTitle': '恢復預設設定', 'restoreSettingsMessage': '確定要將所有設定恢復為預設值嗎？已收集的資料不會受到影響。', 'restore': '恢復', 'sendPhotos': '傳送影像', 'sendPhotosSubtitle': '啟用相機時將影像包含在資料中。影像以 JPEG 位元組的 base64 字串編碼。不支援錄影模式。', 'streamDescription': '數據記錄期間，數據會傳送到 Sensor Logger Cloud，您可以在 Mission Control 中即時觀看，並在記錄期間及結束後以每小時的 zip 檔案下載。', 'streamEnableSubtitle': '每個數據記錄都會獲得一條指向其 Stream 的私人連結。任何擁有該連結的人都可以查看，並會計入您的雲端儲存空間。', 'streamSendImagesSubtitle': '啟用相機時，在 Stream 中包含影像。不支援影片模式。', 'manageStreamsDescription': '開啟數據記錄詳情即可查看、分享或刪除其 Stream。如要查看您的所有 Stream（包括已從本裝置刪除的數據記錄的 Stream），請在 Sensor Logger Cloud 中驗證一個電子郵件，然後使用該電子郵件前往 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不儲存至本機', 'skipWritingSubtitle': '不將資料儲存至裝置以節省空間，僅串流至伺服器。若傳輸失敗，資料將會遺失。', 'paid': '付費', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': n
+  566186:         r3 = {'enable': '啟用 Stream', 'storageExplanation': '已儲存的 Stream 會計入您的雲端儲存空間。', 'tipAccess': '在 Mission Control 線上即時觀看。下載每小時的檔案，或透過 API 存取所有數據。', 'tipPrivacy': 'Stream 是私密的，但任何擁有連結的人都可以在記錄期間和之後觀看。重設連結即可撤銷存取權。', 'tipStorage': '如果雲端儲存空間已滿，串流傳輸會停止，但您的數據記錄會繼續。', 'tipConnection': '如果連線中斷，幾分鐘的數據會先暫存，待連線恢復後傳送。本機副本永遠是完整的。', 'learnMore': '進一步了解 Streams'};
+  566187:         r1[12] = r3;
+  566188:         r3 = {'recordingMechanism': '記錄機制', 'recordingWorkflow': '記錄工作流', 'timestamps': '時間戳', 'clock': '時鐘', 'microphone': '麥克風', 'location': '位置', 'bluetooth': '藍牙', 'customDecoders': '自訂解碼器', 'additionalData': '附加數據', 'camera': '相機', 'watch': 'Apple Watch', 'checkpoint': '檢查點', 'standardisation': '標準化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT發佈', 'mqttSubscription': 'MQTT訂閱', 'pushInterruptions': '中斷', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '採樣頻率', 'samplingReference': '採樣參考', 'sensorSections': '感測器部分', 'annotationPresets': '預設標註', 'exportShareRestore': '匯出、分享和恢復', 'deviceSettings': '裝置設定', 'language': '語言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音訊指示器'};
+  566189:         r1[16] = r3;
+  566190:         r3 = {'confirmBeforeEnding': '結束前確認', 'confirmBeforeEndingSubtitle': '點擊"結束記錄"按鈕時顯示對話框，防止意外操作。', 'smartName': '智慧命名', 'smartNameSubtitle': '如果啟用位置感測器，根據位置自動命名數據記錄。', 'keepAwake': '螢幕常亮', 'keepAwakeSubtitle': '保持螢幕開啟，防止裝置鎖定。對於可能無法在後台工作的相機和藍牙數據記錄很有用。', 'keepAwakeOff': '關閉', 'keepAwakeOn': '開啟', 'keepAwakeOnDim': '開啟並調暗', 'keepAwakeOnBlack': '開啟並全黑', 'proximityLock': '接近鎖定', 'proximityLockSubtitle': '記錄期間觸發接近感測器時關閉螢幕，即使保持喚醒已啟用。避免意外操作並節省電量。', 'inlinePreview': '即時預覽', 'inlinePreviewSubtitle': '記錄期間顯示即時感測器數據。可能影響資源有限裝置的效能。', 'liveActivity': '即時動態', 'liveActivitySubtitle': '在鎖定畫面和動態島顯示記錄計時器，並提供註解或停止按鈕。按鈕會開啟 App。', 'inlinePreviewHistory': '預覽歷史', 'inlinePreviewHistorySubtitle': '控制內聯預覽中顯示的資料量。較長的歷史記錄可能會降低效能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '長', 'startRecordingOnBoot': '啟動時開始記錄', 'startRecordingOnBootSubtitle': '裝置啟動時開始記錄。適用於長期數據收集。', 'extraPermissionRequired': '需要額外權限', 'extraPermissionMessage': '要啟動時開始記錄，必須授予"顯示在頂部"權限。請在下一個螢幕上授予權限。'};
+  566191:         r1[17] = r3;
+  566192:         r3 = {'workflow': '工作流', 'workflowSubtitle': '經典模式下，數據在後台保存。整合模式下，將提示重新命名和匯出。數據始終會保存。', 'workflowClassic': '經典', 'workflowIntegrated': '整合', 'cacheNames': '暫存名稱', 'cacheNamesSubtitle': '在整合工作流中命名數據記錄時，暫存名稱和位置，以便在約100米內的未來數據記錄預設使用它。', 'cannotChangeInStudy': '在研究中時無法更改工作流設定。'};
+  566193:         r1[18] = r3;
+  566194:         r3 = {'humanReadable': '易讀格式', 'humanReadableSubtitle': '紀元時間（奈秒）和經過秒數始終會被記錄。額外以易讀格式記錄時間戳。', 'humanReadableSubscription': '您需要付費訂閱才能啟用易讀時間戳。或者，您可以自行在後處理中解析紀元時間戳。', 'timestampFormat': '時間戳格式', 'timestampFormatSubtitle': '時間戳欄位應使用本地時間還是 UTC。'};
+  566195:         r1[19] = r3;
+  566196:         r3 = {'infoText': '選擇如何為測量生成時間戳。', 'deviceClockSubtitle': '使用裝置時鐘生成時間戳。可能隨時間偏移或因裝置而異。', 'networkTimeProtocolSubtitle': '將時間戳同步到 Network Time Protocol (NTP) 伺服器。適用於跨裝置對齊測量。', 'ntpSubscription': '您需要付費訂閱才能啟用 NTP 時間同步。'};
+  566197:         r1[20] = r3;
+  566198:         r3 = {'checkpoint': '啟用檢查點', 'checkpointSubtitle': '記錄將依指定間隔自動分段，不會中斷。', 'interval': '間隔', 'hour': '1小時', 'hours': '{{value}}小時', 'backupCallout': '與備份一起使用，可自動分段並上傳長時間記錄，無需手動操作。', 'mode': '時機', 'modeRelative': '相對', 'modeTimeOfDay': '每日時刻', 'modeSubtitle': '在相對模式下，間隔從記錄開始的時刻起算。在每日時刻模式下，間隔從本裝置本地時間的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每個整點', 'scheduleEvery': '從午夜起每{{value}}小時'};
+  566199:         r1[21] = r3;
+  566200:         r3 = {'startStopTone': '開始與停止提示音', 'startStopToneSubtitle': '錄製開始和停止時播放提示音。', 'previewStart': '錄製開始', 'previewStop': '錄製結束', 'intervalTone': '間隔提醒', 'intervalToneSubtitle': '錄製期間定期播放提示音作為提醒。可能會干擾麥克風感測器。', 'toneType': '提示音類型', 'preview': '預覽提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自訂', 'change': '變更', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分鐘', 'intervalPromptTitle': '間隔（秒）', 'intervalPromptMessage': '請輸入 1 到 86,400 秒（24 小時）之間的間隔。', 'invalidInterval': '無效的間隔', 'invalidIntervalMessage': '請輸入 1 到 86,400 之間的整數。'};
+  566201:         r1[22] = r3;
+  566202:         r3 = {'uncalibratedValues': '未校準值', 'uncalibratedValuesSubtitle': '選擇儲存加速度計、陀螺儀和磁力計的哪些資料流。未校準記錄原始值，適用於底層後處理或自訂融合。其他感測器以及方向、重力等融合資料流不受影響。', 'calibratedOnly': '僅已校準', 'both': '兩者', 'uncalibratedOnly': '僅未校準', 'uncalibratedOnlyWarning': '已校準資料流將不會儲存。大多數工具需要這些檔案。', 'uncalibratedUnavailableWarning': '此裝置沒有未校準的加速度計，因此不會記錄任何加速度計資料。請選擇兩者或僅已校準。', 'additionalLocationData': '額外位置數據', 'additionalLocationDataSubtitle': '預設情況下，僅記錄融合位置。記錄來自僅GPS和僅網絡的額外測量。', 'learnMoreLocation': '瞭解更多位置數據', 'additionalOrientationData': '額外方向數據', 'additionalOrientationDataSubtitle': '啟用後，將記錄以下方向感測器：', 'learnMoreOrientation': '瞭解更多方向數據'};
+  566203:         r1[23] = r3;
+  566204:         r3 = {'highRateMotion': '高頻率手腕動作', 'highRateMotionSubtitle': '僅限最新的 Apple Watch 機型。以更高頻率記錄手腕動作，未校準資料的頻率更高。檔案更大，耗電量也會增加。', 'learnMoreHighRateMotion': '瞭解更多高頻率手腕動作'};
+~~~
+
+### Hit 8: pseudo-source line 566473
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566461:         r2[17] = r1;
+  566462:         r1 = {'startRecording': '記録開始', 'end': '終了', 'endRecording': '記録終了', 'paused': '一時停止中', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP プッシュ', 'httpPushDataDropped': 'HTTP プッシュ: データ破棄', 'skipWriting': 'ストリーミングのみ、ローカル録音なし', 'mqtt': 'MQTT', 'mqttPush': 'MQTT プッシュ', 'mqttPushDataDropped': 'MQTT プッシュ: データ破棄', 'pushInterruptionNotificationBody': 'データが届いていません。接続とサーバーを確認してください。', 'mqttSubscribe': 'MQTT サブスクライブ', 'meshtasticPush': 'Meshtastic プッシュ', 'meshtasticPushLastSent': 'Meshtastic プッシュ（最終送信 %{time}）', 'coordinatesCloaked': '座標を隠蔽', 'checkpointEnabledHour': 'チェックポイント有効（1時間ごと）', 'checkpointEnabledHours': 'チェックポイント有効（%{value}時間ごと）', 'checkpointEnabledSchedule': 'チェックポイント有効（%{value}）', 'ntpEnabled': 'NTP 有効', 'locationPrewarming': 'Location ウォームアップ（待機中）', 'locationPrewarmingAccuracy': 'Location ウォームアップ (±%{accuracy} m)', 'oneRuleEnabled': '1件のルール有効', 'nRulesEnabled': '%{count}件のルール有効', 'endRecordingConfirm': 'この記録セッションを終了してもよろしいですか？', 'continueRecording': '記録を続ける', 'recordingTapToWake': '記録中（タップで復帰）', 'endNow': '今すぐ終了', 'renameRecording': 'データ記録名を変更', 'saveAndExport': '保存してエクスポート'
+  566463:         r3 = {'studyActive': '研究アクティブ', 'studyActiveMessage': '「%{studyName}」に参加中。設定は規定されています。詳細についてはタップしてください。', 'studySettingsLocked': 'ここの設定は研究者によって指定されています。変更するには研究から退出してください。', 'exporting': '記録をエクスポート中...', 'uploading': '記録をアップロード中: %{progress}%', 'keepAppOpen': 'アップロードが完了するまでアプリを開いたままにしてください。'};
+  566464:         r1[93] = r3;
+  566465:         r3 = {'inertialSensors': '慣性センサー', 'nonInertialSensors': '非慣性センサー', 'vision': 'ビジョン', 'watch': 'ウォッチ', 'otherSensors': 'その他のセンサー', 'deviceProperties': 'デバイスプロパティ', 'bluetoothBeacons': 'Bluetoothデバイス'};
+  566466:         r1[94] = r3;
+  566467:         r2[18] = r1;
+  566468:         r1 = {'language': '言語', 'troubleshooting': 'トラブルシューティングについては、tszheichoi.com/sensorloggerhelpをタップして訪問してください', 'resetToDefaults': 'デフォルトにリセット', 'restoreSettingsTitle': '設定をデフォルトに戻す', 'restoreSettingsMessage': 'すべての設定をデフォルトに戻しますか？収集済みのデータには影響しません。', 'restore': '復元', 'sendPhotos': '画像を送信', 'sendPhotosSubtitle': 'カメラ有効時にペイロードに画像を含めます。画像はJPEGバイトのbase64文字列としてエンコードされます。動画モードには対応していません。', 'streamDescription': '記録中、データはSensor Logger Cloudにストリーミングされ、Mission Controlでライブで確認できます。記録中も記録後も、1時間ごとのzipファイルとしてダウンロードできます。', 'streamEnableSubtitle': '各記録には、そのStreamへの非公開リンクが付与されます。リンクを知っている人は誰でも閲覧でき、クラウドストレージの使用量に含まれます。', 'streamSendImagesSubtitle': 'カメラが有効なとき、画像をStreamに含めます。ビデオモードには対応していません。', 'manageStreamsDescription': '記録の詳細を開くと、そのStreamを表示、共有、削除できます。このデバイスから削除した記録のものも含め、すべてのStreamを確認するには、Sensor Logger Cloudでメールアドレスを認証し、そのメールアドレスでsensorlogger.app/accountにアクセスしてください。', 'stream': null, 'skipWritingTitle': 'ローカル保存をスキップ', 'skipWritingSubtitle': '容量を節約するためデバイスにデータを保存せず、サーバーにのみストリーミングします。転送に失敗した場合、データは失われます。', 'paid': '有料', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamp
+  566469:         r3 = {'enable': 'Streamを有効にする', 'storageExplanation': '保存されたStreamはクラウドストレージの使用量に含まれます。', 'tipAccess': 'Mission Controlでオンラインでライブ視聴できます。1時間ごとのファイルをダウンロードしたり、APIですべてにアクセスしたりできます。', 'tipPrivacy': 'Streamは非公開ですが、リンクを知っている人は誰でも、記録中も記録後も閲覧できます。リンクをリセットするとアクセスを取り消せます。', 'tipStorage': 'クラウドストレージがいっぱいになるとストリーミングは停止しますが、記録は続きます。', 'tipConnection': '接続が切れた場合、数分間のデータがバッファされ、接続が戻ると送信されます。ローカルのコピーは常に完全です。', 'learnMore': 'Streamsの詳細'};
+  566470:         r1[12] = r3;
+  566471:         r3 = {'recordingMechanism': '記録メカニズム', 'recordingWorkflow': '記録ワークフロー', 'timestamps': 'タイムスタンプ', 'clock': '時計', 'microphone': 'マイク', 'location': '位置情報', 'bluetooth': 'Bluetooth', 'customDecoders': 'カスタムデコーダー', 'additionalData': '追加データ', 'camera': 'カメラ', 'watch': 'Apple Watch', 'checkpoint': 'チェックポイント', 'standardisation': '標準化', 'httpPush': 'HTTPプッシュ', 'mqttPublishing': 'MQTT公開', 'mqttSubscription': 'MQTTサブスクリプション', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'サンプリング周波数', 'samplingReference': 'サンプリングリファレンス', 'sensorSections': 'センサーセクション', 'annotationPresets': '注釈プリセット', 'exportShareRestore': 'エクスポート、共有、復元', 'deviceSettings': 'デバイス設定', 'language': '言語', 'manageStreams': 'Streamの管理', 'streamTips': 'Streamのヒント', 'audioIndicator': 'オーディオインジケーター'};
+  566472:         r1[16] = r3;
+  566473:         r3 = {'confirmBeforeEnding': '終了前に確認', 'confirmBeforeEndingSubtitle': '「記録終了」ボタンをタップしたときにダイアログを表示して、誤入力を防ぎます。', 'smartName': '自動命名', 'smartNameSubtitle': '位置情報センサーが有効な場合、位置に基づいてデータ記録に自動的に名前を付けます。', 'keepAwake': 'スリープ防止', 'keepAwakeSubtitle': '画面をオンに保ち、デバイスのロックを防ぎます。バックグラウンドで動作しない可能性があるカメラとBluetoothデータ記録に便利です。', 'keepAwakeOff': 'オフ', 'keepAwakeOn': 'オン', 'keepAwakeOnDim': 'オン＆ディム', 'keepAwakeOnBlack': 'オン＆ブラック', 'proximityLock': '近接ロック', 'proximityLockSubtitle': '記録中に近接センサーがトリガーされると、スリープ防止がオンの場合でも画面をオフにします。ポケットに入れているときの誤入力を避け、バッテリーを節約します。それ以外の場合は、画面がオンであるかのように動作します。', 'inlinePreview': 'インラインプレビュー', 'inlinePreviewSubtitle': '記録中にライブセンサーデータを表示します。リソースが限られたデバイスではパフォーマンスに影響を与える可能性があります。', 'liveActivity': 'ライブアクティビティ', 'liveActivitySubtitle': 'ロック画面とDynamic Islandに記録タイマーを表示し、注釈や停止のボタンを表示します。ボタンを押すとアプリが開きます。', 'inlinePreviewHistory': 'プレビュー履歴', 'inlinePreviewHistorySubtitle': 'インラインプレビューに表示されるデータ量を制御します。履歴が長いとパフォーマンスが低下する場合があります。', 'inlinePreviewHistory50': '短い', 'inlinePreviewHistory100': '中程度', 'inlinePreviewHistory200': '長い', 'startRecordingOnBoot': '起動時に記録開始', 'startRecordingOnB
+  566474:         r1[17] = r3;
+  566475:         r3 = {'workflow': 'ワークフロー', 'workflowSubtitle': 'クラシックモードでは、記録が終了したときにバックグラウンドでデータが保存され、管理とエクスポートが行われます。統合モードでは、名前の変更とエクスポートを求められます。データは常に保存されます。ウォッチアプリで終了したデータ記録は常にクラシックワークフローに従います。', 'workflowClassic': 'クラシック', 'workflowIntegrated': '統合', 'cacheNames': '名前をキャッシュ', 'cacheNamesSubtitle': '統合ワークフローでデータ記録に名前が付けられた場合、名前と位置をキャッシュして、約100m以内で行われた今後のデータ記録がデフォルトでそれを使用するようにします。', 'cannotChangeInStudy': '研究中はワークフロー設定を変更できません。'};
+  566476:         r1[18] = r3;
+  566477:         r3 = {'humanReadable': '人間が読める形式', 'humanReadableSubtitle': 'エポックナノ秒と経過秒数は常に記録されます。さらに、人間が読める形式でタイムスタンプを記録します。', 'humanReadableSubscription': '人間が読めるタイムスタンプを有効にするには、有料サブスクリプションが必要です。または、エポックタイムスタンプを自分で後処理で解析することもできます。', 'timestampFormat': 'タイムスタンプ形式', 'timestampFormatSubtitle': 'タイムスタンプ列をローカル時間とUTCのどちらにするか。'};
+  566478:         r1[19] = r3;
+  566479:         r3 = {'infoText': '測定のタイムスタンプの生成方法を選択します。', 'deviceClockSubtitle': 'タイムスタンプにデバイスクロックを使用します。時間の経過とともにずれたり、デバイス間で異なる場合があります。', 'networkTimeProtocolSubtitle': 'タイムスタンプを Network Time Protocol (NTP) サーバーに同期します。デバイス間で測定を揃えるのに便利です。', 'ntpSubscription': 'NTP時間同期を有効にするには、有料サブスクリプションが必要です。'};
+  566480:         r1[20] = r3;
+  566481:         r3 = {'checkpoint': 'チェックポイントを有効にする', 'checkpointSubtitle': '記録は指定された間隔で、中断なく自動的に分割されます。', 'interval': '間隔', 'hour': '1時間', 'hours': '{{value}}時間', 'backupCallout': 'バックアップと併用すると、長時間の記録を自動的に分割してアップロードできます。手動の操作は不要です。', 'mode': 'タイミング', 'modeRelative': '相対', 'modeTimeOfDay': '時刻', 'modeSubtitle': '相対では、間隔は記録を開始した時点から数えます。時刻では、間隔はこのデバイスの現地時間の午前0時から数えます。', 'scheduleDay': '午前0時', 'scheduleHalfDay': '午前0時と正午', 'scheduleHour': '毎正時', 'scheduleEvery': '午前0時から{{value}}時間ごと'};
+  566482:         r1[21] = r3;
+  566483:         r3 = {'startStopTone': '開始・停止トーン', 'startStopToneSubtitle': '録音の開始時と停止時にチャイムを再生します。', 'previewStart': '録音開始', 'previewStop': '録音終了', 'intervalTone': 'インターバルリマインダー', 'intervalToneSubtitle': '録音中にリマインダーとして定期的にトーンを再生します。マイクセンサーに干渉する場合があります。', 'toneType': 'トーンタイプ', 'preview': 'トーンを試聴', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': 'カスタム', 'change': '変更', 'everySeconds': '{{value}}秒ごと', 'everyMinutes': '{{value}}分ごと', 'intervalPromptTitle': 'インターバル（秒）', 'intervalPromptMessage': '1〜86,400秒（24時間）の間隔を入力してください。', 'invalidInterval': '無効なインターバル', 'invalidIntervalMessage': '1〜86,400の整数を入力してください。'};
+  566484:         r1[22] = r3;
+  566485:         r3 = {'uncalibratedValues': '未校正値', 'uncalibratedValuesSubtitle': '加速度計・ジャイロスコープ・磁力計のどのストリームを保存するかを選択します。未校正は低レベルの後処理や独自のフュージョン向けの生の値を記録します。他のセンサーや、姿勢・重力などのフュージョンストリームには影響しません。', 'calibratedOnly': '校正済みのみ', 'both': '両方', 'uncalibratedOnly': '未校正のみ', 'uncalibratedOnlyWarning': '校正済みストリームは保存されません。多くのツールはこれらのファイルを前提としています。', 'uncalibratedUnavailableWarning': 'このデバイスには未校正の加速度センサーがないため、加速度データはまったく記録されません。両方または校正済みのみを選択してください。', 'additionalLocationData': '追加の位置情報データ', 'additionalLocationDataSubtitle': 'デフォルトでは、融合された位置情報のみが記録されます。GPS専用とネットワーク専用からの追加測定を記録します。', 'learnMoreLocation': '位置情報データの詳細', 'additionalOrientationData': '追加の向きデータ', 'additionalOrientationDataSubtitle': '有効にすると、次の方向センサーが記録されます：', 'learnMoreOrientation': '向きデータの詳細'};
+  566486:         r1[23] = r3;
+  566487:         r3 = {'highRateMotion': '手首モーションの高レート記録', 'highRateMotionSubtitle': '最新のApple Watchモデルのみ。手首の動きをより高いレートで、未校正データをさらに高いレートで記録します。ファイルサイズとバッテリー消費が増えます。', 'learnMoreHighRateMotion': '手首モーションの高レート記録の詳細'};
+~~~
+
+### Hit 9: pseudo-source line 566754
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566742:         r2[16] = r1;
+  566743:         r1 = {'startRecording': 'Aufnahme starten', 'end': 'Beenden', 'endRecording': 'Aufn. beenden', 'paused': 'Pausiert', 'seconds': 'Sekunden', 'note': 'Hinweis:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Daten verworfen', 'skipWriting': 'Nur Streamen, keine lokale Aufnahme', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Daten verworfen', 'pushInterruptionNotificationBody': 'Daten kommen nicht an. Prüfe deine Verbindung und deinen Server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (zuletzt gesendet %{time})', 'coordinatesCloaked': 'Koordinaten verborgen', 'checkpointEnabledHour': 'Checkpoint jede Stunde aktiviert', 'checkpointEnabledHours': 'Checkpoint alle %{value} Stunden aktiviert', 'checkpointEnabledSchedule': 'Checkpoint aktiviert: %{value}', 'ntpEnabled': 'NTP aktiviert', 'locationPrewarming': 'Location-Vorwärmung (Wartet)', 'locationPrewarmingAccuracy': 'Location-Vorwärmung (±%{accuracy} m)', 'oneRuleEnabled': '1 Regel aktiviert', 'nRulesEnabled': '%{c
+  566744:         r3 = {'studyActive': 'Studie aktiv', 'studyActiveMessage': 'Teilnahme an "%{studyName}". Einstellungen sind vorgeschrieben. Tippen für mehr.', 'studySettingsLocked': 'Die Konfiguration hier wird vom Studienleiter vorgegeben. Verlassen Sie die Studie, um diese zu ändern.', 'exporting': 'Aufnahme wird exportiert...', 'uploading': 'Aufnahme wird hochgeladen: %{progress}%', 'keepAppOpen': 'Halten Sie die App geöffnet, bis der Upload abgeschlossen ist.'};
+  566745:         r1[93] = r3;
+  566746:         r3 = {'inertialSensors': 'Inertialsensoren', 'nonInertialSensors': 'Nicht-Inertialsensoren', 'vision': 'Vision', 'watch': 'Uhr', 'otherSensors': 'Andere Sensoren', 'deviceProperties': 'Geräteeigenschaften', 'bluetoothBeacons': 'Bluetooth-Beacons'};
+  566747:         r1[94] = r3;
+  566748:         r2[17] = r1;
+  566749:         r1 = {'language': 'Sprache', 'troubleshooting': 'Zur Fehlerbehebung tippen Sie auf tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Auf Standardwerte zurücksetzen', 'restoreSettingsTitle': 'Einstellungen auf Standardwerte zurücksetzen', 'restoreSettingsMessage': 'Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Ihre gesammelten Daten werden davon nicht beeinflusst.', 'restore': 'Zurücksetzen', 'sendPhotos': 'Bilder senden', 'sendPhotosSubtitle': 'Bilder in die Nutzdaten einschließen, wenn die Kamera aktiviert ist. Bilder werden als base64-String der JPEG-Bytes kodiert. Videomodus wird nicht unterstützt.', 'streamDescription': 'Während der Aufnahme werden die Daten an die Sensor Logger Cloud gestreamt. Dort können Sie sie live in Mission Control verfolgen und während und nach der Aufnahme als stündliche ZIP-Dateien herunterladen.', 'streamEnableSubtitle': 'Jede Aufnahme erhält einen privaten Link zu ihrem Stream. Jeder mit dem Link kann ihn sehen, und er zählt zu Ihrem Cloud-Speicher.', 'streamSendImagesSubtitle': 'Bilder in den Stream aufnehmen
+  566750:         r3 = {'enable': 'Stream aktivieren', 'storageExplanation': 'Gespeicherte Streams zählen zu Ihrem Cloud-Speicher.', 'tipAccess': 'Live online in Mission Control ansehen. Stündliche Dateien herunterladen oder über eine API auf alles zugreifen.', 'tipPrivacy': 'Streams sind privat, aber jeder mit dem Link kann sie ansehen, während und nach der Aufnahme. Setzen Sie den Link zurück, um den Zugriff zu entziehen.', 'tipStorage': 'Wenn Ihr Cloud-Speicher voll ist, stoppt das Streaming, aber Ihre Aufnahme läuft weiter.', 'tipConnection': 'Bricht die Verbindung ab, werden einige Minuten an Daten zwischengespeichert und gesendet, sobald sie wieder besteht. Die lokale Kopie ist immer vollständig.', 'learnMore': 'Mehr über Streams erfahren'};
+  566751:         r1[12] = r3;
+  566752:         r3 = {'recordingMechanism': 'Aufnahmemechanismus', 'recordingWorkflow': 'Aufnahme-Workflow', 'timestamps': 'Zeitstempel', 'clock': 'Uhr', 'microphone': 'Mikrofon', 'location': 'Standort', 'bluetooth': 'Bluetooth', 'customDecoders': 'Benutzerdefinierte Decoder', 'additionalData': 'Zusätzliche Daten', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisierung', 'httpPush': 'HTTP-Push', 'mqttPublishing': 'MQTT-Veröffentlichung', 'mqttSubscription': 'MQTT-Abonnement', 'pushInterruptions': 'Unterbrechungen', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Abtastfrequenzen', 'samplingReference': 'Abtast-Referenz', 'sensorSections': 'Sensor-Sektionen', 'annotationPresets': 'Anmerkungs-Voreinstellungen', 'exportShareRestore': 'Export, Teilen & Wiederherstellen', 'deviceSettings': 'Geräteeinstellungen', 'language': 'Sprache', 'manageStreams': 'Streams verwalten', 'streamTips': 'Stream-Tipps', 'audioIndicator': 'Audio-Indikator'};
+  566753:         r1[16] = r3;
+  566754:         r3 = {'confirmBeforeEnding': 'Vor Beendigung bestätigen', 'confirmBeforeEndingSubtitle': 'Zeigt einen Dialog beim Tippen auf die Schaltfläche "Aufnahme beenden" an, um versehentliche Eingaben zu verhindern.', 'smartName': 'Intelligenter Name', 'smartNameSubtitle': 'Benennt Aufnahmen automatisch basierend auf dem Standort, wenn der Standortsensor aktiviert ist.', 'keepAwake': 'Wach halten', 'keepAwakeSubtitle': 'Hält den Bildschirm an und verhindert, dass das Gerät gesperrt wird. Nützlich für Kamera- und Bluetooth-Aufnahmen, die möglicherweise nicht im Hintergrund funktionieren.', 'keepAwakeOff': 'Aus', 'keepAwakeOn': 'Ein', 'keepAwakeOnDim': 'Ein & Abdunkeln', 'keepAwakeOnBlack': 'Ein & Schwarz', 'proximityLock': 'Näherungssperre', 'proximityLockSubtitle': 'Schaltet den Bildschirm aus, auch wenn Wach halten aktiviert ist, während der Aufnahme, wenn der Näherungssensor ausgelöst wird. Vermeiden Sie versehentliche Eingaben und sparen Sie Batterie, wenn das Telefon in der Tasche ist. Verhält sich ansonsten, als ob der Bildschirm eingeschaltet wäre.', 'inlinePreview': 'Inline-Vor
+  566755:         r1[17] = r3;
+  566756:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': 'Im klassischen Modus werden Daten im Hintergrund gespeichert, um sie zu verwalten und zu exportieren, wenn eine Aufnahme endet. Im integrierten Modus werden Sie aufgefordert, umzubenennen und zu exportieren. Daten werden immer gespeichert. Aufnahmen, die in der Watch-App beendet wurden, folgen immer dem klassischen Workflow.', 'workflowClassic': 'Klassisch', 'workflowIntegrated': 'Integriert', 'cacheNames': 'Namen zwischenspeichern', 'cacheNamesSubtitle': 'Wenn einer Aufnahme im integrierten Workflow ein Name gegeben wird, speichert das System den Namen und den Standort zwischen, sodass zukünftige Aufnahmen innerhalb von ~100m standardmäßig darauf zurückgreifen.', 'cannotChangeInStudy': 'Sie können die Workflow-Einstellungen nicht ändern, während Sie in einer Studie sind.'};
+  566757:         r1[18] = r3;
+  566758:         r3 = {'humanReadable': 'Lesbar', 'humanReadableSubtitle': 'Epochen-Nanosekunden und verstrichene Sekunden werden immer protokolliert. Zusätzlich Zeitstempel im lesbaren Format protokollieren.', 'humanReadableSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um lesbare Zeitstempel zu aktivieren. Alternativ können Sie die Epochen-Zeitstempel in der Nachbearbeitung selbst parsen.', 'timestampFormat': 'Zeitstempel-Format', 'timestampFormatSubtitle': 'Ob die Zeitstempelspalte in Ortszeit oder UTC sein soll.'};
+  566759:         r1[19] = r3;
+  566760:         r3 = {'infoText': 'Wählen Sie, wie Zeitstempel für Messungen erzeugt werden.', 'deviceClockSubtitle': 'Verwenden Sie die Geräteuhr für Zeitstempel. Kann im Laufe der Zeit abweichen oder zwischen Geräten variieren.', 'networkTimeProtocolSubtitle': 'Synchronisieren Sie Zeitstempel mit einem Network Time Protocol (NTP) Server. Nützlich für die Ausrichtung von Messungen über Geräte hinweg.', 'ntpSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um die NTP-Zeitsynchronisation zu aktivieren.'};
+  566761:         r1[20] = r3;
+  566762:         r3 = {'checkpoint': 'Checkpoint aktivieren', 'checkpointSubtitle': 'Aufnahmen werden im angegebenen Intervall automatisch und ohne Unterbrechung aufgeteilt.', 'interval': 'Intervall', 'hour': '1 Stunde', 'hours': '{{value}} Stunden', 'backupCallout': 'Zusammen mit Backup verwenden, um lange Aufnahmen automatisch aufzuteilen und hochzuladen, ohne manuelle Schritte.', 'mode': 'Zeitpunkt', 'modeRelative': 'Relativ', 'modeTimeOfDay': 'Uhrzeit', 'modeSubtitle': 'Bei Relativ wird das Intervall ab dem Start der Aufnahme gezählt. Bei Uhrzeit wird das Intervall ab Mitternacht in der lokalen Zeit dieses Geräts gezählt.', 'scheduleDay': 'um Mitternacht', 'scheduleHalfDay': 'um Mitternacht und um 12 Uhr mittags', 'scheduleHour': 'zu jeder vollen Stunde', 'scheduleEvery': 'alle {{value}} Stunden ab Mitternacht'};
+  566763:         r1[21] = r3;
+  566764:         r3 = {'startStopTone': 'Start- & Stopp-Ton', 'startStopToneSubtitle': 'Spielt einen Klang ab, wenn die Aufnahme startet und stoppt.', 'previewStart': 'Aufnahmestart', 'previewStop': 'Aufnahmeende', 'intervalTone': 'Intervall-Erinnerung', 'intervalToneSubtitle': 'Spielt während der Aufnahme regelmäßig einen Ton als Erinnerung ab. Kann den Mikrofonsensor beeinträchtigen.', 'toneType': 'Tonart', 'preview': 'Ton anhören', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Benutzerdefiniert', 'change': 'Ändern', 'everySeconds': 'Alle {{value}} Sekunden', 'everyMinutes': 'Alle {{value}} Minuten', 'intervalPromptTitle': 'Intervall (Sekunden)', 'intervalPromptMessage': 'Geben Sie ein Intervall zwischen 1 und 86.400 Sekunden (24 Stunden) ein.', 'invalidInterval': 'Ungültiges Intervall', 'invalidIntervalMessage': 'Bitte geben Sie eine ganze Zahl zwischen 1 und 86.400 ein.'};
+  566765:         r1[22] = r3;
+  566766:         r3 = {'uncalibratedValues': 'Unkalibrierte Werte', 'uncalibratedValuesSubtitle': 'Wählen Sie, welche Datenströme von Beschleunigungsmesser, Gyroskop und Magnetometer gespeichert werden. Unkalibriert protokolliert Rohwerte für Low-Level-Nachverarbeitung oder eigene Sensorfusion. Andere Sensoren und fusionierte Datenströme wie Orientierung und Schwerkraft sind nicht betroffen.', 'calibratedOnly': 'Nur Kalibriert', 'both': 'Beide', 'uncalibratedOnly': 'Nur Unkalibriert', 'uncalibratedOnlyWarning': 'Kalibrierte Datenströme werden nicht gespeichert. Die meisten Tools erwarten diese Dateien.', 'uncalibratedUnavailableWarning': 'Dieses Gerät hat keinen unkalibrierten Beschleunigungssensor, daher werden gar keine Beschleunigungsdaten aufgezeichnet. Wählen Sie Beide oder Nur Kalibriert.', 'additionalLocationData': 'Zusätzliche Standortdaten', 'additionalLocationDataSubtitle': 'Standardmäßig wird nur die fusionierte Position protokolliert. Protokollieren Sie zusätzliche Messungen nur von GPS und nur vom Netzwerk.', 'learnMoreLocation': 'Mehr über Standortdaten erfahren', 'additionalOri
+  566767:         r1[23] = r3;
+  566768:         r3 = {'highRateMotion': 'Hochfrequente Handgelenksbewegung', 'highRateMotionSubtitle': 'Nur auf den neuesten Apple Watch Modellen. Handgelenksbewegung mit höherer Rate und unkalibrierte Daten mit noch höherer Rate. Größere Dateien und höherer Akkuverbrauch.', 'learnMoreHighRateMotion': 'Mehr über hochfrequente Handgelenksbewegung erfahren'};
+~~~
+
+### Hit 10: pseudo-source line 567037
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567025:         r2[16] = r1;
+  567026:         r1 = {'startRecording': "Démarrer l'enregistrement", 'end': 'Terminer', 'endRecording': 'Fin capture', 'paused': 'En pause', 'seconds': 'secondes', 'note': 'Note :', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push : Données perdues', 'skipWriting': "Diffusion Uniquement, Pas d'Enregistrement Local", 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push : Données perdues', 'pushInterruptionNotificationBody': 'Les données ne passent pas. Vérifiez votre connexion et votre serveur.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (dernier envoi %{time})', 'coordinatesCloaked': 'Coordonnées masquées', 'checkpointEnabledHour': 'Checkpoint activé toutes les heures', 'checkpointEnabledHours': 'Checkpoint activé toutes les %{value} heures', 'checkpointEnabledSchedule': 'Checkpoint activé : %{value}', 'ntpEnabled': 'NTP activé', 'locationPrewarming': 'Préchauffage de Location (En attente)', 'locationPrewarmingAccuracy': 'Préchauffage de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 rè
+  567027:         r3 = {'studyActive': 'Étude active', 'studyActiveMessage': 'Participation à "%{studyName}". Les paramètres sont prescrits. Appuyez pour plus d\'informations.', 'studySettingsLocked': "La configuration ici est prescrite par l'investigateur. Quittez l'étude pour modifier ces paramètres.", 'exporting': "Exportation de l'enregistrement...", 'uploading': "Téléchargement de l'enregistrement : %{progress}%", 'keepAppOpen': "Gardez l'application ouverte jusqu'à ce que le téléchargement soit terminé."};
+  567028:         r1[93] = r3;
+  567029:         r3 = {'inertialSensors': 'Capteurs inertiels', 'nonInertialSensors': 'Capteurs non inertiels', 'vision': 'Vision', 'watch': 'Montre', 'otherSensors': 'Autres capteurs', 'deviceProperties': "Propriétés de l'appareil", 'bluetoothBeacons': 'Balises Bluetooth'};
+  567030:         r1[94] = r3;
+  567031:         r2[17] = r1;
+  567032:         r1 = {'language': 'Langue', 'troubleshooting': 'Pour le dépannage, appuyez pour visiter tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Réinitialiser aux valeurs par défaut', 'restoreSettingsTitle': 'Restaurer les paramètres par défaut', 'restoreSettingsMessage': 'Voulez-vous vraiment restaurer tous les paramètres par défaut ? Les données collectées ne seront pas affectées.', 'restore': 'Restaurer', 'sendPhotos': 'Envoyer les images', 'sendPhotosSubtitle': "Inclure les images dans les données lorsque la caméra est activée. Images encodées en chaîne base64 des octets JPEG. Le mode vidéo n'est pas pris en charge.", 'streamDescription': "Pendant l'enregistrement, les données sont diffusées vers Sensor Logger Cloud, où vous pouvez les suivre en direct dans Mission Control et les télécharger sous forme de fichiers zip horaires, pendant et après l'enregistrement.", 'streamEnableSubtitle': 'Chaque enregistrement obtient un lien privé vers son Stream. Toute personne disposant du lien peut le voir, et il est décompté de votre stockage cloud.', 'streamSendImagesSubtitle': "Inclur
+  567033:         r3 = {'enable': 'Activer Stream', 'storageExplanation': 'Les Streams stockés sont décomptés de votre stockage cloud.', 'tipAccess': 'Regardez en direct en ligne dans Mission Control. Téléchargez les fichiers horaires ou accédez à tout avec une API.', 'tipPrivacy': "Les Streams sont privés, mais toute personne disposant du lien peut les voir, pendant et après. Réinitialisez le lien pour révoquer l'accès.", 'tipStorage': "Si votre stockage cloud est plein, la diffusion s'arrête mais votre enregistrement continue.", 'tipConnection': 'Si la connexion est perdue, quelques minutes de données sont mises en tampon et envoyées à son retour. La copie locale est toujours complète.', 'learnMore': 'En savoir plus sur les Streams'};
+  567034:         r1[12] = r3;
+  567035:         r3 = {'recordingMechanism': "Mécanisme d'enregistrement", 'recordingWorkflow': "Flux de travail d'enregistrement", 'timestamps': 'Horodatages', 'clock': 'Horloge', 'microphone': 'Microphone', 'location': 'Localisation', 'bluetooth': 'Bluetooth', 'customDecoders': 'Décodeurs personnalisés', 'additionalData': 'Données supplémentaires', 'camera': 'Caméra', 'watch': 'Apple Watch', 'checkpoint': 'Point de contrôle', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publication MQTT', 'mqttSubscription': 'Abonnement MQTT', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': "Fréquences d'échantillonnage", 'samplingReference': "Référence d'échantillonnage", 'sensorSections': 'Sections de capteurs', 'annotationPresets': "Préréglages d'annotations", 'exportShareRestore': 'Exporter, partager et restaurer', 'deviceSettings': "Paramètres de l'appareil", 'language': 'Langue', 'manageStreams': 'Gérer les Streams', 'streamTips': 'Conseils Stream', 'audioIndicator': 'Indicateur Audio'};
+  567036:         r1[16] = r3;
+  567037:         r3 = {'confirmBeforeEnding': 'Confirmer avant de terminer', 'confirmBeforeEndingSubtitle': 'Affiche une boîte de dialogue lors de l\'appui sur le bouton "Terminer l\'enregistrement" pour éviter les entrées accidentelles.', 'smartName': 'Nom intelligent', 'smartNameSubtitle': "Nomme automatiquement les enregistrements en fonction de l'emplacement, si le capteur de localisation est activé.", 'keepAwake': 'Garder actif', 'keepAwakeSubtitle': "Garde l'écran allumé et empêche le verrouillage de l'appareil. Utile pour les enregistrements de caméra et Bluetooth qui peuvent ne pas fonctionner en arrière-plan.", 'keepAwakeOff': 'Désactivé', 'keepAwakeOn': 'Activé', 'keepAwakeOnDim': 'Activé et atténué', 'keepAwakeOnBlack': 'Activé et noir', 'proximityLock': 'Verrouillage de proximité', 'proximityLockSubtitle': "Éteint l'écran, même si Garder actif est activé, pendant l'enregistrement lorsque le capteur de proximité est déclenché. Évitez les entrées accidentelles et économisez la batterie lorsque le téléphone est dans la poche. Se comporte sinon comme si l'écran était allumé.", 'inline
+  567038:         r1[17] = r3;
+  567039:         r3 = {'workflow': 'Flux de travail', 'workflowSubtitle': "En mode classique, les données sont enregistrées en arrière-plan pour la gestion et l'exportation à la fin d'un enregistrement. En mode intégré, vous serez invité à renommer et exporter. Les données sont toujours enregistrées. Les enregistrements terminés sur l'application de la montre suivent toujours le flux de travail classique.", 'workflowClassic': 'Classique', 'workflowIntegrated': 'Intégré', 'cacheNames': 'Mettre en cache les noms', 'cacheNamesSubtitle': "Lorsqu'un enregistrement est nommé dans le flux de travail intégré, met en cache le nom et l'emplacement afin que les futurs enregistrements effectués dans un rayon d'environ 100 m l'utilisent par défaut.", 'cannotChangeInStudy': 'Vous ne pouvez pas modifier les paramètres de flux de travail pendant une étude.'};
+  567040:         r1[18] = r3;
+  567041:         r3 = {'humanReadable': 'Lisible', 'humanReadableSubtitle': "Les nanosecondes d'époque et les secondes écoulées sont toujours enregistrées. Enregistrer également les horodatages dans un format lisible.", 'humanReadableSubscription': "Vous avez besoin d'un abonnement payant pour activer les horodatages lisibles. Sinon, vous pouvez analyser les horodatages d'époque en post-traitement vous-même.", 'timestampFormat': "Format d'horodatage", 'timestampFormatSubtitle': "Si la colonne d'horodatage doit être en heure locale ou UTC."};
+  567042:         r1[19] = r3;
+  567043:         r3 = {'infoText': 'Choisissez comment les horodatages sont générés pour les mesures.', 'deviceClockSubtitle': "Utiliser l'horloge de l'appareil pour les horodatages. Peut dériver au fil du temps ou varier entre les appareils.", 'networkTimeProtocolSubtitle': 'Synchroniser les horodatages avec un serveur Network Time Protocol (NTP). Utile pour aligner les mesures entre les appareils.', 'ntpSubscription': "Vous avez besoin d'un abonnement payant pour activer la synchronisation NTP."};
+  567044:         r1[20] = r3;
+  567045:         r3 = {'checkpoint': 'Activer le point de contrôle', 'checkpointSubtitle': "Les enregistrements seront automatiquement découpés à l'intervalle spécifié, sans interruption.", 'interval': 'Intervalle', 'hour': '1 heure', 'hours': '{{value}} heures', 'backupCallout': 'À utiliser avec Sauvegarde pour découper et téléverser automatiquement les longs enregistrements, sans aucune étape manuelle.', 'mode': 'Moment', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Heure de la journée', 'modeSubtitle': "Dans Relatif, l'intervalle est compté à partir du début de l'enregistrement. Dans Heure de la journée, l'intervalle est compté à partir de minuit à l'heure locale de cet appareil.", 'scheduleDay': 'à minuit', 'scheduleHalfDay': 'à minuit et à midi', 'scheduleHour': 'à chaque heure pile', 'scheduleEvery': 'toutes les {{value}} heures à partir de minuit'};
+  567046:         r1[21] = r3;
+  567047:         r3 = {'startStopTone': 'Tonalité Début & Fin', 'startStopToneSubtitle': "Joue un son lorsque l'enregistrement commence et s'arrête.", 'previewStart': "Début d'Enregistrement", 'previewStop': "Fin d'Enregistrement", 'intervalTone': "Rappel d'Intervalle", 'intervalToneSubtitle': "Joue un son périodique pendant l'enregistrement comme rappel. Peut interférer avec le capteur microphone.", 'toneType': 'Type de Tonalité', 'preview': 'Aperçu du Son', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personnalisé', 'change': 'Modifier', 'everySeconds': 'Toutes les {{value}} secondes', 'everyMinutes': 'Toutes les {{value}} minutes', 'intervalPromptTitle': 'Intervalle (secondes)', 'intervalPromptMessage': 'Entrez un intervalle entre 1 et 86 400 secondes (24 heures).', 'invalidInterval': 'Intervalle Invalide', 'invalidIntervalMessage': 'Veuillez entrer un nombre entier entre 1 et 86 400.'};
+  567048:         r1[22] = r3;
+  567049:         r3 = {'uncalibratedValues': 'Valeurs non calibrées', 'uncalibratedValuesSubtitle': "Choisissez quels flux de l'accéléromètre, du gyroscope et du magnétomètre sont enregistrés. Non Calibré enregistre les valeurs brutes pour le post-traitement de bas niveau ou la fusion personnalisée. Les autres capteurs et les flux fusionnés comme l'orientation et la gravité ne sont pas affectés.", 'calibratedOnly': 'Calibré Seul', 'both': 'Les Deux', 'uncalibratedOnly': 'Non Calibré Seul', 'uncalibratedOnlyWarning': 'Les flux calibrés ne sont pas enregistrés. La plupart des outils attendent ces fichiers.', 'uncalibratedUnavailableWarning': "Cet appareil n'a pas d'accéléromètre non calibré, donc aucune donnée d'accéléromètre ne sera enregistrée. Choisissez Les Deux ou Calibré Seul.", 'additionalLocationData': 'Données de localisation supplémentaires', 'additionalLocationDataSubtitle': 'Par défaut, seule la localisation fusionnée est enregistrée. Enregistre des mesures supplémentaires uniquement GPS et uniquement réseau.', 'learnMoreLocation': 'En savoir plus sur les données de localisation', '
+  567050:         r1[23] = r3;
+  567051:         r3 = {'highRateMotion': 'Mouvement du poignet haute fréquence', 'highRateMotionSubtitle': "Uniquement sur les modèles d'Apple Watch les plus récents. Mouvement du poignet à fréquence plus élevée et données non calibrées à fréquence encore plus élevée. Fichiers plus volumineux et consommation de batterie accrue.", 'learnMoreHighRateMotion': 'En savoir plus sur le mouvement du poignet haute fréquence'};
+~~~
+
+### Hit 11: pseudo-source line 567320
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567308:         r2[16] = r1;
+  567309:         r1 = {'startRecording': 'Iniciar Gravação', 'end': 'Encerrar', 'endRecording': 'Fim gravação', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Dados descartados', 'skipWriting': 'Apenas Transmitir, Sem Gravação Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Dados descartados', 'pushInterruptionNotificationBody': 'Os dados não estão chegando. Verifique sua conexão e seu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envio %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint ativado a cada hora', 'checkpointEnabledHours': 'Checkpoint ativado a cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint ativado: %{value}', 'ntpEnabled': 'NTP ativado', 'locationPrewarming': 'Pré-aquecimento de Location (Aguardando)', 'locationPrewarmingAccuracy': 'Pré-aquecimento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regra ativada', 'nRulesEnable
+  567310:         r3 = {'studyActive': 'Estudo Ativo', 'studyActiveMessage': 'Participando em "%{studyName}". As configurações são prescritas. Toque para mais.', 'studySettingsLocked': 'A configuração aqui é prescrita pelo investigador. Saia do estudo para alterar estas definições.', 'exporting': 'Exportando Gravação...', 'uploading': 'Enviando Gravação: %{progress}%', 'keepAppOpen': 'Mantenha o app aberto até que o upload seja concluído.'};
+  567311:         r1[93] = r3;
+  567312:         r3 = {'inertialSensors': 'Sensores Inerciais', 'nonInertialSensors': 'Sensores Não Inerciais', 'vision': 'Visão', 'watch': 'Relógio', 'otherSensors': 'Outros Sensores', 'deviceProperties': 'Propriedades do Dispositivo', 'bluetoothBeacons': 'Beacons Bluetooth'};
+  567313:         r1[94] = r3;
+  567314:         r2[17] = r1;
+  567315:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solução de problemas, toque para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Redefinir para Padrões', 'restoreSettingsTitle': 'Restaurar configurações padrão', 'restoreSettingsMessage': 'Tem certeza de que deseja restaurar todas as configurações para os padrões? Os dados coletados não serão afetados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imagens', 'sendPhotosSubtitle': 'Incluir imagens nos dados quando a câmera estiver ativada. Imagens codificadas em string base64 dos bytes JPEG. O modo de vídeo não é suportado.', 'streamDescription': 'Durante a gravação, os dados são transmitidos para o Sensor Logger Cloud, onde você pode acompanhá-los ao vivo no Mission Control e baixá-los como arquivos zip por hora, durante e depois da gravação.', 'streamEnableSubtitle': 'Cada gravação recebe um link privado para seu Stream. Qualquer pessoa com o link pode vê-lo, e ele conta para o seu armazenamento em nuvem.', 'streamSendImagesSubtitle': 'Incluir imagens no Stream quando a câmera estiver ativada. O modo de ví
+  567316:         r3 = {'enable': 'Ativar Stream', 'storageExplanation': 'Os Streams armazenados contam para o seu armazenamento em nuvem.', 'tipAccess': 'Assista ao vivo online no Mission Control. Baixe os arquivos por hora ou acesse tudo com uma API.', 'tipPrivacy': 'Os Streams são privados, mas qualquer pessoa com o link pode vê-los, durante e depois. Redefina o link para revogar o acesso.', 'tipStorage': 'Se o seu armazenamento em nuvem encher, a transmissão para, mas sua gravação continua.', 'tipConnection': 'Se a conexão cair, alguns minutos de dados ficam em buffer e são enviados quando ela voltar. A cópia local está sempre completa.', 'learnMore': 'Saiba mais sobre Streams'};
+  567317:         r1[12] = r3;
+  567318:         r3 = {'recordingMechanism': 'Mecanismo de Gravação', 'recordingWorkflow': 'Fluxo de Trabalho de Gravação', 'timestamps': 'Timestamps', 'clock': 'Relógio', 'microphone': 'Microfone', 'location': 'Localização', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores Personalizados', 'additionalData': 'Dados Adicionais', 'camera': 'Câmera', 'watch': 'Apple Watch', 'checkpoint': 'Ponto de Verificação', 'standardisation': 'Padronização', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publicação MQTT', 'mqttSubscription': 'Assinatura MQTT', 'pushInterruptions': 'Interrupções', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frequências de Amostragem', 'samplingReference': 'Referência de Amostragem', 'sensorSections': 'Seções de Sensores', 'annotationPresets': 'Predefinições de Anotações', 'exportShareRestore': 'Exportar, Compartilhar e Restaurar', 'deviceSettings': 'Configurações do Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gerenciar Streams', 'streamTips': 'Dicas de Stream', 'audioIndicator': 'Indicador de Áudio'};
+  567319:         r1[16] = r3;
+  567320:         r3 = {'confirmBeforeEnding': 'Confirmar Antes de Encerrar', 'confirmBeforeEndingSubtitle': 'Exibe um diálogo ao tocar no botão "Encerrar Gravação" para evitar entradas acidentais.', 'smartName': 'Nome Inteligente', 'smartNameSubtitle': 'Nomeia automaticamente as gravações com base na localização, se o sensor de Localização estiver habilitado.', 'keepAwake': 'Manter Ativo', 'keepAwakeSubtitle': 'Mantém a tela ligada e evita que o dispositivo bloqueie. Útil para gravações de Câmera e Bluetooth que podem não funcionar em segundo plano.', 'keepAwakeOff': 'Desligado', 'keepAwakeOn': 'Ligado', 'keepAwakeOnDim': 'Ligado e Escurecido', 'keepAwakeOnBlack': 'Ligado e Preto', 'proximityLock': 'Bloqueio de Proximidade', 'proximityLockSubtitle': 'Desliga a tela, mesmo que Manter Ativo esteja ligado, durante a gravação quando o sensor de proximidade é acionado. Evita entradas acidentais e economiza bateria quando o telefone está no bolso. Caso contrário, se comporta como se a tela estivesse ligada.', 'inlinePreview': 'Visualização Inline', 'inlinePreviewSubtitle': 'Exibe dados do sensor ao
+  567321:         r1[17] = r3;
+  567322:         r3 = {'workflow': 'Fluxo de Trabalho', 'workflowSubtitle': 'No modo clássico, os dados são salvos em segundo plano para gerenciamento e exportação quando uma gravação termina. No modo integrado, você será solicitado a renomear e exportar. Os dados são sempre salvos independentemente. Gravações encerradas no app do relógio sempre seguem o fluxo de trabalho clássico.', 'workflowClassic': 'Clássico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Armazenar Nomes em Cache', 'cacheNamesSubtitle': 'Quando uma gravação é nomeada no fluxo de trabalho Integrado, armazena o nome e localização em cache para que futuras gravações feitas dentro de ~100m usem-no como padrão.', 'cannotChangeInStudy': 'Você não pode alterar as configurações de fluxo de trabalho enquanto estiver em um estudo.'};
+  567323:         r1[18] = r3;
+  567324:         r3 = {'humanReadable': 'Legível', 'humanReadableSubtitle': 'Nanossegundos de época e segundos decorridos são sempre registrados. Registrar adicionalmente carimbos de data/hora em formato legível.', 'humanReadableSubscription': 'Você precisa de uma assinatura paga para habilitar carimbos de data/hora legíveis. Alternativamente, você pode analisar os carimbos de data/hora de época no pós-processamento por conta própria.', 'timestampFormat': 'Formato do carimbo de data/hora', 'timestampFormatSubtitle': 'Se a coluna de carimbo de data/hora deve estar em hora local ou UTC.'};
+  567325:         r1[19] = r3;
+  567326:         r3 = {'infoText': 'Escolha como os carimbos de data/hora são gerados para as medições.', 'deviceClockSubtitle': 'Usar o relógio do dispositivo para carimbos de data/hora. Pode apresentar desvios ao longo do tempo ou variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar carimbos de data/hora com um servidor Network Time Protocol (NTP). Útil para alinhar medições entre dispositivos.', 'ntpSubscription': 'Você precisa de uma assinatura paga para habilitar a sincronização de tempo NTP.'};
+  567327:         r1[20] = r3;
+  567328:         r3 = {'checkpoint': 'Ativar Ponto de Verificação', 'checkpointSubtitle': 'As gravações serão divididas automaticamente no intervalo especificado, sem interrupção.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Use junto com Backup para dividir e enviar gravações longas automaticamente, sem etapas manuais.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora do Dia', 'modeSubtitle': 'Em Relativo, o intervalo é contado a partir do início da gravação. Em Hora do Dia, o intervalo é contado a partir da meia-noite no horário local deste dispositivo.', 'scheduleDay': 'à meia-noite', 'scheduleHalfDay': 'à meia-noite e ao meio-dia', 'scheduleHour': 'a cada hora em ponto', 'scheduleEvery': 'a cada {{value}} horas a partir da meia-noite'};
+  567329:         r1[21] = r3;
+  567330:         r3 = {'startStopTone': 'Tom de Início e Parada', 'startStopToneSubtitle': 'Toca um som quando a gravação começa e para.', 'previewStart': 'Início da Gravação', 'previewStop': 'Fim da Gravação', 'intervalTone': 'Lembrete de Intervalo', 'intervalToneSubtitle': 'Toca um tom periódico durante a gravação como lembrete. Pode interferir com o sensor de microfone.', 'toneType': 'Tipo de Tom', 'preview': 'Pré-visualizar Tom', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Alterar', 'everySeconds': 'A cada {{value}} segundos', 'everyMinutes': 'A cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Insira um intervalo entre 1 e 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Insira um número inteiro entre 1 e 86.400.'};
+  567331:         r1[22] = r3;
+  567332:         r3 = {'uncalibratedValues': 'Valores Não Calibrados', 'uncalibratedValuesSubtitle': 'Escolha quais fluxos do acelerómetro, giroscópio e magnetómetro são guardados. Não Calibrado regista valores brutos para pós-processamento de baixo nível ou fusão personalizada. Os outros sensores e fluxos fundidos como orientação e gravidade não são afetados.', 'calibratedOnly': 'Só Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Só Não Calibrado', 'uncalibratedOnlyWarning': 'Os fluxos calibrados não são guardados. A maioria das ferramentas espera estes ficheiros.', 'uncalibratedUnavailableWarning': 'Este dispositivo não tem acelerómetro não calibrado, por isso não serão gravados quaisquer dados do acelerómetro. Escolha Ambos ou Só Calibrado.', 'additionalLocationData': 'Dados de Localização Adicionais', 'additionalLocationDataSubtitle': 'Por padrão, apenas a localização fundida é registrada. Registra medições adicionais apenas do GPS e apenas da rede.', 'learnMoreLocation': 'Saiba Mais Sobre Dados de Localização', 'additionalOrientationData': 'Dados de Orientação Adicionais', 'additionalO
+  567333:         r1[23] = r3;
+  567334:         r3 = {'highRateMotion': 'Movimento do Pulso de Alta Frequência', 'highRateMotionSubtitle': 'Apenas nos modelos mais recentes do Apple Watch. Movimento do pulso a uma frequência mais alta e dados não calibrados a uma frequência ainda mais alta. Ficheiros maiores e maior consumo de bateria.', 'learnMoreHighRateMotion': 'Saiba Mais Sobre Movimento do Pulso de Alta Frequência'};
+~~~
+
+### Hit 12: pseudo-source line 567605
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567593:         r2[17] = r1;
+  567594:         r1 = {'startRecording': '녹화 시작', 'end': '종료', 'endRecording': '녹화 종료', 'paused': '일시정지', 'seconds': '초', 'note': '참고:', 'httpPush': 'HTTP 푸시', 'httpPushDataDropped': 'HTTP 푸시: 데이터 누락됨', 'skipWriting': '스트리밍만, 로컬 녹음 없음', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 푸시', 'mqttPushDataDropped': 'MQTT 푸시: 데이터 누락됨', 'pushInterruptionNotificationBody': '데이터가 전달되지 않고 있습니다. 연결과 서버를 확인하세요.', 'mqttSubscribe': 'MQTT 구독', 'meshtasticPush': 'Meshtastic 푸시', 'meshtasticPushLastSent': 'Meshtastic 푸시 (마지막 전송 %{time})', 'coordinatesCloaked': '좌표 숨김', 'checkpointEnabledHour': '체크포인트 활성화 (매시간)', 'checkpointEnabledHours': '체크포인트 활성화 (%{value}시간마다)', 'checkpointEnabledSchedule': '%{value} 체크포인트 활성화', 'ntpEnabled': 'NTP 활성화', 'locationPrewarming': 'Location 예열 (대기 중)', 'locationPrewarmingAccuracy': 'Location 예열 (±%{accuracy} m)', 'oneRuleEnabled': '1개 규칙 활성화', 'nRulesEnabled': '%{count}개 규칙 활성화', 'endRecordingConfirm': '이 녹화 세션을 종료하시겠습니까?', 'continueRecording': '녹화 계속', 'recordingTapToWake': '녹화 중 (탭하여 깨우기)', 'endNow': '지금 종료', 'renameRecording': '녹화 이름 변경', 'saveAndExport': '저장 및 내보내기', 'annotations': '주석',
+  567595:         r3 = {'studyActive': '연구 활성', 'studyActiveMessage': '"%{studyName}"에 참여 중. 설정이 지정되었습니다. 자세히 알아보려면 탭하세요.', 'studySettingsLocked': '이 설정은 연구자가 지정한 것입니다. 변경하려면 연구를 탈퇴하세요.', 'exporting': '녹화 내보내는 중...', 'uploading': '녹화 업로드 중: %{progress}%', 'keepAppOpen': '업로드가 완료될 때까지 앱을 열어 두세요.'};
+  567596:         r1[93] = r3;
+  567597:         r3 = {'inertialSensors': '관성 센서', 'nonInertialSensors': '비관성 센서', 'vision': '비전', 'watch': '워치', 'otherSensors': '기타 센서', 'deviceProperties': '장치 속성', 'bluetoothBeacons': '블루투스 기기'};
+  567598:         r1[94] = r3;
+  567599:         r2[18] = r1;
+  567600:         r1 = {'language': '언어', 'troubleshooting': '문제 해결을 위해 tszheichoi.com/sensorloggerhelp를 방문하세요', 'resetToDefaults': '기본값으로 재설정', 'restoreSettingsTitle': '설정을 기본값으로 복원', 'restoreSettingsMessage': '모든 설정을 기본값으로 복원하시겠습니까? 수집된 데이터에는 영향을 미치지 않습니다.', 'restore': '복원', 'sendPhotos': '이미지 전송', 'sendPhotosSubtitle': '카메라 활성화 시 페이로드에 이미지를 포함합니다. 이미지는 JPEG 바이트의 base64 문자열로 인코딩됩니다. 동영상 모드는 지원되지 않습니다.', 'streamDescription': '녹화 중 데이터가 Sensor Logger Cloud로 스트리밍되며, Mission Control에서 실시간으로 확인하고 녹화 중과 녹화 후에 시간별 zip 파일로 다운로드할 수 있습니다.', 'streamEnableSubtitle': '각 녹화에는 해당 Stream으로 연결되는 비공개 링크가 생성됩니다. 링크가 있는 사람은 누구나 볼 수 있으며, 클라우드 저장 공간에 포함됩니다.', 'streamSendImagesSubtitle': '카메라가 활성화되어 있으면 이미지를 Stream에 포함합니다. 비디오 모드는 지원되지 않습니다.', 'manageStreamsDescription': '녹화의 세부 정보를 열어 해당 Stream을 보거나 공유하거나 삭제할 수 있습니다. 이 기기에서 삭제한 녹화의 Stream을 포함해 모든 Stream을 보려면 Sensor Logger Cloud에서 이메일을 인증한 다음, 해당 이메일로 sensorlogger.app/account에 접속하세요.', 'stream': null, 'skipWritingTitle': '로컬 저장 건너뛰기', 'skipWritingSubtitle': '공간을 절약하기 위해 기기에 데이터를 저장하지 않고 서버로만 스트리밍합니다. 전송에 실패하면 데이터가 손실됩니다.', 'paid': '유료', 'sectionTitle': null, 'reco
+  567601:         r3 = {'enable': 'Stream 활성화', 'storageExplanation': '저장된 Stream은 클라우드 저장 공간에 포함됩니다.', 'tipAccess': 'Mission Control에서 온라인으로 실시간 시청하세요. 시간별 파일을 다운로드하거나 API로 모든 데이터에 접근할 수 있습니다.', 'tipPrivacy': 'Stream은 비공개이지만 링크가 있는 사람은 누구나 녹화 중과 녹화 후에 볼 수 있습니다. 접근을 취소하려면 링크를 재설정하세요.', 'tipStorage': '클라우드 저장 공간이 가득 차면 스트리밍은 중지되지만 녹화는 계속됩니다.', 'tipConnection': '연결이 끊기면 몇 분 분량의 데이터가 버퍼에 저장되었다가 연결이 돌아오면 전송됩니다. 로컬 사본은 항상 완전합니다.', 'learnMore': 'Streams 자세히 알아보기'};
+  567602:         r1[12] = r3;
+  567603:         r3 = {'recordingMechanism': '녹화 메커니즘', 'recordingWorkflow': '녹화 워크플로', 'timestamps': '타임스탬프', 'clock': '시계', 'microphone': '마이크', 'location': '위치', 'bluetooth': '블루투스', 'customDecoders': '사용자 지정 디코더', 'additionalData': '추가 데이터', 'camera': '카메라', 'watch': 'Apple Watch', 'checkpoint': '체크포인트', 'standardisation': '표준화', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT 게시', 'mqttSubscription': 'MQTT 구독', 'pushInterruptions': '중단', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '샘플링 주파수', 'samplingReference': '샘플링 참조', 'sensorSections': '센서 섹션', 'annotationPresets': '주석 프리셋', 'exportShareRestore': '내보내기, 공유 및 복원', 'deviceSettings': '장치 설정', 'language': '언어', 'manageStreams': 'Stream 관리', 'streamTips': 'Stream 팁', 'audioIndicator': '오디오 표시기'};
+  567604:         r1[16] = r3;
+  567605:         r3 = {'confirmBeforeEnding': '종료 전 확인', 'confirmBeforeEndingSubtitle': "실수로 입력하는 것을 방지하기 위해 '녹화 종료' 버튼을 탭할 때 대화 상자를 표시합니다.", 'smartName': '스마트 이름', 'smartNameSubtitle': '위치 센서가 활성화된 경우 위치를 기반으로 녹화에 자동으로 이름을 지정합니다.', 'keepAwake': '화면 켜짐 유지', 'keepAwakeSubtitle': '화면을 켜진 상태로 유지하고 장치가 잠기는 것을 방지합니다. 백그라운드에서 작동하지 않을 수 있는 카메라 및 블루투스 녹화에 유용합니다.', 'keepAwakeOff': '꺼짐', 'keepAwakeOn': '켜짐', 'keepAwakeOnDim': '켜짐 및 어둡게', 'keepAwakeOnBlack': '켜짐 및 검은 화면', 'proximityLock': '근접 잠금', 'proximityLockSubtitle': '화면 켜짐 유지가 켜져 있어도 녹화 중 근접 센서가 트리거되면 화면을 끕니다. 휴대폰이 주머니에 있을 때 실수로 입력하는 것을 방지하고 배터리를 절약합니다. 그렇지 않으면 화면이 켜져 있는 것처럼 동작합니다.', 'inlinePreview': '인라인 미리보기', 'inlinePreviewSubtitle': '녹화 중 실시간 센서 데이터를 표시합니다. 리소스가 제한된 장치에서는 성능에 영향을 줄 수 있습니다.', 'liveActivity': '실시간 현황', 'liveActivitySubtitle': '잠금 화면과 Dynamic Island에 녹화 타이머를 표시하고 주석 추가 또는 중지 버튼을 제공합니다. 버튼을 누르면 앱이 열립니다.', 'inlinePreviewHistory': '미리보기 기록', 'inlinePreviewHistorySubtitle': '인라인 미리보기에 표시되는 데이터 양을 제어합니다. 기록이 길수록 성능이 저하될 수 있습니다.', 'inlinePreviewHistory50': '짧게', 'inlinePreviewHistory100': '보통', 'inlinePreviewHistory200': '길게', 'startRe
+  567606:         r1[17] = r3;
+  567607:         r3 = {'workflow': '워크플로', 'workflowSubtitle': '클래식 모드에서는 녹화가 종료될 때 백그라운드에서 데이터가 저장되어 관리 및 내보내기가 수행됩니다. 통합 모드에서는 이름을 변경하고 내보내도록 메시지가 표시됩니다. 데이터는 항상 저장됩니다. 워치 앱에서 종료된 녹화는 항상 클래식 워크플로를 따릅니다.', 'workflowClassic': '클래식', 'workflowIntegrated': '통합', 'cacheNames': '이름 캐시', 'cacheNamesSubtitle': '통합 워크플로에서 녹화에 이름이 지정되면 이름과 위치를 캐시하여 향후 ~100m 이내에서 수행된 녹화가 기본적으로 사용하도록 합니다.', 'cannotChangeInStudy': '연구 중에는 워크플로 설정을 변경할 수 없습니다.'};
+  567608:         r1[18] = r3;
+  567609:         r3 = {'humanReadable': '읽기 쉬운 형식', 'humanReadableSubtitle': '에포크 나노초와 경과 초는 항상 기록됩니다. 추가로 읽기 쉬운 형식으로 타임스탬프를 기록합니다.', 'humanReadableSubscription': '읽기 쉬운 타임스탬프를 활성화하려면 유료 구독이 필요합니다. 또는 에포크 타임스탬프를 직접 후처리에서 파싱할 수 있습니다.', 'timestampFormat': '타임스탬프 형식', 'timestampFormatSubtitle': '타임스탬프 열이 현지 시간 또는 UTC여야 하는지 여부.'};
+  567610:         r1[19] = r3;
+  567611:         r3 = {'infoText': '측정에 대한 타임스탬프 생성 방법을 선택하세요.', 'deviceClockSubtitle': '타임스탬프에 기기 시계를 사용합니다. 시간이 지남에 따라 오차가 생기거나 기기마다 다를 수 있습니다.', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) 서버와 타임스탬프를 동기화합니다. 기기 간 측정을 정렬하는 데 유용합니다.', 'ntpSubscription': 'NTP 시간 동기화를 활성화하려면 유료 구독이 필요합니다.'};
+  567612:         r1[20] = r3;
+  567613:         r3 = {'checkpoint': '체크포인트 활성화', 'checkpointSubtitle': '녹화는 지정된 간격으로 중단 없이 자동으로 분할됩니다.', 'interval': '간격', 'hour': '1시간', 'hours': '{{value}}시간', 'backupCallout': '백업과 함께 사용하면 긴 녹화를 자동으로 나누어 업로드하며, 수동 작업이 필요 없습니다.', 'mode': '시점', 'modeRelative': '상대', 'modeTimeOfDay': '시각', 'modeSubtitle': '상대에서는 녹화가 시작된 시점부터 간격이 계산됩니다. 시각에서는 이 기기의 현지 시간으로 자정부터 간격이 계산됩니다.', 'scheduleDay': '자정에', 'scheduleHalfDay': '자정과 정오에', 'scheduleHour': '매 정시에', 'scheduleEvery': '자정부터 {{value}}시간마다'};
+  567614:         r1[21] = r3;
+  567615:         r3 = {'startStopTone': '시작 및 종료 톤', 'startStopToneSubtitle': '녹음이 시작되고 멈출 때 차임을 재생합니다.', 'previewStart': '녹음 시작', 'previewStop': '녹음 종료', 'intervalTone': '간격 알림', 'intervalToneSubtitle': '녹음 중 알림으로 주기적으로 톤을 재생합니다. 마이크 센서에 간섭할 수 있습니다.', 'toneType': '톤 유형', 'preview': '톤 미리듣기', 'sec': '{{value}}초', 'min': '{{value}}분', 'custom': '사용자 지정', 'change': '변경', 'everySeconds': '{{value}}초마다', 'everyMinutes': '{{value}}분마다', 'intervalPromptTitle': '간격 (초)', 'intervalPromptMessage': '1에서 86,400초 (24시간) 사이의 간격을 입력하세요.', 'invalidInterval': '잘못된 간격', 'invalidIntervalMessage': '1에서 86,400 사이의 정수를 입력하세요.'};
+  567616:         r1[22] = r3;
+  567617:         r3 = {'uncalibratedValues': '보정되지 않은 값', 'uncalibratedValuesSubtitle': '가속도계, 자이로스코프, 자기계의 어떤 스트림을 저장할지 선택하세요. 미보정은 저수준 후처리나 커스텀 퓨전을 위한 원시 값을 기록합니다. 다른 센서와 방향, 중력 등 퓨전 스트림에는 영향이 없습니다.', 'calibratedOnly': '보정만', 'both': '둘 다', 'uncalibratedOnly': '미보정만', 'uncalibratedOnlyWarning': '보정된 스트림은 저장되지 않습니다. 대부분의 도구는 이 파일을 필요로 합니다.', 'uncalibratedUnavailableWarning': '이 기기에는 미보정 가속도계가 없어 가속도계 데이터가 전혀 기록되지 않습니다. 둘 다 또는 보정만을 선택하세요.', 'additionalLocationData': '추가 위치 데이터', 'additionalLocationDataSubtitle': '기본적으로 융합된 위치만 기록됩니다. GPS 전용 및 네트워크 전용의 추가 측정을 기록합니다.', 'learnMoreLocation': '위치 데이터에 대해 자세히 알아보기', 'additionalOrientationData': '추가 방향 데이터', 'additionalOrientationDataSubtitle': '활성화하면 다음 방향 센서가 기록됩니다:', 'learnMoreOrientation': '방향 데이터에 대해 자세히 알아보기'};
+  567618:         r1[23] = r3;
+  567619:         r3 = {'highRateMotion': '고속 손목 모션', 'highRateMotionSubtitle': '최신 Apple Watch 모델 전용. 손목 모션을 더 높은 속도로, 보정되지 않은 데이터를 그보다 더 높은 속도로 기록합니다. 파일이 커지고 배터리 사용량이 늘어납니다.', 'learnMoreHighRateMotion': '고속 손목 모션에 대해 자세히 알아보기'};
+~~~
+
+### Hit 13: pseudo-source line 567888
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567876:         r2[17] = r1;
+  567877:         r1 = {'startRecording': 'रिकॉर्डिंग शुरू करें', 'end': 'समाप्त', 'endRecording': 'रेकॉर्ड बंद', 'paused': 'रुका हुआ', 'seconds': 'सेकंड', 'note': 'नोट:', 'httpPush': 'HTTP पुश', 'httpPushDataDropped': 'HTTP पुश: डेटा छूट गया', 'skipWriting': 'केवल स्ट्रीम, स्थानीय रिकॉर्डिंग नहीं', 'mqtt': 'MQTT', 'mqttPush': 'MQTT पुश', 'mqttPushDataDropped': 'MQTT पुश: डेटा छूट गया', 'pushInterruptionNotificationBody': 'डेटा नहीं पहुंच रहा है। अपना कनेक्शन और सर्वर जांचें।', 'mqttSubscribe': 'MQTT सब्सक्राइब', 'meshtasticPush': 'Meshtastic पुश', 'meshtasticPushLastSent': 'Meshtastic पुश (अंतिम बार भेजा गया %{time})', 'coordinatesCloaked': 'निर्देशांक छिपाए गए', 'checkpointEnabledHour': 'चेकपॉइंट सक्षम (हर घंटे)', 'checkpointEnabledHours': 'चेकपॉइंट सक्षम (हर %{value} घंटे)', 'checkpointEnabledSchedule': 'चेकपॉइंट सक्षम (%{value})', 'ntpEnabled': 'NTP सक्षम', 'locationPrewarming': 'Location प्री-वार्मिंग (प्रतीक्षा में)', 'locationPrewarmingAccuracy': 'Location प्री-वार्मिंग (±%{accuracy} m)', 'oneRuleEnabled': '1 नियम सक्षम', 'nRulesEnabled': '%{count} नियम सक्षम', 'endRecordingConfirm': 'क
+  567878:         r3 = {'studyActive': 'अध्ययन सक्रिय है', 'studyActiveMessage': '"%{studyName}" में भाग ले रहे हैं। सेटिंग्स निर्धारित हैं। अधिक जानकारी के लिए टैप करें।', 'studySettingsLocked': 'यहाँ की सेटिंग्स शोधकर्ता द्वारा निर्धारित हैं। इन्हें बदलने के लिए अध्ययन छोड़ें।', 'exporting': 'रिकॉर्डिंग निर्यात की जा रही है...', 'uploading': 'रिकॉर्डिंग अपलोड की जा रही है: %{progress}%', 'keepAppOpen': 'अपलोड पूरा होने तक ऐप खुला रखें।'};
+  567879:         r1[93] = r3;
+  567880:         r3 = {'inertialSensors': 'जड़त्वीय सेंसर', 'nonInertialSensors': 'गैर-जड़त्वीय सेंसर', 'vision': 'विज़न', 'watch': 'वॉच', 'otherSensors': 'अन्य सेंसर', 'deviceProperties': 'डिवाइस गुण', 'bluetoothBeacons': 'ब्लूटूथ डिवाइस'};
+  567881:         r1[94] = r3;
+  567882:         r2[18] = r1;
+  567883:         r1 = {'language': 'भाषा', 'troubleshooting': 'समस्या निवारण के लिए, tszheichoi.com/sensorloggerhelp पर जाने के लिए टैप करें', 'resetToDefaults': 'डिफ़ॉल्ट पर रीसेट करें', 'restoreSettingsTitle': 'सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करें', 'restoreSettingsMessage': 'क्या आप वाकई सभी सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करना चाहते हैं? आपके एकत्रित डेटा पर कोई प्रभाव नहीं पड़ेगा।', 'restore': 'पुनर्स्थापित करें', 'sendPhotos': 'छवियाँ भेजें', 'sendPhotosSubtitle': 'कैमरा सक्षम होने पर पेलोड में छवियाँ शामिल करें। छवियाँ JPEG बाइट्स की base64 स्ट्रिंग में एन्कोड की जाती हैं। वीडियो मोड समर्थित नहीं है।', 'streamDescription': 'रिकॉर्डिंग के दौरान डेटा Sensor Logger Cloud पर स्ट्रीम होता है, जहाँ आप इसे Mission Control में लाइव देख सकते हैं और रिकॉर्डिंग के दौरान और बाद में प्रति घंटे की zip फ़ाइलों के रूप में डाउनलोड कर सकते हैं।', 'streamEnableSubtitle': 'हर रिकॉर्डिंग को उसके Stream का एक निजी लिंक मिलता है। लिंक वाला कोई भी व्यक्ति इसे देख सकता है, और यह आपके क्लाउड स्टोरेज में गिना जाता है।', 'streamSendImagesSubtitle': 'कैमरा सक्षम होने पर Stream में छवियाँ शामिल करें। वीडि
+  567884:         r3 = {'enable': 'Stream सक्षम करें', 'storageExplanation': 'संग्रहीत Streams आपके क्लाउड स्टोरेज में गिने जाते हैं।', 'tipAccess': 'Mission Control में ऑनलाइन लाइव देखें। हर घंटे की फ़ाइलें डाउनलोड करें या API से सब कुछ एक्सेस करें।', 'tipPrivacy': 'Streams निजी हैं, लेकिन लिंक वाला कोई भी व्यक्ति उन्हें रिकॉर्डिंग के दौरान और बाद में देख सकता है। एक्सेस हटाने के लिए लिंक रीसेट करें।', 'tipStorage': 'अगर आपका क्लाउड स्टोरेज भर जाता है, तो स्ट्रीमिंग रुक जाती है, लेकिन आपकी रिकॉर्डिंग जारी रहती है।', 'tipConnection': 'कनेक्शन टूटने पर कुछ मिनट का डेटा बफ़र होता है और कनेक्शन लौटने पर भेजा जाता है। लोकल कॉपी हमेशा पूरी रहती है।', 'learnMore': 'Streams के बारे में और जानें'};
+  567885:         r1[12] = r3;
+  567886:         r3 = {'recordingMechanism': 'रिकॉर्डिंग तंत्र', 'recordingWorkflow': 'रिकॉर्डिंग वर्कफ़्लो', 'timestamps': 'टाइमस्टैम्प', 'clock': 'घड़ी', 'microphone': 'माइक्रोफोन', 'location': 'स्थान', 'bluetooth': 'ब्लूटूथ', 'customDecoders': 'कस्टम डिकोडर', 'additionalData': 'अतिरिक्त डेटा', 'camera': 'कैमरा', 'watch': 'Apple Watch', 'checkpoint': 'चेकपॉइंट', 'standardisation': 'मानकीकरण', 'httpPush': 'HTTP पुश', 'mqttPublishing': 'MQTT पब्लिशिंग', 'mqttSubscription': 'MQTT सब्सक्रिप्शन', 'pushInterruptions': 'रुकावटें', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'सैंपलिंग फ्रीक्वेंसी', 'samplingReference': 'सैंपलिंग संदर्भ', 'sensorSections': 'सेंसर अनुभाग', 'annotationPresets': 'एनोटेशन प्रीसेट', 'exportShareRestore': 'निर्यात, साझा करें और पुनर्स्थापित करें', 'deviceSettings': 'डिवाइस सेटिंग्स', 'language': 'भाषा', 'manageStreams': 'Streams प्रबंधित करें', 'streamTips': 'Stream सुझाव', 'audioIndicator': 'ऑडियो संकेतक'};
+  567887:         r1[16] = r3;
+  567888:         r3 = {'confirmBeforeEnding': 'समाप्त करने से पहले पुष्टि करें', 'confirmBeforeEndingSubtitle': 'आकस्मिक इनपुट को रोकने के लिए "रिकॉर्डिंग समाप्त करें" बटन टैप करते समय एक संवाद प्रदर्शित करता है।', 'smartName': 'स्मार्ट नाम', 'smartNameSubtitle': 'यदि स्थान सेंसर सक्षम है, तो स्थान के आधार पर रिकॉर्डिंग का नाम स्वचालित रूप से दें।', 'keepAwake': 'स्क्रीन चालू रखें', 'keepAwakeSubtitle': 'स्क्रीन को चालू रखता है और डिवाइस को लॉक होने से रोकता है। कैमरा और ब्लूटूथ रिकॉर्डिंग के लिए उपयोगी है जो पृष्ठभूमि में काम नहीं कर सकते हैं।', 'keepAwakeOff': 'बंद', 'keepAwakeOn': 'चालू', 'keepAwakeOnDim': 'चालू और मंद', 'keepAwakeOnBlack': 'चालू और काला', 'proximityLock': 'प्रॉक्सिमिटी लॉक', 'proximityLockSubtitle': "रिकॉर्डिंग के दौरान प्रॉक्सिमिटी सेंसर ट्रिगर होने पर स्क्रीन को बंद कर देता है, भले ही 'स्क्रीन चालू रखें' सक्रिय हो। फोन जेब में होने पर आकस्मिक इनपुट से बचें और बैटरी बचाएं। अन्यथा ऐसा व्यवहार करता है जैसे स्क्रीन चालू हो।", 'inlinePreview': 'इनलाइन पूर्वावलोकन', 'inlinePreviewSubtitle': 'रिकॉर्डिंग के दौरान लाइव सेंसर डेटा प्रदर्शित करें। संसाधन-बाधित उपकरणों पर प्रदर्शन 
+  567889:         r1[17] = r3;
+  567890:         r3 = {'workflow': 'वर्कफ़्लो', 'workflowSubtitle': 'क्लासिक मोड में, रिकॉर्डिंग समाप्त होने पर प्रबंधन और निर्यात के लिए डेटा पृष्ठभूमि में सहेजा जाता है। एकीकृत मोड में, आपको नाम बदलने और निर्यात करने के लिए प्रेरित किया जाएगा। डेटा हमेशा सहेजा जाता है। वॉच ऐप पर समाप्त होने वाली रिकॉर्डिंग हमेशा क्लासिक वर्कफ़्लो का पालन करती हैं।', 'workflowClassic': 'क्लासिक', 'workflowIntegrated': 'एकीकृत', 'cacheNames': 'नामों को कैश करें', 'cacheNamesSubtitle': 'जब एकीकृत वर्कफ़्लो में रिकॉर्डिंग का नाम दिया जाता है, तो नाम और स्थान को कैश करें ताकि ~100 मीटर के भीतर भविष्य की रिकॉर्डिंग डिफ़ॉल्ट रूप से उसी पर सेट हो जाएं।', 'cannotChangeInStudy': 'अध्ययन के दौरान आप वर्कफ़्लो सेटिंग्स नहीं बदल सकते।'};
+  567891:         r1[18] = r3;
+  567892:         r3 = {'humanReadable': 'पठनीय प्रारूप', 'humanReadableSubtitle': 'एपोक नैनोसेकंड और बीता हुआ समय हमेशा लॉग किया जाता है। इसके अतिरिक्त पठनीय प्रारूप में टाइमस्टैम्प लॉग करें।', 'humanReadableSubscription': 'पठनीय टाइमस्टैम्प सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है। वैकल्पिक रूप से, आप स्वयं पोस्ट-प्रोसेसिंग में एपोक टाइमस्टैम्प पार्स कर सकते हैं।', 'timestampFormat': 'टाइमस्टैम्प प्रारूप', 'timestampFormatSubtitle': 'टाइमस्टैम्प कॉलम स्थानीय समय में होना चाहिए या UTC में।'};
+  567893:         r1[19] = r3;
+  567894:         r3 = {'infoText': 'माप के लिए टाइमस्टैम्प कैसे उत्पन्न किए जाएं, यह चुनें।', 'deviceClockSubtitle': 'टाइमस्टैम्प के लिए डिवाइस की घड़ी का उपयोग करें। समय के साथ बदल सकती है या उपकरणों के बीच भिन्न हो सकती है।', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) सर्वर के साथ टाइमस्टैम्प सिंक्रोनाइज़ करें। उपकरणों के बीच माप को संरेखित करने के लिए उपयोगी।', 'ntpSubscription': 'NTP समय सिंक्रोनाइज़ेशन सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है।'};
+  567895:         r1[20] = r3;
+  567896:         r3 = {'checkpoint': 'चेकपॉइंट सक्षम करें', 'checkpointSubtitle': 'रिकॉर्डिंग को निर्दिष्ट अंतराल पर बिना किसी रुकावट के स्वचालित रूप से विभाजित किया जाएगा।', 'interval': 'अंतराल', 'hour': '1 घंटा', 'hours': '{{value}} घंटे', 'backupCallout': 'लंबी रिकॉर्डिंग को स्वचालित रूप से विभाजित और अपलोड करने के लिए बैकअप के साथ उपयोग करें, बिना किसी मैनुअल चरण के।', 'mode': 'समय', 'modeRelative': 'सापेक्ष', 'modeTimeOfDay': 'दिन का समय', 'modeSubtitle': 'सापेक्ष में, अंतराल रिकॉर्डिंग शुरू होने के क्षण से गिना जाता है। दिन का समय में, अंतराल इस डिवाइस के स्थानीय समय में आधी रात से गिना जाता है।', 'scheduleDay': 'आधी रात को', 'scheduleHalfDay': 'आधी रात और दोपहर को', 'scheduleHour': 'हर घंटे की शुरुआत में', 'scheduleEvery': 'आधी रात से हर {{value}} घंटे पर'};
+  567897:         r1[21] = r3;
+  567898:         r3 = {'startStopTone': 'शुरू और बंद टोन', 'startStopToneSubtitle': 'रिकॉर्डिंग शुरू और बंद होने पर ध्वनि बजाता है।', 'previewStart': 'रिकॉर्डिंग शुरू', 'previewStop': 'रिकॉर्डिंग समाप्त', 'intervalTone': 'अंतराल अनुस्मारक', 'intervalToneSubtitle': 'रिकॉर्डिंग के दौरान अनुस्मारक के रूप में समय-समय पर टोन बजाता है। माइक्रोफ़ोन सेंसर में हस्तक्षेप कर सकता है।', 'toneType': 'टोन प्रकार', 'preview': 'टोन सुनें', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'कस्टम', 'change': 'बदलें', 'everySeconds': 'हर {{value}} सेकंड', 'everyMinutes': 'हर {{value}} मिनट', 'intervalPromptTitle': 'अंतराल (सेकंड)', 'intervalPromptMessage': '1 और 86,400 सेकंड (24 घंटे) के बीच अंतराल दर्ज करें।', 'invalidInterval': 'अमान्य अंतराल', 'invalidIntervalMessage': 'कृपया 1 और 86,400 के बीच पूर्ण संख्या दर्ज करें।'};
+  567899:         r1[22] = r3;
+  567900:         r3 = {'uncalibratedValues': 'अनकैलिब्रेटेड मान', 'uncalibratedValuesSubtitle': 'चुनें कि एक्सेलेरोमीटर, जायरोस्कोप और मैग्नेटोमीटर की कौन सी धाराएँ सहेजी जाएँ। अनकैलिब्रेटेड निम्न-स्तरीय पोस्ट-प्रोसेसिंग या कस्टम फ़्यूज़न के लिए कच्चे मान लॉग करता है। अन्य सेंसर और ओरिएंटेशन व ग्रेविटी जैसी फ़्यूज़्ड धाराएँ प्रभावित नहीं होतीं।', 'calibratedOnly': 'केवल कैलिब्रेटेड', 'both': 'दोनों', 'uncalibratedOnly': 'केवल अनकैलिब्रेटेड', 'uncalibratedOnlyWarning': 'कैलिब्रेटेड धाराएँ सहेजी नहीं जाएँगी। अधिकांश टूल इन फ़ाइलों की अपेक्षा करते हैं।', 'uncalibratedUnavailableWarning': 'इस डिवाइस में अनकैलिब्रेटेड एक्सेलेरोमीटर नहीं है, इसलिए एक्सेलेरोमीटर का कोई भी डेटा रिकॉर्ड नहीं होगा। दोनों या केवल कैलिब्रेटेड चुनें।', 'additionalLocationData': 'अतिरिक्त स्थान डेटा', 'additionalLocationDataSubtitle': 'डिफ़ॉल्ट रूप से, केवल फ़्यूज्ड स्थान लॉग किया जाता है। केवल GPS और केवल नेटवर्क से अतिरिक्त मापन लॉग करें।', 'learnMoreLocation': 'स्थान डेटा के बारे में अधिक जानें', 'additionalOrientationData': 'अतिरिक्त ओरिएंटेशन डेटा', 'additionalOrientationDataSubtitle': 'सक्षम होने पर, निम्नलिखित ओरिएं
+  567901:         r1[23] = r3;
+  567902:         r3 = {'highRateMotion': 'हाई-रेट रिस्ट मोशन', 'highRateMotionSubtitle': 'केवल नवीनतम Apple Watch मॉडल पर। कलाई की गति ज़्यादा दर पर और अनकैलिब्रेटेड डेटा उससे भी ज़्यादा दर पर। फ़ाइलें बड़ी होती हैं और बैटरी की खपत बढ़ती है।', 'learnMoreHighRateMotion': 'हाई-रेट रिस्ट मोशन के बारे में अधिक जानें'};
+~~~
+
+### Hit 14: pseudo-source line 568171
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568159:         r2[17] = r1;
+  568160:         r1 = {'startRecording': 'Bắt đầu ghi', 'end': 'Kết thúc', 'endRecording': 'Kết thúc ghi', 'paused': 'Đã tạm dừng', 'seconds': 'giây', 'note': 'Ghi chú:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Đã bỏ dữ liệu', 'skipWriting': 'Chỉ Truyền Phát, Không Lưu Bản Ghi Cục Bộ', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Đã bỏ dữ liệu', 'pushInterruptionNotificationBody': 'Dữ liệu không đến được. Hãy kiểm tra kết nối và máy chủ của bạn.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (gửi lần cuối %{time})', 'coordinatesCloaked': 'Tọa độ đã che', 'checkpointEnabledHour': 'Đã bật điểm kiểm tra mỗi giờ', 'checkpointEnabledHours': 'Đã bật điểm kiểm tra mỗi %{value} giờ', 'checkpointEnabledSchedule': 'Đã bật điểm kiểm tra %{value}', 'ntpEnabled': 'Đã bật NTP', 'locationPrewarming': 'Làm nóng trước Location (Đang chờ)', 'locationPrewarmingAccuracy': 'Làm nóng trước Location (±%{accuracy} m)', 'oneRuleEnabled': '1 quy tắc đã bật', 'nRulesEnabled': '%{count} quy tắc đã bật
+  568161:         r3 = {'studyActive': 'Nghiên cứu đang hoạt động', 'studyActiveMessage': 'Đang tham gia "%{studyName}". Cài đặt được quy định. Nhấn để biết thêm.', 'studySettingsLocked': 'Cấu hình ở đây được quy định bởi người nghiên cứu. Rời khỏi nghiên cứu để thay đổi.', 'exporting': 'Đang xuất bản ghi...', 'uploading': 'Đang tải bản ghi lên: %{progress}%', 'keepAppOpen': 'Giữ ứng dụng mở cho đến khi tải lên hoàn tất.'};
+  568162:         r1[93] = r3;
+  568163:         r3 = {'inertialSensors': 'Cảm biến quán tính', 'nonInertialSensors': 'Cảm biến phi quán tính', 'vision': 'Thị giác', 'watch': 'Đồng hồ', 'otherSensors': 'Cảm biến khác', 'deviceProperties': 'Thuộc tính thiết bị', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568164:         r1[94] = r3;
+  568165:         r2[18] = r1;
+  568166:         r1 = {'language': 'Ngôn ngữ', 'troubleshooting': 'Để khắc phục sự cố, nhấn để truy cập tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Đặt lại mặc định', 'restoreSettingsTitle': 'Khôi phục cài đặt mặc định', 'restoreSettingsMessage': 'Bạn có chắc chắn muốn khôi phục tất cả cài đặt về mặc định không? Dữ liệu đã thu thập sẽ không bị ảnh hưởng.', 'restore': 'Khôi phục', 'sendPhotos': 'Gửi hình ảnh', 'sendPhotosSubtitle': 'Bao gồm hình ảnh trong gói tin khi Camera được bật. Hình ảnh được mã hóa dưới dạng chuỗi base64 của byte JPEG. Chế độ video không được hỗ trợ.', 'streamDescription': 'Trong khi ghi, dữ liệu được truyền đến Sensor Logger Cloud, nơi bạn có thể xem trực tiếp trong Mission Control và tải xuống dưới dạng tệp zip theo giờ, trong và sau khi ghi.', 'streamEnableSubtitle': 'Mỗi bản ghi có một liên kết riêng tư đến Stream của nó. Bất kỳ ai có liên kết đều có thể xem, và Stream được tính vào dung lượng đám mây của bạn.', 'streamSendImagesSubtitle': 'Đưa hình ảnh vào Stream khi Camera được bật. Không hỗ trợ chế độ video.', 'manageStreamsDescription': 'Mở chi tiết của
+  568167:         r3 = {'enable': 'Bật Stream', 'storageExplanation': 'Các Stream đã lưu được tính vào dung lượng đám mây của bạn.', 'tipAccess': 'Xem trực tiếp trực tuyến trong Mission Control. Tải xuống các tệp theo giờ hoặc truy cập mọi thứ bằng API.', 'tipPrivacy': 'Stream là riêng tư, nhưng bất kỳ ai có liên kết đều có thể xem, cả trong và sau khi ghi. Đặt lại liên kết để thu hồi quyền truy cập.', 'tipStorage': 'Nếu dung lượng đám mây đầy, việc truyền dữ liệu sẽ dừng nhưng bản ghi của bạn vẫn tiếp tục.', 'tipConnection': 'Nếu mất kết nối, vài phút dữ liệu sẽ được lưu đệm và gửi khi có kết nối trở lại. Bản sao cục bộ luôn đầy đủ.', 'learnMore': 'Tìm hiểu thêm về Streams'};
+  568168:         r1[12] = r3;
+  568169:         r3 = {'recordingMechanism': 'Cơ chế ghi', 'recordingWorkflow': 'Quy trình ghi', 'timestamps': 'Dấu thời gian', 'clock': 'Đồng hồ', 'microphone': 'Micrô', 'location': 'Vị trí', 'bluetooth': 'Bluetooth', 'customDecoders': 'Bộ giải mã tùy chỉnh', 'additionalData': 'Dữ liệu bổ sung', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Điểm kiểm tra', 'standardisation': 'Chuẩn hóa', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gián đoạn', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Tần số lấy mẫu', 'samplingReference': 'Tham chiếu lấy mẫu', 'sensorSections': 'Phần cảm biến', 'annotationPresets': 'Mẫu chú thích', 'exportShareRestore': 'Xuất, Chia sẻ & Khôi phục', 'deviceSettings': 'Cài đặt thiết bị', 'language': 'Ngôn ngữ', 'manageStreams': 'Quản lý Stream', 'streamTips': 'Mẹo về Stream', 'audioIndicator': 'Chỉ báo Âm thanh'};
+  568170:         r1[16] = r3;
+  568171:         r3 = {'confirmBeforeEnding': 'Xác nhận trước khi kết thúc', 'confirmBeforeEndingSubtitle': 'Hiển thị hộp thoại khi nhấn nút "Kết thúc ghi" để ngăn thao tác nhầm.', 'smartName': 'Đặt tên thông minh', 'smartNameSubtitle': 'Tự động đặt tên bản ghi dựa trên vị trí, nếu cảm biến Vị trí được bật.', 'keepAwake': 'Giữ màn hình bật', 'keepAwakeSubtitle': 'Giữ màn hình bật và ngăn thiết bị khóa. Hữu ích cho bản ghi Camera và Bluetooth có thể không hoạt động trong nền.', 'keepAwakeOff': 'Tắt', 'keepAwakeOn': 'Bật', 'keepAwakeOnDim': 'Bật & Làm mờ', 'keepAwakeOnBlack': 'Bật & Màn hình đen', 'proximityLock': 'Khóa cận kề', 'proximityLockSubtitle': 'Tắt màn hình, ngay cả khi Giữ màn hình bật đang bật, trong khi ghi khi cảm biến cận kề được kích hoạt. Tránh thao tác nhầm và tiết kiệm pin khi điện thoại trong túi. Nếu không thì hoạt động như màn hình đang bật.', 'inlinePreview': 'Xem trước trực tiếp', 'inlinePreviewSubtitle': 'Hiển thị dữ liệu cảm biến trực tiếp trong khi ghi. Có thể ảnh hưởng hiệu suất trên thiết bị hạn chế tài nguyên.', 'liveActivity': 'Hoạt động trực tiếp', 'liveActivityS
+  568172:         r1[17] = r3;
+  568173:         r3 = {'workflow': 'Quy trình', 'workflowSubtitle': 'Trong chế độ cổ điển, dữ liệu được lưu trong nền để quản lý và xuất khi bản ghi kết thúc. Trong chế độ tích hợp, bạn sẽ được nhắc đổi tên và xuất. Dữ liệu luôn được lưu bất kể. Bản ghi kết thúc trên ứng dụng đồng hồ luôn theo quy trình cổ điển.', 'workflowClassic': 'Cổ điển', 'workflowIntegrated': 'Tích hợp', 'cacheNames': 'Lưu đệm tên', 'cacheNamesSubtitle': 'Khi bản ghi được đặt tên trong quy trình Tích hợp, lưu đệm tên và vị trí để các bản ghi trong tương lai được tạo trong phạm vi ~100m sẽ mặc định sử dụng nó.', 'cannotChangeInStudy': 'Bạn không thể thay đổi cài đặt quy trình khi đang trong nghiên cứu.'};
+  568174:         r1[18] = r3;
+  568175:         r3 = {'humanReadable': 'Dễ đọc', 'humanReadableSubtitle': 'Epoch nano giây và giây đã trôi qua luôn được ghi. Ngoài ra, ghi dấu thời gian ở định dạng dễ đọc.', 'humanReadableSubscription': 'Bạn cần đăng ký trả phí để bật dấu thời gian dễ đọc. Ngoài ra, bạn có thể tự phân tích dấu thời gian epoch trong xử lý hậu kỳ.', 'timestampFormat': 'Định dạng dấu thời gian', 'timestampFormatSubtitle': 'Cột dấu thời gian nên theo giờ địa phương hay UTC.'};
+  568176:         r1[19] = r3;
+  568177:         r3 = {'infoText': 'Chọn cách tạo dấu thời gian cho các phép đo.', 'deviceClockSubtitle': 'Sử dụng đồng hồ thiết bị cho dấu thời gian. Có thể trôi theo thời gian hoặc khác nhau giữa các thiết bị.', 'networkTimeProtocolSubtitle': 'Đồng bộ dấu thời gian với máy chủ Network Time Protocol (NTP). Hữu ích để căn chỉnh phép đo giữa các thiết bị.', 'ntpSubscription': 'Bạn cần đăng ký trả phí để bật đồng bộ NTP Time.'};
+  568178:         r1[20] = r3;
+  568179:         r3 = {'checkpoint': 'Bật điểm kiểm tra', 'checkpointSubtitle': 'Các bản ghi sẽ tự động được chia theo khoảng thời gian đã chỉ định, không gián đoạn.', 'interval': 'Khoảng thời gian', 'hour': '1 giờ', 'hours': '{{value}} giờ', 'backupCallout': 'Dùng cùng Sao lưu để tự động chia và tải lên các bản ghi dài mà không cần thao tác thủ công.', 'mode': 'Cách tính', 'modeRelative': 'Tương đối', 'modeTimeOfDay': 'Thời gian trong ngày', 'modeSubtitle': 'Ở Tương đối, khoảng thời gian được tính từ khi bắt đầu ghi. Ở Thời gian trong ngày, khoảng thời gian được tính từ nửa đêm theo giờ địa phương của thiết bị này.', 'scheduleDay': 'vào nửa đêm', 'scheduleHalfDay': 'vào nửa đêm và giữa trưa', 'scheduleHour': 'vào đầu mỗi giờ', 'scheduleEvery': 'mỗi {{value}} giờ tính từ nửa đêm'};
+  568180:         r1[21] = r3;
+  568181:         r3 = {'startStopTone': 'Âm Bắt đầu & Dừng', 'startStopToneSubtitle': 'Phát âm thanh khi bắt đầu và dừng ghi.', 'previewStart': 'Bắt đầu Ghi', 'previewStop': 'Kết thúc Ghi', 'intervalTone': 'Nhắc nhở Khoảng thời gian', 'intervalToneSubtitle': 'Phát âm thanh định kỳ trong khi ghi như một lời nhắc. Có thể ảnh hưởng đến cảm biến micrô.', 'toneType': 'Loại Âm', 'preview': 'Nghe thử Âm', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Tùy chỉnh', 'change': 'Thay đổi', 'everySeconds': 'Mỗi {{value}} giây', 'everyMinutes': 'Mỗi {{value}} phút', 'intervalPromptTitle': 'Khoảng thời gian (giây)', 'intervalPromptMessage': 'Nhập khoảng thời gian từ 1 đến 86.400 giây (24 giờ).', 'invalidInterval': 'Khoảng thời gian Không hợp lệ', 'invalidIntervalMessage': 'Vui lòng nhập số nguyên từ 1 đến 86.400.'};
+  568182:         r1[22] = r3;
+  568183:         r3 = {'uncalibratedValues': 'Giá trị chưa hiệu chuẩn', 'uncalibratedValuesSubtitle': 'Chọn luồng dữ liệu nào của gia tốc kế, con quay hồi chuyển và từ kế được lưu. Chưa Hiệu Chuẩn ghi giá trị thô cho hậu xử lý cấp thấp hoặc tự kết hợp cảm biến. Các cảm biến khác và các luồng kết hợp như hướng và trọng lực không bị ảnh hưởng.', 'calibratedOnly': 'Chỉ Đã Hiệu Chuẩn', 'both': 'Cả Hai', 'uncalibratedOnly': 'Chỉ Chưa Hiệu Chuẩn', 'uncalibratedOnlyWarning': 'Các luồng đã hiệu chuẩn sẽ không được lưu. Hầu hết công cụ cần các tệp này.', 'uncalibratedUnavailableWarning': 'Thiết bị này không có gia tốc kế chưa hiệu chuẩn, nên sẽ không có dữ liệu gia tốc kế nào được ghi. Hãy chọn Cả Hai hoặc Chỉ Đã Hiệu Chuẩn.', 'additionalLocationData': 'Dữ liệu vị trí bổ sung', 'additionalLocationDataSubtitle': 'Theo mặc định, chỉ vị trí kết hợp được ghi. Ghi thêm phép đo chỉ từ GPS và chỉ từ mạng.', 'learnMoreLocation': 'Tìm hiểu thêm về dữ liệu vị trí', 'additionalOrientationData': 'Dữ liệu hướng bổ sung', 'additionalOrientationDataSubtitle': 'Khi bật, các cảm biến hướng sau được ghi:', 'learnMoreOr
+  568184:         r1[23] = r3;
+  568185:         r3 = {'highRateMotion': 'Chuyển động cổ tay tần số cao', 'highRateMotionSubtitle': 'Chỉ trên các mẫu Apple Watch mới nhất. Chuyển động cổ tay ở tần số cao hơn và dữ liệu chưa hiệu chuẩn ở tần số còn cao hơn nữa. Tệp lớn hơn và tốn pin hơn.', 'learnMoreHighRateMotion': 'Tìm hiểu thêm về chuyển động cổ tay tần số cao'};
+~~~
+
+### Hit 15: pseudo-source line 568454
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568442:         r2[17] = r1;
+  568443:         r1 = {'startRecording': 'Kaydı Başlat', 'end': 'Bitir', 'endRecording': 'Kaydı Bitir', 'paused': 'Duraklatıldı', 'seconds': 'saniye', 'note': 'Not:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Veri Kaybedildi', 'skipWriting': 'Yalnızca Akış, Yerel Kayıt Yok', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Veri Kaybedildi', 'pushInterruptionNotificationBody': 'Veriler ulaşmıyor. Bağlantınızı ve sunucunuzu kontrol edin.', 'mqttSubscribe': 'MQTT Abone Ol', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (son gönderim %{time})', 'coordinatesCloaked': 'Koordinatlar Gizlendi', 'checkpointEnabledHour': 'Kontrol Noktası Etkin (Saatte Bir)', 'checkpointEnabledHours': 'Kontrol Noktası Etkin (%{value} Saatte Bir)', 'checkpointEnabledSchedule': 'Kontrol Noktası Etkin (%{value})', 'ntpEnabled': 'NTP Etkin', 'locationPrewarming': 'Location Ön Isıtma (Bekleniyor)', 'locationPrewarmingAccuracy': 'Location Ön Isıtma (±%{accuracy} m)', 'oneRuleEnabled': '1 Kural Etkin', 'nRulesEnabled': '%{count} Kural Etkin', 'endRe
+  568444:         r3 = {'studyActive': 'Çalışma Aktif', 'studyActiveMessage': '"%{studyName}" çalışmasına katılım. Ayarlar belirlenmiş. Daha fazlası için dokunun.', 'studySettingsLocked': 'Buradaki yapılandırma araştırmacı tarafından belirlenmiştir. Bunları değiştirmek için çalışmadan ayrılın.', 'exporting': 'Kayıt Dışa Aktarılıyor...', 'uploading': 'Kayıt Yükleniyor: %{progress}%', 'keepAppOpen': 'Yükleme tamamlanana kadar uygulamayı açık tutun.'};
+  568445:         r1[93] = r3;
+  568446:         r3 = {'inertialSensors': 'Atalet Sensörleri', 'nonInertialSensors': 'Atalet Dışı Sensörler', 'vision': 'Görüntü', 'watch': 'Saat', 'otherSensors': 'Diğer Sensörler', 'deviceProperties': 'Cihaz Özellikleri', 'bluetoothBeacons': 'Bluetooth İşaretçileri'};
+  568447:         r1[94] = r3;
+  568448:         r2[18] = r1;
+  568449:         r1 = {'language': 'Dil', 'troubleshooting': 'Sorun giderme için tszheichoi.com/sensorloggerhelp adresini ziyaret etmek üzere dokunun', 'resetToDefaults': 'Varsayılanlara Sıfırla', 'restoreSettingsTitle': 'Ayarları Varsayılanlara Geri Yükle', 'restoreSettingsMessage': 'Tüm ayarları varsayılan değerlerine geri yüklemek istediğinizden emin misiniz? Topladığınız veriler bundan etkilenmeyecektir.', 'restore': 'Geri Yükle', 'sendPhotos': 'Görüntü Gönder', 'sendPhotosSubtitle': 'Kamera etkinken yüke görüntüleri dahil edin. Görüntüler JPEG baytlarının base64 dizesi olarak kodlanır. Video modu desteklenmez.', 'streamDescription': "Kayıt sırasında veriler Sensor Logger Cloud'a aktarılır; burada verileri Mission Control'de canlı izleyebilir, kayıt sırasında ve sonrasında saatlik zip dosyaları olarak indirebilirsiniz.", 'streamEnableSubtitle': "Her kayıt, Stream'ine özel bir bağlantı alır. Bağlantıya sahip herkes onu görebilir ve bulut depolama alanınızdan düşülür.", 'streamSendImagesSubtitle': "Kamera etkinken görüntüleri Stream'e dahil et. Video modu desteklenmez.", 'manageStreamsDescr
+  568450:         r3 = {'enable': "Stream'i Etkinleştir", 'storageExplanation': "Saklanan Stream'ler bulut depolama alanınızdan düşülür.", 'tipAccess': "Mission Control'de çevrimiçi canlı izleyin. Saatlik dosyaları indirin veya bir API ile her şeye erişin.", 'tipPrivacy': "Stream'ler özeldir, ancak bağlantıya sahip herkes kayıt sırasında ve sonrasında görüntüleyebilir. Erişimi iptal etmek için bağlantıyı sıfırlayın.", 'tipStorage': 'Bulut depolama alanınız dolarsa veri akışı durur ama kaydınız devam eder.', 'tipConnection': 'Bağlantı kesilirse birkaç dakikalık veri arabelleğe alınır ve bağlantı geri geldiğinde gönderilir. Yerel kopya her zaman eksiksizdir.', 'learnMore': 'Streams hakkında daha fazla bilgi'};
+  568451:         r1[12] = r3;
+  568452:         r3 = {'recordingMechanism': 'Kayıt Mekanizması', 'recordingWorkflow': 'Kayıt İş Akışı', 'timestamps': 'Zaman Damgaları', 'clock': 'Saat', 'microphone': 'Mikrofon', 'location': 'Konum', 'bluetooth': 'Bluetooth', 'customDecoders': 'Özel Kod Çözücüler', 'additionalData': 'Ek Veri', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Kontrol Noktası', 'standardisation': 'Standardizasyon', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Yayınlama', 'mqttSubscription': 'MQTT Aboneliği', 'pushInterruptions': 'Kesintiler', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Örnekleme Frekansları', 'samplingReference': 'Örnekleme Referansı', 'sensorSections': 'Sensör Bölümleri', 'annotationPresets': 'Açıklama Ön Ayarları', 'exportShareRestore': 'Dışa Aktar, Paylaş ve Geri Yükle', 'deviceSettings': 'Cihaz Ayarları', 'language': 'Dil', 'manageStreams': "Stream'leri Yönet", 'streamTips': 'Stream İpuçları', 'audioIndicator': 'Ses Göstergesi'};
+  568453:         r1[16] = r3;
+  568454:         r3 = {'confirmBeforeEnding': 'Bitirmeden Önce Onayla', 'confirmBeforeEndingSubtitle': 'Yanlışlıkla girişleri önlemek için "Kaydı Bitir" düğmesine dokunulduğunda bir iletişim kutusu görüntüler.', 'smartName': 'Akıllı Ad', 'smartNameSubtitle': 'Konum sensörü etkinse kayıtları konuma göre otomatik olarak adlandırır.', 'keepAwake': 'Uyanık Tut', 'keepAwakeSubtitle': 'Ekranı açık tutar ve cihazın kilitlenmesini engeller. Arka planda çalışmayabilecek Kamera ve Bluetooth kayıtları için faydalıdır.', 'keepAwakeOff': 'Kapalı', 'keepAwakeOn': 'Açık', 'keepAwakeOnDim': 'Açık ve Kısık', 'keepAwakeOnBlack': 'Açık ve Siyah', 'proximityLock': 'Yakınlık Kilidi', 'proximityLockSubtitle': 'Yakınlık sensörü tetiklendiğinde kayıt sırasında, Uyanık Tut açık olsa bile, ekranı kapatır. Telefon cepteyken yanlışlıkla girişleri önler ve pil tasarrufu sağlar. Aksi takdirde ekran açıkmış gibi davranır.', 'inlinePreview': 'Satır İçi Önizleme', 'inlinePreviewSubtitle': 'Kayıt sırasında canlı sensör verilerini görüntüleyin. Kaynak kısıtlı cihazlarda performansı etkileyebilir.', 'liveActivity': 'Canlı Etkin
+  568455:         r1[17] = r3;
+  568456:         r3 = {'workflow': 'İş Akışı', 'workflowSubtitle': 'Klasik modda, bir kayıt sona erdiğinde veri arka planda yönetim ve dışa aktarma için kaydedilir. Entegre modda, yeniden adlandırma ve dışa aktarma istenir. Veri her durumda kaydedilir. Saat uygulamasında sonlandırılan kayıtlar her zaman klasik iş akışını izler.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Entegre', 'cacheNames': 'Adları Önbelleğe Al', 'cacheNamesSubtitle': 'Entegre iş akışında bir kayıt adlandırıldığında, ad ve konum önbelleğe alınır, böylece ~100m içinde yapılan gelecekteki kayıtlar varsayılan olarak bunu kullanır.', 'cannotChangeInStudy': 'Bir çalışma sırasında iş akışı ayarlarını değiştiremezsiniz.'};
+  568457:         r1[18] = r3;
+  568458:         r3 = {'humanReadable': 'Okunabilir', 'humanReadableSubtitle': 'Epoch nanosaniye ve geçen saniye her zaman kaydedilir. Ek olarak okunabilir formatta zaman damgaları da kaydeder.', 'humanReadableSubscription': 'Okunabilir zaman damgalarını etkinleştirmek için ücretli abonelik gereklidir. Alternatif olarak, epoch zaman damgalarını kendiniz sonradan işleyebilirsiniz.', 'timestampFormat': 'Zaman Damgası Formatı', 'timestampFormatSubtitle': 'Zaman damgası sütununun yerel saat mi yoksa UTC mi olması gerektiği.'};
+  568459:         r1[19] = r3;
+  568460:         r3 = {'infoText': 'Ölçümler için zaman damgalarının nasıl oluşturulacağını seçin.', 'deviceClockSubtitle': 'Zaman damgaları için cihaz saatini kullanır. Zamanla kayabilir veya cihazlar arasında farklılık gösterebilir.', 'networkTimeProtocolSubtitle': 'Zaman damgalarını bir Network Time Protocol (NTP) sunucusuyla senkronize edin. Cihazlar arasındaki ölçümleri hizalamak için faydalıdır.', 'ntpSubscription': 'NTP Zaman senkronizasyonunu etkinleştirmek için ücretli abonelik gereklidir.'};
+  568461:         r1[20] = r3;
+  568462:         r3 = {'checkpoint': 'Kontrol Noktasını Etkinleştir', 'checkpointSubtitle': 'Kayıtlar, belirtilen aralıkta kesintisiz ve otomatik olarak bölünecektir.', 'interval': 'Aralık', 'hour': '1 saat', 'hours': '{{value}} saat', 'backupCallout': 'Uzun kayıtları otomatik olarak bölüp yüklemek için Yedekleme ile birlikte kullanın; manuel adım gerekmez.', 'mode': 'Zamanlama', 'modeRelative': 'Göreceli', 'modeTimeOfDay': 'Günün Saati', 'modeSubtitle': 'Göreceli modunda aralık kaydın başladığı andan itibaren sayılır. Günün Saati modunda aralık bu cihazın yerel saatiyle gece yarısından itibaren sayılır.', 'scheduleDay': 'gece yarısında', 'scheduleHalfDay': 'gece yarısında ve öğlen', 'scheduleHour': 'her saat başında', 'scheduleEvery': 'gece yarısından itibaren her {{value}} saatte bir'};
+  568463:         r1[21] = r3;
+  568464:         r3 = {'startStopTone': 'Başlatma ve Durdurma Sesi', 'startStopToneSubtitle': 'Kayıt başladığında ve durduğunda bir ses çalar.', 'previewStart': 'Kayıt Başlangıcı', 'previewStop': 'Kayıt Sonu', 'intervalTone': 'Aralık Hatırlatıcı', 'intervalToneSubtitle': 'Kayıt sırasında hatırlatıcı olarak periyodik bir ton çalar. Mikrofon sensörüne müdahale edebilir.', 'toneType': 'Ton Türü', 'preview': 'Tonu Önizle', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Özel', 'change': 'Değiştir', 'everySeconds': 'Her {{value}} saniyede', 'everyMinutes': 'Her {{value}} dakikada', 'intervalPromptTitle': 'Aralık (saniye)', 'intervalPromptMessage': '1 ile 86.400 saniye (24 saat) arasında bir aralık girin.', 'invalidInterval': 'Geçersiz Aralık', 'invalidIntervalMessage': 'Lütfen 1 ile 86.400 arasında bir tam sayı girin.'};
+  568465:         r1[22] = r3;
+  568466:         r3 = {'uncalibratedValues': 'Kalibre Edilmemiş Değerler', 'uncalibratedValuesSubtitle': 'İvmeölçer, jiroskop ve manyetometrenin hangi akışlarının kaydedileceğini seçin. Kalibre Edilmemiş, düşük seviyeli son işleme veya özel füzyon için ham değerleri kaydeder. Diğer sensörler ve yönelim ile yerçekimi gibi füzyon akışları etkilenmez.', 'calibratedOnly': 'Yalnız Kalibre', 'both': 'Her İkisi', 'uncalibratedOnly': 'Yalnız Kalibre Edilmemiş', 'uncalibratedOnlyWarning': 'Kalibre akışlar kaydedilmez. Çoğu araç bu dosyaları bekler.', 'uncalibratedUnavailableWarning': 'Bu cihazda kalibre edilmemiş ivmeölçer yok, bu nedenle hiç ivmeölçer verisi kaydedilmez. Her İkisi veya Yalnız Kalibre seçin.', 'additionalLocationData': 'Ek Konum Verisi', 'additionalLocationDataSubtitle': "Varsayılan olarak yalnızca birleştirilmiş konum kaydedilir. Yalnızca GPS'den ve yalnızca ağdan ek ölçümler kaydeder.", 'learnMoreLocation': 'Konum Verisi Hakkında Daha Fazla Bilgi', 'additionalOrientationData': 'Ek Yönelim Verisi', 'additionalOrientationDataSubtitle': 'Etkinleştirildiğinde, aşağıdaki yönelim sensörle
+  568467:         r1[23] = r3;
+  568468:         r3 = {'highRateMotion': 'Yüksek Hızlı Bilek Hareketi', 'highRateMotionSubtitle': 'Yalnızca en yeni Apple Watch modellerinde. Bilek hareketi daha yüksek hızda, kalibre edilmemiş veriler ise daha da yüksek hızda kaydedilir. Dosyalar büyür ve pil kullanımı artar.', 'learnMoreHighRateMotion': 'Yüksek Hızlı Bilek Hareketi Hakkında Daha Fazla Bilgi'};
+~~~
+
+### Hit 16: pseudo-source line 568737
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568725:         r2[17] = r1;
+  568726:         r1 = {'startRecording': 'Mulai Rekaman', 'end': 'Akhiri', 'endRecording': 'Akhiri Rekaman', 'paused': 'Dijeda', 'seconds': 'detik', 'note': 'Catatan:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Terbuang', 'skipWriting': 'Hanya Streaming, Tanpa Rekaman Lokal', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Terbuang', 'pushInterruptionNotificationBody': 'Data tidak sampai. Periksa koneksi dan server Anda.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (terakhir dikirim %{time})', 'coordinatesCloaked': 'Koordinat Disamarkan', 'checkpointEnabledHour': 'Titik Periksa Aktif Setiap Jam', 'checkpointEnabledHours': 'Titik Periksa Aktif Setiap %{value} Jam', 'checkpointEnabledSchedule': 'Titik Periksa Aktif (%{value})', 'ntpEnabled': 'NTP Aktif', 'locationPrewarming': 'Pemanasan Awal Location (Menunggu)', 'locationPrewarmingAccuracy': 'Pemanasan Awal Location (±%{accuracy} m)', 'oneRuleEnabled': '1 Aturan Aktif', 'nRulesEnabled': '%{count} Aturan Aktif', 'endRe
+  568727:         r3 = {'studyActive': 'Studi Aktif', 'studyActiveMessage': 'Berpartisipasi dalam "%{studyName}". Pengaturan ditentukan. Ketuk untuk info lebih lanjut.', 'studySettingsLocked': 'Konfigurasi di sini ditentukan oleh peneliti. Keluar dari studi untuk mengubahnya.', 'exporting': 'Mengekspor Rekaman...', 'uploading': 'Mengunggah Rekaman: %{progress}%', 'keepAppOpen': 'Biarkan aplikasi terbuka sampai unggahan selesai.'};
+  568728:         r1[93] = r3;
+  568729:         r3 = {'inertialSensors': 'Sensor Inersia', 'nonInertialSensors': 'Sensor Non-inersia', 'vision': 'Penglihatan', 'watch': 'Jam Tangan', 'otherSensors': 'Sensor Lainnya', 'deviceProperties': 'Properti Perangkat', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568730:         r1[94] = r3;
+  568731:         r2[18] = r1;
+  568732:         r1 = {'language': 'Bahasa', 'troubleshooting': 'Untuk pemecahan masalah, ketuk untuk mengunjungi tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Atur Ulang ke Default', 'restoreSettingsTitle': 'Kembalikan Pengaturan ke Default', 'restoreSettingsMessage': 'Apakah Anda yakin ingin mengembalikan semua pengaturan ke default? Data yang telah dikumpulkan tidak akan terpengaruh.', 'restore': 'Kembalikan', 'sendPhotos': 'Kirim Gambar', 'sendPhotosSubtitle': 'Sertakan gambar dalam payload saat Kamera aktif. Gambar dikodekan dalam string base64 dari byte JPEG. Mode video tidak didukung.', 'streamDescription': 'Selama perekaman, data dialirkan ke Sensor Logger Cloud, tempat Anda dapat menontonnya secara langsung di Mission Control dan mengunduhnya sebagai file zip per jam, selama dan setelah perekaman.', 'streamEnableSubtitle': 'Setiap rekaman mendapat tautan pribadi ke Stream-nya. Siapa pun yang memiliki tautan dapat melihatnya, dan itu dihitung dalam penyimpanan cloud Anda.', 'streamSendImagesSubtitle': 'Sertakan gambar dalam Stream saat Kamera diaktifkan. Mode video tidak diduk
+  568733:         r3 = {'enable': 'Aktifkan Stream', 'storageExplanation': 'Stream yang tersimpan dihitung dalam penyimpanan cloud Anda.', 'tipAccess': 'Tonton langsung secara online di Mission Control. Unduh file per jam atau akses semuanya dengan API.', 'tipPrivacy': 'Stream bersifat pribadi, tetapi siapa pun yang memiliki tautan dapat melihatnya, selama dan setelah perekaman. Reset tautan untuk mencabut akses.', 'tipStorage': 'Jika penyimpanan cloud Anda penuh, streaming berhenti tetapi perekaman Anda tetap berjalan.', 'tipConnection': 'Jika koneksi terputus, beberapa menit data disimpan sementara dan dikirim saat koneksi kembali. Salinan lokal selalu lengkap.', 'learnMore': 'Pelajari lebih lanjut tentang Streams'};
+  568734:         r1[12] = r3;
+  568735:         r3 = {'recordingMechanism': 'Mekanisme Perekaman', 'recordingWorkflow': 'Alur Kerja Perekaman', 'timestamps': 'Tanda Waktu', 'clock': 'Jam', 'microphone': 'Mikrofon', 'location': 'Lokasi', 'bluetooth': 'Bluetooth', 'customDecoders': 'Dekoder Kustom', 'additionalData': 'Data Tambahan', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Titik Periksa', 'standardisation': 'Standardisasi', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gangguan', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frekuensi Sampling', 'samplingReference': 'Referensi Sampling', 'sensorSections': 'Bagian Sensor', 'annotationPresets': 'Preset Anotasi', 'exportShareRestore': 'Ekspor, Bagikan & Pulihkan', 'deviceSettings': 'Pengaturan Perangkat', 'language': 'Bahasa', 'manageStreams': 'Kelola Stream', 'streamTips': 'Tips Stream', 'audioIndicator': 'Indikator Audio'};
+  568736:         r1[16] = r3;
+  568737:         r3 = {'confirmBeforeEnding': 'Konfirmasi Sebelum Mengakhiri', 'confirmBeforeEndingSubtitle': 'Menampilkan dialog saat mengetuk tombol "Akhiri Rekaman" untuk mencegah input yang tidak disengaja.', 'smartName': 'Nama Pintar', 'smartNameSubtitle': 'Secara otomatis memberi nama rekaman berdasarkan lokasi, jika sensor Lokasi diaktifkan.', 'keepAwake': 'Tetap Terjaga', 'keepAwakeSubtitle': 'Menjaga layar tetap menyala dan mencegah perangkat terkunci. Berguna untuk rekaman Kamera dan Bluetooth yang mungkin tidak berfungsi di latar belakang.', 'keepAwakeOff': 'Mati', 'keepAwakeOn': 'Nyala', 'keepAwakeOnDim': 'Nyala & Redup', 'keepAwakeOnBlack': 'Nyala & Hitam', 'proximityLock': 'Kunci Sensor Jarak', 'proximityLockSubtitle': 'Mematikan layar, bahkan jika Tetap Terjaga menyala, selama perekaman saat sensor jarak dipicu. Mencegah input yang tidak disengaja dan menghemat baterai saat ponsel di saku. Jika tidak, berperilaku seolah layar menyala.', 'inlinePreview': 'Pratinjau Inline', 'inlinePreviewSubtitle': 'Menampilkan data sensor langsung selama perekaman. Dapat mempengaruhi kinerja pa
+  568738:         r1[17] = r3;
+  568739:         r3 = {'workflow': 'Alur Kerja', 'workflowSubtitle': 'Dalam mode klasik, data disimpan di latar belakang untuk pengelolaan dan ekspor saat rekaman berakhir. Dalam mode terintegrasi, Anda akan diminta untuk mengubah nama dan mengekspor. Data selalu disimpan bagaimanapun. Rekaman yang diakhiri di aplikasi jam tangan selalu mengikuti alur kerja klasik.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Terintegrasi', 'cacheNames': 'Cache Nama', 'cacheNamesSubtitle': 'Saat rekaman diberi nama dalam alur kerja Terintegrasi, cache nama dan lokasi sehingga rekaman selanjutnya yang dibuat dalam ~100m akan menggunakannya secara default.', 'cannotChangeInStudy': 'Anda tidak dapat mengubah pengaturan alur kerja saat dalam studi.'};
+  568740:         r1[18] = r3;
+  568741:         r3 = {'humanReadable': 'Mudah Dibaca', 'humanReadableSubtitle': 'Epoch nanodetik dan detik berlalu selalu dicatat. Selain itu, catat tanda waktu dalam format yang mudah dibaca.', 'humanReadableSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan tanda waktu yang mudah dibaca. Sebagai alternatif, Anda dapat mengurai tanda waktu epoch sendiri dalam pasca-pemrosesan.', 'timestampFormat': 'Format Tanda Waktu', 'timestampFormatSubtitle': 'Apakah kolom tanda waktu harus dalam waktu lokal atau UTC.'};
+  568742:         r1[19] = r3;
+  568743:         r3 = {'infoText': 'Pilih cara tanda waktu dihasilkan untuk pengukuran.', 'deviceClockSubtitle': 'Gunakan jam perangkat untuk tanda waktu. Dapat bergeser seiring waktu atau bervariasi antar perangkat.', 'networkTimeProtocolSubtitle': 'Sinkronisasi tanda waktu ke server Network Time Protocol (NTP). Berguna untuk menyelaraskan pengukuran antar perangkat.', 'ntpSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan sinkronisasi NTP Time.'};
+  568744:         r1[20] = r3;
+  568745:         r3 = {'checkpoint': 'Aktifkan Titik Periksa', 'checkpointSubtitle': 'Rekaman akan otomatis dibagi pada interval yang ditentukan, tanpa gangguan.', 'interval': 'Interval', 'hour': '1 jam', 'hours': '{{value}} jam', 'backupCallout': 'Gunakan bersama Backup untuk membagi dan mengunggah rekaman panjang secara otomatis, tanpa langkah manual.', 'mode': 'Waktu', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Jam Tertentu', 'modeSubtitle': 'Pada Relatif, interval dihitung sejak perekaman dimulai. Pada Jam Tertentu, interval dihitung dari tengah malam dalam waktu lokal perangkat ini.', 'scheduleDay': 'pada tengah malam', 'scheduleHalfDay': 'pada tengah malam dan tengah hari', 'scheduleHour': 'pada awal setiap jam', 'scheduleEvery': 'setiap {{value}} jam mulai dari tengah malam'};
+  568746:         r1[21] = r3;
+  568747:         r3 = {'startStopTone': 'Nada Mulai & Berhenti', 'startStopToneSubtitle': 'Memutar suara saat perekaman dimulai dan berhenti.', 'previewStart': 'Mulai Rekaman', 'previewStop': 'Akhir Rekaman', 'intervalTone': 'Pengingat Interval', 'intervalToneSubtitle': 'Memutar nada berkala selama perekaman sebagai pengingat. Dapat mengganggu sensor mikrofon.', 'toneType': 'Jenis Nada', 'preview': 'Pratinjau Nada', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Kustom', 'change': 'Ubah', 'everySeconds': 'Setiap {{value}} detik', 'everyMinutes': 'Setiap {{value}} menit', 'intervalPromptTitle': 'Interval (detik)', 'intervalPromptMessage': 'Masukkan interval antara 1 dan 86.400 detik (24 jam).', 'invalidInterval': 'Interval Tidak Valid', 'invalidIntervalMessage': 'Silakan masukkan bilangan bulat antara 1 dan 86.400.'};
+  568748:         r1[22] = r3;
+  568749:         r3 = {'uncalibratedValues': 'Nilai Tidak Terkalibrasi', 'uncalibratedValuesSubtitle': 'Pilih aliran data akselerometer, giroskop, dan magnetometer yang disimpan. Tak Terkalibrasi mencatat nilai mentah untuk pasca-pemrosesan tingkat rendah atau fusi kustom. Sensor lain dan aliran fusi seperti orientasi dan gravitasi tidak terpengaruh.', 'calibratedOnly': 'Hanya Terkalibrasi', 'both': 'Keduanya', 'uncalibratedOnly': 'Hanya Tak Terkalibrasi', 'uncalibratedOnlyWarning': 'Aliran terkalibrasi tidak disimpan. Sebagian besar alat mengharapkan berkas ini.', 'uncalibratedUnavailableWarning': 'Perangkat ini tidak memiliki akselerometer tak terkalibrasi, sehingga tidak ada data akselerometer yang akan direkam. Pilih Keduanya atau Hanya Terkalibrasi.', 'additionalLocationData': 'Data Lokasi Tambahan', 'additionalLocationDataSubtitle': 'Secara default, hanya lokasi gabungan yang dicatat. Catat pengukuran tambahan dari GPS saja dan dari jaringan saja.', 'learnMoreLocation': 'Pelajari Lebih Lanjut tentang Data Lokasi', 'additionalOrientationData': 'Data Orientasi Tambahan', 'additionalOrient
+  568750:         r1[23] = r3;
+  568751:         r3 = {'highRateMotion': 'Gerakan Pergelangan Laju Tinggi', 'highRateMotionSubtitle': 'Hanya di model Apple Watch terbaru. Gerakan pergelangan dengan laju lebih tinggi dan data tidak terkalibrasi dengan laju yang lebih tinggi lagi. File lebih besar dan penggunaan baterai lebih tinggi.', 'learnMoreHighRateMotion': 'Pelajari Lebih Lanjut tentang Gerakan Pergelangan Laju Tinggi'};
+~~~
+
+### Hit 17: pseudo-source line 571593
 
 Nearby function markers: getRecordOnBoot (line 571478); setRecordOnBoot (line 571497); getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593)
 
@@ -393,7 +1423,7 @@ Nearby function markers: getRecordOnBoot (line 571478); setRecordOnBoot (line 57
   571607: case 28:
 ~~~
 
-### Hit 5: pseudo-source line 571611
+### Hit 18: pseudo-source line 571611
 
 Nearby function markers: getRecordOnBoot (line 571478); setRecordOnBoot (line 571497); getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593)
 
@@ -427,7 +1457,7 @@ Nearby function markers: getRecordOnBoot (line 571478); setRecordOnBoot (line 57
   571625:                     r3 = a0;
 ~~~
 
-### Hit 6: pseudo-source line 571612
+### Hit 19: pseudo-source line 571612
 
 Nearby function markers: setRecordOnBoot (line 571497); getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612)
 
@@ -461,7 +1491,7 @@ Nearby function markers: setRecordOnBoot (line 571497); getStorageLocation (line
   571626:                     r0 = null;
 ~~~
 
-### Hit 7: pseudo-source line 571621
+### Hit 20: pseudo-source line 571621
 
 Nearby function markers: setRecordOnBoot (line 571497); getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612)
 
@@ -495,7 +1525,7 @@ Nearby function markers: setRecordOnBoot (line 571497); getStorageLocation (line
   571635:                     r2 = false;
 ~~~
 
-### Hit 8: pseudo-source line 571622
+### Hit 21: pseudo-source line 571622
 
 Nearby function markers: getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612); getProximityLock (line 571622)
 
@@ -529,7 +1559,7 @@ Nearby function markers: getStorageLocation (line 571507); setStorageLocation (l
   571636: case 26:
 ~~~
 
-### Hit 9: pseudo-source line 571640
+### Hit 22: pseudo-source line 571640
 
 Nearby function markers: getStorageLocation (line 571507); setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612); getProximityLock (line 571622)
 
@@ -563,7 +1593,7 @@ Nearby function markers: getStorageLocation (line 571507); setStorageLocation (l
   571654:                     r3 = a0;
 ~~~
 
-### Hit 10: pseudo-source line 571641
+### Hit 23: pseudo-source line 571641
 
 Nearby function markers: setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612); getProximityLock (line 571622); setProximityLock (line 571641)
 
@@ -597,7 +1627,7 @@ Nearby function markers: setStorageLocation (line 571522); getCamera (line 57153
   571655:                     r0 = null;
 ~~~
 
-### Hit 11: pseudo-source line 571650
+### Hit 24: pseudo-source line 571650
 
 Nearby function markers: setStorageLocation (line 571522); getCamera (line 571532); getCameraType (line 571551); setCamera (line 571583); getKeepAwake (line 571593); setKeepAwake (line 571612); getProximityLock (line 571622); setProximityLock (line 571641)
 
@@ -631,7 +1661,7 @@ Nearby function markers: setStorageLocation (line 571522); getCamera (line 57153
   571664:                     r2 = false;
 ~~~
 
-### Hit 12: pseudo-source line 1060995
+### Hit 25: pseudo-source line 1060995
 
 Nearby function markers: makePath (line 1060597); sharePaths (line 1060759); ?anon_0_sharePaths (line 1060765); ?anon_0_sharePaths (line 1060783); prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967)
 
@@ -665,7 +1695,7 @@ Nearby function markers: makePath (line 1060597); sharePaths (line 1060759); ?an
  1061009:                             r9 = r8.Alert;
 ~~~
 
-### Hit 13: pseudo-source line 1061122
+### Hit 26: pseudo-source line 1061122
 
 Nearby function markers: sharePaths (line 1060759); ?anon_0_sharePaths (line 1060765); ?anon_0_sharePaths (line 1060783); prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967)
 
@@ -699,7 +1729,7 @@ Nearby function markers: sharePaths (line 1060759); ?anon_0_sharePaths (line 106
  1061136:                                 r0 = undefined;
 ~~~
 
-### Hit 14: pseudo-source line 1062507
+### Hit 27: pseudo-source line 1062507
 
 Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
 
@@ -733,7 +1763,7 @@ Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportR
  1062521:                             _closure1_slot10 = r6;
 ~~~
 
-### Hit 15: pseudo-source line 1062612
+### Hit 28: pseudo-source line 1062612
 
 Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
 
@@ -767,7 +1797,7 @@ Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportR
  1062626:                             r11 = _env_r10_slot18;
 ~~~
 
-### Hit 16: pseudo-source line 1070896
+### Hit 29: pseudo-source line 1070896
 
 Nearby function markers: clearSync (line 1070717); getAllKeys (line 1070728); delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896)
 
@@ -801,7 +1831,7 @@ Nearby function markers: clearSync (line 1070717); getAllKeys (line 1070728); de
  1070910: case 0:
 ~~~
 
-### Hit 17: pseudo-source line 1070902
+### Hit 30: pseudo-source line 1070902
 
 Nearby function markers: getAllKeys (line 1070728); delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902)
 
@@ -835,7 +1865,7 @@ Nearby function markers: getAllKeys (line 1070728); delete (line 1070747); close
  1070916:                             r0 = arguments[1];
 ~~~
 
-### Hit 18: pseudo-source line 1070908
+### Hit 31: pseudo-source line 1070908
 
 Nearby function markers: delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908)
 
@@ -869,7 +1899,7 @@ Nearby function markers: delete (line 1070747); close (line 1070757); ?anon_0_cl
  1070922:                             r2 = r4;
 ~~~
 
-### Hit 19: pseudo-source line 1071056
+### Hit 32: pseudo-source line 1071056
 
 Nearby function markers: close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056)
 
@@ -903,7 +1933,7 @@ Nearby function markers: close (line 1070757); ?anon_0_close (line 1070763); ?an
  1071070: case 0:
 ~~~
 
-### Hit 20: pseudo-source line 1071062
+### Hit 33: pseudo-source line 1071062
 
 Nearby function markers: ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062)
 
@@ -937,7 +1967,7 @@ Nearby function markers: ?anon_0_close (line 1070763); ?anon_0_close (line 10707
  1071076:                             r0 = arguments[1];
 ~~~
 
-### Hit 21: pseudo-source line 1071068
+### Hit 34: pseudo-source line 1071068
 
 Nearby function markers: ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068)
 
@@ -971,7 +2001,7 @@ Nearby function markers: ?anon_0_close (line 1070769); closeSync (line 1070873);
  1071082:                             r2 = r4;
 ~~~
 
-### Hit 22: pseudo-source line 1071230
+### Hit 35: pseudo-source line 1071230
 
 Nearby function markers: closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225)
 
@@ -1005,7 +2035,7 @@ Nearby function markers: closeSync (line 1070873); activateKeepAwakeAsync (line 
  1071244: case 0:
 ~~~
 
-### Hit 23: pseudo-source line 1071356
+### Hit 36: pseudo-source line 1071356
 
 Nearby function markers: deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356)
 
@@ -1039,7 +2069,7 @@ Nearby function markers: deactivateKeepAwake (line 1071056); ?anon_0_deactivateK
  1071370: case 41:
 ~~~
 
-### Hit 24: pseudo-source line 1071414
+### Hit 37: pseudo-source line 1071414
 
 Nearby function markers: deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356)
 
@@ -1073,7 +2103,7 @@ Nearby function markers: deactivateKeepAwake (line 1071056); ?anon_0_deactivateK
  1071428: case 149:
 ~~~
 
-### Hit 25: pseudo-source line 1071481
+### Hit 38: pseudo-source line 1071481
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356)
 
@@ -1107,7 +2137,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071495:                     r3 = r4.bind(r5)(r3);
 ~~~
 
-### Hit 26: pseudo-source line 1071482
+### Hit 39: pseudo-source line 1071482
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
 
@@ -1141,7 +2171,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071496:                     r1 = _closure0_slot6;
 ~~~
 
-### Hit 27: pseudo-source line 1071494
+### Hit 40: pseudo-source line 1071494
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
 
@@ -1175,7 +2205,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071508:                     r1 = r0.default;
 ~~~
 
-### Hit 28: pseudo-source line 1071501
+### Hit 41: pseudo-source line 1071501
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
 
@@ -1209,7 +2239,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071515:                     r6 = 'addListenerForTag';
 ~~~
 
-### Hit 29: pseudo-source line 1071502
+### Hit 42: pseudo-source line 1071502
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
 
@@ -1243,7 +2273,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071516:                     r7 = 'ExpoKeepAwake';
 ~~~
 
-### Hit 30: pseudo-source line 1071503
+### Hit 43: pseudo-source line 1071503
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
 
@@ -1277,7 +2307,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071517:                     r8 = r3;
 ~~~
 
-### Hit 31: pseudo-source line 1071516
+### Hit 44: pseudo-source line 1071516
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482); addListener (line 1071504)
 
@@ -1311,7 +2341,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071530: case 85:
 ~~~
 
-### Hit 32: pseudo-source line 1071607
+### Hit 45: pseudo-source line 1071607
 
 Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482); addListener (line 1071504); get (line 1071593)
 
@@ -1345,7 +2375,7 @@ Nearby function markers: get (line 1071225); isAvailableAsync (line 1071232); ?a
  1071621:         r4 = '__esModule';
 ~~~
 
-### Hit 33: pseudo-source line 1071640
+### Hit 46: pseudo-source line 1071640
 
 Nearby function markers: ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482); addListener (line 1071504); get (line 1071593); get (line 1071627)
 
@@ -1379,7 +2409,7 @@ Nearby function markers: ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (
  1071654:         r4 = '__esModule';
 ~~~
 
-### Hit 34: pseudo-source line 1071665
+### Hit 47: pseudo-source line 1071665
 
 Nearby function markers: useKeepAwake (line 1071356); activateKeepAwake (line 1071482); addListener (line 1071504); get (line 1071593); get (line 1071627); get (line 1071660)
 
@@ -1413,7 +2443,7 @@ Nearby function markers: useKeepAwake (line 1071356); activateKeepAwake (line 10
  1071679:         _fun2474: for(var _fun2474_ip = 0; ; ) switch(_fun2474_ip) {
 ~~~
 
-### Hit 35: pseudo-source line 1173875
+### Hit 48: pseudo-source line 1173875
 
 Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
 
@@ -1447,7 +2477,143 @@ Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (li
  1173889:                 r3 = r4.t;
 ~~~
 
-### Hit 36: pseudo-source line 1173901
+### Hit 49: pseudo-source line 1173879
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173867:                 r3 = r1.i18n;
+ 1173868:                 r2 = r3.t;
+ 1173869:                 r1 = 'settings.bluetooth.rssiAbove60';
+ 1173870:                 r1 = r2.bind(r3)(r1);
+ 1173871:                 r0[2] = r1;
+ 1173872:                 return r0;
+ 1173873:             };
+ 1173874:             var _closure0_slot61 = r2;
+ 1173875:             r2 = function() { // Original name: getKeepAwakeOptions, environment: r3
+ 1173876:                 r1 = _closure0_slot36;
+ 1173877:                 r3 = r1.i18n;
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+~~~
+
+### Hit 50: pseudo-source line 1173885
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173873:             };
+ 1173874:             var _closure0_slot61 = r2;
+ 1173875:             r2 = function() { // Original name: getKeepAwakeOptions, environment: r3
+ 1173876:                 r1 = _closure0_slot36;
+ 1173877:                 r3 = r1.i18n;
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+~~~
+
+### Hit 51: pseudo-source line 1173890
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+~~~
+
+### Hit 52: pseudo-source line 1173895
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+~~~
+
+### Hit 53: pseudo-source line 1173901
 
 Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
 
@@ -1481,7 +2647,211 @@ Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesVal
  1173915:                 r3 = r4.t;
 ~~~
 
-### Hit 37: pseudo-source line 1181707
+### Hit 54: pseudo-source line 1173906
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+~~~
+
+### Hit 55: pseudo-source line 1173911
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+~~~
+
+### Hit 56: pseudo-source line 1173916
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+ 1173926:             var _closure0_slot63 = r2;
+ 1173927:             r2 = function() { // Original name: getGattDeviceInfoOptions, environment: r3
+ 1173928:                 r1 = _closure0_slot36;
+ 1173929:                 r3 = r1.i18n;
+ 1173930:                 r2 = r3.t;
+~~~
+
+### Hit 57: pseudo-source line 1173921
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+ 1173926:             var _closure0_slot63 = r2;
+ 1173927:             r2 = function() { // Original name: getGattDeviceInfoOptions, environment: r3
+ 1173928:                 r1 = _closure0_slot36;
+ 1173929:                 r3 = r1.i18n;
+ 1173930:                 r2 = r3.t;
+ 1173931:                 r0 = 'settings.bluetooth.gattDeviceInfoOff';
+ 1173932:                 r2 = r2.bind(r3)(r0);
+ 1173933:                 r0 = new Array(3);
+ 1173934:                 r0[0] = r2;
+ 1173935:                 r4 = r1.i18n;
+~~~
+
+### Hit 58: pseudo-source line 1174015
+
+Nearby function markers: getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901); getGattDeviceInfoOptions (line 1173927); getGattDeviceInfoValMap (line 1173948); getInlinePreviewHistoryOptions (line 1173969); getInlinePreviewHistoryValMap (line 1173990); getOnOffOptions (line 1174011)
+
+~~~text
+ 1174003:                 r3 = r1.i18n;
+ 1174004:                 r2 = r3.t;
+ 1174005:                 r1 = 'settings.recordingMechanism.inlinePreviewHistory200';
+ 1174006:                 r1 = r2.bind(r3)(r1);
+ 1174007:                 r0[200] = r1;
+ 1174008:                 return r0;
+ 1174009:             };
+ 1174010:             var _closure0_slot67 = r2;
+ 1174011:             r2 = function() { // Original name: getOnOffOptions, environment: r3
+ 1174012:                 r1 = _closure0_slot36;
+ 1174013:                 r3 = r1.i18n;
+ 1174014:                 r2 = r3.t;
+ 1174015:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1174016:                 r2 = r2.bind(r3)(r0);
+ 1174017:                 r0 = new Array(2);
+ 1174018:                 r0[0] = r2;
+ 1174019:                 r3 = r1.i18n;
+ 1174020:                 r2 = r3.t;
+ 1174021:                 r1 = 'settings.recordingMechanism.keepAwakeOn';
+ 1174022:                 r1 = r2.bind(r3)(r1);
+ 1174023:                 r0[1] = r1;
+ 1174024:                 return r0;
+ 1174025:             };
+ 1174026:             var _closure0_slot68 = r2;
+ 1174027:             r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3
+ 1174028:                 _fun18684: for(var _fun18684_ip = 0; ; ) switch(_fun18684_ip) {
+ 1174029: case 0:
+~~~
+
+### Hit 59: pseudo-source line 1174021
+
+Nearby function markers: getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901); getGattDeviceInfoOptions (line 1173927); getGattDeviceInfoValMap (line 1173948); getInlinePreviewHistoryOptions (line 1173969); getInlinePreviewHistoryValMap (line 1173990); getOnOffOptions (line 1174011)
+
+~~~text
+ 1174009:             };
+ 1174010:             var _closure0_slot67 = r2;
+ 1174011:             r2 = function() { // Original name: getOnOffOptions, environment: r3
+ 1174012:                 r1 = _closure0_slot36;
+ 1174013:                 r3 = r1.i18n;
+ 1174014:                 r2 = r3.t;
+ 1174015:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1174016:                 r2 = r2.bind(r3)(r0);
+ 1174017:                 r0 = new Array(2);
+ 1174018:                 r0[0] = r2;
+ 1174019:                 r3 = r1.i18n;
+ 1174020:                 r2 = r3.t;
+ 1174021:                 r1 = 'settings.recordingMechanism.keepAwakeOn';
+ 1174022:                 r1 = r2.bind(r3)(r1);
+ 1174023:                 r0[1] = r1;
+ 1174024:                 return r0;
+ 1174025:             };
+ 1174026:             var _closure0_slot68 = r2;
+ 1174027:             r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3
+ 1174028:                 _fun18684: for(var _fun18684_ip = 0; ; ) switch(_fun18684_ip) {
+ 1174029: case 0:
+ 1174030:                     r1 = a0;
+ 1174031:                     r0 = 1;
+ 1174032:                     if(!(r1 !== r0)) { _fun18684_ip = 49; continue _fun18684 }
+ 1174033: case 13:
+ 1174034:                     r3 = _closure0_slot36;
+ 1174035:                     r5 = r3.i18n;
+~~~
+
+### Hit 60: pseudo-source line 1181707
 
 Nearby function markers: get (line 1181310); get (line 1181320); get (line 1181392); RenderSectionInternal (line 1181634)
 
@@ -1515,7 +2885,7 @@ Nearby function markers: get (line 1181310); get (line 1181320); get (line 11813
  1181721:                     r2 = r1.bind(r3)(r15);
 ~~~
 
-### Hit 38: pseudo-source line 1181709
+### Hit 61: pseudo-source line 1181709
 
 Nearby function markers: get (line 1181310); get (line 1181320); get (line 1181392); RenderSectionInternal (line 1181634)
 
@@ -1549,7 +2919,7 @@ Nearby function markers: get (line 1181310); get (line 1181320); get (line 11813
  1181723:                     r9 = r1.bind(r3)(r15);
 ~~~
 
-### Hit 39: pseudo-source line 1186928
+### Hit 62: pseudo-source line 1186928
 
 Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
 
@@ -1583,7 +2953,211 @@ Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597
  1186942:                         r5 = 'On';
 ~~~
 
-### Hit 40: pseudo-source line 1186999
+### Hit 63: pseudo-source line 1186934
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186922:                     r17 = _closure0_slot63;
+ 1186923:                     r17 = r17.bind(r15)();
+ 1186924:                     r17 = r17[r18];
+ 1186925:                     r6[3] = r17;
+ 1186926:                     r17 = function(a0) { // Original name: setValue, environment: r12
+ 1186927:                         r2 = _closure0_slot26;
+ 1186928:                         r3 = r2.setKeepAwake;
+ 1186929:                         r2 = _closure1_slot5;
+ 1186930:                         r4 = {};
+ 1186931:                         r1 = _closure0_slot36;
+ 1186932:                         r7 = r1.i18n;
+ 1186933:                         r6 = r7.t;
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+~~~
+
+### Hit 64: pseudo-source line 1186940
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186928:                         r3 = r2.setKeepAwake;
+ 1186929:                         r2 = _closure1_slot5;
+ 1186930:                         r4 = {};
+ 1186931:                         r1 = _closure0_slot36;
+ 1186932:                         r7 = r1.i18n;
+ 1186933:                         r6 = r7.t;
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+~~~
+
+### Hit 65: pseudo-source line 1186946
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+ 1186955:                         r4[5] = r1;
+ 1186956:                         r1 = a0;
+ 1186957:                         r1 = r4[r1];
+ 1186958:                         r0 = undefined;
+ 1186959:                         r1 = r3.bind(r0)(r2, r1);
+ 1186960:                         return r0;
+~~~
+
+### Hit 66: pseudo-source line 1186952
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+ 1186955:                         r4[5] = r1;
+ 1186956:                         r1 = a0;
+ 1186957:                         r1 = r4[r1];
+ 1186958:                         r0 = undefined;
+ 1186959:                         r1 = r3.bind(r0)(r2, r1);
+ 1186960:                         return r0;
+ 1186961:                     };
+ 1186962:                     r6[4] = r17;
+ 1186963:                     r6[5] = r11;
+ 1186964:                     r6[6] = r10;
+ 1186965:                     r6[7] = r9;
+ 1186966:                     r6[8] = r8;
+~~~
+
+### Hit 67: pseudo-source line 1186988
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186976:                     r18 = r13.i18n;
+ 1186977:                     r17 = r18.t;
+ 1186978:                     r16 = 'settings.recordingMechanism.proximityLockSubtitle';
+ 1186979:                     r16 = r17.bind(r18)(r16);
+ 1186980:                     r5[1] = r16;
+ 1186981:                     r14 = _closure0_slot68;
+ 1186982:                     r14 = r14.bind(r15)();
+ 1186983:                     r5[2] = r14;
+ 1186984:                     r15 = r13.i18n;
+ 1186985:                     r14 = r15.t;
+ 1186986:                     if(r0) { _fun18701_ip = 12939; continue _fun18701 }
+ 1186987: case 12928:
+ 1186988:                     r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186989:                     r13 = r14.bind(r15)(r0);
+ 1186990:                     _fun18701_ip = 12948; continue _fun18701;
+ 1186991: case 12939:
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+~~~
+
+### Hit 68: pseudo-source line 1186992
+
+Nearby function markers: ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186980:                     r5[1] = r16;
+ 1186981:                     r14 = _closure0_slot68;
+ 1186982:                     r14 = r14.bind(r15)();
+ 1186983:                     r5[2] = r14;
+ 1186984:                     r15 = r13.i18n;
+ 1186985:                     r14 = r15.t;
+ 1186986:                     if(r0) { _fun18701_ip = 12939; continue _fun18701 }
+ 1186987: case 12928:
+ 1186988:                     r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186989:                     r13 = r14.bind(r15)(r0);
+ 1186990:                     _fun18701_ip = 12948; continue _fun18701;
+ 1186991: case 12939:
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+ 1187003:                         r5 = r6.t;
+ 1187004:                         r4 = 'settings.recordingMechanism.keepAwakeOn';
+ 1187005:                         r5 = r5.bind(r6)(r4);
+ 1187006:                         r1 = undefined;
+~~~
+
+### Hit 69: pseudo-source line 1186999
 
 Nearby function markers: ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926); setValue (line 1186997)
 
@@ -1617,7 +3191,41 @@ Nearby function markers: ?anon_0_setValue (line 1186603); setValue (line 1186777
  1187013:                     r5[5] = r11;
 ~~~
 
-### Hit 41: pseudo-source line 1348895
+### Hit 70: pseudo-source line 1187004
+
+Nearby function markers: setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926); setValue (line 1186997)
+
+~~~text
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+ 1187003:                         r5 = r6.t;
+ 1187004:                         r4 = 'settings.recordingMechanism.keepAwakeOn';
+ 1187005:                         r5 = r5.bind(r6)(r4);
+ 1187006:                         r1 = undefined;
+ 1187007:                         r4 = a0;
+ 1187008:                         r0 = r4 === r5;
+ 1187009:                         r2 = r3.bind(r1)(r2, r0);
+ 1187010:                         return r1;
+ 1187011:                     };
+ 1187012:                     r5[4] = r12;
+ 1187013:                     r5[5] = r11;
+ 1187014:                     r5[6] = r10;
+ 1187015:                     r5[7] = r9;
+ 1187016:                     r5[8] = r8;
+ 1187017:                     r5 = r6.bind(r3)(r7, r5);
+ 1187018:                     r4[5] = r5;
+~~~
+
+### Hit 71: pseudo-source line 1348895
 
 Nearby function markers: ?anon_0_ (line 1348864); ?anon_0_ (line 1348868)
 
@@ -1651,7 +3259,7 @@ Nearby function markers: ?anon_0_ (line 1348864); ?anon_0_ (line 1348868)
  1348909:                                     r7 = null;
 ~~~
 
-### Hit 42: pseudo-source line 1349059
+### Hit 72: pseudo-source line 1349059
 
 Nearby function markers: ?anon_0_ (line 1348864); ?anon_0_ (line 1348868); onStats (line 1349016); onServerError (line 1349024); onStopped (line 1349048)
 
@@ -1685,7 +3293,7 @@ Nearby function markers: ?anon_0_ (line 1348864); ?anon_0_ (line 1348868); onSta
  1349073:                                 r3 = r3.bind(r0)(r1);
 ~~~
 
-### Hit 43: pseudo-source line 1349901
+### Hit 73: pseudo-source line 1349901
 
 Nearby function markers: onPress (line 1349524); startServer (line 1349837); ?anon_0_startServer (line 1349843); ?anon_0_startServer (line 1349848)
 
@@ -1719,7 +3327,7 @@ Nearby function markers: onPress (line 1349524); startServer (line 1349837); ?an
  1349915:                                     r18 = _closure2_slot1;
 ~~~
 
-### Hit 44: pseudo-source line 1350021
+### Hit 74: pseudo-source line 1350021
 
 Nearby function markers: startServer (line 1349837); ?anon_0_startServer (line 1349843); ?anon_0_startServer (line 1349848)
 
@@ -1753,7 +3361,7 @@ Nearby function markers: startServer (line 1349837); ?anon_0_startServer (line 1
  1350035:                                     r18[0] = r19;
 ~~~
 
-### Hit 45: pseudo-source line 1361183
+### Hit 75: pseudo-source line 1361183
 
 Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
 
@@ -1787,7 +3395,7 @@ Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvt
  1361197:                             return r23;
 ~~~
 
-### Hit 46: pseudo-source line 1361203
+### Hit 76: pseudo-source line 1361203
 
 Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
 
@@ -1821,7 +3429,7 @@ Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvt
  1361217:                             r24 = _closure1_slot7;
 ~~~
 
-### Hit 47: pseudo-source line 1361223
+### Hit 77: pseudo-source line 1361223
 
 Nearby function markers: createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
 
@@ -1855,7 +3463,7 @@ Nearby function markers: createNeutralEvtParams (line 1360835); CloudRecordingUp
  1361237: case 348:
 ~~~
 
-### Hit 48: pseudo-source line 1361245
+### Hit 78: pseudo-source line 1361245
 
 Nearby function markers: CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
 
@@ -1889,7 +3497,109 @@ Nearby function markers: CloudRecordingUploadScreen (line 1360867); Recordings (
  1361259:                             r26 = r26.date;
 ~~~
 
-### Hit 49: pseudo-source line 1440093
+### Hit 79: pseudo-source line 1440056
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056)
+
+~~~text
+ 1440044:                     r3 = _closure0_slot46;
+ 1440045:                     r4 = r3.disconnect;
+ 1440046:                     r3 = _closure0_slot126;
+ 1440047:                     r0 = undefined;
+ 1440048:                     r3 = r4.bind(r0)(r3);
+ 1440049:                     _closure0_slot126 = r1;
+ 1440050: case 38:
+ 1440051:                     r1 = undefined;
+ 1440052:                     return r1;
+ 1440053:                 }
+ 1440054:             };
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+~~~
+
+### Hit 80: pseudo-source line 1440062
+
+Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062)
+
+~~~text
+ 1440050: case 38:
+ 1440051:                     r1 = undefined;
+ 1440052:                     return r1;
+ 1440053:                 }
+ 1440054:             };
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+ 1440075:                             if(!(r0 !== r4)) { _fun35905_ip = 259; continue _fun35905 }
+ 1440076: case 20:
+~~~
+
+### Hit 81: pseudo-source line 1440069
+
+Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
+
+~~~text
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+ 1440075:                             if(!(r0 !== r4)) { _fun35905_ip = 259; continue _fun35905 }
+ 1440076: case 20:
+ 1440077:                             r0 = a1;
+ 1440078:                             r3 = a0;
+ 1440079:                             r5 = r2;
+ 1440080:                             r6 = 3;
+ 1440081:                             if(!(r5 !== r6)) { _fun35905_ip = 226; continue _fun35905 }
+ 1440082: case 39: // try_start_0
+ 1440083:                             r2 = r4;
+~~~
+
+### Hit 82: pseudo-source line 1440093
 
 Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
 
@@ -1923,7 +3633,7 @@ Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 144005
  1440107:                             r7 = r8.setBrightnessAsync;
 ~~~
 
-### Hit 50: pseudo-source line 1440101
+### Hit 83: pseudo-source line 1440101
 
 Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
 
@@ -1957,7 +3667,41 @@ Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 144005
  1440115: case 157: // try_start_1
 ~~~
 
-### Hit 51: pseudo-source line 1440176
+### Hit 84: pseudo-source line 1440172
+
+Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
+
+~~~text
+ 1440160:                             _closure1_slot2 = r0;
+ 1440161:                             r11 = 'Generator functions may not be called on executing generators';
+ 1440162:                             r0 = throwTypeError(r12);
+ 1440163:                         }
+ 1440164:                     };
+ 1440165:                     return r1;
+ 1440166:                 };
+ 1440167:                 r1 = this;
+ 1440168:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1440169:                 return r2;
+ 1440170:             };
+ 1440171:             var _closure0_slot144 = r7;
+ 1440172:             r7 = function(a0) { // Original name: keepAwakeOff, environment: r6
+ 1440173:                 _fun21609: for(var _fun21609_ip = 0; ; ) switch(_fun21609_ip) {
+ 1440174: case 0:
+ 1440175:                     r3 = _closure0_slot14;
+ 1440176:                     r3 = r3.setProximityLock;
+ 1440177:                     r1 = false;
+ 1440178:                     r0 = undefined;
+ 1440179:                     r3 = r3.bind(r0)(r1);
+ 1440180:                     r1 = null;
+ 1440181:                     _closure0_slot143 = r1;
+ 1440182:                     r3 = _closure0_slot142;
+ 1440183:                     if(!r3) { _fun21609_ip = 56; continue _fun21609 }
+ 1440184: case 35:
+ 1440185:                     r3 = global;
+ 1440186:                     r4 = r3.clearTimeout;
+~~~
+
+### Hit 85: pseudo-source line 1440176
 
 Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
 
@@ -1991,7 +3735,7 @@ Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 144005
  1440190: case 56:
 ~~~
 
-### Hit 52: pseudo-source line 1440196
+### Hit 86: pseudo-source line 1440196
 
 Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
 
@@ -2025,7 +3769,7 @@ Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 144005
  1440210:             };
 ~~~
 
-### Hit 53: pseudo-source line 1441359
+### Hit 87: pseudo-source line 1441359
 
 Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
 
@@ -2059,7 +3803,7 @@ Nearby function markers: No nearby Original name marker found in the preceding 2
  1441373:                             r60 = _env_r59_slot38;
 ~~~
 
-### Hit 54: pseudo-source line 1441364
+### Hit 88: pseudo-source line 1441364
 
 Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
 
@@ -2093,7 +3837,7 @@ Nearby function markers: No nearby Original name marker found in the preceding 2
  1441378:                             r60 = _env_r59_slot38;
 ~~~
 
-### Hit 55: pseudo-source line 1444381
+### Hit 89: pseudo-source line 1444381
 
 Nearby function markers: getStreamHintBar (line 1444186); onPress (line 1444257); onPress (line 1444279); toggleRecordingEnd (line 1444324); ?anon_2_toggleRecordingEnd (line 1444330); ?anon_2_toggleRecordingEnd (line 1444345)
 
@@ -2127,7 +3871,7 @@ Nearby function markers: getStreamHintBar (line 1444186); onPress (line 1444257)
  1444395:                             r8 = _closure0_slot18;
 ~~~
 
-### Hit 56: pseudo-source line 1447222
+### Hit 90: pseudo-source line 1447222
 
 Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
 
@@ -2161,7 +3905,7 @@ Nearby function markers: No nearby Original name marker found in the preceding 2
  1447236:                     r0 = r3.getRulesEnabled;
 ~~~
 
-### Hit 57: pseudo-source line 1451173
+### Hit 91: pseudo-source line 1451173
 
 Nearby function markers: keyExtractor (line 1450892); renderItem (line 1450898); setSensorEnabled (line 1450969); onPress (line 1451158); onPress (line 1451171)
 
@@ -2195,7 +3939,7 @@ Nearby function markers: keyExtractor (line 1450892); renderItem (line 1450898);
  1451187:                                     r14 = r10.subscriptionNag;
 ~~~
 
-### Hit 58: pseudo-source line 1534289
+### Hit 92: pseudo-source line 1534289
 
 Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
 
@@ -2229,7 +3973,7 @@ Nearby function markers: No nearby Original name marker found in the preceding 2
  1534303:                     r32 = r15.bind(r16)(r14);
 ~~~
 
-### Hit 59: pseudo-source line 1534623
+### Hit 93: pseudo-source line 1534623
 
 Nearby function markers: handleRequestLocation (line 1534369); ?anon_0_handleRequestLocation (line 1534375); ?anon_0_handleRequestLocation (line 1534379); onButtonPress (line 1534621)
 
