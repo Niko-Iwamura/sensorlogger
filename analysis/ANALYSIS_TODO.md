@@ -333,36 +333,39 @@ Minimum screen groups:
 
 Use CardNest only as an architecture/code-organization reference. Do not copy its UI.
 
-### ST-07 — Complete subscription and entitlement reconstruction (1.72 only)
+### ST-07 — Local feature entitlement gates (1.72 only)
 
-**Status: STATIC PARTIAL / RUNTIME OPEN.** This work is strictly against the original Sensor Logger Android 1.72 bundle. Do not use 1.71 offsets, helper behavior or entitlement assumptions to fill gaps.
+**Status: STATIC LOCAL-GATE AUDIT DOCUMENTED / BILLING LIFECYCLE OUT OF SCOPE.** This is strictly based on original Sensor Logger Android 1.72. No 1.71 offsets, helper behavior or entitlement assumptions are used.
 
-**Established from 1.72 source windows**
-- RevenueCat customer information is the source used to refresh the app's subscription state.
-- The active entitlement key is selected into the shared `subscription` state; `customerId` is populated separately from `originalAppUserId`.
-- Purchase/offering retrieval and entitlement validation are distinct operations.
-- Purchase management, restore-purchase and current-subscription UI components exist in the 1.72 bundle.
-- The code has a generic subscriber predicate and a stricter `ultimate` predicate. Do not collapse these into one paid-tier check.
-- The full source-window inventory and exact call-site candidates are recorded in [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md).
+**Confirmed local-feature behaviour**
+1. **Recording control:** the `allowToRecord` helper in the `CounterButton` module reads shared `subscription`, `recordings.length` and active Study type. It returns false at 10 existing recordings only when `subscription == null` and the Study is not Pro/Ultimate (no Study defaults to Free). This is not safely generalised as “all free users have a 10-recording cap”: an explicit `free` string is non-null and follows a different branch, while fresh/no-entitlement normalization remains unresolved.
+2. **Annotation Presets:** the add path compares preset count with `freeTierLimits.annotationPresets`; on a null subscription at/over that limit it opens the subscribe prompt rather than adding. The getter's fallback list is two default presets; a separate ceiling of 100 is visible. The configured free-tier count itself is not recovered.
+3. **Rule Engine:** the add/update path compares against `freeTierLimits.rules`; on a null subscription beyond the limit it calls the prompt helper and truncates the saved rule list. The configured numeric limit is not recovered.
+4. **Bluetooth sensor selection:** the settings handler counts enabled Bluetooth sensors; when attempting to enable another with more than four already enabled, it prompts and its callback turns that sensor back off. The “All Bluetooth Sensors” option also prompts and reverts. This proves a settings/UI selection limit, not a native Bluetooth engine restriction.
+5. **Export and local controls:** custom filename patterns and advanced export format selection call `subscriptionNag`. Prompt hooks also exist for microphone quality, camera settings, Bluetooth RSSI threshold, checkpoint interval/mode, audio cues, human-readable timestamps, workflow mode, Start Recording on Boot and Meshtastic. These are documented as UI prompt paths; the audit does not claim that the native writer, exporter or acquisition engine independently enforces them.
 
-**Remaining static work**
-1. Finish the exact shared-state write census: identify every real `setSubscription` caller and distinguish app-state writes from RevenueCat SDK customer-info fields and unrelated React state.
-2. Trace the base shared-state initializer, persisted-state hydration and startup RevenueCat refresh in execution order.
-3. Establish what the no-active-entitlement result writes: missing, null, empty string or explicit `"free"`. Do not assume these are interchangeable.
-4. Trace purchase success/cancel/error and restore success/empty/error transitions into shared state, including whether the refresh is awaited or event-driven.
-5. Build a feature matrix from actual 1.72 call sites: generic subscriber vs `ultimate` vs UI-only `proOnly` metadata. Include recording limits, Bluetooth, export formats/naming and Rule Engine only where the 1.72 executable gate is confirmed.
-6. Verify all exact branches against raw 1.72 HBC/Smali where decompiler pseudo-source obscures closure/register behavior. Pseudo-source line numbers are navigation aids, not raw byte offsets.
+**Study/account-only paths**
+- Study storage-region selection requires Pro or Ultimate in its screen handler. This is a Study data region, not the local recording-folder/persistence path.
+- Study logos, Study identifiers and custom reminders are also prompted. They are outside core local capture.
+- MQTT/cloud/participant workflows remain outside the local-only rewrite scope.
 
-**Runtime fixtures after static closure**
-- Fresh install with no purchases.
-- Free account with no active entitlement.
-- Each available paid tier, including Ultimate if offered by the original app.
-- Purchase success, cancellation, failure and pending state.
-- Restore with an active entitlement and restore with no purchases.
-- Expired/revoked entitlement and offline/RevenueCat failure.
-- Record exact stored state, UI gate result, feature access and logs. Do not infer server-side enforcement from a local UI flag.
+**Predicate caveat**
+- `isPaidSubscriber` uses non-null and not-equal-to-`free`; the shared `subscriptionNag` supports generic subscriber and stricter Ultimate-only modes.
+- Several local limits compare directly with null instead of using `isPaidSubscriber`. Null, undefined, missing and literal `free` must not be conflated.
+- Pseudo-source line labels are reconstructed Hermes positions, not raw HBC byte offsets. The source locator and decision note explicitly distinguish helper logic, prompt calls and proven state mutation.
 
-**Scope note:** the 1.71 export entitlement audit is historical context only. It is not evidence for the 1.72 implementation and must not be used to mark any item above complete.
+**Rebuild decision**
+- Do not implement RevenueCat, purchase/restore, billing state synchronization or a subscription service in the local-only Kotlin rewrite.
+- Keep recording, native sensor acquisition, persistence and export engines free of entitlement checks.
+- Reproduce a specific visible local cap/prompt only if exact original UI parity requires it; do not make the core recording/saving pipeline depend on a simulated subscriber tier.
+- Further startup entitlement normalization, setter census, purchase/restore transitions, expiration/offline billing paths and paid-tier runtime fixtures are intentionally not queued. Only revisit them if billing or account-backed Study functionality is brought back into scope.
+
+**Evidence**
+- [LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md](LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md) — conclusions and implementation decision.
+- [LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md](LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md) — full-bundle local gate call-site index.
+- [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md) — targeted 1.72 source windows and exact helper-reference census.
+
+**Scope note:** prior 1.71 export entitlement work is historical context only. It is not evidence for the 1.72 implementation and must not be used to mark any item complete.
 
 ---
 
