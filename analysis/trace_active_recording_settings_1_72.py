@@ -27,8 +27,9 @@ WINDOWS = [
     (1_438_060, 1_438_300, "Sensor event normalization and timestamp path"),
     (1_447_800, 1_447_950, "LoggerScreen NTP refresh effect"),
     (1_450_700, 1_451_700, "Sensor item parent render, recording-state capture and enable handler"),
+    (1_449_300, 1_450_100, "LoggerScreen recording-state and sensor-enabled asynchronous consumers"),
     (1_453_600, 1_454_500, "Sensor item render/consumer and disabled/recording control handling"),
-    (1_436_200, 1_437_300, "Camera capture component, active camera props and frame sampling timer"),
+    (1_436_200, 1_439_000, "Camera capture component, CameraMask interval consumer and timestamp handoff"),
     (1_470_430, 1_470_535, "Live sensor configuration-change dispatcher"),
     (1_478_330, 1_478_760, "Secondary sensor/camera configuration-change dispatchers"),
 ]
@@ -79,6 +80,12 @@ TOKENS = [
     "isRecording",
     "samplingFrequency",
     "camera",
+    "CameraMask",
+    "intervalMs",
+    "captureTimestamp",
+    "setIntervalBg",
+    "clearIntervalBg",
+    "onFrame",
 ]
 
 
