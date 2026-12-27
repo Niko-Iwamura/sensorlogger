@@ -228,6 +228,17 @@ def main() -> None:
         if len(hits) > 80:
             report += [f"- Omitted {len(hits)-80} additional parent-module hits.", ""]
 
+    report += ["", "## 7. Full-bundle autoStart consumer census", "",
+               "The parent-module census above identifies the exported autoStart getter and setAutoStart writer. This second search follows references across the complete reconstructed 1.72 bundle; cross-module closure slot IDs are not joined, and a string/property hit is only a locator until its call site is read.", ""]
+    for symbol in ["autoStart", "setAutoStart", "getAutoStart", "internalClear", "recordOnBoot"]:
+        hits = [idx for idx, source_line in enumerate(lines) if symbol in source_line]
+        report += [f"### {symbol} — {len(hits)} full-bundle source-line hit(s)", ""]
+        for idx in hits[:100]:
+            report += [f"- Pseudo-source line {idx+1}; nearest markers: {markers(lines, idx, 700)}",
+                       "~~~text", *window(lines, max(1, idx-9), min(len(lines), idx+14)), "~~~", ""]
+        if len(hits) > 100:
+            report += [f"- Omitted {len(hits)-100} additional hits.", ""]
+
     # The receiver calls d23.n(File) to read the marker. Retain the reader and
     # resolve the obfuscated React Native Blob Util delegate by DEX descriptor.
     boot_support = Path("analysis/original-apk-1.72/native-smali/boot-support")
@@ -288,7 +299,7 @@ def main() -> None:
         report += [f"### {candidate.relative_to(args.decoded_apk)}:{line_no}", "", "~~~smali",
                    *candidate_lines[max(0,line_no-7):min(len(candidate_lines),line_no+9)], "~~~", ""]
 
-    report += ["", "## 8. Static conclusion", ""]
+    report += ["", "## 9. Static conclusion", ""]
     if app_receiver and receiver_path:
         report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.")
     elif boot_receivers:
