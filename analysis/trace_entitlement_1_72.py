@@ -503,7 +503,7 @@ def write_local_settings_side_effect_trace() -> None:
         ),
         (
             "Keep Awake and Proximity Lock state consumers",
-            re.compile(r"getKeepAwake|setKeepAwake|getProximityLock|setProximityLock|activateKeepAwake|deactivateKeepAwake|KeepAwake|ProximityLock|FLAG_KEEP_SCREEN_ON|WakeLock"),
+            re.compile(r"getKeepAwake|setKeepAwake|keepAwakeOn|keepAwakeOff|getProximityLock|setProximityLock|activateKeepAwakeAsync|deactivateKeepAwake|KeepAwake|ProximityLock|FLAG_KEEP_SCREEN_ON|WakeLock"),
             None,
             None,
             100,
@@ -530,6 +530,49 @@ def write_local_settings_side_effect_trace() -> None:
         f"- Pseudo-source lines: {len(lines):,}",
         "",
     ]
+
+    windows = [
+        (
+            "LoggerScreen Keep Awake mode application and restoration",
+            1440037,
+            1440210,
+            "The exact keepAwakeOn/keepAwakeOff functions, their mode dispatch, Proximity Lock bridge call, ExpoKeepAwake calls and system brightness operations.",
+        ),
+        (
+            "LoggerScreen recording-end and Keep Awake state capture",
+            1444324,
+            1444450,
+            "The recording-end handler captures the saved Keep Awake mode and its active-study context. Check where keepAwakeOff is invoked during stop/cleanup.",
+        ),
+        (
+            "Recording-screen Keep Awake state read and related capture setup",
+            1447140,
+            1447260,
+            "A second consumer of the Keep Awake state near the recording UI; identify whether it affects microphone/camera preview or recording lifecycle.",
+        ),
+        (
+            "Settings renderer setup and boot helper closure environment",
+            1181634,
+            1181755,
+            "The parent Settings renderer and captured helper environment surrounding the Start Recording on Boot state. Use this to identify the closure called after the subscription branch (which will be ignored).",
+        ),
+    ]
+    for title, start, end, purpose in windows:
+        lo, hi = max(0, start - 1), min(len(lines), end)
+        out += [
+            f"## {title}",
+            "",
+            f"Pseudo-source range: {start:,}–{end:,}",
+            "",
+            purpose,
+            "",
+            f"Function markers near range start: {marker_context(lines, lo)}",
+            "",
+            "~~~text",
+        ]
+        for j in range(lo, hi):
+            out.append(f"{j+1:>8}: {lines[j][:1100]}")
+        out += ["~~~", ""]
 
     for title, rx, start, end, limit, purpose in groups:
         hits = [
