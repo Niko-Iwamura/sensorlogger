@@ -333,6 +333,39 @@ Minimum screen groups:
 
 Use CardNest only as an architecture/code-organization reference. Do not copy its UI.
 
+### ST-07 — Complete subscription and entitlement reconstruction (1.72 only)
+
+**Status: STATIC PARTIAL / RUNTIME OPEN.** This work is strictly against the original Sensor Logger Android 1.72 bundle. Do not use 1.71 offsets, helper behavior or entitlement assumptions to fill gaps.
+
+**Established from 1.72 source windows**
+- RevenueCat customer information is the source used to refresh the app's subscription state.
+- The active entitlement key is selected into the shared `subscription` state; `customerId` is populated separately from `originalAppUserId`.
+- Purchase/offering retrieval and entitlement validation are distinct operations.
+- Purchase management, restore-purchase and current-subscription UI components exist in the 1.72 bundle.
+- The code has a generic subscriber predicate and a stricter `ultimate` predicate. Do not collapse these into one paid-tier check.
+- The full source-window inventory and exact call-site candidates are recorded in [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md).
+
+**Remaining static work**
+1. Finish the exact shared-state write census: identify every real `setSubscription` caller and distinguish app-state writes from RevenueCat SDK customer-info fields and unrelated React state.
+2. Trace the base shared-state initializer, persisted-state hydration and startup RevenueCat refresh in execution order.
+3. Establish what the no-active-entitlement result writes: missing, null, empty string or explicit `"free"`. Do not assume these are interchangeable.
+4. Trace purchase success/cancel/error and restore success/empty/error transitions into shared state, including whether the refresh is awaited or event-driven.
+5. Build a feature matrix from actual 1.72 call sites: generic subscriber vs `ultimate` vs UI-only `proOnly` metadata. Include recording limits, Bluetooth, export formats/naming and Rule Engine only where the 1.72 executable gate is confirmed.
+6. Verify all exact branches against raw 1.72 HBC/Smali where decompiler pseudo-source obscures closure/register behavior. Pseudo-source line numbers are navigation aids, not raw byte offsets.
+
+**Runtime fixtures after static closure**
+- Fresh install with no purchases.
+- Free account with no active entitlement.
+- Each available paid tier, including Ultimate if offered by the original app.
+- Purchase success, cancellation, failure and pending state.
+- Restore with an active entitlement and restore with no purchases.
+- Expired/revoked entitlement and offline/RevenueCat failure.
+- Record exact stored state, UI gate result, feature access and logs. Do not infer server-side enforcement from a local UI flag.
+
+**Scope note:** the 1.71 export entitlement audit is historical context only. It is not evidence for the 1.72 implementation and must not be used to mark any item above complete.
+
+---
+
 ## 8. P2 — evidence quality and research maintenance
 
 - [ ] Verify source anchors in the focused reports against checked-in trace output/APK evidence.
