@@ -14023,7 +14023,82 @@ These counts locate references throughout the bundle. Each row includes the near
 | 961,152 | line 961144: r1 = function(a0) { // Original name: clearTimeoutPolyfill, environment: r1 | r1 = r1.cancelAnimationFrame; |
 | … | … | 91 further hits omitted from this table |
 
-## 3. Classification rules for the follow-up effects matrix
+## 3. Raw HBC CameraMask child
+
+CameraIcon passes a sampled interval and recording state to CameraMask. The raw compiled CameraMask body is reproduced here to establish whether it owns a capture timer and how it responds to changed props.
+
+~~~text
+883724: => [Function #21770 "CameraMask" of 310 bytes]: 2 params, frame size=33, strict=1, exc handler=0, debug info=0  @ offset 0x006bf8b7
+883725: 
+883726: Bytecode listing:
+883727: 
+883728: ==> 00000000: <GetParentEnvironment>: <Reg8: 7, UInt8: 0>
+883729: ==> 00000003: <LoadParam>: <Reg8: 1, UInt8: 1>
+883730: ==> 00000006: <GetByIdShort>: <Reg8: 22, Reg8: 1, UInt8: 0, string_id: 91>  # String: 'width' (Identifier)
+883731: ==> 0000000b: <GetByIdShort>: <Reg8: 21, Reg8: 1, UInt8: 1, string_id: 160>  # String: 'height' (Identifier)
+883732: ==> 00000010: <GetByIdShort>: <Reg8: 20, Reg8: 1, UInt8: 2, string_id: 95>  # String: 'borderRadius' (Identifier)
+883733: ==> 00000015: <GetById>: <Reg8: 11, Reg8: 1, UInt8: 3, string_id: 59556>  # String: 'maskColor' (Identifier)
+883734: ==> 0000001b: <LoadFromEnvironment>: <Reg8: 9, Reg8: 7, UInt8: 3>
+883735: ==> 0000001f: <GetByIdShort>: <Reg8: 3, Reg8: 9, UInt8: 4, string_id: 182>  # String: 'jsx' (Identifier)
+883736: ==> 00000024: <LoadFromEnvironment>: <Reg8: 4, Reg8: 7, UInt8: 0>
+883737: ==> 00000028: <GetByIdShort>: <Reg8: 2, Reg8: 4, UInt8: 5, string_id: 60>  # String: 'View' (Identifier)
+883738: ==> 0000002d: <NewObjectWithBufferLong>: <Reg8: 1, UInt32: 1670, UInt32: 82789>  # Object: {'style': null, 'pointerEvents': 'none', 'children': null}
+883739: ==> 00000037: <GetById>: <Reg8: 4, Reg8: 4, UInt8: 6, string_id: 58450>  # String: 'StyleSheet' (Identifier)
+883740: ==> 0000003d: <GetById>: <Reg8: 4, Reg8: 4, UInt8: 7, string_id: 51556>  # String: 'absoluteFill' (Identifier)
+883741: ==> 00000043: <PutOwnBySlotIdx>: <Reg8: 1, Reg8: 4, UInt8: 0>
+883742: ==> 00000047: <GetByIdShort>: <Reg8: 6, Reg8: 9, UInt8: 8, string_id: 183>  # String: 'jsxs' (Identifier)
+883743: ==> 0000004c: <LoadFromEnvironment>: <Reg8: 4, Reg8: 7, UInt8: 2>
+883744: ==> 00000050: <GetByIdShort>: <Reg8: 5, Reg8: 4, UInt8: 9, string_id: 88>  # String: 'default' (Identifier)
+883745: ==> 00000055: <NewObjectWithBuffer>: <Reg8: 4, UInt16: 3734, UInt16: 44266>  # Object: {'width': null, 'height': null, 'children': null}
+883746: ==> 0000005b: <PutOwnBySlotIdx>: <Reg8: 4, Reg8: 22, UInt8: 0>
+883747: ==> 0000005f: <PutOwnBySlotIdx>: <Reg8: 4, Reg8: 21, UInt8: 1>
+883748: ==> 00000063: <GetByIdShort>: <Reg8: 12, Reg8: 9, UInt8: 4, string_id: 182>  # String: 'jsx' (Identifier)
+883749: ==> 00000068: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 1>
+883750: ==> 0000006c: <GetById>: <Reg8: 10, Reg8: 8, UInt8: 10, string_id: 58702>  # String: 'Defs' (Identifier)
+883751: ==> 00000072: <NewObjectWithBuffer>: <Reg8: 7, UInt16: 1807, UInt16: 12859>  # Object: {'children': null}
+883752: ==> 00000078: <GetByIdShort>: <Reg8: 15, Reg8: 9, UInt8: 8, string_id: 183>  # String: 'jsxs' (Identifier)
+883753: ==> 0000007d: <GetById>: <Reg8: 14, Reg8: 8, UInt8: 11, string_id: 47733>  # String: 'Mask' (Identifier)
+883754: ==> 00000083: <NewObjectWithBufferLong>: <Reg8: 13, UInt32: 2804, UInt32: 181550>  # Object: {'id': 'hole', 'children': null}
+883755: ==> 0000008d: <GetByIdShort>: <Reg8: 18, Reg8: 9, UInt8: 4, string_id: 182>  # String: 'jsx' (Identifier)
+883756: ==> 00000092: <GetById>: <Reg8: 17, Reg8: 8, UInt8: 12, string_id: 45149>  # String: 'Rect' (Identifier)
+883757: ==> 00000098: <LoadConstUndefined>: <Reg8: 0>
+883758: ==> 0000009a: <NewObjectWithBufferLong>: <Reg8: 16, UInt32: 2878, UInt32: 181554>  # Object: {'width': '100%', 'height': '100%', 'fill': 'white'}
+883759: ==> 000000a4: <Call3>: <Reg8: 17, Reg8: 18, Reg8: 0, Reg8: 17, Reg8: 16>
+883760: ==> 000000aa: <NewArray>: <Reg8: 16, UInt16: 2>
+883761: ==> 000000ae: <DefineOwnInDenseArray>: <Reg8: 16, Reg8: 17, UInt8: 0>
+883762: ==> 000000b2: <GetByIdShort>: <Reg8: 19, Reg8: 9, UInt8: 4, string_id: 182>  # String: 'jsx' (Identifier)
+883763: ==> 000000b7: <GetById>: <Reg8: 18, Reg8: 8, UInt8: 12, string_id: 45149>  # String: 'Rect' (Identifier)
+883764: ==> 000000bd: <NewObjectWithBufferLong>: <Reg8: 17, UInt32: 4166, UInt32: 181561>  # Object: {'x': '0', 'y': '0', 'width': null, 'height': null, 'rx': null, 'ry': null, 'fill': 'black'}
+883765: ==> 000000c7: <PutOwnBySlotIdx>: <Reg8: 17, Reg8: 22, UInt8: 2>
+883766: ==> 000000cb: <PutOwnBySlotIdx>: <Reg8: 17, Reg8: 21, UInt8: 3>
+883767: ==> 000000cf: <PutOwnBySlotIdx>: <Reg8: 17, Reg8: 20, UInt8: 4>
+883768: ==> 000000d3: <PutOwnBySlotIdx>: <Reg8: 17, Reg8: 20, UInt8: 5>
+883769: ==> 000000d7: <Call3>: <Reg8: 17, Reg8: 19, Reg8: 0, Reg8: 18, Reg8: 17>
+883770: ==> 000000dd: <DefineOwnInDenseArray>: <Reg8: 16, Reg8: 17, UInt8: 1>
+883771: ==> 000000e1: <PutOwnBySlotIdx>: <Reg8: 13, Reg8: 16, UInt8: 1>
+883772: ==> 000000e5: <Call3>: <Reg8: 13, Reg8: 15, Reg8: 0, Reg8: 14, Reg8: 13>
+883773: ==> 000000eb: <PutOwnBySlotIdx>: <Reg8: 7, Reg8: 13, UInt8: 0>
+883774: ==> 000000ef: <Call3>: <Reg8: 10, Reg8: 12, Reg8: 0, Reg8: 10, Reg8: 7>
+883775: ==> 000000f5: <NewArray>: <Reg8: 7, UInt16: 2>
+883776: ==> 000000f9: <DefineOwnInDenseArray>: <Reg8: 7, Reg8: 10, UInt8: 0>
+883777: ==> 000000fd: <GetByIdShort>: <Reg8: 10, Reg8: 9, UInt8: 4, string_id: 182>  # String: 'jsx' (Identifier)
+883778: ==> 00000102: <GetById>: <Reg8: 9, Reg8: 8, UInt8: 12, string_id: 45149>  # String: 'Rect' (Identifier)
+883779: ==> 00000108: <NewObjectWithBufferLong>: <Reg8: 8, UInt32: 4167, UInt32: 69983>  # Object: {'width': '100%', 'height': '100%', 'fill': null, 'mask': 'url(#hole)'}
+883780: ==> 00000112: <PutOwnBySlotIdx>: <Reg8: 8, Reg8: 11, UInt8: 2>
+883781: ==> 00000116: <Call3>: <Reg8: 8, Reg8: 10, Reg8: 0, Reg8: 9, Reg8: 8>
+883782: ==> 0000011c: <DefineOwnInDenseArray>: <Reg8: 7, Reg8: 8, UInt8: 1>
+883783: ==> 00000120: <PutOwnBySlotIdx>: <Reg8: 4, Reg8: 7, UInt8: 2>
+883784: ==> 00000124: <Call3>: <Reg8: 4, Reg8: 6, Reg8: 0, Reg8: 5, Reg8: 4>
+883785: ==> 0000012a: <PutOwnBySlotIdx>: <Reg8: 1, Reg8: 4, UInt8: 2>
+883786: ==> 0000012e: <Call3>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1>
+883787: ==> 00000134: <Ret>: <Reg8: 1>
+883788: 
+883789: 
+883790: ===============
+883791: 
+~~~
+
+## 4. Classification rules for the follow-up effects matrix
 
 - **Live reconfiguration:** a setting change reaches a callback that updates active bridge/manager state and causes active native providers or capture workers to be reconfigured.
 - **Next session / start snapshot:** the setting is read when runRecordingStart constructs descriptors or capture options, but no live update path is found.
