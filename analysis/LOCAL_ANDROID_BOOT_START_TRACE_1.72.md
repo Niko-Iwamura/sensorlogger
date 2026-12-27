@@ -146,6 +146,276 @@
 
 ### URL handler enclosing scope and injected recording-action dispatcher
 
+- Pseudo-source positions: 684,500–684,760
+- Purpose: Trace the assignment that creates the callback captured by handleUrl as _closure0_slot53. Closure slot numbers are local to the same parent environment.
+- Nearby function markers: onPress (line 684070); PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499)
+
+~~~text
+  684500:                 r0 = undefined;
+  684501:                 r2 = undefined;
+  684502:                 r2 = arguments;
+  684503:                 r4 = r2;
+  684504:                 r3 = makeAsyncIterator;
+  684505:                 r2 = function* (a0, a1, a2, a3) { // Original name: ?anon_2_activateLicense, environment: r2
+  684506:                     r2 = a0;
+  684507:                     var _closure1_slot0 = r2;
+  684508:                     r2 = a1;
+  684509:                     var _closure1_slot1 = r2;
+  684510:                     r2 = a2;
+  684511:                     var _closure1_slot2 = r2;
+  684512:                     r2 = a3;
+  684513:                     var _closure1_slot3 = r2;
+  684514:                     r0 = 0;
+  684515:                     var _closure1_slot6 = r0;
+  684516:                     var _closure1_slot7 = r0;
+  684517:                     r1 = function* (a0, a1, a2, a3) { // Original name: ?anon_2_activateLicense, environment: r1
+  684518:                         _fun32903: for(var _fun32903_ip = 0; ; ) switch(_fun32903_ip) {
+  684519: case 0:
+  684520:                             r0 = _closure1_slot7;
+  684521:                             r2 = r0;
+  684522:                             r4 = 2;
+  684523:                             if(!(r0 !== r4)) { _fun32903_ip = 321; continue _fun32903 }
+  684524: case 20:
+  684525:                             r0 = a1;
+  684526:                             r3 = a0;
+  684527:                             r5 = r2;
+  684528:                             r6 = 3;
+  684529:                             if(!(r5 !== r6)) { _fun32903_ip = 288; continue _fun32903 }
+  684530: case 39: // try_start_0
+  684531:                             r2 = r4;
+  684532:                             _closure1_slot7 = r4;
+  684533:                             r5 = _closure1_slot6;
+  684534:                             r8 = 0;
+  684535:                             if(!(r8 !== r5)) { _fun32903_ip = 157; continue _fun32903 }
+  684536: case 56:
+  684537:                             r5 = 1;
+  684538:                             if(!(r3 !== r5)) { _fun32903_ip = 148; continue _fun32903 }
+  684539: case 63:
+  684540:                             if(!(r3 !== r4)) { _fun32903_ip = 129; continue _fun32903 }
+  684541: case 67:
+  684542:                             r5 = _closure1_slot4;
+  684543:                             r7 = _closure1_slot5;
+  684544:                             r7 = _env_r7_slot13;
+  684545:                             r12 = r7.activate;
+  684546:                             r17 = _env_r5_slot1;
+  684547:                             r16 = _env_r5_slot2;
+  684548:                             r15 = _env_r5_slot3;
+  684549:                             r13 = function(a0) {
+  684550:                                 _fun36696: for(var _fun36696_ip = 0; ; ) switch(_fun36696_ip) {
+  684551: case 0:
+  684552:                                     r2 = a0;
+  684553:                                     r4 = r2.type;
+  684554:                                     r3 = 'ALREADY_USED';
+  684555:                                     if(!(r4 === r3)) { _fun36696_ip = 111; continue _fun36696 }
+  684556: case 19:
+  684557:                                     r3 = _env_r1_slot3;
+  684558:                                     if(r3) { _fun36696_ip = 111; continue _fun36696 }
+  684559: case 26:
+  684560:                                     r3 = _env_r3_slot8;
+  684561:                                     r8 = r3.Alert;
+  684562:                                     r7 = r8.alert;
+  684563:                                     r11 = r2.message;
+  684564:                                     r5 = new Array(2);
+  684565:                                     r3 = {'text': 'Cancel', 'style': 'cancel'};
+  684566:                                     r5[0] = r3;
+  684567:                                     r3 = {'text': 'Move License', 'onPress': null};
+  684568:                                     r4 = function() { // Original name: onPress, environment: r1
+  684569:                                         r5 = _env_r3_slot51;
+  684570:                                         r9 = _env_r2_slot0;
+  684571:                                         r8 = _env_r2_slot1;
+  684572:                                         r7 = _env_r2_slot2;
+  684573:                                         r6 = true;
+  684574:                                         r1 = undefined;
+  684575:                                         r10 = undefined;
+  684576:                                         r2 = r11[r5](r10, r9, r8, r7, r6);
+  684577:                                         return r1;
+  684578:                                     };
+  684579:                                     r3[1] = r4;
+  684580:                                     r5[1] = r3;
+  684581:                                     r12 = 'License Already Used';
+  684582:                                     r9 = {'cancelable': false};
+  684583:                                     r13 = r8;
+  684584:                                     r10 = r5;
+  684585:                                     r3 = r14[r7](r13, r12, r11, r10, r9);
+  684586:                                     _fun36696_ip = 219; continue _fun36696;
+  684587: case 111:
+  684588:                                     r2 = r2.success;
+  684589:                                     if(!r2) { _fun36696_ip = 219; continue _fun36696 }
+  684590: case 120:
+  684591:                                     r3 = _env_r2_slot8;
+  684592:                                     r6 = r3.Alert;
+  684593:                                     r5 = r6.alert;
+  684594:                                     r3 = _env_r2_slot11;
+  684595:                                     r8 = r3.i18n;
+  684596:                                     r7 = r8.t;
+  684597:                                     r4 = 'license.activated';
+  684598:                                     r4 = r7.bind(r8)(r4);
+  684599:                                     r8 = r3.i18n;
+  684600:                                     r7 = r8.t;
+  684601:                                     r3 = 'license.activatedMessage';
+  684602:                                     r3 = r7.bind(r8)(r3);
+  684603:                                     r3 = r5.bind(r6)(r4, r3);
+  684604:                                     r2 = _env_r2_slot15;
+  684605:                                     r3 = r2.default;
+  684606:                                     r2 = r3.invalidateCustomerInfoCache;
+  684607:                                     r3 = r2.bind(r3)();
+  684608:                                     r2 = r3.then;
+  684609:                                     r1 = function() { // Environment: r1
+  684610:                                         r1 = _env_r1_slot14;
+  684611:                                         r2 = r1.reloadRevenueCat;
+  684612:                                         r1 = _env_r1_slot0;
+  684613:                                         r0 = undefined;
+  684614:                                         r1 = r2.bind(r0)(r1);
+  684615:                                         return r0;
+  684616:                                     };
+  684617:                                     r1 = r2.bind(r3)(r1);
+  684618: case 219:
+  684619:                                     r0 = undefined;
+  684620:                                     return r0;
+  684621:                                 }
+  684622:                             };
+  684623:                             r18 = undefined;
+  684624:                             r14 = undefined;
+  684625:                             r7 = r19[r12](r18, r17, r16, r15, r14, r13);
+  684626:                             r2 = r6;
+  684627:                             _closure1_slot7 = r6;
+  684628: case 117: // try_end0
+  684629:                             r5 = {'value': null, 'done': true};
+  684630:                             r5[0] = r7;
+  684631:                             return r5;
+  684632: case 129: // try_start_1
+  684633:                             r2 = r6;
+  684634:                             _closure1_slot7 = r6;
+  684635: case 136: // try_end1
+  684636:                             r5 = {'value': null, 'done': true};
+  684637:                             r5[0] = r0;
+  684638:                             return r5;
+  684639: case 148: // try_start_2
+  684640:                             r2 = r6;
+  684641:                             _closure1_slot7 = r6;
+  684642:                             throw r0;
+  684643: case 157:
+  684644:                             r5 = 1;
+  684645:                             if(!(r3 !== r5)) { _fun32903_ip = 268; continue _fun32903 }
+  684646: case 164:
+  684647:                             if(!(r3 !== r4)) { _fun32903_ip = 249; continue _fun32903 }
+  684648: case 168:
+  684649:                             var _closure1_slot5 = r7;
+  684650:                             var _closure1_slot4 = r10;
+  684651:                             r9 = _closure1_slot0;
+  684652:                             var _closure1_slot0 = r9;
+  684653:                             r9 = _closure1_slot1;
+  684654:                             var _closure1_slot1 = r9;
+  684655:                             r9 = _closure1_slot2;
+  684656:                             var _closure1_slot2 = r9;
+  684657:                             r9 = _closure1_slot3;
+  684658:                             var _closure1_slot3 = r9;
+  684659:                             r7 = _closure0_slot50;
+  684660:                             r7 = r7.bind(r8)();
+  684661:                             _closure1_slot6 = r5;
+  684662:                             r2 = r5;
+  684663:                             _closure1_slot7 = r5;
+  684664: case 237: // try_end2
+  684665:                             r5 = {'value': null, 'done': false};
+  684666:                             r5[0] = r7;
+  684667:                             return r5;
+  684668: case 249: // try_start_3
+  684669:                             r2 = r6;
+  684670:                             _closure1_slot7 = r6;
+  684671: case 256: // try_end3
+  684672:                             r5 = {'value': null, 'done': true};
+  684673:                             r5[0] = r0;
+  684674:                             return r5;
+  684675: case 268: // try_start_4
+  684676:                             r2 = r6;
+  684677:                             _closure1_slot7 = r6;
+  684678:                             throw r0;
+  684679: case 277: // try_end4 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+  684680:                             CatchBlockStart(arg_register=5);
+  684681:                             r2 = r6;
+  684682:                             _closure1_slot7 = r6;
+  684683:                             throw r5;
+  684684: case 288:
+  684685:                             r5 = 1;
+  684686:                             if(!(r3 !== r5)) { _fun32903_ip = 319; continue _fun32903 }
+  684687: case 295:
+  684688:                             if(!(r3 !== r4)) { _fun32903_ip = 307; continue _fun32903 }
+  684689: case 299:
+  684690:                             r3 = {'value': undefined, 'done': true};
+  684691:                             return r3;
+  684692: case 307:
+  684693:                             r3 = {'value': null, 'done': true};
+  684694:                             r3[0] = r0;
+  684695:                             return r3;
+  684696: case 319:
+  684697:                             throw r0;
+  684698: case 321:
+  684699:                             r0 = 3;
+  684700:                             r2 = r0;
+  684701:                             _closure1_slot7 = r0;
+  684702:                             r17 = 'Generator functions may not be called on executing generators';
+  684703:                             r0 = throwTypeError(r18);
+  684704:                         }
+  684705:                     };
+  684706:                     return r1;
+  684707:                 };
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+  684734:                     return r0;
+  684735:                 }
+  684736:             };
+  684737:             var _closure0_slot53 = r3;
+  684738:             r3 = async function(a0, a1, a2) { // Original name: navigateToStudyId, environment: r4
+  684739:                 r0 = undefined;
+  684740:                 r2 = undefined;
+  684741:                 r2 = arguments;
+  684742:                 r4 = r2;
+  684743:                 r3 = makeAsyncIterator;
+  684744:                 r2 = function* (a0, a1, a2) { // Original name: ?anon_2_navigateToStudyId, environment: r2
+  684745:                     r2 = a0;
+  684746:                     var _closure1_slot0 = r2;
+  684747:                     r2 = a1;
+  684748:                     var _closure1_slot1 = r2;
+  684749:                     r2 = a2;
+  684750:                     var _closure1_slot2 = r2;
+  684751:                     r0 = 0;
+  684752:                     var _closure1_slot5 = r0;
+  684753:                     var _closure1_slot6 = r0;
+  684754:                     r1 = function* (a0, a1, a2) { // Original name: ?anon_2_navigateToStudyId, environment: r1
+  684755:                         _fun32904: for(var _fun32904_ip = 0; ; ) switch(_fun32904_ip) {
+  684756: case 0:
+  684757:                             r0 = _closure1_slot6;
+  684758:                             r2 = r0;
+  684759:                             r4 = 2;
+  684760:                             if(!(r0 !== r4)) { _fun32904_ip = 461; continue _fun32904 }
+~~~
+
+### URL handler enclosing scope and injected recording-action dispatcher
+
 - Pseudo-source positions: 688,700–689,360
 - Purpose: The outer function scope in which handleUrl is created; inspect the captured closure slot used for start/stop/toggle actions.
 - Nearby function markers: InfoLink (line 688385); onPress (line 688400); NavigationLink (line 688459); onPress (line 688480); ZeroState (line 688557); renderTable (line 688673)
@@ -6993,10 +7263,12 @@ Closure slot IDs are local to the function/environment. The following matches ar
 
 ## 7. Static conclusion
 
-The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED; the receiver's full DEX/Smali implementation is reproduced above. Follow its method calls before deciding whether it consumes the marker, launches an Activity, or starts acquisition.
+The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.
 
-The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDirectory/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.
+The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDir/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.
 
-The marker file alone is not Android broadcast registration; in this APK, the manifest separately declares the custom SenBootReceiver. The sensorlogger://boot payload must be followed through the receiver/Activity/JS path before claiming that boot actually starts a recording.
+The full Smali source for RNBlobUtil's Ll37.d(ReactApplicationContext) proves that DocumentDir is populated from Context.getFilesDir().getAbsolutePath(). Therefore DocumentDir/boot written by the Settings helper and filesDir/boot read by SenBootReceiver are the same app-private file path.
+
+The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes its injected action callback with toggle before navigating to Logger. start and stop deep links invoke the same callback with start and stop respectively. The callback's exact implementation and the Settings captured-helper binding remain unresolved in reconstructed pseudo-source; no device runtime result is claimed.
 
 **Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.
