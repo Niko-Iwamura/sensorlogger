@@ -98,14 +98,35 @@ In BackgroundService.smali:
 
 The native Llz7.k() method (**3409–3550**) initializes recording timestamp bases, resets native event buffers/state, marks acquisition active and registers the configured sensor set. Llz7.l() (**3685–4472**) removes location updates, unregisters the sensor listener, flushes pending event data where bridge state permits, removes scheduled callbacks and quits its HandlerThread.
 
-## 3. Start Recording on Boot — not established yet
+## 3. Start Recording on Boot — Android receiver and deep-link path documented statically
 
-The Settings UI:
-- Persists recordOnBoot through setRecordOnBoot around HBC **1,186,639–1,186,645**.
-- When disabled, it unlinks a marker path under the app's DocumentDirectory with the suffix /boot.
-- The enabled branch calls a captured closure at HBC **1,186,709** after an original Study/subscription guard. That guard is a product restriction and is not to be reproduced.
+The original 1.72 chain is now established across Settings/Hermes, the decoded manifest, the custom receiver Smali and the application deep-link handler.
 
-**Unresolved:** a file marker named boot is not evidence that Android will start the app after reboot. The original manifest/receiver declaration and the captured closure that creates or consumes the marker have not yet been recovered. Do not implement an Android boot receiver until its actual source requirement, exported/permission state and current Android background-start eligibility have been verified.
+1. **Settings state and marker writer**
+   - The Settings switch persists `recordOnBoot` through `setRecordOnBoot` around pseudo-source lines **1,186,641–1,186,644**.
+   - When disabled, it calls `safeUnlink` on `DocumentDir + "/boot"` (lines **1,186,648–1,186,650**, path construction **1,187,058–1,187,061**).
+   - The named `setupRecordOnBoot` routine begins around **1,173,587**. Its clear branch calls `setRecordOnBoot(..., undefined)` around **1,173,631–1,173,634**; its write branch calls filesystem `writeFile` with UTF-8 payload `sensorlogger://boot` around **1,173,639–1,173,644**.
+   - The enabled Settings path invokes captured `_closure1_slot53` around **1,186,709–1,186,710**, after an original Study/subscription branch. That product gate is outside rebuild scope. The decompiler does not expose a direct assignment proving that this captured slot is the named helper, so the exact closure binding remains qualified.
+
+2. **Manifest registration**
+   - The decoded original **1.72** manifest declares `android.permission.RECEIVE_BOOT_COMPLETED`.
+   - It declares `com.reactlibrary.SenBootReceiver` as enabled and exported, with an `android.intent.action.BOOT_COMPLETED` filter.
+   - This is the app-specific Sensor Logger receiver. The other boot-action receivers in the manifest belong to notification and WorkManager dependencies.
+
+3. **Receiver behavior**
+   - `SenBootReceiver.onReceive()` checks the received action for `BOOT_COMPLETED`.
+   - It constructs `File(context.getFilesDir(), "boot")`; if absent, it returns.
+   - If present, it reads the file text through `d23.n(File)`, parses it as a URI, creates an `ACTION_VIEW` Intent, adds `FLAG_ACTIVITY_NEW_TASK`, and calls `context.startActivity()`.
+   - The receiver does not itself start the foreground service or register sensors. Its role is boot-broadcast → marker read → Activity/deep-link launch.
+
+4. **JavaScript deep-link behavior**
+   - The app URL handler at pseudo-source **689,360** recognizes the `sensorlogger://boot` prefix.
+   - That branch calls the injected action callback with the literal action `"toggle"`, then navigates to `TopLevelTabBar` / `Logger`.
+   - Sibling `sensorlogger://start` and `sensorlogger://stop` branches send `"start"` and `"stop"` through the same callback. The boot link therefore enters the normal Logger recording-action path rather than starting acquisition directly in the BroadcastReceiver.
+
+**Remaining verification:** confirm that the Settings `DocumentDir` path resolves to the same internal directory as Android `Context.getFilesDir()`, and resolve the injected action callback's implementation. A final expanded DEX/Hermes report is being generated for the RNBlobUtil directory mapping and the callback's enclosing closure. Static source analysis does not prove runtime boot delivery, Activity-launch eligibility or successful recording start on a physical device.
+
+**Rebuild scope:** do not reproduce the original Study/subscription gate. Any boot-start feature should be implemented as a local opt-in using current Android OS rules, permission/state restoration and failure-safe acquisition startup; do not copy the original receiver's exported state or launch behavior without a separate platform/security review.
 
 ## 4. Rebuild decisions
 
@@ -117,7 +138,7 @@ The Settings UI:
 | CPU wake lock during background acquisition | Use a partial wake lock only while the background acquisition service requires it; release on stop/failure/destroy. |
 | Foreground service | Use current Android service types, notification/channel and permission checks; distinguish location-only from microphone capture. |
 | Process death / task swipe | Do not copy the original explicit process-kill as an OS requirement. Decide interrupted-recording recovery independently. |
-| Start Recording on Boot | Leave unresolved until the actual receiver/manifest/helper path is proven. A /boot marker alone is insufficient. |
+| Start Recording on Boot | Static path recovered: Settings marker writer → manifest-declared SenBootReceiver on BOOT_COMPLETED → read filesDir/boot → ACTION_VIEW deep-link launch → JS sensorlogger://boot dispatches toggle and opens Logger. DocumentDir/filesDir identity, injected callback implementation and device runtime result remain open. |
 | Paid/free or quota logic | Never implement. It is entirely outside this rebuild contract. |
 
 ## 5. Static evidence references
