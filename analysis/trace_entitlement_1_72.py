@@ -577,7 +577,7 @@ def write_local_settings_side_effect_trace() -> None:
         (
             "setupRecordOnBoot helper implementation and callback context",
             1173550,
-            1173675,
+            1173750,
             "The named 1.72 helper's full local branch and captured environment: it clears recordOnBoot or writes the sensorlogger://boot marker. Compare its capture environment with the Settings component's enabled-path closure call; do not equate synthetic closure-slot numbers across modules.",
         ),
     ]
