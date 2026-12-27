@@ -244,6 +244,27 @@ def main() -> None:
         report += [f"{i+1:>8}: {lines[i][:1800]}" for i in range(max(0, lo-1), min(len(lines), hi))]
         report += ["~~~", ""]
 
+    report += [
+        "## 6. Exact local-limit and recording-admission helper references",
+        "",
+        "These references are extracted across the full 1.72 pseudo-source. The surrounding function markers and call contexts are needed to separate definitions, callers and strings.",
+        "",
+    ]
+    for term in ["allowToRecord", "getAnnotationPresets", "maxRecordingsReached", "freeTierLimits"]:
+        hits = [i for i, line in enumerate(lines) if term in line]
+        report += [f"### `{term}`", "", f"Source-line hits: **{len(hits)}**", ""]
+        for index in hits[:80]:
+            report += [
+                f"#### Source line {index+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, index, lookback=400)}",
+                "",
+                "~~~text",
+                clip(lines, index, before=10, after=18),
+                "~~~",
+                "",
+            ]
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(report), encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size:,} bytes)")
