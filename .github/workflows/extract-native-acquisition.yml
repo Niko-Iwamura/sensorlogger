@@ -54,6 +54,8 @@ jobs:
               smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
               smali/com/reactlibrary/BackgroundService.smali \
               smali_classes2/com/reactlibrary/SenBootReceiver.smali \
+              smali_classes2/d23.smali \
+              smali_classes2/s37.smali \
               smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
