@@ -22,8 +22,13 @@ TOKENS = [
     "keepAwakeOn",
     "keepAwakeOff",
     "_closure0_slot131",
-    "_closure0_slot144",
     "_closure0_slot143",
+    "_closure0_slot144",
+    "_closure0_slot145",
+    "_closure1_slot145",
+    "_env_r59_slot144",
+    "runRecordingStart",
+    "toggleRecordingEnd",
     "setProximityLock",
     "getKeepAwake",
     "getProximityLock",
@@ -116,6 +121,8 @@ def main() -> None:
     ]
     for start, end, label in [
         (1_440_000, 1_440_260, "Keep Awake helper definitions and toggleRecording wrapper"),
+        (1_440_350, 1_441_450, "Recording start path and captured two-argument Keep Awake callback"),
+        (1_444_300, 1_444_750, "Recording end path and captured one-argument Keep Awake callback"),
         (1_446_400, 1_450_500, "LoggerScreen component and touch handler"),
         (1_186_600, 1_186_740, "Start Recording on Boot Settings callback"),
         (689_340, 689_670, "Application deep-link dispatcher"),
@@ -154,22 +161,63 @@ def main() -> None:
         report += ["Decompiler log is not present.", ""]
 
     report += [
-        "## 5. Raw HBC assembly textual census",
+        "## 5. Raw HBC assembly cross-reference",
         "",
-        "This scan records matching lines from the checked-in disassembly. It does not interpret Hermes control flow or closure environments.",
+        "This section uses the complete checked-in raw HBC disassembly, not only pseudo-source strings. It extracts the compiled functions involved in the two recording lifecycle callbacks and reports environment/call instructions plus the bytecode closure-creation sites.",
         "",
     ]
     if HASM.is_file():
         try:
             raw_lines = read_gzip_lines(HASM)
+            report.append(f"- Raw assembly lines decoded: {len(raw_lines):,}")
+            named_index = [
+                line for line in index_lines
+                if re.search(r"keepAwakeOn|keepAwakeOff|toggleRecordingEnd|runRecordingStart|toggleRecordingStart", line)
+            ]
+            dynamic_ids = set()
+            for line in named_index:
+                match = re.search(r"Function #(\\d+)", line)
+                if match:
+                    dynamic_ids.add(int(match.group(1)))
+            target_ids = sorted(dynamic_ids | {21608, 21609, 21610, 21628, 35905, 35906, 35907, 35908, 35911})
+            report += ["### Relevant function-index entries", "", "~~~text", *named_index, "~~~", ""]
+            report += ["### Raw function body cross-reference", ""]
+            for function_id in target_ids:
+                marker = re.compile(rf"=> \\[Function #{function_id}(?:\\s|\\])")
+                starts = [i for i, line in enumerate(raw_lines) if marker.search(line)]
+                if not starts:
+                    continue
+                for start in starts[:3]:
+                    end = start + 1
+                    while end < len(raw_lines) and not re.match(r"=> \\[(?:Function|Generator function|Async function) #", raw_lines[end]):
+                        end += 1
+                    block = raw_lines[start:end]
+                    report += [f"#### Function #{function_id} — {raw_lines[start].strip()}", ""]
+                    keywords = re.compile(r"<(?:CreateClosure|Call|Call1|Call2|Call3|Call4|CallDirect|GetEnvironment|LoadFromEnvironment|StoreToEnvironment|GetById|GetByIdShort|PutById|PutByIdStrict|Ret|Throw)[^>]*>|function_id:|Environment:")
+                    hits = [i for i, line in enumerate(block[1:], start=1) if keywords.search(line)]
+                    selected = set()
+                    for hit in hits:
+                        selected.update(range(max(0, hit - 2), min(len(block), hit + 3)))
+                    report += ["~~~text"]
+                    report += [f"{start + i + 1}: {block[i].rstrip()}" for i in sorted(selected)[:700]]
+                    report += ["~~~", ""]
+            report += ["### Closure creation references to the Keep Awake helpers", ""]
+            for function_id in (21608, 21609):
+                hits = [i for i, line in enumerate(raw_lines) if "CreateClosure" in line and f"function_id: {function_id}" in line]
+                report.append(f"- Function #{function_id}: {len(hits)} CreateClosure reference(s)")
+                for hit in hits[:20]:
+                    report += [f"  - Assembly line {hit + 1}: {raw_lines[hit].strip()}"]
+                    for near in raw_lines[max(0, hit - 2):min(len(raw_lines), hit + 3)]:
+                        report.append(f"    {near.rstrip()}")
+            report.append("")
             raw_tokens = ("keepAwakeOn", "keepAwakeOff", "setProximityLock",
                           "getKeepAwake", "getProximityLock", "activateKeepAwakeAsync",
                           "deactivateKeepAwake")
-            report.append(f"- Raw assembly lines decoded: {len(raw_lines):,}")
+            report += ["### Raw symbol census", ""]
             for token in raw_tokens:
                 hits = collect_hits(raw_lines, token)
                 report.append(f"- {token}: {len(hits):,} line hit(s)")
-                for hit in hits[:12]:
+                for hit in hits[:8]:
                     report.append(f"  - Assembly line {hit + 1:,}: {raw_lines[hit].strip()[:220]}")
             report.append("")
         except (OSError, EOFError, UnicodeError) as exc:
