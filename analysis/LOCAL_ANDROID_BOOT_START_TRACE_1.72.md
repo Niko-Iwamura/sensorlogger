@@ -5277,6 +5277,553 @@ The deep-link callback is named setAutoStart. It writes the incoming action stri
 ~~~
 
 
+## 7. Full-bundle autoStart consumer census
+
+The parent-module census above identifies the exported autoStart getter and setAutoStart writer. This second search follows references across the complete reconstructed 1.72 bundle; cross-module closure slot IDs are not joined, and a string/property hit is only a locator until its call site is read.
+
+### autoStart — 9 full-bundle source-line hit(s)
+
+- Pseudo-source line 689908; nearest markers: get (line 689333); get (line 689343); get (line 689353); handleUrl (line 689360); onPress (line 689712); ?anon_0_onPress (line 689718); ?anon_0_onPress (line 689722); get (line 689903)
+~~~text
+  689898:             };
+  689899:             r6['handleUrl'] = r9;
+  689900:             r12 = r3.Object;
+  689901:             r11 = r12.defineProperty;
+  689902:             r10 = {'enumerable': true, 'get': null};
+  689903:             r9 = function() { // Original name: get, environment: r4
+  689904:                 r0 = _closure0_slot52;
+  689905:                 return r0;
+  689906:             };
+  689907:             r10[1] = r9;
+  689908:             r9 = 'autoStart';
+  689909:             r9 = r11.bind(r12)(r6, r9, r10);
+  689910:             r9 = function(a0) { // Original name: encodeSsid
+  689911:                 _fun15548: for(var _fun15548_ip = 0; ; ) switch(_fun15548_ip) {
+  689912: case 0:
+  689913:                     r2 = a0;
+  689914:                     r1 = null;
+  689915:                     if(!(r2 != r1)) { _fun15548_ip = 66; continue _fun15548 }
+  689916: case 9:
+  689917:                     r4 = r2.indexOf;
+  689918:                     r3 = ',';
+  689919:                     r3 = r4.bind(r2)(r3);
+  689920:                     r0 = -1;
+  689921:                     if(!(r3 === r0)) { _fun15548_ip = 35; continue _fun15548 }
+~~~
+
+- Pseudo-source line 1156735; nearest markers: removeLink (line 1156292); requestMarkdown (line 1156302); requestCaretRect (line 1156314); get (line 1156346); normalizeMarkdownTextInputStyle (line 1156393); get (line 1156617); toNativeRegexConfig (line 1156628); ConfettiCannon (line 1156700)
+~~~text
+ 1156725: case 74:
+ 1156726:                     r10 = _closure0_slot5;
+ 1156727: case 78:
+ 1156728:                     var _closure1_slot3 = r10;
+ 1156729:                     r4 = r5.fadeOut;
+ 1156730:                     if(!(r4 === r1)) { _fun18575_ip = 94; continue _fun18575 }
+ 1156731: case 92:
+ 1156732:                     r4 = true;
+ 1156733: case 94:
+ 1156734:                     var _closure1_slot4 = r4;
+ 1156735:                     r13 = r5.autoStart;
+ 1156736:                     if(!(r13 === r1)) { _fun18575_ip = 110; continue _fun18575 }
+ 1156737: case 108:
+ 1156738:                     r13 = true;
+ 1156739: case 110:
+ 1156740:                     var _closure1_slot5 = r13;
+ 1156741:                     r12 = r5.autoStartDelay;
+ 1156742:                     if(!(r12 === r1)) { _fun18575_ip = 126; continue _fun18575 }
+ 1156743: case 124:
+ 1156744:                     r12 = 0;
+ 1156745: case 126:
+ 1156746:                     var _closure1_slot6 = r12;
+ 1156747:                     r7 = r5.onAnimationStart;
+ 1156748:                     var _closure1_slot7 = r7;
+~~~
+
+- Pseudo-source line 1156741; nearest markers: removeLink (line 1156292); requestMarkdown (line 1156302); requestCaretRect (line 1156314); get (line 1156346); normalizeMarkdownTextInputStyle (line 1156393); get (line 1156617); toNativeRegexConfig (line 1156628); ConfettiCannon (line 1156700)
+~~~text
+ 1156731: case 92:
+ 1156732:                     r4 = true;
+ 1156733: case 94:
+ 1156734:                     var _closure1_slot4 = r4;
+ 1156735:                     r13 = r5.autoStart;
+ 1156736:                     if(!(r13 === r1)) { _fun18575_ip = 110; continue _fun18575 }
+ 1156737: case 108:
+ 1156738:                     r13 = true;
+ 1156739: case 110:
+ 1156740:                     var _closure1_slot5 = r13;
+ 1156741:                     r12 = r5.autoStartDelay;
+ 1156742:                     if(!(r12 === r1)) { _fun18575_ip = 126; continue _fun18575 }
+ 1156743: case 124:
+ 1156744:                     r12 = 0;
+ 1156745: case 126:
+ 1156746:                     var _closure1_slot6 = r12;
+ 1156747:                     r7 = r5.onAnimationStart;
+ 1156748:                     var _closure1_slot7 = r7;
+ 1156749:                     r7 = r5.onAnimationEnd;
+ 1156750:                     var _closure1_slot8 = r7;
+ 1156751:                     r5 = r5.onAnimationStop;
+ 1156752:                     var _closure1_slot9 = r5;
+ 1156753:                     var _closure1_slot10 = r1;
+ 1156754:                     r7 = _closure0_slot0;
+~~~
+
+- Pseudo-source line 1438867; nearest markers: getLocalISOString (line 1438656); findClosestLocation (line 1438717); bufferSensorDataForSparkline (line 1438779)
+~~~text
+ 1438857:                     if(r6) { _fun21598_ip = 261; continue _fun21598 }
+ 1438858: case 259:
+ 1438859:                     r6 = 0;
+ 1438860: case 261:
+ 1438861:                     r6 = r5 - r6;
+ 1438862:                     r0 = 150;
+ 1438863:                     if(!(r6 > r0)) { _fun21598_ip = 321; continue _fun21598 }
+ 1438864: case 272:
+ 1438865:                     r4['global'] = r5;
+ 1438866:                     r3 = _closure0_slot51;
+ 1438867:                     r4 = r3.autoStart;
+ 1438868:                     r4 = r4.internalClear;
+ 1438869:                     if(!r4) { _fun21598_ip = 321; continue _fun21598 }
+ 1438870: case 297:
+ 1438871:                     r5 = r3.autoStart;
+ 1438872:                     r4 = r5.internalClear;
+ 1438873:                     r1 = undefined;
+ 1438874:                     r3 = function(a0) {
+ 1438875:                         r0 = 1;
+ 1438876:                         r1 = a0;
+ 1438877:                         r1 = r1 + r0;
+ 1438878:                         return r1;
+ 1438879:                     };
+ 1438880:                     r3 = r4.bind(r5)(r3);
+~~~
+
+- Pseudo-source line 1438871; nearest markers: getLocalISOString (line 1438656); findClosestLocation (line 1438717); bufferSensorDataForSparkline (line 1438779)
+~~~text
+ 1438861:                     r6 = r5 - r6;
+ 1438862:                     r0 = 150;
+ 1438863:                     if(!(r6 > r0)) { _fun21598_ip = 321; continue _fun21598 }
+ 1438864: case 272:
+ 1438865:                     r4['global'] = r5;
+ 1438866:                     r3 = _closure0_slot51;
+ 1438867:                     r4 = r3.autoStart;
+ 1438868:                     r4 = r4.internalClear;
+ 1438869:                     if(!r4) { _fun21598_ip = 321; continue _fun21598 }
+ 1438870: case 297:
+ 1438871:                     r5 = r3.autoStart;
+ 1438872:                     r4 = r5.internalClear;
+ 1438873:                     r1 = undefined;
+ 1438874:                     r3 = function(a0) {
+ 1438875:                         r0 = 1;
+ 1438876:                         r1 = a0;
+ 1438877:                         r1 = r1 + r0;
+ 1438878:                         return r1;
+ 1438879:                     };
+ 1438880:                     r3 = r4.bind(r5)(r3);
+ 1438881: case 321:
+ 1438882:                     r1 = undefined;
+ 1438883:                     return r1;
+ 1438884: case 325:
+~~~
+
+- Pseudo-source line 1447262; nearest markers: No nearby function marker.
+~~~text
+ 1447252:                     r39 = r48 != r27;
+ 1447253:                     _closure1_slot43 = r39;
+ 1447254:                     r23 = r14 == r27;
+ 1447255:                     r7 = undefined;
+ 1447256:                     if(r23) { _fun21628_ip = 2070; continue _fun21628 }
+ 1447257: case 2064:
+ 1447258:                     r7 = r14.Watch;
+ 1447259: case 2070:
+ 1447260:                     var _closure0_slot72 = r7;
+ 1447261:                     r7 = _closure0_slot51;
+ 1447262:                     r23 = r7.autoStart;
+ 1447263:                     r23['internalClear'] = r29;
+ 1447264:                     r31 = _closure0_slot3;
+ 1447265:                     r23 = r31.useIsFocused;
+ 1447266:                     r36 = r23.bind(r4)();
+ 1447267:                     _closure1_slot44 = r36;
+ 1447268:                     r23 = r3.getLocationPrewarm;
+ 1447269:                     r29 = r23.bind(r4)(r2);
+ 1447270:                     _closure1_slot45 = r29;
+ 1447271:                     r23 = r3.getSensorEnabled;
+ 1447272:                     r47 = 'Location';
+ 1447273:                     r23 = r23.bind(r4)(r2, r47);
+ 1447274:                     _closure1_slot46 = r23;
+ 1447275:                     r51 = r49.useEffect;
+~~~
+
+- Pseudo-source line 1448798; nearest markers: ?anon_0_ (line 1448443); onRecordingFinished (line 1448474); onRecordingError (line 1448544); stopVideo (line 1448602); ?anon_0_stopVideo (line 1448608); ?anon_0_stopVideo (line 1448612); headerRight (line 1448730); onPress (line 1448744)
+~~~text
+ 1448788:                             r2 = r3.setOptions;
+ 1448789:                             r1 = {'headerRight': undefined};
+ 1448790:                             r1 = r2.bind(r3)(r1);
+ 1448791:                             r0 = undefined;
+ 1448792:                             return r0;
+ 1448793:                         };
+ 1448794:                         return r0;
+ 1448795:                     };
+ 1448796:                     r9 = r63.bind(r49)(r9, r62);
+ 1448797:                     r9 = r31.bind(r4)(r9);
+ 1448798:                     r9 = r7.autoStart;
+ 1448799:                     r9 = r9.action;
+ 1448800:                     if(!(r9 != r27)) { _fun21628_ip = 2789; continue _fun21628 }
+ 1448801: case 2676:
+ 1448802:                     r9 = r7.autoStart;
+ 1448803:                     r31 = r9.action;
+ 1448804:                     r7 = r7.autoStart;
+ 1448805:                     r7['action'] = r27;
+ 1448806:                     r7 = 'start';
+ 1448807:                     r7 = r31 === r7;
+ 1448808:                     if(!r7) { _fun21628_ip = 2714; continue _fun21628 }
+ 1448809: case 2711:
+ 1448810:                     r7 = r26;
+ 1448811: case 2714:
+~~~
+
+- Pseudo-source line 1448802; nearest markers: ?anon_0_ (line 1448443); onRecordingFinished (line 1448474); onRecordingError (line 1448544); stopVideo (line 1448602); ?anon_0_stopVideo (line 1448608); ?anon_0_stopVideo (line 1448612); headerRight (line 1448730); onPress (line 1448744)
+~~~text
+ 1448792:                             return r0;
+ 1448793:                         };
+ 1448794:                         return r0;
+ 1448795:                     };
+ 1448796:                     r9 = r63.bind(r49)(r9, r62);
+ 1448797:                     r9 = r31.bind(r4)(r9);
+ 1448798:                     r9 = r7.autoStart;
+ 1448799:                     r9 = r9.action;
+ 1448800:                     if(!(r9 != r27)) { _fun21628_ip = 2789; continue _fun21628 }
+ 1448801: case 2676:
+ 1448802:                     r9 = r7.autoStart;
+ 1448803:                     r31 = r9.action;
+ 1448804:                     r7 = r7.autoStart;
+ 1448805:                     r7['action'] = r27;
+ 1448806:                     r7 = 'start';
+ 1448807:                     r7 = r31 === r7;
+ 1448808:                     if(!r7) { _fun21628_ip = 2714; continue _fun21628 }
+ 1448809: case 2711:
+ 1448810:                     r7 = r26;
+ 1448811: case 2714:
+ 1448812:                     if(r7) { _fun21628_ip = 2734; continue _fun21628 }
+ 1448813: case 2717:
+ 1448814:                     r9 = 'stop';
+ 1448815:                     r9 = r31 === r9;
+~~~
+
+- Pseudo-source line 1448804; nearest markers: ?anon_0_ (line 1448443); onRecordingFinished (line 1448474); onRecordingError (line 1448544); stopVideo (line 1448602); ?anon_0_stopVideo (line 1448608); ?anon_0_stopVideo (line 1448612); headerRight (line 1448730); onPress (line 1448744)
+~~~text
+ 1448794:                         return r0;
+ 1448795:                     };
+ 1448796:                     r9 = r63.bind(r49)(r9, r62);
+ 1448797:                     r9 = r31.bind(r4)(r9);
+ 1448798:                     r9 = r7.autoStart;
+ 1448799:                     r9 = r9.action;
+ 1448800:                     if(!(r9 != r27)) { _fun21628_ip = 2789; continue _fun21628 }
+ 1448801: case 2676:
+ 1448802:                     r9 = r7.autoStart;
+ 1448803:                     r31 = r9.action;
+ 1448804:                     r7 = r7.autoStart;
+ 1448805:                     r7['action'] = r27;
+ 1448806:                     r7 = 'start';
+ 1448807:                     r7 = r31 === r7;
+ 1448808:                     if(!r7) { _fun21628_ip = 2714; continue _fun21628 }
+ 1448809: case 2711:
+ 1448810:                     r7 = r26;
+ 1448811: case 2714:
+ 1448812:                     if(r7) { _fun21628_ip = 2734; continue _fun21628 }
+ 1448813: case 2717:
+ 1448814:                     r9 = 'stop';
+ 1448815:                     r9 = r31 === r9;
+ 1448816:                     if(!r9) { _fun21628_ip = 2731; continue _fun21628 }
+ 1448817: case 2728:
+~~~
+
+### setAutoStart — 1 full-bundle source-line hit(s)
+
+- Pseudo-source line 684713; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684703:                             r0 = throwTypeError(r18);
+  684704:                         }
+  684705:                     };
+  684706:                     return r1;
+  684707:                 };
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+~~~
+
+### getAutoStart — 0 full-bundle source-line hit(s)
+
+### internalClear — 6 full-bundle source-line hit(s)
+
+- Pseudo-source line 684719; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+~~~
+
+- Pseudo-source line 684723; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+  684734:                     return r0;
+  684735:                 }
+  684736:             };
+~~~
+
+- Pseudo-source line 690792; nearest markers: ParamSlider (line 690119); onPress (line 690280); onPress (line 690301); onPress (line 690343); onPress (line 690391); get (line 690569)
+~~~text
+  690782:             r5 = r5.default;
+  690783:             r5 = r5.regularFont;
+  690784:             r3[7] = r5;
+  690785:             var _closure0_slot45 = r3;
+  690786:             r3 = ['prewarm', 'fusedcompass'];
+  690787:             var _closure0_slot47 = r3;
+  690788:             r3 = {'fn': null};
+  690789:             var _closure0_slot48 = r3;
+  690790:             r3 = {'fn': null};
+  690791:             var _closure0_slot49 = r3;
+  690792:             r3 = {'action': null, 'internalClear': null};
+  690793:             var _closure0_slot52 = r3;
+  690794:             return r1;
+  690795:         }
+  690796:     };
+  690797:     r3 = r8.bind(r2)(r3, r7, r6);
+  690798:     r8 = r0.__d;
+  690799:     r7 = 1854;
+  690800:     r6 = [295, 1816, 1855, 1856, 1857, 1858, 230];
+  690801:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  690802:         _fun1861: for(var _fun1861_ip = 0; ; ) switch(_fun1861_ip) {
+  690803: case 0:
+  690804:             r7 = a1;
+  690805:             r8 = a5;
+~~~
+
+- Pseudo-source line 1438868; nearest markers: getLocalISOString (line 1438656); findClosestLocation (line 1438717); bufferSensorDataForSparkline (line 1438779)
+~~~text
+ 1438858: case 259:
+ 1438859:                     r6 = 0;
+ 1438860: case 261:
+ 1438861:                     r6 = r5 - r6;
+ 1438862:                     r0 = 150;
+ 1438863:                     if(!(r6 > r0)) { _fun21598_ip = 321; continue _fun21598 }
+ 1438864: case 272:
+ 1438865:                     r4['global'] = r5;
+ 1438866:                     r3 = _closure0_slot51;
+ 1438867:                     r4 = r3.autoStart;
+ 1438868:                     r4 = r4.internalClear;
+ 1438869:                     if(!r4) { _fun21598_ip = 321; continue _fun21598 }
+ 1438870: case 297:
+ 1438871:                     r5 = r3.autoStart;
+ 1438872:                     r4 = r5.internalClear;
+ 1438873:                     r1 = undefined;
+ 1438874:                     r3 = function(a0) {
+ 1438875:                         r0 = 1;
+ 1438876:                         r1 = a0;
+ 1438877:                         r1 = r1 + r0;
+ 1438878:                         return r1;
+ 1438879:                     };
+ 1438880:                     r3 = r4.bind(r5)(r3);
+ 1438881: case 321:
+~~~
+
+- Pseudo-source line 1438872; nearest markers: getLocalISOString (line 1438656); findClosestLocation (line 1438717); bufferSensorDataForSparkline (line 1438779)
+~~~text
+ 1438862:                     r0 = 150;
+ 1438863:                     if(!(r6 > r0)) { _fun21598_ip = 321; continue _fun21598 }
+ 1438864: case 272:
+ 1438865:                     r4['global'] = r5;
+ 1438866:                     r3 = _closure0_slot51;
+ 1438867:                     r4 = r3.autoStart;
+ 1438868:                     r4 = r4.internalClear;
+ 1438869:                     if(!r4) { _fun21598_ip = 321; continue _fun21598 }
+ 1438870: case 297:
+ 1438871:                     r5 = r3.autoStart;
+ 1438872:                     r4 = r5.internalClear;
+ 1438873:                     r1 = undefined;
+ 1438874:                     r3 = function(a0) {
+ 1438875:                         r0 = 1;
+ 1438876:                         r1 = a0;
+ 1438877:                         r1 = r1 + r0;
+ 1438878:                         return r1;
+ 1438879:                     };
+ 1438880:                     r3 = r4.bind(r5)(r3);
+ 1438881: case 321:
+ 1438882:                     r1 = undefined;
+ 1438883:                     return r1;
+ 1438884: case 325:
+ 1438885:                     r1 = undefined;
+~~~
+
+- Pseudo-source line 1447263; nearest markers: No nearby function marker.
+~~~text
+ 1447253:                     _closure1_slot43 = r39;
+ 1447254:                     r23 = r14 == r27;
+ 1447255:                     r7 = undefined;
+ 1447256:                     if(r23) { _fun21628_ip = 2070; continue _fun21628 }
+ 1447257: case 2064:
+ 1447258:                     r7 = r14.Watch;
+ 1447259: case 2070:
+ 1447260:                     var _closure0_slot72 = r7;
+ 1447261:                     r7 = _closure0_slot51;
+ 1447262:                     r23 = r7.autoStart;
+ 1447263:                     r23['internalClear'] = r29;
+ 1447264:                     r31 = _closure0_slot3;
+ 1447265:                     r23 = r31.useIsFocused;
+ 1447266:                     r36 = r23.bind(r4)();
+ 1447267:                     _closure1_slot44 = r36;
+ 1447268:                     r23 = r3.getLocationPrewarm;
+ 1447269:                     r29 = r23.bind(r4)(r2);
+ 1447270:                     _closure1_slot45 = r29;
+ 1447271:                     r23 = r3.getSensorEnabled;
+ 1447272:                     r47 = 'Location';
+ 1447273:                     r23 = r23.bind(r4)(r2, r47);
+ 1447274:                     _closure1_slot46 = r23;
+ 1447275:                     r51 = r49.useEffect;
+ 1447276:                     r50 = new Array(4);
+~~~
+
+### recordOnBoot — 3 full-bundle source-line hit(s)
+
+- Pseudo-source line 571487; nearest markers: setMeshtasticRadio (line 571377); getWorkflow (line 571391); setWorkflow (line 571410); getEnableSmartName (line 571420); setEnableSmartName (line 571439); getSmartNamePriority (line 571449); setSmartNamePriority (line 571468); getRecordOnBoot (line 571478)
+~~~text
+  571477:             r6['setSmartNamePriority'] = r11;
+  571478:             r11 = function(a0) { // Original name: getRecordOnBoot
+  571479:                 _fun13720: for(var _fun13720_ip = 0; ; ) switch(_fun13720_ip) {
+  571480: case 0:
+  571481:                     r3 = a0;
+  571482:                     r0 = null;
+  571483:                     r1 = r3 == r0;
+  571484:                     r2 = undefined;
+  571485:                     if(r1) { _fun13720_ip = 20; continue _fun13720 }
+  571486: case 14:
+  571487:                     r2 = r3.recordOnBoot;
+  571488: case 20:
+  571489:                     if(!(r2 == r0)) { _fun13720_ip = 26; continue _fun13720 }
+  571490: case 24:
+  571491:                     r2 = false;
+  571492: case 26:
+  571493:                     return r2;
+  571494:                 }
+  571495:             };
+  571496:             r6['getRecordOnBoot'] = r11;
+  571497:             r11 = function(a0, a1) { // Original name: setRecordOnBoot
+  571498:                 r2 = {'recordOnBoot': null};
+  571499:                 r1 = a1;
+  571500:                 r2[0] = r1;
+~~~
+
+- Pseudo-source line 571498; nearest markers: getWorkflow (line 571391); setWorkflow (line 571410); getEnableSmartName (line 571420); setEnableSmartName (line 571439); getSmartNamePriority (line 571449); setSmartNamePriority (line 571468); getRecordOnBoot (line 571478); setRecordOnBoot (line 571497)
+~~~text
+  571488: case 20:
+  571489:                     if(!(r2 == r0)) { _fun13720_ip = 26; continue _fun13720 }
+  571490: case 24:
+  571491:                     r2 = false;
+  571492: case 26:
+  571493:                     return r2;
+  571494:                 }
+  571495:             };
+  571496:             r6['getRecordOnBoot'] = r11;
+  571497:             r11 = function(a0, a1) { // Original name: setRecordOnBoot
+  571498:                 r2 = {'recordOnBoot': null};
+  571499:                 r1 = a1;
+  571500:                 r2[0] = r1;
+  571501:                 r0 = undefined;
+  571502:                 r1 = a0;
+  571503:                 r1 = r1.bind(r0)(r2);
+  571504:                 return r1;
+  571505:             };
+  571506:             r6['setRecordOnBoot'] = r11;
+  571507:             r11 = function(a0) { // Original name: getStorageLocation
+  571508:                 _fun13722: for(var _fun13722_ip = 0; ; ) switch(_fun13722_ip) {
+  571509: case 0:
+  571510:                     r2 = a0;
+  571511:                     r0 = null;
+~~~
+
+- Pseudo-source line 1177778; nearest markers: keyExtractor (line 1177493); renderItem (line 1177500); renderSectionHeader (line 1177542); renderSectionFooter (line 1177599); ListFooterComponent (line 1177615); onPress (line 1177625); onPress (line 1177680); onPress (line 1177707)
+~~~text
+ 1177768:                                                     r8 = r5;
+ 1177769:                                                     r5 = copyDataProperties(r10, r9);
+ 1177770:                                                     r4['speed'] = r1;
+ 1177771:                                                     r3[1] = r4;
+ 1177772:                                                     return r3;
+ 1177773:                                                 }
+ 1177774:                                             };
+ 1177775:                                             r3 = r6.bind(r7)(r3);
+ 1177776:                                             r3 = r4.bind(r5)(r3);
+ 1177777:                                             r1['sensorState'] = r3;
+ 1177778:                                             r1['recordOnBoot'] = r0;
+ 1177779:                                             r1['uncalibrated'] = r0;
+ 1177780:                                             r1['watchHighRateMotion'] = r0;
+ 1177781:                                             r1['checkpoint'] = r0;
+ 1177782:                                             r1['checkpointHours'] = r0;
+ 1177783:                                             r1['checkpointMode'] = r0;
+ 1177784:                                             r1['confirmEnding'] = r0;
+ 1177785:                                             r1['inlinePreview'] = r0;
+ 1177786:                                             r1['liveActivity'] = r0;
+ 1177787:                                             r1['inlinePreviewHistory'] = r0;
+ 1177788:                                             r1['http'] = r0;
+ 1177789:                                             r1['mqtt'] = r0;
+ 1177790:                                             r1['pushInterruptions'] = r0;
+ 1177791:                                             r1['meshtastic'] = r0;
+~~~
+
+
 ## ReactNativeBlobUtil directory/path constants helper (Ll37)
 
 - DEX source: smali/l37.smali (1632 lines)
@@ -7862,7 +8409,7 @@ The deep-link callback is named setAutoStart. It writes the incoming action stri
 ~~~
 
 
-## 8. Static conclusion
+## 9. Static conclusion
 
 The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.
 
