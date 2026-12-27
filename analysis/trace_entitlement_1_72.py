@@ -551,6 +551,12 @@ def write_local_settings_side_effect_trace() -> None:
             "The recording-end handler reads the configured Keep Awake mode and may call the captured mode-off helper during stop/cleanup.",
         ),
         (
+            "LoggerScreen Keep Awake consumers and effect lifecycle",
+            1446436,
+            1450460,
+            "LoggerScreen lifecycle/effect handlers after helper definitions. Locate actual invocation of keepAwakeOn/keepAwakeOff and the touch/timeout/overlay behavior.",
+        ),
+        (
             "LoggerScreen Keep Awake closure references",
             1440000,
             1450500,
@@ -627,13 +633,13 @@ def write_local_settings_side_effect_trace() -> None:
     out += [
         "## LoggerScreen Keep Awake closure references (restricted range)",
         "",
-        "Only references within the LoggerScreen module range are shown here; the same synthetic closure-slot numbers are reused in other modules and must not be joined across module boundaries.",
+        "Only references within the LoggerScreen module range are shown here; the scan extends through the entire component and its event handlers. The same synthetic closure-slot numbers are reused in other modules and must not be joined across module boundaries.",
         "",
     ]
     for symbol in ["_closure0_slot144", "_closure0_slot145", "_closure0_slot142", "_closure0_slot143", "keepAwakeOn", "keepAwakeOff", "setBrightnessAsync", "restoreSystemBrightnessAsync"]:
         hits = [
             i for i, line in enumerate(lines)
-            if 1_440_000 <= i + 1 <= 1_450_500 and symbol in line
+            if 1_440_000 <= i + 1 <= 1_460_000 and symbol in line
         ]
         out += [f"### \`{symbol}\`", "", f"Source-line hits: **{len(hits)}**", ""]
         for n, i in enumerate(hits, 1):
