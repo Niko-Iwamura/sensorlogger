@@ -371,6 +371,123 @@ def write_local_feature_gate_audit() -> None:
 
 
 
+
+def write_local_settings_control_trace() -> None:
+    """Extract 1.72 source proof for local capture, persistence and export settings."""
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    windows = [
+        ("Sampling frequency editor and validation", 1176428, 1177250,
+         "SamplingFrequencyView/SamplingSelector: Max, presets, custom frequency/period conversion, validation and source-specific setter calls."),
+        ("Sensor, Location, Microphone and Camera setting rows", 1183956, 1185000,
+         "Local device controls. Ignore subscription/proOnly row flags; inspect actual state callbacks, setters and OS/hardware-dependent options."),
+        ("Recording, checkpoint, audio and timestamp settings", 1185314, 1186373,
+         "Audio Indicator, checkpoint controls, timestamp format and workflow-adjacent handlers."),
+        ("Device Settings and Recording Mechanism", 1186483, 1187344,
+         "Boot-start OS path, inline preview/history, confirm-before-ending, Live Activity, Smart Name, Keep Awake and Proximity Lock."),
+        ("Combined CSV aggregation settings screen", 1054490, 1055555,
+         "Draft state, aggregation option choices/defaults, beforeRemove persistence branch and worker argument mapping."),
+        ("Parquet settings screen", 1056940, 1057385,
+         "Draft state, precision/compression options, beforeRemove persistence branch and worker option mapping."),
+        ("Export format option producer", 1067481, 1067585,
+         "Format IDs and option metadata. Product access flags are evidence only and must not be copied."),
+        ("ExportScreen format and naming handlers", 1373963, 1374450,
+         "Local filename/format selection handlers, compatibility checks and prompt branches; identify the unrestricted underlying option mutation."),
+        ("Settings and export preference getters", 573706, 573838,
+         "Getter fallbacks for file format, naming and Parquet/aggregation preferences."),
+        ("Recording and capture preference getters", 573000, 573706,
+         "Shared state getters/setters around recording, checkpoint, annotations and capture preferences."),
+    ]
+
+    out = [
+        "# Sensor Logger Android 1.72 — local settings control trace",
+        "",
+        "**Target:** original Android Sensor Logger 1.72 only.",
+        "**Purpose:** connect important local settings UI controls to their callbacks, state setters, input conversions and side effects.",
+        "**Implementation scope:** all app-imposed subscription/tier/product restrictions, count quotas and premium export flags are intentionally ignored. Preserve only actual OS/permission, hardware/API, shell/process and filesystem constraints.",
+        "**Evidence warning:** this is reconstructed Hermes pseudo-source, not original JavaScript. The numeric labels below are pseudo-source line locators, not raw HBC byte offsets. Verify ambiguous control flow against raw HBC/Smali.",
+        "",
+        f"- Input: {SOURCE.as_posix()}",
+        f"- Pseudo-source lines: {len(lines):,}",
+        "",
+        "## 1. Targeted source windows",
+        "",
+    ]
+
+    for title, start, end, purpose in windows:
+        lo = max(0, start - 1)
+        hi = min(len(lines), end)
+        out += [
+            f"### {title}",
+            "",
+            f"Pseudo-source range: {start:,}–{end:,}",
+            "",
+            f"Why this window matters: {purpose}",
+            "",
+            f"Function markers near range start: {marker_context(lines, lo)}",
+            "",
+            "~~~text",
+        ]
+        for i in range(lo, hi):
+            out.append(f"{i+1:>8}: {lines[i][:1100]}")
+        out += ["~~~", ""]
+
+    setter_names = [
+        "setSensorSpeed", "setCoordinatesCloaking", "setLocationPrewarm",
+        "setRssiThreshold", "setMicrophoneQuality", "setSensorEnabled",
+        "setCameraFacing", "setFlash", "setImageQuality", "setCameraMode",
+        "setCameraFps", "setCameraDepth", "setKeepAwake", "setProximityLock",
+        "setSmartName", "setCacheNames", "setRecordingWorkflow",
+        "setConfirmBeforeEnding", "setLiveActivity", "setCheckpointEnabled",
+        "setCheckpointInterval", "setCheckpointMode", "setStartStopTone",
+        "setIntervalTone", "setIntervalToneInterval", "setHumanReadable",
+        "setTimestampFormat", "setNtp", "setFileFormat", "setFileName",
+        "setResampling", "setNumericDownsampling", "setCategoricalDownsampling",
+        "setUpsampling", "setNumericDownsamplingAbs", "setParquetPrecision",
+        "setParquetCompression",
+    ]
+    out += [
+        "## 2. Setter-reference census",
+        "",
+        "This index locates exact state setter references in the full 1.72 pseudo-source. A reference does not by itself prove an immediate runtime side effect; read its caller and state-provider implementation.",
+        "",
+    ]
+    for name in setter_names:
+        hits = [i for i, line in enumerate(lines) if name in line]
+        out += [f"### {name}", "", f"Source-line hits: {len(hits)}", ""]
+        for i in hits[:30]:
+            out += [
+                f"#### Source line {i+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, i)}",
+                "",
+                "~~~text",
+                clip(lines, i, before=5, after=10),
+                "~~~",
+                "",
+            ]
+        if len(hits) > 30:
+            out += [f"Omitted {len(hits)-30} further hits.", ""]
+
+    out += [
+        "## 3. Interpretation rules for the local rebuild",
+        "",
+        "- UI labels and option metadata must be separated from executable setter behavior.",
+        "- Ignore product-tier, premium, paywall and app-defined quota branches even when they are enforced in the original UI.",
+        "- Keep correctness validation (for example, rejecting nonnumeric input where a numeric interval is required) distinct from product caps.",
+        "- A persisted setting change is not proof of an immediate effect on an active recording. Trace re-registration/reconfiguration or classify as future-session-only/unknown.",
+        "- For screens with draft state, compare back/pop, RESET and beforeRemove handlers independently; do not assume they save identically.",
+        "- Device capability, Android permission, service lifecycle, storage and filesystem failures remain in scope.",
+        "",
+    ]
+    target = Path("analysis/LOCAL_SETTINGS_CONTROL_TRACE_1.72.md")
+    target.write_text("\n".join(out), encoding="utf-8")
+    print(f"Wrote {target} ({target.stat().st_size:,} bytes)")
+    print(f"Pseudo-source lines: {len(lines):,}; windows: {len(windows)}; setter names: {len(setter_names)}")
+
+
 if __name__ == "__main__":
     main()
     write_local_feature_gate_audit()
+    write_local_settings_control_trace()
