@@ -16,6 +16,8 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 WINDOWS = [
     ("setupRecordOnBoot helper and marker writer", 1173550, 1173675,
      "Named helper; includes the marker writer and preference-clearing branch."),
+    ("URL handler enclosing scope and injected recording-action dispatcher", 688700, 689360,
+     "The outer function scope in which handleUrl is created; inspect the captured closure slot used for start/stop/toggle actions."),
     ("Application deep-link URL handler", 689320, 690650,
      "The application URL callback distinguishes sensorlogger://boot from study/start and other app links. Follow the boot-specific branch to its actual recording-start action."),
     ("Settings renderer closure environment", 1181634, 1181755,
@@ -205,7 +207,55 @@ def main() -> None:
     else:
         report += ["- No app-owned com.reactlibrary.SenBootReceiver with a standard boot action is declared.", ""]
 
-    report += ["", "## 5. Static conclusion", ""]
+    report += ["", "## 5. Recording-action dispatcher closure binding census", "",
+               "Closure slot IDs are local to the function/environment. The following matches are restricted to the reconstructed parent scope around handleUrl, rather than joining same-numbered slots from unrelated modules.", ""]
+    for idx, line in enumerate(lines):
+        if 688_500 <= idx + 1 <= 689_360 and "_closure0_slot53" in line:
+            report += [f"### Parent-scope reference at pseudo-source line {idx+1}", "",
+                       "~~~text", *window(lines, max(1, idx-14), min(len(lines), idx+19)), "~~~", ""]
+
+    # The receiver calls d23.n(File) to read the marker. Retain the reader and
+    # resolve the obfuscated React Native Blob Util delegate by DEX descriptor.
+    boot_support = Path("analysis/original-apk-1.72/native-smali/boot-support")
+    boot_support.mkdir(parents=True, exist_ok=True)
+    (boot_support / "SenBootReceiver.smali").write_text(receiver_body or "", encoding="utf-8")
+    support_descriptors = {
+        "Lcom/ReactNativeBlobUtil/ReactNativeBlobUtil;": "ReactNativeBlobUtil.smali",
+        "Ld23;": "d23.smali",
+        "Ls37;": "s37.smali",
+    }
+    for descriptor, output_name in support_descriptors.items():
+        for candidate in smali_files:
+            try:
+                candidate_body = candidate.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if any(descriptor in source_line for source_line in candidate_body.splitlines()[:20]):
+                target = boot_support / output_name
+                target.write_text(candidate_body, encoding="utf-8")
+                if descriptor == "Ls37;":
+                    support_lines = candidate_body.splitlines()
+                    report += ["", "## ReactNativeBlobUtil native delegate (Ls37) — DocumentDir mapping", "",
+                               f"- DEX source: {candidate.relative_to(args.decoded_apk)} ({len(support_lines)} lines)",
+                               "", "~~~smali", *support_lines, "~~~", ""]
+                break
+
+    files_dir_hits = []
+    for candidate in smali_files:
+        try:
+            candidate_lines = candidate.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for line_no, source_line in enumerate(candidate_lines, 1):
+            if "Context;->getFilesDir()Ljava/io/File;" in source_line:
+                files_dir_hits.append((candidate, line_no, candidate_lines))
+    report += ["", "## 6. Full DEX Context.getFilesDir() call-site census", "",
+               f"- Matching call sites: {len(files_dir_hits)}", ""]
+    for candidate, line_no, candidate_lines in files_dir_hits:
+        report += [f"### {candidate.relative_to(args.decoded_apk)}:{line_no}", "", "~~~smali",
+                   *candidate_lines[max(0,line_no-7):min(len(candidate_lines),line_no+9)], "~~~", ""]
+
+    report += ["", "## 7. Static conclusion", ""]
     if app_receiver and receiver_path:
         report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED; the receiver's full DEX/Smali implementation is reproduced above. Follow its method calls before deciding whether it consumes the marker, launches an Activity, or starts acquisition.")
     elif boot_receivers:
