@@ -154,6 +154,52 @@ def main() -> None:
         "",
     ]
 
+
+    # Targeted 1.72 executable function windows. These are selected from the full
+    # bundle so the state/purchase call chain can be inspected beyond keyword hits.
+    TARGET_FUNCTIONS = [
+        ("getSubscription", 40),
+        ("isPaidSubscriber", 55),
+        ("setSubscription", 100),
+        ("subscriptionNag", 130),
+        ("setupPurchases", 160),
+        ("useSubscriptions", 180),
+        ("getPlan", 100),
+        ("reloadRevenueCat", 180),
+        ("useCustomerInfoSync", 180),
+        ("ManageSubscriptionButton", 220),
+        ("RestorePurchases", 220),
+        ("CurrentSubscriptionState", 180),
+        ("RestorePurchasesButton", 240),
+        ("onPurchaseClicked", 180),
+    ]
+    report += ["## 3. Named 1.72 subscription and purchase functions", "",
+               "The following windows are selected by the decompiler's Original name markers. Nested closures may extend beyond the excerpt; these are navigation windows, not reconstructed function boundaries.", ""]
+    for name, after in TARGET_FUNCTIONS:
+        hits = [i for i, line in enumerate(lines) if f"Original name: {name}" in line]
+        report += [f"### Function marker: {name}", "", f"Occurrences: {len(hits)}", ""]
+        if not hits:
+            report += ["No matching marker found.", ""]
+            continue
+        for n, index in enumerate(hits[:4], 1):
+            report += [f"#### Occurrence {n}: pseudo-source line {index+1}", "",
+                       "~~~text", clip(lines, index, 10, after), "~~~", ""]
+
+    report += ["## 4. Subscription state write-call census", ""]
+    write_patterns = re.compile(
+        r"(?:\\.setSubscription\\b|\\['setSubscription'\\]|\\.subscription\\s*=|"
+        r"\\['subscription'\\]\\s*=|\\.setState\\b|\\.updateState\\b)",
+        re.I,
+    )
+    write_hits = [i for i, line in enumerate(lines) if write_patterns.search(line)]
+    report += [f"Direct candidate state-write lines: {len(write_hits)}", "",
+               "Each candidate is shown with nearby context. Internal RevenueCat SDK customer-info fields are included by the broad scan and must not be confused with the app's shared subscription state.", ""]
+    for n, index in enumerate(write_hits[:240], 1):
+        report += [f"### Write candidate {n}: source line {index+1}", "",
+                   f"Nearby function markers: {marker_context(lines, index)}", "",
+                   "~~~text", clip(lines, index, 7, 12), "~~~", ""]
+
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(report), encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size:,} bytes)")
