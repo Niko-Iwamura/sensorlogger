@@ -179,7 +179,7 @@ def main() -> None:
                 match = re.search(r"Function #([0-9]+)", line)
                 if match:
                     dynamic_ids.add(int(match.group(1)))
-            target_ids = sorted(dynamic_ids | {21608, 21609, 21610, 21612, 21618, 21628, 30363, 30366, 30372, 35905, 35906, 35907, 35908, 35911, 38117, 39139})
+            target_ids = sorted(dynamic_ids | {21608, 21609, 21610, 21612, 21618, 21628, 30363, 30366, 30372, 35905, 35906, 35907, 35908, 35911, 38117, 39139, 39140, 39141})
             report += ["### Relevant function-index entries", "", "~~~text", *named_index, "~~~", ""]
             report += ["### Raw function body cross-reference", ""]
             for function_id in target_ids:
