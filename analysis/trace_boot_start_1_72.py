@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Trace Sensor Logger Android 1.72 Start Recording on Boot path."""
+from __future__ import annotations
+
+import argparse
+import gzip
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+SOURCE = Path("analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz")
+MANIFEST = Path("analysis/original-apk-1.72/apktool-text/AndroidManifest.xml")
+OUT = Path("analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md")
+ANDROID = "{http://schemas.android.com/apk/res/android}"
+
+WINDOWS = [
+    ("setupRecordOnBoot helper and marker writer", 1173550, 1173675,
+     "Named helper; includes the marker writer and preference-clearing branch."),
+    ("Settings renderer closure environment", 1181634, 1181755,
+     "Parent Settings renderer and captured closure values."),
+    ("Start Recording on Boot toggle handler", 1186610, 1186735,
+     "Persists recordOnBoot, removes the marker when disabled, and invokes a captured callback on the enabled path."),
+    ("Boot marker path construction", 1187025, 1187085,
+     "Constructs the DocumentDirectory/boot marker path."),
+]
+
+def markers(lines: list[str], idx: int, lookback: int = 450) -> str:
+    hits = []
+    for i in range(max(0, idx-lookback), idx+1):
+        m = re.search(r"Original name:\s*([^,;]+)", lines[i])
+        if m:
+            hits.append((i+1, m.group(1).strip()))
+    return "; ".join(f"{name} (line {n})" for n, name in hits[-8:]) or "No nearby function marker."
+
+def window(lines: list[str], start: int, end: int) -> list[str]:
+    return [f"{i+1:>8}: {lines[i][:1600]}" for i in range(max(0, start-1), min(len(lines), end))]
+
+def attr(node: ET.Element, name: str) -> str:
+    return node.get(ANDROID + name, "")
+
+def read_manifest(path: Path) -> tuple[list[str], list[dict[str, object]], list[str], str]:
+    root = ET.parse(path).getroot()
+    package = root.get("package", "(missing)")
+    permissions = sorted({
+        node.get(ANDROID + "name", "")
+        for node in root
+        if node.tag.rsplit("}", 1)[-1] in {"uses-permission", "uses-permission-sdk-23"}
+    } - {""})
+    app = next((node for node in root if node.tag.rsplit("}", 1)[-1] == "application"), None)
+    if app is None:
+        raise SystemExit("Decoded 1.72 manifest has no application element.")
+    components = []
+    for node in app:
+        kind = node.tag.rsplit("}", 1)[-1]
+        if kind not in {"activity", "activity-alias", "service", "receiver", "provider"}:
+            continue
+        actions = []
+        filters = []
+        for filt in node:
+            if filt.tag.rsplit("}", 1)[-1] != "intent-filter":
+                continue
+            one = []
+            for child in filt:
+                if child.tag.rsplit("}", 1)[-1] == "action":
+                    value = attr(child, "name")
+                    if value:
+                        actions.append(value)
+                        one.append(value)
+            if one:
+                filters.append(one)
+        components.append({
+            "kind": kind, "name": attr(node, "name") or "(unnamed)",
+            "enabled": attr(node, "enabled") or "(default)",
+            "exported": attr(node, "exported") or "(default)",
+            "actions": actions, "filters": filters,
+        })
+    boot_actions = {
+        "android.intent.action.BOOT_COMPLETED",
+        "android.intent.action.LOCKED_BOOT_COMPLETED",
+        "android.intent.action.QUICKBOOT_POWERON",
+    }
+    receivers = [c for c in components if c["kind"] == "receiver" and set(c["actions"]) & boot_actions]
+    rows = [
+        "## Decoded original 1.72 AndroidManifest.xml", "",
+        f"- Package: {package}",
+        f"- RECEIVE_BOOT_COMPLETED permission: {'present' if 'android.permission.RECEIVE_BOOT_COMPLETED' in permissions else 'absent'}",
+        "", "### Declared components and intent-filter actions", "",
+        "| Component | Name | Enabled | Exported | Actions |",
+        "|---|---|---|---|---|",
+    ]
+    for c in components:
+        rows.append(f"| {c['kind']} | {c['name']} | {c['enabled']} | {c['exported']} | {'; '.join(c['actions']) or '—'} |")
+    rows += ["", "### Boot-receiver finding", "",
+             f"- Declared receiver components: {sum(c['kind'] == 'receiver' for c in components)}",
+             f"- Receivers declaring a standard boot action: {len(receivers)}"]
+    if receivers:
+        for c in receivers:
+            rows.append(f"- {c['name']}: {', '.join(sorted(set(c['actions']) & boot_actions))}")
+    else:
+        rows.append("- No manifest-declared receiver has a standard Android boot action.")
+    rows += ["", "### Declared permissions", ""] + [f"- {p}" for p in permissions]
+    return rows, components, permissions, package
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--decoded-apk", type=Path, required=True)
+    args = ap.parse_args()
+    manifest = args.decoded_apk / "AndroidManifest.xml"
+    if not SOURCE.is_file() or not manifest.is_file():
+        raise SystemExit("Missing original 1.72 pseudo-source or decoded base-APK manifest.")
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    report = [
+        "# Sensor Logger Android 1.72 — Start Recording on Boot trace", "",
+        "**Target:** original Android Sensor Logger 1.72 only.",
+        "**Evidence:** reconstructed 1.72 Hermes pseudo-source, decoded original 1.72 base-APK manifest, and complete base-APK Smali scan.",
+        "**Caution:** pseudo-source is decompiler output, not original JavaScript. Line labels are source locators, not HBC byte offsets. Smali is DEX disassembly.",
+        "", f"- Pseudo-source lines: {len(lines):,}",
+        "- Decoded manifest is retained at analysis/original-apk-1.72/apktool-text/AndroidManifest.xml.",
+        "", "## 1. Relevant 1.72 source windows", "",
+    ]
+    for title, start, end, why in WINDOWS:
+        report += [
+            f"### {title}", "", f"- Pseudo-source positions: {start:,}–{end:,}",
+            f"- Purpose: {why}", f"- Nearby function markers: {markers(lines, start-1)}",
+            "", "~~~text", *window(lines, start, end), "~~~", "",
+        ]
+
+    report += ["## 2. Full-bundle boot-symbol census", "",
+               "These hits locate code and strings; they do not prove Android broadcast registration.", ""]
+    for symbol in ["setupRecordOnBoot", "sensorlogger://boot", "recordOnBoot",
+                   "setRecordOnBoot", "safeUnlink", "BOOT_COMPLETED",
+                   "LOCKED_BOOT_COMPLETED", "RECEIVE_BOOT_COMPLETED"]:
+        hits = [i for i, line in enumerate(lines) if symbol.lower() in line.lower()]
+        report += [f"### {symbol} — {len(hits)} source-line hit(s)", ""]
+        for idx in hits[:30]:
+            report += [f"- Line {idx+1}; nearest markers: {markers(lines, idx, 700)}",
+                       "~~~text", *window(lines, max(1, idx-7), min(len(lines), idx+10)), "~~~", ""]
+        if len(hits) > 30:
+            report += [f"- Omitted {len(hits)-30} further hits.", ""]
+
+    manifest_rows, components, permissions, package = read_manifest(manifest)
+    report += manifest_rows
+
+    report += ["", "## 3. Complete base-APK Smali boot-token scan", "",
+               "Every decoded Smali file is scanned, not only the previously selected acquisition classes. Dependency/library hits are not automatically app-owned boot handling.", ""]
+    rx = re.compile(r"BOOT_COMPLETED|LOCKED_BOOT_COMPLETED|QUICKBOOT_POWERON|RECEIVE_BOOT_COMPLETED|sensorlogger://boot|ACTION_BOOT_COMPLETED", re.I)
+    smali_files = sorted(args.decoded_apk.rglob("*.smali"))
+    hits = []
+    for path in smali_files:
+        try:
+            body = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for line_no, line in enumerate(body, 1):
+            if rx.search(line):
+                hits.append((str(path.relative_to(args.decoded_apk)), line_no, line.strip()))
+    report += [f"- Smali files scanned: {len(smali_files):,}",
+               f"- Matching Smali lines: {len(hits):,}", ""]
+    if hits:
+        report += ["| File | Line | Match |", "|---|---:|---|"]
+        for path, number, line in hits:
+            report.append(f"| {path} | {number} | {line[:250].replace('|', '/')} |")
+    else:
+        report.append("No boot-broadcast or boot-deep-link tokens were found in decoded Smali.")
+
+    boot_actions = {"android.intent.action.BOOT_COMPLETED",
+                    "android.intent.action.LOCKED_BOOT_COMPLETED",
+                    "android.intent.action.QUICKBOOT_POWERON"}
+    boot_receivers = [c for c in components if c["kind"] == "receiver" and set(c["actions"]) & boot_actions]
+    report += ["", "## 4. Static conclusion", ""]
+    if boot_receivers:
+        report.append("The decoded 1.72 manifest declares a receiver with a standard boot action. Its DEX implementation still needs to be followed before claiming that it starts recording.")
+    else:
+        report.append("The decoded 1.72 manifest declares no receiver with a standard Android boot action. A RECEIVE_BOOT_COMPLETED permission by itself does not register a receiver.")
+    report += [
+        "",
+        "The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDirectory/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.",
+        "",
+        "The marker is application data, not an Android boot event registration. The sensorlogger://boot URI may be a deep-link payload or integration token; its presence alone does not establish that Android launches the app after reboot.",
+        "",
+        "**Rebuild scope:** do not reproduce the original Study/subscription gate or treat the original marker convention as a feature requirement. Any local boot-start implementation must be designed independently around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.",
+        "",
+    ]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("\n".join(report), encoding="utf-8")
+    print(f"Wrote {OUT}: {OUT.stat().st_size:,} bytes")
+    print(f"Manifest package={package}; boot receivers={len(boot_receivers)}; Smali files={len(smali_files)}; token hits={len(hits)}")
+
+if __name__ == "__main__":
+    main()
