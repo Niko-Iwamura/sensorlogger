@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/extract-native-acquisition.yml"
       - "analysis/trace_boot_start_1_72.py"
+      - "analysis/trace_keep_awake_callers_1_72.py"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
 permissions:
@@ -205,6 +206,7 @@ jobs:
           mkdir -p analysis/original-apk-1.72/apktool-text
           cp "$RUNNER_TEMP/apktool-1.72/AndroidManifest.xml" analysis/original-apk-1.72/apktool-text/AndroidManifest.xml
           python3 analysis/trace_boot_start_1_72.py --decoded-apk "$RUNNER_TEMP/apktool-1.72"
+          python3 analysis/trace_keep_awake_callers_1_72.py
           # Replace the prior selected-source snapshot so stale MISSING.txt
           # entries or removed classes cannot survive by overlay-copy.
           rm -rf analysis/original-apk-1.72/native-smali/acquisition
@@ -213,6 +215,7 @@ jobs:
           cp "$evidence_dir/METHOD_INDEX.md" analysis/original-apk-1.72/native-smali/METHOD_INDEX.md
           git add analysis/original-apk-1.72/native-smali
           git add analysis/original-apk-1.72/apktool-text/AndroidManifest.xml analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md
+          git add analysis/KEEP_AWAKE_PROXIMITY_CALLER_TRACE_1.72.md
           if ! git diff --cached --quiet; then
             git commit -m "Retain 1.72 acquisition Smali and Android boot evidence"
             # Other analysis commits may land while the APK extraction runs.
