@@ -535,14 +535,26 @@ def write_local_settings_side_effect_trace() -> None:
         (
             "LoggerScreen Keep Awake mode application and restoration",
             1440037,
-            1440210,
-            "The exact keepAwakeOn/keepAwakeOff functions, their mode dispatch, Proximity Lock bridge call, ExpoKeepAwake calls and system brightness operations.",
+            1440250,
+            "The exact keepAwakeOn/keepAwakeOff function definitions and closure variables. Include the following code to identify the caller-facing closure slots.",
+        ),
+        (
+            "LoggerScreen Keep Awake mode and user-interaction timeout",
+            1450169,
+            1450250,
+            "The screen's touch handler schedules a 5-second callback. It distinguishes On & Dim from On & Black, changes display brightness and changes a follow-on state for Black mode.",
         ),
         (
             "LoggerScreen recording-end and Keep Awake state capture",
             1444324,
-            1444450,
-            "The recording-end handler captures the saved Keep Awake mode and its active-study context. Check where keepAwakeOff is invoked during stop/cleanup.",
+            1444620,
+            "The recording-end handler reads the configured Keep Awake mode and may call the captured mode-off helper during stop/cleanup.",
+        ),
+        (
+            "LoggerScreen Keep Awake closure references",
+            1440000,
+            1450500,
+            "All direct references to the closures that hold keepAwakeOn/keepAwakeOff, plus related brightness and proximity operations.",
         ),
         (
             "Recording-screen Keep Awake state read and related capture setup",
@@ -611,6 +623,56 @@ def write_local_settings_side_effect_trace() -> None:
             out += ["~~~", ""]
         if len(hits) > 60:
             out += [f"Omitted {len(hits)-60} further hits.", ""]
+
+    out += [
+        "## LoggerScreen Keep Awake closure references (restricted range)",
+        "",
+        "Only references within the LoggerScreen module range are shown here; the same synthetic closure-slot numbers are reused in other modules and must not be joined across module boundaries.",
+        "",
+    ]
+    for symbol in ["_closure0_slot144", "_closure0_slot145", "_closure0_slot142", "_closure0_slot143", "keepAwakeOn", "keepAwakeOff", "setBrightnessAsync", "restoreSystemBrightnessAsync"]:
+        hits = [
+            i for i, line in enumerate(lines)
+            if 1_440_000 <= i + 1 <= 1_450_500 and symbol in line
+        ]
+        out += [f"### \`{symbol}\`", "", f"Source-line hits: **{len(hits)}**", ""]
+        for n, i in enumerate(hits, 1):
+            lo, hi = max(0, i - 10), min(len(lines), i + 16)
+            out += [
+                f"#### Hit {n}: pseudo-source line {i+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, i, lookback=600)}",
+                "",
+                "~~~text",
+            ]
+            for j in range(lo, hi):
+                out.append(f"{j+1:>8}: {lines[j][:1100]}")
+            out += ["~~~", ""]
+
+    out += [
+        "## Start Recording on Boot closure references (restricted Settings range)",
+        "",
+        "Closure slot IDs are only meaningful inside their enclosing function/module. These windows retain the parent and callback context; a same-numbered closure in another module is unrelated.",
+        "",
+    ]
+    for symbol in ["_closure1_slot53", "_closure0_slot53", "_closure1_slot43", "setRecordOnBoot", "safeUnlink", "DocumentDir"]:
+        hits = [
+            i for i, line in enumerate(lines)
+            if 1_181_600 <= i + 1 <= 1_187_300 and symbol in line
+        ]
+        out += [f"### \`{symbol}\`", "", f"Source-line hits: **{len(hits)}**", ""]
+        for n, i in enumerate(hits, 1):
+            lo, hi = max(0, i - 12), min(len(lines), i + 20)
+            out += [
+                f"#### Hit {n}: pseudo-source line {i+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, i, lookback=600)}",
+                "",
+                "~~~text",
+            ]
+            for j in range(lo, hi):
+                out.append(f"{j+1:>8}: {lines[j][:1100]}")
+            out += ["~~~", ""]
 
     for title, rx, start, end, limit, purpose in groups:
         hits = [
