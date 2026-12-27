@@ -12,6 +12,12 @@ on:
 permissions:
   contents: write
 
+# This workflow writes generated evidence back to its source branch. Serialize
+# runs per ref so concurrent extractions cannot race their git fetch/reset/push.
+concurrency:
+  group: native-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   extract:
     runs-on: ubuntu-latest
