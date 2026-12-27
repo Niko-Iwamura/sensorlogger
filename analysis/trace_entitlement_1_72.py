@@ -574,6 +574,12 @@ def write_local_settings_side_effect_trace() -> None:
             1181755,
             "The parent Settings renderer and captured helper environment surrounding the Start Recording on Boot state. Use this to identify the closure called after the subscription branch (which will be ignored).",
         ),
+        (
+            "setupRecordOnBoot helper implementation and callback context",
+            1173550,
+            1173675,
+            "The named 1.72 helper's full local branch and captured environment: it clears recordOnBoot or writes the sensorlogger://boot marker. Compare its capture environment with the Settings component's enabled-path closure call; do not equate synthetic closure-slot numbers across modules.",
+        ),
     ]
     for title, start, end, purpose in windows:
         lo, hi = max(0, start - 1), min(len(lines), end)
@@ -608,6 +614,7 @@ def write_local_settings_side_effect_trace() -> None:
         "activateKeepAwakeAsync",
         "deactivateKeepAwake",
         "_closure1_slot53",
+        "setupRecordOnBoot",
         "setRecordOnBoot",
         "safeUnlink",
         "DocumentDir",
