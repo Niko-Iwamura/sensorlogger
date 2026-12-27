@@ -1,0 +1,81 @@
+name: Trace original Sensor Logger 1.72 boot-start path
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - ".github/workflows/trace-boot-start-1-72.yml"
+      - "analysis/trace_boot_start_1_72.py"
+      - "analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz"
+      - "Sensor Logger [1.72].zip.7z.*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: original-apk-boot-trace-172
+  cancel-in-progress: false
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out 1.72 evidence
+        uses: actions/checkout@v4
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 0
+
+      - name: Install archive and Android tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip apktool
+
+      - name: Extract original 1.72 base APK and decode manifest/DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/boot-trace/archive" "$RUNNER_TEMP/boot-trace/payload"
+          7z t "Sensor Logger [1.72].zip.7z.001"
+          7z x "Sensor Logger [1.72].zip.7z.001" -o"$RUNNER_TEMP/boot-trace/archive" -y -bd
+          found=0
+          while IFS= read -r -d '' archive; do
+            unzip -o "$archive" -d "$RUNNER_TEMP/boot-trace/payload" >/dev/null
+            found=1
+          done < <(find "$RUNNER_TEMP/boot-trace/archive" -type f -iname '*.zip' -print0)
+          test "$found" -eq 1
+          test -s "$RUNNER_TEMP/boot-trace/payload/base.apk"
+          apktool d -f -r -o "$RUNNER_TEMP/boot-trace/apktool" "$RUNNER_TEMP/boot-trace/payload/base.apk"
+          test -s "$RUNNER_TEMP/boot-trace/apktool/AndroidManifest.xml"
+
+      - name: Retain decoded original 1.72 manifest and generate boot trace
+        run: |
+          set -euo pipefail
+          mkdir -p analysis/original-apk-1.72/apktool-text
+          cp "$RUNNER_TEMP/boot-trace/apktool/AndroidManifest.xml" analysis/original-apk-1.72/apktool-text/AndroidManifest.xml
+          python3 analysis/trace_boot_start_1_72.py --decoded-apk "$RUNNER_TEMP/boot-trace/apktool"
+
+      - name: Commit original 1.72 boot evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md analysis/original-apk-1.72/apktool-text/AndroidManifest.xml
+          if ! git diff --cached --quiet; then
+            git fetch origin inspect-original-apks
+            git rebase origin/inspect-original-apks
+            git commit -m "Trace original 1.72 Android boot-start wiring"
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
+
+      - name: Upload decoded boot evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-sensorlogger-172-boot-evidence
+          path: |
+            analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md
+            analysis/original-apk-1.72/apktool-text/AndroidManifest.xml
+          if-no-files-found: error
+          retention-days: 30
