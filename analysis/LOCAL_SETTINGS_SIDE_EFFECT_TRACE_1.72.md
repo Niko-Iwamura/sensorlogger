@@ -595,6 +595,11502 @@ Function markers near range start: get (line 1181392); RenderSectionInternal (li
  1181755:                     r21 = r1.bind(r3)(r15);
 ~~~
 
+## Exact Keep Awake and boot-handler symbol/reference census
+
+These names/closure slots are indexed across the entire reconstructed bundle. Definitions are separated from other references so that the component that actually invokes the behavior can be located.
+
+### \`keepAwakeOn\`
+
+Source-line hits: **28**
+
+#### Hit 1: pseudo-source line 565341
+
+Nearby function markers: useCalendars (line 564971); get (line 565099); get (line 565137); addLocaleListener (line 565144); addCalendarListener (line 565153); removeSubscription (line 565163); get (line 565197); get (line 565207)
+
+~~~text
+  565327:         r2[16] = r1;
+  565328:         r1 = {'annotationHint': 'To add annotations during a recording session, tap the pencil icon on the Logger screen. Press and hold to control the duration.', 'loadingData': 'Loading %{progress}%', 'samplingThinned': 'Showing all data. Sampling at 1:%{stride}.', 'samplingCutOff': 'Showing first %{percent}% of data.', 'samplingCutOffThinned': 'Showing first %{percent}% of data. Sampling at 1:%{stride}.', 'samplingInfoTitle': 'Sampled data', 'samplingInfo': 'To keep plotting fast, the plot shows 1 in every %{stride} samples. Export the recording to get every sample.', 'samplingLoadAll': 'Tap to load all.', 'samplingMetricsFootnote': 'These metrics are calculated from the samples shown.', 'exportPlot': 'Export Plot', 'secondsElapsed': 'Seconds Elapsed', 'buildDashboard': 'Build Dashboard', 'stopPlaying': 'Stop Playing', 'startPlaying': 'Start Playing', 'noImages': 'No Images', 'noImagesSubtitle': 'No images were recorded during this session. To capture an image, the camera viewfinder must be visible on the screen and the phone screen must be on.', 'tapToExpand': 'Tap images to expa
+  565329:         r2[17] = r1;
+  565330:         r1 = {'startRecording': 'Start Recording', 'end': 'End', 'endRecording': 'End Recording', 'paused': 'Paused', 'seconds': 'seconds', 'note': 'Note:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Dropped', 'skipWriting': 'Stream Only, No Local Recording', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Dropped', 'pushInterruptionNotificationBody': 'Data is not getting through. Check your connection and server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (Last Sent %{time})', 'coordinatesCloaked': 'Coordinates Cloaked', 'checkpointEnabledHour': 'Checkpoint Enabled Every Hour', 'checkpointEnabledHours': 'Checkpoint Enabled Every %{value} Hours', 'checkpointEnabledSchedule': 'Checkpoint Enabled: %{value}', 'ntpEnabled': 'NTP Enabled', 'locationPrewarming': 'Location Pre-Warming (Waiting)', 'locationPrewarmingAccuracy': 'Location Pre-Warming (±%{accuracy} m)', 'oneRuleEnabled': '1 Rule Enabled', 'nRulesEnabled': '%{count} Rules Enabled', 'endRecordingConfirm
+  565331:         r3 = {'studyActive': 'Study Active', 'studyActiveMessage': 'Participating in "%{studyName}". Settings are prescribed. Tap for more.', 'studySettingsLocked': 'The configuration here is prescribed by the investigator. Leave the Study to change these.', 'exporting': 'Exporting Recording...', 'uploading': 'Uploading Recording: %{progress}%', 'keepAppOpen': 'Keep the app open until the upload is complete.'};
+  565332:         r1[93] = r3;
+  565333:         r3 = {'inertialSensors': 'Inertial Sensors', 'nonInertialSensors': 'Non-inertial Sensors', 'vision': 'Vision', 'watch': 'Watch', 'otherSensors': 'Other Sensors', 'deviceProperties': 'Device Properties', 'bluetoothBeacons': 'Bluetooth Beacons'};
+  565334:         r1[94] = r3;
+  565335:         r2[18] = r1;
+  565336:         r1 = {'language': 'Language', 'troubleshooting': 'For troubleshooting, tap to visit tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Reset to Defaults', 'restoreSettingsTitle': 'Restore Settings to Defaults', 'restoreSettingsMessage': 'Are you sure you want to restore all settings to their defaults? This will not affect any data you have collected.', 'restore': 'Restore', 'sendPhotos': 'Send Images', 'sendPhotosSubtitle': 'Include images in the payload when Camera enabled. Images encoded in base64 string of the JPEG bytes. Video mode not supported.', 'streamDescription': 'During recording, data is streamed to Sensor Logger Cloud, where you can watch it live in Mission Control and download it as hourly zip files, during and after the recording.', 'streamEnableSubtitle': 'Each recording gets a private link to its Stream. Anyone with the link can see it, and it counts towards your cloud storage.', 'streamSendImagesSubtitle': 'Include images in the Stream when Camera is enabled. Video mode not supported.', 'manageStreamsDescription': "Open a recording's details to view, shar
+  565337:         r3 = {'enable': 'Enable Stream', 'storageExplanation': 'Stored Streams count towards your cloud storage.', 'tipAccess': 'Watch live online in Mission Control. Download hourly files or access everything with an API.', 'tipPrivacy': 'Streams are private, but anyone with the link can view them, both during and after. Reset the link to revoke access.', 'tipStorage': 'If your cloud storage fills up, streaming stops but your recording continues.', 'tipConnection': 'If the connection drops, a few minutes of data is buffered and sent when it returns. The local copy is always complete.', 'learnMore': 'Learn More About Streams'};
+  565338:         r1[12] = r3;
+  565339:         r3 = {'recordingMechanism': 'Recording Mechanism', 'recordingWorkflow': 'Recording Workflow', 'timestamps': 'Timestamps', 'clock': 'Clock', 'microphone': 'Microphone', 'location': 'Location', 'bluetooth': 'Bluetooth', 'customDecoders': 'Custom Decoders', 'additionalData': 'Additional Data', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Sampling Frequencies', 'samplingReference': 'Sampling Reference', 'sensorSections': 'Sensor Sections', 'annotationPresets': 'Annotation Presets', 'exportShareRestore': 'Export, Share & Restore', 'deviceSettings': 'Device Settings', 'language': 'Language', 'manageStreams': 'Manage Streams', 'streamTips': 'Stream Tips', 'audioIndicator': 'Audio Indicator'};
+  565340:         r1[16] = r3;
+  565341:         r3 = {'confirmBeforeEnding': 'Confirm Before Ending', 'confirmBeforeEndingSubtitle': 'Displays a dialogue when tapping the "End Recording" button to prevent accidental inputs.', 'smartName': 'Smart Name', 'smartNameSubtitle': 'Automatically name recordings based on location, if the Location sensor is enabled.', 'keepAwake': 'Keep Awake', 'keepAwakeSubtitle': 'Keeps the screen on and prevents the device from locking. Useful for Camera and Bluetooth recordings which may not work in the background.', 'keepAwakeOff': 'Off', 'keepAwakeOn': 'On', 'keepAwakeOnDim': 'On & Dim', 'keepAwakeOnBlack': 'On & Black', 'proximityLock': 'Proximity Lock', 'proximityLockSubtitle': 'Turns the screen off, even if Keep Awake is on, during recording when the proximity sensor is triggered. Avoid accidental inputs and save battery when the phone is in pocket. Otherwise behaves as if the screen is on.', 'inlinePreview': 'Inline Preview', 'inlinePreviewSubtitle': 'Display live sensor data during recording. May impact performance on resource-constrained devices.', 'liveActivity': 'Live Activity', 'liveA
+  565342:         r1[17] = r3;
+  565343:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': "In classic mode, data is saved in the background for management and exporting when a recording ends. In integrated mode, you'll be prompted to rename and export. Data is always saved regardless. Recordings ended on the watch app always follow the classic workflow.", 'workflowClassic': 'Classic', 'workflowIntegrated': 'Integrated', 'cacheNames': 'Cache Names', 'cacheNamesSubtitle': 'When a recording is named in the Integrated workflow, cache the name and location so that future recordings made within ~100m default to it.', 'cannotChangeInStudy': 'You cannot change workflow settings whilst in a Study.'};
+  565344:         r1[18] = r3;
+  565345:         r3 = {'humanReadable': 'Human Readable', 'humanReadableSubtitle': 'Epoch nanosecond and seconds elapsed are always logged. Additionally log timestamps in human readable format.', 'humanReadableSubscription': 'You need a paid subscription to enable human readable timestamps. Alternatively, you can parse the epoch timestamps in post-processing yourself.', 'timestampFormat': 'Timestamp Format', 'timestampFormatSubtitle': 'Whether the timestamp column should be in local time or UTC.'};
+  565346:         r1[19] = r3;
+  565347:         r3 = {'infoText': 'Choose how timestamps are generated for measurements.', 'deviceClockSubtitle': 'Use the device clock for timestamps. May drift over time or vary between devices.', 'networkTimeProtocolSubtitle': 'Synchronise timestamps to a Network Time Protocol (NTP) server. Useful for aligning measurements across devices.', 'ntpSubscription': 'You need a paid subscription to enable NTP Time synchronisation.'};
+  565348:         r1[20] = r3;
+  565349:         r3 = {'checkpoint': 'Enable Checkpoint', 'checkpointSubtitle': 'Recordings will be automatically chunked at the specified interval, with no interruption.', 'interval': 'Interval', 'hour': '1 hour', 'hours': '{{value}} hours', 'backupCallout': 'Use together with Backup to chunk and upload long recordings automatically, with no manual steps.', 'mode': 'Timing', 'modeRelative': 'Relative', 'modeTimeOfDay': 'Time of Day', 'modeSubtitle': "In Relative, the interval counts from the moment the recording starts. In Time of Day, the interval counts from midnight in this device's local time.", 'scheduleDay': 'At Midnight', 'scheduleHalfDay': 'At Midnight and Noon', 'scheduleHour': 'On the Hour', 'scheduleEvery': 'Every {{value}} Hours Starting at Midnight'};
+  565350:         r1[21] = r3;
+  565351:         r3 = {'startStopTone': 'Start & Stop Tone', 'startStopToneSubtitle': 'Plays a chime when recording starts and stops.', 'previewStart': 'Recording Start', 'previewStop': 'Recording End', 'intervalTone': 'Interval Reminder', 'intervalToneSubtitle': 'Plays a periodic tone during recording as a reminder. May interfere with the Microphone sensor.', 'toneType': 'Tone Type', 'preview': 'Preview Tone', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Custom', 'change': 'Change', 'everySeconds': 'Every {{value}} seconds', 'everyMinutes': 'Every {{value}} minutes', 'intervalPromptTitle': 'Interval (seconds)', 'intervalPromptMessage': 'Enter an interval between 1 and 86,400 seconds (24 hours).', 'invalidInterval': 'Invalid Interval', 'invalidIntervalMessage': 'Please enter a whole number between 1 and 86,400.'};
+  565352:         r1[22] = r3;
+  565353:         r3 = {'uncalibratedValues': 'Uncalibrated Values', 'uncalibratedValuesSubtitle': 'Choose which accelerometer, gyroscope and magnetometer streams are saved. Uncalibrated logs raw values for low-level post-processing or custom fusion. Other sensors and fused streams like orientation and gravity are unaffected.', 'calibratedOnly': 'Calibrated Only', 'both': 'Both', 'uncalibratedOnly': 'Uncalibrated Only', 'uncalibratedOnlyWarning': 'Calibrated streams are not saved. Most tools expect these files.', 'uncalibratedUnavailableWarning': 'This device has no uncalibrated accelerometer, so no accelerometer data will be recorded at all. Choose Both or Calibrated Only.', 'additionalLocationData': 'Additional Location Data', 'additionalLocationDataSubtitle': 'By default, only fused location is logged. Log additional measurements from GPS-only and from network-only.', 'learnMoreLocation': 'Learn More About Location Data', 'additionalOrientationData': 'Additional Orientation Data', 'additionalOrientationDataSubtitle': 'When enabled, the following orientation sensors are recorded:', 'learnMor
+  565354:         r1[23] = r3;
+  565355:         r3 = {'highRateMotion': 'High-Rate Wrist Motion', 'highRateMotionSubtitle': 'Latest Apple Watch models only. Higher-rate wrist motion and even higher-rate uncalibrated data. Larger files and more battery use.', 'learnMoreHighRateMotion': 'Learn More About High-Rate Wrist Motion'};
+  565356:         r1[24] = r3;
+  565357:         r3 = {'cameraType': 'Camera Type', 'cameraTypeSubtitle': 'Which camera to use when the camera sensor is enabled.', 'cameraTypeFront': 'Front', 'cameraTypeRear': 'Rear', 'cameraFlash': 'Camera Flash', 'cameraFlashSubtitle': 'Whether to use the flash.', 'cameraFlashOn': 'On', 'cameraFlashOff': 'Off', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Image Quality', 'imageQualitySubtitle': 'Higher quality uses more storage.', 'imageQualityLowest': 'Lowest', 'imageQualityLow': 'Low', 'imageQualityMedium': 'Medium', 'imageQualityHigh': 'High', 'cameraMode': 'Camera Mode', 'cameraModeSubtitle': 'Images captures full-quality photos. Snapshot bypasses the standard image processing pipeline, for faster captures. Video records continuously as a single video file. To enable sound in video mode, also toggle on the Microphone sensor. Adjust image and snapshot intervals under Sampling Frequencies.', 'cameraModeImages': 'Images', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Not supported in snapshot mode.', 'captureDepth': 'Capture Depth', 'captureDepth
+  565358:         r1[25] = r3;
+  565359:         r3 = {'microphoneQuality': 'Microphone Quality', 'microphoneQualitySubtitle': 'Lossless has highest quality, but creates larger files. Loudness only logs audio loudness in dBFS, without audio.', 'viewMicrophoneReference': 'View Microphone Reference'};
+~~~
+
+#### Hit 2: pseudo-source line 565622
+
+Nearby function markers: get (line 565099); get (line 565137); addLocaleListener (line 565144); addCalendarListener (line 565153); removeSubscription (line 565163); get (line 565197); get (line 565207)
+
+~~~text
+  565608:         r2[15] = r1;
+  565609:         r1 = {'waitingForData': 'Esperando Datos', 'waitingForDataSubtitle': 'Esperando valores de los sensores.', 'noPlottableData': 'Sin Datos Graficables', 'noPlottableDataSubtitle': 'Estos datos Bluetooth no contienen campos graficables.', 'selectData': 'Seleccionar Datos', 'samples': 'Muestras', 'connectingDevice': 'Conectando al dispositivo para datos adicionales.', 'totalAccelerationWarning': 'Sensor Logger muestra aceleración total (incluida gravedad) ya que tu dispositivo carece de sensores para aceleración sin gravedad.', 'compassCalibrationWarning': "'Calibración de Brújula' y 'Calibración de Movimiento y Distancia' deben estar habilitadas en Ajustes > Privacidad > Servicios de Ubicación > Servicios del Sistema, sino se reportarán como 0 o los archivos estarán vacíos.", 'latestReadings': 'Últimas Lecturas', 'waitingForSensor': 'Esperando datos del sensor...', 'liveReadings': 'Lecturas en vivo de este sensor.', 'decodedData': 'Datos Decodificados', 'waitingForAdditional': 'Esperando datos adicionales...', 'decodedInfo': 'Información decodificada. Toca para copiar.', 'device
+  565610:         r2[16] = r1;
+  565611:         r1 = {'startRecording': 'Iniciar Grabación', 'end': 'Fin', 'endRecording': 'Fin grabación', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Datos descartados', 'skipWriting': 'Solo Transmitir, Sin Grabación Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Datos descartados', 'pushInterruptionNotificationBody': 'Los datos no están llegando. Revisa tu conexión y tu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envío %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint activado cada hora', 'checkpointEnabledHours': 'Checkpoint activado cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint activado: %{value}', 'ntpEnabled': 'NTP activado', 'locationPrewarming': 'Precalentamiento de Location (Esperando)', 'locationPrewarmingAccuracy': 'Precalentamiento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regla activada', 'nRulesEnabled': '%
+  565612:         r3 = {'studyActive': 'Estudio activo', 'studyActiveMessage': 'Participando en "%{studyName}". La configuración está prescrita. Toca para más.', 'studySettingsLocked': 'La configuración aquí está prescrita por el investigador. Abandona el estudio para cambiarla.', 'exporting': 'Exportando grabación...', 'uploading': 'Subiendo grabación: %{progress}%', 'keepAppOpen': 'Mantén la aplicación abierta hasta que se complete la carga.'};
+  565613:         r1[93] = r3;
+  565614:         r3 = {'inertialSensors': 'Sensores inerciales', 'nonInertialSensors': 'Sensores no inerciales', 'vision': 'Visión', 'watch': 'Reloj', 'otherSensors': 'Otros sensores', 'deviceProperties': 'Propiedades del dispositivo', 'bluetoothBeacons': 'Balizas Bluetooth'};
+  565615:         r1[94] = r3;
+  565616:         r2[17] = r1;
+  565617:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solucionar problemas, toca para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Restablecer', 'restoreSettingsTitle': 'Restaurar ajustes predeterminados', 'restoreSettingsMessage': '¿Está seguro de que desea restaurar todos los ajustes a sus valores predeterminados? Los datos recopilados no se verán afectados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imágenes', 'sendPhotosSubtitle': 'Incluir imágenes en los datos cuando la cámara está activada. Imágenes codificadas en cadena base64 de los bytes JPEG. El modo de vídeo no es compatible.', 'streamDescription': 'Durante la grabación, los datos se transmiten a Sensor Logger Cloud, donde puedes verlos en directo en Mission Control y descargarlos como archivos zip por horas, durante y después de la grabación.', 'streamEnableSubtitle': 'Cada grabación recibe un enlace privado a su Stream. Cualquiera con el enlace puede verlo, y cuenta para tu almacenamiento en la nube.', 'streamSendImagesSubtitle': 'Incluye imágenes en el Stream cuando la cámara está activada. 
+  565618:         r3 = {'enable': 'Activar Stream', 'storageExplanation': 'Los Streams guardados cuentan para tu almacenamiento en la nube.', 'tipAccess': 'Mira en directo en línea en Mission Control. Descarga los archivos por hora o accede a todo con una API.', 'tipPrivacy': 'Los Streams son privados, pero cualquiera con el enlace puede verlos, durante y después. Restablece el enlace para revocar el acceso.', 'tipStorage': 'Si tu almacenamiento en la nube se llena, la transmisión se detiene, pero tu grabación continúa.', 'tipConnection': 'Si se pierde la conexión, se guardan unos minutos de datos y se envían cuando vuelve. La copia local siempre está completa.', 'learnMore': 'Más información sobre Streams'};
+  565619:         r1[12] = r3;
+  565620:         r3 = {'recordingMechanism': 'Mecanismo de Grabación', 'recordingWorkflow': 'Flujo de Grabación', 'timestamps': 'Tiempo', 'clock': 'Reloj', 'microphone': 'Micrófono', 'location': 'Ubicación', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores personalizados', 'additionalData': 'Datos Adicionales', 'camera': 'Cámara', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Estandarización', 'httpPush': 'Envío HTTP', 'mqttPublishing': 'Publicación MQTT', 'mqttSubscription': 'Suscripción MQTT', 'pushInterruptions': 'Interrupciones', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frec. de Muestreo', 'samplingReference': 'Ref. de Muestreo', 'sensorSections': 'Sensores', 'annotationPresets': 'Anotaciones', 'exportShareRestore': 'Exportar y Restaurar', 'deviceSettings': 'Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gestionar Streams', 'streamTips': 'Consejos de Stream', 'audioIndicator': 'Indicador de Audio'};
+  565621:         r1[16] = r3;
+  565622:         r3 = {'confirmBeforeEnding': 'Confirmar Antes', 'confirmBeforeEndingSubtitle': 'Muestra un diálogo al tocar "Finalizar" para evitar entradas accidentales.', 'smartName': 'Nombre Inteligente', 'smartNameSubtitle': 'Nombra grabaciones automáticamente según ubicación si el sensor está activo.', 'keepAwake': 'Mantener Activo', 'keepAwakeSubtitle': 'Mantiene la pantalla encendida. Útil para cámara y Bluetooth que pueden no funcionar en segundo plano.', 'keepAwakeOff': 'Apagado', 'keepAwakeOn': 'Encendido', 'keepAwakeOnDim': 'Encendido y Atenuado', 'keepAwakeOnBlack': 'Encendido y Negro', 'proximityLock': 'Bloqueo por Proximidad', 'proximityLockSubtitle': 'Apaga la pantalla durante grabación cuando se activa el sensor de proximidad. Evita entradas accidentales.', 'inlinePreview': 'Vista en Vivo', 'inlinePreviewSubtitle': 'Muestra datos en tiempo real. Puede afectar rendimiento en dispositivos limitados.', 'liveActivity': 'Actividad en vivo', 'liveActivitySubtitle': 'Muestra el temporizador de grabación en la pantalla de bloqueo y la Dynamic Island, con botones para anotar o detener
+  565623:         r1[17] = r3;
+  565624:         r3 = {'workflow': 'Flujo de Trabajo', 'workflowSubtitle': 'En modo clásico, datos se guardan en segundo plano. En modo integrado, se te pedirá renombrar y exportar. Los datos siempre se guardan.', 'workflowClassic': 'Clásico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Guardar Nombres', 'cacheNamesSubtitle': 'Guarda el nombre y ubicación en modo integrado para futuras grabaciones en ~100m.', 'cannotChangeInStudy': 'No puedes cambiar la configuración del flujo de trabajo mientras estás en un estudio.'};
+  565625:         r1[18] = r3;
+  565626:         r3 = {'humanReadable': 'Legible', 'humanReadableSubtitle': 'Los nanosegundos de época y los segundos transcurridos siempre se registran. Registrar además marcas de tiempo en formato legible.', 'humanReadableSubscription': 'Necesita una suscripción de pago para habilitar las marcas de tiempo legibles. Alternativamente, puede analizar las marcas de tiempo de época en el posprocesamiento por su cuenta.', 'timestampFormat': 'Formato de marca de tiempo', 'timestampFormatSubtitle': 'Si la columna de marca de tiempo debe estar en hora local o UTC.'};
+  565627:         r1[19] = r3;
+  565628:         r3 = {'infoText': 'Elija cómo se generan las marcas de tiempo para las mediciones.', 'deviceClockSubtitle': 'Usar el reloj del dispositivo para las marcas de tiempo. Puede desviarse con el tiempo o variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar las marcas de tiempo con un servidor Network Time Protocol (NTP). Útil para alinear mediciones entre dispositivos.', 'ntpSubscription': 'Necesita una suscripción de pago para habilitar la sincronización de tiempo NTP.'};
+  565629:         r1[20] = r3;
+  565630:         r3 = {'checkpoint': 'Activar Checkpoint', 'checkpointSubtitle': 'Las grabaciones se dividirán automáticamente en el intervalo especificado, sin interrupción.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Úsalo junto con Respaldo para dividir y subir grabaciones largas automáticamente, sin pasos manuales.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora del día', 'modeSubtitle': 'En Relativo, el intervalo se cuenta desde que empieza la grabación. En Hora del día, el intervalo se cuenta desde la medianoche en la hora local de este dispositivo.', 'scheduleDay': 'a medianoche', 'scheduleHalfDay': 'a medianoche y al mediodía', 'scheduleHour': 'cada hora en punto', 'scheduleEvery': 'cada {{value}} horas a partir de la medianoche'};
+  565631:         r1[21] = r3;
+  565632:         r3 = {'startStopTone': 'Tono de Inicio y Parada', 'startStopToneSubtitle': 'Reproduce un sonido cuando la grabación comienza y se detiene.', 'previewStart': 'Inicio de Grabación', 'previewStop': 'Fin de Grabación', 'intervalTone': 'Recordatorio de Intervalo', 'intervalToneSubtitle': 'Reproduce un tono periódico durante la grabación como recordatorio. Puede interferir con el sensor de micrófono.', 'toneType': 'Tipo de Tono', 'preview': 'Vista Previa del Tono', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Cambiar', 'everySeconds': 'Cada {{value}} segundos', 'everyMinutes': 'Cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Ingrese un intervalo entre 1 y 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Ingrese un número entero entre 1 y 86.400.'};
+  565633:         r1[22] = r3;
+  565634:         r3 = {'uncalibratedValues': 'Valores Sin Calibrar', 'uncalibratedValuesSubtitle': 'Elige qué flujos del acelerómetro, giroscopio y magnetómetro se guardan. Sin Calibrar registra valores brutos para post-procesamiento de bajo nivel o fusión personalizada. Los demás sensores y los flujos fusionados como orientación y gravedad no se ven afectados.', 'calibratedOnly': 'Solo Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Solo Sin Calibrar', 'uncalibratedOnlyWarning': 'Los flujos calibrados no se guardan. La mayoría de las herramientas esperan estos archivos.', 'uncalibratedUnavailableWarning': 'Este dispositivo no tiene acelerómetro sin calibrar, por lo que no se registrará ningún dato de acelerómetro. Elige Ambos o Solo Calibrado.', 'additionalLocationData': 'Datos Adicionales de Ubicación', 'additionalLocationDataSubtitle': 'Por defecto, solo se registra ubicación fusionada. Registra mediciones adicionales de GPS y red.', 'learnMoreLocation': 'Más Sobre Datos de Ubicación', 'additionalOrientationData': 'Datos Adicionales de Orientación', 'additionalOrientationDataSubtitle': '
+  565635:         r1[23] = r3;
+  565636:         r3 = {'highRateMotion': 'Movimiento de la Muñeca de Alta Frecuencia', 'highRateMotionSubtitle': 'Solo en los modelos más recientes de Apple Watch. Movimiento de la muñeca a mayor frecuencia y datos sin calibrar a una frecuencia aún mayor. Archivos más grandes y mayor consumo de batería.', 'learnMoreHighRateMotion': 'Más Sobre Movimiento de la Muñeca de Alta Frecuencia'};
+  565637:         r1[24] = r3;
+  565638:         r3 = {'cameraType': 'Tipo de Cámara', 'cameraTypeSubtitle': 'Qué cámara usar cuando el sensor está activo.', 'cameraTypeFront': 'Frontal', 'cameraTypeRear': 'Trasera', 'cameraFlash': 'Flash', 'cameraFlashSubtitle': 'Si usar el flash.', 'cameraFlashOn': 'Encendido', 'cameraFlashOff': 'Apagado', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Calidad de Imagen', 'imageQualitySubtitle': 'Mayor calidad usa más almacenamiento.', 'imageQualityLowest': 'Mínima', 'imageQualityLow': 'Baja', 'imageQualityMedium': 'Media', 'imageQualityHigh': 'Alta', 'cameraMode': 'Modo de Cámara', 'cameraModeSubtitle': 'Imágenes captura fotos de máxima calidad. Instantánea omite el procesamiento de imagen estándar para capturas más rápidas. Video graba continuamente como un solo archivo de video. Para habilitar sonido en modo video, active también el sensor de Micrófono. Ajuste los intervalos de imagen e instantánea en Frecuencias de Muestreo.', 'cameraModeImages': 'Imágenes', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'No compatible en modo instantánea.', 'capt
+  565639:         r1[25] = r3;
+  565640:         r3 = {'microphoneQuality': 'Calidad del Micrófono', 'microphoneQualitySubtitle': 'Lossless tiene mejor calidad pero crea archivos grandes. Loudness solo registra volumen en dBFS.', 'viewMicrophoneReference': 'Ver Referencia de Micrófono'};
+~~~
+
+#### Hit 3: pseudo-source line 565907
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  565893:         r2[16] = r1;
+  565894:         r1 = {'annotationHint': '要在记录过程中添加注释，请点击日志屏幕上的铅笔图标。按住可控制持续时间。', 'loadingData': '正在加载 %{progress}%', 'samplingThinned': '显示全部数据。抽样 1:%{stride}。', 'samplingCutOff': '显示数据的前 %{percent}%。', 'samplingCutOffThinned': '显示数据的前 %{percent}%。抽样 1:%{stride}。', 'samplingInfoTitle': '抽样数据', 'samplingInfo': '为保持绘图流畅，图表每 %{stride} 个样本显示 1 个。导出记录即可获取全部样本。', 'samplingLoadAll': '点击加载全部。', 'samplingMetricsFootnote': '这些指标基于所显示的样本计算。', 'exportPlot': '导出图表', 'secondsElapsed': '经过秒数', 'buildDashboard': '构建故事', 'stopPlaying': '停止播放', 'startPlaying': '开始播放', 'noImages': '无图片', 'noImagesSubtitle': '此次记录期间未拍摄任何图片。要拍摄图片，相机取景框必须在屏幕上可见且手机屏幕必须开启。', 'tapToExpand': '点击图片展开', 'showingFiles': '显示 %{count} 个文件', 'imageN': '图片 %{n}', 'noData': '无数据', 'noMqttData': '此次记录期间未收到 MQTT 消息，可能是因为未发送消息或无法连接到代理。', 'noSensorData': '此传感器未报告任何数据。可能是因为缺少传感器权限或采样频率过低。', 'noSensorDataExtended': '此传感器未报告任何数据。可能是因为缺少权限、采样频率过低或此设备不支持该传感器。', 'noAnnotation': '无注释', 'nothingTriggered': '未触发规则或已禁用日志', 'nothingTriggeredSubtitle': '此次记录期间未触发任何规则。规则在每个新数据点上评估，且至少每分钟评估一次。您可能也已禁用规则日志，请查看规则引擎的高级设置。', 'showingUpTo100': '最多显示 100 个项目，请导出查看全部。
+  565895:         r2[17] = r1;
+  565896:         r1 = {'startRecording': '开始记录', 'end': '结束', 'endRecording': '结束记录', 'paused': '已暂停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：数据已丢弃', 'skipWriting': '仅串流，不在本地保存记录', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：数据已丢弃', 'pushInterruptionNotificationBody': '数据未能送达。请检查你的网络连接和服务器。', 'mqttSubscribe': 'MQTT 订阅', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次发送 %{time}）', 'coordinatesCloaked': '坐标已隐藏', 'checkpointEnabledHour': '检查点已启用（每小时）', 'checkpointEnabledHours': '检查点已启用（每%{value}小时）', 'checkpointEnabledSchedule': '检查点已启用（%{value}触发）', 'ntpEnabled': 'NTP 已启用', 'locationPrewarming': 'Location 预热（等待中）', 'locationPrewarmingAccuracy': 'Location 预热 (±%{accuracy} m)', 'oneRuleEnabled': '1 条规则已启用', 'nRulesEnabled': '%{count} 条规则已启用', 'endRecordingConfirm': '确定要结束此记录吗？', 'continueRecording': '继续记录', 'recordingTapToWake': '记录中（点击唤醒）', 'endNow': '立即结束', 'renameRecording': '重新命名数据记录', 'saveAndExport': '保存并导出', 'annotations': '注释', 'annotationPanelHint': '点击预设以记录带有时间戳的注释，或输入自定义注释。', 'annot
+  565897:         r3 = {'studyActive': '研究活动中', 'studyActiveMessage': '参与“%{studyName}”。设置已规定。点击了解更多。', 'studySettingsLocked': '此处的配置由研究者指定。退出研究以更改这些设置。', 'exporting': '正在导出记录...', 'uploading': '正在上传记录：%{progress}%', 'keepAppOpen': '保持应用程序打开，直到上传完成。'};
+  565898:         r1[93] = r3;
+  565899:         r3 = {'inertialSensors': '惯性传感器', 'nonInertialSensors': '非惯性传感器', 'vision': '视觉', 'watch': '手表', 'otherSensors': '其他传感器', 'deviceProperties': '设备属性', 'bluetoothBeacons': '蓝牙设备'};
+  565900:         r1[94] = r3;
+  565901:         r2[18] = r1;
+  565902:         r1 = {'language': '语言', 'troubleshooting': '如需故障排除，点击访问 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置为预设值', 'restoreSettingsTitle': '恢复默认设置', 'restoreSettingsMessage': '确定要将所有设置恢复为默认值吗？已收集的数据不会受到影响。', 'restore': '恢复', 'sendPhotos': '发送图像', 'sendPhotosSubtitle': '启用相机时将图像包含在数据中。图像以 JPEG 字节的 base64 字符串编码。不支持录像模式。', 'streamDescription': '数据记录期间，数据会传输到 Sensor Logger Cloud，您可以在 Mission Control 中实时观看，并在记录期间和结束后以每小时的 zip 文件下载。', 'streamEnableSubtitle': '每条数据记录都会获得一个指向其 Stream 的私密链接。任何拥有该链接的人都可以查看，并且会计入您的云存储空间。', 'streamSendImagesSubtitle': '启用相机时，在 Stream 中包含图像。不支持视频模式。', 'manageStreamsDescription': '打开数据记录详情即可查看、分享或删除其 Stream。如需查看您的所有 Stream（包括已从本设备删除的数据记录的 Stream），请在 Sensor Logger Cloud 中验证一个邮箱，然后使用该邮箱访问 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不保存到本地', 'skipWritingSubtitle': '不将数据保存到设备以节省空间，仅串流至服务器。若传输失败，数据将会丢失。', 'paid': '付费', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': null,
+  565903:         r3 = {'enable': '启用 Stream', 'storageExplanation': '已存储的 Stream 会计入您的云存储空间。', 'tipAccess': '在 Mission Control 在线实时观看。下载每小时的文件，或通过 API 访问所有数据。', 'tipPrivacy': 'Stream 是私密的，但任何拥有链接的人都可以在记录期间和之后查看。重置链接即可撤销访问权限。', 'tipStorage': '如果云存储空间已满，流式传输会停止，但您的数据记录会继续。', 'tipConnection': '如果连接中断，几分钟的数据会先缓存，待连接恢复后发送。本地副本始终是完整的。', 'learnMore': '了解有关 Streams 的更多信息'};
+  565904:         r1[12] = r3;
+  565905:         r3 = {'recordingMechanism': '记录机制', 'recordingWorkflow': '记录工作流', 'timestamps': '时间戳', 'clock': '时钟', 'microphone': '麦克风', 'location': '位置', 'bluetooth': '蓝牙', 'customDecoders': '自定义解码器', 'additionalData': '附加数据', 'camera': '相机', 'watch': 'Apple Watch', 'checkpoint': '检查点', 'standardisation': '标准化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT发布', 'mqttSubscription': 'MQTT订阅', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '采样频率', 'samplingReference': '采样参考', 'sensorSections': '传感器部分', 'annotationPresets': '注释预设', 'exportShareRestore': '导出、分享和恢复', 'deviceSettings': '设备设置', 'language': '语言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音频指示器'};
+  565906:         r1[16] = r3;
+  565907:         r3 = {'confirmBeforeEnding': '结束前确认', 'confirmBeforeEndingSubtitle': '点击"结束记录"按钮时显示对话框，防止意外操作。', 'smartName': '智能命名', 'smartNameSubtitle': '如果启用位置传感器，根据位置自动命名数据记录。', 'keepAwake': '屏幕常亮', 'keepAwakeSubtitle': '保持屏幕开启，防止设备锁定。对于可能无法在后台工作的相机和蓝牙数据记录很有用。', 'keepAwakeOff': '关闭', 'keepAwakeOn': '开启', 'keepAwakeOnDim': '开启并调暗', 'keepAwakeOnBlack': '开启并全黑', 'proximityLock': '接近锁定', 'proximityLockSubtitle': '记录期间触发接近传感器时关闭屏幕，即使保持唤醒已启用。避免意外操作并节省电量。', 'inlinePreview': '实时预览', 'inlinePreviewSubtitle': '记录期间显示实时传感器数据。可能影响资源有限设备的性能。', 'liveActivity': '实时活动', 'liveActivitySubtitle': '在锁定屏幕和灵动岛显示记录计时器，并提供注释或停止按钮。按钮会打开 App。', 'inlinePreviewHistory': '预览历史', 'inlinePreviewHistorySubtitle': '控制内联预览中显示的数据量。较长的历史记录可能会降低性能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '长', 'startRecordingOnBoot': '启动时开始记录', 'startRecordingOnBootSubtitle': '设备启动时开始记录。适用于长期数据收集。', 'extraPermissionRequired': '需要额外权限', 'extraPermissionMessage': '要启动时开始记录，必须授予"显示在顶部"权限。请在下一个屏幕上授予权限。'};
+  565908:         r1[17] = r3;
+  565909:         r3 = {'workflow': '工作流', 'workflowSubtitle': '经典模式下，数据在后台保存。集成模式下，将提示重新命名和导出。数据始终会保存。', 'workflowClassic': '经典', 'workflowIntegrated': '集成', 'cacheNames': '缓存名称', 'cacheNamesSubtitle': '在集成工作流中命名数据记录时，缓存名称和位置，以便在约100米内的未来数据记录预设使用它。', 'cannotChangeInStudy': '在研究中时无法更改工作流设置。'};
+  565910:         r1[18] = r3;
+  565911:         r3 = {'humanReadable': '易读格式', 'humanReadableSubtitle': '纪元时间（纳秒）和经过秒数始终会被记录。额外以易读格式记录时间戳。', 'humanReadableSubscription': '您需要付费订阅才能启用易读时间戳。或者，您可以自行在后处理中解析纪元时间戳。', 'timestampFormat': '时间戳格式', 'timestampFormatSubtitle': '时间戳列应使用本地时间还是 UTC。'};
+  565912:         r1[19] = r3;
+  565913:         r3 = {'infoText': '选择如何为测量生成时间戳。', 'deviceClockSubtitle': '使用设备时钟生成时间戳。可能随时间漂移或因设备而异。', 'networkTimeProtocolSubtitle': '将时间戳同步到 Network Time Protocol (NTP) 服务器。适用于跨设备对齐测量。', 'ntpSubscription': '您需要付费订阅才能启用 NTP 时间同步。'};
+  565914:         r1[20] = r3;
+  565915:         r3 = {'checkpoint': '启用检查点', 'checkpointSubtitle': '记录将按指定间隔自动分段，不会中断。', 'interval': '间隔', 'hour': '1小时', 'hours': '{{value}}小时', 'backupCallout': '与备份一起使用，可自动分段并上传长时间记录，无需手动操作。', 'mode': '时机', 'modeRelative': '相对', 'modeTimeOfDay': '每日时刻', 'modeSubtitle': '在相对模式下，间隔从记录开始的时刻起算。在每日时刻模式下，间隔从本设备本地时间的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每个整点', 'scheduleEvery': '从午夜起每{{value}}小时'};
+  565916:         r1[21] = r3;
+  565917:         r3 = {'startStopTone': '开始与停止提示音', 'startStopToneSubtitle': '录制开始和停止时播放提示音。', 'previewStart': '录制开始', 'previewStop': '录制结束', 'intervalTone': '间隔提醒', 'intervalToneSubtitle': '录制期间定期播放提示音作为提醒。可能会干扰麦克风传感器。', 'toneType': '提示音类型', 'preview': '预览提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自定义', 'change': '更改', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分钟', 'intervalPromptTitle': '间隔（秒）', 'intervalPromptMessage': '请输入 1 到 86,400 秒（24 小时）之间的间隔。', 'invalidInterval': '无效的间隔', 'invalidIntervalMessage': '请输入 1 到 86,400 之间的整数。'};
+  565918:         r1[22] = r3;
+  565919:         r3 = {'uncalibratedValues': '未校准值', 'uncalibratedValuesSubtitle': '选择保存加速度计、陀螺仪和磁力计的哪些数据流。未校准记录原始值，适用于底层后处理或自定义融合。其他传感器以及方向、重力等融合数据流不受影响。', 'calibratedOnly': '仅已校准', 'both': '两者', 'uncalibratedOnly': '仅未校准', 'uncalibratedOnlyWarning': '已校准数据流将不会保存。大多数工具需要这些文件。', 'uncalibratedUnavailableWarning': '此设备没有未校准的加速度计，因此不会记录任何加速度计数据。请选择两者或仅已校准。', 'additionalLocationData': '额外位置数据', 'additionalLocationDataSubtitle': '预设情况下，仅记录融合位置。记录来自仅GPS和仅网络的额外测量。', 'learnMoreLocation': '了解更多位置数据', 'additionalOrientationData': '额外方向数据', 'additionalOrientationDataSubtitle': '启用后，将记录以下方向传感器：', 'learnMoreOrientation': '了解更多方向数据'};
+  565920:         r1[23] = r3;
+  565921:         r3 = {'highRateMotion': '高频率手腕动作', 'highRateMotionSubtitle': '仅限最新的 Apple Watch 机型。以更高频率记录手腕动作，未校准数据的频率更高。文件更大，耗电量也会增加。', 'learnMoreHighRateMotion': '了解更多高频率手腕动作'};
+  565922:         r1[24] = r3;
+  565923:         r3 = {'cameraType': '相机类型', 'cameraTypeSubtitle': '启用相机传感器时使用哪个相机。', 'cameraTypeFront': '前置', 'cameraTypeRear': '后置', 'cameraFlash': '闪光灯', 'cameraFlashSubtitle': '是否使用闪光灯。', 'cameraFlashOn': '开启', 'cameraFlashOff': '关闭', 'cameraFlashAuto': '自动', 'imageQuality': '图像质量', 'imageQualitySubtitle': '更高质量占用更多存储空间。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中等', 'imageQualityHigh': '高', 'cameraMode': '相机模式', 'cameraModeSubtitle': '图像拍摄全质量照片。快照跳过标准图像处理流程，以实现更快拍摄。视频连续录制为单个视频文件。要在视频模式下启用声音，还需开启麦克风传感器。在采样频率中调整图像和快照间隔。', 'cameraModeImages': '图像', 'cameraModeVideo': '视频', 'cameraModeSnapshot': '快照', 'notSupportedInSnapshot': '在快照模式下不支持。', 'captureDepth': '捕获深度', 'captureDepthImage': '图像', 'captureDepthImageDepth': '图像+深度', 'depthNotSupportedInVideo': '视频模式不支持深度数据。', 'captureDepthDescription': '拍摄的图像包含嵌入的深度数据。', 'captureDepthCamera': '所选相机为%{camera}。', 'captureDepthSupported': '此设备支持深度数据。', 'captureDepthNotSupported': '此设备不支持深度数据。', 'maxVideoFps': '最高视频帧率', 'maxVideoFpsSubtitle': '视频录制的目标帧率。实际帧率取决于设备和分辨率。', 'maxVideoFpsVideoOnly': '视频录制的目标帧率。请将相机模式设为视频以更改此
+  565924:         r1[25] = r3;
+  565925:         r3 = {'microphoneQuality': '麦克风质量', 'microphoneQualitySubtitle': '无损质量最高，但创建较大文件。仅响度仅记录dBFS中的音频响度，不记录音频。', 'viewMicrophoneReference': '查看麦克风参考'};
+~~~
+
+#### Hit 4: pseudo-source line 566190
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566176:         r2[16] = r1;
+  566177:         r1 = {'annotationHint': '要在記錄過程中新增標註，請點擊日誌螢幕上的鉛筆圖標。按住可控制持續時間。', 'loadingData': '正在載入 %{progress}%', 'samplingThinned': '顯示全部數據。抽樣 1:%{stride}。', 'samplingCutOff': '顯示數據的首 %{percent}%。', 'samplingCutOffThinned': '顯示數據的首 %{percent}%。抽樣 1:%{stride}。', 'samplingInfoTitle': '抽樣數據', 'samplingInfo': '為保持繪圖流暢，圖表每 %{stride} 個樣本顯示 1 個。匯出記錄即可取得全部樣本。', 'samplingLoadAll': '點擊載入全部。', 'samplingMetricsFootnote': '這些指標根據所顯示的樣本計算。', 'exportPlot': '匯出圖表', 'secondsElapsed': '經過秒數', 'buildDashboard': '建立故事', 'stopPlaying': '停止播放', 'startPlaying': '開始播放', 'noImages': '沒有圖片', 'noImagesSubtitle': '此次記錄期間未拍攝任何圖片。要拍攝圖片，相機觀景窗必須在螢幕上可見且手機螢幕必須開啟。', 'tapToExpand': '點擊圖片展開', 'showingFiles': '顯示 %{count} 個檔案', 'imageN': '圖片 %{n}', 'noData': '沒有數據', 'noMqttData': '此次記錄期間未收到 MQTT 訊息，可能是因為未發送訊息或無法連接到代理伺服器。', 'noSensorData': '此感測器未回報任何數據。可能是因為缺少感測器權限或取樣頻率過低。', 'noSensorDataExtended': '此感測器未回報任何數據。可能是因為缺少權限、取樣頻率過低或此裝置不支援該感測器。', 'noAnnotation': '沒有標註', 'nothingTriggered': '未觸發規則或已停用記錄', 'nothingTriggeredSubtitle': '此次記錄期間未觸發任何規則。規則在每個新數據點上評估，且至少每分鐘評估一次。您可能也已停用規則記錄，請查看規則引擎的進階設定。', 'showingUpTo100': '最多顯示 100 個項目，請匯
+  566178:         r2[17] = r1;
+  566179:         r1 = {'startRecording': '開始記錄', 'end': '結束', 'endRecording': '結束記錄', 'paused': '已暫停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：資料已丟棄', 'skipWriting': '僅串流，不儲存本機錄音', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：資料已丟棄', 'pushInterruptionNotificationBody': '資料未能送達。請檢查你的連線和伺服器。', 'mqttSubscribe': 'MQTT 訂閱', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次傳送 %{time}）', 'coordinatesCloaked': '座標已隱藏', 'checkpointEnabledHour': '檢查點已啟用（每小時）', 'checkpointEnabledHours': '檢查點已啟用（每%{value}小時）', 'checkpointEnabledSchedule': '檢查點已啟用（%{value}觸發）', 'ntpEnabled': 'NTP 已啟用', 'locationPrewarming': 'Location 預熱（等待中）', 'locationPrewarmingAccuracy': 'Location 預熱 (±%{accuracy} m)', 'oneRuleEnabled': '1 條規則已啟用', 'nRulesEnabled': '%{count} 條規則已啟用', 'endRecordingConfirm': '確定要結束此記錄嗎？', 'continueRecording': '繼續記錄', 'recordingTapToWake': '記錄中（點擊喚醒）', 'endNow': '立即結束', 'renameRecording': '重新命名數據記錄', 'saveAndExport': '保存並匯出', 'annotations': '標註', 'annotationPanelHint': '點擊預設以記錄帶有時間戳的標註，或輸入自定義標註。', 'annotati
+  566180:         r3 = {'studyActive': '研究活動中', 'studyActiveMessage': '參與 %{studyName}。點擊瞭解更多相關設定。', 'studySettingsLocked': '此處的設定由研究者指定。退出研究以變更這些設定。', 'exporting': '正在匯出記錄...', 'uploading': '正在上傳記錄：%{progress}%', 'keepAppOpen': '保持應用程式打開，直到上傳完成。'};
+  566181:         r1[93] = r3;
+  566182:         r3 = {'inertialSensors': '慣性感測器', 'nonInertialSensors': '非慣性感測器', 'vision': '視覺', 'watch': '手錶', 'otherSensors': '其他感測器', 'deviceProperties': '裝置屬性', 'bluetoothBeacons': '藍牙裝置'};
+  566183:         r1[94] = r3;
+  566184:         r2[18] = r1;
+  566185:         r1 = {'language': '語言', 'troubleshooting': '如需排除故障，點擊訪問 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置為預設值', 'restoreSettingsTitle': '恢復預設設定', 'restoreSettingsMessage': '確定要將所有設定恢復為預設值嗎？已收集的資料不會受到影響。', 'restore': '恢復', 'sendPhotos': '傳送影像', 'sendPhotosSubtitle': '啟用相機時將影像包含在資料中。影像以 JPEG 位元組的 base64 字串編碼。不支援錄影模式。', 'streamDescription': '數據記錄期間，數據會傳送到 Sensor Logger Cloud，您可以在 Mission Control 中即時觀看，並在記錄期間及結束後以每小時的 zip 檔案下載。', 'streamEnableSubtitle': '每個數據記錄都會獲得一條指向其 Stream 的私人連結。任何擁有該連結的人都可以查看，並會計入您的雲端儲存空間。', 'streamSendImagesSubtitle': '啟用相機時，在 Stream 中包含影像。不支援影片模式。', 'manageStreamsDescription': '開啟數據記錄詳情即可查看、分享或刪除其 Stream。如要查看您的所有 Stream（包括已從本裝置刪除的數據記錄的 Stream），請在 Sensor Logger Cloud 中驗證一個電子郵件，然後使用該電子郵件前往 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不儲存至本機', 'skipWritingSubtitle': '不將資料儲存至裝置以節省空間，僅串流至伺服器。若傳輸失敗，資料將會遺失。', 'paid': '付費', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': n
+  566186:         r3 = {'enable': '啟用 Stream', 'storageExplanation': '已儲存的 Stream 會計入您的雲端儲存空間。', 'tipAccess': '在 Mission Control 線上即時觀看。下載每小時的檔案，或透過 API 存取所有數據。', 'tipPrivacy': 'Stream 是私密的，但任何擁有連結的人都可以在記錄期間和之後觀看。重設連結即可撤銷存取權。', 'tipStorage': '如果雲端儲存空間已滿，串流傳輸會停止，但您的數據記錄會繼續。', 'tipConnection': '如果連線中斷，幾分鐘的數據會先暫存，待連線恢復後傳送。本機副本永遠是完整的。', 'learnMore': '進一步了解 Streams'};
+  566187:         r1[12] = r3;
+  566188:         r3 = {'recordingMechanism': '記錄機制', 'recordingWorkflow': '記錄工作流', 'timestamps': '時間戳', 'clock': '時鐘', 'microphone': '麥克風', 'location': '位置', 'bluetooth': '藍牙', 'customDecoders': '自訂解碼器', 'additionalData': '附加數據', 'camera': '相機', 'watch': 'Apple Watch', 'checkpoint': '檢查點', 'standardisation': '標準化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT發佈', 'mqttSubscription': 'MQTT訂閱', 'pushInterruptions': '中斷', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '採樣頻率', 'samplingReference': '採樣參考', 'sensorSections': '感測器部分', 'annotationPresets': '預設標註', 'exportShareRestore': '匯出、分享和恢復', 'deviceSettings': '裝置設定', 'language': '語言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音訊指示器'};
+  566189:         r1[16] = r3;
+  566190:         r3 = {'confirmBeforeEnding': '結束前確認', 'confirmBeforeEndingSubtitle': '點擊"結束記錄"按鈕時顯示對話框，防止意外操作。', 'smartName': '智慧命名', 'smartNameSubtitle': '如果啟用位置感測器，根據位置自動命名數據記錄。', 'keepAwake': '螢幕常亮', 'keepAwakeSubtitle': '保持螢幕開啟，防止裝置鎖定。對於可能無法在後台工作的相機和藍牙數據記錄很有用。', 'keepAwakeOff': '關閉', 'keepAwakeOn': '開啟', 'keepAwakeOnDim': '開啟並調暗', 'keepAwakeOnBlack': '開啟並全黑', 'proximityLock': '接近鎖定', 'proximityLockSubtitle': '記錄期間觸發接近感測器時關閉螢幕，即使保持喚醒已啟用。避免意外操作並節省電量。', 'inlinePreview': '即時預覽', 'inlinePreviewSubtitle': '記錄期間顯示即時感測器數據。可能影響資源有限裝置的效能。', 'liveActivity': '即時動態', 'liveActivitySubtitle': '在鎖定畫面和動態島顯示記錄計時器，並提供註解或停止按鈕。按鈕會開啟 App。', 'inlinePreviewHistory': '預覽歷史', 'inlinePreviewHistorySubtitle': '控制內聯預覽中顯示的資料量。較長的歷史記錄可能會降低效能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '長', 'startRecordingOnBoot': '啟動時開始記錄', 'startRecordingOnBootSubtitle': '裝置啟動時開始記錄。適用於長期數據收集。', 'extraPermissionRequired': '需要額外權限', 'extraPermissionMessage': '要啟動時開始記錄，必須授予"顯示在頂部"權限。請在下一個螢幕上授予權限。'};
+  566191:         r1[17] = r3;
+  566192:         r3 = {'workflow': '工作流', 'workflowSubtitle': '經典模式下，數據在後台保存。整合模式下，將提示重新命名和匯出。數據始終會保存。', 'workflowClassic': '經典', 'workflowIntegrated': '整合', 'cacheNames': '暫存名稱', 'cacheNamesSubtitle': '在整合工作流中命名數據記錄時，暫存名稱和位置，以便在約100米內的未來數據記錄預設使用它。', 'cannotChangeInStudy': '在研究中時無法更改工作流設定。'};
+  566193:         r1[18] = r3;
+  566194:         r3 = {'humanReadable': '易讀格式', 'humanReadableSubtitle': '紀元時間（奈秒）和經過秒數始終會被記錄。額外以易讀格式記錄時間戳。', 'humanReadableSubscription': '您需要付費訂閱才能啟用易讀時間戳。或者，您可以自行在後處理中解析紀元時間戳。', 'timestampFormat': '時間戳格式', 'timestampFormatSubtitle': '時間戳欄位應使用本地時間還是 UTC。'};
+  566195:         r1[19] = r3;
+  566196:         r3 = {'infoText': '選擇如何為測量生成時間戳。', 'deviceClockSubtitle': '使用裝置時鐘生成時間戳。可能隨時間偏移或因裝置而異。', 'networkTimeProtocolSubtitle': '將時間戳同步到 Network Time Protocol (NTP) 伺服器。適用於跨裝置對齊測量。', 'ntpSubscription': '您需要付費訂閱才能啟用 NTP 時間同步。'};
+  566197:         r1[20] = r3;
+  566198:         r3 = {'checkpoint': '啟用檢查點', 'checkpointSubtitle': '記錄將依指定間隔自動分段，不會中斷。', 'interval': '間隔', 'hour': '1小時', 'hours': '{{value}}小時', 'backupCallout': '與備份一起使用，可自動分段並上傳長時間記錄，無需手動操作。', 'mode': '時機', 'modeRelative': '相對', 'modeTimeOfDay': '每日時刻', 'modeSubtitle': '在相對模式下，間隔從記錄開始的時刻起算。在每日時刻模式下，間隔從本裝置本地時間的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每個整點', 'scheduleEvery': '從午夜起每{{value}}小時'};
+  566199:         r1[21] = r3;
+  566200:         r3 = {'startStopTone': '開始與停止提示音', 'startStopToneSubtitle': '錄製開始和停止時播放提示音。', 'previewStart': '錄製開始', 'previewStop': '錄製結束', 'intervalTone': '間隔提醒', 'intervalToneSubtitle': '錄製期間定期播放提示音作為提醒。可能會干擾麥克風感測器。', 'toneType': '提示音類型', 'preview': '預覽提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自訂', 'change': '變更', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分鐘', 'intervalPromptTitle': '間隔（秒）', 'intervalPromptMessage': '請輸入 1 到 86,400 秒（24 小時）之間的間隔。', 'invalidInterval': '無效的間隔', 'invalidIntervalMessage': '請輸入 1 到 86,400 之間的整數。'};
+  566201:         r1[22] = r3;
+  566202:         r3 = {'uncalibratedValues': '未校準值', 'uncalibratedValuesSubtitle': '選擇儲存加速度計、陀螺儀和磁力計的哪些資料流。未校準記錄原始值，適用於底層後處理或自訂融合。其他感測器以及方向、重力等融合資料流不受影響。', 'calibratedOnly': '僅已校準', 'both': '兩者', 'uncalibratedOnly': '僅未校準', 'uncalibratedOnlyWarning': '已校準資料流將不會儲存。大多數工具需要這些檔案。', 'uncalibratedUnavailableWarning': '此裝置沒有未校準的加速度計，因此不會記錄任何加速度計資料。請選擇兩者或僅已校準。', 'additionalLocationData': '額外位置數據', 'additionalLocationDataSubtitle': '預設情況下，僅記錄融合位置。記錄來自僅GPS和僅網絡的額外測量。', 'learnMoreLocation': '瞭解更多位置數據', 'additionalOrientationData': '額外方向數據', 'additionalOrientationDataSubtitle': '啟用後，將記錄以下方向感測器：', 'learnMoreOrientation': '瞭解更多方向數據'};
+  566203:         r1[23] = r3;
+  566204:         r3 = {'highRateMotion': '高頻率手腕動作', 'highRateMotionSubtitle': '僅限最新的 Apple Watch 機型。以更高頻率記錄手腕動作，未校準資料的頻率更高。檔案更大，耗電量也會增加。', 'learnMoreHighRateMotion': '瞭解更多高頻率手腕動作'};
+  566205:         r1[24] = r3;
+  566206:         r3 = {'cameraType': '相機類型', 'cameraTypeSubtitle': '啟用相機感測器時使用哪個相機。', 'cameraTypeFront': '前置', 'cameraTypeRear': '後置', 'cameraFlash': '閃光燈', 'cameraFlashSubtitle': '是否使用閃光燈。', 'cameraFlashOn': '開啟', 'cameraFlashOff': '關閉', 'cameraFlashAuto': '自動', 'imageQuality': '影像品質', 'imageQualitySubtitle': '更高品質佔用更多儲存空間。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中等', 'imageQualityHigh': '高', 'cameraMode': '相機模式', 'cameraModeSubtitle': '影像拍攝全品質照片。快照略過標準影像處理流程，以實現更快擷取。影片連續錄製為單個影片檔案。要在影片模式下啟用聲音，還需開啟麥克風感測器。在取樣頻率中調整影像和快照間隔。', 'cameraModeImages': '影像', 'cameraModeVideo': '影片', 'cameraModeSnapshot': '快照', 'notSupportedInSnapshot': '在快照模式下不支援。', 'captureDepth': '擷取深度', 'captureDepthImage': '影像', 'captureDepthImageDepth': '影像+深度', 'depthNotSupportedInVideo': '影片模式不支援深度數據。', 'captureDepthDescription': '拍攝的影像包含嵌入的深度資料。', 'captureDepthCamera': '所選相機為%{camera}。', 'captureDepthSupported': '此裝置支援深度資料。', 'captureDepthNotSupported': '此裝置不支援深度資料。', 'maxVideoFps': '最高影片幀率', 'maxVideoFpsSubtitle': '影片錄製的目標幀率。實際幀率取決於裝置和解像度。', 'maxVideoFpsVideoOnly': '影片錄製的目標幀率。請將相機模式設為影片以變更此
+  566207:         r1[25] = r3;
+  566208:         r3 = {'microphoneQuality': '麥克風品質', 'microphoneQualitySubtitle': '無損品質最高，但建立較大檔案。僅響度僅記錄dBFS中的音頻響度，不記錄音頻。', 'viewMicrophoneReference': '查看麥克風參考'};
+~~~
+
+#### Hit 5: pseudo-source line 566473
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566459:         r2[16] = r1;
+  566460:         r1 = {'annotationHint': '記録セッション中に注釈を追加するには、ロガー画面の鉛筆アイコンをタップしてください。長押しで持続時間を制御できます。', 'loadingData': '読み込み中 %{progress}%', 'samplingThinned': 'すべてのデータを表示中。サンプリング 1:%{stride}。', 'samplingCutOff': 'データの最初の%{percent}%を表示中。', 'samplingCutOffThinned': 'データの最初の%{percent}%を表示中。サンプリング 1:%{stride}。', 'samplingInfoTitle': 'サンプリングされたデータ', 'samplingInfo': 'プロットを高速に保つため、%{stride}サンプルごとに1つを表示しています。すべてのサンプルを取得するには記録をエクスポートしてください。', 'samplingLoadAll': 'タップしてすべて読み込みます。', 'samplingMetricsFootnote': 'これらの指標は表示中のサンプルから計算されています。', 'exportPlot': 'グラフをエクスポート', 'secondsElapsed': '経過秒数', 'buildDashboard': 'ストーリーを作成', 'stopPlaying': '再生停止', 'startPlaying': '再生開始', 'noImages': '画像なし', 'noImagesSubtitle': 'このセッション中に画像は記録されませんでした。画像を撮影するには、カメラのファインダーが画面に表示され、スマートフォンの画面がオンになっている必要があります。', 'tapToExpand': '画像をタップして拡大', 'showingFiles': '%{count} 個のファイルを表示', 'imageN': '画像 %{n}', 'noData': 'データなし', 'noMqttData': 'このセッション中に MQTT メッセージは記録されませんでした。メッセージが送信されなかったか、ブローカーへの接続に失敗した可能性があります。', 'noSensorData': 'このセンサーはデータを報告しませんでした。センサーの権限不足またはサンプリング周波数が低い可能性があります。', 'noSensorDataExtended': 'このセンサーはデータを報告しませんでした。権限不足、サ
+  566461:         r2[17] = r1;
+  566462:         r1 = {'startRecording': '記録開始', 'end': '終了', 'endRecording': '記録終了', 'paused': '一時停止中', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP プッシュ', 'httpPushDataDropped': 'HTTP プッシュ: データ破棄', 'skipWriting': 'ストリーミングのみ、ローカル録音なし', 'mqtt': 'MQTT', 'mqttPush': 'MQTT プッシュ', 'mqttPushDataDropped': 'MQTT プッシュ: データ破棄', 'pushInterruptionNotificationBody': 'データが届いていません。接続とサーバーを確認してください。', 'mqttSubscribe': 'MQTT サブスクライブ', 'meshtasticPush': 'Meshtastic プッシュ', 'meshtasticPushLastSent': 'Meshtastic プッシュ（最終送信 %{time}）', 'coordinatesCloaked': '座標を隠蔽', 'checkpointEnabledHour': 'チェックポイント有効（1時間ごと）', 'checkpointEnabledHours': 'チェックポイント有効（%{value}時間ごと）', 'checkpointEnabledSchedule': 'チェックポイント有効（%{value}）', 'ntpEnabled': 'NTP 有効', 'locationPrewarming': 'Location ウォームアップ（待機中）', 'locationPrewarmingAccuracy': 'Location ウォームアップ (±%{accuracy} m)', 'oneRuleEnabled': '1件のルール有効', 'nRulesEnabled': '%{count}件のルール有効', 'endRecordingConfirm': 'この記録セッションを終了してもよろしいですか？', 'continueRecording': '記録を続ける', 'recordingTapToWake': '記録中（タップで復帰）', 'endNow': '今すぐ終了', 'renameRecording': 'データ記録名を変更', 'saveAndExport': '保存してエクスポート'
+  566463:         r3 = {'studyActive': '研究アクティブ', 'studyActiveMessage': '「%{studyName}」に参加中。設定は規定されています。詳細についてはタップしてください。', 'studySettingsLocked': 'ここの設定は研究者によって指定されています。変更するには研究から退出してください。', 'exporting': '記録をエクスポート中...', 'uploading': '記録をアップロード中: %{progress}%', 'keepAppOpen': 'アップロードが完了するまでアプリを開いたままにしてください。'};
+  566464:         r1[93] = r3;
+  566465:         r3 = {'inertialSensors': '慣性センサー', 'nonInertialSensors': '非慣性センサー', 'vision': 'ビジョン', 'watch': 'ウォッチ', 'otherSensors': 'その他のセンサー', 'deviceProperties': 'デバイスプロパティ', 'bluetoothBeacons': 'Bluetoothデバイス'};
+  566466:         r1[94] = r3;
+  566467:         r2[18] = r1;
+  566468:         r1 = {'language': '言語', 'troubleshooting': 'トラブルシューティングについては、tszheichoi.com/sensorloggerhelpをタップして訪問してください', 'resetToDefaults': 'デフォルトにリセット', 'restoreSettingsTitle': '設定をデフォルトに戻す', 'restoreSettingsMessage': 'すべての設定をデフォルトに戻しますか？収集済みのデータには影響しません。', 'restore': '復元', 'sendPhotos': '画像を送信', 'sendPhotosSubtitle': 'カメラ有効時にペイロードに画像を含めます。画像はJPEGバイトのbase64文字列としてエンコードされます。動画モードには対応していません。', 'streamDescription': '記録中、データはSensor Logger Cloudにストリーミングされ、Mission Controlでライブで確認できます。記録中も記録後も、1時間ごとのzipファイルとしてダウンロードできます。', 'streamEnableSubtitle': '各記録には、そのStreamへの非公開リンクが付与されます。リンクを知っている人は誰でも閲覧でき、クラウドストレージの使用量に含まれます。', 'streamSendImagesSubtitle': 'カメラが有効なとき、画像をStreamに含めます。ビデオモードには対応していません。', 'manageStreamsDescription': '記録の詳細を開くと、そのStreamを表示、共有、削除できます。このデバイスから削除した記録のものも含め、すべてのStreamを確認するには、Sensor Logger Cloudでメールアドレスを認証し、そのメールアドレスでsensorlogger.app/accountにアクセスしてください。', 'stream': null, 'skipWritingTitle': 'ローカル保存をスキップ', 'skipWritingSubtitle': '容量を節約するためデバイスにデータを保存せず、サーバーにのみストリーミングします。転送に失敗した場合、データは失われます。', 'paid': '有料', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamp
+  566469:         r3 = {'enable': 'Streamを有効にする', 'storageExplanation': '保存されたStreamはクラウドストレージの使用量に含まれます。', 'tipAccess': 'Mission Controlでオンラインでライブ視聴できます。1時間ごとのファイルをダウンロードしたり、APIですべてにアクセスしたりできます。', 'tipPrivacy': 'Streamは非公開ですが、リンクを知っている人は誰でも、記録中も記録後も閲覧できます。リンクをリセットするとアクセスを取り消せます。', 'tipStorage': 'クラウドストレージがいっぱいになるとストリーミングは停止しますが、記録は続きます。', 'tipConnection': '接続が切れた場合、数分間のデータがバッファされ、接続が戻ると送信されます。ローカルのコピーは常に完全です。', 'learnMore': 'Streamsの詳細'};
+  566470:         r1[12] = r3;
+  566471:         r3 = {'recordingMechanism': '記録メカニズム', 'recordingWorkflow': '記録ワークフロー', 'timestamps': 'タイムスタンプ', 'clock': '時計', 'microphone': 'マイク', 'location': '位置情報', 'bluetooth': 'Bluetooth', 'customDecoders': 'カスタムデコーダー', 'additionalData': '追加データ', 'camera': 'カメラ', 'watch': 'Apple Watch', 'checkpoint': 'チェックポイント', 'standardisation': '標準化', 'httpPush': 'HTTPプッシュ', 'mqttPublishing': 'MQTT公開', 'mqttSubscription': 'MQTTサブスクリプション', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'サンプリング周波数', 'samplingReference': 'サンプリングリファレンス', 'sensorSections': 'センサーセクション', 'annotationPresets': '注釈プリセット', 'exportShareRestore': 'エクスポート、共有、復元', 'deviceSettings': 'デバイス設定', 'language': '言語', 'manageStreams': 'Streamの管理', 'streamTips': 'Streamのヒント', 'audioIndicator': 'オーディオインジケーター'};
+  566472:         r1[16] = r3;
+  566473:         r3 = {'confirmBeforeEnding': '終了前に確認', 'confirmBeforeEndingSubtitle': '「記録終了」ボタンをタップしたときにダイアログを表示して、誤入力を防ぎます。', 'smartName': '自動命名', 'smartNameSubtitle': '位置情報センサーが有効な場合、位置に基づいてデータ記録に自動的に名前を付けます。', 'keepAwake': 'スリープ防止', 'keepAwakeSubtitle': '画面をオンに保ち、デバイスのロックを防ぎます。バックグラウンドで動作しない可能性があるカメラとBluetoothデータ記録に便利です。', 'keepAwakeOff': 'オフ', 'keepAwakeOn': 'オン', 'keepAwakeOnDim': 'オン＆ディム', 'keepAwakeOnBlack': 'オン＆ブラック', 'proximityLock': '近接ロック', 'proximityLockSubtitle': '記録中に近接センサーがトリガーされると、スリープ防止がオンの場合でも画面をオフにします。ポケットに入れているときの誤入力を避け、バッテリーを節約します。それ以外の場合は、画面がオンであるかのように動作します。', 'inlinePreview': 'インラインプレビュー', 'inlinePreviewSubtitle': '記録中にライブセンサーデータを表示します。リソースが限られたデバイスではパフォーマンスに影響を与える可能性があります。', 'liveActivity': 'ライブアクティビティ', 'liveActivitySubtitle': 'ロック画面とDynamic Islandに記録タイマーを表示し、注釈や停止のボタンを表示します。ボタンを押すとアプリが開きます。', 'inlinePreviewHistory': 'プレビュー履歴', 'inlinePreviewHistorySubtitle': 'インラインプレビューに表示されるデータ量を制御します。履歴が長いとパフォーマンスが低下する場合があります。', 'inlinePreviewHistory50': '短い', 'inlinePreviewHistory100': '中程度', 'inlinePreviewHistory200': '長い', 'startRecordingOnBoot': '起動時に記録開始', 'startRecordingOnB
+  566474:         r1[17] = r3;
+  566475:         r3 = {'workflow': 'ワークフロー', 'workflowSubtitle': 'クラシックモードでは、記録が終了したときにバックグラウンドでデータが保存され、管理とエクスポートが行われます。統合モードでは、名前の変更とエクスポートを求められます。データは常に保存されます。ウォッチアプリで終了したデータ記録は常にクラシックワークフローに従います。', 'workflowClassic': 'クラシック', 'workflowIntegrated': '統合', 'cacheNames': '名前をキャッシュ', 'cacheNamesSubtitle': '統合ワークフローでデータ記録に名前が付けられた場合、名前と位置をキャッシュして、約100m以内で行われた今後のデータ記録がデフォルトでそれを使用するようにします。', 'cannotChangeInStudy': '研究中はワークフロー設定を変更できません。'};
+  566476:         r1[18] = r3;
+  566477:         r3 = {'humanReadable': '人間が読める形式', 'humanReadableSubtitle': 'エポックナノ秒と経過秒数は常に記録されます。さらに、人間が読める形式でタイムスタンプを記録します。', 'humanReadableSubscription': '人間が読めるタイムスタンプを有効にするには、有料サブスクリプションが必要です。または、エポックタイムスタンプを自分で後処理で解析することもできます。', 'timestampFormat': 'タイムスタンプ形式', 'timestampFormatSubtitle': 'タイムスタンプ列をローカル時間とUTCのどちらにするか。'};
+  566478:         r1[19] = r3;
+  566479:         r3 = {'infoText': '測定のタイムスタンプの生成方法を選択します。', 'deviceClockSubtitle': 'タイムスタンプにデバイスクロックを使用します。時間の経過とともにずれたり、デバイス間で異なる場合があります。', 'networkTimeProtocolSubtitle': 'タイムスタンプを Network Time Protocol (NTP) サーバーに同期します。デバイス間で測定を揃えるのに便利です。', 'ntpSubscription': 'NTP時間同期を有効にするには、有料サブスクリプションが必要です。'};
+  566480:         r1[20] = r3;
+  566481:         r3 = {'checkpoint': 'チェックポイントを有効にする', 'checkpointSubtitle': '記録は指定された間隔で、中断なく自動的に分割されます。', 'interval': '間隔', 'hour': '1時間', 'hours': '{{value}}時間', 'backupCallout': 'バックアップと併用すると、長時間の記録を自動的に分割してアップロードできます。手動の操作は不要です。', 'mode': 'タイミング', 'modeRelative': '相対', 'modeTimeOfDay': '時刻', 'modeSubtitle': '相対では、間隔は記録を開始した時点から数えます。時刻では、間隔はこのデバイスの現地時間の午前0時から数えます。', 'scheduleDay': '午前0時', 'scheduleHalfDay': '午前0時と正午', 'scheduleHour': '毎正時', 'scheduleEvery': '午前0時から{{value}}時間ごと'};
+  566482:         r1[21] = r3;
+  566483:         r3 = {'startStopTone': '開始・停止トーン', 'startStopToneSubtitle': '録音の開始時と停止時にチャイムを再生します。', 'previewStart': '録音開始', 'previewStop': '録音終了', 'intervalTone': 'インターバルリマインダー', 'intervalToneSubtitle': '録音中にリマインダーとして定期的にトーンを再生します。マイクセンサーに干渉する場合があります。', 'toneType': 'トーンタイプ', 'preview': 'トーンを試聴', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': 'カスタム', 'change': '変更', 'everySeconds': '{{value}}秒ごと', 'everyMinutes': '{{value}}分ごと', 'intervalPromptTitle': 'インターバル（秒）', 'intervalPromptMessage': '1〜86,400秒（24時間）の間隔を入力してください。', 'invalidInterval': '無効なインターバル', 'invalidIntervalMessage': '1〜86,400の整数を入力してください。'};
+  566484:         r1[22] = r3;
+  566485:         r3 = {'uncalibratedValues': '未校正値', 'uncalibratedValuesSubtitle': '加速度計・ジャイロスコープ・磁力計のどのストリームを保存するかを選択します。未校正は低レベルの後処理や独自のフュージョン向けの生の値を記録します。他のセンサーや、姿勢・重力などのフュージョンストリームには影響しません。', 'calibratedOnly': '校正済みのみ', 'both': '両方', 'uncalibratedOnly': '未校正のみ', 'uncalibratedOnlyWarning': '校正済みストリームは保存されません。多くのツールはこれらのファイルを前提としています。', 'uncalibratedUnavailableWarning': 'このデバイスには未校正の加速度センサーがないため、加速度データはまったく記録されません。両方または校正済みのみを選択してください。', 'additionalLocationData': '追加の位置情報データ', 'additionalLocationDataSubtitle': 'デフォルトでは、融合された位置情報のみが記録されます。GPS専用とネットワーク専用からの追加測定を記録します。', 'learnMoreLocation': '位置情報データの詳細', 'additionalOrientationData': '追加の向きデータ', 'additionalOrientationDataSubtitle': '有効にすると、次の方向センサーが記録されます：', 'learnMoreOrientation': '向きデータの詳細'};
+  566486:         r1[23] = r3;
+  566487:         r3 = {'highRateMotion': '手首モーションの高レート記録', 'highRateMotionSubtitle': '最新のApple Watchモデルのみ。手首の動きをより高いレートで、未校正データをさらに高いレートで記録します。ファイルサイズとバッテリー消費が増えます。', 'learnMoreHighRateMotion': '手首モーションの高レート記録の詳細'};
+  566488:         r1[24] = r3;
+  566489:         r3 = {'cameraType': 'カメラタイプ', 'cameraTypeSubtitle': 'カメラセンサーが有効な場合に使用するカメラ。', 'cameraTypeFront': '前方', 'cameraTypeRear': '後方', 'cameraFlash': 'カメラフラッシュ', 'cameraFlashSubtitle': 'フラッシュを使用するかどうか。', 'cameraFlashOn': 'オン', 'cameraFlashOff': 'オフ', 'cameraFlashAuto': '自動', 'imageQuality': '画質', 'imageQualitySubtitle': '高品質はより多くのストレージを使用します。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中', 'imageQualityHigh': '高', 'cameraMode': 'カメラモード', 'cameraModeSubtitle': '画像はフル画質の写真を撮影します。スナップショットは標準の画像処理パイプラインを省略し、より高速に撮影します。ビデオは単一のビデオファイルとして連続録画します。ビデオモードで音声を有効にするには、マイクセンサーもオンにしてください。画像とスナップショットの間隔はサンプリング周波数で調整してください。', 'cameraModeImages': '画像', 'cameraModeVideo': 'ビデオ', 'cameraModeSnapshot': 'スナップショット', 'notSupportedInSnapshot': 'スナップショットモードではサポートされていません。', 'captureDepth': '深度キャプチャ', 'captureDepthImage': '画像', 'captureDepthImageDepth': '画像＋深度', 'depthNotSupportedInVideo': '深度データはビデオモードではサポートされていません。', 'captureDepthDescription': '画像ファイルに深度データが埋め込まれた状態で撮影されます。', 'captureDepthCamera': '選択されたカメラは%{camera}です。', 'captureDepthSupported': 'このデバイスは深度データをサポートしています。', 'c
+  566490:         r1[25] = r3;
+  566491:         r3 = {'microphoneQuality': 'マイク品質', 'microphoneQualitySubtitle': 'ロスレスは最高品質ですが、より大きなファイルを作成します。ラウドネスのみはオーディオなしでdBFSのオーディオラウドネスのみを記録します。', 'viewMicrophoneReference': 'マイクリファレンスを表示'};
+~~~
+
+#### Hit 6: pseudo-source line 566754
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566740:         r2[15] = r1;
+  566741:         r1 = {'waitingForData': 'Warten auf Daten', 'waitingForDataSubtitle': 'Warten auf Werte von den Sensoren.', 'noPlottableData': 'Keine darstellbaren Daten', 'noPlottableDataSubtitle': 'Diese Bluetooth-Daten enthalten keine darstellbaren Felder.', 'selectData': 'Daten auswählen', 'samples': 'Proben', 'connectingDevice': 'Verbinde Gerät für zusätzliche Daten.', 'totalAccelerationWarning': 'Sensor Logger zeigt die Gesamtbeschleunigung (einschließlich Schwerkraft) an, da Ihrem Gerät die Sensoren fehlen, um die Beschleunigung ohne Schwerkraft aufzuzeichnen.', 'compassCalibrationWarning': "Sowohl 'Kompass-Kalibrierung' als auch 'Bewegungs-Kalibrierung & Entfernung' müssen in Einstellungen > Datenschutz & Sicherheit > Ortungsdienste > Systemdienste aktiviert sein, sonst werden Daten als 0 gemeldet oder die Dateien sind leer.", 'latestReadings': 'Neueste Messwerte', 'waitingForSensor': 'Warten auf Daten vom Sensor...', 'liveReadings': 'Live-Messwerte von diesem Sensor werden unten angezeigt.', 'decodedData': 'Dekodierte Daten', 'waitingForAdditional': 'Warten auf zusätzliche Daten vom
+  566742:         r2[16] = r1;
+  566743:         r1 = {'startRecording': 'Aufnahme starten', 'end': 'Beenden', 'endRecording': 'Aufn. beenden', 'paused': 'Pausiert', 'seconds': 'Sekunden', 'note': 'Hinweis:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Daten verworfen', 'skipWriting': 'Nur Streamen, keine lokale Aufnahme', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Daten verworfen', 'pushInterruptionNotificationBody': 'Daten kommen nicht an. Prüfe deine Verbindung und deinen Server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (zuletzt gesendet %{time})', 'coordinatesCloaked': 'Koordinaten verborgen', 'checkpointEnabledHour': 'Checkpoint jede Stunde aktiviert', 'checkpointEnabledHours': 'Checkpoint alle %{value} Stunden aktiviert', 'checkpointEnabledSchedule': 'Checkpoint aktiviert: %{value}', 'ntpEnabled': 'NTP aktiviert', 'locationPrewarming': 'Location-Vorwärmung (Wartet)', 'locationPrewarmingAccuracy': 'Location-Vorwärmung (±%{accuracy} m)', 'oneRuleEnabled': '1 Regel aktiviert', 'nRulesEnabled': '%{c
+  566744:         r3 = {'studyActive': 'Studie aktiv', 'studyActiveMessage': 'Teilnahme an "%{studyName}". Einstellungen sind vorgeschrieben. Tippen für mehr.', 'studySettingsLocked': 'Die Konfiguration hier wird vom Studienleiter vorgegeben. Verlassen Sie die Studie, um diese zu ändern.', 'exporting': 'Aufnahme wird exportiert...', 'uploading': 'Aufnahme wird hochgeladen: %{progress}%', 'keepAppOpen': 'Halten Sie die App geöffnet, bis der Upload abgeschlossen ist.'};
+  566745:         r1[93] = r3;
+  566746:         r3 = {'inertialSensors': 'Inertialsensoren', 'nonInertialSensors': 'Nicht-Inertialsensoren', 'vision': 'Vision', 'watch': 'Uhr', 'otherSensors': 'Andere Sensoren', 'deviceProperties': 'Geräteeigenschaften', 'bluetoothBeacons': 'Bluetooth-Beacons'};
+  566747:         r1[94] = r3;
+  566748:         r2[17] = r1;
+  566749:         r1 = {'language': 'Sprache', 'troubleshooting': 'Zur Fehlerbehebung tippen Sie auf tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Auf Standardwerte zurücksetzen', 'restoreSettingsTitle': 'Einstellungen auf Standardwerte zurücksetzen', 'restoreSettingsMessage': 'Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Ihre gesammelten Daten werden davon nicht beeinflusst.', 'restore': 'Zurücksetzen', 'sendPhotos': 'Bilder senden', 'sendPhotosSubtitle': 'Bilder in die Nutzdaten einschließen, wenn die Kamera aktiviert ist. Bilder werden als base64-String der JPEG-Bytes kodiert. Videomodus wird nicht unterstützt.', 'streamDescription': 'Während der Aufnahme werden die Daten an die Sensor Logger Cloud gestreamt. Dort können Sie sie live in Mission Control verfolgen und während und nach der Aufnahme als stündliche ZIP-Dateien herunterladen.', 'streamEnableSubtitle': 'Jede Aufnahme erhält einen privaten Link zu ihrem Stream. Jeder mit dem Link kann ihn sehen, und er zählt zu Ihrem Cloud-Speicher.', 'streamSendImagesSubtitle': 'Bilder in den Stream aufnehmen
+  566750:         r3 = {'enable': 'Stream aktivieren', 'storageExplanation': 'Gespeicherte Streams zählen zu Ihrem Cloud-Speicher.', 'tipAccess': 'Live online in Mission Control ansehen. Stündliche Dateien herunterladen oder über eine API auf alles zugreifen.', 'tipPrivacy': 'Streams sind privat, aber jeder mit dem Link kann sie ansehen, während und nach der Aufnahme. Setzen Sie den Link zurück, um den Zugriff zu entziehen.', 'tipStorage': 'Wenn Ihr Cloud-Speicher voll ist, stoppt das Streaming, aber Ihre Aufnahme läuft weiter.', 'tipConnection': 'Bricht die Verbindung ab, werden einige Minuten an Daten zwischengespeichert und gesendet, sobald sie wieder besteht. Die lokale Kopie ist immer vollständig.', 'learnMore': 'Mehr über Streams erfahren'};
+  566751:         r1[12] = r3;
+  566752:         r3 = {'recordingMechanism': 'Aufnahmemechanismus', 'recordingWorkflow': 'Aufnahme-Workflow', 'timestamps': 'Zeitstempel', 'clock': 'Uhr', 'microphone': 'Mikrofon', 'location': 'Standort', 'bluetooth': 'Bluetooth', 'customDecoders': 'Benutzerdefinierte Decoder', 'additionalData': 'Zusätzliche Daten', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisierung', 'httpPush': 'HTTP-Push', 'mqttPublishing': 'MQTT-Veröffentlichung', 'mqttSubscription': 'MQTT-Abonnement', 'pushInterruptions': 'Unterbrechungen', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Abtastfrequenzen', 'samplingReference': 'Abtast-Referenz', 'sensorSections': 'Sensor-Sektionen', 'annotationPresets': 'Anmerkungs-Voreinstellungen', 'exportShareRestore': 'Export, Teilen & Wiederherstellen', 'deviceSettings': 'Geräteeinstellungen', 'language': 'Sprache', 'manageStreams': 'Streams verwalten', 'streamTips': 'Stream-Tipps', 'audioIndicator': 'Audio-Indikator'};
+  566753:         r1[16] = r3;
+  566754:         r3 = {'confirmBeforeEnding': 'Vor Beendigung bestätigen', 'confirmBeforeEndingSubtitle': 'Zeigt einen Dialog beim Tippen auf die Schaltfläche "Aufnahme beenden" an, um versehentliche Eingaben zu verhindern.', 'smartName': 'Intelligenter Name', 'smartNameSubtitle': 'Benennt Aufnahmen automatisch basierend auf dem Standort, wenn der Standortsensor aktiviert ist.', 'keepAwake': 'Wach halten', 'keepAwakeSubtitle': 'Hält den Bildschirm an und verhindert, dass das Gerät gesperrt wird. Nützlich für Kamera- und Bluetooth-Aufnahmen, die möglicherweise nicht im Hintergrund funktionieren.', 'keepAwakeOff': 'Aus', 'keepAwakeOn': 'Ein', 'keepAwakeOnDim': 'Ein & Abdunkeln', 'keepAwakeOnBlack': 'Ein & Schwarz', 'proximityLock': 'Näherungssperre', 'proximityLockSubtitle': 'Schaltet den Bildschirm aus, auch wenn Wach halten aktiviert ist, während der Aufnahme, wenn der Näherungssensor ausgelöst wird. Vermeiden Sie versehentliche Eingaben und sparen Sie Batterie, wenn das Telefon in der Tasche ist. Verhält sich ansonsten, als ob der Bildschirm eingeschaltet wäre.', 'inlinePreview': 'Inline-Vor
+  566755:         r1[17] = r3;
+  566756:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': 'Im klassischen Modus werden Daten im Hintergrund gespeichert, um sie zu verwalten und zu exportieren, wenn eine Aufnahme endet. Im integrierten Modus werden Sie aufgefordert, umzubenennen und zu exportieren. Daten werden immer gespeichert. Aufnahmen, die in der Watch-App beendet wurden, folgen immer dem klassischen Workflow.', 'workflowClassic': 'Klassisch', 'workflowIntegrated': 'Integriert', 'cacheNames': 'Namen zwischenspeichern', 'cacheNamesSubtitle': 'Wenn einer Aufnahme im integrierten Workflow ein Name gegeben wird, speichert das System den Namen und den Standort zwischen, sodass zukünftige Aufnahmen innerhalb von ~100m standardmäßig darauf zurückgreifen.', 'cannotChangeInStudy': 'Sie können die Workflow-Einstellungen nicht ändern, während Sie in einer Studie sind.'};
+  566757:         r1[18] = r3;
+  566758:         r3 = {'humanReadable': 'Lesbar', 'humanReadableSubtitle': 'Epochen-Nanosekunden und verstrichene Sekunden werden immer protokolliert. Zusätzlich Zeitstempel im lesbaren Format protokollieren.', 'humanReadableSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um lesbare Zeitstempel zu aktivieren. Alternativ können Sie die Epochen-Zeitstempel in der Nachbearbeitung selbst parsen.', 'timestampFormat': 'Zeitstempel-Format', 'timestampFormatSubtitle': 'Ob die Zeitstempelspalte in Ortszeit oder UTC sein soll.'};
+  566759:         r1[19] = r3;
+  566760:         r3 = {'infoText': 'Wählen Sie, wie Zeitstempel für Messungen erzeugt werden.', 'deviceClockSubtitle': 'Verwenden Sie die Geräteuhr für Zeitstempel. Kann im Laufe der Zeit abweichen oder zwischen Geräten variieren.', 'networkTimeProtocolSubtitle': 'Synchronisieren Sie Zeitstempel mit einem Network Time Protocol (NTP) Server. Nützlich für die Ausrichtung von Messungen über Geräte hinweg.', 'ntpSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um die NTP-Zeitsynchronisation zu aktivieren.'};
+  566761:         r1[20] = r3;
+  566762:         r3 = {'checkpoint': 'Checkpoint aktivieren', 'checkpointSubtitle': 'Aufnahmen werden im angegebenen Intervall automatisch und ohne Unterbrechung aufgeteilt.', 'interval': 'Intervall', 'hour': '1 Stunde', 'hours': '{{value}} Stunden', 'backupCallout': 'Zusammen mit Backup verwenden, um lange Aufnahmen automatisch aufzuteilen und hochzuladen, ohne manuelle Schritte.', 'mode': 'Zeitpunkt', 'modeRelative': 'Relativ', 'modeTimeOfDay': 'Uhrzeit', 'modeSubtitle': 'Bei Relativ wird das Intervall ab dem Start der Aufnahme gezählt. Bei Uhrzeit wird das Intervall ab Mitternacht in der lokalen Zeit dieses Geräts gezählt.', 'scheduleDay': 'um Mitternacht', 'scheduleHalfDay': 'um Mitternacht und um 12 Uhr mittags', 'scheduleHour': 'zu jeder vollen Stunde', 'scheduleEvery': 'alle {{value}} Stunden ab Mitternacht'};
+  566763:         r1[21] = r3;
+  566764:         r3 = {'startStopTone': 'Start- & Stopp-Ton', 'startStopToneSubtitle': 'Spielt einen Klang ab, wenn die Aufnahme startet und stoppt.', 'previewStart': 'Aufnahmestart', 'previewStop': 'Aufnahmeende', 'intervalTone': 'Intervall-Erinnerung', 'intervalToneSubtitle': 'Spielt während der Aufnahme regelmäßig einen Ton als Erinnerung ab. Kann den Mikrofonsensor beeinträchtigen.', 'toneType': 'Tonart', 'preview': 'Ton anhören', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Benutzerdefiniert', 'change': 'Ändern', 'everySeconds': 'Alle {{value}} Sekunden', 'everyMinutes': 'Alle {{value}} Minuten', 'intervalPromptTitle': 'Intervall (Sekunden)', 'intervalPromptMessage': 'Geben Sie ein Intervall zwischen 1 und 86.400 Sekunden (24 Stunden) ein.', 'invalidInterval': 'Ungültiges Intervall', 'invalidIntervalMessage': 'Bitte geben Sie eine ganze Zahl zwischen 1 und 86.400 ein.'};
+  566765:         r1[22] = r3;
+  566766:         r3 = {'uncalibratedValues': 'Unkalibrierte Werte', 'uncalibratedValuesSubtitle': 'Wählen Sie, welche Datenströme von Beschleunigungsmesser, Gyroskop und Magnetometer gespeichert werden. Unkalibriert protokolliert Rohwerte für Low-Level-Nachverarbeitung oder eigene Sensorfusion. Andere Sensoren und fusionierte Datenströme wie Orientierung und Schwerkraft sind nicht betroffen.', 'calibratedOnly': 'Nur Kalibriert', 'both': 'Beide', 'uncalibratedOnly': 'Nur Unkalibriert', 'uncalibratedOnlyWarning': 'Kalibrierte Datenströme werden nicht gespeichert. Die meisten Tools erwarten diese Dateien.', 'uncalibratedUnavailableWarning': 'Dieses Gerät hat keinen unkalibrierten Beschleunigungssensor, daher werden gar keine Beschleunigungsdaten aufgezeichnet. Wählen Sie Beide oder Nur Kalibriert.', 'additionalLocationData': 'Zusätzliche Standortdaten', 'additionalLocationDataSubtitle': 'Standardmäßig wird nur die fusionierte Position protokolliert. Protokollieren Sie zusätzliche Messungen nur von GPS und nur vom Netzwerk.', 'learnMoreLocation': 'Mehr über Standortdaten erfahren', 'additionalOri
+  566767:         r1[23] = r3;
+  566768:         r3 = {'highRateMotion': 'Hochfrequente Handgelenksbewegung', 'highRateMotionSubtitle': 'Nur auf den neuesten Apple Watch Modellen. Handgelenksbewegung mit höherer Rate und unkalibrierte Daten mit noch höherer Rate. Größere Dateien und höherer Akkuverbrauch.', 'learnMoreHighRateMotion': 'Mehr über hochfrequente Handgelenksbewegung erfahren'};
+  566769:         r1[24] = r3;
+  566770:         r3 = {'cameraType': 'Kameratyp', 'cameraTypeSubtitle': 'Welche Kamera verwendet werden soll, wenn der Kamerasensor aktiviert ist.', 'cameraTypeFront': 'Vorne', 'cameraTypeRear': 'Hinten', 'cameraFlash': 'Kamerablitz', 'cameraFlashSubtitle': 'Ob der Blitz verwendet werden soll.', 'cameraFlashOn': 'Ein', 'cameraFlashOff': 'Aus', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Bildqualität', 'imageQualitySubtitle': 'Höhere Qualität verwendet mehr Speicher.', 'imageQualityLowest': 'Niedrigste', 'imageQualityLow': 'Niedrig', 'imageQualityMedium': 'Mittel', 'imageQualityHigh': 'Hoch', 'cameraMode': 'Kameramodus', 'cameraModeSubtitle': 'Bilder nimmt Fotos in voller Qualität auf. Snapshot umgeht die standardmäßige Bildverarbeitung für schnellere Aufnahmen. Video nimmt kontinuierlich als einzelne Videodatei auf. Um Ton im Videomodus zu aktivieren, schalten Sie auch den Mikrofonsensor ein. Bild- und Snapshot-Intervalle unter Abtastfrequenzen anpassen.', 'cameraModeImages': 'Bilder', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Im Snapshot-Modus n
+  566771:         r1[25] = r3;
+  566772:         r3 = {'microphoneQuality': 'Mikrofonqualität', 'microphoneQualitySubtitle': 'Verlustfrei hat die höchste Qualität, erstellt aber größere Dateien. Lautstärke protokolliert nur die Audiolautstärke in dBFS, ohne Audio.', 'viewMicrophoneReference': 'Mikrofon-Referenz anzeigen'};
+~~~
+
+#### Hit 7: pseudo-source line 567037
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567023:         r2[15] = r1;
+  567024:         r1 = {'waitingForData': 'En attente de données', 'waitingForDataSubtitle': 'En attente des valeurs rapportées par les capteurs.', 'noPlottableData': 'Aucune donnée traçable', 'noPlottableDataSubtitle': 'Ces données Bluetooth ne contiennent aucun champ traçable.', 'selectData': 'Sélectionner les données', 'samples': 'Échantillons', 'connectingDevice': "Connexion à l'appareil pour des données supplémentaires.", 'totalAccelerationWarning': "Sensor Logger affiche l'accélération totale (y compris la gravité) car votre appareil n'a pas les capteurs nécessaires pour enregistrer l'accélération sans gravité.", 'compassCalibrationWarning': "'Calibration de la boussole' et 'Calibration du mouvement et distance' doivent être activés dans Réglages > Confidentialité et sécurité > Services de localisation > Services système, sinon les données seront rapportées comme 0 ou les fichiers seront vides.", 'latestReadings': 'Dernières lectures', 'waitingForSensor': 'En attente de données du capteur...', 'liveReadings': 'Les lectures en direct de ce capteur sont affichées ci-dessous.', 'decodedData
+  567025:         r2[16] = r1;
+  567026:         r1 = {'startRecording': "Démarrer l'enregistrement", 'end': 'Terminer', 'endRecording': 'Fin capture', 'paused': 'En pause', 'seconds': 'secondes', 'note': 'Note :', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push : Données perdues', 'skipWriting': "Diffusion Uniquement, Pas d'Enregistrement Local", 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push : Données perdues', 'pushInterruptionNotificationBody': 'Les données ne passent pas. Vérifiez votre connexion et votre serveur.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (dernier envoi %{time})', 'coordinatesCloaked': 'Coordonnées masquées', 'checkpointEnabledHour': 'Checkpoint activé toutes les heures', 'checkpointEnabledHours': 'Checkpoint activé toutes les %{value} heures', 'checkpointEnabledSchedule': 'Checkpoint activé : %{value}', 'ntpEnabled': 'NTP activé', 'locationPrewarming': 'Préchauffage de Location (En attente)', 'locationPrewarmingAccuracy': 'Préchauffage de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 rè
+  567027:         r3 = {'studyActive': 'Étude active', 'studyActiveMessage': 'Participation à "%{studyName}". Les paramètres sont prescrits. Appuyez pour plus d\'informations.', 'studySettingsLocked': "La configuration ici est prescrite par l'investigateur. Quittez l'étude pour modifier ces paramètres.", 'exporting': "Exportation de l'enregistrement...", 'uploading': "Téléchargement de l'enregistrement : %{progress}%", 'keepAppOpen': "Gardez l'application ouverte jusqu'à ce que le téléchargement soit terminé."};
+  567028:         r1[93] = r3;
+  567029:         r3 = {'inertialSensors': 'Capteurs inertiels', 'nonInertialSensors': 'Capteurs non inertiels', 'vision': 'Vision', 'watch': 'Montre', 'otherSensors': 'Autres capteurs', 'deviceProperties': "Propriétés de l'appareil", 'bluetoothBeacons': 'Balises Bluetooth'};
+  567030:         r1[94] = r3;
+  567031:         r2[17] = r1;
+  567032:         r1 = {'language': 'Langue', 'troubleshooting': 'Pour le dépannage, appuyez pour visiter tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Réinitialiser aux valeurs par défaut', 'restoreSettingsTitle': 'Restaurer les paramètres par défaut', 'restoreSettingsMessage': 'Voulez-vous vraiment restaurer tous les paramètres par défaut ? Les données collectées ne seront pas affectées.', 'restore': 'Restaurer', 'sendPhotos': 'Envoyer les images', 'sendPhotosSubtitle': "Inclure les images dans les données lorsque la caméra est activée. Images encodées en chaîne base64 des octets JPEG. Le mode vidéo n'est pas pris en charge.", 'streamDescription': "Pendant l'enregistrement, les données sont diffusées vers Sensor Logger Cloud, où vous pouvez les suivre en direct dans Mission Control et les télécharger sous forme de fichiers zip horaires, pendant et après l'enregistrement.", 'streamEnableSubtitle': 'Chaque enregistrement obtient un lien privé vers son Stream. Toute personne disposant du lien peut le voir, et il est décompté de votre stockage cloud.', 'streamSendImagesSubtitle': "Inclur
+  567033:         r3 = {'enable': 'Activer Stream', 'storageExplanation': 'Les Streams stockés sont décomptés de votre stockage cloud.', 'tipAccess': 'Regardez en direct en ligne dans Mission Control. Téléchargez les fichiers horaires ou accédez à tout avec une API.', 'tipPrivacy': "Les Streams sont privés, mais toute personne disposant du lien peut les voir, pendant et après. Réinitialisez le lien pour révoquer l'accès.", 'tipStorage': "Si votre stockage cloud est plein, la diffusion s'arrête mais votre enregistrement continue.", 'tipConnection': 'Si la connexion est perdue, quelques minutes de données sont mises en tampon et envoyées à son retour. La copie locale est toujours complète.', 'learnMore': 'En savoir plus sur les Streams'};
+  567034:         r1[12] = r3;
+  567035:         r3 = {'recordingMechanism': "Mécanisme d'enregistrement", 'recordingWorkflow': "Flux de travail d'enregistrement", 'timestamps': 'Horodatages', 'clock': 'Horloge', 'microphone': 'Microphone', 'location': 'Localisation', 'bluetooth': 'Bluetooth', 'customDecoders': 'Décodeurs personnalisés', 'additionalData': 'Données supplémentaires', 'camera': 'Caméra', 'watch': 'Apple Watch', 'checkpoint': 'Point de contrôle', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publication MQTT', 'mqttSubscription': 'Abonnement MQTT', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': "Fréquences d'échantillonnage", 'samplingReference': "Référence d'échantillonnage", 'sensorSections': 'Sections de capteurs', 'annotationPresets': "Préréglages d'annotations", 'exportShareRestore': 'Exporter, partager et restaurer', 'deviceSettings': "Paramètres de l'appareil", 'language': 'Langue', 'manageStreams': 'Gérer les Streams', 'streamTips': 'Conseils Stream', 'audioIndicator': 'Indicateur Audio'};
+  567036:         r1[16] = r3;
+  567037:         r3 = {'confirmBeforeEnding': 'Confirmer avant de terminer', 'confirmBeforeEndingSubtitle': 'Affiche une boîte de dialogue lors de l\'appui sur le bouton "Terminer l\'enregistrement" pour éviter les entrées accidentelles.', 'smartName': 'Nom intelligent', 'smartNameSubtitle': "Nomme automatiquement les enregistrements en fonction de l'emplacement, si le capteur de localisation est activé.", 'keepAwake': 'Garder actif', 'keepAwakeSubtitle': "Garde l'écran allumé et empêche le verrouillage de l'appareil. Utile pour les enregistrements de caméra et Bluetooth qui peuvent ne pas fonctionner en arrière-plan.", 'keepAwakeOff': 'Désactivé', 'keepAwakeOn': 'Activé', 'keepAwakeOnDim': 'Activé et atténué', 'keepAwakeOnBlack': 'Activé et noir', 'proximityLock': 'Verrouillage de proximité', 'proximityLockSubtitle': "Éteint l'écran, même si Garder actif est activé, pendant l'enregistrement lorsque le capteur de proximité est déclenché. Évitez les entrées accidentelles et économisez la batterie lorsque le téléphone est dans la poche. Se comporte sinon comme si l'écran était allumé.", 'inline
+  567038:         r1[17] = r3;
+  567039:         r3 = {'workflow': 'Flux de travail', 'workflowSubtitle': "En mode classique, les données sont enregistrées en arrière-plan pour la gestion et l'exportation à la fin d'un enregistrement. En mode intégré, vous serez invité à renommer et exporter. Les données sont toujours enregistrées. Les enregistrements terminés sur l'application de la montre suivent toujours le flux de travail classique.", 'workflowClassic': 'Classique', 'workflowIntegrated': 'Intégré', 'cacheNames': 'Mettre en cache les noms', 'cacheNamesSubtitle': "Lorsqu'un enregistrement est nommé dans le flux de travail intégré, met en cache le nom et l'emplacement afin que les futurs enregistrements effectués dans un rayon d'environ 100 m l'utilisent par défaut.", 'cannotChangeInStudy': 'Vous ne pouvez pas modifier les paramètres de flux de travail pendant une étude.'};
+  567040:         r1[18] = r3;
+  567041:         r3 = {'humanReadable': 'Lisible', 'humanReadableSubtitle': "Les nanosecondes d'époque et les secondes écoulées sont toujours enregistrées. Enregistrer également les horodatages dans un format lisible.", 'humanReadableSubscription': "Vous avez besoin d'un abonnement payant pour activer les horodatages lisibles. Sinon, vous pouvez analyser les horodatages d'époque en post-traitement vous-même.", 'timestampFormat': "Format d'horodatage", 'timestampFormatSubtitle': "Si la colonne d'horodatage doit être en heure locale ou UTC."};
+  567042:         r1[19] = r3;
+  567043:         r3 = {'infoText': 'Choisissez comment les horodatages sont générés pour les mesures.', 'deviceClockSubtitle': "Utiliser l'horloge de l'appareil pour les horodatages. Peut dériver au fil du temps ou varier entre les appareils.", 'networkTimeProtocolSubtitle': 'Synchroniser les horodatages avec un serveur Network Time Protocol (NTP). Utile pour aligner les mesures entre les appareils.', 'ntpSubscription': "Vous avez besoin d'un abonnement payant pour activer la synchronisation NTP."};
+  567044:         r1[20] = r3;
+  567045:         r3 = {'checkpoint': 'Activer le point de contrôle', 'checkpointSubtitle': "Les enregistrements seront automatiquement découpés à l'intervalle spécifié, sans interruption.", 'interval': 'Intervalle', 'hour': '1 heure', 'hours': '{{value}} heures', 'backupCallout': 'À utiliser avec Sauvegarde pour découper et téléverser automatiquement les longs enregistrements, sans aucune étape manuelle.', 'mode': 'Moment', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Heure de la journée', 'modeSubtitle': "Dans Relatif, l'intervalle est compté à partir du début de l'enregistrement. Dans Heure de la journée, l'intervalle est compté à partir de minuit à l'heure locale de cet appareil.", 'scheduleDay': 'à minuit', 'scheduleHalfDay': 'à minuit et à midi', 'scheduleHour': 'à chaque heure pile', 'scheduleEvery': 'toutes les {{value}} heures à partir de minuit'};
+  567046:         r1[21] = r3;
+  567047:         r3 = {'startStopTone': 'Tonalité Début & Fin', 'startStopToneSubtitle': "Joue un son lorsque l'enregistrement commence et s'arrête.", 'previewStart': "Début d'Enregistrement", 'previewStop': "Fin d'Enregistrement", 'intervalTone': "Rappel d'Intervalle", 'intervalToneSubtitle': "Joue un son périodique pendant l'enregistrement comme rappel. Peut interférer avec le capteur microphone.", 'toneType': 'Type de Tonalité', 'preview': 'Aperçu du Son', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personnalisé', 'change': 'Modifier', 'everySeconds': 'Toutes les {{value}} secondes', 'everyMinutes': 'Toutes les {{value}} minutes', 'intervalPromptTitle': 'Intervalle (secondes)', 'intervalPromptMessage': 'Entrez un intervalle entre 1 et 86 400 secondes (24 heures).', 'invalidInterval': 'Intervalle Invalide', 'invalidIntervalMessage': 'Veuillez entrer un nombre entier entre 1 et 86 400.'};
+  567048:         r1[22] = r3;
+  567049:         r3 = {'uncalibratedValues': 'Valeurs non calibrées', 'uncalibratedValuesSubtitle': "Choisissez quels flux de l'accéléromètre, du gyroscope et du magnétomètre sont enregistrés. Non Calibré enregistre les valeurs brutes pour le post-traitement de bas niveau ou la fusion personnalisée. Les autres capteurs et les flux fusionnés comme l'orientation et la gravité ne sont pas affectés.", 'calibratedOnly': 'Calibré Seul', 'both': 'Les Deux', 'uncalibratedOnly': 'Non Calibré Seul', 'uncalibratedOnlyWarning': 'Les flux calibrés ne sont pas enregistrés. La plupart des outils attendent ces fichiers.', 'uncalibratedUnavailableWarning': "Cet appareil n'a pas d'accéléromètre non calibré, donc aucune donnée d'accéléromètre ne sera enregistrée. Choisissez Les Deux ou Calibré Seul.", 'additionalLocationData': 'Données de localisation supplémentaires', 'additionalLocationDataSubtitle': 'Par défaut, seule la localisation fusionnée est enregistrée. Enregistre des mesures supplémentaires uniquement GPS et uniquement réseau.', 'learnMoreLocation': 'En savoir plus sur les données de localisation', '
+  567050:         r1[23] = r3;
+  567051:         r3 = {'highRateMotion': 'Mouvement du poignet haute fréquence', 'highRateMotionSubtitle': "Uniquement sur les modèles d'Apple Watch les plus récents. Mouvement du poignet à fréquence plus élevée et données non calibrées à fréquence encore plus élevée. Fichiers plus volumineux et consommation de batterie accrue.", 'learnMoreHighRateMotion': 'En savoir plus sur le mouvement du poignet haute fréquence'};
+  567052:         r1[24] = r3;
+  567053:         r3 = {'cameraType': 'Type de caméra', 'cameraTypeSubtitle': 'Quelle caméra utiliser lorsque le capteur de caméra est activé.', 'cameraTypeFront': 'Avant', 'cameraTypeRear': 'Arrière', 'cameraFlash': 'Flash de la caméra', 'cameraFlashSubtitle': 'Utiliser ou non le flash.', 'cameraFlashOn': 'Activé', 'cameraFlashOff': 'Désactivé', 'cameraFlashAuto': 'Auto', 'imageQuality': "Qualité d'image", 'imageQualitySubtitle': 'Une qualité supérieure utilise plus de stockage.', 'imageQualityLowest': 'Minimale', 'imageQualityLow': 'Faible', 'imageQualityMedium': 'Moyenne', 'imageQualityHigh': 'Élevée', 'cameraMode': 'Mode caméra', 'cameraModeSubtitle': "Images capture des photos en pleine qualité. Instantané contourne le pipeline de traitement d'image standard pour des captures plus rapides. Vidéo enregistre en continu dans un seul fichier vidéo. Pour activer le son en mode vidéo, activez aussi le capteur Microphone. Ajustez les intervalles d'image et d'instantané dans Fréquences d'Échantillonnage.", 'cameraModeImages': 'Images', 'cameraModeVideo': 'Vidéo', 'cameraModeSnapshot': 'Instantané
+  567054:         r1[25] = r3;
+  567055:         r3 = {'microphoneQuality': 'Qualité du microphone', 'microphoneQualitySubtitle': 'Sans perte a la qualité la plus élevée, mais crée des fichiers plus volumineux. Volume uniquement enregistre uniquement le volume audio en dBFS, sans audio.', 'viewMicrophoneReference': 'Voir la référence du microphone'};
+~~~
+
+#### Hit 8: pseudo-source line 567320
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567306:         r2[15] = r1;
+  567307:         r1 = {'waitingForData': 'Aguardando Dados', 'waitingForDataSubtitle': 'Aguardando valores serem reportados pelos sensores.', 'noPlottableData': 'Nenhum Dado Plotável', 'noPlottableDataSubtitle': 'Estes dados Bluetooth não contêm campos plotáveis.', 'selectData': 'Selecionar Dados', 'samples': 'Amostras', 'connectingDevice': 'Conectando ao dispositivo para dados adicionais.', 'totalAccelerationWarning': 'O Sensor Logger está mostrando aceleração total (incluindo gravidade) pois seu dispositivo não possui os sensores para registrar aceleração sem gravidade.', 'compassCalibrationWarning': "Tanto 'Calibração da Bússola' quanto 'Calibração de Movimento e Distância' precisam estar habilitadas em Configurações > Privacidade e Segurança > Serviços de Localização > Serviços do Sistema, caso contrário os dados serão reportados como 0 ou os arquivos ficarão vazios.", 'latestReadings': 'Leituras Mais Recentes', 'waitingForSensor': 'Aguardando receber dados do sensor...', 'liveReadings': 'Leituras ao vivo deste sensor são mostradas abaixo.', 'decodedData': 'Dados Decodificados', 'waitingF
+  567308:         r2[16] = r1;
+  567309:         r1 = {'startRecording': 'Iniciar Gravação', 'end': 'Encerrar', 'endRecording': 'Fim gravação', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Dados descartados', 'skipWriting': 'Apenas Transmitir, Sem Gravação Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Dados descartados', 'pushInterruptionNotificationBody': 'Os dados não estão chegando. Verifique sua conexão e seu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envio %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint ativado a cada hora', 'checkpointEnabledHours': 'Checkpoint ativado a cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint ativado: %{value}', 'ntpEnabled': 'NTP ativado', 'locationPrewarming': 'Pré-aquecimento de Location (Aguardando)', 'locationPrewarmingAccuracy': 'Pré-aquecimento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regra ativada', 'nRulesEnable
+  567310:         r3 = {'studyActive': 'Estudo Ativo', 'studyActiveMessage': 'Participando em "%{studyName}". As configurações são prescritas. Toque para mais.', 'studySettingsLocked': 'A configuração aqui é prescrita pelo investigador. Saia do estudo para alterar estas definições.', 'exporting': 'Exportando Gravação...', 'uploading': 'Enviando Gravação: %{progress}%', 'keepAppOpen': 'Mantenha o app aberto até que o upload seja concluído.'};
+  567311:         r1[93] = r3;
+  567312:         r3 = {'inertialSensors': 'Sensores Inerciais', 'nonInertialSensors': 'Sensores Não Inerciais', 'vision': 'Visão', 'watch': 'Relógio', 'otherSensors': 'Outros Sensores', 'deviceProperties': 'Propriedades do Dispositivo', 'bluetoothBeacons': 'Beacons Bluetooth'};
+  567313:         r1[94] = r3;
+  567314:         r2[17] = r1;
+  567315:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solução de problemas, toque para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Redefinir para Padrões', 'restoreSettingsTitle': 'Restaurar configurações padrão', 'restoreSettingsMessage': 'Tem certeza de que deseja restaurar todas as configurações para os padrões? Os dados coletados não serão afetados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imagens', 'sendPhotosSubtitle': 'Incluir imagens nos dados quando a câmera estiver ativada. Imagens codificadas em string base64 dos bytes JPEG. O modo de vídeo não é suportado.', 'streamDescription': 'Durante a gravação, os dados são transmitidos para o Sensor Logger Cloud, onde você pode acompanhá-los ao vivo no Mission Control e baixá-los como arquivos zip por hora, durante e depois da gravação.', 'streamEnableSubtitle': 'Cada gravação recebe um link privado para seu Stream. Qualquer pessoa com o link pode vê-lo, e ele conta para o seu armazenamento em nuvem.', 'streamSendImagesSubtitle': 'Incluir imagens no Stream quando a câmera estiver ativada. O modo de ví
+  567316:         r3 = {'enable': 'Ativar Stream', 'storageExplanation': 'Os Streams armazenados contam para o seu armazenamento em nuvem.', 'tipAccess': 'Assista ao vivo online no Mission Control. Baixe os arquivos por hora ou acesse tudo com uma API.', 'tipPrivacy': 'Os Streams são privados, mas qualquer pessoa com o link pode vê-los, durante e depois. Redefina o link para revogar o acesso.', 'tipStorage': 'Se o seu armazenamento em nuvem encher, a transmissão para, mas sua gravação continua.', 'tipConnection': 'Se a conexão cair, alguns minutos de dados ficam em buffer e são enviados quando ela voltar. A cópia local está sempre completa.', 'learnMore': 'Saiba mais sobre Streams'};
+  567317:         r1[12] = r3;
+  567318:         r3 = {'recordingMechanism': 'Mecanismo de Gravação', 'recordingWorkflow': 'Fluxo de Trabalho de Gravação', 'timestamps': 'Timestamps', 'clock': 'Relógio', 'microphone': 'Microfone', 'location': 'Localização', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores Personalizados', 'additionalData': 'Dados Adicionais', 'camera': 'Câmera', 'watch': 'Apple Watch', 'checkpoint': 'Ponto de Verificação', 'standardisation': 'Padronização', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publicação MQTT', 'mqttSubscription': 'Assinatura MQTT', 'pushInterruptions': 'Interrupções', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frequências de Amostragem', 'samplingReference': 'Referência de Amostragem', 'sensorSections': 'Seções de Sensores', 'annotationPresets': 'Predefinições de Anotações', 'exportShareRestore': 'Exportar, Compartilhar e Restaurar', 'deviceSettings': 'Configurações do Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gerenciar Streams', 'streamTips': 'Dicas de Stream', 'audioIndicator': 'Indicador de Áudio'};
+  567319:         r1[16] = r3;
+  567320:         r3 = {'confirmBeforeEnding': 'Confirmar Antes de Encerrar', 'confirmBeforeEndingSubtitle': 'Exibe um diálogo ao tocar no botão "Encerrar Gravação" para evitar entradas acidentais.', 'smartName': 'Nome Inteligente', 'smartNameSubtitle': 'Nomeia automaticamente as gravações com base na localização, se o sensor de Localização estiver habilitado.', 'keepAwake': 'Manter Ativo', 'keepAwakeSubtitle': 'Mantém a tela ligada e evita que o dispositivo bloqueie. Útil para gravações de Câmera e Bluetooth que podem não funcionar em segundo plano.', 'keepAwakeOff': 'Desligado', 'keepAwakeOn': 'Ligado', 'keepAwakeOnDim': 'Ligado e Escurecido', 'keepAwakeOnBlack': 'Ligado e Preto', 'proximityLock': 'Bloqueio de Proximidade', 'proximityLockSubtitle': 'Desliga a tela, mesmo que Manter Ativo esteja ligado, durante a gravação quando o sensor de proximidade é acionado. Evita entradas acidentais e economiza bateria quando o telefone está no bolso. Caso contrário, se comporta como se a tela estivesse ligada.', 'inlinePreview': 'Visualização Inline', 'inlinePreviewSubtitle': 'Exibe dados do sensor ao
+  567321:         r1[17] = r3;
+  567322:         r3 = {'workflow': 'Fluxo de Trabalho', 'workflowSubtitle': 'No modo clássico, os dados são salvos em segundo plano para gerenciamento e exportação quando uma gravação termina. No modo integrado, você será solicitado a renomear e exportar. Os dados são sempre salvos independentemente. Gravações encerradas no app do relógio sempre seguem o fluxo de trabalho clássico.', 'workflowClassic': 'Clássico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Armazenar Nomes em Cache', 'cacheNamesSubtitle': 'Quando uma gravação é nomeada no fluxo de trabalho Integrado, armazena o nome e localização em cache para que futuras gravações feitas dentro de ~100m usem-no como padrão.', 'cannotChangeInStudy': 'Você não pode alterar as configurações de fluxo de trabalho enquanto estiver em um estudo.'};
+  567323:         r1[18] = r3;
+  567324:         r3 = {'humanReadable': 'Legível', 'humanReadableSubtitle': 'Nanossegundos de época e segundos decorridos são sempre registrados. Registrar adicionalmente carimbos de data/hora em formato legível.', 'humanReadableSubscription': 'Você precisa de uma assinatura paga para habilitar carimbos de data/hora legíveis. Alternativamente, você pode analisar os carimbos de data/hora de época no pós-processamento por conta própria.', 'timestampFormat': 'Formato do carimbo de data/hora', 'timestampFormatSubtitle': 'Se a coluna de carimbo de data/hora deve estar em hora local ou UTC.'};
+  567325:         r1[19] = r3;
+  567326:         r3 = {'infoText': 'Escolha como os carimbos de data/hora são gerados para as medições.', 'deviceClockSubtitle': 'Usar o relógio do dispositivo para carimbos de data/hora. Pode apresentar desvios ao longo do tempo ou variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar carimbos de data/hora com um servidor Network Time Protocol (NTP). Útil para alinhar medições entre dispositivos.', 'ntpSubscription': 'Você precisa de uma assinatura paga para habilitar a sincronização de tempo NTP.'};
+  567327:         r1[20] = r3;
+  567328:         r3 = {'checkpoint': 'Ativar Ponto de Verificação', 'checkpointSubtitle': 'As gravações serão divididas automaticamente no intervalo especificado, sem interrupção.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Use junto com Backup para dividir e enviar gravações longas automaticamente, sem etapas manuais.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora do Dia', 'modeSubtitle': 'Em Relativo, o intervalo é contado a partir do início da gravação. Em Hora do Dia, o intervalo é contado a partir da meia-noite no horário local deste dispositivo.', 'scheduleDay': 'à meia-noite', 'scheduleHalfDay': 'à meia-noite e ao meio-dia', 'scheduleHour': 'a cada hora em ponto', 'scheduleEvery': 'a cada {{value}} horas a partir da meia-noite'};
+  567329:         r1[21] = r3;
+  567330:         r3 = {'startStopTone': 'Tom de Início e Parada', 'startStopToneSubtitle': 'Toca um som quando a gravação começa e para.', 'previewStart': 'Início da Gravação', 'previewStop': 'Fim da Gravação', 'intervalTone': 'Lembrete de Intervalo', 'intervalToneSubtitle': 'Toca um tom periódico durante a gravação como lembrete. Pode interferir com o sensor de microfone.', 'toneType': 'Tipo de Tom', 'preview': 'Pré-visualizar Tom', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Alterar', 'everySeconds': 'A cada {{value}} segundos', 'everyMinutes': 'A cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Insira um intervalo entre 1 e 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Insira um número inteiro entre 1 e 86.400.'};
+  567331:         r1[22] = r3;
+  567332:         r3 = {'uncalibratedValues': 'Valores Não Calibrados', 'uncalibratedValuesSubtitle': 'Escolha quais fluxos do acelerómetro, giroscópio e magnetómetro são guardados. Não Calibrado regista valores brutos para pós-processamento de baixo nível ou fusão personalizada. Os outros sensores e fluxos fundidos como orientação e gravidade não são afetados.', 'calibratedOnly': 'Só Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Só Não Calibrado', 'uncalibratedOnlyWarning': 'Os fluxos calibrados não são guardados. A maioria das ferramentas espera estes ficheiros.', 'uncalibratedUnavailableWarning': 'Este dispositivo não tem acelerómetro não calibrado, por isso não serão gravados quaisquer dados do acelerómetro. Escolha Ambos ou Só Calibrado.', 'additionalLocationData': 'Dados de Localização Adicionais', 'additionalLocationDataSubtitle': 'Por padrão, apenas a localização fundida é registrada. Registra medições adicionais apenas do GPS e apenas da rede.', 'learnMoreLocation': 'Saiba Mais Sobre Dados de Localização', 'additionalOrientationData': 'Dados de Orientação Adicionais', 'additionalO
+  567333:         r1[23] = r3;
+  567334:         r3 = {'highRateMotion': 'Movimento do Pulso de Alta Frequência', 'highRateMotionSubtitle': 'Apenas nos modelos mais recentes do Apple Watch. Movimento do pulso a uma frequência mais alta e dados não calibrados a uma frequência ainda mais alta. Ficheiros maiores e maior consumo de bateria.', 'learnMoreHighRateMotion': 'Saiba Mais Sobre Movimento do Pulso de Alta Frequência'};
+  567335:         r1[24] = r3;
+  567336:         r3 = {'cameraType': 'Tipo de Câmera', 'cameraTypeSubtitle': 'Qual câmera usar quando o sensor de câmera estiver habilitado.', 'cameraTypeFront': 'Frontal', 'cameraTypeRear': 'Traseira', 'cameraFlash': 'Flash da Câmera', 'cameraFlashSubtitle': 'Se deve usar o flash.', 'cameraFlashOn': 'Ligado', 'cameraFlashOff': 'Desligado', 'cameraFlashAuto': 'Automático', 'imageQuality': 'Qualidade da Imagem', 'imageQualitySubtitle': 'Maior qualidade usa mais armazenamento.', 'imageQualityLowest': 'Mais Baixa', 'imageQualityLow': 'Baixa', 'imageQualityMedium': 'Média', 'imageQualityHigh': 'Alta', 'cameraMode': 'Modo da Câmera', 'cameraModeSubtitle': 'Imagens captura fotos em qualidade máxima. Snapshot ignora o pipeline padrão de processamento de imagem para capturas mais rápidas. Vídeo grava continuamente como um único arquivo de vídeo. Para ativar som no modo vídeo, ative também o sensor de Microfone. Ajuste os intervalos de imagem e snapshot em Frequências de Amostragem.', 'cameraModeImages': 'Imagens', 'cameraModeVideo': 'Vídeo', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot':
+  567337:         r1[25] = r3;
+  567338:         r3 = {'microphoneQuality': 'Qualidade do Microfone', 'microphoneQualitySubtitle': 'Lossless tem a mais alta qualidade, mas cria arquivos maiores. Somente Volume registra apenas o volume do áudio em dBFS, sem áudio.', 'viewMicrophoneReference': 'Ver Referência do Microfone'};
+~~~
+
+#### Hit 9: pseudo-source line 567605
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567591:         r2[16] = r1;
+  567592:         r1 = {'annotationHint': '녹화 세션 중에 주석을 추가하려면 로거 화면에서 연필 아이콘을 탭하세요. 길게 누르면 지속 시간을 조절할 수 있습니다.', 'loadingData': '불러오는 중 %{progress}%', 'samplingThinned': '전체 데이터 표시 중. 샘플링 1:%{stride}.', 'samplingCutOff': '데이터의 처음 %{percent}% 표시 중.', 'samplingCutOffThinned': '데이터의 처음 %{percent}% 표시 중. 샘플링 1:%{stride}.', 'samplingInfoTitle': '샘플링된 데이터', 'samplingInfo': '플롯을 빠르게 유지하기 위해 %{stride}개 샘플 중 1개를 표시합니다. 모든 샘플을 얻으려면 녹화를 내보내세요.', 'samplingLoadAll': '탭하여 모두 불러오세요.', 'samplingMetricsFootnote': '이 지표는 표시된 샘플로 계산됩니다.', 'exportPlot': '그래프 내보내기', 'secondsElapsed': '경과 시간(초)', 'buildDashboard': '스토리 만들기', 'stopPlaying': '재생 중지', 'startPlaying': '재생 시작', 'noImages': '이미지 없음', 'noImagesSubtitle': '이 세션 동안 이미지가 기록되지 않았습니다. 이미지를 캡처하려면 카메라 뷰파인더가 화면에 표시되고 휴대폰 화면이 켜져 있어야 합니다.', 'tapToExpand': '이미지를 탭하여 확대', 'showingFiles': '%{count}개 파일 표시', 'imageN': '이미지 %{n}', 'noData': '데이터 없음', 'noMqttData': '이 세션 동안 MQTT 메시지가 기록되지 않았습니다. 메시지가 전송되지 않았거나 브로커 연결에 실패했을 수 있습니다.', 'noSensorData': '이 센서가 데이터를 보고하지 않았습니다. 센서 권한 부족 또는 낮은 샘플링 주파수 때문일 수 있습니다.', 'noSensorDataExtended': '이 센서가 데이터를 보고하지 않았습니다. 권한 부족, 낮은 샘플링 주파
+  567593:         r2[17] = r1;
+  567594:         r1 = {'startRecording': '녹화 시작', 'end': '종료', 'endRecording': '녹화 종료', 'paused': '일시정지', 'seconds': '초', 'note': '참고:', 'httpPush': 'HTTP 푸시', 'httpPushDataDropped': 'HTTP 푸시: 데이터 누락됨', 'skipWriting': '스트리밍만, 로컬 녹음 없음', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 푸시', 'mqttPushDataDropped': 'MQTT 푸시: 데이터 누락됨', 'pushInterruptionNotificationBody': '데이터가 전달되지 않고 있습니다. 연결과 서버를 확인하세요.', 'mqttSubscribe': 'MQTT 구독', 'meshtasticPush': 'Meshtastic 푸시', 'meshtasticPushLastSent': 'Meshtastic 푸시 (마지막 전송 %{time})', 'coordinatesCloaked': '좌표 숨김', 'checkpointEnabledHour': '체크포인트 활성화 (매시간)', 'checkpointEnabledHours': '체크포인트 활성화 (%{value}시간마다)', 'checkpointEnabledSchedule': '%{value} 체크포인트 활성화', 'ntpEnabled': 'NTP 활성화', 'locationPrewarming': 'Location 예열 (대기 중)', 'locationPrewarmingAccuracy': 'Location 예열 (±%{accuracy} m)', 'oneRuleEnabled': '1개 규칙 활성화', 'nRulesEnabled': '%{count}개 규칙 활성화', 'endRecordingConfirm': '이 녹화 세션을 종료하시겠습니까?', 'continueRecording': '녹화 계속', 'recordingTapToWake': '녹화 중 (탭하여 깨우기)', 'endNow': '지금 종료', 'renameRecording': '녹화 이름 변경', 'saveAndExport': '저장 및 내보내기', 'annotations': '주석',
+  567595:         r3 = {'studyActive': '연구 활성', 'studyActiveMessage': '"%{studyName}"에 참여 중. 설정이 지정되었습니다. 자세히 알아보려면 탭하세요.', 'studySettingsLocked': '이 설정은 연구자가 지정한 것입니다. 변경하려면 연구를 탈퇴하세요.', 'exporting': '녹화 내보내는 중...', 'uploading': '녹화 업로드 중: %{progress}%', 'keepAppOpen': '업로드가 완료될 때까지 앱을 열어 두세요.'};
+  567596:         r1[93] = r3;
+  567597:         r3 = {'inertialSensors': '관성 센서', 'nonInertialSensors': '비관성 센서', 'vision': '비전', 'watch': '워치', 'otherSensors': '기타 센서', 'deviceProperties': '장치 속성', 'bluetoothBeacons': '블루투스 기기'};
+  567598:         r1[94] = r3;
+  567599:         r2[18] = r1;
+  567600:         r1 = {'language': '언어', 'troubleshooting': '문제 해결을 위해 tszheichoi.com/sensorloggerhelp를 방문하세요', 'resetToDefaults': '기본값으로 재설정', 'restoreSettingsTitle': '설정을 기본값으로 복원', 'restoreSettingsMessage': '모든 설정을 기본값으로 복원하시겠습니까? 수집된 데이터에는 영향을 미치지 않습니다.', 'restore': '복원', 'sendPhotos': '이미지 전송', 'sendPhotosSubtitle': '카메라 활성화 시 페이로드에 이미지를 포함합니다. 이미지는 JPEG 바이트의 base64 문자열로 인코딩됩니다. 동영상 모드는 지원되지 않습니다.', 'streamDescription': '녹화 중 데이터가 Sensor Logger Cloud로 스트리밍되며, Mission Control에서 실시간으로 확인하고 녹화 중과 녹화 후에 시간별 zip 파일로 다운로드할 수 있습니다.', 'streamEnableSubtitle': '각 녹화에는 해당 Stream으로 연결되는 비공개 링크가 생성됩니다. 링크가 있는 사람은 누구나 볼 수 있으며, 클라우드 저장 공간에 포함됩니다.', 'streamSendImagesSubtitle': '카메라가 활성화되어 있으면 이미지를 Stream에 포함합니다. 비디오 모드는 지원되지 않습니다.', 'manageStreamsDescription': '녹화의 세부 정보를 열어 해당 Stream을 보거나 공유하거나 삭제할 수 있습니다. 이 기기에서 삭제한 녹화의 Stream을 포함해 모든 Stream을 보려면 Sensor Logger Cloud에서 이메일을 인증한 다음, 해당 이메일로 sensorlogger.app/account에 접속하세요.', 'stream': null, 'skipWritingTitle': '로컬 저장 건너뛰기', 'skipWritingSubtitle': '공간을 절약하기 위해 기기에 데이터를 저장하지 않고 서버로만 스트리밍합니다. 전송에 실패하면 데이터가 손실됩니다.', 'paid': '유료', 'sectionTitle': null, 'reco
+  567601:         r3 = {'enable': 'Stream 활성화', 'storageExplanation': '저장된 Stream은 클라우드 저장 공간에 포함됩니다.', 'tipAccess': 'Mission Control에서 온라인으로 실시간 시청하세요. 시간별 파일을 다운로드하거나 API로 모든 데이터에 접근할 수 있습니다.', 'tipPrivacy': 'Stream은 비공개이지만 링크가 있는 사람은 누구나 녹화 중과 녹화 후에 볼 수 있습니다. 접근을 취소하려면 링크를 재설정하세요.', 'tipStorage': '클라우드 저장 공간이 가득 차면 스트리밍은 중지되지만 녹화는 계속됩니다.', 'tipConnection': '연결이 끊기면 몇 분 분량의 데이터가 버퍼에 저장되었다가 연결이 돌아오면 전송됩니다. 로컬 사본은 항상 완전합니다.', 'learnMore': 'Streams 자세히 알아보기'};
+  567602:         r1[12] = r3;
+  567603:         r3 = {'recordingMechanism': '녹화 메커니즘', 'recordingWorkflow': '녹화 워크플로', 'timestamps': '타임스탬프', 'clock': '시계', 'microphone': '마이크', 'location': '위치', 'bluetooth': '블루투스', 'customDecoders': '사용자 지정 디코더', 'additionalData': '추가 데이터', 'camera': '카메라', 'watch': 'Apple Watch', 'checkpoint': '체크포인트', 'standardisation': '표준화', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT 게시', 'mqttSubscription': 'MQTT 구독', 'pushInterruptions': '중단', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '샘플링 주파수', 'samplingReference': '샘플링 참조', 'sensorSections': '센서 섹션', 'annotationPresets': '주석 프리셋', 'exportShareRestore': '내보내기, 공유 및 복원', 'deviceSettings': '장치 설정', 'language': '언어', 'manageStreams': 'Stream 관리', 'streamTips': 'Stream 팁', 'audioIndicator': '오디오 표시기'};
+  567604:         r1[16] = r3;
+  567605:         r3 = {'confirmBeforeEnding': '종료 전 확인', 'confirmBeforeEndingSubtitle': "실수로 입력하는 것을 방지하기 위해 '녹화 종료' 버튼을 탭할 때 대화 상자를 표시합니다.", 'smartName': '스마트 이름', 'smartNameSubtitle': '위치 센서가 활성화된 경우 위치를 기반으로 녹화에 자동으로 이름을 지정합니다.', 'keepAwake': '화면 켜짐 유지', 'keepAwakeSubtitle': '화면을 켜진 상태로 유지하고 장치가 잠기는 것을 방지합니다. 백그라운드에서 작동하지 않을 수 있는 카메라 및 블루투스 녹화에 유용합니다.', 'keepAwakeOff': '꺼짐', 'keepAwakeOn': '켜짐', 'keepAwakeOnDim': '켜짐 및 어둡게', 'keepAwakeOnBlack': '켜짐 및 검은 화면', 'proximityLock': '근접 잠금', 'proximityLockSubtitle': '화면 켜짐 유지가 켜져 있어도 녹화 중 근접 센서가 트리거되면 화면을 끕니다. 휴대폰이 주머니에 있을 때 실수로 입력하는 것을 방지하고 배터리를 절약합니다. 그렇지 않으면 화면이 켜져 있는 것처럼 동작합니다.', 'inlinePreview': '인라인 미리보기', 'inlinePreviewSubtitle': '녹화 중 실시간 센서 데이터를 표시합니다. 리소스가 제한된 장치에서는 성능에 영향을 줄 수 있습니다.', 'liveActivity': '실시간 현황', 'liveActivitySubtitle': '잠금 화면과 Dynamic Island에 녹화 타이머를 표시하고 주석 추가 또는 중지 버튼을 제공합니다. 버튼을 누르면 앱이 열립니다.', 'inlinePreviewHistory': '미리보기 기록', 'inlinePreviewHistorySubtitle': '인라인 미리보기에 표시되는 데이터 양을 제어합니다. 기록이 길수록 성능이 저하될 수 있습니다.', 'inlinePreviewHistory50': '짧게', 'inlinePreviewHistory100': '보통', 'inlinePreviewHistory200': '길게', 'startRe
+  567606:         r1[17] = r3;
+  567607:         r3 = {'workflow': '워크플로', 'workflowSubtitle': '클래식 모드에서는 녹화가 종료될 때 백그라운드에서 데이터가 저장되어 관리 및 내보내기가 수행됩니다. 통합 모드에서는 이름을 변경하고 내보내도록 메시지가 표시됩니다. 데이터는 항상 저장됩니다. 워치 앱에서 종료된 녹화는 항상 클래식 워크플로를 따릅니다.', 'workflowClassic': '클래식', 'workflowIntegrated': '통합', 'cacheNames': '이름 캐시', 'cacheNamesSubtitle': '통합 워크플로에서 녹화에 이름이 지정되면 이름과 위치를 캐시하여 향후 ~100m 이내에서 수행된 녹화가 기본적으로 사용하도록 합니다.', 'cannotChangeInStudy': '연구 중에는 워크플로 설정을 변경할 수 없습니다.'};
+  567608:         r1[18] = r3;
+  567609:         r3 = {'humanReadable': '읽기 쉬운 형식', 'humanReadableSubtitle': '에포크 나노초와 경과 초는 항상 기록됩니다. 추가로 읽기 쉬운 형식으로 타임스탬프를 기록합니다.', 'humanReadableSubscription': '읽기 쉬운 타임스탬프를 활성화하려면 유료 구독이 필요합니다. 또는 에포크 타임스탬프를 직접 후처리에서 파싱할 수 있습니다.', 'timestampFormat': '타임스탬프 형식', 'timestampFormatSubtitle': '타임스탬프 열이 현지 시간 또는 UTC여야 하는지 여부.'};
+  567610:         r1[19] = r3;
+  567611:         r3 = {'infoText': '측정에 대한 타임스탬프 생성 방법을 선택하세요.', 'deviceClockSubtitle': '타임스탬프에 기기 시계를 사용합니다. 시간이 지남에 따라 오차가 생기거나 기기마다 다를 수 있습니다.', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) 서버와 타임스탬프를 동기화합니다. 기기 간 측정을 정렬하는 데 유용합니다.', 'ntpSubscription': 'NTP 시간 동기화를 활성화하려면 유료 구독이 필요합니다.'};
+  567612:         r1[20] = r3;
+  567613:         r3 = {'checkpoint': '체크포인트 활성화', 'checkpointSubtitle': '녹화는 지정된 간격으로 중단 없이 자동으로 분할됩니다.', 'interval': '간격', 'hour': '1시간', 'hours': '{{value}}시간', 'backupCallout': '백업과 함께 사용하면 긴 녹화를 자동으로 나누어 업로드하며, 수동 작업이 필요 없습니다.', 'mode': '시점', 'modeRelative': '상대', 'modeTimeOfDay': '시각', 'modeSubtitle': '상대에서는 녹화가 시작된 시점부터 간격이 계산됩니다. 시각에서는 이 기기의 현지 시간으로 자정부터 간격이 계산됩니다.', 'scheduleDay': '자정에', 'scheduleHalfDay': '자정과 정오에', 'scheduleHour': '매 정시에', 'scheduleEvery': '자정부터 {{value}}시간마다'};
+  567614:         r1[21] = r3;
+  567615:         r3 = {'startStopTone': '시작 및 종료 톤', 'startStopToneSubtitle': '녹음이 시작되고 멈출 때 차임을 재생합니다.', 'previewStart': '녹음 시작', 'previewStop': '녹음 종료', 'intervalTone': '간격 알림', 'intervalToneSubtitle': '녹음 중 알림으로 주기적으로 톤을 재생합니다. 마이크 센서에 간섭할 수 있습니다.', 'toneType': '톤 유형', 'preview': '톤 미리듣기', 'sec': '{{value}}초', 'min': '{{value}}분', 'custom': '사용자 지정', 'change': '변경', 'everySeconds': '{{value}}초마다', 'everyMinutes': '{{value}}분마다', 'intervalPromptTitle': '간격 (초)', 'intervalPromptMessage': '1에서 86,400초 (24시간) 사이의 간격을 입력하세요.', 'invalidInterval': '잘못된 간격', 'invalidIntervalMessage': '1에서 86,400 사이의 정수를 입력하세요.'};
+  567616:         r1[22] = r3;
+  567617:         r3 = {'uncalibratedValues': '보정되지 않은 값', 'uncalibratedValuesSubtitle': '가속도계, 자이로스코프, 자기계의 어떤 스트림을 저장할지 선택하세요. 미보정은 저수준 후처리나 커스텀 퓨전을 위한 원시 값을 기록합니다. 다른 센서와 방향, 중력 등 퓨전 스트림에는 영향이 없습니다.', 'calibratedOnly': '보정만', 'both': '둘 다', 'uncalibratedOnly': '미보정만', 'uncalibratedOnlyWarning': '보정된 스트림은 저장되지 않습니다. 대부분의 도구는 이 파일을 필요로 합니다.', 'uncalibratedUnavailableWarning': '이 기기에는 미보정 가속도계가 없어 가속도계 데이터가 전혀 기록되지 않습니다. 둘 다 또는 보정만을 선택하세요.', 'additionalLocationData': '추가 위치 데이터', 'additionalLocationDataSubtitle': '기본적으로 융합된 위치만 기록됩니다. GPS 전용 및 네트워크 전용의 추가 측정을 기록합니다.', 'learnMoreLocation': '위치 데이터에 대해 자세히 알아보기', 'additionalOrientationData': '추가 방향 데이터', 'additionalOrientationDataSubtitle': '활성화하면 다음 방향 센서가 기록됩니다:', 'learnMoreOrientation': '방향 데이터에 대해 자세히 알아보기'};
+  567618:         r1[23] = r3;
+  567619:         r3 = {'highRateMotion': '고속 손목 모션', 'highRateMotionSubtitle': '최신 Apple Watch 모델 전용. 손목 모션을 더 높은 속도로, 보정되지 않은 데이터를 그보다 더 높은 속도로 기록합니다. 파일이 커지고 배터리 사용량이 늘어납니다.', 'learnMoreHighRateMotion': '고속 손목 모션에 대해 자세히 알아보기'};
+  567620:         r1[24] = r3;
+  567621:         r3 = {'cameraType': '카메라 유형', 'cameraTypeSubtitle': '카메라 센서가 활성화될 때 사용할 카메라.', 'cameraTypeFront': '전면', 'cameraTypeRear': '후면', 'cameraFlash': '카메라 플래시', 'cameraFlashSubtitle': '플래시 사용 여부.', 'cameraFlashOn': '켜짐', 'cameraFlashOff': '꺼짐', 'cameraFlashAuto': '자동', 'imageQuality': '이미지 품질', 'imageQualitySubtitle': '높은 품질은 더 많은 저장 공간을 사용합니다.', 'imageQualityLowest': '최저', 'imageQualityLow': '낮음', 'imageQualityMedium': '중간', 'imageQualityHigh': '높음', 'cameraMode': '카메라 모드', 'cameraModeSubtitle': '이미지는 최고 품질의 사진을 촬영합니다. 스냅샷은 표준 이미지 처리 파이프라인을 우회하여 더 빠르게 촬영합니다. 비디오는 단일 비디오 파일로 연속 녹화합니다. 비디오 모드에서 소리를 활성화하려면 마이크 센서도 켜세요. 이미지 및 스냅샷 간격은 샘플링 주파수에서 조정하세요.', 'cameraModeImages': '이미지', 'cameraModeVideo': '비디오', 'cameraModeSnapshot': '스냅샷', 'notSupportedInSnapshot': '스냅샷 모드에서는 지원되지 않습니다.', 'captureDepth': '깊이 캡처', 'captureDepthImage': '이미지', 'captureDepthImageDepth': '이미지 + 깊이', 'depthNotSupportedInVideo': '깊이 데이터는 비디오 모드에서 지원되지 않습니다.', 'captureDepthDescription': '이미지 파일에 깊이 데이터가 포함되어 촬영됩니다.', 'captureDepthCamera': '선택한 카메라는 %{camera}입니다.', 'captureDepthSupported': '이 장치는 깊이 데이터를 지원합니다.', 'cap
+  567622:         r1[25] = r3;
+  567623:         r3 = {'microphoneQuality': '마이크 품질', 'microphoneQualitySubtitle': '무손실은 최고 품질이지만 더 큰 파일을 생성합니다. 음량만은 오디오 없이 dBFS로 오디오 음량만 기록합니다.', 'viewMicrophoneReference': '마이크 참조 보기'};
+~~~
+
+#### Hit 10: pseudo-source line 567888
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567874:         r2[16] = r1;
+  567875:         r1 = {'annotationHint': 'रिकॉर्डिंग सत्र के दौरान एनोटेशन जोड़ने के लिए, लॉगर स्क्रीन पर पेंसिल आइकन पर टैप करें। अवधि को नियंत्रित करने के लिए दबाए रखें।', 'loadingData': 'लोड हो रहा है %{progress}%', 'samplingThinned': 'सभी डेटा दिखाया जा रहा है। सैंपलिंग 1:%{stride}।', 'samplingCutOff': 'डेटा का पहला %{percent}% दिखाया जा रहा है।', 'samplingCutOffThinned': 'डेटा का पहला %{percent}% दिखाया जा रहा है। सैंपलिंग 1:%{stride}।', 'samplingInfoTitle': 'सैंपल किया गया डेटा', 'samplingInfo': 'प्लॉट को तेज़ रखने के लिए, प्लॉट हर %{stride} नमूनों में से 1 दिखाता है। सभी नमूने पाने के लिए रिकॉर्डिंग एक्सपोर्ट करें।', 'samplingLoadAll': 'सब लोड करने के लिए टैप करें।', 'samplingMetricsFootnote': 'ये मेट्रिक्स दिखाए गए नमूनों से गणना किए गए हैं।', 'exportPlot': 'ग्राफ़ निर्यात करें', 'secondsElapsed': 'बीते हुए सेकंड', 'buildDashboard': 'स्टोरी बनाएं', 'stopPlaying': 'बजाना बंद करें', 'startPlaying': 'बजाना शुरू करें', 'noImages': 'कोई छवि नहीं', 'noImagesSubtitle': 'इस सत्र के दौरान कोई छवि रिकॉर्ड नहीं की गई। छवि कैप्चर करने के लिए, कैमरा व्यूफाइंडर स्क्रीन पर दिखाई देना चाहिए और फोन की
+  567876:         r2[17] = r1;
+  567877:         r1 = {'startRecording': 'रिकॉर्डिंग शुरू करें', 'end': 'समाप्त', 'endRecording': 'रेकॉर्ड बंद', 'paused': 'रुका हुआ', 'seconds': 'सेकंड', 'note': 'नोट:', 'httpPush': 'HTTP पुश', 'httpPushDataDropped': 'HTTP पुश: डेटा छूट गया', 'skipWriting': 'केवल स्ट्रीम, स्थानीय रिकॉर्डिंग नहीं', 'mqtt': 'MQTT', 'mqttPush': 'MQTT पुश', 'mqttPushDataDropped': 'MQTT पुश: डेटा छूट गया', 'pushInterruptionNotificationBody': 'डेटा नहीं पहुंच रहा है। अपना कनेक्शन और सर्वर जांचें।', 'mqttSubscribe': 'MQTT सब्सक्राइब', 'meshtasticPush': 'Meshtastic पुश', 'meshtasticPushLastSent': 'Meshtastic पुश (अंतिम बार भेजा गया %{time})', 'coordinatesCloaked': 'निर्देशांक छिपाए गए', 'checkpointEnabledHour': 'चेकपॉइंट सक्षम (हर घंटे)', 'checkpointEnabledHours': 'चेकपॉइंट सक्षम (हर %{value} घंटे)', 'checkpointEnabledSchedule': 'चेकपॉइंट सक्षम (%{value})', 'ntpEnabled': 'NTP सक्षम', 'locationPrewarming': 'Location प्री-वार्मिंग (प्रतीक्षा में)', 'locationPrewarmingAccuracy': 'Location प्री-वार्मिंग (±%{accuracy} m)', 'oneRuleEnabled': '1 नियम सक्षम', 'nRulesEnabled': '%{count} नियम सक्षम', 'endRecordingConfirm': 'क
+  567878:         r3 = {'studyActive': 'अध्ययन सक्रिय है', 'studyActiveMessage': '"%{studyName}" में भाग ले रहे हैं। सेटिंग्स निर्धारित हैं। अधिक जानकारी के लिए टैप करें।', 'studySettingsLocked': 'यहाँ की सेटिंग्स शोधकर्ता द्वारा निर्धारित हैं। इन्हें बदलने के लिए अध्ययन छोड़ें।', 'exporting': 'रिकॉर्डिंग निर्यात की जा रही है...', 'uploading': 'रिकॉर्डिंग अपलोड की जा रही है: %{progress}%', 'keepAppOpen': 'अपलोड पूरा होने तक ऐप खुला रखें।'};
+  567879:         r1[93] = r3;
+  567880:         r3 = {'inertialSensors': 'जड़त्वीय सेंसर', 'nonInertialSensors': 'गैर-जड़त्वीय सेंसर', 'vision': 'विज़न', 'watch': 'वॉच', 'otherSensors': 'अन्य सेंसर', 'deviceProperties': 'डिवाइस गुण', 'bluetoothBeacons': 'ब्लूटूथ डिवाइस'};
+  567881:         r1[94] = r3;
+  567882:         r2[18] = r1;
+  567883:         r1 = {'language': 'भाषा', 'troubleshooting': 'समस्या निवारण के लिए, tszheichoi.com/sensorloggerhelp पर जाने के लिए टैप करें', 'resetToDefaults': 'डिफ़ॉल्ट पर रीसेट करें', 'restoreSettingsTitle': 'सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करें', 'restoreSettingsMessage': 'क्या आप वाकई सभी सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करना चाहते हैं? आपके एकत्रित डेटा पर कोई प्रभाव नहीं पड़ेगा।', 'restore': 'पुनर्स्थापित करें', 'sendPhotos': 'छवियाँ भेजें', 'sendPhotosSubtitle': 'कैमरा सक्षम होने पर पेलोड में छवियाँ शामिल करें। छवियाँ JPEG बाइट्स की base64 स्ट्रिंग में एन्कोड की जाती हैं। वीडियो मोड समर्थित नहीं है।', 'streamDescription': 'रिकॉर्डिंग के दौरान डेटा Sensor Logger Cloud पर स्ट्रीम होता है, जहाँ आप इसे Mission Control में लाइव देख सकते हैं और रिकॉर्डिंग के दौरान और बाद में प्रति घंटे की zip फ़ाइलों के रूप में डाउनलोड कर सकते हैं।', 'streamEnableSubtitle': 'हर रिकॉर्डिंग को उसके Stream का एक निजी लिंक मिलता है। लिंक वाला कोई भी व्यक्ति इसे देख सकता है, और यह आपके क्लाउड स्टोरेज में गिना जाता है।', 'streamSendImagesSubtitle': 'कैमरा सक्षम होने पर Stream में छवियाँ शामिल करें। वीडि
+  567884:         r3 = {'enable': 'Stream सक्षम करें', 'storageExplanation': 'संग्रहीत Streams आपके क्लाउड स्टोरेज में गिने जाते हैं।', 'tipAccess': 'Mission Control में ऑनलाइन लाइव देखें। हर घंटे की फ़ाइलें डाउनलोड करें या API से सब कुछ एक्सेस करें।', 'tipPrivacy': 'Streams निजी हैं, लेकिन लिंक वाला कोई भी व्यक्ति उन्हें रिकॉर्डिंग के दौरान और बाद में देख सकता है। एक्सेस हटाने के लिए लिंक रीसेट करें।', 'tipStorage': 'अगर आपका क्लाउड स्टोरेज भर जाता है, तो स्ट्रीमिंग रुक जाती है, लेकिन आपकी रिकॉर्डिंग जारी रहती है।', 'tipConnection': 'कनेक्शन टूटने पर कुछ मिनट का डेटा बफ़र होता है और कनेक्शन लौटने पर भेजा जाता है। लोकल कॉपी हमेशा पूरी रहती है।', 'learnMore': 'Streams के बारे में और जानें'};
+  567885:         r1[12] = r3;
+  567886:         r3 = {'recordingMechanism': 'रिकॉर्डिंग तंत्र', 'recordingWorkflow': 'रिकॉर्डिंग वर्कफ़्लो', 'timestamps': 'टाइमस्टैम्प', 'clock': 'घड़ी', 'microphone': 'माइक्रोफोन', 'location': 'स्थान', 'bluetooth': 'ब्लूटूथ', 'customDecoders': 'कस्टम डिकोडर', 'additionalData': 'अतिरिक्त डेटा', 'camera': 'कैमरा', 'watch': 'Apple Watch', 'checkpoint': 'चेकपॉइंट', 'standardisation': 'मानकीकरण', 'httpPush': 'HTTP पुश', 'mqttPublishing': 'MQTT पब्लिशिंग', 'mqttSubscription': 'MQTT सब्सक्रिप्शन', 'pushInterruptions': 'रुकावटें', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'सैंपलिंग फ्रीक्वेंसी', 'samplingReference': 'सैंपलिंग संदर्भ', 'sensorSections': 'सेंसर अनुभाग', 'annotationPresets': 'एनोटेशन प्रीसेट', 'exportShareRestore': 'निर्यात, साझा करें और पुनर्स्थापित करें', 'deviceSettings': 'डिवाइस सेटिंग्स', 'language': 'भाषा', 'manageStreams': 'Streams प्रबंधित करें', 'streamTips': 'Stream सुझाव', 'audioIndicator': 'ऑडियो संकेतक'};
+  567887:         r1[16] = r3;
+  567888:         r3 = {'confirmBeforeEnding': 'समाप्त करने से पहले पुष्टि करें', 'confirmBeforeEndingSubtitle': 'आकस्मिक इनपुट को रोकने के लिए "रिकॉर्डिंग समाप्त करें" बटन टैप करते समय एक संवाद प्रदर्शित करता है।', 'smartName': 'स्मार्ट नाम', 'smartNameSubtitle': 'यदि स्थान सेंसर सक्षम है, तो स्थान के आधार पर रिकॉर्डिंग का नाम स्वचालित रूप से दें।', 'keepAwake': 'स्क्रीन चालू रखें', 'keepAwakeSubtitle': 'स्क्रीन को चालू रखता है और डिवाइस को लॉक होने से रोकता है। कैमरा और ब्लूटूथ रिकॉर्डिंग के लिए उपयोगी है जो पृष्ठभूमि में काम नहीं कर सकते हैं।', 'keepAwakeOff': 'बंद', 'keepAwakeOn': 'चालू', 'keepAwakeOnDim': 'चालू और मंद', 'keepAwakeOnBlack': 'चालू और काला', 'proximityLock': 'प्रॉक्सिमिटी लॉक', 'proximityLockSubtitle': "रिकॉर्डिंग के दौरान प्रॉक्सिमिटी सेंसर ट्रिगर होने पर स्क्रीन को बंद कर देता है, भले ही 'स्क्रीन चालू रखें' सक्रिय हो। फोन जेब में होने पर आकस्मिक इनपुट से बचें और बैटरी बचाएं। अन्यथा ऐसा व्यवहार करता है जैसे स्क्रीन चालू हो।", 'inlinePreview': 'इनलाइन पूर्वावलोकन', 'inlinePreviewSubtitle': 'रिकॉर्डिंग के दौरान लाइव सेंसर डेटा प्रदर्शित करें। संसाधन-बाधित उपकरणों पर प्रदर्शन 
+  567889:         r1[17] = r3;
+  567890:         r3 = {'workflow': 'वर्कफ़्लो', 'workflowSubtitle': 'क्लासिक मोड में, रिकॉर्डिंग समाप्त होने पर प्रबंधन और निर्यात के लिए डेटा पृष्ठभूमि में सहेजा जाता है। एकीकृत मोड में, आपको नाम बदलने और निर्यात करने के लिए प्रेरित किया जाएगा। डेटा हमेशा सहेजा जाता है। वॉच ऐप पर समाप्त होने वाली रिकॉर्डिंग हमेशा क्लासिक वर्कफ़्लो का पालन करती हैं।', 'workflowClassic': 'क्लासिक', 'workflowIntegrated': 'एकीकृत', 'cacheNames': 'नामों को कैश करें', 'cacheNamesSubtitle': 'जब एकीकृत वर्कफ़्लो में रिकॉर्डिंग का नाम दिया जाता है, तो नाम और स्थान को कैश करें ताकि ~100 मीटर के भीतर भविष्य की रिकॉर्डिंग डिफ़ॉल्ट रूप से उसी पर सेट हो जाएं।', 'cannotChangeInStudy': 'अध्ययन के दौरान आप वर्कफ़्लो सेटिंग्स नहीं बदल सकते।'};
+  567891:         r1[18] = r3;
+  567892:         r3 = {'humanReadable': 'पठनीय प्रारूप', 'humanReadableSubtitle': 'एपोक नैनोसेकंड और बीता हुआ समय हमेशा लॉग किया जाता है। इसके अतिरिक्त पठनीय प्रारूप में टाइमस्टैम्प लॉग करें।', 'humanReadableSubscription': 'पठनीय टाइमस्टैम्प सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है। वैकल्पिक रूप से, आप स्वयं पोस्ट-प्रोसेसिंग में एपोक टाइमस्टैम्प पार्स कर सकते हैं।', 'timestampFormat': 'टाइमस्टैम्प प्रारूप', 'timestampFormatSubtitle': 'टाइमस्टैम्प कॉलम स्थानीय समय में होना चाहिए या UTC में।'};
+  567893:         r1[19] = r3;
+  567894:         r3 = {'infoText': 'माप के लिए टाइमस्टैम्प कैसे उत्पन्न किए जाएं, यह चुनें।', 'deviceClockSubtitle': 'टाइमस्टैम्प के लिए डिवाइस की घड़ी का उपयोग करें। समय के साथ बदल सकती है या उपकरणों के बीच भिन्न हो सकती है।', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) सर्वर के साथ टाइमस्टैम्प सिंक्रोनाइज़ करें। उपकरणों के बीच माप को संरेखित करने के लिए उपयोगी।', 'ntpSubscription': 'NTP समय सिंक्रोनाइज़ेशन सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है।'};
+  567895:         r1[20] = r3;
+  567896:         r3 = {'checkpoint': 'चेकपॉइंट सक्षम करें', 'checkpointSubtitle': 'रिकॉर्डिंग को निर्दिष्ट अंतराल पर बिना किसी रुकावट के स्वचालित रूप से विभाजित किया जाएगा।', 'interval': 'अंतराल', 'hour': '1 घंटा', 'hours': '{{value}} घंटे', 'backupCallout': 'लंबी रिकॉर्डिंग को स्वचालित रूप से विभाजित और अपलोड करने के लिए बैकअप के साथ उपयोग करें, बिना किसी मैनुअल चरण के।', 'mode': 'समय', 'modeRelative': 'सापेक्ष', 'modeTimeOfDay': 'दिन का समय', 'modeSubtitle': 'सापेक्ष में, अंतराल रिकॉर्डिंग शुरू होने के क्षण से गिना जाता है। दिन का समय में, अंतराल इस डिवाइस के स्थानीय समय में आधी रात से गिना जाता है।', 'scheduleDay': 'आधी रात को', 'scheduleHalfDay': 'आधी रात और दोपहर को', 'scheduleHour': 'हर घंटे की शुरुआत में', 'scheduleEvery': 'आधी रात से हर {{value}} घंटे पर'};
+  567897:         r1[21] = r3;
+  567898:         r3 = {'startStopTone': 'शुरू और बंद टोन', 'startStopToneSubtitle': 'रिकॉर्डिंग शुरू और बंद होने पर ध्वनि बजाता है।', 'previewStart': 'रिकॉर्डिंग शुरू', 'previewStop': 'रिकॉर्डिंग समाप्त', 'intervalTone': 'अंतराल अनुस्मारक', 'intervalToneSubtitle': 'रिकॉर्डिंग के दौरान अनुस्मारक के रूप में समय-समय पर टोन बजाता है। माइक्रोफ़ोन सेंसर में हस्तक्षेप कर सकता है।', 'toneType': 'टोन प्रकार', 'preview': 'टोन सुनें', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'कस्टम', 'change': 'बदलें', 'everySeconds': 'हर {{value}} सेकंड', 'everyMinutes': 'हर {{value}} मिनट', 'intervalPromptTitle': 'अंतराल (सेकंड)', 'intervalPromptMessage': '1 और 86,400 सेकंड (24 घंटे) के बीच अंतराल दर्ज करें।', 'invalidInterval': 'अमान्य अंतराल', 'invalidIntervalMessage': 'कृपया 1 और 86,400 के बीच पूर्ण संख्या दर्ज करें।'};
+  567899:         r1[22] = r3;
+  567900:         r3 = {'uncalibratedValues': 'अनकैलिब्रेटेड मान', 'uncalibratedValuesSubtitle': 'चुनें कि एक्सेलेरोमीटर, जायरोस्कोप और मैग्नेटोमीटर की कौन सी धाराएँ सहेजी जाएँ। अनकैलिब्रेटेड निम्न-स्तरीय पोस्ट-प्रोसेसिंग या कस्टम फ़्यूज़न के लिए कच्चे मान लॉग करता है। अन्य सेंसर और ओरिएंटेशन व ग्रेविटी जैसी फ़्यूज़्ड धाराएँ प्रभावित नहीं होतीं।', 'calibratedOnly': 'केवल कैलिब्रेटेड', 'both': 'दोनों', 'uncalibratedOnly': 'केवल अनकैलिब्रेटेड', 'uncalibratedOnlyWarning': 'कैलिब्रेटेड धाराएँ सहेजी नहीं जाएँगी। अधिकांश टूल इन फ़ाइलों की अपेक्षा करते हैं।', 'uncalibratedUnavailableWarning': 'इस डिवाइस में अनकैलिब्रेटेड एक्सेलेरोमीटर नहीं है, इसलिए एक्सेलेरोमीटर का कोई भी डेटा रिकॉर्ड नहीं होगा। दोनों या केवल कैलिब्रेटेड चुनें।', 'additionalLocationData': 'अतिरिक्त स्थान डेटा', 'additionalLocationDataSubtitle': 'डिफ़ॉल्ट रूप से, केवल फ़्यूज्ड स्थान लॉग किया जाता है। केवल GPS और केवल नेटवर्क से अतिरिक्त मापन लॉग करें।', 'learnMoreLocation': 'स्थान डेटा के बारे में अधिक जानें', 'additionalOrientationData': 'अतिरिक्त ओरिएंटेशन डेटा', 'additionalOrientationDataSubtitle': 'सक्षम होने पर, निम्नलिखित ओरिएं
+  567901:         r1[23] = r3;
+  567902:         r3 = {'highRateMotion': 'हाई-रेट रिस्ट मोशन', 'highRateMotionSubtitle': 'केवल नवीनतम Apple Watch मॉडल पर। कलाई की गति ज़्यादा दर पर और अनकैलिब्रेटेड डेटा उससे भी ज़्यादा दर पर। फ़ाइलें बड़ी होती हैं और बैटरी की खपत बढ़ती है।', 'learnMoreHighRateMotion': 'हाई-रेट रिस्ट मोशन के बारे में अधिक जानें'};
+  567903:         r1[24] = r3;
+  567904:         r3 = {'cameraType': 'कैमरा प्रकार', 'cameraTypeSubtitle': 'जब कैमरा सेंसर सक्षम हो तो किस कैमरे का उपयोग करना है।', 'cameraTypeFront': 'फ्रंट', 'cameraTypeRear': 'रियर', 'cameraFlash': 'कैमरा फ्लैश', 'cameraFlashSubtitle': 'क्या फ्लैश का उपयोग करना है।', 'cameraFlashOn': 'चालू', 'cameraFlashOff': 'बंद', 'cameraFlashAuto': 'ऑटो', 'imageQuality': 'छवि गुणवत्ता', 'imageQualitySubtitle': 'उच्च गुणवत्ता अधिक स्टोरेज का उपयोग करती है।', 'imageQualityLowest': 'सबसे कम', 'imageQualityLow': 'कम', 'imageQualityMedium': 'मध्यम', 'imageQualityHigh': 'उच्च', 'cameraMode': 'कैमरा मोड', 'cameraModeSubtitle': 'छवियां पूर्ण-गुणवत्ता वाली तस्वीरें कैप्चर करता है। स्नैपशॉट तेज़ कैप्चर के लिए मानक इमेज प्रोसेसिंग पाइपलाइन को बायपास करता है। वीडियो एक वीडियो फ़ाइल के रूप में लगातार रिकॉर्ड करता है। वीडियो मोड में ध्वनि सक्षम करने के लिए माइक्रोफ़ोन सेंसर भी चालू करें। छवि और स्नैपशॉट अंतराल सैम्पलिंग फ्रीक्वेंसी में समायोजित करें।', 'cameraModeImages': 'छवियां', 'cameraModeVideo': 'वीडियो', 'cameraModeSnapshot': 'स्नैपशॉट', 'notSupportedInSnapshot': 'स्नैपशॉट मोड में समर्थित नहीं है।', 'captureDe
+  567905:         r1[25] = r3;
+  567906:         r3 = {'microphoneQuality': 'माइक्रोफोन गुणवत्ता', 'microphoneQualitySubtitle': 'लॉसलेस (Lossless) में उच्चतम गुणवत्ता होती है, लेकिन बड़ी फाइलें बनती हैं। लाउडनेस केवल ऑडियो के बिना dBFS में ऑडियो लाउडनेस लॉग करता है।', 'viewMicrophoneReference': 'माइक्रोफोन संदर्भ देखें'};
+~~~
+
+#### Hit 11: pseudo-source line 568171
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568157:         r2[16] = r1;
+  568158:         r1 = {'annotationHint': 'Để thêm chú thích trong phiên ghi, nhấn biểu tượng bút chì trên màn hình Ghi dữ liệu. Nhấn và giữ để điều khiển thời lượng.', 'loadingData': 'Đang tải %{progress}%', 'samplingThinned': 'Đang hiển thị toàn bộ dữ liệu. Lấy mẫu 1:%{stride}.', 'samplingCutOff': 'Đang hiển thị %{percent}% dữ liệu đầu tiên.', 'samplingCutOffThinned': 'Đang hiển thị %{percent}% dữ liệu đầu tiên. Lấy mẫu 1:%{stride}.', 'samplingInfoTitle': 'Dữ liệu đã lấy mẫu', 'samplingInfo': 'Để biểu đồ luôn nhanh, biểu đồ hiển thị 1 trên mỗi %{stride} mẫu. Hãy xuất bản ghi để có tất cả các mẫu.', 'samplingLoadAll': 'Nhấn để tải tất cả.', 'samplingMetricsFootnote': 'Các chỉ số này được tính từ các mẫu đang hiển thị.', 'exportPlot': 'Xuất biểu đồ', 'secondsElapsed': 'Giây đã trôi qua', 'buildDashboard': 'Xây dựng bảng điều khiển', 'stopPlaying': 'Dừng phát', 'startPlaying': 'Bắt đầu phát', 'noImages': 'Không có hình ảnh', 'noImagesSubtitle': 'Không có hình ảnh nào được ghi trong phiên này. Để chụp ảnh, khung ngắm camera phải hiển thị trên màn hình và màn hình điện thoại phải bật.', 'tapToExp
+  568159:         r2[17] = r1;
+  568160:         r1 = {'startRecording': 'Bắt đầu ghi', 'end': 'Kết thúc', 'endRecording': 'Kết thúc ghi', 'paused': 'Đã tạm dừng', 'seconds': 'giây', 'note': 'Ghi chú:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Đã bỏ dữ liệu', 'skipWriting': 'Chỉ Truyền Phát, Không Lưu Bản Ghi Cục Bộ', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Đã bỏ dữ liệu', 'pushInterruptionNotificationBody': 'Dữ liệu không đến được. Hãy kiểm tra kết nối và máy chủ của bạn.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (gửi lần cuối %{time})', 'coordinatesCloaked': 'Tọa độ đã che', 'checkpointEnabledHour': 'Đã bật điểm kiểm tra mỗi giờ', 'checkpointEnabledHours': 'Đã bật điểm kiểm tra mỗi %{value} giờ', 'checkpointEnabledSchedule': 'Đã bật điểm kiểm tra %{value}', 'ntpEnabled': 'Đã bật NTP', 'locationPrewarming': 'Làm nóng trước Location (Đang chờ)', 'locationPrewarmingAccuracy': 'Làm nóng trước Location (±%{accuracy} m)', 'oneRuleEnabled': '1 quy tắc đã bật', 'nRulesEnabled': '%{count} quy tắc đã bật
+  568161:         r3 = {'studyActive': 'Nghiên cứu đang hoạt động', 'studyActiveMessage': 'Đang tham gia "%{studyName}". Cài đặt được quy định. Nhấn để biết thêm.', 'studySettingsLocked': 'Cấu hình ở đây được quy định bởi người nghiên cứu. Rời khỏi nghiên cứu để thay đổi.', 'exporting': 'Đang xuất bản ghi...', 'uploading': 'Đang tải bản ghi lên: %{progress}%', 'keepAppOpen': 'Giữ ứng dụng mở cho đến khi tải lên hoàn tất.'};
+  568162:         r1[93] = r3;
+  568163:         r3 = {'inertialSensors': 'Cảm biến quán tính', 'nonInertialSensors': 'Cảm biến phi quán tính', 'vision': 'Thị giác', 'watch': 'Đồng hồ', 'otherSensors': 'Cảm biến khác', 'deviceProperties': 'Thuộc tính thiết bị', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568164:         r1[94] = r3;
+  568165:         r2[18] = r1;
+  568166:         r1 = {'language': 'Ngôn ngữ', 'troubleshooting': 'Để khắc phục sự cố, nhấn để truy cập tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Đặt lại mặc định', 'restoreSettingsTitle': 'Khôi phục cài đặt mặc định', 'restoreSettingsMessage': 'Bạn có chắc chắn muốn khôi phục tất cả cài đặt về mặc định không? Dữ liệu đã thu thập sẽ không bị ảnh hưởng.', 'restore': 'Khôi phục', 'sendPhotos': 'Gửi hình ảnh', 'sendPhotosSubtitle': 'Bao gồm hình ảnh trong gói tin khi Camera được bật. Hình ảnh được mã hóa dưới dạng chuỗi base64 của byte JPEG. Chế độ video không được hỗ trợ.', 'streamDescription': 'Trong khi ghi, dữ liệu được truyền đến Sensor Logger Cloud, nơi bạn có thể xem trực tiếp trong Mission Control và tải xuống dưới dạng tệp zip theo giờ, trong và sau khi ghi.', 'streamEnableSubtitle': 'Mỗi bản ghi có một liên kết riêng tư đến Stream của nó. Bất kỳ ai có liên kết đều có thể xem, và Stream được tính vào dung lượng đám mây của bạn.', 'streamSendImagesSubtitle': 'Đưa hình ảnh vào Stream khi Camera được bật. Không hỗ trợ chế độ video.', 'manageStreamsDescription': 'Mở chi tiết của
+  568167:         r3 = {'enable': 'Bật Stream', 'storageExplanation': 'Các Stream đã lưu được tính vào dung lượng đám mây của bạn.', 'tipAccess': 'Xem trực tiếp trực tuyến trong Mission Control. Tải xuống các tệp theo giờ hoặc truy cập mọi thứ bằng API.', 'tipPrivacy': 'Stream là riêng tư, nhưng bất kỳ ai có liên kết đều có thể xem, cả trong và sau khi ghi. Đặt lại liên kết để thu hồi quyền truy cập.', 'tipStorage': 'Nếu dung lượng đám mây đầy, việc truyền dữ liệu sẽ dừng nhưng bản ghi của bạn vẫn tiếp tục.', 'tipConnection': 'Nếu mất kết nối, vài phút dữ liệu sẽ được lưu đệm và gửi khi có kết nối trở lại. Bản sao cục bộ luôn đầy đủ.', 'learnMore': 'Tìm hiểu thêm về Streams'};
+  568168:         r1[12] = r3;
+  568169:         r3 = {'recordingMechanism': 'Cơ chế ghi', 'recordingWorkflow': 'Quy trình ghi', 'timestamps': 'Dấu thời gian', 'clock': 'Đồng hồ', 'microphone': 'Micrô', 'location': 'Vị trí', 'bluetooth': 'Bluetooth', 'customDecoders': 'Bộ giải mã tùy chỉnh', 'additionalData': 'Dữ liệu bổ sung', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Điểm kiểm tra', 'standardisation': 'Chuẩn hóa', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gián đoạn', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Tần số lấy mẫu', 'samplingReference': 'Tham chiếu lấy mẫu', 'sensorSections': 'Phần cảm biến', 'annotationPresets': 'Mẫu chú thích', 'exportShareRestore': 'Xuất, Chia sẻ & Khôi phục', 'deviceSettings': 'Cài đặt thiết bị', 'language': 'Ngôn ngữ', 'manageStreams': 'Quản lý Stream', 'streamTips': 'Mẹo về Stream', 'audioIndicator': 'Chỉ báo Âm thanh'};
+  568170:         r1[16] = r3;
+  568171:         r3 = {'confirmBeforeEnding': 'Xác nhận trước khi kết thúc', 'confirmBeforeEndingSubtitle': 'Hiển thị hộp thoại khi nhấn nút "Kết thúc ghi" để ngăn thao tác nhầm.', 'smartName': 'Đặt tên thông minh', 'smartNameSubtitle': 'Tự động đặt tên bản ghi dựa trên vị trí, nếu cảm biến Vị trí được bật.', 'keepAwake': 'Giữ màn hình bật', 'keepAwakeSubtitle': 'Giữ màn hình bật và ngăn thiết bị khóa. Hữu ích cho bản ghi Camera và Bluetooth có thể không hoạt động trong nền.', 'keepAwakeOff': 'Tắt', 'keepAwakeOn': 'Bật', 'keepAwakeOnDim': 'Bật & Làm mờ', 'keepAwakeOnBlack': 'Bật & Màn hình đen', 'proximityLock': 'Khóa cận kề', 'proximityLockSubtitle': 'Tắt màn hình, ngay cả khi Giữ màn hình bật đang bật, trong khi ghi khi cảm biến cận kề được kích hoạt. Tránh thao tác nhầm và tiết kiệm pin khi điện thoại trong túi. Nếu không thì hoạt động như màn hình đang bật.', 'inlinePreview': 'Xem trước trực tiếp', 'inlinePreviewSubtitle': 'Hiển thị dữ liệu cảm biến trực tiếp trong khi ghi. Có thể ảnh hưởng hiệu suất trên thiết bị hạn chế tài nguyên.', 'liveActivity': 'Hoạt động trực tiếp', 'liveActivityS
+  568172:         r1[17] = r3;
+  568173:         r3 = {'workflow': 'Quy trình', 'workflowSubtitle': 'Trong chế độ cổ điển, dữ liệu được lưu trong nền để quản lý và xuất khi bản ghi kết thúc. Trong chế độ tích hợp, bạn sẽ được nhắc đổi tên và xuất. Dữ liệu luôn được lưu bất kể. Bản ghi kết thúc trên ứng dụng đồng hồ luôn theo quy trình cổ điển.', 'workflowClassic': 'Cổ điển', 'workflowIntegrated': 'Tích hợp', 'cacheNames': 'Lưu đệm tên', 'cacheNamesSubtitle': 'Khi bản ghi được đặt tên trong quy trình Tích hợp, lưu đệm tên và vị trí để các bản ghi trong tương lai được tạo trong phạm vi ~100m sẽ mặc định sử dụng nó.', 'cannotChangeInStudy': 'Bạn không thể thay đổi cài đặt quy trình khi đang trong nghiên cứu.'};
+  568174:         r1[18] = r3;
+  568175:         r3 = {'humanReadable': 'Dễ đọc', 'humanReadableSubtitle': 'Epoch nano giây và giây đã trôi qua luôn được ghi. Ngoài ra, ghi dấu thời gian ở định dạng dễ đọc.', 'humanReadableSubscription': 'Bạn cần đăng ký trả phí để bật dấu thời gian dễ đọc. Ngoài ra, bạn có thể tự phân tích dấu thời gian epoch trong xử lý hậu kỳ.', 'timestampFormat': 'Định dạng dấu thời gian', 'timestampFormatSubtitle': 'Cột dấu thời gian nên theo giờ địa phương hay UTC.'};
+  568176:         r1[19] = r3;
+  568177:         r3 = {'infoText': 'Chọn cách tạo dấu thời gian cho các phép đo.', 'deviceClockSubtitle': 'Sử dụng đồng hồ thiết bị cho dấu thời gian. Có thể trôi theo thời gian hoặc khác nhau giữa các thiết bị.', 'networkTimeProtocolSubtitle': 'Đồng bộ dấu thời gian với máy chủ Network Time Protocol (NTP). Hữu ích để căn chỉnh phép đo giữa các thiết bị.', 'ntpSubscription': 'Bạn cần đăng ký trả phí để bật đồng bộ NTP Time.'};
+  568178:         r1[20] = r3;
+  568179:         r3 = {'checkpoint': 'Bật điểm kiểm tra', 'checkpointSubtitle': 'Các bản ghi sẽ tự động được chia theo khoảng thời gian đã chỉ định, không gián đoạn.', 'interval': 'Khoảng thời gian', 'hour': '1 giờ', 'hours': '{{value}} giờ', 'backupCallout': 'Dùng cùng Sao lưu để tự động chia và tải lên các bản ghi dài mà không cần thao tác thủ công.', 'mode': 'Cách tính', 'modeRelative': 'Tương đối', 'modeTimeOfDay': 'Thời gian trong ngày', 'modeSubtitle': 'Ở Tương đối, khoảng thời gian được tính từ khi bắt đầu ghi. Ở Thời gian trong ngày, khoảng thời gian được tính từ nửa đêm theo giờ địa phương của thiết bị này.', 'scheduleDay': 'vào nửa đêm', 'scheduleHalfDay': 'vào nửa đêm và giữa trưa', 'scheduleHour': 'vào đầu mỗi giờ', 'scheduleEvery': 'mỗi {{value}} giờ tính từ nửa đêm'};
+  568180:         r1[21] = r3;
+  568181:         r3 = {'startStopTone': 'Âm Bắt đầu & Dừng', 'startStopToneSubtitle': 'Phát âm thanh khi bắt đầu và dừng ghi.', 'previewStart': 'Bắt đầu Ghi', 'previewStop': 'Kết thúc Ghi', 'intervalTone': 'Nhắc nhở Khoảng thời gian', 'intervalToneSubtitle': 'Phát âm thanh định kỳ trong khi ghi như một lời nhắc. Có thể ảnh hưởng đến cảm biến micrô.', 'toneType': 'Loại Âm', 'preview': 'Nghe thử Âm', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Tùy chỉnh', 'change': 'Thay đổi', 'everySeconds': 'Mỗi {{value}} giây', 'everyMinutes': 'Mỗi {{value}} phút', 'intervalPromptTitle': 'Khoảng thời gian (giây)', 'intervalPromptMessage': 'Nhập khoảng thời gian từ 1 đến 86.400 giây (24 giờ).', 'invalidInterval': 'Khoảng thời gian Không hợp lệ', 'invalidIntervalMessage': 'Vui lòng nhập số nguyên từ 1 đến 86.400.'};
+  568182:         r1[22] = r3;
+  568183:         r3 = {'uncalibratedValues': 'Giá trị chưa hiệu chuẩn', 'uncalibratedValuesSubtitle': 'Chọn luồng dữ liệu nào của gia tốc kế, con quay hồi chuyển và từ kế được lưu. Chưa Hiệu Chuẩn ghi giá trị thô cho hậu xử lý cấp thấp hoặc tự kết hợp cảm biến. Các cảm biến khác và các luồng kết hợp như hướng và trọng lực không bị ảnh hưởng.', 'calibratedOnly': 'Chỉ Đã Hiệu Chuẩn', 'both': 'Cả Hai', 'uncalibratedOnly': 'Chỉ Chưa Hiệu Chuẩn', 'uncalibratedOnlyWarning': 'Các luồng đã hiệu chuẩn sẽ không được lưu. Hầu hết công cụ cần các tệp này.', 'uncalibratedUnavailableWarning': 'Thiết bị này không có gia tốc kế chưa hiệu chuẩn, nên sẽ không có dữ liệu gia tốc kế nào được ghi. Hãy chọn Cả Hai hoặc Chỉ Đã Hiệu Chuẩn.', 'additionalLocationData': 'Dữ liệu vị trí bổ sung', 'additionalLocationDataSubtitle': 'Theo mặc định, chỉ vị trí kết hợp được ghi. Ghi thêm phép đo chỉ từ GPS và chỉ từ mạng.', 'learnMoreLocation': 'Tìm hiểu thêm về dữ liệu vị trí', 'additionalOrientationData': 'Dữ liệu hướng bổ sung', 'additionalOrientationDataSubtitle': 'Khi bật, các cảm biến hướng sau được ghi:', 'learnMoreOr
+  568184:         r1[23] = r3;
+  568185:         r3 = {'highRateMotion': 'Chuyển động cổ tay tần số cao', 'highRateMotionSubtitle': 'Chỉ trên các mẫu Apple Watch mới nhất. Chuyển động cổ tay ở tần số cao hơn và dữ liệu chưa hiệu chuẩn ở tần số còn cao hơn nữa. Tệp lớn hơn và tốn pin hơn.', 'learnMoreHighRateMotion': 'Tìm hiểu thêm về chuyển động cổ tay tần số cao'};
+  568186:         r1[24] = r3;
+  568187:         r3 = {'cameraType': 'Loại camera', 'cameraTypeSubtitle': 'Camera nào sẽ được sử dụng khi cảm biến camera được bật.', 'cameraTypeFront': 'Trước', 'cameraTypeRear': 'Sau', 'cameraFlash': 'Đèn flash camera', 'cameraFlashSubtitle': 'Có sử dụng đèn flash hay không.', 'cameraFlashOn': 'Bật', 'cameraFlashOff': 'Tắt', 'cameraFlashAuto': 'Tự động', 'imageQuality': 'Chất lượng hình ảnh', 'imageQualitySubtitle': 'Chất lượng cao hơn sử dụng nhiều dung lượng hơn.', 'imageQualityLowest': 'Thấp nhất', 'imageQualityLow': 'Thấp', 'imageQualityMedium': 'Trung bình', 'imageQualityHigh': 'Cao', 'cameraMode': 'Chế độ camera', 'cameraModeSubtitle': 'Hình ảnh chụp ảnh chất lượng đầy đủ. Chụp nhanh bỏ qua quy trình xử lý ảnh tiêu chuẩn để chụp nhanh hơn. Video ghi liên tục thành một tệp video. Để bật âm thanh trong chế độ video, cũng bật cảm biến Micrô. Điều chỉnh khoảng thời gian hình ảnh và chụp nhanh trong Tần số lấy mẫu.', 'cameraModeImages': 'Hình ảnh', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Chụp nhanh', 'notSupportedInSnapshot': 'Không hỗ trợ trong chế độ chụp nhanh.', 'captureDept
+  568188:         r1[25] = r3;
+  568189:         r3 = {'microphoneQuality': 'Chất lượng micrô', 'microphoneQualitySubtitle': 'Không mất dữ liệu có chất lượng cao nhất, nhưng tạo tệp lớn hơn. Chỉ độ ồn ghi âm lượng âm thanh bằng dBFS, không có âm thanh.', 'viewMicrophoneReference': 'Xem tham chiếu micrô'};
+~~~
+
+#### Hit 12: pseudo-source line 568454
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568440:         r2[16] = r1;
+  568441:         r1 = {'annotationHint': 'Kayıt oturumu sırasında açıklama eklemek için Kaydedici ekranındaki kalem simgesine dokunun. Süreyi kontrol etmek için basılı tutun.', 'loadingData': 'Yükleniyor %{progress}%', 'samplingThinned': 'Tüm veriler gösteriliyor. Örnekleme 1:%{stride}.', 'samplingCutOff': 'Verilerin ilk %{percent}% kısmı gösteriliyor.', 'samplingCutOffThinned': 'Verilerin ilk %{percent}% kısmı gösteriliyor. Örnekleme 1:%{stride}.', 'samplingInfoTitle': 'Örneklenmiş veri', 'samplingInfo': "Grafiklerin hızlı kalması için grafik her %{stride} örnekten 1'ini gösterir. Tüm örnekleri almak için kaydı dışa aktarın.", 'samplingLoadAll': 'Tümünü yüklemek için dokunun.', 'samplingMetricsFootnote': 'Bu ölçümler gösterilen örneklerden hesaplanır.', 'exportPlot': 'Grafiği Dışa Aktar', 'secondsElapsed': 'Geçen Saniye', 'buildDashboard': 'Pano Oluştur', 'stopPlaying': 'Oynatmayı Durdur', 'startPlaying': 'Oynatmayı Başlat', 'noImages': 'Görüntü Yok', 'noImagesSubtitle': 'Bu oturum sırasında görüntü kaydedilmedi. Görüntü yakalamak için kamera vizörü ekranda görünür ve telefon ekranı açık olm
+  568442:         r2[17] = r1;
+  568443:         r1 = {'startRecording': 'Kaydı Başlat', 'end': 'Bitir', 'endRecording': 'Kaydı Bitir', 'paused': 'Duraklatıldı', 'seconds': 'saniye', 'note': 'Not:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Veri Kaybedildi', 'skipWriting': 'Yalnızca Akış, Yerel Kayıt Yok', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Veri Kaybedildi', 'pushInterruptionNotificationBody': 'Veriler ulaşmıyor. Bağlantınızı ve sunucunuzu kontrol edin.', 'mqttSubscribe': 'MQTT Abone Ol', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (son gönderim %{time})', 'coordinatesCloaked': 'Koordinatlar Gizlendi', 'checkpointEnabledHour': 'Kontrol Noktası Etkin (Saatte Bir)', 'checkpointEnabledHours': 'Kontrol Noktası Etkin (%{value} Saatte Bir)', 'checkpointEnabledSchedule': 'Kontrol Noktası Etkin (%{value})', 'ntpEnabled': 'NTP Etkin', 'locationPrewarming': 'Location Ön Isıtma (Bekleniyor)', 'locationPrewarmingAccuracy': 'Location Ön Isıtma (±%{accuracy} m)', 'oneRuleEnabled': '1 Kural Etkin', 'nRulesEnabled': '%{count} Kural Etkin', 'endRe
+  568444:         r3 = {'studyActive': 'Çalışma Aktif', 'studyActiveMessage': '"%{studyName}" çalışmasına katılım. Ayarlar belirlenmiş. Daha fazlası için dokunun.', 'studySettingsLocked': 'Buradaki yapılandırma araştırmacı tarafından belirlenmiştir. Bunları değiştirmek için çalışmadan ayrılın.', 'exporting': 'Kayıt Dışa Aktarılıyor...', 'uploading': 'Kayıt Yükleniyor: %{progress}%', 'keepAppOpen': 'Yükleme tamamlanana kadar uygulamayı açık tutun.'};
+  568445:         r1[93] = r3;
+  568446:         r3 = {'inertialSensors': 'Atalet Sensörleri', 'nonInertialSensors': 'Atalet Dışı Sensörler', 'vision': 'Görüntü', 'watch': 'Saat', 'otherSensors': 'Diğer Sensörler', 'deviceProperties': 'Cihaz Özellikleri', 'bluetoothBeacons': 'Bluetooth İşaretçileri'};
+  568447:         r1[94] = r3;
+  568448:         r2[18] = r1;
+  568449:         r1 = {'language': 'Dil', 'troubleshooting': 'Sorun giderme için tszheichoi.com/sensorloggerhelp adresini ziyaret etmek üzere dokunun', 'resetToDefaults': 'Varsayılanlara Sıfırla', 'restoreSettingsTitle': 'Ayarları Varsayılanlara Geri Yükle', 'restoreSettingsMessage': 'Tüm ayarları varsayılan değerlerine geri yüklemek istediğinizden emin misiniz? Topladığınız veriler bundan etkilenmeyecektir.', 'restore': 'Geri Yükle', 'sendPhotos': 'Görüntü Gönder', 'sendPhotosSubtitle': 'Kamera etkinken yüke görüntüleri dahil edin. Görüntüler JPEG baytlarının base64 dizesi olarak kodlanır. Video modu desteklenmez.', 'streamDescription': "Kayıt sırasında veriler Sensor Logger Cloud'a aktarılır; burada verileri Mission Control'de canlı izleyebilir, kayıt sırasında ve sonrasında saatlik zip dosyaları olarak indirebilirsiniz.", 'streamEnableSubtitle': "Her kayıt, Stream'ine özel bir bağlantı alır. Bağlantıya sahip herkes onu görebilir ve bulut depolama alanınızdan düşülür.", 'streamSendImagesSubtitle': "Kamera etkinken görüntüleri Stream'e dahil et. Video modu desteklenmez.", 'manageStreamsDescr
+  568450:         r3 = {'enable': "Stream'i Etkinleştir", 'storageExplanation': "Saklanan Stream'ler bulut depolama alanınızdan düşülür.", 'tipAccess': "Mission Control'de çevrimiçi canlı izleyin. Saatlik dosyaları indirin veya bir API ile her şeye erişin.", 'tipPrivacy': "Stream'ler özeldir, ancak bağlantıya sahip herkes kayıt sırasında ve sonrasında görüntüleyebilir. Erişimi iptal etmek için bağlantıyı sıfırlayın.", 'tipStorage': 'Bulut depolama alanınız dolarsa veri akışı durur ama kaydınız devam eder.', 'tipConnection': 'Bağlantı kesilirse birkaç dakikalık veri arabelleğe alınır ve bağlantı geri geldiğinde gönderilir. Yerel kopya her zaman eksiksizdir.', 'learnMore': 'Streams hakkında daha fazla bilgi'};
+  568451:         r1[12] = r3;
+  568452:         r3 = {'recordingMechanism': 'Kayıt Mekanizması', 'recordingWorkflow': 'Kayıt İş Akışı', 'timestamps': 'Zaman Damgaları', 'clock': 'Saat', 'microphone': 'Mikrofon', 'location': 'Konum', 'bluetooth': 'Bluetooth', 'customDecoders': 'Özel Kod Çözücüler', 'additionalData': 'Ek Veri', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Kontrol Noktası', 'standardisation': 'Standardizasyon', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Yayınlama', 'mqttSubscription': 'MQTT Aboneliği', 'pushInterruptions': 'Kesintiler', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Örnekleme Frekansları', 'samplingReference': 'Örnekleme Referansı', 'sensorSections': 'Sensör Bölümleri', 'annotationPresets': 'Açıklama Ön Ayarları', 'exportShareRestore': 'Dışa Aktar, Paylaş ve Geri Yükle', 'deviceSettings': 'Cihaz Ayarları', 'language': 'Dil', 'manageStreams': "Stream'leri Yönet", 'streamTips': 'Stream İpuçları', 'audioIndicator': 'Ses Göstergesi'};
+  568453:         r1[16] = r3;
+  568454:         r3 = {'confirmBeforeEnding': 'Bitirmeden Önce Onayla', 'confirmBeforeEndingSubtitle': 'Yanlışlıkla girişleri önlemek için "Kaydı Bitir" düğmesine dokunulduğunda bir iletişim kutusu görüntüler.', 'smartName': 'Akıllı Ad', 'smartNameSubtitle': 'Konum sensörü etkinse kayıtları konuma göre otomatik olarak adlandırır.', 'keepAwake': 'Uyanık Tut', 'keepAwakeSubtitle': 'Ekranı açık tutar ve cihazın kilitlenmesini engeller. Arka planda çalışmayabilecek Kamera ve Bluetooth kayıtları için faydalıdır.', 'keepAwakeOff': 'Kapalı', 'keepAwakeOn': 'Açık', 'keepAwakeOnDim': 'Açık ve Kısık', 'keepAwakeOnBlack': 'Açık ve Siyah', 'proximityLock': 'Yakınlık Kilidi', 'proximityLockSubtitle': 'Yakınlık sensörü tetiklendiğinde kayıt sırasında, Uyanık Tut açık olsa bile, ekranı kapatır. Telefon cepteyken yanlışlıkla girişleri önler ve pil tasarrufu sağlar. Aksi takdirde ekran açıkmış gibi davranır.', 'inlinePreview': 'Satır İçi Önizleme', 'inlinePreviewSubtitle': 'Kayıt sırasında canlı sensör verilerini görüntüleyin. Kaynak kısıtlı cihazlarda performansı etkileyebilir.', 'liveActivity': 'Canlı Etkin
+  568455:         r1[17] = r3;
+  568456:         r3 = {'workflow': 'İş Akışı', 'workflowSubtitle': 'Klasik modda, bir kayıt sona erdiğinde veri arka planda yönetim ve dışa aktarma için kaydedilir. Entegre modda, yeniden adlandırma ve dışa aktarma istenir. Veri her durumda kaydedilir. Saat uygulamasında sonlandırılan kayıtlar her zaman klasik iş akışını izler.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Entegre', 'cacheNames': 'Adları Önbelleğe Al', 'cacheNamesSubtitle': 'Entegre iş akışında bir kayıt adlandırıldığında, ad ve konum önbelleğe alınır, böylece ~100m içinde yapılan gelecekteki kayıtlar varsayılan olarak bunu kullanır.', 'cannotChangeInStudy': 'Bir çalışma sırasında iş akışı ayarlarını değiştiremezsiniz.'};
+  568457:         r1[18] = r3;
+  568458:         r3 = {'humanReadable': 'Okunabilir', 'humanReadableSubtitle': 'Epoch nanosaniye ve geçen saniye her zaman kaydedilir. Ek olarak okunabilir formatta zaman damgaları da kaydeder.', 'humanReadableSubscription': 'Okunabilir zaman damgalarını etkinleştirmek için ücretli abonelik gereklidir. Alternatif olarak, epoch zaman damgalarını kendiniz sonradan işleyebilirsiniz.', 'timestampFormat': 'Zaman Damgası Formatı', 'timestampFormatSubtitle': 'Zaman damgası sütununun yerel saat mi yoksa UTC mi olması gerektiği.'};
+  568459:         r1[19] = r3;
+  568460:         r3 = {'infoText': 'Ölçümler için zaman damgalarının nasıl oluşturulacağını seçin.', 'deviceClockSubtitle': 'Zaman damgaları için cihaz saatini kullanır. Zamanla kayabilir veya cihazlar arasında farklılık gösterebilir.', 'networkTimeProtocolSubtitle': 'Zaman damgalarını bir Network Time Protocol (NTP) sunucusuyla senkronize edin. Cihazlar arasındaki ölçümleri hizalamak için faydalıdır.', 'ntpSubscription': 'NTP Zaman senkronizasyonunu etkinleştirmek için ücretli abonelik gereklidir.'};
+  568461:         r1[20] = r3;
+  568462:         r3 = {'checkpoint': 'Kontrol Noktasını Etkinleştir', 'checkpointSubtitle': 'Kayıtlar, belirtilen aralıkta kesintisiz ve otomatik olarak bölünecektir.', 'interval': 'Aralık', 'hour': '1 saat', 'hours': '{{value}} saat', 'backupCallout': 'Uzun kayıtları otomatik olarak bölüp yüklemek için Yedekleme ile birlikte kullanın; manuel adım gerekmez.', 'mode': 'Zamanlama', 'modeRelative': 'Göreceli', 'modeTimeOfDay': 'Günün Saati', 'modeSubtitle': 'Göreceli modunda aralık kaydın başladığı andan itibaren sayılır. Günün Saati modunda aralık bu cihazın yerel saatiyle gece yarısından itibaren sayılır.', 'scheduleDay': 'gece yarısında', 'scheduleHalfDay': 'gece yarısında ve öğlen', 'scheduleHour': 'her saat başında', 'scheduleEvery': 'gece yarısından itibaren her {{value}} saatte bir'};
+  568463:         r1[21] = r3;
+  568464:         r3 = {'startStopTone': 'Başlatma ve Durdurma Sesi', 'startStopToneSubtitle': 'Kayıt başladığında ve durduğunda bir ses çalar.', 'previewStart': 'Kayıt Başlangıcı', 'previewStop': 'Kayıt Sonu', 'intervalTone': 'Aralık Hatırlatıcı', 'intervalToneSubtitle': 'Kayıt sırasında hatırlatıcı olarak periyodik bir ton çalar. Mikrofon sensörüne müdahale edebilir.', 'toneType': 'Ton Türü', 'preview': 'Tonu Önizle', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Özel', 'change': 'Değiştir', 'everySeconds': 'Her {{value}} saniyede', 'everyMinutes': 'Her {{value}} dakikada', 'intervalPromptTitle': 'Aralık (saniye)', 'intervalPromptMessage': '1 ile 86.400 saniye (24 saat) arasında bir aralık girin.', 'invalidInterval': 'Geçersiz Aralık', 'invalidIntervalMessage': 'Lütfen 1 ile 86.400 arasında bir tam sayı girin.'};
+  568465:         r1[22] = r3;
+  568466:         r3 = {'uncalibratedValues': 'Kalibre Edilmemiş Değerler', 'uncalibratedValuesSubtitle': 'İvmeölçer, jiroskop ve manyetometrenin hangi akışlarının kaydedileceğini seçin. Kalibre Edilmemiş, düşük seviyeli son işleme veya özel füzyon için ham değerleri kaydeder. Diğer sensörler ve yönelim ile yerçekimi gibi füzyon akışları etkilenmez.', 'calibratedOnly': 'Yalnız Kalibre', 'both': 'Her İkisi', 'uncalibratedOnly': 'Yalnız Kalibre Edilmemiş', 'uncalibratedOnlyWarning': 'Kalibre akışlar kaydedilmez. Çoğu araç bu dosyaları bekler.', 'uncalibratedUnavailableWarning': 'Bu cihazda kalibre edilmemiş ivmeölçer yok, bu nedenle hiç ivmeölçer verisi kaydedilmez. Her İkisi veya Yalnız Kalibre seçin.', 'additionalLocationData': 'Ek Konum Verisi', 'additionalLocationDataSubtitle': "Varsayılan olarak yalnızca birleştirilmiş konum kaydedilir. Yalnızca GPS'den ve yalnızca ağdan ek ölçümler kaydeder.", 'learnMoreLocation': 'Konum Verisi Hakkında Daha Fazla Bilgi', 'additionalOrientationData': 'Ek Yönelim Verisi', 'additionalOrientationDataSubtitle': 'Etkinleştirildiğinde, aşağıdaki yönelim sensörle
+  568467:         r1[23] = r3;
+  568468:         r3 = {'highRateMotion': 'Yüksek Hızlı Bilek Hareketi', 'highRateMotionSubtitle': 'Yalnızca en yeni Apple Watch modellerinde. Bilek hareketi daha yüksek hızda, kalibre edilmemiş veriler ise daha da yüksek hızda kaydedilir. Dosyalar büyür ve pil kullanımı artar.', 'learnMoreHighRateMotion': 'Yüksek Hızlı Bilek Hareketi Hakkında Daha Fazla Bilgi'};
+  568469:         r1[24] = r3;
+  568470:         r3 = {'cameraType': 'Kamera Tipi', 'cameraTypeSubtitle': 'Kamera sensörü etkinken hangi kameranın kullanılacağı.', 'cameraTypeFront': 'Ön', 'cameraTypeRear': 'Arka', 'cameraFlash': 'Kamera Flaşı', 'cameraFlashSubtitle': 'Flaş kullanılıp kullanılmayacağı.', 'cameraFlashOn': 'Açık', 'cameraFlashOff': 'Kapalı', 'cameraFlashAuto': 'Otomatik', 'imageQuality': 'Görüntü Kalitesi', 'imageQualitySubtitle': 'Daha yüksek kalite daha fazla depolama kullanır.', 'imageQualityLowest': 'En Düşük', 'imageQualityLow': 'Düşük', 'imageQualityMedium': 'Orta', 'imageQualityHigh': 'Yüksek', 'cameraMode': 'Kamera Modu', 'cameraModeSubtitle': 'Görüntüler tam kalitede fotoğraflar çeker. Anlık Görüntü, daha hızlı çekimler için standart görüntü işleme hattını atlar. Video tek bir video dosyası olarak sürekli kaydeder. Video modunda sesi etkinleştirmek için Mikrofon sensörünü de açın. Görüntü ve anlık görüntü aralıklarını Örnekleme Frekansları altında ayarlayın.', 'cameraModeImages': 'Görüntüler', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Anlık Görüntü', 'notSupportedInSnapshot': 'Anlık görüntü 
+  568471:         r1[25] = r3;
+  568472:         r3 = {'microphoneQuality': 'Mikrofon Kalitesi', 'microphoneQualitySubtitle': "Kayıpsız en yüksek kaliteye sahiptir ancak daha büyük dosyalar oluşturur. Yalnızca Ses Düzeyi, ses olmadan dBFS'de ses yüksekliğini kaydeder.", 'viewMicrophoneReference': 'Mikrofon Referansını Görüntüle'};
+~~~
+
+#### Hit 13: pseudo-source line 568737
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568723:         r2[16] = r1;
+  568724:         r1 = {'annotationHint': 'Untuk menambahkan anotasi selama sesi rekaman, ketuk ikon pensil di layar Perekam. Tekan dan tahan untuk mengontrol durasi.', 'loadingData': 'Memuat %{progress}%', 'samplingThinned': 'Menampilkan semua data. Pengambilan sampel 1:%{stride}.', 'samplingCutOff': 'Menampilkan %{percent}% pertama data.', 'samplingCutOffThinned': 'Menampilkan %{percent}% pertama data. Pengambilan sampel 1:%{stride}.', 'samplingInfoTitle': 'Data sampel', 'samplingInfo': 'Agar plot tetap cepat, plot menampilkan 1 dari setiap %{stride} sampel. Ekspor rekaman untuk mendapatkan semua sampel.', 'samplingLoadAll': 'Ketuk untuk memuat semua.', 'samplingMetricsFootnote': 'Metrik ini dihitung dari sampel yang ditampilkan.', 'exportPlot': 'Ekspor Grafik', 'secondsElapsed': 'Detik Berlalu', 'buildDashboard': 'Bangun Dasbor', 'stopPlaying': 'Berhenti Memutar', 'startPlaying': 'Mulai Memutar', 'noImages': 'Tidak Ada Gambar', 'noImagesSubtitle': 'Tidak ada gambar yang direkam selama sesi ini. Untuk mengambil gambar, jendela bidik kamera harus terlihat di layar dan layar ponsel harus menya
+  568725:         r2[17] = r1;
+  568726:         r1 = {'startRecording': 'Mulai Rekaman', 'end': 'Akhiri', 'endRecording': 'Akhiri Rekaman', 'paused': 'Dijeda', 'seconds': 'detik', 'note': 'Catatan:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Terbuang', 'skipWriting': 'Hanya Streaming, Tanpa Rekaman Lokal', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Terbuang', 'pushInterruptionNotificationBody': 'Data tidak sampai. Periksa koneksi dan server Anda.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (terakhir dikirim %{time})', 'coordinatesCloaked': 'Koordinat Disamarkan', 'checkpointEnabledHour': 'Titik Periksa Aktif Setiap Jam', 'checkpointEnabledHours': 'Titik Periksa Aktif Setiap %{value} Jam', 'checkpointEnabledSchedule': 'Titik Periksa Aktif (%{value})', 'ntpEnabled': 'NTP Aktif', 'locationPrewarming': 'Pemanasan Awal Location (Menunggu)', 'locationPrewarmingAccuracy': 'Pemanasan Awal Location (±%{accuracy} m)', 'oneRuleEnabled': '1 Aturan Aktif', 'nRulesEnabled': '%{count} Aturan Aktif', 'endRe
+  568727:         r3 = {'studyActive': 'Studi Aktif', 'studyActiveMessage': 'Berpartisipasi dalam "%{studyName}". Pengaturan ditentukan. Ketuk untuk info lebih lanjut.', 'studySettingsLocked': 'Konfigurasi di sini ditentukan oleh peneliti. Keluar dari studi untuk mengubahnya.', 'exporting': 'Mengekspor Rekaman...', 'uploading': 'Mengunggah Rekaman: %{progress}%', 'keepAppOpen': 'Biarkan aplikasi terbuka sampai unggahan selesai.'};
+  568728:         r1[93] = r3;
+  568729:         r3 = {'inertialSensors': 'Sensor Inersia', 'nonInertialSensors': 'Sensor Non-inersia', 'vision': 'Penglihatan', 'watch': 'Jam Tangan', 'otherSensors': 'Sensor Lainnya', 'deviceProperties': 'Properti Perangkat', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568730:         r1[94] = r3;
+  568731:         r2[18] = r1;
+  568732:         r1 = {'language': 'Bahasa', 'troubleshooting': 'Untuk pemecahan masalah, ketuk untuk mengunjungi tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Atur Ulang ke Default', 'restoreSettingsTitle': 'Kembalikan Pengaturan ke Default', 'restoreSettingsMessage': 'Apakah Anda yakin ingin mengembalikan semua pengaturan ke default? Data yang telah dikumpulkan tidak akan terpengaruh.', 'restore': 'Kembalikan', 'sendPhotos': 'Kirim Gambar', 'sendPhotosSubtitle': 'Sertakan gambar dalam payload saat Kamera aktif. Gambar dikodekan dalam string base64 dari byte JPEG. Mode video tidak didukung.', 'streamDescription': 'Selama perekaman, data dialirkan ke Sensor Logger Cloud, tempat Anda dapat menontonnya secara langsung di Mission Control dan mengunduhnya sebagai file zip per jam, selama dan setelah perekaman.', 'streamEnableSubtitle': 'Setiap rekaman mendapat tautan pribadi ke Stream-nya. Siapa pun yang memiliki tautan dapat melihatnya, dan itu dihitung dalam penyimpanan cloud Anda.', 'streamSendImagesSubtitle': 'Sertakan gambar dalam Stream saat Kamera diaktifkan. Mode video tidak diduk
+  568733:         r3 = {'enable': 'Aktifkan Stream', 'storageExplanation': 'Stream yang tersimpan dihitung dalam penyimpanan cloud Anda.', 'tipAccess': 'Tonton langsung secara online di Mission Control. Unduh file per jam atau akses semuanya dengan API.', 'tipPrivacy': 'Stream bersifat pribadi, tetapi siapa pun yang memiliki tautan dapat melihatnya, selama dan setelah perekaman. Reset tautan untuk mencabut akses.', 'tipStorage': 'Jika penyimpanan cloud Anda penuh, streaming berhenti tetapi perekaman Anda tetap berjalan.', 'tipConnection': 'Jika koneksi terputus, beberapa menit data disimpan sementara dan dikirim saat koneksi kembali. Salinan lokal selalu lengkap.', 'learnMore': 'Pelajari lebih lanjut tentang Streams'};
+  568734:         r1[12] = r3;
+  568735:         r3 = {'recordingMechanism': 'Mekanisme Perekaman', 'recordingWorkflow': 'Alur Kerja Perekaman', 'timestamps': 'Tanda Waktu', 'clock': 'Jam', 'microphone': 'Mikrofon', 'location': 'Lokasi', 'bluetooth': 'Bluetooth', 'customDecoders': 'Dekoder Kustom', 'additionalData': 'Data Tambahan', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Titik Periksa', 'standardisation': 'Standardisasi', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gangguan', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frekuensi Sampling', 'samplingReference': 'Referensi Sampling', 'sensorSections': 'Bagian Sensor', 'annotationPresets': 'Preset Anotasi', 'exportShareRestore': 'Ekspor, Bagikan & Pulihkan', 'deviceSettings': 'Pengaturan Perangkat', 'language': 'Bahasa', 'manageStreams': 'Kelola Stream', 'streamTips': 'Tips Stream', 'audioIndicator': 'Indikator Audio'};
+  568736:         r1[16] = r3;
+  568737:         r3 = {'confirmBeforeEnding': 'Konfirmasi Sebelum Mengakhiri', 'confirmBeforeEndingSubtitle': 'Menampilkan dialog saat mengetuk tombol "Akhiri Rekaman" untuk mencegah input yang tidak disengaja.', 'smartName': 'Nama Pintar', 'smartNameSubtitle': 'Secara otomatis memberi nama rekaman berdasarkan lokasi, jika sensor Lokasi diaktifkan.', 'keepAwake': 'Tetap Terjaga', 'keepAwakeSubtitle': 'Menjaga layar tetap menyala dan mencegah perangkat terkunci. Berguna untuk rekaman Kamera dan Bluetooth yang mungkin tidak berfungsi di latar belakang.', 'keepAwakeOff': 'Mati', 'keepAwakeOn': 'Nyala', 'keepAwakeOnDim': 'Nyala & Redup', 'keepAwakeOnBlack': 'Nyala & Hitam', 'proximityLock': 'Kunci Sensor Jarak', 'proximityLockSubtitle': 'Mematikan layar, bahkan jika Tetap Terjaga menyala, selama perekaman saat sensor jarak dipicu. Mencegah input yang tidak disengaja dan menghemat baterai saat ponsel di saku. Jika tidak, berperilaku seolah layar menyala.', 'inlinePreview': 'Pratinjau Inline', 'inlinePreviewSubtitle': 'Menampilkan data sensor langsung selama perekaman. Dapat mempengaruhi kinerja pa
+  568738:         r1[17] = r3;
+  568739:         r3 = {'workflow': 'Alur Kerja', 'workflowSubtitle': 'Dalam mode klasik, data disimpan di latar belakang untuk pengelolaan dan ekspor saat rekaman berakhir. Dalam mode terintegrasi, Anda akan diminta untuk mengubah nama dan mengekspor. Data selalu disimpan bagaimanapun. Rekaman yang diakhiri di aplikasi jam tangan selalu mengikuti alur kerja klasik.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Terintegrasi', 'cacheNames': 'Cache Nama', 'cacheNamesSubtitle': 'Saat rekaman diberi nama dalam alur kerja Terintegrasi, cache nama dan lokasi sehingga rekaman selanjutnya yang dibuat dalam ~100m akan menggunakannya secara default.', 'cannotChangeInStudy': 'Anda tidak dapat mengubah pengaturan alur kerja saat dalam studi.'};
+  568740:         r1[18] = r3;
+  568741:         r3 = {'humanReadable': 'Mudah Dibaca', 'humanReadableSubtitle': 'Epoch nanodetik dan detik berlalu selalu dicatat. Selain itu, catat tanda waktu dalam format yang mudah dibaca.', 'humanReadableSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan tanda waktu yang mudah dibaca. Sebagai alternatif, Anda dapat mengurai tanda waktu epoch sendiri dalam pasca-pemrosesan.', 'timestampFormat': 'Format Tanda Waktu', 'timestampFormatSubtitle': 'Apakah kolom tanda waktu harus dalam waktu lokal atau UTC.'};
+  568742:         r1[19] = r3;
+  568743:         r3 = {'infoText': 'Pilih cara tanda waktu dihasilkan untuk pengukuran.', 'deviceClockSubtitle': 'Gunakan jam perangkat untuk tanda waktu. Dapat bergeser seiring waktu atau bervariasi antar perangkat.', 'networkTimeProtocolSubtitle': 'Sinkronisasi tanda waktu ke server Network Time Protocol (NTP). Berguna untuk menyelaraskan pengukuran antar perangkat.', 'ntpSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan sinkronisasi NTP Time.'};
+  568744:         r1[20] = r3;
+  568745:         r3 = {'checkpoint': 'Aktifkan Titik Periksa', 'checkpointSubtitle': 'Rekaman akan otomatis dibagi pada interval yang ditentukan, tanpa gangguan.', 'interval': 'Interval', 'hour': '1 jam', 'hours': '{{value}} jam', 'backupCallout': 'Gunakan bersama Backup untuk membagi dan mengunggah rekaman panjang secara otomatis, tanpa langkah manual.', 'mode': 'Waktu', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Jam Tertentu', 'modeSubtitle': 'Pada Relatif, interval dihitung sejak perekaman dimulai. Pada Jam Tertentu, interval dihitung dari tengah malam dalam waktu lokal perangkat ini.', 'scheduleDay': 'pada tengah malam', 'scheduleHalfDay': 'pada tengah malam dan tengah hari', 'scheduleHour': 'pada awal setiap jam', 'scheduleEvery': 'setiap {{value}} jam mulai dari tengah malam'};
+  568746:         r1[21] = r3;
+  568747:         r3 = {'startStopTone': 'Nada Mulai & Berhenti', 'startStopToneSubtitle': 'Memutar suara saat perekaman dimulai dan berhenti.', 'previewStart': 'Mulai Rekaman', 'previewStop': 'Akhir Rekaman', 'intervalTone': 'Pengingat Interval', 'intervalToneSubtitle': 'Memutar nada berkala selama perekaman sebagai pengingat. Dapat mengganggu sensor mikrofon.', 'toneType': 'Jenis Nada', 'preview': 'Pratinjau Nada', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Kustom', 'change': 'Ubah', 'everySeconds': 'Setiap {{value}} detik', 'everyMinutes': 'Setiap {{value}} menit', 'intervalPromptTitle': 'Interval (detik)', 'intervalPromptMessage': 'Masukkan interval antara 1 dan 86.400 detik (24 jam).', 'invalidInterval': 'Interval Tidak Valid', 'invalidIntervalMessage': 'Silakan masukkan bilangan bulat antara 1 dan 86.400.'};
+  568748:         r1[22] = r3;
+  568749:         r3 = {'uncalibratedValues': 'Nilai Tidak Terkalibrasi', 'uncalibratedValuesSubtitle': 'Pilih aliran data akselerometer, giroskop, dan magnetometer yang disimpan. Tak Terkalibrasi mencatat nilai mentah untuk pasca-pemrosesan tingkat rendah atau fusi kustom. Sensor lain dan aliran fusi seperti orientasi dan gravitasi tidak terpengaruh.', 'calibratedOnly': 'Hanya Terkalibrasi', 'both': 'Keduanya', 'uncalibratedOnly': 'Hanya Tak Terkalibrasi', 'uncalibratedOnlyWarning': 'Aliran terkalibrasi tidak disimpan. Sebagian besar alat mengharapkan berkas ini.', 'uncalibratedUnavailableWarning': 'Perangkat ini tidak memiliki akselerometer tak terkalibrasi, sehingga tidak ada data akselerometer yang akan direkam. Pilih Keduanya atau Hanya Terkalibrasi.', 'additionalLocationData': 'Data Lokasi Tambahan', 'additionalLocationDataSubtitle': 'Secara default, hanya lokasi gabungan yang dicatat. Catat pengukuran tambahan dari GPS saja dan dari jaringan saja.', 'learnMoreLocation': 'Pelajari Lebih Lanjut tentang Data Lokasi', 'additionalOrientationData': 'Data Orientasi Tambahan', 'additionalOrient
+  568750:         r1[23] = r3;
+  568751:         r3 = {'highRateMotion': 'Gerakan Pergelangan Laju Tinggi', 'highRateMotionSubtitle': 'Hanya di model Apple Watch terbaru. Gerakan pergelangan dengan laju lebih tinggi dan data tidak terkalibrasi dengan laju yang lebih tinggi lagi. File lebih besar dan penggunaan baterai lebih tinggi.', 'learnMoreHighRateMotion': 'Pelajari Lebih Lanjut tentang Gerakan Pergelangan Laju Tinggi'};
+  568752:         r1[24] = r3;
+  568753:         r3 = {'cameraType': 'Tipe Kamera', 'cameraTypeSubtitle': 'Kamera mana yang digunakan saat sensor kamera diaktifkan.', 'cameraTypeFront': 'Depan', 'cameraTypeRear': 'Belakang', 'cameraFlash': 'Flash Kamera', 'cameraFlashSubtitle': 'Apakah menggunakan flash.', 'cameraFlashOn': 'Nyala', 'cameraFlashOff': 'Mati', 'cameraFlashAuto': 'Otomatis', 'imageQuality': 'Kualitas Gambar', 'imageQualitySubtitle': 'Kualitas lebih tinggi menggunakan lebih banyak penyimpanan.', 'imageQualityLowest': 'Paling Rendah', 'imageQualityLow': 'Rendah', 'imageQualityMedium': 'Sedang', 'imageQualityHigh': 'Tinggi', 'cameraMode': 'Mode Kamera', 'cameraModeSubtitle': 'Gambar mengambil foto berkualitas penuh. Snapshot melewati alur pemrosesan gambar standar untuk pengambilan yang lebih cepat. Video merekam secara berkelanjutan sebagai satu file video. Untuk mengaktifkan suara dalam mode video, aktifkan juga sensor Mikrofon. Sesuaikan interval gambar dan snapshot di Frekuensi Sampling.', 'cameraModeImages': 'Gambar', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Tid
+  568754:         r1[25] = r3;
+  568755:         r3 = {'microphoneQuality': 'Kualitas Mikrofon', 'microphoneQualitySubtitle': 'Lossless memiliki kualitas tertinggi, tetapi membuat file lebih besar. Hanya Kenyaringan mencatat kenyaringan audio dalam dBFS, tanpa audio.', 'viewMicrophoneReference': 'Lihat Referensi Mikrofon'};
+~~~
+
+#### Hit 14: pseudo-source line 1173885
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173871:                 r0[2] = r1;
+ 1173872:                 return r0;
+ 1173873:             };
+ 1173874:             var _closure0_slot61 = r2;
+ 1173875:             r2 = function() { // Original name: getKeepAwakeOptions, environment: r3
+ 1173876:                 r1 = _closure0_slot36;
+ 1173877:                 r3 = r1.i18n;
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+~~~
+
+#### Hit 15: pseudo-source line 1173890
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173876:                 r1 = _closure0_slot36;
+ 1173877:                 r3 = r1.i18n;
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+~~~
+
+#### Hit 16: pseudo-source line 1173895
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+~~~
+
+#### Hit 17: pseudo-source line 1173911
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+ 1173926:             var _closure0_slot63 = r2;
+ 1173927:             r2 = function() { // Original name: getGattDeviceInfoOptions, environment: r3
+ 1173928:                 r1 = _closure0_slot36;
+ 1173929:                 r3 = r1.i18n;
+~~~
+
+#### Hit 18: pseudo-source line 1173916
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+ 1173926:             var _closure0_slot63 = r2;
+ 1173927:             r2 = function() { // Original name: getGattDeviceInfoOptions, environment: r3
+ 1173928:                 r1 = _closure0_slot36;
+ 1173929:                 r3 = r1.i18n;
+ 1173930:                 r2 = r3.t;
+ 1173931:                 r0 = 'settings.bluetooth.gattDeviceInfoOff';
+ 1173932:                 r2 = r2.bind(r3)(r0);
+ 1173933:                 r0 = new Array(3);
+ 1173934:                 r0[0] = r2;
+~~~
+
+#### Hit 19: pseudo-source line 1173921
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+ 1173925:             };
+ 1173926:             var _closure0_slot63 = r2;
+ 1173927:             r2 = function() { // Original name: getGattDeviceInfoOptions, environment: r3
+ 1173928:                 r1 = _closure0_slot36;
+ 1173929:                 r3 = r1.i18n;
+ 1173930:                 r2 = r3.t;
+ 1173931:                 r0 = 'settings.bluetooth.gattDeviceInfoOff';
+ 1173932:                 r2 = r2.bind(r3)(r0);
+ 1173933:                 r0 = new Array(3);
+ 1173934:                 r0[0] = r2;
+ 1173935:                 r4 = r1.i18n;
+ 1173936:                 r3 = r4.t;
+ 1173937:                 r2 = 'settings.bluetooth.gattDeviceInfoScan';
+ 1173938:                 r2 = r3.bind(r4)(r2);
+ 1173939:                 r0[1] = r2;
+~~~
+
+#### Hit 20: pseudo-source line 1174021
+
+Nearby function markers: getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901); getGattDeviceInfoOptions (line 1173927); getGattDeviceInfoValMap (line 1173948); getInlinePreviewHistoryOptions (line 1173969); getInlinePreviewHistoryValMap (line 1173990); getOnOffOptions (line 1174011)
+
+~~~text
+ 1174007:                 r0[200] = r1;
+ 1174008:                 return r0;
+ 1174009:             };
+ 1174010:             var _closure0_slot67 = r2;
+ 1174011:             r2 = function() { // Original name: getOnOffOptions, environment: r3
+ 1174012:                 r1 = _closure0_slot36;
+ 1174013:                 r3 = r1.i18n;
+ 1174014:                 r2 = r3.t;
+ 1174015:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1174016:                 r2 = r2.bind(r3)(r0);
+ 1174017:                 r0 = new Array(2);
+ 1174018:                 r0[0] = r2;
+ 1174019:                 r3 = r1.i18n;
+ 1174020:                 r2 = r3.t;
+ 1174021:                 r1 = 'settings.recordingMechanism.keepAwakeOn';
+ 1174022:                 r1 = r2.bind(r3)(r1);
+ 1174023:                 r0[1] = r1;
+ 1174024:                 return r0;
+ 1174025:             };
+ 1174026:             var _closure0_slot68 = r2;
+ 1174027:             r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3
+ 1174028:                 _fun18684: for(var _fun18684_ip = 0; ; ) switch(_fun18684_ip) {
+ 1174029: case 0:
+ 1174030:                     r1 = a0;
+ 1174031:                     r0 = 1;
+ 1174032:                     if(!(r1 !== r0)) { _fun18684_ip = 49; continue _fun18684 }
+ 1174033: case 13:
+ 1174034:                     r3 = _closure0_slot36;
+ 1174035:                     r5 = r3.i18n;
+ 1174036:                     r4 = r5.t;
+ 1174037:                     r3 = {'value': null};
+ 1174038:                     r3[0] = r1;
+ 1174039:                     r1 = 'settings.checkpoint.hours';
+~~~
+
+#### Hit 21: pseudo-source line 1186940
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186926:                     r17 = function(a0) { // Original name: setValue, environment: r12
+ 1186927:                         r2 = _closure0_slot26;
+ 1186928:                         r3 = r2.setKeepAwake;
+ 1186929:                         r2 = _closure1_slot5;
+ 1186930:                         r4 = {};
+ 1186931:                         r1 = _closure0_slot36;
+ 1186932:                         r7 = r1.i18n;
+ 1186933:                         r6 = r7.t;
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+ 1186955:                         r4[5] = r1;
+ 1186956:                         r1 = a0;
+ 1186957:                         r1 = r4[r1];
+ 1186958:                         r0 = undefined;
+~~~
+
+#### Hit 22: pseudo-source line 1186946
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186932:                         r7 = r1.i18n;
+ 1186933:                         r6 = r7.t;
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+ 1186955:                         r4[5] = r1;
+ 1186956:                         r1 = a0;
+ 1186957:                         r1 = r4[r1];
+ 1186958:                         r0 = undefined;
+ 1186959:                         r1 = r3.bind(r0)(r2, r1);
+ 1186960:                         return r0;
+ 1186961:                     };
+ 1186962:                     r6[4] = r17;
+ 1186963:                     r6[5] = r11;
+ 1186964:                     r6[6] = r10;
+~~~
+
+#### Hit 23: pseudo-source line 1186952
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1186953:                         r5 = r5.bind(r6)(r1);
+ 1186954:                         r1 = 'On & Black';
+ 1186955:                         r4[5] = r1;
+ 1186956:                         r1 = a0;
+ 1186957:                         r1 = r4[r1];
+ 1186958:                         r0 = undefined;
+ 1186959:                         r1 = r3.bind(r0)(r2, r1);
+ 1186960:                         return r0;
+ 1186961:                     };
+ 1186962:                     r6[4] = r17;
+ 1186963:                     r6[5] = r11;
+ 1186964:                     r6[6] = r10;
+ 1186965:                     r6[7] = r9;
+ 1186966:                     r6[8] = r8;
+ 1186967:                     r6 = r16.bind(r3)(r7, r6);
+ 1186968:                     r4[4] = r6;
+ 1186969:                     r6 = r5.jsx;
+ 1186970:                     r5 = {'title': null, 'subtitle': null, 'values': null, 'value': null, 'setValue': null, 'accentColor': null, 'navigation': null, 'subscription': null, 'isInStudy': null};
+~~~
+
+#### Hit 24: pseudo-source line 1186992
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186978:                     r16 = 'settings.recordingMechanism.proximityLockSubtitle';
+ 1186979:                     r16 = r17.bind(r18)(r16);
+ 1186980:                     r5[1] = r16;
+ 1186981:                     r14 = _closure0_slot68;
+ 1186982:                     r14 = r14.bind(r15)();
+ 1186983:                     r5[2] = r14;
+ 1186984:                     r15 = r13.i18n;
+ 1186985:                     r14 = r15.t;
+ 1186986:                     if(r0) { _fun18701_ip = 12939; continue _fun18701 }
+ 1186987: case 12928:
+ 1186988:                     r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186989:                     r13 = r14.bind(r15)(r0);
+ 1186990:                     _fun18701_ip = 12948; continue _fun18701;
+ 1186991: case 12939:
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+ 1187003:                         r5 = r6.t;
+ 1187004:                         r4 = 'settings.recordingMechanism.keepAwakeOn';
+ 1187005:                         r5 = r5.bind(r6)(r4);
+ 1187006:                         r1 = undefined;
+ 1187007:                         r4 = a0;
+ 1187008:                         r0 = r4 === r5;
+ 1187009:                         r2 = r3.bind(r1)(r2, r0);
+ 1187010:                         return r1;
+~~~
+
+#### Hit 25: pseudo-source line 1187004
+
+Nearby function markers: ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926); setValue (line 1186997)
+
+~~~text
+ 1186990:                     _fun18701_ip = 12948; continue _fun18701;
+ 1186991: case 12939:
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+ 1187003:                         r5 = r6.t;
+ 1187004:                         r4 = 'settings.recordingMechanism.keepAwakeOn';
+ 1187005:                         r5 = r5.bind(r6)(r4);
+ 1187006:                         r1 = undefined;
+ 1187007:                         r4 = a0;
+ 1187008:                         r0 = r4 === r5;
+ 1187009:                         r2 = r3.bind(r1)(r2, r0);
+ 1187010:                         return r1;
+ 1187011:                     };
+ 1187012:                     r5[4] = r12;
+ 1187013:                     r5[5] = r11;
+ 1187014:                     r5[6] = r10;
+ 1187015:                     r5[7] = r9;
+ 1187016:                     r5[8] = r8;
+ 1187017:                     r5 = r6.bind(r3)(r7, r5);
+ 1187018:                     r4[5] = r5;
+ 1187019:                     r0[0] = r4;
+ 1187020:                     r0 = r2.bind(r3)(r1, r0);
+ 1187021:                     return r0;
+ 1187022:                 }
+~~~
+
+#### Hit 26: pseudo-source line 1440056
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056)
+
+~~~text
+ 1440042:                     if(!(r3 != r1)) { _fun21607_ip = 38; continue _fun21607 }
+ 1440043: case 13:
+ 1440044:                     r3 = _closure0_slot46;
+ 1440045:                     r4 = r3.disconnect;
+ 1440046:                     r3 = _closure0_slot126;
+ 1440047:                     r0 = undefined;
+ 1440048:                     r3 = r4.bind(r0)(r3);
+ 1440049:                     _closure0_slot126 = r1;
+ 1440050: case 38:
+ 1440051:                     r1 = undefined;
+ 1440052:                     return r1;
+ 1440053:                 }
+ 1440054:             };
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+~~~
+
+#### Hit 27: pseudo-source line 1440062
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062)
+
+~~~text
+ 1440048:                     r3 = r4.bind(r0)(r3);
+ 1440049:                     _closure0_slot126 = r1;
+ 1440050: case 38:
+ 1440051:                     r1 = undefined;
+ 1440052:                     return r1;
+ 1440053:                 }
+ 1440054:             };
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+ 1440075:                             if(!(r0 !== r4)) { _fun35905_ip = 259; continue _fun35905 }
+ 1440076: case 20:
+ 1440077:                             r0 = a1;
+ 1440078:                             r3 = a0;
+ 1440079:                             r5 = r2;
+ 1440080:                             r6 = 3;
+~~~
+
+#### Hit 28: pseudo-source line 1440069
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
+
+~~~text
+ 1440055:             var _closure0_slot131 = r7;
+ 1440056:             r7 = async function(a0, a1) { // Original name: keepAwakeOn, environment: r6
+ 1440057:                 r0 = undefined;
+ 1440058:                 r2 = undefined;
+ 1440059:                 r2 = arguments;
+ 1440060:                 r4 = r2;
+ 1440061:                 r3 = makeAsyncIterator;
+ 1440062:                 r2 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r2
+ 1440063:                     r2 = a0;
+ 1440064:                     var _closure1_slot0 = r2;
+ 1440065:                     r2 = a1;
+ 1440066:                     var _closure1_slot1 = r2;
+ 1440067:                     r0 = 0;
+ 1440068:                     var _closure1_slot2 = r0;
+ 1440069:                     r1 = function* (a0, a1) { // Original name: ?anon_0_keepAwakeOn, environment: r1
+ 1440070:                         _fun35905: for(var _fun35905_ip = 0; ; ) switch(_fun35905_ip) {
+ 1440071: case 0:
+ 1440072:                             r0 = _closure1_slot2;
+ 1440073:                             r2 = r0;
+ 1440074:                             r4 = 2;
+ 1440075:                             if(!(r0 !== r4)) { _fun35905_ip = 259; continue _fun35905 }
+ 1440076: case 20:
+ 1440077:                             r0 = a1;
+ 1440078:                             r3 = a0;
+ 1440079:                             r5 = r2;
+ 1440080:                             r6 = 3;
+ 1440081:                             if(!(r5 !== r6)) { _fun35905_ip = 226; continue _fun35905 }
+ 1440082: case 39: // try_start_0
+ 1440083:                             r2 = r4;
+ 1440084:                             _closure1_slot2 = r4;
+ 1440085:                             r5 = 1;
+ 1440086:                             if(!(r3 !== r5)) { _fun35905_ip = 206; continue _fun35905 }
+ 1440087: case 56:
+~~~
+
+### \`keepAwakeOff\`
+
+Source-line hits: **19**
+
+#### Hit 1: pseudo-source line 565341
+
+Nearby function markers: useCalendars (line 564971); get (line 565099); get (line 565137); addLocaleListener (line 565144); addCalendarListener (line 565153); removeSubscription (line 565163); get (line 565197); get (line 565207)
+
+~~~text
+  565327:         r2[16] = r1;
+  565328:         r1 = {'annotationHint': 'To add annotations during a recording session, tap the pencil icon on the Logger screen. Press and hold to control the duration.', 'loadingData': 'Loading %{progress}%', 'samplingThinned': 'Showing all data. Sampling at 1:%{stride}.', 'samplingCutOff': 'Showing first %{percent}% of data.', 'samplingCutOffThinned': 'Showing first %{percent}% of data. Sampling at 1:%{stride}.', 'samplingInfoTitle': 'Sampled data', 'samplingInfo': 'To keep plotting fast, the plot shows 1 in every %{stride} samples. Export the recording to get every sample.', 'samplingLoadAll': 'Tap to load all.', 'samplingMetricsFootnote': 'These metrics are calculated from the samples shown.', 'exportPlot': 'Export Plot', 'secondsElapsed': 'Seconds Elapsed', 'buildDashboard': 'Build Dashboard', 'stopPlaying': 'Stop Playing', 'startPlaying': 'Start Playing', 'noImages': 'No Images', 'noImagesSubtitle': 'No images were recorded during this session. To capture an image, the camera viewfinder must be visible on the screen and the phone screen must be on.', 'tapToExpand': 'Tap images to expa
+  565329:         r2[17] = r1;
+  565330:         r1 = {'startRecording': 'Start Recording', 'end': 'End', 'endRecording': 'End Recording', 'paused': 'Paused', 'seconds': 'seconds', 'note': 'Note:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Dropped', 'skipWriting': 'Stream Only, No Local Recording', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Dropped', 'pushInterruptionNotificationBody': 'Data is not getting through. Check your connection and server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (Last Sent %{time})', 'coordinatesCloaked': 'Coordinates Cloaked', 'checkpointEnabledHour': 'Checkpoint Enabled Every Hour', 'checkpointEnabledHours': 'Checkpoint Enabled Every %{value} Hours', 'checkpointEnabledSchedule': 'Checkpoint Enabled: %{value}', 'ntpEnabled': 'NTP Enabled', 'locationPrewarming': 'Location Pre-Warming (Waiting)', 'locationPrewarmingAccuracy': 'Location Pre-Warming (±%{accuracy} m)', 'oneRuleEnabled': '1 Rule Enabled', 'nRulesEnabled': '%{count} Rules Enabled', 'endRecordingConfirm
+  565331:         r3 = {'studyActive': 'Study Active', 'studyActiveMessage': 'Participating in "%{studyName}". Settings are prescribed. Tap for more.', 'studySettingsLocked': 'The configuration here is prescribed by the investigator. Leave the Study to change these.', 'exporting': 'Exporting Recording...', 'uploading': 'Uploading Recording: %{progress}%', 'keepAppOpen': 'Keep the app open until the upload is complete.'};
+  565332:         r1[93] = r3;
+  565333:         r3 = {'inertialSensors': 'Inertial Sensors', 'nonInertialSensors': 'Non-inertial Sensors', 'vision': 'Vision', 'watch': 'Watch', 'otherSensors': 'Other Sensors', 'deviceProperties': 'Device Properties', 'bluetoothBeacons': 'Bluetooth Beacons'};
+  565334:         r1[94] = r3;
+  565335:         r2[18] = r1;
+  565336:         r1 = {'language': 'Language', 'troubleshooting': 'For troubleshooting, tap to visit tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Reset to Defaults', 'restoreSettingsTitle': 'Restore Settings to Defaults', 'restoreSettingsMessage': 'Are you sure you want to restore all settings to their defaults? This will not affect any data you have collected.', 'restore': 'Restore', 'sendPhotos': 'Send Images', 'sendPhotosSubtitle': 'Include images in the payload when Camera enabled. Images encoded in base64 string of the JPEG bytes. Video mode not supported.', 'streamDescription': 'During recording, data is streamed to Sensor Logger Cloud, where you can watch it live in Mission Control and download it as hourly zip files, during and after the recording.', 'streamEnableSubtitle': 'Each recording gets a private link to its Stream. Anyone with the link can see it, and it counts towards your cloud storage.', 'streamSendImagesSubtitle': 'Include images in the Stream when Camera is enabled. Video mode not supported.', 'manageStreamsDescription': "Open a recording's details to view, shar
+  565337:         r3 = {'enable': 'Enable Stream', 'storageExplanation': 'Stored Streams count towards your cloud storage.', 'tipAccess': 'Watch live online in Mission Control. Download hourly files or access everything with an API.', 'tipPrivacy': 'Streams are private, but anyone with the link can view them, both during and after. Reset the link to revoke access.', 'tipStorage': 'If your cloud storage fills up, streaming stops but your recording continues.', 'tipConnection': 'If the connection drops, a few minutes of data is buffered and sent when it returns. The local copy is always complete.', 'learnMore': 'Learn More About Streams'};
+  565338:         r1[12] = r3;
+  565339:         r3 = {'recordingMechanism': 'Recording Mechanism', 'recordingWorkflow': 'Recording Workflow', 'timestamps': 'Timestamps', 'clock': 'Clock', 'microphone': 'Microphone', 'location': 'Location', 'bluetooth': 'Bluetooth', 'customDecoders': 'Custom Decoders', 'additionalData': 'Additional Data', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Sampling Frequencies', 'samplingReference': 'Sampling Reference', 'sensorSections': 'Sensor Sections', 'annotationPresets': 'Annotation Presets', 'exportShareRestore': 'Export, Share & Restore', 'deviceSettings': 'Device Settings', 'language': 'Language', 'manageStreams': 'Manage Streams', 'streamTips': 'Stream Tips', 'audioIndicator': 'Audio Indicator'};
+  565340:         r1[16] = r3;
+  565341:         r3 = {'confirmBeforeEnding': 'Confirm Before Ending', 'confirmBeforeEndingSubtitle': 'Displays a dialogue when tapping the "End Recording" button to prevent accidental inputs.', 'smartName': 'Smart Name', 'smartNameSubtitle': 'Automatically name recordings based on location, if the Location sensor is enabled.', 'keepAwake': 'Keep Awake', 'keepAwakeSubtitle': 'Keeps the screen on and prevents the device from locking. Useful for Camera and Bluetooth recordings which may not work in the background.', 'keepAwakeOff': 'Off', 'keepAwakeOn': 'On', 'keepAwakeOnDim': 'On & Dim', 'keepAwakeOnBlack': 'On & Black', 'proximityLock': 'Proximity Lock', 'proximityLockSubtitle': 'Turns the screen off, even if Keep Awake is on, during recording when the proximity sensor is triggered. Avoid accidental inputs and save battery when the phone is in pocket. Otherwise behaves as if the screen is on.', 'inlinePreview': 'Inline Preview', 'inlinePreviewSubtitle': 'Display live sensor data during recording. May impact performance on resource-constrained devices.', 'liveActivity': 'Live Activity', 'liveA
+  565342:         r1[17] = r3;
+  565343:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': "In classic mode, data is saved in the background for management and exporting when a recording ends. In integrated mode, you'll be prompted to rename and export. Data is always saved regardless. Recordings ended on the watch app always follow the classic workflow.", 'workflowClassic': 'Classic', 'workflowIntegrated': 'Integrated', 'cacheNames': 'Cache Names', 'cacheNamesSubtitle': 'When a recording is named in the Integrated workflow, cache the name and location so that future recordings made within ~100m default to it.', 'cannotChangeInStudy': 'You cannot change workflow settings whilst in a Study.'};
+  565344:         r1[18] = r3;
+  565345:         r3 = {'humanReadable': 'Human Readable', 'humanReadableSubtitle': 'Epoch nanosecond and seconds elapsed are always logged. Additionally log timestamps in human readable format.', 'humanReadableSubscription': 'You need a paid subscription to enable human readable timestamps. Alternatively, you can parse the epoch timestamps in post-processing yourself.', 'timestampFormat': 'Timestamp Format', 'timestampFormatSubtitle': 'Whether the timestamp column should be in local time or UTC.'};
+  565346:         r1[19] = r3;
+  565347:         r3 = {'infoText': 'Choose how timestamps are generated for measurements.', 'deviceClockSubtitle': 'Use the device clock for timestamps. May drift over time or vary between devices.', 'networkTimeProtocolSubtitle': 'Synchronise timestamps to a Network Time Protocol (NTP) server. Useful for aligning measurements across devices.', 'ntpSubscription': 'You need a paid subscription to enable NTP Time synchronisation.'};
+  565348:         r1[20] = r3;
+  565349:         r3 = {'checkpoint': 'Enable Checkpoint', 'checkpointSubtitle': 'Recordings will be automatically chunked at the specified interval, with no interruption.', 'interval': 'Interval', 'hour': '1 hour', 'hours': '{{value}} hours', 'backupCallout': 'Use together with Backup to chunk and upload long recordings automatically, with no manual steps.', 'mode': 'Timing', 'modeRelative': 'Relative', 'modeTimeOfDay': 'Time of Day', 'modeSubtitle': "In Relative, the interval counts from the moment the recording starts. In Time of Day, the interval counts from midnight in this device's local time.", 'scheduleDay': 'At Midnight', 'scheduleHalfDay': 'At Midnight and Noon', 'scheduleHour': 'On the Hour', 'scheduleEvery': 'Every {{value}} Hours Starting at Midnight'};
+  565350:         r1[21] = r3;
+  565351:         r3 = {'startStopTone': 'Start & Stop Tone', 'startStopToneSubtitle': 'Plays a chime when recording starts and stops.', 'previewStart': 'Recording Start', 'previewStop': 'Recording End', 'intervalTone': 'Interval Reminder', 'intervalToneSubtitle': 'Plays a periodic tone during recording as a reminder. May interfere with the Microphone sensor.', 'toneType': 'Tone Type', 'preview': 'Preview Tone', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Custom', 'change': 'Change', 'everySeconds': 'Every {{value}} seconds', 'everyMinutes': 'Every {{value}} minutes', 'intervalPromptTitle': 'Interval (seconds)', 'intervalPromptMessage': 'Enter an interval between 1 and 86,400 seconds (24 hours).', 'invalidInterval': 'Invalid Interval', 'invalidIntervalMessage': 'Please enter a whole number between 1 and 86,400.'};
+  565352:         r1[22] = r3;
+  565353:         r3 = {'uncalibratedValues': 'Uncalibrated Values', 'uncalibratedValuesSubtitle': 'Choose which accelerometer, gyroscope and magnetometer streams are saved. Uncalibrated logs raw values for low-level post-processing or custom fusion. Other sensors and fused streams like orientation and gravity are unaffected.', 'calibratedOnly': 'Calibrated Only', 'both': 'Both', 'uncalibratedOnly': 'Uncalibrated Only', 'uncalibratedOnlyWarning': 'Calibrated streams are not saved. Most tools expect these files.', 'uncalibratedUnavailableWarning': 'This device has no uncalibrated accelerometer, so no accelerometer data will be recorded at all. Choose Both or Calibrated Only.', 'additionalLocationData': 'Additional Location Data', 'additionalLocationDataSubtitle': 'By default, only fused location is logged. Log additional measurements from GPS-only and from network-only.', 'learnMoreLocation': 'Learn More About Location Data', 'additionalOrientationData': 'Additional Orientation Data', 'additionalOrientationDataSubtitle': 'When enabled, the following orientation sensors are recorded:', 'learnMor
+  565354:         r1[23] = r3;
+  565355:         r3 = {'highRateMotion': 'High-Rate Wrist Motion', 'highRateMotionSubtitle': 'Latest Apple Watch models only. Higher-rate wrist motion and even higher-rate uncalibrated data. Larger files and more battery use.', 'learnMoreHighRateMotion': 'Learn More About High-Rate Wrist Motion'};
+  565356:         r1[24] = r3;
+  565357:         r3 = {'cameraType': 'Camera Type', 'cameraTypeSubtitle': 'Which camera to use when the camera sensor is enabled.', 'cameraTypeFront': 'Front', 'cameraTypeRear': 'Rear', 'cameraFlash': 'Camera Flash', 'cameraFlashSubtitle': 'Whether to use the flash.', 'cameraFlashOn': 'On', 'cameraFlashOff': 'Off', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Image Quality', 'imageQualitySubtitle': 'Higher quality uses more storage.', 'imageQualityLowest': 'Lowest', 'imageQualityLow': 'Low', 'imageQualityMedium': 'Medium', 'imageQualityHigh': 'High', 'cameraMode': 'Camera Mode', 'cameraModeSubtitle': 'Images captures full-quality photos. Snapshot bypasses the standard image processing pipeline, for faster captures. Video records continuously as a single video file. To enable sound in video mode, also toggle on the Microphone sensor. Adjust image and snapshot intervals under Sampling Frequencies.', 'cameraModeImages': 'Images', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Not supported in snapshot mode.', 'captureDepth': 'Capture Depth', 'captureDepth
+  565358:         r1[25] = r3;
+  565359:         r3 = {'microphoneQuality': 'Microphone Quality', 'microphoneQualitySubtitle': 'Lossless has highest quality, but creates larger files. Loudness only logs audio loudness in dBFS, without audio.', 'viewMicrophoneReference': 'View Microphone Reference'};
+~~~
+
+#### Hit 2: pseudo-source line 565622
+
+Nearby function markers: get (line 565099); get (line 565137); addLocaleListener (line 565144); addCalendarListener (line 565153); removeSubscription (line 565163); get (line 565197); get (line 565207)
+
+~~~text
+  565608:         r2[15] = r1;
+  565609:         r1 = {'waitingForData': 'Esperando Datos', 'waitingForDataSubtitle': 'Esperando valores de los sensores.', 'noPlottableData': 'Sin Datos Graficables', 'noPlottableDataSubtitle': 'Estos datos Bluetooth no contienen campos graficables.', 'selectData': 'Seleccionar Datos', 'samples': 'Muestras', 'connectingDevice': 'Conectando al dispositivo para datos adicionales.', 'totalAccelerationWarning': 'Sensor Logger muestra aceleración total (incluida gravedad) ya que tu dispositivo carece de sensores para aceleración sin gravedad.', 'compassCalibrationWarning': "'Calibración de Brújula' y 'Calibración de Movimiento y Distancia' deben estar habilitadas en Ajustes > Privacidad > Servicios de Ubicación > Servicios del Sistema, sino se reportarán como 0 o los archivos estarán vacíos.", 'latestReadings': 'Últimas Lecturas', 'waitingForSensor': 'Esperando datos del sensor...', 'liveReadings': 'Lecturas en vivo de este sensor.', 'decodedData': 'Datos Decodificados', 'waitingForAdditional': 'Esperando datos adicionales...', 'decodedInfo': 'Información decodificada. Toca para copiar.', 'device
+  565610:         r2[16] = r1;
+  565611:         r1 = {'startRecording': 'Iniciar Grabación', 'end': 'Fin', 'endRecording': 'Fin grabación', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Datos descartados', 'skipWriting': 'Solo Transmitir, Sin Grabación Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Datos descartados', 'pushInterruptionNotificationBody': 'Los datos no están llegando. Revisa tu conexión y tu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envío %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint activado cada hora', 'checkpointEnabledHours': 'Checkpoint activado cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint activado: %{value}', 'ntpEnabled': 'NTP activado', 'locationPrewarming': 'Precalentamiento de Location (Esperando)', 'locationPrewarmingAccuracy': 'Precalentamiento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regla activada', 'nRulesEnabled': '%
+  565612:         r3 = {'studyActive': 'Estudio activo', 'studyActiveMessage': 'Participando en "%{studyName}". La configuración está prescrita. Toca para más.', 'studySettingsLocked': 'La configuración aquí está prescrita por el investigador. Abandona el estudio para cambiarla.', 'exporting': 'Exportando grabación...', 'uploading': 'Subiendo grabación: %{progress}%', 'keepAppOpen': 'Mantén la aplicación abierta hasta que se complete la carga.'};
+  565613:         r1[93] = r3;
+  565614:         r3 = {'inertialSensors': 'Sensores inerciales', 'nonInertialSensors': 'Sensores no inerciales', 'vision': 'Visión', 'watch': 'Reloj', 'otherSensors': 'Otros sensores', 'deviceProperties': 'Propiedades del dispositivo', 'bluetoothBeacons': 'Balizas Bluetooth'};
+  565615:         r1[94] = r3;
+  565616:         r2[17] = r1;
+  565617:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solucionar problemas, toca para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Restablecer', 'restoreSettingsTitle': 'Restaurar ajustes predeterminados', 'restoreSettingsMessage': '¿Está seguro de que desea restaurar todos los ajustes a sus valores predeterminados? Los datos recopilados no se verán afectados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imágenes', 'sendPhotosSubtitle': 'Incluir imágenes en los datos cuando la cámara está activada. Imágenes codificadas en cadena base64 de los bytes JPEG. El modo de vídeo no es compatible.', 'streamDescription': 'Durante la grabación, los datos se transmiten a Sensor Logger Cloud, donde puedes verlos en directo en Mission Control y descargarlos como archivos zip por horas, durante y después de la grabación.', 'streamEnableSubtitle': 'Cada grabación recibe un enlace privado a su Stream. Cualquiera con el enlace puede verlo, y cuenta para tu almacenamiento en la nube.', 'streamSendImagesSubtitle': 'Incluye imágenes en el Stream cuando la cámara está activada. 
+  565618:         r3 = {'enable': 'Activar Stream', 'storageExplanation': 'Los Streams guardados cuentan para tu almacenamiento en la nube.', 'tipAccess': 'Mira en directo en línea en Mission Control. Descarga los archivos por hora o accede a todo con una API.', 'tipPrivacy': 'Los Streams son privados, pero cualquiera con el enlace puede verlos, durante y después. Restablece el enlace para revocar el acceso.', 'tipStorage': 'Si tu almacenamiento en la nube se llena, la transmisión se detiene, pero tu grabación continúa.', 'tipConnection': 'Si se pierde la conexión, se guardan unos minutos de datos y se envían cuando vuelve. La copia local siempre está completa.', 'learnMore': 'Más información sobre Streams'};
+  565619:         r1[12] = r3;
+  565620:         r3 = {'recordingMechanism': 'Mecanismo de Grabación', 'recordingWorkflow': 'Flujo de Grabación', 'timestamps': 'Tiempo', 'clock': 'Reloj', 'microphone': 'Micrófono', 'location': 'Ubicación', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores personalizados', 'additionalData': 'Datos Adicionales', 'camera': 'Cámara', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Estandarización', 'httpPush': 'Envío HTTP', 'mqttPublishing': 'Publicación MQTT', 'mqttSubscription': 'Suscripción MQTT', 'pushInterruptions': 'Interrupciones', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frec. de Muestreo', 'samplingReference': 'Ref. de Muestreo', 'sensorSections': 'Sensores', 'annotationPresets': 'Anotaciones', 'exportShareRestore': 'Exportar y Restaurar', 'deviceSettings': 'Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gestionar Streams', 'streamTips': 'Consejos de Stream', 'audioIndicator': 'Indicador de Audio'};
+  565621:         r1[16] = r3;
+  565622:         r3 = {'confirmBeforeEnding': 'Confirmar Antes', 'confirmBeforeEndingSubtitle': 'Muestra un diálogo al tocar "Finalizar" para evitar entradas accidentales.', 'smartName': 'Nombre Inteligente', 'smartNameSubtitle': 'Nombra grabaciones automáticamente según ubicación si el sensor está activo.', 'keepAwake': 'Mantener Activo', 'keepAwakeSubtitle': 'Mantiene la pantalla encendida. Útil para cámara y Bluetooth que pueden no funcionar en segundo plano.', 'keepAwakeOff': 'Apagado', 'keepAwakeOn': 'Encendido', 'keepAwakeOnDim': 'Encendido y Atenuado', 'keepAwakeOnBlack': 'Encendido y Negro', 'proximityLock': 'Bloqueo por Proximidad', 'proximityLockSubtitle': 'Apaga la pantalla durante grabación cuando se activa el sensor de proximidad. Evita entradas accidentales.', 'inlinePreview': 'Vista en Vivo', 'inlinePreviewSubtitle': 'Muestra datos en tiempo real. Puede afectar rendimiento en dispositivos limitados.', 'liveActivity': 'Actividad en vivo', 'liveActivitySubtitle': 'Muestra el temporizador de grabación en la pantalla de bloqueo y la Dynamic Island, con botones para anotar o detener
+  565623:         r1[17] = r3;
+  565624:         r3 = {'workflow': 'Flujo de Trabajo', 'workflowSubtitle': 'En modo clásico, datos se guardan en segundo plano. En modo integrado, se te pedirá renombrar y exportar. Los datos siempre se guardan.', 'workflowClassic': 'Clásico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Guardar Nombres', 'cacheNamesSubtitle': 'Guarda el nombre y ubicación en modo integrado para futuras grabaciones en ~100m.', 'cannotChangeInStudy': 'No puedes cambiar la configuración del flujo de trabajo mientras estás en un estudio.'};
+  565625:         r1[18] = r3;
+  565626:         r3 = {'humanReadable': 'Legible', 'humanReadableSubtitle': 'Los nanosegundos de época y los segundos transcurridos siempre se registran. Registrar además marcas de tiempo en formato legible.', 'humanReadableSubscription': 'Necesita una suscripción de pago para habilitar las marcas de tiempo legibles. Alternativamente, puede analizar las marcas de tiempo de época en el posprocesamiento por su cuenta.', 'timestampFormat': 'Formato de marca de tiempo', 'timestampFormatSubtitle': 'Si la columna de marca de tiempo debe estar en hora local o UTC.'};
+  565627:         r1[19] = r3;
+  565628:         r3 = {'infoText': 'Elija cómo se generan las marcas de tiempo para las mediciones.', 'deviceClockSubtitle': 'Usar el reloj del dispositivo para las marcas de tiempo. Puede desviarse con el tiempo o variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar las marcas de tiempo con un servidor Network Time Protocol (NTP). Útil para alinear mediciones entre dispositivos.', 'ntpSubscription': 'Necesita una suscripción de pago para habilitar la sincronización de tiempo NTP.'};
+  565629:         r1[20] = r3;
+  565630:         r3 = {'checkpoint': 'Activar Checkpoint', 'checkpointSubtitle': 'Las grabaciones se dividirán automáticamente en el intervalo especificado, sin interrupción.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Úsalo junto con Respaldo para dividir y subir grabaciones largas automáticamente, sin pasos manuales.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora del día', 'modeSubtitle': 'En Relativo, el intervalo se cuenta desde que empieza la grabación. En Hora del día, el intervalo se cuenta desde la medianoche en la hora local de este dispositivo.', 'scheduleDay': 'a medianoche', 'scheduleHalfDay': 'a medianoche y al mediodía', 'scheduleHour': 'cada hora en punto', 'scheduleEvery': 'cada {{value}} horas a partir de la medianoche'};
+  565631:         r1[21] = r3;
+  565632:         r3 = {'startStopTone': 'Tono de Inicio y Parada', 'startStopToneSubtitle': 'Reproduce un sonido cuando la grabación comienza y se detiene.', 'previewStart': 'Inicio de Grabación', 'previewStop': 'Fin de Grabación', 'intervalTone': 'Recordatorio de Intervalo', 'intervalToneSubtitle': 'Reproduce un tono periódico durante la grabación como recordatorio. Puede interferir con el sensor de micrófono.', 'toneType': 'Tipo de Tono', 'preview': 'Vista Previa del Tono', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Cambiar', 'everySeconds': 'Cada {{value}} segundos', 'everyMinutes': 'Cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Ingrese un intervalo entre 1 y 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Ingrese un número entero entre 1 y 86.400.'};
+  565633:         r1[22] = r3;
+  565634:         r3 = {'uncalibratedValues': 'Valores Sin Calibrar', 'uncalibratedValuesSubtitle': 'Elige qué flujos del acelerómetro, giroscopio y magnetómetro se guardan. Sin Calibrar registra valores brutos para post-procesamiento de bajo nivel o fusión personalizada. Los demás sensores y los flujos fusionados como orientación y gravedad no se ven afectados.', 'calibratedOnly': 'Solo Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Solo Sin Calibrar', 'uncalibratedOnlyWarning': 'Los flujos calibrados no se guardan. La mayoría de las herramientas esperan estos archivos.', 'uncalibratedUnavailableWarning': 'Este dispositivo no tiene acelerómetro sin calibrar, por lo que no se registrará ningún dato de acelerómetro. Elige Ambos o Solo Calibrado.', 'additionalLocationData': 'Datos Adicionales de Ubicación', 'additionalLocationDataSubtitle': 'Por defecto, solo se registra ubicación fusionada. Registra mediciones adicionales de GPS y red.', 'learnMoreLocation': 'Más Sobre Datos de Ubicación', 'additionalOrientationData': 'Datos Adicionales de Orientación', 'additionalOrientationDataSubtitle': '
+  565635:         r1[23] = r3;
+  565636:         r3 = {'highRateMotion': 'Movimiento de la Muñeca de Alta Frecuencia', 'highRateMotionSubtitle': 'Solo en los modelos más recientes de Apple Watch. Movimiento de la muñeca a mayor frecuencia y datos sin calibrar a una frecuencia aún mayor. Archivos más grandes y mayor consumo de batería.', 'learnMoreHighRateMotion': 'Más Sobre Movimiento de la Muñeca de Alta Frecuencia'};
+  565637:         r1[24] = r3;
+  565638:         r3 = {'cameraType': 'Tipo de Cámara', 'cameraTypeSubtitle': 'Qué cámara usar cuando el sensor está activo.', 'cameraTypeFront': 'Frontal', 'cameraTypeRear': 'Trasera', 'cameraFlash': 'Flash', 'cameraFlashSubtitle': 'Si usar el flash.', 'cameraFlashOn': 'Encendido', 'cameraFlashOff': 'Apagado', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Calidad de Imagen', 'imageQualitySubtitle': 'Mayor calidad usa más almacenamiento.', 'imageQualityLowest': 'Mínima', 'imageQualityLow': 'Baja', 'imageQualityMedium': 'Media', 'imageQualityHigh': 'Alta', 'cameraMode': 'Modo de Cámara', 'cameraModeSubtitle': 'Imágenes captura fotos de máxima calidad. Instantánea omite el procesamiento de imagen estándar para capturas más rápidas. Video graba continuamente como un solo archivo de video. Para habilitar sonido en modo video, active también el sensor de Micrófono. Ajuste los intervalos de imagen e instantánea en Frecuencias de Muestreo.', 'cameraModeImages': 'Imágenes', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'No compatible en modo instantánea.', 'capt
+  565639:         r1[25] = r3;
+  565640:         r3 = {'microphoneQuality': 'Calidad del Micrófono', 'microphoneQualitySubtitle': 'Lossless tiene mejor calidad pero crea archivos grandes. Loudness solo registra volumen en dBFS.', 'viewMicrophoneReference': 'Ver Referencia de Micrófono'};
+~~~
+
+#### Hit 3: pseudo-source line 565907
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  565893:         r2[16] = r1;
+  565894:         r1 = {'annotationHint': '要在记录过程中添加注释，请点击日志屏幕上的铅笔图标。按住可控制持续时间。', 'loadingData': '正在加载 %{progress}%', 'samplingThinned': '显示全部数据。抽样 1:%{stride}。', 'samplingCutOff': '显示数据的前 %{percent}%。', 'samplingCutOffThinned': '显示数据的前 %{percent}%。抽样 1:%{stride}。', 'samplingInfoTitle': '抽样数据', 'samplingInfo': '为保持绘图流畅，图表每 %{stride} 个样本显示 1 个。导出记录即可获取全部样本。', 'samplingLoadAll': '点击加载全部。', 'samplingMetricsFootnote': '这些指标基于所显示的样本计算。', 'exportPlot': '导出图表', 'secondsElapsed': '经过秒数', 'buildDashboard': '构建故事', 'stopPlaying': '停止播放', 'startPlaying': '开始播放', 'noImages': '无图片', 'noImagesSubtitle': '此次记录期间未拍摄任何图片。要拍摄图片，相机取景框必须在屏幕上可见且手机屏幕必须开启。', 'tapToExpand': '点击图片展开', 'showingFiles': '显示 %{count} 个文件', 'imageN': '图片 %{n}', 'noData': '无数据', 'noMqttData': '此次记录期间未收到 MQTT 消息，可能是因为未发送消息或无法连接到代理。', 'noSensorData': '此传感器未报告任何数据。可能是因为缺少传感器权限或采样频率过低。', 'noSensorDataExtended': '此传感器未报告任何数据。可能是因为缺少权限、采样频率过低或此设备不支持该传感器。', 'noAnnotation': '无注释', 'nothingTriggered': '未触发规则或已禁用日志', 'nothingTriggeredSubtitle': '此次记录期间未触发任何规则。规则在每个新数据点上评估，且至少每分钟评估一次。您可能也已禁用规则日志，请查看规则引擎的高级设置。', 'showingUpTo100': '最多显示 100 个项目，请导出查看全部。
+  565895:         r2[17] = r1;
+  565896:         r1 = {'startRecording': '开始记录', 'end': '结束', 'endRecording': '结束记录', 'paused': '已暂停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：数据已丢弃', 'skipWriting': '仅串流，不在本地保存记录', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：数据已丢弃', 'pushInterruptionNotificationBody': '数据未能送达。请检查你的网络连接和服务器。', 'mqttSubscribe': 'MQTT 订阅', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次发送 %{time}）', 'coordinatesCloaked': '坐标已隐藏', 'checkpointEnabledHour': '检查点已启用（每小时）', 'checkpointEnabledHours': '检查点已启用（每%{value}小时）', 'checkpointEnabledSchedule': '检查点已启用（%{value}触发）', 'ntpEnabled': 'NTP 已启用', 'locationPrewarming': 'Location 预热（等待中）', 'locationPrewarmingAccuracy': 'Location 预热 (±%{accuracy} m)', 'oneRuleEnabled': '1 条规则已启用', 'nRulesEnabled': '%{count} 条规则已启用', 'endRecordingConfirm': '确定要结束此记录吗？', 'continueRecording': '继续记录', 'recordingTapToWake': '记录中（点击唤醒）', 'endNow': '立即结束', 'renameRecording': '重新命名数据记录', 'saveAndExport': '保存并导出', 'annotations': '注释', 'annotationPanelHint': '点击预设以记录带有时间戳的注释，或输入自定义注释。', 'annot
+  565897:         r3 = {'studyActive': '研究活动中', 'studyActiveMessage': '参与“%{studyName}”。设置已规定。点击了解更多。', 'studySettingsLocked': '此处的配置由研究者指定。退出研究以更改这些设置。', 'exporting': '正在导出记录...', 'uploading': '正在上传记录：%{progress}%', 'keepAppOpen': '保持应用程序打开，直到上传完成。'};
+  565898:         r1[93] = r3;
+  565899:         r3 = {'inertialSensors': '惯性传感器', 'nonInertialSensors': '非惯性传感器', 'vision': '视觉', 'watch': '手表', 'otherSensors': '其他传感器', 'deviceProperties': '设备属性', 'bluetoothBeacons': '蓝牙设备'};
+  565900:         r1[94] = r3;
+  565901:         r2[18] = r1;
+  565902:         r1 = {'language': '语言', 'troubleshooting': '如需故障排除，点击访问 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置为预设值', 'restoreSettingsTitle': '恢复默认设置', 'restoreSettingsMessage': '确定要将所有设置恢复为默认值吗？已收集的数据不会受到影响。', 'restore': '恢复', 'sendPhotos': '发送图像', 'sendPhotosSubtitle': '启用相机时将图像包含在数据中。图像以 JPEG 字节的 base64 字符串编码。不支持录像模式。', 'streamDescription': '数据记录期间，数据会传输到 Sensor Logger Cloud，您可以在 Mission Control 中实时观看，并在记录期间和结束后以每小时的 zip 文件下载。', 'streamEnableSubtitle': '每条数据记录都会获得一个指向其 Stream 的私密链接。任何拥有该链接的人都可以查看，并且会计入您的云存储空间。', 'streamSendImagesSubtitle': '启用相机时，在 Stream 中包含图像。不支持视频模式。', 'manageStreamsDescription': '打开数据记录详情即可查看、分享或删除其 Stream。如需查看您的所有 Stream（包括已从本设备删除的数据记录的 Stream），请在 Sensor Logger Cloud 中验证一个邮箱，然后使用该邮箱访问 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不保存到本地', 'skipWritingSubtitle': '不将数据保存到设备以节省空间，仅串流至服务器。若传输失败，数据将会丢失。', 'paid': '付费', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': null,
+  565903:         r3 = {'enable': '启用 Stream', 'storageExplanation': '已存储的 Stream 会计入您的云存储空间。', 'tipAccess': '在 Mission Control 在线实时观看。下载每小时的文件，或通过 API 访问所有数据。', 'tipPrivacy': 'Stream 是私密的，但任何拥有链接的人都可以在记录期间和之后查看。重置链接即可撤销访问权限。', 'tipStorage': '如果云存储空间已满，流式传输会停止，但您的数据记录会继续。', 'tipConnection': '如果连接中断，几分钟的数据会先缓存，待连接恢复后发送。本地副本始终是完整的。', 'learnMore': '了解有关 Streams 的更多信息'};
+  565904:         r1[12] = r3;
+  565905:         r3 = {'recordingMechanism': '记录机制', 'recordingWorkflow': '记录工作流', 'timestamps': '时间戳', 'clock': '时钟', 'microphone': '麦克风', 'location': '位置', 'bluetooth': '蓝牙', 'customDecoders': '自定义解码器', 'additionalData': '附加数据', 'camera': '相机', 'watch': 'Apple Watch', 'checkpoint': '检查点', 'standardisation': '标准化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT发布', 'mqttSubscription': 'MQTT订阅', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '采样频率', 'samplingReference': '采样参考', 'sensorSections': '传感器部分', 'annotationPresets': '注释预设', 'exportShareRestore': '导出、分享和恢复', 'deviceSettings': '设备设置', 'language': '语言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音频指示器'};
+  565906:         r1[16] = r3;
+  565907:         r3 = {'confirmBeforeEnding': '结束前确认', 'confirmBeforeEndingSubtitle': '点击"结束记录"按钮时显示对话框，防止意外操作。', 'smartName': '智能命名', 'smartNameSubtitle': '如果启用位置传感器，根据位置自动命名数据记录。', 'keepAwake': '屏幕常亮', 'keepAwakeSubtitle': '保持屏幕开启，防止设备锁定。对于可能无法在后台工作的相机和蓝牙数据记录很有用。', 'keepAwakeOff': '关闭', 'keepAwakeOn': '开启', 'keepAwakeOnDim': '开启并调暗', 'keepAwakeOnBlack': '开启并全黑', 'proximityLock': '接近锁定', 'proximityLockSubtitle': '记录期间触发接近传感器时关闭屏幕，即使保持唤醒已启用。避免意外操作并节省电量。', 'inlinePreview': '实时预览', 'inlinePreviewSubtitle': '记录期间显示实时传感器数据。可能影响资源有限设备的性能。', 'liveActivity': '实时活动', 'liveActivitySubtitle': '在锁定屏幕和灵动岛显示记录计时器，并提供注释或停止按钮。按钮会打开 App。', 'inlinePreviewHistory': '预览历史', 'inlinePreviewHistorySubtitle': '控制内联预览中显示的数据量。较长的历史记录可能会降低性能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '长', 'startRecordingOnBoot': '启动时开始记录', 'startRecordingOnBootSubtitle': '设备启动时开始记录。适用于长期数据收集。', 'extraPermissionRequired': '需要额外权限', 'extraPermissionMessage': '要启动时开始记录，必须授予"显示在顶部"权限。请在下一个屏幕上授予权限。'};
+  565908:         r1[17] = r3;
+  565909:         r3 = {'workflow': '工作流', 'workflowSubtitle': '经典模式下，数据在后台保存。集成模式下，将提示重新命名和导出。数据始终会保存。', 'workflowClassic': '经典', 'workflowIntegrated': '集成', 'cacheNames': '缓存名称', 'cacheNamesSubtitle': '在集成工作流中命名数据记录时，缓存名称和位置，以便在约100米内的未来数据记录预设使用它。', 'cannotChangeInStudy': '在研究中时无法更改工作流设置。'};
+  565910:         r1[18] = r3;
+  565911:         r3 = {'humanReadable': '易读格式', 'humanReadableSubtitle': '纪元时间（纳秒）和经过秒数始终会被记录。额外以易读格式记录时间戳。', 'humanReadableSubscription': '您需要付费订阅才能启用易读时间戳。或者，您可以自行在后处理中解析纪元时间戳。', 'timestampFormat': '时间戳格式', 'timestampFormatSubtitle': '时间戳列应使用本地时间还是 UTC。'};
+  565912:         r1[19] = r3;
+  565913:         r3 = {'infoText': '选择如何为测量生成时间戳。', 'deviceClockSubtitle': '使用设备时钟生成时间戳。可能随时间漂移或因设备而异。', 'networkTimeProtocolSubtitle': '将时间戳同步到 Network Time Protocol (NTP) 服务器。适用于跨设备对齐测量。', 'ntpSubscription': '您需要付费订阅才能启用 NTP 时间同步。'};
+  565914:         r1[20] = r3;
+  565915:         r3 = {'checkpoint': '启用检查点', 'checkpointSubtitle': '记录将按指定间隔自动分段，不会中断。', 'interval': '间隔', 'hour': '1小时', 'hours': '{{value}}小时', 'backupCallout': '与备份一起使用，可自动分段并上传长时间记录，无需手动操作。', 'mode': '时机', 'modeRelative': '相对', 'modeTimeOfDay': '每日时刻', 'modeSubtitle': '在相对模式下，间隔从记录开始的时刻起算。在每日时刻模式下，间隔从本设备本地时间的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每个整点', 'scheduleEvery': '从午夜起每{{value}}小时'};
+  565916:         r1[21] = r3;
+  565917:         r3 = {'startStopTone': '开始与停止提示音', 'startStopToneSubtitle': '录制开始和停止时播放提示音。', 'previewStart': '录制开始', 'previewStop': '录制结束', 'intervalTone': '间隔提醒', 'intervalToneSubtitle': '录制期间定期播放提示音作为提醒。可能会干扰麦克风传感器。', 'toneType': '提示音类型', 'preview': '预览提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自定义', 'change': '更改', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分钟', 'intervalPromptTitle': '间隔（秒）', 'intervalPromptMessage': '请输入 1 到 86,400 秒（24 小时）之间的间隔。', 'invalidInterval': '无效的间隔', 'invalidIntervalMessage': '请输入 1 到 86,400 之间的整数。'};
+  565918:         r1[22] = r3;
+  565919:         r3 = {'uncalibratedValues': '未校准值', 'uncalibratedValuesSubtitle': '选择保存加速度计、陀螺仪和磁力计的哪些数据流。未校准记录原始值，适用于底层后处理或自定义融合。其他传感器以及方向、重力等融合数据流不受影响。', 'calibratedOnly': '仅已校准', 'both': '两者', 'uncalibratedOnly': '仅未校准', 'uncalibratedOnlyWarning': '已校准数据流将不会保存。大多数工具需要这些文件。', 'uncalibratedUnavailableWarning': '此设备没有未校准的加速度计，因此不会记录任何加速度计数据。请选择两者或仅已校准。', 'additionalLocationData': '额外位置数据', 'additionalLocationDataSubtitle': '预设情况下，仅记录融合位置。记录来自仅GPS和仅网络的额外测量。', 'learnMoreLocation': '了解更多位置数据', 'additionalOrientationData': '额外方向数据', 'additionalOrientationDataSubtitle': '启用后，将记录以下方向传感器：', 'learnMoreOrientation': '了解更多方向数据'};
+  565920:         r1[23] = r3;
+  565921:         r3 = {'highRateMotion': '高频率手腕动作', 'highRateMotionSubtitle': '仅限最新的 Apple Watch 机型。以更高频率记录手腕动作，未校准数据的频率更高。文件更大，耗电量也会增加。', 'learnMoreHighRateMotion': '了解更多高频率手腕动作'};
+  565922:         r1[24] = r3;
+  565923:         r3 = {'cameraType': '相机类型', 'cameraTypeSubtitle': '启用相机传感器时使用哪个相机。', 'cameraTypeFront': '前置', 'cameraTypeRear': '后置', 'cameraFlash': '闪光灯', 'cameraFlashSubtitle': '是否使用闪光灯。', 'cameraFlashOn': '开启', 'cameraFlashOff': '关闭', 'cameraFlashAuto': '自动', 'imageQuality': '图像质量', 'imageQualitySubtitle': '更高质量占用更多存储空间。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中等', 'imageQualityHigh': '高', 'cameraMode': '相机模式', 'cameraModeSubtitle': '图像拍摄全质量照片。快照跳过标准图像处理流程，以实现更快拍摄。视频连续录制为单个视频文件。要在视频模式下启用声音，还需开启麦克风传感器。在采样频率中调整图像和快照间隔。', 'cameraModeImages': '图像', 'cameraModeVideo': '视频', 'cameraModeSnapshot': '快照', 'notSupportedInSnapshot': '在快照模式下不支持。', 'captureDepth': '捕获深度', 'captureDepthImage': '图像', 'captureDepthImageDepth': '图像+深度', 'depthNotSupportedInVideo': '视频模式不支持深度数据。', 'captureDepthDescription': '拍摄的图像包含嵌入的深度数据。', 'captureDepthCamera': '所选相机为%{camera}。', 'captureDepthSupported': '此设备支持深度数据。', 'captureDepthNotSupported': '此设备不支持深度数据。', 'maxVideoFps': '最高视频帧率', 'maxVideoFpsSubtitle': '视频录制的目标帧率。实际帧率取决于设备和分辨率。', 'maxVideoFpsVideoOnly': '视频录制的目标帧率。请将相机模式设为视频以更改此
+  565924:         r1[25] = r3;
+  565925:         r3 = {'microphoneQuality': '麦克风质量', 'microphoneQualitySubtitle': '无损质量最高，但创建较大文件。仅响度仅记录dBFS中的音频响度，不记录音频。', 'viewMicrophoneReference': '查看麦克风参考'};
+~~~
+
+#### Hit 4: pseudo-source line 566190
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566176:         r2[16] = r1;
+  566177:         r1 = {'annotationHint': '要在記錄過程中新增標註，請點擊日誌螢幕上的鉛筆圖標。按住可控制持續時間。', 'loadingData': '正在載入 %{progress}%', 'samplingThinned': '顯示全部數據。抽樣 1:%{stride}。', 'samplingCutOff': '顯示數據的首 %{percent}%。', 'samplingCutOffThinned': '顯示數據的首 %{percent}%。抽樣 1:%{stride}。', 'samplingInfoTitle': '抽樣數據', 'samplingInfo': '為保持繪圖流暢，圖表每 %{stride} 個樣本顯示 1 個。匯出記錄即可取得全部樣本。', 'samplingLoadAll': '點擊載入全部。', 'samplingMetricsFootnote': '這些指標根據所顯示的樣本計算。', 'exportPlot': '匯出圖表', 'secondsElapsed': '經過秒數', 'buildDashboard': '建立故事', 'stopPlaying': '停止播放', 'startPlaying': '開始播放', 'noImages': '沒有圖片', 'noImagesSubtitle': '此次記錄期間未拍攝任何圖片。要拍攝圖片，相機觀景窗必須在螢幕上可見且手機螢幕必須開啟。', 'tapToExpand': '點擊圖片展開', 'showingFiles': '顯示 %{count} 個檔案', 'imageN': '圖片 %{n}', 'noData': '沒有數據', 'noMqttData': '此次記錄期間未收到 MQTT 訊息，可能是因為未發送訊息或無法連接到代理伺服器。', 'noSensorData': '此感測器未回報任何數據。可能是因為缺少感測器權限或取樣頻率過低。', 'noSensorDataExtended': '此感測器未回報任何數據。可能是因為缺少權限、取樣頻率過低或此裝置不支援該感測器。', 'noAnnotation': '沒有標註', 'nothingTriggered': '未觸發規則或已停用記錄', 'nothingTriggeredSubtitle': '此次記錄期間未觸發任何規則。規則在每個新數據點上評估，且至少每分鐘評估一次。您可能也已停用規則記錄，請查看規則引擎的進階設定。', 'showingUpTo100': '最多顯示 100 個項目，請匯
+  566178:         r2[17] = r1;
+  566179:         r1 = {'startRecording': '開始記錄', 'end': '結束', 'endRecording': '結束記錄', 'paused': '已暫停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：資料已丟棄', 'skipWriting': '僅串流，不儲存本機錄音', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 推送', 'mqttPushDataDropped': 'MQTT 推送：資料已丟棄', 'pushInterruptionNotificationBody': '資料未能送達。請檢查你的連線和伺服器。', 'mqttSubscribe': 'MQTT 訂閱', 'meshtasticPush': 'Meshtastic 推送', 'meshtasticPushLastSent': 'Meshtastic 推送（上次傳送 %{time}）', 'coordinatesCloaked': '座標已隱藏', 'checkpointEnabledHour': '檢查點已啟用（每小時）', 'checkpointEnabledHours': '檢查點已啟用（每%{value}小時）', 'checkpointEnabledSchedule': '檢查點已啟用（%{value}觸發）', 'ntpEnabled': 'NTP 已啟用', 'locationPrewarming': 'Location 預熱（等待中）', 'locationPrewarmingAccuracy': 'Location 預熱 (±%{accuracy} m)', 'oneRuleEnabled': '1 條規則已啟用', 'nRulesEnabled': '%{count} 條規則已啟用', 'endRecordingConfirm': '確定要結束此記錄嗎？', 'continueRecording': '繼續記錄', 'recordingTapToWake': '記錄中（點擊喚醒）', 'endNow': '立即結束', 'renameRecording': '重新命名數據記錄', 'saveAndExport': '保存並匯出', 'annotations': '標註', 'annotationPanelHint': '點擊預設以記錄帶有時間戳的標註，或輸入自定義標註。', 'annotati
+  566180:         r3 = {'studyActive': '研究活動中', 'studyActiveMessage': '參與 %{studyName}。點擊瞭解更多相關設定。', 'studySettingsLocked': '此處的設定由研究者指定。退出研究以變更這些設定。', 'exporting': '正在匯出記錄...', 'uploading': '正在上傳記錄：%{progress}%', 'keepAppOpen': '保持應用程式打開，直到上傳完成。'};
+  566181:         r1[93] = r3;
+  566182:         r3 = {'inertialSensors': '慣性感測器', 'nonInertialSensors': '非慣性感測器', 'vision': '視覺', 'watch': '手錶', 'otherSensors': '其他感測器', 'deviceProperties': '裝置屬性', 'bluetoothBeacons': '藍牙裝置'};
+  566183:         r1[94] = r3;
+  566184:         r2[18] = r1;
+  566185:         r1 = {'language': '語言', 'troubleshooting': '如需排除故障，點擊訪問 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置為預設值', 'restoreSettingsTitle': '恢復預設設定', 'restoreSettingsMessage': '確定要將所有設定恢復為預設值嗎？已收集的資料不會受到影響。', 'restore': '恢復', 'sendPhotos': '傳送影像', 'sendPhotosSubtitle': '啟用相機時將影像包含在資料中。影像以 JPEG 位元組的 base64 字串編碼。不支援錄影模式。', 'streamDescription': '數據記錄期間，數據會傳送到 Sensor Logger Cloud，您可以在 Mission Control 中即時觀看，並在記錄期間及結束後以每小時的 zip 檔案下載。', 'streamEnableSubtitle': '每個數據記錄都會獲得一條指向其 Stream 的私人連結。任何擁有該連結的人都可以查看，並會計入您的雲端儲存空間。', 'streamSendImagesSubtitle': '啟用相機時，在 Stream 中包含影像。不支援影片模式。', 'manageStreamsDescription': '開啟數據記錄詳情即可查看、分享或刪除其 Stream。如要查看您的所有 Stream（包括已從本裝置刪除的數據記錄的 Stream），請在 Sensor Logger Cloud 中驗證一個電子郵件，然後使用該電子郵件前往 sensorlogger.app/account。', 'stream': null, 'skipWritingTitle': '不儲存至本機', 'skipWritingSubtitle': '不將資料儲存至裝置以節省空間，僅串流至伺服器。若傳輸失敗，資料將會遺失。', 'paid': '付費', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamps': null, 'clock': null, 'checkpoint': null, 'audioIndicator': null, 'additionalData': null, 'watch': null, 'camera': null, 'microphone': n
+  566186:         r3 = {'enable': '啟用 Stream', 'storageExplanation': '已儲存的 Stream 會計入您的雲端儲存空間。', 'tipAccess': '在 Mission Control 線上即時觀看。下載每小時的檔案，或透過 API 存取所有數據。', 'tipPrivacy': 'Stream 是私密的，但任何擁有連結的人都可以在記錄期間和之後觀看。重設連結即可撤銷存取權。', 'tipStorage': '如果雲端儲存空間已滿，串流傳輸會停止，但您的數據記錄會繼續。', 'tipConnection': '如果連線中斷，幾分鐘的數據會先暫存，待連線恢復後傳送。本機副本永遠是完整的。', 'learnMore': '進一步了解 Streams'};
+  566187:         r1[12] = r3;
+  566188:         r3 = {'recordingMechanism': '記錄機制', 'recordingWorkflow': '記錄工作流', 'timestamps': '時間戳', 'clock': '時鐘', 'microphone': '麥克風', 'location': '位置', 'bluetooth': '藍牙', 'customDecoders': '自訂解碼器', 'additionalData': '附加數據', 'camera': '相機', 'watch': 'Apple Watch', 'checkpoint': '檢查點', 'standardisation': '標準化', 'httpPush': 'HTTP推送', 'mqttPublishing': 'MQTT發佈', 'mqttSubscription': 'MQTT訂閱', 'pushInterruptions': '中斷', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '採樣頻率', 'samplingReference': '採樣參考', 'sensorSections': '感測器部分', 'annotationPresets': '預設標註', 'exportShareRestore': '匯出、分享和恢復', 'deviceSettings': '裝置設定', 'language': '語言', 'manageStreams': '管理 Stream', 'streamTips': 'Stream 提示', 'audioIndicator': '音訊指示器'};
+  566189:         r1[16] = r3;
+  566190:         r3 = {'confirmBeforeEnding': '結束前確認', 'confirmBeforeEndingSubtitle': '點擊"結束記錄"按鈕時顯示對話框，防止意外操作。', 'smartName': '智慧命名', 'smartNameSubtitle': '如果啟用位置感測器，根據位置自動命名數據記錄。', 'keepAwake': '螢幕常亮', 'keepAwakeSubtitle': '保持螢幕開啟，防止裝置鎖定。對於可能無法在後台工作的相機和藍牙數據記錄很有用。', 'keepAwakeOff': '關閉', 'keepAwakeOn': '開啟', 'keepAwakeOnDim': '開啟並調暗', 'keepAwakeOnBlack': '開啟並全黑', 'proximityLock': '接近鎖定', 'proximityLockSubtitle': '記錄期間觸發接近感測器時關閉螢幕，即使保持喚醒已啟用。避免意外操作並節省電量。', 'inlinePreview': '即時預覽', 'inlinePreviewSubtitle': '記錄期間顯示即時感測器數據。可能影響資源有限裝置的效能。', 'liveActivity': '即時動態', 'liveActivitySubtitle': '在鎖定畫面和動態島顯示記錄計時器，並提供註解或停止按鈕。按鈕會開啟 App。', 'inlinePreviewHistory': '預覽歷史', 'inlinePreviewHistorySubtitle': '控制內聯預覽中顯示的資料量。較長的歷史記錄可能會降低效能。', 'inlinePreviewHistory50': '短', 'inlinePreviewHistory100': '中', 'inlinePreviewHistory200': '長', 'startRecordingOnBoot': '啟動時開始記錄', 'startRecordingOnBootSubtitle': '裝置啟動時開始記錄。適用於長期數據收集。', 'extraPermissionRequired': '需要額外權限', 'extraPermissionMessage': '要啟動時開始記錄，必須授予"顯示在頂部"權限。請在下一個螢幕上授予權限。'};
+  566191:         r1[17] = r3;
+  566192:         r3 = {'workflow': '工作流', 'workflowSubtitle': '經典模式下，數據在後台保存。整合模式下，將提示重新命名和匯出。數據始終會保存。', 'workflowClassic': '經典', 'workflowIntegrated': '整合', 'cacheNames': '暫存名稱', 'cacheNamesSubtitle': '在整合工作流中命名數據記錄時，暫存名稱和位置，以便在約100米內的未來數據記錄預設使用它。', 'cannotChangeInStudy': '在研究中時無法更改工作流設定。'};
+  566193:         r1[18] = r3;
+  566194:         r3 = {'humanReadable': '易讀格式', 'humanReadableSubtitle': '紀元時間（奈秒）和經過秒數始終會被記錄。額外以易讀格式記錄時間戳。', 'humanReadableSubscription': '您需要付費訂閱才能啟用易讀時間戳。或者，您可以自行在後處理中解析紀元時間戳。', 'timestampFormat': '時間戳格式', 'timestampFormatSubtitle': '時間戳欄位應使用本地時間還是 UTC。'};
+  566195:         r1[19] = r3;
+  566196:         r3 = {'infoText': '選擇如何為測量生成時間戳。', 'deviceClockSubtitle': '使用裝置時鐘生成時間戳。可能隨時間偏移或因裝置而異。', 'networkTimeProtocolSubtitle': '將時間戳同步到 Network Time Protocol (NTP) 伺服器。適用於跨裝置對齊測量。', 'ntpSubscription': '您需要付費訂閱才能啟用 NTP 時間同步。'};
+  566197:         r1[20] = r3;
+  566198:         r3 = {'checkpoint': '啟用檢查點', 'checkpointSubtitle': '記錄將依指定間隔自動分段，不會中斷。', 'interval': '間隔', 'hour': '1小時', 'hours': '{{value}}小時', 'backupCallout': '與備份一起使用，可自動分段並上傳長時間記錄，無需手動操作。', 'mode': '時機', 'modeRelative': '相對', 'modeTimeOfDay': '每日時刻', 'modeSubtitle': '在相對模式下，間隔從記錄開始的時刻起算。在每日時刻模式下，間隔從本裝置本地時間的午夜起算。', 'scheduleDay': '在午夜', 'scheduleHalfDay': '在午夜和正午', 'scheduleHour': '在每個整點', 'scheduleEvery': '從午夜起每{{value}}小時'};
+  566199:         r1[21] = r3;
+  566200:         r3 = {'startStopTone': '開始與停止提示音', 'startStopToneSubtitle': '錄製開始和停止時播放提示音。', 'previewStart': '錄製開始', 'previewStop': '錄製結束', 'intervalTone': '間隔提醒', 'intervalToneSubtitle': '錄製期間定期播放提示音作為提醒。可能會干擾麥克風感測器。', 'toneType': '提示音類型', 'preview': '預覽提示音', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': '自訂', 'change': '變更', 'everySeconds': '每 {{value}} 秒', 'everyMinutes': '每 {{value}} 分鐘', 'intervalPromptTitle': '間隔（秒）', 'intervalPromptMessage': '請輸入 1 到 86,400 秒（24 小時）之間的間隔。', 'invalidInterval': '無效的間隔', 'invalidIntervalMessage': '請輸入 1 到 86,400 之間的整數。'};
+  566201:         r1[22] = r3;
+  566202:         r3 = {'uncalibratedValues': '未校準值', 'uncalibratedValuesSubtitle': '選擇儲存加速度計、陀螺儀和磁力計的哪些資料流。未校準記錄原始值，適用於底層後處理或自訂融合。其他感測器以及方向、重力等融合資料流不受影響。', 'calibratedOnly': '僅已校準', 'both': '兩者', 'uncalibratedOnly': '僅未校準', 'uncalibratedOnlyWarning': '已校準資料流將不會儲存。大多數工具需要這些檔案。', 'uncalibratedUnavailableWarning': '此裝置沒有未校準的加速度計，因此不會記錄任何加速度計資料。請選擇兩者或僅已校準。', 'additionalLocationData': '額外位置數據', 'additionalLocationDataSubtitle': '預設情況下，僅記錄融合位置。記錄來自僅GPS和僅網絡的額外測量。', 'learnMoreLocation': '瞭解更多位置數據', 'additionalOrientationData': '額外方向數據', 'additionalOrientationDataSubtitle': '啟用後，將記錄以下方向感測器：', 'learnMoreOrientation': '瞭解更多方向數據'};
+  566203:         r1[23] = r3;
+  566204:         r3 = {'highRateMotion': '高頻率手腕動作', 'highRateMotionSubtitle': '僅限最新的 Apple Watch 機型。以更高頻率記錄手腕動作，未校準資料的頻率更高。檔案更大，耗電量也會增加。', 'learnMoreHighRateMotion': '瞭解更多高頻率手腕動作'};
+  566205:         r1[24] = r3;
+  566206:         r3 = {'cameraType': '相機類型', 'cameraTypeSubtitle': '啟用相機感測器時使用哪個相機。', 'cameraTypeFront': '前置', 'cameraTypeRear': '後置', 'cameraFlash': '閃光燈', 'cameraFlashSubtitle': '是否使用閃光燈。', 'cameraFlashOn': '開啟', 'cameraFlashOff': '關閉', 'cameraFlashAuto': '自動', 'imageQuality': '影像品質', 'imageQualitySubtitle': '更高品質佔用更多儲存空間。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中等', 'imageQualityHigh': '高', 'cameraMode': '相機模式', 'cameraModeSubtitle': '影像拍攝全品質照片。快照略過標準影像處理流程，以實現更快擷取。影片連續錄製為單個影片檔案。要在影片模式下啟用聲音，還需開啟麥克風感測器。在取樣頻率中調整影像和快照間隔。', 'cameraModeImages': '影像', 'cameraModeVideo': '影片', 'cameraModeSnapshot': '快照', 'notSupportedInSnapshot': '在快照模式下不支援。', 'captureDepth': '擷取深度', 'captureDepthImage': '影像', 'captureDepthImageDepth': '影像+深度', 'depthNotSupportedInVideo': '影片模式不支援深度數據。', 'captureDepthDescription': '拍攝的影像包含嵌入的深度資料。', 'captureDepthCamera': '所選相機為%{camera}。', 'captureDepthSupported': '此裝置支援深度資料。', 'captureDepthNotSupported': '此裝置不支援深度資料。', 'maxVideoFps': '最高影片幀率', 'maxVideoFpsSubtitle': '影片錄製的目標幀率。實際幀率取決於裝置和解像度。', 'maxVideoFpsVideoOnly': '影片錄製的目標幀率。請將相機模式設為影片以變更此
+  566207:         r1[25] = r3;
+  566208:         r3 = {'microphoneQuality': '麥克風品質', 'microphoneQualitySubtitle': '無損品質最高，但建立較大檔案。僅響度僅記錄dBFS中的音頻響度，不記錄音頻。', 'viewMicrophoneReference': '查看麥克風參考'};
+~~~
+
+#### Hit 5: pseudo-source line 566473
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566459:         r2[16] = r1;
+  566460:         r1 = {'annotationHint': '記録セッション中に注釈を追加するには、ロガー画面の鉛筆アイコンをタップしてください。長押しで持続時間を制御できます。', 'loadingData': '読み込み中 %{progress}%', 'samplingThinned': 'すべてのデータを表示中。サンプリング 1:%{stride}。', 'samplingCutOff': 'データの最初の%{percent}%を表示中。', 'samplingCutOffThinned': 'データの最初の%{percent}%を表示中。サンプリング 1:%{stride}。', 'samplingInfoTitle': 'サンプリングされたデータ', 'samplingInfo': 'プロットを高速に保つため、%{stride}サンプルごとに1つを表示しています。すべてのサンプルを取得するには記録をエクスポートしてください。', 'samplingLoadAll': 'タップしてすべて読み込みます。', 'samplingMetricsFootnote': 'これらの指標は表示中のサンプルから計算されています。', 'exportPlot': 'グラフをエクスポート', 'secondsElapsed': '経過秒数', 'buildDashboard': 'ストーリーを作成', 'stopPlaying': '再生停止', 'startPlaying': '再生開始', 'noImages': '画像なし', 'noImagesSubtitle': 'このセッション中に画像は記録されませんでした。画像を撮影するには、カメラのファインダーが画面に表示され、スマートフォンの画面がオンになっている必要があります。', 'tapToExpand': '画像をタップして拡大', 'showingFiles': '%{count} 個のファイルを表示', 'imageN': '画像 %{n}', 'noData': 'データなし', 'noMqttData': 'このセッション中に MQTT メッセージは記録されませんでした。メッセージが送信されなかったか、ブローカーへの接続に失敗した可能性があります。', 'noSensorData': 'このセンサーはデータを報告しませんでした。センサーの権限不足またはサンプリング周波数が低い可能性があります。', 'noSensorDataExtended': 'このセンサーはデータを報告しませんでした。権限不足、サ
+  566461:         r2[17] = r1;
+  566462:         r1 = {'startRecording': '記録開始', 'end': '終了', 'endRecording': '記録終了', 'paused': '一時停止中', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP プッシュ', 'httpPushDataDropped': 'HTTP プッシュ: データ破棄', 'skipWriting': 'ストリーミングのみ、ローカル録音なし', 'mqtt': 'MQTT', 'mqttPush': 'MQTT プッシュ', 'mqttPushDataDropped': 'MQTT プッシュ: データ破棄', 'pushInterruptionNotificationBody': 'データが届いていません。接続とサーバーを確認してください。', 'mqttSubscribe': 'MQTT サブスクライブ', 'meshtasticPush': 'Meshtastic プッシュ', 'meshtasticPushLastSent': 'Meshtastic プッシュ（最終送信 %{time}）', 'coordinatesCloaked': '座標を隠蔽', 'checkpointEnabledHour': 'チェックポイント有効（1時間ごと）', 'checkpointEnabledHours': 'チェックポイント有効（%{value}時間ごと）', 'checkpointEnabledSchedule': 'チェックポイント有効（%{value}）', 'ntpEnabled': 'NTP 有効', 'locationPrewarming': 'Location ウォームアップ（待機中）', 'locationPrewarmingAccuracy': 'Location ウォームアップ (±%{accuracy} m)', 'oneRuleEnabled': '1件のルール有効', 'nRulesEnabled': '%{count}件のルール有効', 'endRecordingConfirm': 'この記録セッションを終了してもよろしいですか？', 'continueRecording': '記録を続ける', 'recordingTapToWake': '記録中（タップで復帰）', 'endNow': '今すぐ終了', 'renameRecording': 'データ記録名を変更', 'saveAndExport': '保存してエクスポート'
+  566463:         r3 = {'studyActive': '研究アクティブ', 'studyActiveMessage': '「%{studyName}」に参加中。設定は規定されています。詳細についてはタップしてください。', 'studySettingsLocked': 'ここの設定は研究者によって指定されています。変更するには研究から退出してください。', 'exporting': '記録をエクスポート中...', 'uploading': '記録をアップロード中: %{progress}%', 'keepAppOpen': 'アップロードが完了するまでアプリを開いたままにしてください。'};
+  566464:         r1[93] = r3;
+  566465:         r3 = {'inertialSensors': '慣性センサー', 'nonInertialSensors': '非慣性センサー', 'vision': 'ビジョン', 'watch': 'ウォッチ', 'otherSensors': 'その他のセンサー', 'deviceProperties': 'デバイスプロパティ', 'bluetoothBeacons': 'Bluetoothデバイス'};
+  566466:         r1[94] = r3;
+  566467:         r2[18] = r1;
+  566468:         r1 = {'language': '言語', 'troubleshooting': 'トラブルシューティングについては、tszheichoi.com/sensorloggerhelpをタップして訪問してください', 'resetToDefaults': 'デフォルトにリセット', 'restoreSettingsTitle': '設定をデフォルトに戻す', 'restoreSettingsMessage': 'すべての設定をデフォルトに戻しますか？収集済みのデータには影響しません。', 'restore': '復元', 'sendPhotos': '画像を送信', 'sendPhotosSubtitle': 'カメラ有効時にペイロードに画像を含めます。画像はJPEGバイトのbase64文字列としてエンコードされます。動画モードには対応していません。', 'streamDescription': '記録中、データはSensor Logger Cloudにストリーミングされ、Mission Controlでライブで確認できます。記録中も記録後も、1時間ごとのzipファイルとしてダウンロードできます。', 'streamEnableSubtitle': '各記録には、そのStreamへの非公開リンクが付与されます。リンクを知っている人は誰でも閲覧でき、クラウドストレージの使用量に含まれます。', 'streamSendImagesSubtitle': 'カメラが有効なとき、画像をStreamに含めます。ビデオモードには対応していません。', 'manageStreamsDescription': '記録の詳細を開くと、そのStreamを表示、共有、削除できます。このデバイスから削除した記録のものも含め、すべてのStreamを確認するには、Sensor Logger Cloudでメールアドレスを認証し、そのメールアドレスでsensorlogger.app/accountにアクセスしてください。', 'stream': null, 'skipWritingTitle': 'ローカル保存をスキップ', 'skipWritingSubtitle': '容量を節約するためデバイスにデータを保存せず、サーバーにのみストリーミングします。転送に失敗した場合、データは失われます。', 'paid': '有料', 'sectionTitle': null, 'recordingMechanism': null, 'workflow': null, 'timestamp
+  566469:         r3 = {'enable': 'Streamを有効にする', 'storageExplanation': '保存されたStreamはクラウドストレージの使用量に含まれます。', 'tipAccess': 'Mission Controlでオンラインでライブ視聴できます。1時間ごとのファイルをダウンロードしたり、APIですべてにアクセスしたりできます。', 'tipPrivacy': 'Streamは非公開ですが、リンクを知っている人は誰でも、記録中も記録後も閲覧できます。リンクをリセットするとアクセスを取り消せます。', 'tipStorage': 'クラウドストレージがいっぱいになるとストリーミングは停止しますが、記録は続きます。', 'tipConnection': '接続が切れた場合、数分間のデータがバッファされ、接続が戻ると送信されます。ローカルのコピーは常に完全です。', 'learnMore': 'Streamsの詳細'};
+  566470:         r1[12] = r3;
+  566471:         r3 = {'recordingMechanism': '記録メカニズム', 'recordingWorkflow': '記録ワークフロー', 'timestamps': 'タイムスタンプ', 'clock': '時計', 'microphone': 'マイク', 'location': '位置情報', 'bluetooth': 'Bluetooth', 'customDecoders': 'カスタムデコーダー', 'additionalData': '追加データ', 'camera': 'カメラ', 'watch': 'Apple Watch', 'checkpoint': 'チェックポイント', 'standardisation': '標準化', 'httpPush': 'HTTPプッシュ', 'mqttPublishing': 'MQTT公開', 'mqttSubscription': 'MQTTサブスクリプション', 'pushInterruptions': '中断', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'サンプリング周波数', 'samplingReference': 'サンプリングリファレンス', 'sensorSections': 'センサーセクション', 'annotationPresets': '注釈プリセット', 'exportShareRestore': 'エクスポート、共有、復元', 'deviceSettings': 'デバイス設定', 'language': '言語', 'manageStreams': 'Streamの管理', 'streamTips': 'Streamのヒント', 'audioIndicator': 'オーディオインジケーター'};
+  566472:         r1[16] = r3;
+  566473:         r3 = {'confirmBeforeEnding': '終了前に確認', 'confirmBeforeEndingSubtitle': '「記録終了」ボタンをタップしたときにダイアログを表示して、誤入力を防ぎます。', 'smartName': '自動命名', 'smartNameSubtitle': '位置情報センサーが有効な場合、位置に基づいてデータ記録に自動的に名前を付けます。', 'keepAwake': 'スリープ防止', 'keepAwakeSubtitle': '画面をオンに保ち、デバイスのロックを防ぎます。バックグラウンドで動作しない可能性があるカメラとBluetoothデータ記録に便利です。', 'keepAwakeOff': 'オフ', 'keepAwakeOn': 'オン', 'keepAwakeOnDim': 'オン＆ディム', 'keepAwakeOnBlack': 'オン＆ブラック', 'proximityLock': '近接ロック', 'proximityLockSubtitle': '記録中に近接センサーがトリガーされると、スリープ防止がオンの場合でも画面をオフにします。ポケットに入れているときの誤入力を避け、バッテリーを節約します。それ以外の場合は、画面がオンであるかのように動作します。', 'inlinePreview': 'インラインプレビュー', 'inlinePreviewSubtitle': '記録中にライブセンサーデータを表示します。リソースが限られたデバイスではパフォーマンスに影響を与える可能性があります。', 'liveActivity': 'ライブアクティビティ', 'liveActivitySubtitle': 'ロック画面とDynamic Islandに記録タイマーを表示し、注釈や停止のボタンを表示します。ボタンを押すとアプリが開きます。', 'inlinePreviewHistory': 'プレビュー履歴', 'inlinePreviewHistorySubtitle': 'インラインプレビューに表示されるデータ量を制御します。履歴が長いとパフォーマンスが低下する場合があります。', 'inlinePreviewHistory50': '短い', 'inlinePreviewHistory100': '中程度', 'inlinePreviewHistory200': '長い', 'startRecordingOnBoot': '起動時に記録開始', 'startRecordingOnB
+  566474:         r1[17] = r3;
+  566475:         r3 = {'workflow': 'ワークフロー', 'workflowSubtitle': 'クラシックモードでは、記録が終了したときにバックグラウンドでデータが保存され、管理とエクスポートが行われます。統合モードでは、名前の変更とエクスポートを求められます。データは常に保存されます。ウォッチアプリで終了したデータ記録は常にクラシックワークフローに従います。', 'workflowClassic': 'クラシック', 'workflowIntegrated': '統合', 'cacheNames': '名前をキャッシュ', 'cacheNamesSubtitle': '統合ワークフローでデータ記録に名前が付けられた場合、名前と位置をキャッシュして、約100m以内で行われた今後のデータ記録がデフォルトでそれを使用するようにします。', 'cannotChangeInStudy': '研究中はワークフロー設定を変更できません。'};
+  566476:         r1[18] = r3;
+  566477:         r3 = {'humanReadable': '人間が読める形式', 'humanReadableSubtitle': 'エポックナノ秒と経過秒数は常に記録されます。さらに、人間が読める形式でタイムスタンプを記録します。', 'humanReadableSubscription': '人間が読めるタイムスタンプを有効にするには、有料サブスクリプションが必要です。または、エポックタイムスタンプを自分で後処理で解析することもできます。', 'timestampFormat': 'タイムスタンプ形式', 'timestampFormatSubtitle': 'タイムスタンプ列をローカル時間とUTCのどちらにするか。'};
+  566478:         r1[19] = r3;
+  566479:         r3 = {'infoText': '測定のタイムスタンプの生成方法を選択します。', 'deviceClockSubtitle': 'タイムスタンプにデバイスクロックを使用します。時間の経過とともにずれたり、デバイス間で異なる場合があります。', 'networkTimeProtocolSubtitle': 'タイムスタンプを Network Time Protocol (NTP) サーバーに同期します。デバイス間で測定を揃えるのに便利です。', 'ntpSubscription': 'NTP時間同期を有効にするには、有料サブスクリプションが必要です。'};
+  566480:         r1[20] = r3;
+  566481:         r3 = {'checkpoint': 'チェックポイントを有効にする', 'checkpointSubtitle': '記録は指定された間隔で、中断なく自動的に分割されます。', 'interval': '間隔', 'hour': '1時間', 'hours': '{{value}}時間', 'backupCallout': 'バックアップと併用すると、長時間の記録を自動的に分割してアップロードできます。手動の操作は不要です。', 'mode': 'タイミング', 'modeRelative': '相対', 'modeTimeOfDay': '時刻', 'modeSubtitle': '相対では、間隔は記録を開始した時点から数えます。時刻では、間隔はこのデバイスの現地時間の午前0時から数えます。', 'scheduleDay': '午前0時', 'scheduleHalfDay': '午前0時と正午', 'scheduleHour': '毎正時', 'scheduleEvery': '午前0時から{{value}}時間ごと'};
+  566482:         r1[21] = r3;
+  566483:         r3 = {'startStopTone': '開始・停止トーン', 'startStopToneSubtitle': '録音の開始時と停止時にチャイムを再生します。', 'previewStart': '録音開始', 'previewStop': '録音終了', 'intervalTone': 'インターバルリマインダー', 'intervalToneSubtitle': '録音中にリマインダーとして定期的にトーンを再生します。マイクセンサーに干渉する場合があります。', 'toneType': 'トーンタイプ', 'preview': 'トーンを試聴', 'sec': '{{value}}秒', 'min': '{{value}}分', 'custom': 'カスタム', 'change': '変更', 'everySeconds': '{{value}}秒ごと', 'everyMinutes': '{{value}}分ごと', 'intervalPromptTitle': 'インターバル（秒）', 'intervalPromptMessage': '1〜86,400秒（24時間）の間隔を入力してください。', 'invalidInterval': '無効なインターバル', 'invalidIntervalMessage': '1〜86,400の整数を入力してください。'};
+  566484:         r1[22] = r3;
+  566485:         r3 = {'uncalibratedValues': '未校正値', 'uncalibratedValuesSubtitle': '加速度計・ジャイロスコープ・磁力計のどのストリームを保存するかを選択します。未校正は低レベルの後処理や独自のフュージョン向けの生の値を記録します。他のセンサーや、姿勢・重力などのフュージョンストリームには影響しません。', 'calibratedOnly': '校正済みのみ', 'both': '両方', 'uncalibratedOnly': '未校正のみ', 'uncalibratedOnlyWarning': '校正済みストリームは保存されません。多くのツールはこれらのファイルを前提としています。', 'uncalibratedUnavailableWarning': 'このデバイスには未校正の加速度センサーがないため、加速度データはまったく記録されません。両方または校正済みのみを選択してください。', 'additionalLocationData': '追加の位置情報データ', 'additionalLocationDataSubtitle': 'デフォルトでは、融合された位置情報のみが記録されます。GPS専用とネットワーク専用からの追加測定を記録します。', 'learnMoreLocation': '位置情報データの詳細', 'additionalOrientationData': '追加の向きデータ', 'additionalOrientationDataSubtitle': '有効にすると、次の方向センサーが記録されます：', 'learnMoreOrientation': '向きデータの詳細'};
+  566486:         r1[23] = r3;
+  566487:         r3 = {'highRateMotion': '手首モーションの高レート記録', 'highRateMotionSubtitle': '最新のApple Watchモデルのみ。手首の動きをより高いレートで、未校正データをさらに高いレートで記録します。ファイルサイズとバッテリー消費が増えます。', 'learnMoreHighRateMotion': '手首モーションの高レート記録の詳細'};
+  566488:         r1[24] = r3;
+  566489:         r3 = {'cameraType': 'カメラタイプ', 'cameraTypeSubtitle': 'カメラセンサーが有効な場合に使用するカメラ。', 'cameraTypeFront': '前方', 'cameraTypeRear': '後方', 'cameraFlash': 'カメラフラッシュ', 'cameraFlashSubtitle': 'フラッシュを使用するかどうか。', 'cameraFlashOn': 'オン', 'cameraFlashOff': 'オフ', 'cameraFlashAuto': '自動', 'imageQuality': '画質', 'imageQualitySubtitle': '高品質はより多くのストレージを使用します。', 'imageQualityLowest': '最低', 'imageQualityLow': '低', 'imageQualityMedium': '中', 'imageQualityHigh': '高', 'cameraMode': 'カメラモード', 'cameraModeSubtitle': '画像はフル画質の写真を撮影します。スナップショットは標準の画像処理パイプラインを省略し、より高速に撮影します。ビデオは単一のビデオファイルとして連続録画します。ビデオモードで音声を有効にするには、マイクセンサーもオンにしてください。画像とスナップショットの間隔はサンプリング周波数で調整してください。', 'cameraModeImages': '画像', 'cameraModeVideo': 'ビデオ', 'cameraModeSnapshot': 'スナップショット', 'notSupportedInSnapshot': 'スナップショットモードではサポートされていません。', 'captureDepth': '深度キャプチャ', 'captureDepthImage': '画像', 'captureDepthImageDepth': '画像＋深度', 'depthNotSupportedInVideo': '深度データはビデオモードではサポートされていません。', 'captureDepthDescription': '画像ファイルに深度データが埋め込まれた状態で撮影されます。', 'captureDepthCamera': '選択されたカメラは%{camera}です。', 'captureDepthSupported': 'このデバイスは深度データをサポートしています。', 'c
+  566490:         r1[25] = r3;
+  566491:         r3 = {'microphoneQuality': 'マイク品質', 'microphoneQualitySubtitle': 'ロスレスは最高品質ですが、より大きなファイルを作成します。ラウドネスのみはオーディオなしでdBFSのオーディオラウドネスのみを記録します。', 'viewMicrophoneReference': 'マイクリファレンスを表示'};
+~~~
+
+#### Hit 6: pseudo-source line 566754
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  566740:         r2[15] = r1;
+  566741:         r1 = {'waitingForData': 'Warten auf Daten', 'waitingForDataSubtitle': 'Warten auf Werte von den Sensoren.', 'noPlottableData': 'Keine darstellbaren Daten', 'noPlottableDataSubtitle': 'Diese Bluetooth-Daten enthalten keine darstellbaren Felder.', 'selectData': 'Daten auswählen', 'samples': 'Proben', 'connectingDevice': 'Verbinde Gerät für zusätzliche Daten.', 'totalAccelerationWarning': 'Sensor Logger zeigt die Gesamtbeschleunigung (einschließlich Schwerkraft) an, da Ihrem Gerät die Sensoren fehlen, um die Beschleunigung ohne Schwerkraft aufzuzeichnen.', 'compassCalibrationWarning': "Sowohl 'Kompass-Kalibrierung' als auch 'Bewegungs-Kalibrierung & Entfernung' müssen in Einstellungen > Datenschutz & Sicherheit > Ortungsdienste > Systemdienste aktiviert sein, sonst werden Daten als 0 gemeldet oder die Dateien sind leer.", 'latestReadings': 'Neueste Messwerte', 'waitingForSensor': 'Warten auf Daten vom Sensor...', 'liveReadings': 'Live-Messwerte von diesem Sensor werden unten angezeigt.', 'decodedData': 'Dekodierte Daten', 'waitingForAdditional': 'Warten auf zusätzliche Daten vom
+  566742:         r2[16] = r1;
+  566743:         r1 = {'startRecording': 'Aufnahme starten', 'end': 'Beenden', 'endRecording': 'Aufn. beenden', 'paused': 'Pausiert', 'seconds': 'Sekunden', 'note': 'Hinweis:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Daten verworfen', 'skipWriting': 'Nur Streamen, keine lokale Aufnahme', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Daten verworfen', 'pushInterruptionNotificationBody': 'Daten kommen nicht an. Prüfe deine Verbindung und deinen Server.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (zuletzt gesendet %{time})', 'coordinatesCloaked': 'Koordinaten verborgen', 'checkpointEnabledHour': 'Checkpoint jede Stunde aktiviert', 'checkpointEnabledHours': 'Checkpoint alle %{value} Stunden aktiviert', 'checkpointEnabledSchedule': 'Checkpoint aktiviert: %{value}', 'ntpEnabled': 'NTP aktiviert', 'locationPrewarming': 'Location-Vorwärmung (Wartet)', 'locationPrewarmingAccuracy': 'Location-Vorwärmung (±%{accuracy} m)', 'oneRuleEnabled': '1 Regel aktiviert', 'nRulesEnabled': '%{c
+  566744:         r3 = {'studyActive': 'Studie aktiv', 'studyActiveMessage': 'Teilnahme an "%{studyName}". Einstellungen sind vorgeschrieben. Tippen für mehr.', 'studySettingsLocked': 'Die Konfiguration hier wird vom Studienleiter vorgegeben. Verlassen Sie die Studie, um diese zu ändern.', 'exporting': 'Aufnahme wird exportiert...', 'uploading': 'Aufnahme wird hochgeladen: %{progress}%', 'keepAppOpen': 'Halten Sie die App geöffnet, bis der Upload abgeschlossen ist.'};
+  566745:         r1[93] = r3;
+  566746:         r3 = {'inertialSensors': 'Inertialsensoren', 'nonInertialSensors': 'Nicht-Inertialsensoren', 'vision': 'Vision', 'watch': 'Uhr', 'otherSensors': 'Andere Sensoren', 'deviceProperties': 'Geräteeigenschaften', 'bluetoothBeacons': 'Bluetooth-Beacons'};
+  566747:         r1[94] = r3;
+  566748:         r2[17] = r1;
+  566749:         r1 = {'language': 'Sprache', 'troubleshooting': 'Zur Fehlerbehebung tippen Sie auf tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Auf Standardwerte zurücksetzen', 'restoreSettingsTitle': 'Einstellungen auf Standardwerte zurücksetzen', 'restoreSettingsMessage': 'Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Ihre gesammelten Daten werden davon nicht beeinflusst.', 'restore': 'Zurücksetzen', 'sendPhotos': 'Bilder senden', 'sendPhotosSubtitle': 'Bilder in die Nutzdaten einschließen, wenn die Kamera aktiviert ist. Bilder werden als base64-String der JPEG-Bytes kodiert. Videomodus wird nicht unterstützt.', 'streamDescription': 'Während der Aufnahme werden die Daten an die Sensor Logger Cloud gestreamt. Dort können Sie sie live in Mission Control verfolgen und während und nach der Aufnahme als stündliche ZIP-Dateien herunterladen.', 'streamEnableSubtitle': 'Jede Aufnahme erhält einen privaten Link zu ihrem Stream. Jeder mit dem Link kann ihn sehen, und er zählt zu Ihrem Cloud-Speicher.', 'streamSendImagesSubtitle': 'Bilder in den Stream aufnehmen
+  566750:         r3 = {'enable': 'Stream aktivieren', 'storageExplanation': 'Gespeicherte Streams zählen zu Ihrem Cloud-Speicher.', 'tipAccess': 'Live online in Mission Control ansehen. Stündliche Dateien herunterladen oder über eine API auf alles zugreifen.', 'tipPrivacy': 'Streams sind privat, aber jeder mit dem Link kann sie ansehen, während und nach der Aufnahme. Setzen Sie den Link zurück, um den Zugriff zu entziehen.', 'tipStorage': 'Wenn Ihr Cloud-Speicher voll ist, stoppt das Streaming, aber Ihre Aufnahme läuft weiter.', 'tipConnection': 'Bricht die Verbindung ab, werden einige Minuten an Daten zwischengespeichert und gesendet, sobald sie wieder besteht. Die lokale Kopie ist immer vollständig.', 'learnMore': 'Mehr über Streams erfahren'};
+  566751:         r1[12] = r3;
+  566752:         r3 = {'recordingMechanism': 'Aufnahmemechanismus', 'recordingWorkflow': 'Aufnahme-Workflow', 'timestamps': 'Zeitstempel', 'clock': 'Uhr', 'microphone': 'Mikrofon', 'location': 'Standort', 'bluetooth': 'Bluetooth', 'customDecoders': 'Benutzerdefinierte Decoder', 'additionalData': 'Zusätzliche Daten', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Checkpoint', 'standardisation': 'Standardisierung', 'httpPush': 'HTTP-Push', 'mqttPublishing': 'MQTT-Veröffentlichung', 'mqttSubscription': 'MQTT-Abonnement', 'pushInterruptions': 'Unterbrechungen', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Abtastfrequenzen', 'samplingReference': 'Abtast-Referenz', 'sensorSections': 'Sensor-Sektionen', 'annotationPresets': 'Anmerkungs-Voreinstellungen', 'exportShareRestore': 'Export, Teilen & Wiederherstellen', 'deviceSettings': 'Geräteeinstellungen', 'language': 'Sprache', 'manageStreams': 'Streams verwalten', 'streamTips': 'Stream-Tipps', 'audioIndicator': 'Audio-Indikator'};
+  566753:         r1[16] = r3;
+  566754:         r3 = {'confirmBeforeEnding': 'Vor Beendigung bestätigen', 'confirmBeforeEndingSubtitle': 'Zeigt einen Dialog beim Tippen auf die Schaltfläche "Aufnahme beenden" an, um versehentliche Eingaben zu verhindern.', 'smartName': 'Intelligenter Name', 'smartNameSubtitle': 'Benennt Aufnahmen automatisch basierend auf dem Standort, wenn der Standortsensor aktiviert ist.', 'keepAwake': 'Wach halten', 'keepAwakeSubtitle': 'Hält den Bildschirm an und verhindert, dass das Gerät gesperrt wird. Nützlich für Kamera- und Bluetooth-Aufnahmen, die möglicherweise nicht im Hintergrund funktionieren.', 'keepAwakeOff': 'Aus', 'keepAwakeOn': 'Ein', 'keepAwakeOnDim': 'Ein & Abdunkeln', 'keepAwakeOnBlack': 'Ein & Schwarz', 'proximityLock': 'Näherungssperre', 'proximityLockSubtitle': 'Schaltet den Bildschirm aus, auch wenn Wach halten aktiviert ist, während der Aufnahme, wenn der Näherungssensor ausgelöst wird. Vermeiden Sie versehentliche Eingaben und sparen Sie Batterie, wenn das Telefon in der Tasche ist. Verhält sich ansonsten, als ob der Bildschirm eingeschaltet wäre.', 'inlinePreview': 'Inline-Vor
+  566755:         r1[17] = r3;
+  566756:         r3 = {'workflow': 'Workflow', 'workflowSubtitle': 'Im klassischen Modus werden Daten im Hintergrund gespeichert, um sie zu verwalten und zu exportieren, wenn eine Aufnahme endet. Im integrierten Modus werden Sie aufgefordert, umzubenennen und zu exportieren. Daten werden immer gespeichert. Aufnahmen, die in der Watch-App beendet wurden, folgen immer dem klassischen Workflow.', 'workflowClassic': 'Klassisch', 'workflowIntegrated': 'Integriert', 'cacheNames': 'Namen zwischenspeichern', 'cacheNamesSubtitle': 'Wenn einer Aufnahme im integrierten Workflow ein Name gegeben wird, speichert das System den Namen und den Standort zwischen, sodass zukünftige Aufnahmen innerhalb von ~100m standardmäßig darauf zurückgreifen.', 'cannotChangeInStudy': 'Sie können die Workflow-Einstellungen nicht ändern, während Sie in einer Studie sind.'};
+  566757:         r1[18] = r3;
+  566758:         r3 = {'humanReadable': 'Lesbar', 'humanReadableSubtitle': 'Epochen-Nanosekunden und verstrichene Sekunden werden immer protokolliert. Zusätzlich Zeitstempel im lesbaren Format protokollieren.', 'humanReadableSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um lesbare Zeitstempel zu aktivieren. Alternativ können Sie die Epochen-Zeitstempel in der Nachbearbeitung selbst parsen.', 'timestampFormat': 'Zeitstempel-Format', 'timestampFormatSubtitle': 'Ob die Zeitstempelspalte in Ortszeit oder UTC sein soll.'};
+  566759:         r1[19] = r3;
+  566760:         r3 = {'infoText': 'Wählen Sie, wie Zeitstempel für Messungen erzeugt werden.', 'deviceClockSubtitle': 'Verwenden Sie die Geräteuhr für Zeitstempel. Kann im Laufe der Zeit abweichen oder zwischen Geräten variieren.', 'networkTimeProtocolSubtitle': 'Synchronisieren Sie Zeitstempel mit einem Network Time Protocol (NTP) Server. Nützlich für die Ausrichtung von Messungen über Geräte hinweg.', 'ntpSubscription': 'Sie benötigen ein kostenpflichtiges Abonnement, um die NTP-Zeitsynchronisation zu aktivieren.'};
+  566761:         r1[20] = r3;
+  566762:         r3 = {'checkpoint': 'Checkpoint aktivieren', 'checkpointSubtitle': 'Aufnahmen werden im angegebenen Intervall automatisch und ohne Unterbrechung aufgeteilt.', 'interval': 'Intervall', 'hour': '1 Stunde', 'hours': '{{value}} Stunden', 'backupCallout': 'Zusammen mit Backup verwenden, um lange Aufnahmen automatisch aufzuteilen und hochzuladen, ohne manuelle Schritte.', 'mode': 'Zeitpunkt', 'modeRelative': 'Relativ', 'modeTimeOfDay': 'Uhrzeit', 'modeSubtitle': 'Bei Relativ wird das Intervall ab dem Start der Aufnahme gezählt. Bei Uhrzeit wird das Intervall ab Mitternacht in der lokalen Zeit dieses Geräts gezählt.', 'scheduleDay': 'um Mitternacht', 'scheduleHalfDay': 'um Mitternacht und um 12 Uhr mittags', 'scheduleHour': 'zu jeder vollen Stunde', 'scheduleEvery': 'alle {{value}} Stunden ab Mitternacht'};
+  566763:         r1[21] = r3;
+  566764:         r3 = {'startStopTone': 'Start- & Stopp-Ton', 'startStopToneSubtitle': 'Spielt einen Klang ab, wenn die Aufnahme startet und stoppt.', 'previewStart': 'Aufnahmestart', 'previewStop': 'Aufnahmeende', 'intervalTone': 'Intervall-Erinnerung', 'intervalToneSubtitle': 'Spielt während der Aufnahme regelmäßig einen Ton als Erinnerung ab. Kann den Mikrofonsensor beeinträchtigen.', 'toneType': 'Tonart', 'preview': 'Ton anhören', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Benutzerdefiniert', 'change': 'Ändern', 'everySeconds': 'Alle {{value}} Sekunden', 'everyMinutes': 'Alle {{value}} Minuten', 'intervalPromptTitle': 'Intervall (Sekunden)', 'intervalPromptMessage': 'Geben Sie ein Intervall zwischen 1 und 86.400 Sekunden (24 Stunden) ein.', 'invalidInterval': 'Ungültiges Intervall', 'invalidIntervalMessage': 'Bitte geben Sie eine ganze Zahl zwischen 1 und 86.400 ein.'};
+  566765:         r1[22] = r3;
+  566766:         r3 = {'uncalibratedValues': 'Unkalibrierte Werte', 'uncalibratedValuesSubtitle': 'Wählen Sie, welche Datenströme von Beschleunigungsmesser, Gyroskop und Magnetometer gespeichert werden. Unkalibriert protokolliert Rohwerte für Low-Level-Nachverarbeitung oder eigene Sensorfusion. Andere Sensoren und fusionierte Datenströme wie Orientierung und Schwerkraft sind nicht betroffen.', 'calibratedOnly': 'Nur Kalibriert', 'both': 'Beide', 'uncalibratedOnly': 'Nur Unkalibriert', 'uncalibratedOnlyWarning': 'Kalibrierte Datenströme werden nicht gespeichert. Die meisten Tools erwarten diese Dateien.', 'uncalibratedUnavailableWarning': 'Dieses Gerät hat keinen unkalibrierten Beschleunigungssensor, daher werden gar keine Beschleunigungsdaten aufgezeichnet. Wählen Sie Beide oder Nur Kalibriert.', 'additionalLocationData': 'Zusätzliche Standortdaten', 'additionalLocationDataSubtitle': 'Standardmäßig wird nur die fusionierte Position protokolliert. Protokollieren Sie zusätzliche Messungen nur von GPS und nur vom Netzwerk.', 'learnMoreLocation': 'Mehr über Standortdaten erfahren', 'additionalOri
+  566767:         r1[23] = r3;
+  566768:         r3 = {'highRateMotion': 'Hochfrequente Handgelenksbewegung', 'highRateMotionSubtitle': 'Nur auf den neuesten Apple Watch Modellen. Handgelenksbewegung mit höherer Rate und unkalibrierte Daten mit noch höherer Rate. Größere Dateien und höherer Akkuverbrauch.', 'learnMoreHighRateMotion': 'Mehr über hochfrequente Handgelenksbewegung erfahren'};
+  566769:         r1[24] = r3;
+  566770:         r3 = {'cameraType': 'Kameratyp', 'cameraTypeSubtitle': 'Welche Kamera verwendet werden soll, wenn der Kamerasensor aktiviert ist.', 'cameraTypeFront': 'Vorne', 'cameraTypeRear': 'Hinten', 'cameraFlash': 'Kamerablitz', 'cameraFlashSubtitle': 'Ob der Blitz verwendet werden soll.', 'cameraFlashOn': 'Ein', 'cameraFlashOff': 'Aus', 'cameraFlashAuto': 'Auto', 'imageQuality': 'Bildqualität', 'imageQualitySubtitle': 'Höhere Qualität verwendet mehr Speicher.', 'imageQualityLowest': 'Niedrigste', 'imageQualityLow': 'Niedrig', 'imageQualityMedium': 'Mittel', 'imageQualityHigh': 'Hoch', 'cameraMode': 'Kameramodus', 'cameraModeSubtitle': 'Bilder nimmt Fotos in voller Qualität auf. Snapshot umgeht die standardmäßige Bildverarbeitung für schnellere Aufnahmen. Video nimmt kontinuierlich als einzelne Videodatei auf. Um Ton im Videomodus zu aktivieren, schalten Sie auch den Mikrofonsensor ein. Bild- und Snapshot-Intervalle unter Abtastfrequenzen anpassen.', 'cameraModeImages': 'Bilder', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Im Snapshot-Modus n
+  566771:         r1[25] = r3;
+  566772:         r3 = {'microphoneQuality': 'Mikrofonqualität', 'microphoneQualitySubtitle': 'Verlustfrei hat die höchste Qualität, erstellt aber größere Dateien. Lautstärke protokolliert nur die Audiolautstärke in dBFS, ohne Audio.', 'viewMicrophoneReference': 'Mikrofon-Referenz anzeigen'};
+~~~
+
+#### Hit 7: pseudo-source line 567037
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567023:         r2[15] = r1;
+  567024:         r1 = {'waitingForData': 'En attente de données', 'waitingForDataSubtitle': 'En attente des valeurs rapportées par les capteurs.', 'noPlottableData': 'Aucune donnée traçable', 'noPlottableDataSubtitle': 'Ces données Bluetooth ne contiennent aucun champ traçable.', 'selectData': 'Sélectionner les données', 'samples': 'Échantillons', 'connectingDevice': "Connexion à l'appareil pour des données supplémentaires.", 'totalAccelerationWarning': "Sensor Logger affiche l'accélération totale (y compris la gravité) car votre appareil n'a pas les capteurs nécessaires pour enregistrer l'accélération sans gravité.", 'compassCalibrationWarning': "'Calibration de la boussole' et 'Calibration du mouvement et distance' doivent être activés dans Réglages > Confidentialité et sécurité > Services de localisation > Services système, sinon les données seront rapportées comme 0 ou les fichiers seront vides.", 'latestReadings': 'Dernières lectures', 'waitingForSensor': 'En attente de données du capteur...', 'liveReadings': 'Les lectures en direct de ce capteur sont affichées ci-dessous.', 'decodedData
+  567025:         r2[16] = r1;
+  567026:         r1 = {'startRecording': "Démarrer l'enregistrement", 'end': 'Terminer', 'endRecording': 'Fin capture', 'paused': 'En pause', 'seconds': 'secondes', 'note': 'Note :', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push : Données perdues', 'skipWriting': "Diffusion Uniquement, Pas d'Enregistrement Local", 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push : Données perdues', 'pushInterruptionNotificationBody': 'Les données ne passent pas. Vérifiez votre connexion et votre serveur.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (dernier envoi %{time})', 'coordinatesCloaked': 'Coordonnées masquées', 'checkpointEnabledHour': 'Checkpoint activé toutes les heures', 'checkpointEnabledHours': 'Checkpoint activé toutes les %{value} heures', 'checkpointEnabledSchedule': 'Checkpoint activé : %{value}', 'ntpEnabled': 'NTP activé', 'locationPrewarming': 'Préchauffage de Location (En attente)', 'locationPrewarmingAccuracy': 'Préchauffage de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 rè
+  567027:         r3 = {'studyActive': 'Étude active', 'studyActiveMessage': 'Participation à "%{studyName}". Les paramètres sont prescrits. Appuyez pour plus d\'informations.', 'studySettingsLocked': "La configuration ici est prescrite par l'investigateur. Quittez l'étude pour modifier ces paramètres.", 'exporting': "Exportation de l'enregistrement...", 'uploading': "Téléchargement de l'enregistrement : %{progress}%", 'keepAppOpen': "Gardez l'application ouverte jusqu'à ce que le téléchargement soit terminé."};
+  567028:         r1[93] = r3;
+  567029:         r3 = {'inertialSensors': 'Capteurs inertiels', 'nonInertialSensors': 'Capteurs non inertiels', 'vision': 'Vision', 'watch': 'Montre', 'otherSensors': 'Autres capteurs', 'deviceProperties': "Propriétés de l'appareil", 'bluetoothBeacons': 'Balises Bluetooth'};
+  567030:         r1[94] = r3;
+  567031:         r2[17] = r1;
+  567032:         r1 = {'language': 'Langue', 'troubleshooting': 'Pour le dépannage, appuyez pour visiter tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Réinitialiser aux valeurs par défaut', 'restoreSettingsTitle': 'Restaurer les paramètres par défaut', 'restoreSettingsMessage': 'Voulez-vous vraiment restaurer tous les paramètres par défaut ? Les données collectées ne seront pas affectées.', 'restore': 'Restaurer', 'sendPhotos': 'Envoyer les images', 'sendPhotosSubtitle': "Inclure les images dans les données lorsque la caméra est activée. Images encodées en chaîne base64 des octets JPEG. Le mode vidéo n'est pas pris en charge.", 'streamDescription': "Pendant l'enregistrement, les données sont diffusées vers Sensor Logger Cloud, où vous pouvez les suivre en direct dans Mission Control et les télécharger sous forme de fichiers zip horaires, pendant et après l'enregistrement.", 'streamEnableSubtitle': 'Chaque enregistrement obtient un lien privé vers son Stream. Toute personne disposant du lien peut le voir, et il est décompté de votre stockage cloud.', 'streamSendImagesSubtitle': "Inclur
+  567033:         r3 = {'enable': 'Activer Stream', 'storageExplanation': 'Les Streams stockés sont décomptés de votre stockage cloud.', 'tipAccess': 'Regardez en direct en ligne dans Mission Control. Téléchargez les fichiers horaires ou accédez à tout avec une API.', 'tipPrivacy': "Les Streams sont privés, mais toute personne disposant du lien peut les voir, pendant et après. Réinitialisez le lien pour révoquer l'accès.", 'tipStorage': "Si votre stockage cloud est plein, la diffusion s'arrête mais votre enregistrement continue.", 'tipConnection': 'Si la connexion est perdue, quelques minutes de données sont mises en tampon et envoyées à son retour. La copie locale est toujours complète.', 'learnMore': 'En savoir plus sur les Streams'};
+  567034:         r1[12] = r3;
+  567035:         r3 = {'recordingMechanism': "Mécanisme d'enregistrement", 'recordingWorkflow': "Flux de travail d'enregistrement", 'timestamps': 'Horodatages', 'clock': 'Horloge', 'microphone': 'Microphone', 'location': 'Localisation', 'bluetooth': 'Bluetooth', 'customDecoders': 'Décodeurs personnalisés', 'additionalData': 'Données supplémentaires', 'camera': 'Caméra', 'watch': 'Apple Watch', 'checkpoint': 'Point de contrôle', 'standardisation': 'Standardisation', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publication MQTT', 'mqttSubscription': 'Abonnement MQTT', 'pushInterruptions': 'Interruptions', 'meshtastic': 'Meshtastic', 'samplingFrequencies': "Fréquences d'échantillonnage", 'samplingReference': "Référence d'échantillonnage", 'sensorSections': 'Sections de capteurs', 'annotationPresets': "Préréglages d'annotations", 'exportShareRestore': 'Exporter, partager et restaurer', 'deviceSettings': "Paramètres de l'appareil", 'language': 'Langue', 'manageStreams': 'Gérer les Streams', 'streamTips': 'Conseils Stream', 'audioIndicator': 'Indicateur Audio'};
+  567036:         r1[16] = r3;
+  567037:         r3 = {'confirmBeforeEnding': 'Confirmer avant de terminer', 'confirmBeforeEndingSubtitle': 'Affiche une boîte de dialogue lors de l\'appui sur le bouton "Terminer l\'enregistrement" pour éviter les entrées accidentelles.', 'smartName': 'Nom intelligent', 'smartNameSubtitle': "Nomme automatiquement les enregistrements en fonction de l'emplacement, si le capteur de localisation est activé.", 'keepAwake': 'Garder actif', 'keepAwakeSubtitle': "Garde l'écran allumé et empêche le verrouillage de l'appareil. Utile pour les enregistrements de caméra et Bluetooth qui peuvent ne pas fonctionner en arrière-plan.", 'keepAwakeOff': 'Désactivé', 'keepAwakeOn': 'Activé', 'keepAwakeOnDim': 'Activé et atténué', 'keepAwakeOnBlack': 'Activé et noir', 'proximityLock': 'Verrouillage de proximité', 'proximityLockSubtitle': "Éteint l'écran, même si Garder actif est activé, pendant l'enregistrement lorsque le capteur de proximité est déclenché. Évitez les entrées accidentelles et économisez la batterie lorsque le téléphone est dans la poche. Se comporte sinon comme si l'écran était allumé.", 'inline
+  567038:         r1[17] = r3;
+  567039:         r3 = {'workflow': 'Flux de travail', 'workflowSubtitle': "En mode classique, les données sont enregistrées en arrière-plan pour la gestion et l'exportation à la fin d'un enregistrement. En mode intégré, vous serez invité à renommer et exporter. Les données sont toujours enregistrées. Les enregistrements terminés sur l'application de la montre suivent toujours le flux de travail classique.", 'workflowClassic': 'Classique', 'workflowIntegrated': 'Intégré', 'cacheNames': 'Mettre en cache les noms', 'cacheNamesSubtitle': "Lorsqu'un enregistrement est nommé dans le flux de travail intégré, met en cache le nom et l'emplacement afin que les futurs enregistrements effectués dans un rayon d'environ 100 m l'utilisent par défaut.", 'cannotChangeInStudy': 'Vous ne pouvez pas modifier les paramètres de flux de travail pendant une étude.'};
+  567040:         r1[18] = r3;
+  567041:         r3 = {'humanReadable': 'Lisible', 'humanReadableSubtitle': "Les nanosecondes d'époque et les secondes écoulées sont toujours enregistrées. Enregistrer également les horodatages dans un format lisible.", 'humanReadableSubscription': "Vous avez besoin d'un abonnement payant pour activer les horodatages lisibles. Sinon, vous pouvez analyser les horodatages d'époque en post-traitement vous-même.", 'timestampFormat': "Format d'horodatage", 'timestampFormatSubtitle': "Si la colonne d'horodatage doit être en heure locale ou UTC."};
+  567042:         r1[19] = r3;
+  567043:         r3 = {'infoText': 'Choisissez comment les horodatages sont générés pour les mesures.', 'deviceClockSubtitle': "Utiliser l'horloge de l'appareil pour les horodatages. Peut dériver au fil du temps ou varier entre les appareils.", 'networkTimeProtocolSubtitle': 'Synchroniser les horodatages avec un serveur Network Time Protocol (NTP). Utile pour aligner les mesures entre les appareils.', 'ntpSubscription': "Vous avez besoin d'un abonnement payant pour activer la synchronisation NTP."};
+  567044:         r1[20] = r3;
+  567045:         r3 = {'checkpoint': 'Activer le point de contrôle', 'checkpointSubtitle': "Les enregistrements seront automatiquement découpés à l'intervalle spécifié, sans interruption.", 'interval': 'Intervalle', 'hour': '1 heure', 'hours': '{{value}} heures', 'backupCallout': 'À utiliser avec Sauvegarde pour découper et téléverser automatiquement les longs enregistrements, sans aucune étape manuelle.', 'mode': 'Moment', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Heure de la journée', 'modeSubtitle': "Dans Relatif, l'intervalle est compté à partir du début de l'enregistrement. Dans Heure de la journée, l'intervalle est compté à partir de minuit à l'heure locale de cet appareil.", 'scheduleDay': 'à minuit', 'scheduleHalfDay': 'à minuit et à midi', 'scheduleHour': 'à chaque heure pile', 'scheduleEvery': 'toutes les {{value}} heures à partir de minuit'};
+  567046:         r1[21] = r3;
+  567047:         r3 = {'startStopTone': 'Tonalité Début & Fin', 'startStopToneSubtitle': "Joue un son lorsque l'enregistrement commence et s'arrête.", 'previewStart': "Début d'Enregistrement", 'previewStop': "Fin d'Enregistrement", 'intervalTone': "Rappel d'Intervalle", 'intervalToneSubtitle': "Joue un son périodique pendant l'enregistrement comme rappel. Peut interférer avec le capteur microphone.", 'toneType': 'Type de Tonalité', 'preview': 'Aperçu du Son', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personnalisé', 'change': 'Modifier', 'everySeconds': 'Toutes les {{value}} secondes', 'everyMinutes': 'Toutes les {{value}} minutes', 'intervalPromptTitle': 'Intervalle (secondes)', 'intervalPromptMessage': 'Entrez un intervalle entre 1 et 86 400 secondes (24 heures).', 'invalidInterval': 'Intervalle Invalide', 'invalidIntervalMessage': 'Veuillez entrer un nombre entier entre 1 et 86 400.'};
+  567048:         r1[22] = r3;
+  567049:         r3 = {'uncalibratedValues': 'Valeurs non calibrées', 'uncalibratedValuesSubtitle': "Choisissez quels flux de l'accéléromètre, du gyroscope et du magnétomètre sont enregistrés. Non Calibré enregistre les valeurs brutes pour le post-traitement de bas niveau ou la fusion personnalisée. Les autres capteurs et les flux fusionnés comme l'orientation et la gravité ne sont pas affectés.", 'calibratedOnly': 'Calibré Seul', 'both': 'Les Deux', 'uncalibratedOnly': 'Non Calibré Seul', 'uncalibratedOnlyWarning': 'Les flux calibrés ne sont pas enregistrés. La plupart des outils attendent ces fichiers.', 'uncalibratedUnavailableWarning': "Cet appareil n'a pas d'accéléromètre non calibré, donc aucune donnée d'accéléromètre ne sera enregistrée. Choisissez Les Deux ou Calibré Seul.", 'additionalLocationData': 'Données de localisation supplémentaires', 'additionalLocationDataSubtitle': 'Par défaut, seule la localisation fusionnée est enregistrée. Enregistre des mesures supplémentaires uniquement GPS et uniquement réseau.', 'learnMoreLocation': 'En savoir plus sur les données de localisation', '
+  567050:         r1[23] = r3;
+  567051:         r3 = {'highRateMotion': 'Mouvement du poignet haute fréquence', 'highRateMotionSubtitle': "Uniquement sur les modèles d'Apple Watch les plus récents. Mouvement du poignet à fréquence plus élevée et données non calibrées à fréquence encore plus élevée. Fichiers plus volumineux et consommation de batterie accrue.", 'learnMoreHighRateMotion': 'En savoir plus sur le mouvement du poignet haute fréquence'};
+  567052:         r1[24] = r3;
+  567053:         r3 = {'cameraType': 'Type de caméra', 'cameraTypeSubtitle': 'Quelle caméra utiliser lorsque le capteur de caméra est activé.', 'cameraTypeFront': 'Avant', 'cameraTypeRear': 'Arrière', 'cameraFlash': 'Flash de la caméra', 'cameraFlashSubtitle': 'Utiliser ou non le flash.', 'cameraFlashOn': 'Activé', 'cameraFlashOff': 'Désactivé', 'cameraFlashAuto': 'Auto', 'imageQuality': "Qualité d'image", 'imageQualitySubtitle': 'Une qualité supérieure utilise plus de stockage.', 'imageQualityLowest': 'Minimale', 'imageQualityLow': 'Faible', 'imageQualityMedium': 'Moyenne', 'imageQualityHigh': 'Élevée', 'cameraMode': 'Mode caméra', 'cameraModeSubtitle': "Images capture des photos en pleine qualité. Instantané contourne le pipeline de traitement d'image standard pour des captures plus rapides. Vidéo enregistre en continu dans un seul fichier vidéo. Pour activer le son en mode vidéo, activez aussi le capteur Microphone. Ajustez les intervalles d'image et d'instantané dans Fréquences d'Échantillonnage.", 'cameraModeImages': 'Images', 'cameraModeVideo': 'Vidéo', 'cameraModeSnapshot': 'Instantané
+  567054:         r1[25] = r3;
+  567055:         r3 = {'microphoneQuality': 'Qualité du microphone', 'microphoneQualitySubtitle': 'Sans perte a la qualité la plus élevée, mais crée des fichiers plus volumineux. Volume uniquement enregistre uniquement le volume audio en dBFS, sans audio.', 'viewMicrophoneReference': 'Voir la référence du microphone'};
+~~~
+
+#### Hit 8: pseudo-source line 567320
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567306:         r2[15] = r1;
+  567307:         r1 = {'waitingForData': 'Aguardando Dados', 'waitingForDataSubtitle': 'Aguardando valores serem reportados pelos sensores.', 'noPlottableData': 'Nenhum Dado Plotável', 'noPlottableDataSubtitle': 'Estes dados Bluetooth não contêm campos plotáveis.', 'selectData': 'Selecionar Dados', 'samples': 'Amostras', 'connectingDevice': 'Conectando ao dispositivo para dados adicionais.', 'totalAccelerationWarning': 'O Sensor Logger está mostrando aceleração total (incluindo gravidade) pois seu dispositivo não possui os sensores para registrar aceleração sem gravidade.', 'compassCalibrationWarning': "Tanto 'Calibração da Bússola' quanto 'Calibração de Movimento e Distância' precisam estar habilitadas em Configurações > Privacidade e Segurança > Serviços de Localização > Serviços do Sistema, caso contrário os dados serão reportados como 0 ou os arquivos ficarão vazios.", 'latestReadings': 'Leituras Mais Recentes', 'waitingForSensor': 'Aguardando receber dados do sensor...', 'liveReadings': 'Leituras ao vivo deste sensor são mostradas abaixo.', 'decodedData': 'Dados Decodificados', 'waitingF
+  567308:         r2[16] = r1;
+  567309:         r1 = {'startRecording': 'Iniciar Gravação', 'end': 'Encerrar', 'endRecording': 'Fim gravação', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Dados descartados', 'skipWriting': 'Apenas Transmitir, Sem Gravação Local', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Dados descartados', 'pushInterruptionNotificationBody': 'Os dados não estão chegando. Verifique sua conexão e seu servidor.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (último envio %{time})', 'coordinatesCloaked': 'Coordenadas ocultas', 'checkpointEnabledHour': 'Checkpoint ativado a cada hora', 'checkpointEnabledHours': 'Checkpoint ativado a cada %{value} horas', 'checkpointEnabledSchedule': 'Checkpoint ativado: %{value}', 'ntpEnabled': 'NTP ativado', 'locationPrewarming': 'Pré-aquecimento de Location (Aguardando)', 'locationPrewarmingAccuracy': 'Pré-aquecimento de Location (±%{accuracy} m)', 'oneRuleEnabled': '1 regra ativada', 'nRulesEnable
+  567310:         r3 = {'studyActive': 'Estudo Ativo', 'studyActiveMessage': 'Participando em "%{studyName}". As configurações são prescritas. Toque para mais.', 'studySettingsLocked': 'A configuração aqui é prescrita pelo investigador. Saia do estudo para alterar estas definições.', 'exporting': 'Exportando Gravação...', 'uploading': 'Enviando Gravação: %{progress}%', 'keepAppOpen': 'Mantenha o app aberto até que o upload seja concluído.'};
+  567311:         r1[93] = r3;
+  567312:         r3 = {'inertialSensors': 'Sensores Inerciais', 'nonInertialSensors': 'Sensores Não Inerciais', 'vision': 'Visão', 'watch': 'Relógio', 'otherSensors': 'Outros Sensores', 'deviceProperties': 'Propriedades do Dispositivo', 'bluetoothBeacons': 'Beacons Bluetooth'};
+  567313:         r1[94] = r3;
+  567314:         r2[17] = r1;
+  567315:         r1 = {'language': 'Idioma', 'troubleshooting': 'Para solução de problemas, toque para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Redefinir para Padrões', 'restoreSettingsTitle': 'Restaurar configurações padrão', 'restoreSettingsMessage': 'Tem certeza de que deseja restaurar todas as configurações para os padrões? Os dados coletados não serão afetados.', 'restore': 'Restaurar', 'sendPhotos': 'Enviar imagens', 'sendPhotosSubtitle': 'Incluir imagens nos dados quando a câmera estiver ativada. Imagens codificadas em string base64 dos bytes JPEG. O modo de vídeo não é suportado.', 'streamDescription': 'Durante a gravação, os dados são transmitidos para o Sensor Logger Cloud, onde você pode acompanhá-los ao vivo no Mission Control e baixá-los como arquivos zip por hora, durante e depois da gravação.', 'streamEnableSubtitle': 'Cada gravação recebe um link privado para seu Stream. Qualquer pessoa com o link pode vê-lo, e ele conta para o seu armazenamento em nuvem.', 'streamSendImagesSubtitle': 'Incluir imagens no Stream quando a câmera estiver ativada. O modo de ví
+  567316:         r3 = {'enable': 'Ativar Stream', 'storageExplanation': 'Os Streams armazenados contam para o seu armazenamento em nuvem.', 'tipAccess': 'Assista ao vivo online no Mission Control. Baixe os arquivos por hora ou acesse tudo com uma API.', 'tipPrivacy': 'Os Streams são privados, mas qualquer pessoa com o link pode vê-los, durante e depois. Redefina o link para revogar o acesso.', 'tipStorage': 'Se o seu armazenamento em nuvem encher, a transmissão para, mas sua gravação continua.', 'tipConnection': 'Se a conexão cair, alguns minutos de dados ficam em buffer e são enviados quando ela voltar. A cópia local está sempre completa.', 'learnMore': 'Saiba mais sobre Streams'};
+  567317:         r1[12] = r3;
+  567318:         r3 = {'recordingMechanism': 'Mecanismo de Gravação', 'recordingWorkflow': 'Fluxo de Trabalho de Gravação', 'timestamps': 'Timestamps', 'clock': 'Relógio', 'microphone': 'Microfone', 'location': 'Localização', 'bluetooth': 'Bluetooth', 'customDecoders': 'Decodificadores Personalizados', 'additionalData': 'Dados Adicionais', 'camera': 'Câmera', 'watch': 'Apple Watch', 'checkpoint': 'Ponto de Verificação', 'standardisation': 'Padronização', 'httpPush': 'HTTP Push', 'mqttPublishing': 'Publicação MQTT', 'mqttSubscription': 'Assinatura MQTT', 'pushInterruptions': 'Interrupções', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frequências de Amostragem', 'samplingReference': 'Referência de Amostragem', 'sensorSections': 'Seções de Sensores', 'annotationPresets': 'Predefinições de Anotações', 'exportShareRestore': 'Exportar, Compartilhar e Restaurar', 'deviceSettings': 'Configurações do Dispositivo', 'language': 'Idioma', 'manageStreams': 'Gerenciar Streams', 'streamTips': 'Dicas de Stream', 'audioIndicator': 'Indicador de Áudio'};
+  567319:         r1[16] = r3;
+  567320:         r3 = {'confirmBeforeEnding': 'Confirmar Antes de Encerrar', 'confirmBeforeEndingSubtitle': 'Exibe um diálogo ao tocar no botão "Encerrar Gravação" para evitar entradas acidentais.', 'smartName': 'Nome Inteligente', 'smartNameSubtitle': 'Nomeia automaticamente as gravações com base na localização, se o sensor de Localização estiver habilitado.', 'keepAwake': 'Manter Ativo', 'keepAwakeSubtitle': 'Mantém a tela ligada e evita que o dispositivo bloqueie. Útil para gravações de Câmera e Bluetooth que podem não funcionar em segundo plano.', 'keepAwakeOff': 'Desligado', 'keepAwakeOn': 'Ligado', 'keepAwakeOnDim': 'Ligado e Escurecido', 'keepAwakeOnBlack': 'Ligado e Preto', 'proximityLock': 'Bloqueio de Proximidade', 'proximityLockSubtitle': 'Desliga a tela, mesmo que Manter Ativo esteja ligado, durante a gravação quando o sensor de proximidade é acionado. Evita entradas acidentais e economiza bateria quando o telefone está no bolso. Caso contrário, se comporta como se a tela estivesse ligada.', 'inlinePreview': 'Visualização Inline', 'inlinePreviewSubtitle': 'Exibe dados do sensor ao
+  567321:         r1[17] = r3;
+  567322:         r3 = {'workflow': 'Fluxo de Trabalho', 'workflowSubtitle': 'No modo clássico, os dados são salvos em segundo plano para gerenciamento e exportação quando uma gravação termina. No modo integrado, você será solicitado a renomear e exportar. Os dados são sempre salvos independentemente. Gravações encerradas no app do relógio sempre seguem o fluxo de trabalho clássico.', 'workflowClassic': 'Clássico', 'workflowIntegrated': 'Integrado', 'cacheNames': 'Armazenar Nomes em Cache', 'cacheNamesSubtitle': 'Quando uma gravação é nomeada no fluxo de trabalho Integrado, armazena o nome e localização em cache para que futuras gravações feitas dentro de ~100m usem-no como padrão.', 'cannotChangeInStudy': 'Você não pode alterar as configurações de fluxo de trabalho enquanto estiver em um estudo.'};
+  567323:         r1[18] = r3;
+  567324:         r3 = {'humanReadable': 'Legível', 'humanReadableSubtitle': 'Nanossegundos de época e segundos decorridos são sempre registrados. Registrar adicionalmente carimbos de data/hora em formato legível.', 'humanReadableSubscription': 'Você precisa de uma assinatura paga para habilitar carimbos de data/hora legíveis. Alternativamente, você pode analisar os carimbos de data/hora de época no pós-processamento por conta própria.', 'timestampFormat': 'Formato do carimbo de data/hora', 'timestampFormatSubtitle': 'Se a coluna de carimbo de data/hora deve estar em hora local ou UTC.'};
+  567325:         r1[19] = r3;
+  567326:         r3 = {'infoText': 'Escolha como os carimbos de data/hora são gerados para as medições.', 'deviceClockSubtitle': 'Usar o relógio do dispositivo para carimbos de data/hora. Pode apresentar desvios ao longo do tempo ou variar entre dispositivos.', 'networkTimeProtocolSubtitle': 'Sincronizar carimbos de data/hora com um servidor Network Time Protocol (NTP). Útil para alinhar medições entre dispositivos.', 'ntpSubscription': 'Você precisa de uma assinatura paga para habilitar a sincronização de tempo NTP.'};
+  567327:         r1[20] = r3;
+  567328:         r3 = {'checkpoint': 'Ativar Ponto de Verificação', 'checkpointSubtitle': 'As gravações serão divididas automaticamente no intervalo especificado, sem interrupção.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCallout': 'Use junto com Backup para dividir e enviar gravações longas automaticamente, sem etapas manuais.', 'mode': 'Momento', 'modeRelative': 'Relativo', 'modeTimeOfDay': 'Hora do Dia', 'modeSubtitle': 'Em Relativo, o intervalo é contado a partir do início da gravação. Em Hora do Dia, o intervalo é contado a partir da meia-noite no horário local deste dispositivo.', 'scheduleDay': 'à meia-noite', 'scheduleHalfDay': 'à meia-noite e ao meio-dia', 'scheduleHour': 'a cada hora em ponto', 'scheduleEvery': 'a cada {{value}} horas a partir da meia-noite'};
+  567329:         r1[21] = r3;
+  567330:         r3 = {'startStopTone': 'Tom de Início e Parada', 'startStopToneSubtitle': 'Toca um som quando a gravação começa e para.', 'previewStart': 'Início da Gravação', 'previewStop': 'Fim da Gravação', 'intervalTone': 'Lembrete de Intervalo', 'intervalToneSubtitle': 'Toca um tom periódico durante a gravação como lembrete. Pode interferir com o sensor de microfone.', 'toneType': 'Tipo de Tom', 'preview': 'Pré-visualizar Tom', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Personalizado', 'change': 'Alterar', 'everySeconds': 'A cada {{value}} segundos', 'everyMinutes': 'A cada {{value}} minutos', 'intervalPromptTitle': 'Intervalo (segundos)', 'intervalPromptMessage': 'Insira um intervalo entre 1 e 86.400 segundos (24 horas).', 'invalidInterval': 'Intervalo Inválido', 'invalidIntervalMessage': 'Insira um número inteiro entre 1 e 86.400.'};
+  567331:         r1[22] = r3;
+  567332:         r3 = {'uncalibratedValues': 'Valores Não Calibrados', 'uncalibratedValuesSubtitle': 'Escolha quais fluxos do acelerómetro, giroscópio e magnetómetro são guardados. Não Calibrado regista valores brutos para pós-processamento de baixo nível ou fusão personalizada. Os outros sensores e fluxos fundidos como orientação e gravidade não são afetados.', 'calibratedOnly': 'Só Calibrado', 'both': 'Ambos', 'uncalibratedOnly': 'Só Não Calibrado', 'uncalibratedOnlyWarning': 'Os fluxos calibrados não são guardados. A maioria das ferramentas espera estes ficheiros.', 'uncalibratedUnavailableWarning': 'Este dispositivo não tem acelerómetro não calibrado, por isso não serão gravados quaisquer dados do acelerómetro. Escolha Ambos ou Só Calibrado.', 'additionalLocationData': 'Dados de Localização Adicionais', 'additionalLocationDataSubtitle': 'Por padrão, apenas a localização fundida é registrada. Registra medições adicionais apenas do GPS e apenas da rede.', 'learnMoreLocation': 'Saiba Mais Sobre Dados de Localização', 'additionalOrientationData': 'Dados de Orientação Adicionais', 'additionalO
+  567333:         r1[23] = r3;
+  567334:         r3 = {'highRateMotion': 'Movimento do Pulso de Alta Frequência', 'highRateMotionSubtitle': 'Apenas nos modelos mais recentes do Apple Watch. Movimento do pulso a uma frequência mais alta e dados não calibrados a uma frequência ainda mais alta. Ficheiros maiores e maior consumo de bateria.', 'learnMoreHighRateMotion': 'Saiba Mais Sobre Movimento do Pulso de Alta Frequência'};
+  567335:         r1[24] = r3;
+  567336:         r3 = {'cameraType': 'Tipo de Câmera', 'cameraTypeSubtitle': 'Qual câmera usar quando o sensor de câmera estiver habilitado.', 'cameraTypeFront': 'Frontal', 'cameraTypeRear': 'Traseira', 'cameraFlash': 'Flash da Câmera', 'cameraFlashSubtitle': 'Se deve usar o flash.', 'cameraFlashOn': 'Ligado', 'cameraFlashOff': 'Desligado', 'cameraFlashAuto': 'Automático', 'imageQuality': 'Qualidade da Imagem', 'imageQualitySubtitle': 'Maior qualidade usa mais armazenamento.', 'imageQualityLowest': 'Mais Baixa', 'imageQualityLow': 'Baixa', 'imageQualityMedium': 'Média', 'imageQualityHigh': 'Alta', 'cameraMode': 'Modo da Câmera', 'cameraModeSubtitle': 'Imagens captura fotos em qualidade máxima. Snapshot ignora o pipeline padrão de processamento de imagem para capturas mais rápidas. Vídeo grava continuamente como um único arquivo de vídeo. Para ativar som no modo vídeo, ative também o sensor de Microfone. Ajuste os intervalos de imagem e snapshot em Frequências de Amostragem.', 'cameraModeImages': 'Imagens', 'cameraModeVideo': 'Vídeo', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot':
+  567337:         r1[25] = r3;
+  567338:         r3 = {'microphoneQuality': 'Qualidade do Microfone', 'microphoneQualitySubtitle': 'Lossless tem a mais alta qualidade, mas cria arquivos maiores. Somente Volume registra apenas o volume do áudio em dBFS, sem áudio.', 'viewMicrophoneReference': 'Ver Referência do Microfone'};
+~~~
+
+#### Hit 9: pseudo-source line 567605
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567591:         r2[16] = r1;
+  567592:         r1 = {'annotationHint': '녹화 세션 중에 주석을 추가하려면 로거 화면에서 연필 아이콘을 탭하세요. 길게 누르면 지속 시간을 조절할 수 있습니다.', 'loadingData': '불러오는 중 %{progress}%', 'samplingThinned': '전체 데이터 표시 중. 샘플링 1:%{stride}.', 'samplingCutOff': '데이터의 처음 %{percent}% 표시 중.', 'samplingCutOffThinned': '데이터의 처음 %{percent}% 표시 중. 샘플링 1:%{stride}.', 'samplingInfoTitle': '샘플링된 데이터', 'samplingInfo': '플롯을 빠르게 유지하기 위해 %{stride}개 샘플 중 1개를 표시합니다. 모든 샘플을 얻으려면 녹화를 내보내세요.', 'samplingLoadAll': '탭하여 모두 불러오세요.', 'samplingMetricsFootnote': '이 지표는 표시된 샘플로 계산됩니다.', 'exportPlot': '그래프 내보내기', 'secondsElapsed': '경과 시간(초)', 'buildDashboard': '스토리 만들기', 'stopPlaying': '재생 중지', 'startPlaying': '재생 시작', 'noImages': '이미지 없음', 'noImagesSubtitle': '이 세션 동안 이미지가 기록되지 않았습니다. 이미지를 캡처하려면 카메라 뷰파인더가 화면에 표시되고 휴대폰 화면이 켜져 있어야 합니다.', 'tapToExpand': '이미지를 탭하여 확대', 'showingFiles': '%{count}개 파일 표시', 'imageN': '이미지 %{n}', 'noData': '데이터 없음', 'noMqttData': '이 세션 동안 MQTT 메시지가 기록되지 않았습니다. 메시지가 전송되지 않았거나 브로커 연결에 실패했을 수 있습니다.', 'noSensorData': '이 센서가 데이터를 보고하지 않았습니다. 센서 권한 부족 또는 낮은 샘플링 주파수 때문일 수 있습니다.', 'noSensorDataExtended': '이 센서가 데이터를 보고하지 않았습니다. 권한 부족, 낮은 샘플링 주파
+  567593:         r2[17] = r1;
+  567594:         r1 = {'startRecording': '녹화 시작', 'end': '종료', 'endRecording': '녹화 종료', 'paused': '일시정지', 'seconds': '초', 'note': '참고:', 'httpPush': 'HTTP 푸시', 'httpPushDataDropped': 'HTTP 푸시: 데이터 누락됨', 'skipWriting': '스트리밍만, 로컬 녹음 없음', 'mqtt': 'MQTT', 'mqttPush': 'MQTT 푸시', 'mqttPushDataDropped': 'MQTT 푸시: 데이터 누락됨', 'pushInterruptionNotificationBody': '데이터가 전달되지 않고 있습니다. 연결과 서버를 확인하세요.', 'mqttSubscribe': 'MQTT 구독', 'meshtasticPush': 'Meshtastic 푸시', 'meshtasticPushLastSent': 'Meshtastic 푸시 (마지막 전송 %{time})', 'coordinatesCloaked': '좌표 숨김', 'checkpointEnabledHour': '체크포인트 활성화 (매시간)', 'checkpointEnabledHours': '체크포인트 활성화 (%{value}시간마다)', 'checkpointEnabledSchedule': '%{value} 체크포인트 활성화', 'ntpEnabled': 'NTP 활성화', 'locationPrewarming': 'Location 예열 (대기 중)', 'locationPrewarmingAccuracy': 'Location 예열 (±%{accuracy} m)', 'oneRuleEnabled': '1개 규칙 활성화', 'nRulesEnabled': '%{count}개 규칙 활성화', 'endRecordingConfirm': '이 녹화 세션을 종료하시겠습니까?', 'continueRecording': '녹화 계속', 'recordingTapToWake': '녹화 중 (탭하여 깨우기)', 'endNow': '지금 종료', 'renameRecording': '녹화 이름 변경', 'saveAndExport': '저장 및 내보내기', 'annotations': '주석',
+  567595:         r3 = {'studyActive': '연구 활성', 'studyActiveMessage': '"%{studyName}"에 참여 중. 설정이 지정되었습니다. 자세히 알아보려면 탭하세요.', 'studySettingsLocked': '이 설정은 연구자가 지정한 것입니다. 변경하려면 연구를 탈퇴하세요.', 'exporting': '녹화 내보내는 중...', 'uploading': '녹화 업로드 중: %{progress}%', 'keepAppOpen': '업로드가 완료될 때까지 앱을 열어 두세요.'};
+  567596:         r1[93] = r3;
+  567597:         r3 = {'inertialSensors': '관성 센서', 'nonInertialSensors': '비관성 센서', 'vision': '비전', 'watch': '워치', 'otherSensors': '기타 센서', 'deviceProperties': '장치 속성', 'bluetoothBeacons': '블루투스 기기'};
+  567598:         r1[94] = r3;
+  567599:         r2[18] = r1;
+  567600:         r1 = {'language': '언어', 'troubleshooting': '문제 해결을 위해 tszheichoi.com/sensorloggerhelp를 방문하세요', 'resetToDefaults': '기본값으로 재설정', 'restoreSettingsTitle': '설정을 기본값으로 복원', 'restoreSettingsMessage': '모든 설정을 기본값으로 복원하시겠습니까? 수집된 데이터에는 영향을 미치지 않습니다.', 'restore': '복원', 'sendPhotos': '이미지 전송', 'sendPhotosSubtitle': '카메라 활성화 시 페이로드에 이미지를 포함합니다. 이미지는 JPEG 바이트의 base64 문자열로 인코딩됩니다. 동영상 모드는 지원되지 않습니다.', 'streamDescription': '녹화 중 데이터가 Sensor Logger Cloud로 스트리밍되며, Mission Control에서 실시간으로 확인하고 녹화 중과 녹화 후에 시간별 zip 파일로 다운로드할 수 있습니다.', 'streamEnableSubtitle': '각 녹화에는 해당 Stream으로 연결되는 비공개 링크가 생성됩니다. 링크가 있는 사람은 누구나 볼 수 있으며, 클라우드 저장 공간에 포함됩니다.', 'streamSendImagesSubtitle': '카메라가 활성화되어 있으면 이미지를 Stream에 포함합니다. 비디오 모드는 지원되지 않습니다.', 'manageStreamsDescription': '녹화의 세부 정보를 열어 해당 Stream을 보거나 공유하거나 삭제할 수 있습니다. 이 기기에서 삭제한 녹화의 Stream을 포함해 모든 Stream을 보려면 Sensor Logger Cloud에서 이메일을 인증한 다음, 해당 이메일로 sensorlogger.app/account에 접속하세요.', 'stream': null, 'skipWritingTitle': '로컬 저장 건너뛰기', 'skipWritingSubtitle': '공간을 절약하기 위해 기기에 데이터를 저장하지 않고 서버로만 스트리밍합니다. 전송에 실패하면 데이터가 손실됩니다.', 'paid': '유료', 'sectionTitle': null, 'reco
+  567601:         r3 = {'enable': 'Stream 활성화', 'storageExplanation': '저장된 Stream은 클라우드 저장 공간에 포함됩니다.', 'tipAccess': 'Mission Control에서 온라인으로 실시간 시청하세요. 시간별 파일을 다운로드하거나 API로 모든 데이터에 접근할 수 있습니다.', 'tipPrivacy': 'Stream은 비공개이지만 링크가 있는 사람은 누구나 녹화 중과 녹화 후에 볼 수 있습니다. 접근을 취소하려면 링크를 재설정하세요.', 'tipStorage': '클라우드 저장 공간이 가득 차면 스트리밍은 중지되지만 녹화는 계속됩니다.', 'tipConnection': '연결이 끊기면 몇 분 분량의 데이터가 버퍼에 저장되었다가 연결이 돌아오면 전송됩니다. 로컬 사본은 항상 완전합니다.', 'learnMore': 'Streams 자세히 알아보기'};
+  567602:         r1[12] = r3;
+  567603:         r3 = {'recordingMechanism': '녹화 메커니즘', 'recordingWorkflow': '녹화 워크플로', 'timestamps': '타임스탬프', 'clock': '시계', 'microphone': '마이크', 'location': '위치', 'bluetooth': '블루투스', 'customDecoders': '사용자 지정 디코더', 'additionalData': '추가 데이터', 'camera': '카메라', 'watch': 'Apple Watch', 'checkpoint': '체크포인트', 'standardisation': '표준화', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT 게시', 'mqttSubscription': 'MQTT 구독', 'pushInterruptions': '중단', 'meshtastic': 'Meshtastic', 'samplingFrequencies': '샘플링 주파수', 'samplingReference': '샘플링 참조', 'sensorSections': '센서 섹션', 'annotationPresets': '주석 프리셋', 'exportShareRestore': '내보내기, 공유 및 복원', 'deviceSettings': '장치 설정', 'language': '언어', 'manageStreams': 'Stream 관리', 'streamTips': 'Stream 팁', 'audioIndicator': '오디오 표시기'};
+  567604:         r1[16] = r3;
+  567605:         r3 = {'confirmBeforeEnding': '종료 전 확인', 'confirmBeforeEndingSubtitle': "실수로 입력하는 것을 방지하기 위해 '녹화 종료' 버튼을 탭할 때 대화 상자를 표시합니다.", 'smartName': '스마트 이름', 'smartNameSubtitle': '위치 센서가 활성화된 경우 위치를 기반으로 녹화에 자동으로 이름을 지정합니다.', 'keepAwake': '화면 켜짐 유지', 'keepAwakeSubtitle': '화면을 켜진 상태로 유지하고 장치가 잠기는 것을 방지합니다. 백그라운드에서 작동하지 않을 수 있는 카메라 및 블루투스 녹화에 유용합니다.', 'keepAwakeOff': '꺼짐', 'keepAwakeOn': '켜짐', 'keepAwakeOnDim': '켜짐 및 어둡게', 'keepAwakeOnBlack': '켜짐 및 검은 화면', 'proximityLock': '근접 잠금', 'proximityLockSubtitle': '화면 켜짐 유지가 켜져 있어도 녹화 중 근접 센서가 트리거되면 화면을 끕니다. 휴대폰이 주머니에 있을 때 실수로 입력하는 것을 방지하고 배터리를 절약합니다. 그렇지 않으면 화면이 켜져 있는 것처럼 동작합니다.', 'inlinePreview': '인라인 미리보기', 'inlinePreviewSubtitle': '녹화 중 실시간 센서 데이터를 표시합니다. 리소스가 제한된 장치에서는 성능에 영향을 줄 수 있습니다.', 'liveActivity': '실시간 현황', 'liveActivitySubtitle': '잠금 화면과 Dynamic Island에 녹화 타이머를 표시하고 주석 추가 또는 중지 버튼을 제공합니다. 버튼을 누르면 앱이 열립니다.', 'inlinePreviewHistory': '미리보기 기록', 'inlinePreviewHistorySubtitle': '인라인 미리보기에 표시되는 데이터 양을 제어합니다. 기록이 길수록 성능이 저하될 수 있습니다.', 'inlinePreviewHistory50': '짧게', 'inlinePreviewHistory100': '보통', 'inlinePreviewHistory200': '길게', 'startRe
+  567606:         r1[17] = r3;
+  567607:         r3 = {'workflow': '워크플로', 'workflowSubtitle': '클래식 모드에서는 녹화가 종료될 때 백그라운드에서 데이터가 저장되어 관리 및 내보내기가 수행됩니다. 통합 모드에서는 이름을 변경하고 내보내도록 메시지가 표시됩니다. 데이터는 항상 저장됩니다. 워치 앱에서 종료된 녹화는 항상 클래식 워크플로를 따릅니다.', 'workflowClassic': '클래식', 'workflowIntegrated': '통합', 'cacheNames': '이름 캐시', 'cacheNamesSubtitle': '통합 워크플로에서 녹화에 이름이 지정되면 이름과 위치를 캐시하여 향후 ~100m 이내에서 수행된 녹화가 기본적으로 사용하도록 합니다.', 'cannotChangeInStudy': '연구 중에는 워크플로 설정을 변경할 수 없습니다.'};
+  567608:         r1[18] = r3;
+  567609:         r3 = {'humanReadable': '읽기 쉬운 형식', 'humanReadableSubtitle': '에포크 나노초와 경과 초는 항상 기록됩니다. 추가로 읽기 쉬운 형식으로 타임스탬프를 기록합니다.', 'humanReadableSubscription': '읽기 쉬운 타임스탬프를 활성화하려면 유료 구독이 필요합니다. 또는 에포크 타임스탬프를 직접 후처리에서 파싱할 수 있습니다.', 'timestampFormat': '타임스탬프 형식', 'timestampFormatSubtitle': '타임스탬프 열이 현지 시간 또는 UTC여야 하는지 여부.'};
+  567610:         r1[19] = r3;
+  567611:         r3 = {'infoText': '측정에 대한 타임스탬프 생성 방법을 선택하세요.', 'deviceClockSubtitle': '타임스탬프에 기기 시계를 사용합니다. 시간이 지남에 따라 오차가 생기거나 기기마다 다를 수 있습니다.', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) 서버와 타임스탬프를 동기화합니다. 기기 간 측정을 정렬하는 데 유용합니다.', 'ntpSubscription': 'NTP 시간 동기화를 활성화하려면 유료 구독이 필요합니다.'};
+  567612:         r1[20] = r3;
+  567613:         r3 = {'checkpoint': '체크포인트 활성화', 'checkpointSubtitle': '녹화는 지정된 간격으로 중단 없이 자동으로 분할됩니다.', 'interval': '간격', 'hour': '1시간', 'hours': '{{value}}시간', 'backupCallout': '백업과 함께 사용하면 긴 녹화를 자동으로 나누어 업로드하며, 수동 작업이 필요 없습니다.', 'mode': '시점', 'modeRelative': '상대', 'modeTimeOfDay': '시각', 'modeSubtitle': '상대에서는 녹화가 시작된 시점부터 간격이 계산됩니다. 시각에서는 이 기기의 현지 시간으로 자정부터 간격이 계산됩니다.', 'scheduleDay': '자정에', 'scheduleHalfDay': '자정과 정오에', 'scheduleHour': '매 정시에', 'scheduleEvery': '자정부터 {{value}}시간마다'};
+  567614:         r1[21] = r3;
+  567615:         r3 = {'startStopTone': '시작 및 종료 톤', 'startStopToneSubtitle': '녹음이 시작되고 멈출 때 차임을 재생합니다.', 'previewStart': '녹음 시작', 'previewStop': '녹음 종료', 'intervalTone': '간격 알림', 'intervalToneSubtitle': '녹음 중 알림으로 주기적으로 톤을 재생합니다. 마이크 센서에 간섭할 수 있습니다.', 'toneType': '톤 유형', 'preview': '톤 미리듣기', 'sec': '{{value}}초', 'min': '{{value}}분', 'custom': '사용자 지정', 'change': '변경', 'everySeconds': '{{value}}초마다', 'everyMinutes': '{{value}}분마다', 'intervalPromptTitle': '간격 (초)', 'intervalPromptMessage': '1에서 86,400초 (24시간) 사이의 간격을 입력하세요.', 'invalidInterval': '잘못된 간격', 'invalidIntervalMessage': '1에서 86,400 사이의 정수를 입력하세요.'};
+  567616:         r1[22] = r3;
+  567617:         r3 = {'uncalibratedValues': '보정되지 않은 값', 'uncalibratedValuesSubtitle': '가속도계, 자이로스코프, 자기계의 어떤 스트림을 저장할지 선택하세요. 미보정은 저수준 후처리나 커스텀 퓨전을 위한 원시 값을 기록합니다. 다른 센서와 방향, 중력 등 퓨전 스트림에는 영향이 없습니다.', 'calibratedOnly': '보정만', 'both': '둘 다', 'uncalibratedOnly': '미보정만', 'uncalibratedOnlyWarning': '보정된 스트림은 저장되지 않습니다. 대부분의 도구는 이 파일을 필요로 합니다.', 'uncalibratedUnavailableWarning': '이 기기에는 미보정 가속도계가 없어 가속도계 데이터가 전혀 기록되지 않습니다. 둘 다 또는 보정만을 선택하세요.', 'additionalLocationData': '추가 위치 데이터', 'additionalLocationDataSubtitle': '기본적으로 융합된 위치만 기록됩니다. GPS 전용 및 네트워크 전용의 추가 측정을 기록합니다.', 'learnMoreLocation': '위치 데이터에 대해 자세히 알아보기', 'additionalOrientationData': '추가 방향 데이터', 'additionalOrientationDataSubtitle': '활성화하면 다음 방향 센서가 기록됩니다:', 'learnMoreOrientation': '방향 데이터에 대해 자세히 알아보기'};
+  567618:         r1[23] = r3;
+  567619:         r3 = {'highRateMotion': '고속 손목 모션', 'highRateMotionSubtitle': '최신 Apple Watch 모델 전용. 손목 모션을 더 높은 속도로, 보정되지 않은 데이터를 그보다 더 높은 속도로 기록합니다. 파일이 커지고 배터리 사용량이 늘어납니다.', 'learnMoreHighRateMotion': '고속 손목 모션에 대해 자세히 알아보기'};
+  567620:         r1[24] = r3;
+  567621:         r3 = {'cameraType': '카메라 유형', 'cameraTypeSubtitle': '카메라 센서가 활성화될 때 사용할 카메라.', 'cameraTypeFront': '전면', 'cameraTypeRear': '후면', 'cameraFlash': '카메라 플래시', 'cameraFlashSubtitle': '플래시 사용 여부.', 'cameraFlashOn': '켜짐', 'cameraFlashOff': '꺼짐', 'cameraFlashAuto': '자동', 'imageQuality': '이미지 품질', 'imageQualitySubtitle': '높은 품질은 더 많은 저장 공간을 사용합니다.', 'imageQualityLowest': '최저', 'imageQualityLow': '낮음', 'imageQualityMedium': '중간', 'imageQualityHigh': '높음', 'cameraMode': '카메라 모드', 'cameraModeSubtitle': '이미지는 최고 품질의 사진을 촬영합니다. 스냅샷은 표준 이미지 처리 파이프라인을 우회하여 더 빠르게 촬영합니다. 비디오는 단일 비디오 파일로 연속 녹화합니다. 비디오 모드에서 소리를 활성화하려면 마이크 센서도 켜세요. 이미지 및 스냅샷 간격은 샘플링 주파수에서 조정하세요.', 'cameraModeImages': '이미지', 'cameraModeVideo': '비디오', 'cameraModeSnapshot': '스냅샷', 'notSupportedInSnapshot': '스냅샷 모드에서는 지원되지 않습니다.', 'captureDepth': '깊이 캡처', 'captureDepthImage': '이미지', 'captureDepthImageDepth': '이미지 + 깊이', 'depthNotSupportedInVideo': '깊이 데이터는 비디오 모드에서 지원되지 않습니다.', 'captureDepthDescription': '이미지 파일에 깊이 데이터가 포함되어 촬영됩니다.', 'captureDepthCamera': '선택한 카메라는 %{camera}입니다.', 'captureDepthSupported': '이 장치는 깊이 데이터를 지원합니다.', 'cap
+  567622:         r1[25] = r3;
+  567623:         r3 = {'microphoneQuality': '마이크 품질', 'microphoneQualitySubtitle': '무손실은 최고 품질이지만 더 큰 파일을 생성합니다. 음량만은 오디오 없이 dBFS로 오디오 음량만 기록합니다.', 'viewMicrophoneReference': '마이크 참조 보기'};
+~~~
+
+#### Hit 10: pseudo-source line 567888
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  567874:         r2[16] = r1;
+  567875:         r1 = {'annotationHint': 'रिकॉर्डिंग सत्र के दौरान एनोटेशन जोड़ने के लिए, लॉगर स्क्रीन पर पेंसिल आइकन पर टैप करें। अवधि को नियंत्रित करने के लिए दबाए रखें।', 'loadingData': 'लोड हो रहा है %{progress}%', 'samplingThinned': 'सभी डेटा दिखाया जा रहा है। सैंपलिंग 1:%{stride}।', 'samplingCutOff': 'डेटा का पहला %{percent}% दिखाया जा रहा है।', 'samplingCutOffThinned': 'डेटा का पहला %{percent}% दिखाया जा रहा है। सैंपलिंग 1:%{stride}।', 'samplingInfoTitle': 'सैंपल किया गया डेटा', 'samplingInfo': 'प्लॉट को तेज़ रखने के लिए, प्लॉट हर %{stride} नमूनों में से 1 दिखाता है। सभी नमूने पाने के लिए रिकॉर्डिंग एक्सपोर्ट करें।', 'samplingLoadAll': 'सब लोड करने के लिए टैप करें।', 'samplingMetricsFootnote': 'ये मेट्रिक्स दिखाए गए नमूनों से गणना किए गए हैं।', 'exportPlot': 'ग्राफ़ निर्यात करें', 'secondsElapsed': 'बीते हुए सेकंड', 'buildDashboard': 'स्टोरी बनाएं', 'stopPlaying': 'बजाना बंद करें', 'startPlaying': 'बजाना शुरू करें', 'noImages': 'कोई छवि नहीं', 'noImagesSubtitle': 'इस सत्र के दौरान कोई छवि रिकॉर्ड नहीं की गई। छवि कैप्चर करने के लिए, कैमरा व्यूफाइंडर स्क्रीन पर दिखाई देना चाहिए और फोन की
+  567876:         r2[17] = r1;
+  567877:         r1 = {'startRecording': 'रिकॉर्डिंग शुरू करें', 'end': 'समाप्त', 'endRecording': 'रेकॉर्ड बंद', 'paused': 'रुका हुआ', 'seconds': 'सेकंड', 'note': 'नोट:', 'httpPush': 'HTTP पुश', 'httpPushDataDropped': 'HTTP पुश: डेटा छूट गया', 'skipWriting': 'केवल स्ट्रीम, स्थानीय रिकॉर्डिंग नहीं', 'mqtt': 'MQTT', 'mqttPush': 'MQTT पुश', 'mqttPushDataDropped': 'MQTT पुश: डेटा छूट गया', 'pushInterruptionNotificationBody': 'डेटा नहीं पहुंच रहा है। अपना कनेक्शन और सर्वर जांचें।', 'mqttSubscribe': 'MQTT सब्सक्राइब', 'meshtasticPush': 'Meshtastic पुश', 'meshtasticPushLastSent': 'Meshtastic पुश (अंतिम बार भेजा गया %{time})', 'coordinatesCloaked': 'निर्देशांक छिपाए गए', 'checkpointEnabledHour': 'चेकपॉइंट सक्षम (हर घंटे)', 'checkpointEnabledHours': 'चेकपॉइंट सक्षम (हर %{value} घंटे)', 'checkpointEnabledSchedule': 'चेकपॉइंट सक्षम (%{value})', 'ntpEnabled': 'NTP सक्षम', 'locationPrewarming': 'Location प्री-वार्मिंग (प्रतीक्षा में)', 'locationPrewarmingAccuracy': 'Location प्री-वार्मिंग (±%{accuracy} m)', 'oneRuleEnabled': '1 नियम सक्षम', 'nRulesEnabled': '%{count} नियम सक्षम', 'endRecordingConfirm': 'क
+  567878:         r3 = {'studyActive': 'अध्ययन सक्रिय है', 'studyActiveMessage': '"%{studyName}" में भाग ले रहे हैं। सेटिंग्स निर्धारित हैं। अधिक जानकारी के लिए टैप करें।', 'studySettingsLocked': 'यहाँ की सेटिंग्स शोधकर्ता द्वारा निर्धारित हैं। इन्हें बदलने के लिए अध्ययन छोड़ें।', 'exporting': 'रिकॉर्डिंग निर्यात की जा रही है...', 'uploading': 'रिकॉर्डिंग अपलोड की जा रही है: %{progress}%', 'keepAppOpen': 'अपलोड पूरा होने तक ऐप खुला रखें।'};
+  567879:         r1[93] = r3;
+  567880:         r3 = {'inertialSensors': 'जड़त्वीय सेंसर', 'nonInertialSensors': 'गैर-जड़त्वीय सेंसर', 'vision': 'विज़न', 'watch': 'वॉच', 'otherSensors': 'अन्य सेंसर', 'deviceProperties': 'डिवाइस गुण', 'bluetoothBeacons': 'ब्लूटूथ डिवाइस'};
+  567881:         r1[94] = r3;
+  567882:         r2[18] = r1;
+  567883:         r1 = {'language': 'भाषा', 'troubleshooting': 'समस्या निवारण के लिए, tszheichoi.com/sensorloggerhelp पर जाने के लिए टैप करें', 'resetToDefaults': 'डिफ़ॉल्ट पर रीसेट करें', 'restoreSettingsTitle': 'सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करें', 'restoreSettingsMessage': 'क्या आप वाकई सभी सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करना चाहते हैं? आपके एकत्रित डेटा पर कोई प्रभाव नहीं पड़ेगा।', 'restore': 'पुनर्स्थापित करें', 'sendPhotos': 'छवियाँ भेजें', 'sendPhotosSubtitle': 'कैमरा सक्षम होने पर पेलोड में छवियाँ शामिल करें। छवियाँ JPEG बाइट्स की base64 स्ट्रिंग में एन्कोड की जाती हैं। वीडियो मोड समर्थित नहीं है।', 'streamDescription': 'रिकॉर्डिंग के दौरान डेटा Sensor Logger Cloud पर स्ट्रीम होता है, जहाँ आप इसे Mission Control में लाइव देख सकते हैं और रिकॉर्डिंग के दौरान और बाद में प्रति घंटे की zip फ़ाइलों के रूप में डाउनलोड कर सकते हैं।', 'streamEnableSubtitle': 'हर रिकॉर्डिंग को उसके Stream का एक निजी लिंक मिलता है। लिंक वाला कोई भी व्यक्ति इसे देख सकता है, और यह आपके क्लाउड स्टोरेज में गिना जाता है।', 'streamSendImagesSubtitle': 'कैमरा सक्षम होने पर Stream में छवियाँ शामिल करें। वीडि
+  567884:         r3 = {'enable': 'Stream सक्षम करें', 'storageExplanation': 'संग्रहीत Streams आपके क्लाउड स्टोरेज में गिने जाते हैं।', 'tipAccess': 'Mission Control में ऑनलाइन लाइव देखें। हर घंटे की फ़ाइलें डाउनलोड करें या API से सब कुछ एक्सेस करें।', 'tipPrivacy': 'Streams निजी हैं, लेकिन लिंक वाला कोई भी व्यक्ति उन्हें रिकॉर्डिंग के दौरान और बाद में देख सकता है। एक्सेस हटाने के लिए लिंक रीसेट करें।', 'tipStorage': 'अगर आपका क्लाउड स्टोरेज भर जाता है, तो स्ट्रीमिंग रुक जाती है, लेकिन आपकी रिकॉर्डिंग जारी रहती है।', 'tipConnection': 'कनेक्शन टूटने पर कुछ मिनट का डेटा बफ़र होता है और कनेक्शन लौटने पर भेजा जाता है। लोकल कॉपी हमेशा पूरी रहती है।', 'learnMore': 'Streams के बारे में और जानें'};
+  567885:         r1[12] = r3;
+  567886:         r3 = {'recordingMechanism': 'रिकॉर्डिंग तंत्र', 'recordingWorkflow': 'रिकॉर्डिंग वर्कफ़्लो', 'timestamps': 'टाइमस्टैम्प', 'clock': 'घड़ी', 'microphone': 'माइक्रोफोन', 'location': 'स्थान', 'bluetooth': 'ब्लूटूथ', 'customDecoders': 'कस्टम डिकोडर', 'additionalData': 'अतिरिक्त डेटा', 'camera': 'कैमरा', 'watch': 'Apple Watch', 'checkpoint': 'चेकपॉइंट', 'standardisation': 'मानकीकरण', 'httpPush': 'HTTP पुश', 'mqttPublishing': 'MQTT पब्लिशिंग', 'mqttSubscription': 'MQTT सब्सक्रिप्शन', 'pushInterruptions': 'रुकावटें', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'सैंपलिंग फ्रीक्वेंसी', 'samplingReference': 'सैंपलिंग संदर्भ', 'sensorSections': 'सेंसर अनुभाग', 'annotationPresets': 'एनोटेशन प्रीसेट', 'exportShareRestore': 'निर्यात, साझा करें और पुनर्स्थापित करें', 'deviceSettings': 'डिवाइस सेटिंग्स', 'language': 'भाषा', 'manageStreams': 'Streams प्रबंधित करें', 'streamTips': 'Stream सुझाव', 'audioIndicator': 'ऑडियो संकेतक'};
+  567887:         r1[16] = r3;
+  567888:         r3 = {'confirmBeforeEnding': 'समाप्त करने से पहले पुष्टि करें', 'confirmBeforeEndingSubtitle': 'आकस्मिक इनपुट को रोकने के लिए "रिकॉर्डिंग समाप्त करें" बटन टैप करते समय एक संवाद प्रदर्शित करता है।', 'smartName': 'स्मार्ट नाम', 'smartNameSubtitle': 'यदि स्थान सेंसर सक्षम है, तो स्थान के आधार पर रिकॉर्डिंग का नाम स्वचालित रूप से दें।', 'keepAwake': 'स्क्रीन चालू रखें', 'keepAwakeSubtitle': 'स्क्रीन को चालू रखता है और डिवाइस को लॉक होने से रोकता है। कैमरा और ब्लूटूथ रिकॉर्डिंग के लिए उपयोगी है जो पृष्ठभूमि में काम नहीं कर सकते हैं।', 'keepAwakeOff': 'बंद', 'keepAwakeOn': 'चालू', 'keepAwakeOnDim': 'चालू और मंद', 'keepAwakeOnBlack': 'चालू और काला', 'proximityLock': 'प्रॉक्सिमिटी लॉक', 'proximityLockSubtitle': "रिकॉर्डिंग के दौरान प्रॉक्सिमिटी सेंसर ट्रिगर होने पर स्क्रीन को बंद कर देता है, भले ही 'स्क्रीन चालू रखें' सक्रिय हो। फोन जेब में होने पर आकस्मिक इनपुट से बचें और बैटरी बचाएं। अन्यथा ऐसा व्यवहार करता है जैसे स्क्रीन चालू हो।", 'inlinePreview': 'इनलाइन पूर्वावलोकन', 'inlinePreviewSubtitle': 'रिकॉर्डिंग के दौरान लाइव सेंसर डेटा प्रदर्शित करें। संसाधन-बाधित उपकरणों पर प्रदर्शन 
+  567889:         r1[17] = r3;
+  567890:         r3 = {'workflow': 'वर्कफ़्लो', 'workflowSubtitle': 'क्लासिक मोड में, रिकॉर्डिंग समाप्त होने पर प्रबंधन और निर्यात के लिए डेटा पृष्ठभूमि में सहेजा जाता है। एकीकृत मोड में, आपको नाम बदलने और निर्यात करने के लिए प्रेरित किया जाएगा। डेटा हमेशा सहेजा जाता है। वॉच ऐप पर समाप्त होने वाली रिकॉर्डिंग हमेशा क्लासिक वर्कफ़्लो का पालन करती हैं।', 'workflowClassic': 'क्लासिक', 'workflowIntegrated': 'एकीकृत', 'cacheNames': 'नामों को कैश करें', 'cacheNamesSubtitle': 'जब एकीकृत वर्कफ़्लो में रिकॉर्डिंग का नाम दिया जाता है, तो नाम और स्थान को कैश करें ताकि ~100 मीटर के भीतर भविष्य की रिकॉर्डिंग डिफ़ॉल्ट रूप से उसी पर सेट हो जाएं।', 'cannotChangeInStudy': 'अध्ययन के दौरान आप वर्कफ़्लो सेटिंग्स नहीं बदल सकते।'};
+  567891:         r1[18] = r3;
+  567892:         r3 = {'humanReadable': 'पठनीय प्रारूप', 'humanReadableSubtitle': 'एपोक नैनोसेकंड और बीता हुआ समय हमेशा लॉग किया जाता है। इसके अतिरिक्त पठनीय प्रारूप में टाइमस्टैम्प लॉग करें।', 'humanReadableSubscription': 'पठनीय टाइमस्टैम्प सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है। वैकल्पिक रूप से, आप स्वयं पोस्ट-प्रोसेसिंग में एपोक टाइमस्टैम्प पार्स कर सकते हैं।', 'timestampFormat': 'टाइमस्टैम्प प्रारूप', 'timestampFormatSubtitle': 'टाइमस्टैम्प कॉलम स्थानीय समय में होना चाहिए या UTC में।'};
+  567893:         r1[19] = r3;
+  567894:         r3 = {'infoText': 'माप के लिए टाइमस्टैम्प कैसे उत्पन्न किए जाएं, यह चुनें।', 'deviceClockSubtitle': 'टाइमस्टैम्प के लिए डिवाइस की घड़ी का उपयोग करें। समय के साथ बदल सकती है या उपकरणों के बीच भिन्न हो सकती है।', 'networkTimeProtocolSubtitle': 'Network Time Protocol (NTP) सर्वर के साथ टाइमस्टैम्प सिंक्रोनाइज़ करें। उपकरणों के बीच माप को संरेखित करने के लिए उपयोगी।', 'ntpSubscription': 'NTP समय सिंक्रोनाइज़ेशन सक्षम करने के लिए आपको सशुल्क सदस्यता की आवश्यकता है।'};
+  567895:         r1[20] = r3;
+  567896:         r3 = {'checkpoint': 'चेकपॉइंट सक्षम करें', 'checkpointSubtitle': 'रिकॉर्डिंग को निर्दिष्ट अंतराल पर बिना किसी रुकावट के स्वचालित रूप से विभाजित किया जाएगा।', 'interval': 'अंतराल', 'hour': '1 घंटा', 'hours': '{{value}} घंटे', 'backupCallout': 'लंबी रिकॉर्डिंग को स्वचालित रूप से विभाजित और अपलोड करने के लिए बैकअप के साथ उपयोग करें, बिना किसी मैनुअल चरण के।', 'mode': 'समय', 'modeRelative': 'सापेक्ष', 'modeTimeOfDay': 'दिन का समय', 'modeSubtitle': 'सापेक्ष में, अंतराल रिकॉर्डिंग शुरू होने के क्षण से गिना जाता है। दिन का समय में, अंतराल इस डिवाइस के स्थानीय समय में आधी रात से गिना जाता है।', 'scheduleDay': 'आधी रात को', 'scheduleHalfDay': 'आधी रात और दोपहर को', 'scheduleHour': 'हर घंटे की शुरुआत में', 'scheduleEvery': 'आधी रात से हर {{value}} घंटे पर'};
+  567897:         r1[21] = r3;
+  567898:         r3 = {'startStopTone': 'शुरू और बंद टोन', 'startStopToneSubtitle': 'रिकॉर्डिंग शुरू और बंद होने पर ध्वनि बजाता है।', 'previewStart': 'रिकॉर्डिंग शुरू', 'previewStop': 'रिकॉर्डिंग समाप्त', 'intervalTone': 'अंतराल अनुस्मारक', 'intervalToneSubtitle': 'रिकॉर्डिंग के दौरान अनुस्मारक के रूप में समय-समय पर टोन बजाता है। माइक्रोफ़ोन सेंसर में हस्तक्षेप कर सकता है।', 'toneType': 'टोन प्रकार', 'preview': 'टोन सुनें', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'कस्टम', 'change': 'बदलें', 'everySeconds': 'हर {{value}} सेकंड', 'everyMinutes': 'हर {{value}} मिनट', 'intervalPromptTitle': 'अंतराल (सेकंड)', 'intervalPromptMessage': '1 और 86,400 सेकंड (24 घंटे) के बीच अंतराल दर्ज करें।', 'invalidInterval': 'अमान्य अंतराल', 'invalidIntervalMessage': 'कृपया 1 और 86,400 के बीच पूर्ण संख्या दर्ज करें।'};
+  567899:         r1[22] = r3;
+  567900:         r3 = {'uncalibratedValues': 'अनकैलिब्रेटेड मान', 'uncalibratedValuesSubtitle': 'चुनें कि एक्सेलेरोमीटर, जायरोस्कोप और मैग्नेटोमीटर की कौन सी धाराएँ सहेजी जाएँ। अनकैलिब्रेटेड निम्न-स्तरीय पोस्ट-प्रोसेसिंग या कस्टम फ़्यूज़न के लिए कच्चे मान लॉग करता है। अन्य सेंसर और ओरिएंटेशन व ग्रेविटी जैसी फ़्यूज़्ड धाराएँ प्रभावित नहीं होतीं।', 'calibratedOnly': 'केवल कैलिब्रेटेड', 'both': 'दोनों', 'uncalibratedOnly': 'केवल अनकैलिब्रेटेड', 'uncalibratedOnlyWarning': 'कैलिब्रेटेड धाराएँ सहेजी नहीं जाएँगी। अधिकांश टूल इन फ़ाइलों की अपेक्षा करते हैं।', 'uncalibratedUnavailableWarning': 'इस डिवाइस में अनकैलिब्रेटेड एक्सेलेरोमीटर नहीं है, इसलिए एक्सेलेरोमीटर का कोई भी डेटा रिकॉर्ड नहीं होगा। दोनों या केवल कैलिब्रेटेड चुनें।', 'additionalLocationData': 'अतिरिक्त स्थान डेटा', 'additionalLocationDataSubtitle': 'डिफ़ॉल्ट रूप से, केवल फ़्यूज्ड स्थान लॉग किया जाता है। केवल GPS और केवल नेटवर्क से अतिरिक्त मापन लॉग करें।', 'learnMoreLocation': 'स्थान डेटा के बारे में अधिक जानें', 'additionalOrientationData': 'अतिरिक्त ओरिएंटेशन डेटा', 'additionalOrientationDataSubtitle': 'सक्षम होने पर, निम्नलिखित ओरिएं
+  567901:         r1[23] = r3;
+  567902:         r3 = {'highRateMotion': 'हाई-रेट रिस्ट मोशन', 'highRateMotionSubtitle': 'केवल नवीनतम Apple Watch मॉडल पर। कलाई की गति ज़्यादा दर पर और अनकैलिब्रेटेड डेटा उससे भी ज़्यादा दर पर। फ़ाइलें बड़ी होती हैं और बैटरी की खपत बढ़ती है।', 'learnMoreHighRateMotion': 'हाई-रेट रिस्ट मोशन के बारे में अधिक जानें'};
+  567903:         r1[24] = r3;
+  567904:         r3 = {'cameraType': 'कैमरा प्रकार', 'cameraTypeSubtitle': 'जब कैमरा सेंसर सक्षम हो तो किस कैमरे का उपयोग करना है।', 'cameraTypeFront': 'फ्रंट', 'cameraTypeRear': 'रियर', 'cameraFlash': 'कैमरा फ्लैश', 'cameraFlashSubtitle': 'क्या फ्लैश का उपयोग करना है।', 'cameraFlashOn': 'चालू', 'cameraFlashOff': 'बंद', 'cameraFlashAuto': 'ऑटो', 'imageQuality': 'छवि गुणवत्ता', 'imageQualitySubtitle': 'उच्च गुणवत्ता अधिक स्टोरेज का उपयोग करती है।', 'imageQualityLowest': 'सबसे कम', 'imageQualityLow': 'कम', 'imageQualityMedium': 'मध्यम', 'imageQualityHigh': 'उच्च', 'cameraMode': 'कैमरा मोड', 'cameraModeSubtitle': 'छवियां पूर्ण-गुणवत्ता वाली तस्वीरें कैप्चर करता है। स्नैपशॉट तेज़ कैप्चर के लिए मानक इमेज प्रोसेसिंग पाइपलाइन को बायपास करता है। वीडियो एक वीडियो फ़ाइल के रूप में लगातार रिकॉर्ड करता है। वीडियो मोड में ध्वनि सक्षम करने के लिए माइक्रोफ़ोन सेंसर भी चालू करें। छवि और स्नैपशॉट अंतराल सैम्पलिंग फ्रीक्वेंसी में समायोजित करें।', 'cameraModeImages': 'छवियां', 'cameraModeVideo': 'वीडियो', 'cameraModeSnapshot': 'स्नैपशॉट', 'notSupportedInSnapshot': 'स्नैपशॉट मोड में समर्थित नहीं है।', 'captureDe
+  567905:         r1[25] = r3;
+  567906:         r3 = {'microphoneQuality': 'माइक्रोफोन गुणवत्ता', 'microphoneQualitySubtitle': 'लॉसलेस (Lossless) में उच्चतम गुणवत्ता होती है, लेकिन बड़ी फाइलें बनती हैं। लाउडनेस केवल ऑडियो के बिना dBFS में ऑडियो लाउडनेस लॉग करता है।', 'viewMicrophoneReference': 'माइक्रोफोन संदर्भ देखें'};
+~~~
+
+#### Hit 11: pseudo-source line 568171
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568157:         r2[16] = r1;
+  568158:         r1 = {'annotationHint': 'Để thêm chú thích trong phiên ghi, nhấn biểu tượng bút chì trên màn hình Ghi dữ liệu. Nhấn và giữ để điều khiển thời lượng.', 'loadingData': 'Đang tải %{progress}%', 'samplingThinned': 'Đang hiển thị toàn bộ dữ liệu. Lấy mẫu 1:%{stride}.', 'samplingCutOff': 'Đang hiển thị %{percent}% dữ liệu đầu tiên.', 'samplingCutOffThinned': 'Đang hiển thị %{percent}% dữ liệu đầu tiên. Lấy mẫu 1:%{stride}.', 'samplingInfoTitle': 'Dữ liệu đã lấy mẫu', 'samplingInfo': 'Để biểu đồ luôn nhanh, biểu đồ hiển thị 1 trên mỗi %{stride} mẫu. Hãy xuất bản ghi để có tất cả các mẫu.', 'samplingLoadAll': 'Nhấn để tải tất cả.', 'samplingMetricsFootnote': 'Các chỉ số này được tính từ các mẫu đang hiển thị.', 'exportPlot': 'Xuất biểu đồ', 'secondsElapsed': 'Giây đã trôi qua', 'buildDashboard': 'Xây dựng bảng điều khiển', 'stopPlaying': 'Dừng phát', 'startPlaying': 'Bắt đầu phát', 'noImages': 'Không có hình ảnh', 'noImagesSubtitle': 'Không có hình ảnh nào được ghi trong phiên này. Để chụp ảnh, khung ngắm camera phải hiển thị trên màn hình và màn hình điện thoại phải bật.', 'tapToExp
+  568159:         r2[17] = r1;
+  568160:         r1 = {'startRecording': 'Bắt đầu ghi', 'end': 'Kết thúc', 'endRecording': 'Kết thúc ghi', 'paused': 'Đã tạm dừng', 'seconds': 'giây', 'note': 'Ghi chú:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Đã bỏ dữ liệu', 'skipWriting': 'Chỉ Truyền Phát, Không Lưu Bản Ghi Cục Bộ', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Đã bỏ dữ liệu', 'pushInterruptionNotificationBody': 'Dữ liệu không đến được. Hãy kiểm tra kết nối và máy chủ của bạn.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (gửi lần cuối %{time})', 'coordinatesCloaked': 'Tọa độ đã che', 'checkpointEnabledHour': 'Đã bật điểm kiểm tra mỗi giờ', 'checkpointEnabledHours': 'Đã bật điểm kiểm tra mỗi %{value} giờ', 'checkpointEnabledSchedule': 'Đã bật điểm kiểm tra %{value}', 'ntpEnabled': 'Đã bật NTP', 'locationPrewarming': 'Làm nóng trước Location (Đang chờ)', 'locationPrewarmingAccuracy': 'Làm nóng trước Location (±%{accuracy} m)', 'oneRuleEnabled': '1 quy tắc đã bật', 'nRulesEnabled': '%{count} quy tắc đã bật
+  568161:         r3 = {'studyActive': 'Nghiên cứu đang hoạt động', 'studyActiveMessage': 'Đang tham gia "%{studyName}". Cài đặt được quy định. Nhấn để biết thêm.', 'studySettingsLocked': 'Cấu hình ở đây được quy định bởi người nghiên cứu. Rời khỏi nghiên cứu để thay đổi.', 'exporting': 'Đang xuất bản ghi...', 'uploading': 'Đang tải bản ghi lên: %{progress}%', 'keepAppOpen': 'Giữ ứng dụng mở cho đến khi tải lên hoàn tất.'};
+  568162:         r1[93] = r3;
+  568163:         r3 = {'inertialSensors': 'Cảm biến quán tính', 'nonInertialSensors': 'Cảm biến phi quán tính', 'vision': 'Thị giác', 'watch': 'Đồng hồ', 'otherSensors': 'Cảm biến khác', 'deviceProperties': 'Thuộc tính thiết bị', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568164:         r1[94] = r3;
+  568165:         r2[18] = r1;
+  568166:         r1 = {'language': 'Ngôn ngữ', 'troubleshooting': 'Để khắc phục sự cố, nhấn để truy cập tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Đặt lại mặc định', 'restoreSettingsTitle': 'Khôi phục cài đặt mặc định', 'restoreSettingsMessage': 'Bạn có chắc chắn muốn khôi phục tất cả cài đặt về mặc định không? Dữ liệu đã thu thập sẽ không bị ảnh hưởng.', 'restore': 'Khôi phục', 'sendPhotos': 'Gửi hình ảnh', 'sendPhotosSubtitle': 'Bao gồm hình ảnh trong gói tin khi Camera được bật. Hình ảnh được mã hóa dưới dạng chuỗi base64 của byte JPEG. Chế độ video không được hỗ trợ.', 'streamDescription': 'Trong khi ghi, dữ liệu được truyền đến Sensor Logger Cloud, nơi bạn có thể xem trực tiếp trong Mission Control và tải xuống dưới dạng tệp zip theo giờ, trong và sau khi ghi.', 'streamEnableSubtitle': 'Mỗi bản ghi có một liên kết riêng tư đến Stream của nó. Bất kỳ ai có liên kết đều có thể xem, và Stream được tính vào dung lượng đám mây của bạn.', 'streamSendImagesSubtitle': 'Đưa hình ảnh vào Stream khi Camera được bật. Không hỗ trợ chế độ video.', 'manageStreamsDescription': 'Mở chi tiết của
+  568167:         r3 = {'enable': 'Bật Stream', 'storageExplanation': 'Các Stream đã lưu được tính vào dung lượng đám mây của bạn.', 'tipAccess': 'Xem trực tiếp trực tuyến trong Mission Control. Tải xuống các tệp theo giờ hoặc truy cập mọi thứ bằng API.', 'tipPrivacy': 'Stream là riêng tư, nhưng bất kỳ ai có liên kết đều có thể xem, cả trong và sau khi ghi. Đặt lại liên kết để thu hồi quyền truy cập.', 'tipStorage': 'Nếu dung lượng đám mây đầy, việc truyền dữ liệu sẽ dừng nhưng bản ghi của bạn vẫn tiếp tục.', 'tipConnection': 'Nếu mất kết nối, vài phút dữ liệu sẽ được lưu đệm và gửi khi có kết nối trở lại. Bản sao cục bộ luôn đầy đủ.', 'learnMore': 'Tìm hiểu thêm về Streams'};
+  568168:         r1[12] = r3;
+  568169:         r3 = {'recordingMechanism': 'Cơ chế ghi', 'recordingWorkflow': 'Quy trình ghi', 'timestamps': 'Dấu thời gian', 'clock': 'Đồng hồ', 'microphone': 'Micrô', 'location': 'Vị trí', 'bluetooth': 'Bluetooth', 'customDecoders': 'Bộ giải mã tùy chỉnh', 'additionalData': 'Dữ liệu bổ sung', 'camera': 'Camera', 'watch': 'Apple Watch', 'checkpoint': 'Điểm kiểm tra', 'standardisation': 'Chuẩn hóa', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gián đoạn', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Tần số lấy mẫu', 'samplingReference': 'Tham chiếu lấy mẫu', 'sensorSections': 'Phần cảm biến', 'annotationPresets': 'Mẫu chú thích', 'exportShareRestore': 'Xuất, Chia sẻ & Khôi phục', 'deviceSettings': 'Cài đặt thiết bị', 'language': 'Ngôn ngữ', 'manageStreams': 'Quản lý Stream', 'streamTips': 'Mẹo về Stream', 'audioIndicator': 'Chỉ báo Âm thanh'};
+  568170:         r1[16] = r3;
+  568171:         r3 = {'confirmBeforeEnding': 'Xác nhận trước khi kết thúc', 'confirmBeforeEndingSubtitle': 'Hiển thị hộp thoại khi nhấn nút "Kết thúc ghi" để ngăn thao tác nhầm.', 'smartName': 'Đặt tên thông minh', 'smartNameSubtitle': 'Tự động đặt tên bản ghi dựa trên vị trí, nếu cảm biến Vị trí được bật.', 'keepAwake': 'Giữ màn hình bật', 'keepAwakeSubtitle': 'Giữ màn hình bật và ngăn thiết bị khóa. Hữu ích cho bản ghi Camera và Bluetooth có thể không hoạt động trong nền.', 'keepAwakeOff': 'Tắt', 'keepAwakeOn': 'Bật', 'keepAwakeOnDim': 'Bật & Làm mờ', 'keepAwakeOnBlack': 'Bật & Màn hình đen', 'proximityLock': 'Khóa cận kề', 'proximityLockSubtitle': 'Tắt màn hình, ngay cả khi Giữ màn hình bật đang bật, trong khi ghi khi cảm biến cận kề được kích hoạt. Tránh thao tác nhầm và tiết kiệm pin khi điện thoại trong túi. Nếu không thì hoạt động như màn hình đang bật.', 'inlinePreview': 'Xem trước trực tiếp', 'inlinePreviewSubtitle': 'Hiển thị dữ liệu cảm biến trực tiếp trong khi ghi. Có thể ảnh hưởng hiệu suất trên thiết bị hạn chế tài nguyên.', 'liveActivity': 'Hoạt động trực tiếp', 'liveActivityS
+  568172:         r1[17] = r3;
+  568173:         r3 = {'workflow': 'Quy trình', 'workflowSubtitle': 'Trong chế độ cổ điển, dữ liệu được lưu trong nền để quản lý và xuất khi bản ghi kết thúc. Trong chế độ tích hợp, bạn sẽ được nhắc đổi tên và xuất. Dữ liệu luôn được lưu bất kể. Bản ghi kết thúc trên ứng dụng đồng hồ luôn theo quy trình cổ điển.', 'workflowClassic': 'Cổ điển', 'workflowIntegrated': 'Tích hợp', 'cacheNames': 'Lưu đệm tên', 'cacheNamesSubtitle': 'Khi bản ghi được đặt tên trong quy trình Tích hợp, lưu đệm tên và vị trí để các bản ghi trong tương lai được tạo trong phạm vi ~100m sẽ mặc định sử dụng nó.', 'cannotChangeInStudy': 'Bạn không thể thay đổi cài đặt quy trình khi đang trong nghiên cứu.'};
+  568174:         r1[18] = r3;
+  568175:         r3 = {'humanReadable': 'Dễ đọc', 'humanReadableSubtitle': 'Epoch nano giây và giây đã trôi qua luôn được ghi. Ngoài ra, ghi dấu thời gian ở định dạng dễ đọc.', 'humanReadableSubscription': 'Bạn cần đăng ký trả phí để bật dấu thời gian dễ đọc. Ngoài ra, bạn có thể tự phân tích dấu thời gian epoch trong xử lý hậu kỳ.', 'timestampFormat': 'Định dạng dấu thời gian', 'timestampFormatSubtitle': 'Cột dấu thời gian nên theo giờ địa phương hay UTC.'};
+  568176:         r1[19] = r3;
+  568177:         r3 = {'infoText': 'Chọn cách tạo dấu thời gian cho các phép đo.', 'deviceClockSubtitle': 'Sử dụng đồng hồ thiết bị cho dấu thời gian. Có thể trôi theo thời gian hoặc khác nhau giữa các thiết bị.', 'networkTimeProtocolSubtitle': 'Đồng bộ dấu thời gian với máy chủ Network Time Protocol (NTP). Hữu ích để căn chỉnh phép đo giữa các thiết bị.', 'ntpSubscription': 'Bạn cần đăng ký trả phí để bật đồng bộ NTP Time.'};
+  568178:         r1[20] = r3;
+  568179:         r3 = {'checkpoint': 'Bật điểm kiểm tra', 'checkpointSubtitle': 'Các bản ghi sẽ tự động được chia theo khoảng thời gian đã chỉ định, không gián đoạn.', 'interval': 'Khoảng thời gian', 'hour': '1 giờ', 'hours': '{{value}} giờ', 'backupCallout': 'Dùng cùng Sao lưu để tự động chia và tải lên các bản ghi dài mà không cần thao tác thủ công.', 'mode': 'Cách tính', 'modeRelative': 'Tương đối', 'modeTimeOfDay': 'Thời gian trong ngày', 'modeSubtitle': 'Ở Tương đối, khoảng thời gian được tính từ khi bắt đầu ghi. Ở Thời gian trong ngày, khoảng thời gian được tính từ nửa đêm theo giờ địa phương của thiết bị này.', 'scheduleDay': 'vào nửa đêm', 'scheduleHalfDay': 'vào nửa đêm và giữa trưa', 'scheduleHour': 'vào đầu mỗi giờ', 'scheduleEvery': 'mỗi {{value}} giờ tính từ nửa đêm'};
+  568180:         r1[21] = r3;
+  568181:         r3 = {'startStopTone': 'Âm Bắt đầu & Dừng', 'startStopToneSubtitle': 'Phát âm thanh khi bắt đầu và dừng ghi.', 'previewStart': 'Bắt đầu Ghi', 'previewStop': 'Kết thúc Ghi', 'intervalTone': 'Nhắc nhở Khoảng thời gian', 'intervalToneSubtitle': 'Phát âm thanh định kỳ trong khi ghi như một lời nhắc. Có thể ảnh hưởng đến cảm biến micrô.', 'toneType': 'Loại Âm', 'preview': 'Nghe thử Âm', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Tùy chỉnh', 'change': 'Thay đổi', 'everySeconds': 'Mỗi {{value}} giây', 'everyMinutes': 'Mỗi {{value}} phút', 'intervalPromptTitle': 'Khoảng thời gian (giây)', 'intervalPromptMessage': 'Nhập khoảng thời gian từ 1 đến 86.400 giây (24 giờ).', 'invalidInterval': 'Khoảng thời gian Không hợp lệ', 'invalidIntervalMessage': 'Vui lòng nhập số nguyên từ 1 đến 86.400.'};
+  568182:         r1[22] = r3;
+  568183:         r3 = {'uncalibratedValues': 'Giá trị chưa hiệu chuẩn', 'uncalibratedValuesSubtitle': 'Chọn luồng dữ liệu nào của gia tốc kế, con quay hồi chuyển và từ kế được lưu. Chưa Hiệu Chuẩn ghi giá trị thô cho hậu xử lý cấp thấp hoặc tự kết hợp cảm biến. Các cảm biến khác và các luồng kết hợp như hướng và trọng lực không bị ảnh hưởng.', 'calibratedOnly': 'Chỉ Đã Hiệu Chuẩn', 'both': 'Cả Hai', 'uncalibratedOnly': 'Chỉ Chưa Hiệu Chuẩn', 'uncalibratedOnlyWarning': 'Các luồng đã hiệu chuẩn sẽ không được lưu. Hầu hết công cụ cần các tệp này.', 'uncalibratedUnavailableWarning': 'Thiết bị này không có gia tốc kế chưa hiệu chuẩn, nên sẽ không có dữ liệu gia tốc kế nào được ghi. Hãy chọn Cả Hai hoặc Chỉ Đã Hiệu Chuẩn.', 'additionalLocationData': 'Dữ liệu vị trí bổ sung', 'additionalLocationDataSubtitle': 'Theo mặc định, chỉ vị trí kết hợp được ghi. Ghi thêm phép đo chỉ từ GPS và chỉ từ mạng.', 'learnMoreLocation': 'Tìm hiểu thêm về dữ liệu vị trí', 'additionalOrientationData': 'Dữ liệu hướng bổ sung', 'additionalOrientationDataSubtitle': 'Khi bật, các cảm biến hướng sau được ghi:', 'learnMoreOr
+  568184:         r1[23] = r3;
+  568185:         r3 = {'highRateMotion': 'Chuyển động cổ tay tần số cao', 'highRateMotionSubtitle': 'Chỉ trên các mẫu Apple Watch mới nhất. Chuyển động cổ tay ở tần số cao hơn và dữ liệu chưa hiệu chuẩn ở tần số còn cao hơn nữa. Tệp lớn hơn và tốn pin hơn.', 'learnMoreHighRateMotion': 'Tìm hiểu thêm về chuyển động cổ tay tần số cao'};
+  568186:         r1[24] = r3;
+  568187:         r3 = {'cameraType': 'Loại camera', 'cameraTypeSubtitle': 'Camera nào sẽ được sử dụng khi cảm biến camera được bật.', 'cameraTypeFront': 'Trước', 'cameraTypeRear': 'Sau', 'cameraFlash': 'Đèn flash camera', 'cameraFlashSubtitle': 'Có sử dụng đèn flash hay không.', 'cameraFlashOn': 'Bật', 'cameraFlashOff': 'Tắt', 'cameraFlashAuto': 'Tự động', 'imageQuality': 'Chất lượng hình ảnh', 'imageQualitySubtitle': 'Chất lượng cao hơn sử dụng nhiều dung lượng hơn.', 'imageQualityLowest': 'Thấp nhất', 'imageQualityLow': 'Thấp', 'imageQualityMedium': 'Trung bình', 'imageQualityHigh': 'Cao', 'cameraMode': 'Chế độ camera', 'cameraModeSubtitle': 'Hình ảnh chụp ảnh chất lượng đầy đủ. Chụp nhanh bỏ qua quy trình xử lý ảnh tiêu chuẩn để chụp nhanh hơn. Video ghi liên tục thành một tệp video. Để bật âm thanh trong chế độ video, cũng bật cảm biến Micrô. Điều chỉnh khoảng thời gian hình ảnh và chụp nhanh trong Tần số lấy mẫu.', 'cameraModeImages': 'Hình ảnh', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Chụp nhanh', 'notSupportedInSnapshot': 'Không hỗ trợ trong chế độ chụp nhanh.', 'captureDept
+  568188:         r1[25] = r3;
+  568189:         r3 = {'microphoneQuality': 'Chất lượng micrô', 'microphoneQualitySubtitle': 'Không mất dữ liệu có chất lượng cao nhất, nhưng tạo tệp lớn hơn. Chỉ độ ồn ghi âm lượng âm thanh bằng dBFS, không có âm thanh.', 'viewMicrophoneReference': 'Xem tham chiếu micrô'};
+~~~
+
+#### Hit 12: pseudo-source line 568454
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568440:         r2[16] = r1;
+  568441:         r1 = {'annotationHint': 'Kayıt oturumu sırasında açıklama eklemek için Kaydedici ekranındaki kalem simgesine dokunun. Süreyi kontrol etmek için basılı tutun.', 'loadingData': 'Yükleniyor %{progress}%', 'samplingThinned': 'Tüm veriler gösteriliyor. Örnekleme 1:%{stride}.', 'samplingCutOff': 'Verilerin ilk %{percent}% kısmı gösteriliyor.', 'samplingCutOffThinned': 'Verilerin ilk %{percent}% kısmı gösteriliyor. Örnekleme 1:%{stride}.', 'samplingInfoTitle': 'Örneklenmiş veri', 'samplingInfo': "Grafiklerin hızlı kalması için grafik her %{stride} örnekten 1'ini gösterir. Tüm örnekleri almak için kaydı dışa aktarın.", 'samplingLoadAll': 'Tümünü yüklemek için dokunun.', 'samplingMetricsFootnote': 'Bu ölçümler gösterilen örneklerden hesaplanır.', 'exportPlot': 'Grafiği Dışa Aktar', 'secondsElapsed': 'Geçen Saniye', 'buildDashboard': 'Pano Oluştur', 'stopPlaying': 'Oynatmayı Durdur', 'startPlaying': 'Oynatmayı Başlat', 'noImages': 'Görüntü Yok', 'noImagesSubtitle': 'Bu oturum sırasında görüntü kaydedilmedi. Görüntü yakalamak için kamera vizörü ekranda görünür ve telefon ekranı açık olm
+  568442:         r2[17] = r1;
+  568443:         r1 = {'startRecording': 'Kaydı Başlat', 'end': 'Bitir', 'endRecording': 'Kaydı Bitir', 'paused': 'Duraklatıldı', 'seconds': 'saniye', 'note': 'Not:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Veri Kaybedildi', 'skipWriting': 'Yalnızca Akış, Yerel Kayıt Yok', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Veri Kaybedildi', 'pushInterruptionNotificationBody': 'Veriler ulaşmıyor. Bağlantınızı ve sunucunuzu kontrol edin.', 'mqttSubscribe': 'MQTT Abone Ol', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (son gönderim %{time})', 'coordinatesCloaked': 'Koordinatlar Gizlendi', 'checkpointEnabledHour': 'Kontrol Noktası Etkin (Saatte Bir)', 'checkpointEnabledHours': 'Kontrol Noktası Etkin (%{value} Saatte Bir)', 'checkpointEnabledSchedule': 'Kontrol Noktası Etkin (%{value})', 'ntpEnabled': 'NTP Etkin', 'locationPrewarming': 'Location Ön Isıtma (Bekleniyor)', 'locationPrewarmingAccuracy': 'Location Ön Isıtma (±%{accuracy} m)', 'oneRuleEnabled': '1 Kural Etkin', 'nRulesEnabled': '%{count} Kural Etkin', 'endRe
+  568444:         r3 = {'studyActive': 'Çalışma Aktif', 'studyActiveMessage': '"%{studyName}" çalışmasına katılım. Ayarlar belirlenmiş. Daha fazlası için dokunun.', 'studySettingsLocked': 'Buradaki yapılandırma araştırmacı tarafından belirlenmiştir. Bunları değiştirmek için çalışmadan ayrılın.', 'exporting': 'Kayıt Dışa Aktarılıyor...', 'uploading': 'Kayıt Yükleniyor: %{progress}%', 'keepAppOpen': 'Yükleme tamamlanana kadar uygulamayı açık tutun.'};
+  568445:         r1[93] = r3;
+  568446:         r3 = {'inertialSensors': 'Atalet Sensörleri', 'nonInertialSensors': 'Atalet Dışı Sensörler', 'vision': 'Görüntü', 'watch': 'Saat', 'otherSensors': 'Diğer Sensörler', 'deviceProperties': 'Cihaz Özellikleri', 'bluetoothBeacons': 'Bluetooth İşaretçileri'};
+  568447:         r1[94] = r3;
+  568448:         r2[18] = r1;
+  568449:         r1 = {'language': 'Dil', 'troubleshooting': 'Sorun giderme için tszheichoi.com/sensorloggerhelp adresini ziyaret etmek üzere dokunun', 'resetToDefaults': 'Varsayılanlara Sıfırla', 'restoreSettingsTitle': 'Ayarları Varsayılanlara Geri Yükle', 'restoreSettingsMessage': 'Tüm ayarları varsayılan değerlerine geri yüklemek istediğinizden emin misiniz? Topladığınız veriler bundan etkilenmeyecektir.', 'restore': 'Geri Yükle', 'sendPhotos': 'Görüntü Gönder', 'sendPhotosSubtitle': 'Kamera etkinken yüke görüntüleri dahil edin. Görüntüler JPEG baytlarının base64 dizesi olarak kodlanır. Video modu desteklenmez.', 'streamDescription': "Kayıt sırasında veriler Sensor Logger Cloud'a aktarılır; burada verileri Mission Control'de canlı izleyebilir, kayıt sırasında ve sonrasında saatlik zip dosyaları olarak indirebilirsiniz.", 'streamEnableSubtitle': "Her kayıt, Stream'ine özel bir bağlantı alır. Bağlantıya sahip herkes onu görebilir ve bulut depolama alanınızdan düşülür.", 'streamSendImagesSubtitle': "Kamera etkinken görüntüleri Stream'e dahil et. Video modu desteklenmez.", 'manageStreamsDescr
+  568450:         r3 = {'enable': "Stream'i Etkinleştir", 'storageExplanation': "Saklanan Stream'ler bulut depolama alanınızdan düşülür.", 'tipAccess': "Mission Control'de çevrimiçi canlı izleyin. Saatlik dosyaları indirin veya bir API ile her şeye erişin.", 'tipPrivacy': "Stream'ler özeldir, ancak bağlantıya sahip herkes kayıt sırasında ve sonrasında görüntüleyebilir. Erişimi iptal etmek için bağlantıyı sıfırlayın.", 'tipStorage': 'Bulut depolama alanınız dolarsa veri akışı durur ama kaydınız devam eder.', 'tipConnection': 'Bağlantı kesilirse birkaç dakikalık veri arabelleğe alınır ve bağlantı geri geldiğinde gönderilir. Yerel kopya her zaman eksiksizdir.', 'learnMore': 'Streams hakkında daha fazla bilgi'};
+  568451:         r1[12] = r3;
+  568452:         r3 = {'recordingMechanism': 'Kayıt Mekanizması', 'recordingWorkflow': 'Kayıt İş Akışı', 'timestamps': 'Zaman Damgaları', 'clock': 'Saat', 'microphone': 'Mikrofon', 'location': 'Konum', 'bluetooth': 'Bluetooth', 'customDecoders': 'Özel Kod Çözücüler', 'additionalData': 'Ek Veri', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Kontrol Noktası', 'standardisation': 'Standardizasyon', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Yayınlama', 'mqttSubscription': 'MQTT Aboneliği', 'pushInterruptions': 'Kesintiler', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Örnekleme Frekansları', 'samplingReference': 'Örnekleme Referansı', 'sensorSections': 'Sensör Bölümleri', 'annotationPresets': 'Açıklama Ön Ayarları', 'exportShareRestore': 'Dışa Aktar, Paylaş ve Geri Yükle', 'deviceSettings': 'Cihaz Ayarları', 'language': 'Dil', 'manageStreams': "Stream'leri Yönet", 'streamTips': 'Stream İpuçları', 'audioIndicator': 'Ses Göstergesi'};
+  568453:         r1[16] = r3;
+  568454:         r3 = {'confirmBeforeEnding': 'Bitirmeden Önce Onayla', 'confirmBeforeEndingSubtitle': 'Yanlışlıkla girişleri önlemek için "Kaydı Bitir" düğmesine dokunulduğunda bir iletişim kutusu görüntüler.', 'smartName': 'Akıllı Ad', 'smartNameSubtitle': 'Konum sensörü etkinse kayıtları konuma göre otomatik olarak adlandırır.', 'keepAwake': 'Uyanık Tut', 'keepAwakeSubtitle': 'Ekranı açık tutar ve cihazın kilitlenmesini engeller. Arka planda çalışmayabilecek Kamera ve Bluetooth kayıtları için faydalıdır.', 'keepAwakeOff': 'Kapalı', 'keepAwakeOn': 'Açık', 'keepAwakeOnDim': 'Açık ve Kısık', 'keepAwakeOnBlack': 'Açık ve Siyah', 'proximityLock': 'Yakınlık Kilidi', 'proximityLockSubtitle': 'Yakınlık sensörü tetiklendiğinde kayıt sırasında, Uyanık Tut açık olsa bile, ekranı kapatır. Telefon cepteyken yanlışlıkla girişleri önler ve pil tasarrufu sağlar. Aksi takdirde ekran açıkmış gibi davranır.', 'inlinePreview': 'Satır İçi Önizleme', 'inlinePreviewSubtitle': 'Kayıt sırasında canlı sensör verilerini görüntüleyin. Kaynak kısıtlı cihazlarda performansı etkileyebilir.', 'liveActivity': 'Canlı Etkin
+  568455:         r1[17] = r3;
+  568456:         r3 = {'workflow': 'İş Akışı', 'workflowSubtitle': 'Klasik modda, bir kayıt sona erdiğinde veri arka planda yönetim ve dışa aktarma için kaydedilir. Entegre modda, yeniden adlandırma ve dışa aktarma istenir. Veri her durumda kaydedilir. Saat uygulamasında sonlandırılan kayıtlar her zaman klasik iş akışını izler.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Entegre', 'cacheNames': 'Adları Önbelleğe Al', 'cacheNamesSubtitle': 'Entegre iş akışında bir kayıt adlandırıldığında, ad ve konum önbelleğe alınır, böylece ~100m içinde yapılan gelecekteki kayıtlar varsayılan olarak bunu kullanır.', 'cannotChangeInStudy': 'Bir çalışma sırasında iş akışı ayarlarını değiştiremezsiniz.'};
+  568457:         r1[18] = r3;
+  568458:         r3 = {'humanReadable': 'Okunabilir', 'humanReadableSubtitle': 'Epoch nanosaniye ve geçen saniye her zaman kaydedilir. Ek olarak okunabilir formatta zaman damgaları da kaydeder.', 'humanReadableSubscription': 'Okunabilir zaman damgalarını etkinleştirmek için ücretli abonelik gereklidir. Alternatif olarak, epoch zaman damgalarını kendiniz sonradan işleyebilirsiniz.', 'timestampFormat': 'Zaman Damgası Formatı', 'timestampFormatSubtitle': 'Zaman damgası sütununun yerel saat mi yoksa UTC mi olması gerektiği.'};
+  568459:         r1[19] = r3;
+  568460:         r3 = {'infoText': 'Ölçümler için zaman damgalarının nasıl oluşturulacağını seçin.', 'deviceClockSubtitle': 'Zaman damgaları için cihaz saatini kullanır. Zamanla kayabilir veya cihazlar arasında farklılık gösterebilir.', 'networkTimeProtocolSubtitle': 'Zaman damgalarını bir Network Time Protocol (NTP) sunucusuyla senkronize edin. Cihazlar arasındaki ölçümleri hizalamak için faydalıdır.', 'ntpSubscription': 'NTP Zaman senkronizasyonunu etkinleştirmek için ücretli abonelik gereklidir.'};
+  568461:         r1[20] = r3;
+  568462:         r3 = {'checkpoint': 'Kontrol Noktasını Etkinleştir', 'checkpointSubtitle': 'Kayıtlar, belirtilen aralıkta kesintisiz ve otomatik olarak bölünecektir.', 'interval': 'Aralık', 'hour': '1 saat', 'hours': '{{value}} saat', 'backupCallout': 'Uzun kayıtları otomatik olarak bölüp yüklemek için Yedekleme ile birlikte kullanın; manuel adım gerekmez.', 'mode': 'Zamanlama', 'modeRelative': 'Göreceli', 'modeTimeOfDay': 'Günün Saati', 'modeSubtitle': 'Göreceli modunda aralık kaydın başladığı andan itibaren sayılır. Günün Saati modunda aralık bu cihazın yerel saatiyle gece yarısından itibaren sayılır.', 'scheduleDay': 'gece yarısında', 'scheduleHalfDay': 'gece yarısında ve öğlen', 'scheduleHour': 'her saat başında', 'scheduleEvery': 'gece yarısından itibaren her {{value}} saatte bir'};
+  568463:         r1[21] = r3;
+  568464:         r3 = {'startStopTone': 'Başlatma ve Durdurma Sesi', 'startStopToneSubtitle': 'Kayıt başladığında ve durduğunda bir ses çalar.', 'previewStart': 'Kayıt Başlangıcı', 'previewStop': 'Kayıt Sonu', 'intervalTone': 'Aralık Hatırlatıcı', 'intervalToneSubtitle': 'Kayıt sırasında hatırlatıcı olarak periyodik bir ton çalar. Mikrofon sensörüne müdahale edebilir.', 'toneType': 'Ton Türü', 'preview': 'Tonu Önizle', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Özel', 'change': 'Değiştir', 'everySeconds': 'Her {{value}} saniyede', 'everyMinutes': 'Her {{value}} dakikada', 'intervalPromptTitle': 'Aralık (saniye)', 'intervalPromptMessage': '1 ile 86.400 saniye (24 saat) arasında bir aralık girin.', 'invalidInterval': 'Geçersiz Aralık', 'invalidIntervalMessage': 'Lütfen 1 ile 86.400 arasında bir tam sayı girin.'};
+  568465:         r1[22] = r3;
+  568466:         r3 = {'uncalibratedValues': 'Kalibre Edilmemiş Değerler', 'uncalibratedValuesSubtitle': 'İvmeölçer, jiroskop ve manyetometrenin hangi akışlarının kaydedileceğini seçin. Kalibre Edilmemiş, düşük seviyeli son işleme veya özel füzyon için ham değerleri kaydeder. Diğer sensörler ve yönelim ile yerçekimi gibi füzyon akışları etkilenmez.', 'calibratedOnly': 'Yalnız Kalibre', 'both': 'Her İkisi', 'uncalibratedOnly': 'Yalnız Kalibre Edilmemiş', 'uncalibratedOnlyWarning': 'Kalibre akışlar kaydedilmez. Çoğu araç bu dosyaları bekler.', 'uncalibratedUnavailableWarning': 'Bu cihazda kalibre edilmemiş ivmeölçer yok, bu nedenle hiç ivmeölçer verisi kaydedilmez. Her İkisi veya Yalnız Kalibre seçin.', 'additionalLocationData': 'Ek Konum Verisi', 'additionalLocationDataSubtitle': "Varsayılan olarak yalnızca birleştirilmiş konum kaydedilir. Yalnızca GPS'den ve yalnızca ağdan ek ölçümler kaydeder.", 'learnMoreLocation': 'Konum Verisi Hakkında Daha Fazla Bilgi', 'additionalOrientationData': 'Ek Yönelim Verisi', 'additionalOrientationDataSubtitle': 'Etkinleştirildiğinde, aşağıdaki yönelim sensörle
+  568467:         r1[23] = r3;
+  568468:         r3 = {'highRateMotion': 'Yüksek Hızlı Bilek Hareketi', 'highRateMotionSubtitle': 'Yalnızca en yeni Apple Watch modellerinde. Bilek hareketi daha yüksek hızda, kalibre edilmemiş veriler ise daha da yüksek hızda kaydedilir. Dosyalar büyür ve pil kullanımı artar.', 'learnMoreHighRateMotion': 'Yüksek Hızlı Bilek Hareketi Hakkında Daha Fazla Bilgi'};
+  568469:         r1[24] = r3;
+  568470:         r3 = {'cameraType': 'Kamera Tipi', 'cameraTypeSubtitle': 'Kamera sensörü etkinken hangi kameranın kullanılacağı.', 'cameraTypeFront': 'Ön', 'cameraTypeRear': 'Arka', 'cameraFlash': 'Kamera Flaşı', 'cameraFlashSubtitle': 'Flaş kullanılıp kullanılmayacağı.', 'cameraFlashOn': 'Açık', 'cameraFlashOff': 'Kapalı', 'cameraFlashAuto': 'Otomatik', 'imageQuality': 'Görüntü Kalitesi', 'imageQualitySubtitle': 'Daha yüksek kalite daha fazla depolama kullanır.', 'imageQualityLowest': 'En Düşük', 'imageQualityLow': 'Düşük', 'imageQualityMedium': 'Orta', 'imageQualityHigh': 'Yüksek', 'cameraMode': 'Kamera Modu', 'cameraModeSubtitle': 'Görüntüler tam kalitede fotoğraflar çeker. Anlık Görüntü, daha hızlı çekimler için standart görüntü işleme hattını atlar. Video tek bir video dosyası olarak sürekli kaydeder. Video modunda sesi etkinleştirmek için Mikrofon sensörünü de açın. Görüntü ve anlık görüntü aralıklarını Örnekleme Frekansları altında ayarlayın.', 'cameraModeImages': 'Görüntüler', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Anlık Görüntü', 'notSupportedInSnapshot': 'Anlık görüntü 
+  568471:         r1[25] = r3;
+  568472:         r3 = {'microphoneQuality': 'Mikrofon Kalitesi', 'microphoneQualitySubtitle': "Kayıpsız en yüksek kaliteye sahiptir ancak daha büyük dosyalar oluşturur. Yalnızca Ses Düzeyi, ses olmadan dBFS'de ses yüksekliğini kaydeder.", 'viewMicrophoneReference': 'Mikrofon Referansını Görüntüle'};
+~~~
+
+#### Hit 13: pseudo-source line 568737
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  568723:         r2[16] = r1;
+  568724:         r1 = {'annotationHint': 'Untuk menambahkan anotasi selama sesi rekaman, ketuk ikon pensil di layar Perekam. Tekan dan tahan untuk mengontrol durasi.', 'loadingData': 'Memuat %{progress}%', 'samplingThinned': 'Menampilkan semua data. Pengambilan sampel 1:%{stride}.', 'samplingCutOff': 'Menampilkan %{percent}% pertama data.', 'samplingCutOffThinned': 'Menampilkan %{percent}% pertama data. Pengambilan sampel 1:%{stride}.', 'samplingInfoTitle': 'Data sampel', 'samplingInfo': 'Agar plot tetap cepat, plot menampilkan 1 dari setiap %{stride} sampel. Ekspor rekaman untuk mendapatkan semua sampel.', 'samplingLoadAll': 'Ketuk untuk memuat semua.', 'samplingMetricsFootnote': 'Metrik ini dihitung dari sampel yang ditampilkan.', 'exportPlot': 'Ekspor Grafik', 'secondsElapsed': 'Detik Berlalu', 'buildDashboard': 'Bangun Dasbor', 'stopPlaying': 'Berhenti Memutar', 'startPlaying': 'Mulai Memutar', 'noImages': 'Tidak Ada Gambar', 'noImagesSubtitle': 'Tidak ada gambar yang direkam selama sesi ini. Untuk mengambil gambar, jendela bidik kamera harus terlihat di layar dan layar ponsel harus menya
+  568725:         r2[17] = r1;
+  568726:         r1 = {'startRecording': 'Mulai Rekaman', 'end': 'Akhiri', 'endRecording': 'Akhiri Rekaman', 'paused': 'Dijeda', 'seconds': 'detik', 'note': 'Catatan:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Terbuang', 'skipWriting': 'Hanya Streaming, Tanpa Rekaman Lokal', 'mqtt': 'MQTT', 'mqttPush': 'MQTT Push', 'mqttPushDataDropped': 'MQTT Push: Data Terbuang', 'pushInterruptionNotificationBody': 'Data tidak sampai. Periksa koneksi dan server Anda.', 'mqttSubscribe': 'MQTT Subscribe', 'meshtasticPush': 'Meshtastic Push', 'meshtasticPushLastSent': 'Meshtastic Push (terakhir dikirim %{time})', 'coordinatesCloaked': 'Koordinat Disamarkan', 'checkpointEnabledHour': 'Titik Periksa Aktif Setiap Jam', 'checkpointEnabledHours': 'Titik Periksa Aktif Setiap %{value} Jam', 'checkpointEnabledSchedule': 'Titik Periksa Aktif (%{value})', 'ntpEnabled': 'NTP Aktif', 'locationPrewarming': 'Pemanasan Awal Location (Menunggu)', 'locationPrewarmingAccuracy': 'Pemanasan Awal Location (±%{accuracy} m)', 'oneRuleEnabled': '1 Aturan Aktif', 'nRulesEnabled': '%{count} Aturan Aktif', 'endRe
+  568727:         r3 = {'studyActive': 'Studi Aktif', 'studyActiveMessage': 'Berpartisipasi dalam "%{studyName}". Pengaturan ditentukan. Ketuk untuk info lebih lanjut.', 'studySettingsLocked': 'Konfigurasi di sini ditentukan oleh peneliti. Keluar dari studi untuk mengubahnya.', 'exporting': 'Mengekspor Rekaman...', 'uploading': 'Mengunggah Rekaman: %{progress}%', 'keepAppOpen': 'Biarkan aplikasi terbuka sampai unggahan selesai.'};
+  568728:         r1[93] = r3;
+  568729:         r3 = {'inertialSensors': 'Sensor Inersia', 'nonInertialSensors': 'Sensor Non-inersia', 'vision': 'Penglihatan', 'watch': 'Jam Tangan', 'otherSensors': 'Sensor Lainnya', 'deviceProperties': 'Properti Perangkat', 'bluetoothBeacons': 'Beacon Bluetooth'};
+  568730:         r1[94] = r3;
+  568731:         r2[18] = r1;
+  568732:         r1 = {'language': 'Bahasa', 'troubleshooting': 'Untuk pemecahan masalah, ketuk untuk mengunjungi tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Atur Ulang ke Default', 'restoreSettingsTitle': 'Kembalikan Pengaturan ke Default', 'restoreSettingsMessage': 'Apakah Anda yakin ingin mengembalikan semua pengaturan ke default? Data yang telah dikumpulkan tidak akan terpengaruh.', 'restore': 'Kembalikan', 'sendPhotos': 'Kirim Gambar', 'sendPhotosSubtitle': 'Sertakan gambar dalam payload saat Kamera aktif. Gambar dikodekan dalam string base64 dari byte JPEG. Mode video tidak didukung.', 'streamDescription': 'Selama perekaman, data dialirkan ke Sensor Logger Cloud, tempat Anda dapat menontonnya secara langsung di Mission Control dan mengunduhnya sebagai file zip per jam, selama dan setelah perekaman.', 'streamEnableSubtitle': 'Setiap rekaman mendapat tautan pribadi ke Stream-nya. Siapa pun yang memiliki tautan dapat melihatnya, dan itu dihitung dalam penyimpanan cloud Anda.', 'streamSendImagesSubtitle': 'Sertakan gambar dalam Stream saat Kamera diaktifkan. Mode video tidak diduk
+  568733:         r3 = {'enable': 'Aktifkan Stream', 'storageExplanation': 'Stream yang tersimpan dihitung dalam penyimpanan cloud Anda.', 'tipAccess': 'Tonton langsung secara online di Mission Control. Unduh file per jam atau akses semuanya dengan API.', 'tipPrivacy': 'Stream bersifat pribadi, tetapi siapa pun yang memiliki tautan dapat melihatnya, selama dan setelah perekaman. Reset tautan untuk mencabut akses.', 'tipStorage': 'Jika penyimpanan cloud Anda penuh, streaming berhenti tetapi perekaman Anda tetap berjalan.', 'tipConnection': 'Jika koneksi terputus, beberapa menit data disimpan sementara dan dikirim saat koneksi kembali. Salinan lokal selalu lengkap.', 'learnMore': 'Pelajari lebih lanjut tentang Streams'};
+  568734:         r1[12] = r3;
+  568735:         r3 = {'recordingMechanism': 'Mekanisme Perekaman', 'recordingWorkflow': 'Alur Kerja Perekaman', 'timestamps': 'Tanda Waktu', 'clock': 'Jam', 'microphone': 'Mikrofon', 'location': 'Lokasi', 'bluetooth': 'Bluetooth', 'customDecoders': 'Dekoder Kustom', 'additionalData': 'Data Tambahan', 'camera': 'Kamera', 'watch': 'Apple Watch', 'checkpoint': 'Titik Periksa', 'standardisation': 'Standardisasi', 'httpPush': 'HTTP Push', 'mqttPublishing': 'MQTT Publishing', 'mqttSubscription': 'MQTT Subscription', 'pushInterruptions': 'Gangguan', 'meshtastic': 'Meshtastic', 'samplingFrequencies': 'Frekuensi Sampling', 'samplingReference': 'Referensi Sampling', 'sensorSections': 'Bagian Sensor', 'annotationPresets': 'Preset Anotasi', 'exportShareRestore': 'Ekspor, Bagikan & Pulihkan', 'deviceSettings': 'Pengaturan Perangkat', 'language': 'Bahasa', 'manageStreams': 'Kelola Stream', 'streamTips': 'Tips Stream', 'audioIndicator': 'Indikator Audio'};
+  568736:         r1[16] = r3;
+  568737:         r3 = {'confirmBeforeEnding': 'Konfirmasi Sebelum Mengakhiri', 'confirmBeforeEndingSubtitle': 'Menampilkan dialog saat mengetuk tombol "Akhiri Rekaman" untuk mencegah input yang tidak disengaja.', 'smartName': 'Nama Pintar', 'smartNameSubtitle': 'Secara otomatis memberi nama rekaman berdasarkan lokasi, jika sensor Lokasi diaktifkan.', 'keepAwake': 'Tetap Terjaga', 'keepAwakeSubtitle': 'Menjaga layar tetap menyala dan mencegah perangkat terkunci. Berguna untuk rekaman Kamera dan Bluetooth yang mungkin tidak berfungsi di latar belakang.', 'keepAwakeOff': 'Mati', 'keepAwakeOn': 'Nyala', 'keepAwakeOnDim': 'Nyala & Redup', 'keepAwakeOnBlack': 'Nyala & Hitam', 'proximityLock': 'Kunci Sensor Jarak', 'proximityLockSubtitle': 'Mematikan layar, bahkan jika Tetap Terjaga menyala, selama perekaman saat sensor jarak dipicu. Mencegah input yang tidak disengaja dan menghemat baterai saat ponsel di saku. Jika tidak, berperilaku seolah layar menyala.', 'inlinePreview': 'Pratinjau Inline', 'inlinePreviewSubtitle': 'Menampilkan data sensor langsung selama perekaman. Dapat mempengaruhi kinerja pa
+  568738:         r1[17] = r3;
+  568739:         r3 = {'workflow': 'Alur Kerja', 'workflowSubtitle': 'Dalam mode klasik, data disimpan di latar belakang untuk pengelolaan dan ekspor saat rekaman berakhir. Dalam mode terintegrasi, Anda akan diminta untuk mengubah nama dan mengekspor. Data selalu disimpan bagaimanapun. Rekaman yang diakhiri di aplikasi jam tangan selalu mengikuti alur kerja klasik.', 'workflowClassic': 'Klasik', 'workflowIntegrated': 'Terintegrasi', 'cacheNames': 'Cache Nama', 'cacheNamesSubtitle': 'Saat rekaman diberi nama dalam alur kerja Terintegrasi, cache nama dan lokasi sehingga rekaman selanjutnya yang dibuat dalam ~100m akan menggunakannya secara default.', 'cannotChangeInStudy': 'Anda tidak dapat mengubah pengaturan alur kerja saat dalam studi.'};
+  568740:         r1[18] = r3;
+  568741:         r3 = {'humanReadable': 'Mudah Dibaca', 'humanReadableSubtitle': 'Epoch nanodetik dan detik berlalu selalu dicatat. Selain itu, catat tanda waktu dalam format yang mudah dibaca.', 'humanReadableSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan tanda waktu yang mudah dibaca. Sebagai alternatif, Anda dapat mengurai tanda waktu epoch sendiri dalam pasca-pemrosesan.', 'timestampFormat': 'Format Tanda Waktu', 'timestampFormatSubtitle': 'Apakah kolom tanda waktu harus dalam waktu lokal atau UTC.'};
+  568742:         r1[19] = r3;
+  568743:         r3 = {'infoText': 'Pilih cara tanda waktu dihasilkan untuk pengukuran.', 'deviceClockSubtitle': 'Gunakan jam perangkat untuk tanda waktu. Dapat bergeser seiring waktu atau bervariasi antar perangkat.', 'networkTimeProtocolSubtitle': 'Sinkronisasi tanda waktu ke server Network Time Protocol (NTP). Berguna untuk menyelaraskan pengukuran antar perangkat.', 'ntpSubscription': 'Anda memerlukan langganan berbayar untuk mengaktifkan sinkronisasi NTP Time.'};
+  568744:         r1[20] = r3;
+  568745:         r3 = {'checkpoint': 'Aktifkan Titik Periksa', 'checkpointSubtitle': 'Rekaman akan otomatis dibagi pada interval yang ditentukan, tanpa gangguan.', 'interval': 'Interval', 'hour': '1 jam', 'hours': '{{value}} jam', 'backupCallout': 'Gunakan bersama Backup untuk membagi dan mengunggah rekaman panjang secara otomatis, tanpa langkah manual.', 'mode': 'Waktu', 'modeRelative': 'Relatif', 'modeTimeOfDay': 'Jam Tertentu', 'modeSubtitle': 'Pada Relatif, interval dihitung sejak perekaman dimulai. Pada Jam Tertentu, interval dihitung dari tengah malam dalam waktu lokal perangkat ini.', 'scheduleDay': 'pada tengah malam', 'scheduleHalfDay': 'pada tengah malam dan tengah hari', 'scheduleHour': 'pada awal setiap jam', 'scheduleEvery': 'setiap {{value}} jam mulai dari tengah malam'};
+  568746:         r1[21] = r3;
+  568747:         r3 = {'startStopTone': 'Nada Mulai & Berhenti', 'startStopToneSubtitle': 'Memutar suara saat perekaman dimulai dan berhenti.', 'previewStart': 'Mulai Rekaman', 'previewStop': 'Akhir Rekaman', 'intervalTone': 'Pengingat Interval', 'intervalToneSubtitle': 'Memutar nada berkala selama perekaman sebagai pengingat. Dapat mengganggu sensor mikrofon.', 'toneType': 'Jenis Nada', 'preview': 'Pratinjau Nada', 'sec': '{{value}}s', 'min': '{{value}}m', 'custom': 'Kustom', 'change': 'Ubah', 'everySeconds': 'Setiap {{value}} detik', 'everyMinutes': 'Setiap {{value}} menit', 'intervalPromptTitle': 'Interval (detik)', 'intervalPromptMessage': 'Masukkan interval antara 1 dan 86.400 detik (24 jam).', 'invalidInterval': 'Interval Tidak Valid', 'invalidIntervalMessage': 'Silakan masukkan bilangan bulat antara 1 dan 86.400.'};
+  568748:         r1[22] = r3;
+  568749:         r3 = {'uncalibratedValues': 'Nilai Tidak Terkalibrasi', 'uncalibratedValuesSubtitle': 'Pilih aliran data akselerometer, giroskop, dan magnetometer yang disimpan. Tak Terkalibrasi mencatat nilai mentah untuk pasca-pemrosesan tingkat rendah atau fusi kustom. Sensor lain dan aliran fusi seperti orientasi dan gravitasi tidak terpengaruh.', 'calibratedOnly': 'Hanya Terkalibrasi', 'both': 'Keduanya', 'uncalibratedOnly': 'Hanya Tak Terkalibrasi', 'uncalibratedOnlyWarning': 'Aliran terkalibrasi tidak disimpan. Sebagian besar alat mengharapkan berkas ini.', 'uncalibratedUnavailableWarning': 'Perangkat ini tidak memiliki akselerometer tak terkalibrasi, sehingga tidak ada data akselerometer yang akan direkam. Pilih Keduanya atau Hanya Terkalibrasi.', 'additionalLocationData': 'Data Lokasi Tambahan', 'additionalLocationDataSubtitle': 'Secara default, hanya lokasi gabungan yang dicatat. Catat pengukuran tambahan dari GPS saja dan dari jaringan saja.', 'learnMoreLocation': 'Pelajari Lebih Lanjut tentang Data Lokasi', 'additionalOrientationData': 'Data Orientasi Tambahan', 'additionalOrient
+  568750:         r1[23] = r3;
+  568751:         r3 = {'highRateMotion': 'Gerakan Pergelangan Laju Tinggi', 'highRateMotionSubtitle': 'Hanya di model Apple Watch terbaru. Gerakan pergelangan dengan laju lebih tinggi dan data tidak terkalibrasi dengan laju yang lebih tinggi lagi. File lebih besar dan penggunaan baterai lebih tinggi.', 'learnMoreHighRateMotion': 'Pelajari Lebih Lanjut tentang Gerakan Pergelangan Laju Tinggi'};
+  568752:         r1[24] = r3;
+  568753:         r3 = {'cameraType': 'Tipe Kamera', 'cameraTypeSubtitle': 'Kamera mana yang digunakan saat sensor kamera diaktifkan.', 'cameraTypeFront': 'Depan', 'cameraTypeRear': 'Belakang', 'cameraFlash': 'Flash Kamera', 'cameraFlashSubtitle': 'Apakah menggunakan flash.', 'cameraFlashOn': 'Nyala', 'cameraFlashOff': 'Mati', 'cameraFlashAuto': 'Otomatis', 'imageQuality': 'Kualitas Gambar', 'imageQualitySubtitle': 'Kualitas lebih tinggi menggunakan lebih banyak penyimpanan.', 'imageQualityLowest': 'Paling Rendah', 'imageQualityLow': 'Rendah', 'imageQualityMedium': 'Sedang', 'imageQualityHigh': 'Tinggi', 'cameraMode': 'Mode Kamera', 'cameraModeSubtitle': 'Gambar mengambil foto berkualitas penuh. Snapshot melewati alur pemrosesan gambar standar untuk pengambilan yang lebih cepat. Video merekam secara berkelanjutan sebagai satu file video. Untuk mengaktifkan suara dalam mode video, aktifkan juga sensor Mikrofon. Sesuaikan interval gambar dan snapshot di Frekuensi Sampling.', 'cameraModeImages': 'Gambar', 'cameraModeVideo': 'Video', 'cameraModeSnapshot': 'Snapshot', 'notSupportedInSnapshot': 'Tid
+  568754:         r1[25] = r3;
+  568755:         r3 = {'microphoneQuality': 'Kualitas Mikrofon', 'microphoneQualitySubtitle': 'Lossless memiliki kualitas tertinggi, tetapi membuat file lebih besar. Hanya Kenyaringan mencatat kenyaringan audio dalam dBFS, tanpa audio.', 'viewMicrophoneReference': 'Lihat Referensi Mikrofon'};
+~~~
+
+#### Hit 14: pseudo-source line 1173879
+
+Nearby function markers: getMicOptions (line 1173734); getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875)
+
+~~~text
+ 1173865:                 r2 = r3.bind(r4)(r2);
+ 1173866:                 r0[1] = r2;
+ 1173867:                 r3 = r1.i18n;
+ 1173868:                 r2 = r3.t;
+ 1173869:                 r1 = 'settings.bluetooth.rssiAbove60';
+ 1173870:                 r1 = r2.bind(r3)(r1);
+ 1173871:                 r0[2] = r1;
+ 1173872:                 return r0;
+ 1173873:             };
+ 1173874:             var _closure0_slot61 = r2;
+ 1173875:             r2 = function() { // Original name: getKeepAwakeOptions, environment: r3
+ 1173876:                 r1 = _closure0_slot36;
+ 1173877:                 r3 = r1.i18n;
+ 1173878:                 r2 = r3.t;
+ 1173879:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173880:                 r2 = r2.bind(r3)(r0);
+ 1173881:                 r0 = new Array(4);
+ 1173882:                 r0[0] = r2;
+ 1173883:                 r4 = r1.i18n;
+ 1173884:                 r3 = r4.t;
+ 1173885:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173886:                 r2 = r3.bind(r4)(r2);
+ 1173887:                 r0[1] = r2;
+ 1173888:                 r4 = r1.i18n;
+ 1173889:                 r3 = r4.t;
+ 1173890:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173891:                 r2 = r3.bind(r4)(r2);
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+~~~
+
+#### Hit 15: pseudo-source line 1173906
+
+Nearby function markers: getLocPrecisionOption (line 1173739); getCoordinatesValMap (line 1173765); getUncalibratedOption (line 1173791); getUncalibratedValMap (line 1173812); getRssiThresholdOption (line 1173833); getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901)
+
+~~~text
+ 1173892:                 r0[2] = r2;
+ 1173893:                 r3 = r1.i18n;
+ 1173894:                 r2 = r3.t;
+ 1173895:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173896:                 r1 = r2.bind(r3)(r1);
+ 1173897:                 r0[3] = r1;
+ 1173898:                 return r0;
+ 1173899:             };
+ 1173900:             var _closure0_slot62 = r2;
+ 1173901:             r2 = function() { // Original name: getKeepAwakeValMap, environment: r3
+ 1173902:                 r0 = {'Off': null, 'On': null, 'On & Dim': null, 'On & Black': null};
+ 1173903:                 r1 = _closure0_slot36;
+ 1173904:                 r4 = r1.i18n;
+ 1173905:                 r3 = r4.t;
+ 1173906:                 r2 = 'settings.recordingMechanism.keepAwakeOff';
+ 1173907:                 r2 = r3.bind(r4)(r2);
+ 1173908:                 r0[0] = r2;
+ 1173909:                 r4 = r1.i18n;
+ 1173910:                 r3 = r4.t;
+ 1173911:                 r2 = 'settings.recordingMechanism.keepAwakeOn';
+ 1173912:                 r2 = r3.bind(r4)(r2);
+ 1173913:                 r0[1] = r2;
+ 1173914:                 r4 = r1.i18n;
+ 1173915:                 r3 = r4.t;
+ 1173916:                 r2 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1173917:                 r2 = r3.bind(r4)(r2);
+ 1173918:                 r0[2] = r2;
+ 1173919:                 r3 = r1.i18n;
+ 1173920:                 r2 = r3.t;
+ 1173921:                 r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+ 1173922:                 r1 = r2.bind(r3)(r1);
+ 1173923:                 r0[3] = r1;
+ 1173924:                 return r0;
+~~~
+
+#### Hit 16: pseudo-source line 1174015
+
+Nearby function markers: getRssiValMap (line 1173854); getKeepAwakeOptions (line 1173875); getKeepAwakeValMap (line 1173901); getGattDeviceInfoOptions (line 1173927); getGattDeviceInfoValMap (line 1173948); getInlinePreviewHistoryOptions (line 1173969); getInlinePreviewHistoryValMap (line 1173990); getOnOffOptions (line 1174011)
+
+~~~text
+ 1174001:                 r2 = r3.bind(r4)(r2);
+ 1174002:                 r0[100] = r2;
+ 1174003:                 r3 = r1.i18n;
+ 1174004:                 r2 = r3.t;
+ 1174005:                 r1 = 'settings.recordingMechanism.inlinePreviewHistory200';
+ 1174006:                 r1 = r2.bind(r3)(r1);
+ 1174007:                 r0[200] = r1;
+ 1174008:                 return r0;
+ 1174009:             };
+ 1174010:             var _closure0_slot67 = r2;
+ 1174011:             r2 = function() { // Original name: getOnOffOptions, environment: r3
+ 1174012:                 r1 = _closure0_slot36;
+ 1174013:                 r3 = r1.i18n;
+ 1174014:                 r2 = r3.t;
+ 1174015:                 r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1174016:                 r2 = r2.bind(r3)(r0);
+ 1174017:                 r0 = new Array(2);
+ 1174018:                 r0[0] = r2;
+ 1174019:                 r3 = r1.i18n;
+ 1174020:                 r2 = r3.t;
+ 1174021:                 r1 = 'settings.recordingMechanism.keepAwakeOn';
+ 1174022:                 r1 = r2.bind(r3)(r1);
+ 1174023:                 r0[1] = r1;
+ 1174024:                 return r0;
+ 1174025:             };
+ 1174026:             var _closure0_slot68 = r2;
+ 1174027:             r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3
+ 1174028:                 _fun18684: for(var _fun18684_ip = 0; ; ) switch(_fun18684_ip) {
+ 1174029: case 0:
+ 1174030:                     r1 = a0;
+ 1174031:                     r0 = 1;
+ 1174032:                     if(!(r1 !== r0)) { _fun18684_ip = 49; continue _fun18684 }
+ 1174033: case 13:
+~~~
+
+#### Hit 17: pseudo-source line 1186934
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186920:                     r17 = r17.bind(r15)();
+ 1186921:                     r6[2] = r17;
+ 1186922:                     r17 = _closure0_slot63;
+ 1186923:                     r17 = r17.bind(r15)();
+ 1186924:                     r17 = r17[r18];
+ 1186925:                     r6[3] = r17;
+ 1186926:                     r17 = function(a0) { // Original name: setValue, environment: r12
+ 1186927:                         r2 = _closure0_slot26;
+ 1186928:                         r3 = r2.setKeepAwake;
+ 1186929:                         r2 = _closure1_slot5;
+ 1186930:                         r4 = {};
+ 1186931:                         r1 = _closure0_slot36;
+ 1186932:                         r7 = r1.i18n;
+ 1186933:                         r6 = r7.t;
+ 1186934:                         r5 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186935:                         r6 = r6.bind(r7)(r5);
+ 1186936:                         r5 = 'Off';
+ 1186937:                         r4[6] = r5;
+ 1186938:                         r7 = r1.i18n;
+ 1186939:                         r6 = r7.t;
+ 1186940:                         r5 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186941:                         r6 = r6.bind(r7)(r5);
+ 1186942:                         r5 = 'On';
+ 1186943:                         r4[6] = r5;
+ 1186944:                         r7 = r1.i18n;
+ 1186945:                         r6 = r7.t;
+ 1186946:                         r5 = 'settings.recordingMechanism.keepAwakeOnDim';
+ 1186947:                         r6 = r6.bind(r7)(r5);
+ 1186948:                         r5 = 'On & Dim';
+ 1186949:                         r4[6] = r5;
+ 1186950:                         r6 = r1.i18n;
+ 1186951:                         r5 = r6.t;
+ 1186952:                         r1 = 'settings.recordingMechanism.keepAwakeOnBlack';
+~~~
+
+#### Hit 18: pseudo-source line 1186988
+
+Nearby function markers: setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926)
+
+~~~text
+ 1186974:                     r16 = r17.bind(r18)(r16);
+ 1186975:                     r5[0] = r16;
+ 1186976:                     r18 = r13.i18n;
+ 1186977:                     r17 = r18.t;
+ 1186978:                     r16 = 'settings.recordingMechanism.proximityLockSubtitle';
+ 1186979:                     r16 = r17.bind(r18)(r16);
+ 1186980:                     r5[1] = r16;
+ 1186981:                     r14 = _closure0_slot68;
+ 1186982:                     r14 = r14.bind(r15)();
+ 1186983:                     r5[2] = r14;
+ 1186984:                     r15 = r13.i18n;
+ 1186985:                     r14 = r15.t;
+ 1186986:                     if(r0) { _fun18701_ip = 12939; continue _fun18701 }
+ 1186987: case 12928:
+ 1186988:                     r0 = 'settings.recordingMechanism.keepAwakeOff';
+ 1186989:                     r13 = r14.bind(r15)(r0);
+ 1186990:                     _fun18701_ip = 12948; continue _fun18701;
+ 1186991: case 12939:
+ 1186992:                     r0 = 'settings.recordingMechanism.keepAwakeOn';
+ 1186993:                     r13 = r14.bind(r15)(r0);
+ 1186994: case 12948:
+ 1186995:                     r0 = {'children': null};
+ 1186996:                     r5[3] = r13;
+ 1186997:                     r12 = function(a0) { // Original name: setValue, environment: r12
+ 1186998:                         r2 = _closure0_slot26;
+ 1186999:                         r3 = r2.setProximityLock;
+ 1187000:                         r2 = _closure1_slot5;
+ 1187001:                         r4 = _closure0_slot36;
+ 1187002:                         r6 = r4.i18n;
+ 1187003:                         r5 = r6.t;
+ 1187004:                         r4 = 'settings.recordingMechanism.keepAwakeOn';
+ 1187005:                         r5 = r5.bind(r6)(r4);
+ 1187006:                         r1 = undefined;
+~~~
+
+#### Hit 19: pseudo-source line 1440172
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
+
+~~~text
+ 1440158:                             r0 = 3;
+ 1440159:                             r2 = r0;
+ 1440160:                             _closure1_slot2 = r0;
+ 1440161:                             r11 = 'Generator functions may not be called on executing generators';
+ 1440162:                             r0 = throwTypeError(r12);
+ 1440163:                         }
+ 1440164:                     };
+ 1440165:                     return r1;
+ 1440166:                 };
+ 1440167:                 r1 = this;
+ 1440168:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1440169:                 return r2;
+ 1440170:             };
+ 1440171:             var _closure0_slot144 = r7;
+ 1440172:             r7 = function(a0) { // Original name: keepAwakeOff, environment: r6
+ 1440173:                 _fun21609: for(var _fun21609_ip = 0; ; ) switch(_fun21609_ip) {
+ 1440174: case 0:
+ 1440175:                     r3 = _closure0_slot14;
+ 1440176:                     r3 = r3.setProximityLock;
+ 1440177:                     r1 = false;
+ 1440178:                     r0 = undefined;
+ 1440179:                     r3 = r3.bind(r0)(r1);
+ 1440180:                     r1 = null;
+ 1440181:                     _closure0_slot143 = r1;
+ 1440182:                     r3 = _closure0_slot142;
+ 1440183:                     if(!r3) { _fun21609_ip = 56; continue _fun21609 }
+ 1440184: case 35:
+ 1440185:                     r3 = global;
+ 1440186:                     r4 = r3.clearTimeout;
+ 1440187:                     r3 = _closure0_slot142;
+ 1440188:                     r3 = r4.bind(r0)(r3);
+ 1440189:                     _closure0_slot142 = r1;
+ 1440190: case 56:
+~~~
+
+### \`_closure0_slot144\`
+
+Source-line hits: **81**
+
+#### Hit 1: pseudo-source line 61100
+
+Nearby function markers: propagateContextChanges (line 60557); propagateParentContextChanges (line 60827); releaseCache (line 60957); claimQueuedTransitionTypes (line 60987); noop (line 60995); ensureRootIsScheduled (line 61000)
+
+~~~text
+   61086:                             if(r5 !== r8) { _fun22958_ip = 61; continue _fun22958 }
+   61087: case 152:
+   61088:                             r5 = _closure0_slot354;
+   61089:                             r3 = r0 !== r5;
+   61090:                             if(!r3) { _fun22958_ip = 171; continue _fun22958 }
+   61091: case 164:
+   61092:                             r1 = 5;
+   61093:                             r3 = r1 !== r5;
+   61094: case 171:
+   61095:                             if(r3) { _fun22958_ip = 184; continue _fun22958 }
+   61096: case 174:
+   61097:                             r7 = _closure0_slot146;
+   61098:                             r4 = r7.bind(r0)(r0, r4);
+   61099: case 184:
+   61100:                             r4 = _closure0_slot144;
+   61101:                             if(!(r0 !== r4)) { _fun22958_ip = 218; continue _fun22958 }
+   61102: case 192:
+   61103:                             _closure0_slot144 = r0;
+   61104:                             _fun22958_ip = 218; continue _fun22958;
+   61105: case 198:
+   61106:                             r8 = _closure0_slot80;
+   61107:                             r7 = _closure0_slot85;
+   61108:                             r6 = _closure0_slot147;
+   61109:                             r4 = undefined;
+   61110:                             r6 = r8.bind(r4)(r7, r6);
+   61111: case 218:
+   61112:                             r4 = undefined;
+   61113:                             return r4;
+   61114:                         }
+   61115:                     };
+   61116:                     r2 = r3.bind(r0)(r2);
+   61117: case 95:
+   61118:                     r0 = undefined;
+~~~
+
+#### Hit 2: pseudo-source line 61103
+
+Nearby function markers: propagateContextChanges (line 60557); propagateParentContextChanges (line 60827); releaseCache (line 60957); claimQueuedTransitionTypes (line 60987); noop (line 60995); ensureRootIsScheduled (line 61000)
+
+~~~text
+   61089:                             r3 = r0 !== r5;
+   61090:                             if(!r3) { _fun22958_ip = 171; continue _fun22958 }
+   61091: case 164:
+   61092:                             r1 = 5;
+   61093:                             r3 = r1 !== r5;
+   61094: case 171:
+   61095:                             if(r3) { _fun22958_ip = 184; continue _fun22958 }
+   61096: case 174:
+   61097:                             r7 = _closure0_slot146;
+   61098:                             r4 = r7.bind(r0)(r0, r4);
+   61099: case 184:
+   61100:                             r4 = _closure0_slot144;
+   61101:                             if(!(r0 !== r4)) { _fun22958_ip = 218; continue _fun22958 }
+   61102: case 192:
+   61103:                             _closure0_slot144 = r0;
+   61104:                             _fun22958_ip = 218; continue _fun22958;
+   61105: case 198:
+   61106:                             r8 = _closure0_slot80;
+   61107:                             r7 = _closure0_slot85;
+   61108:                             r6 = _closure0_slot147;
+   61109:                             r4 = undefined;
+   61110:                             r6 = r8.bind(r4)(r7, r6);
+   61111: case 218:
+   61112:                             r4 = undefined;
+   61113:                             return r4;
+   61114:                         }
+   61115:                     };
+   61116:                     r2 = r3.bind(r0)(r2);
+   61117: case 95:
+   61118:                     r0 = undefined;
+   61119:                     return r0;
+   61120:                 }
+   61121:             };
+~~~
+
+#### Hit 3: pseudo-source line 61347
+
+Nearby function markers: propagateParentContextChanges (line 60827); releaseCache (line 60957); claimQueuedTransitionTypes (line 60987); noop (line 60995); ensureRootIsScheduled (line 61000); flushSyncWorkAcrossRoots_impl (line 61123); processRootScheduleInImmediateTask (line 61285)
+
+~~~text
+   61333:                     if(r4 !== r9) { _fun4127_ip = 42; continue _fun4127 }
+   61334: case 133:
+   61335:                     r4 = _closure0_slot354;
+   61336:                     r3 = r0 !== r4;
+   61337:                     if(!r3) { _fun4127_ip = 152; continue _fun4127 }
+   61338: case 145:
+   61339:                     r1 = 5;
+   61340:                     r3 = r1 !== r4;
+   61341: case 152:
+   61342:                     if(r3) { _fun4127_ip = 165; continue _fun4127 }
+   61343: case 155:
+   61344:                     r8 = _closure0_slot146;
+   61345:                     r5 = r8.bind(r0)(r0, r5);
+   61346: case 165:
+   61347:                     r5 = _closure0_slot144;
+   61348:                     if(!(r0 !== r5)) { _fun4127_ip = 177; continue _fun4127 }
+   61349: case 173:
+   61350:                     _closure0_slot144 = r0;
+   61351: case 177:
+   61352:                     return r6;
+   61353:                 }
+   61354:             };
+   61355:             var _closure0_slot147 = r3;
+   61356:             r3 = function(a0, a1) { // Original name: scheduleTaskForRootDuringMicrotask, environment: r1
+   61357:                 _fun4128: for(var _fun4128_ip = 0; ; ) switch(_fun4128_ip) {
+   61358: case 0:
+   61359:                     r46 = a0;
+   61360:                     r51 = a1;
+   61361:                     r50 = r46.suspendedLanes;
+   61362:                     r49 = r46.pingedLanes;
+   61363:                     r48 = r46.expirationTimes;
+   61364:                     r52 = r46.pendingLanes;
+   61365:                     r10 = -62914561;
+~~~
+
+#### Hit 4: pseudo-source line 61350
+
+Nearby function markers: propagateParentContextChanges (line 60827); releaseCache (line 60957); claimQueuedTransitionTypes (line 60987); noop (line 60995); ensureRootIsScheduled (line 61000); flushSyncWorkAcrossRoots_impl (line 61123); processRootScheduleInImmediateTask (line 61285)
+
+~~~text
+   61336:                     r3 = r0 !== r4;
+   61337:                     if(!r3) { _fun4127_ip = 152; continue _fun4127 }
+   61338: case 145:
+   61339:                     r1 = 5;
+   61340:                     r3 = r1 !== r4;
+   61341: case 152:
+   61342:                     if(r3) { _fun4127_ip = 165; continue _fun4127 }
+   61343: case 155:
+   61344:                     r8 = _closure0_slot146;
+   61345:                     r5 = r8.bind(r0)(r0, r5);
+   61346: case 165:
+   61347:                     r5 = _closure0_slot144;
+   61348:                     if(!(r0 !== r5)) { _fun4127_ip = 177; continue _fun4127 }
+   61349: case 173:
+   61350:                     _closure0_slot144 = r0;
+   61351: case 177:
+   61352:                     return r6;
+   61353:                 }
+   61354:             };
+   61355:             var _closure0_slot147 = r3;
+   61356:             r3 = function(a0, a1) { // Original name: scheduleTaskForRootDuringMicrotask, environment: r1
+   61357:                 _fun4128: for(var _fun4128_ip = 0; ; ) switch(_fun4128_ip) {
+   61358: case 0:
+   61359:                     r46 = a0;
+   61360:                     r51 = a1;
+   61361:                     r50 = r46.suspendedLanes;
+   61362:                     r49 = r46.pingedLanes;
+   61363:                     r48 = r46.expirationTimes;
+   61364:                     r52 = r46.pendingLanes;
+   61365:                     r10 = -62914561;
+   61366:                     r2 = r52 & r10;
+   61367:                     r10 = 0;
+   61368:                     r8 = 250;
+~~~
+
+#### Hit 5: pseudo-source line 65275
+
+Nearby function markers: updateDeferredValueImpl (line 64690); startTransition (line 64843); then (line 64930); refreshCache (line 64976); dispatchReducerAction (line 65072); dispatchSetState (line 65171); dispatchSetStateInternal (line 65186); dispatchOptimisticSetState (line 65272)
+
+~~~text
+   65261:                     CatchBlockStart(arg_register=4);
+   65262:                     throw r4;
+   65263: case 235:
+   65264:                     r0 = _closure0_slot236;
+   65265:                     r0 = r0.bind(r1)(r3, r2);
+   65266: case 245:
+   65267:                     r0 = false;
+   65268:                     return r0;
+   65269:                 }
+   65270:             };
+   65271:             var _closure0_slot233 = r3;
+   65272:             r3 = function(a0, a1, a2, a3) { // Original name: dispatchOptimisticSetState, environment: r1
+   65273:                 _fun4201: for(var _fun4201_ip = 0; ; ) switch(_fun4201_ip) {
+   65274: case 0:
+   65275:                     r3 = _closure0_slot144;
+   65276:                     r1 = 0;
+   65277:                     if(!(r1 === r3)) { _fun4201_ip = 73; continue _fun4201 }
+   65278: case 13:
+   65279:                     r4 = _closure0_slot152;
+   65280:                     if(!(r1 === r4)) { _fun4201_ip = 66; continue _fun4201 }
+   65281: case 21:
+   65282:                     r5 = _closure0_slot97;
+   65283:                     r0 = 1;
+   65284:                     r2 = r5 << r0;
+   65285:                     _closure0_slot97 = r2;
+   65286:                     r0 = 261888;
+   65287:                     r0 = r2 & r0;
+   65288:                     r4 = r5;
+   65289:                     if(!(r1 === r0)) { _fun4201_ip = 66; continue _fun4201 }
+   65290: case 53:
+   65291:                     r0 = 256;
+   65292:                     _closure0_slot97 = r0;
+   65293:                     r4 = r5;
+~~~
+
+#### Hit 6: pseudo-source line 65295
+
+Nearby function markers: startTransition (line 64843); then (line 64930); refreshCache (line 64976); dispatchReducerAction (line 65072); dispatchSetState (line 65171); dispatchSetStateInternal (line 65186); dispatchOptimisticSetState (line 65272)
+
+~~~text
+   65281: case 21:
+   65282:                     r5 = _closure0_slot97;
+   65283:                     r0 = 1;
+   65284:                     r2 = r5 << r0;
+   65285:                     _closure0_slot97 = r2;
+   65286:                     r0 = 261888;
+   65287:                     r0 = r2 & r0;
+   65288:                     r4 = r5;
+   65289:                     if(!(r1 === r0)) { _fun4201_ip = 66; continue _fun4201 }
+   65290: case 53:
+   65291:                     r0 = 256;
+   65292:                     _closure0_slot97 = r0;
+   65293:                     r4 = r5;
+   65294: case 66:
+   65295:                     _closure0_slot144 = r4;
+   65296:                     r3 = r4;
+   65297: case 73:
+   65298:                     r8 = a0;
+   65299:                     r7 = a3;
+   65300:                     r10 = {'lane': 2, 'revertLane': null, 'gesture': null, 'action': null, 'hasEagerState': false, 'eagerState': null, 'next': null};
+   65301:                     r10[1] = r3;
+   65302:                     r10[3] = r7;
+   65303:                     r9 = r8.alternate;
+   65304:                     r7 = _closure0_slot193;
+   65305:                     r3 = r8 === r7;
+   65306:                     if(r3) { _fun4201_ip = 125; continue _fun4201 }
+   65307: case 109:
+   65308:                     r4 = null;
+   65309:                     r4 = r4 !== r9;
+   65310:                     if(!r4) { _fun4201_ip = 122; continue _fun4201 }
+   65311: case 118:
+   65312:                     r4 = r9 === r7;
+   65313: case 122:
+~~~
+
+#### Hit 7: pseudo-source line 78377
+
+Nearby function markers: recursivelyTraverseDisconnectPassiveEffects (line 78093); commitPassiveUnmountEffectsInsideOfDeletedTree_begin (line 78184); requestUpdateLane (line 78322)
+
+~~~text
+   78363:                     if(!(r11 !== r12)) { _fun4277_ip = 154; continue _fun4277 }
+   78364: case 124:
+   78365:                     r11 = _closure0_slot427;
+   78366:                     r8 = 8;
+   78367:                     if(!(r11 !== r12)) { _fun4277_ip = 154; continue _fun4277 }
+   78368: case 136:
+   78369:                     r11 = _closure0_slot428;
+   78370:                     r8 = r0;
+   78371:                     if(!(r11 === r12)) { _fun4277_ip = 154; continue _fun4277 }
+   78372: case 148:
+   78373:                     r8 = 268435456;
+   78374: case 154:
+   78375:                     _fun4277_ip = 224; continue _fun4277;
+   78376: case 156:
+   78377:                     r4 = _closure0_slot144;
+   78378:                     if(!(r3 === r4)) { _fun4277_ip = 221; continue _fun4277 }
+   78379: case 164:
+   78380:                     r5 = _closure0_slot152;
+   78381:                     if(!(r3 === r5)) { _fun4277_ip = 214; continue _fun4277 }
+   78382: case 172:
+   78383:                     r6 = _closure0_slot97;
+   78384:                     r0 = r6 << r1;
+   78385:                     _closure0_slot97 = r0;
+   78386:                     r1 = 261888;
+   78387:                     r1 = r0 & r1;
+   78388:                     r5 = r6;
+   78389:                     if(!(r3 === r1)) { _fun4277_ip = 214; continue _fun4277 }
+   78390: case 201:
+   78391:                     r1 = 256;
+   78392:                     _closure0_slot97 = r1;
+   78393:                     r5 = r6;
+   78394: case 214:
+   78395:                     _closure0_slot144 = r5;
+~~~
+
+#### Hit 8: pseudo-source line 78395
+
+Nearby function markers: recursivelyTraverseDisconnectPassiveEffects (line 78093); commitPassiveUnmountEffectsInsideOfDeletedTree_begin (line 78184); requestUpdateLane (line 78322)
+
+~~~text
+   78381:                     if(!(r3 === r5)) { _fun4277_ip = 214; continue _fun4277 }
+   78382: case 172:
+   78383:                     r6 = _closure0_slot97;
+   78384:                     r0 = r6 << r1;
+   78385:                     _closure0_slot97 = r0;
+   78386:                     r1 = 261888;
+   78387:                     r1 = r0 & r1;
+   78388:                     r5 = r6;
+   78389:                     if(!(r3 === r1)) { _fun4277_ip = 214; continue _fun4277 }
+   78390: case 201:
+   78391:                     r1 = 256;
+   78392:                     _closure0_slot97 = r1;
+   78393:                     r5 = r6;
+   78394: case 214:
+   78395:                     _closure0_slot144 = r5;
+   78396:                     r4 = r5;
+   78397: case 221:
+   78398:                     r8 = r4;
+   78399: case 224:
+   78400:                     _fun4277_ip = 233; continue _fun4277;
+   78401: case 226:
+   78402:                     r9 = -r10;
+   78403:                     r8 = r10 & r9;
+   78404: case 233:
+   78405:                     r7 = r8;
+   78406: case 236:
+   78407:                     return r7;
+   78408:                 }
+   78409:             };
+   78410:             var _closure0_slot366 = r3;
+   78411:             r3 = function(a0, a1) { // Original name: scheduleViewTransitionEvent, environment: r1
+   78412:                 _fun4278: for(var _fun4278_ip = 0; ; ) switch(_fun4278_ip) {
+   78413: case 0:
+~~~
+
+#### Hit 9: pseudo-source line 91828
+
+Nearby function markers: updateLayoutEffect (line 91596); updateImperativeHandle (line 91608); mountDebugValue (line 91641); updateCallback (line 91645); updateMemo (line 91711); useHostTransitionStatus (line 91762); updateId (line 91800); updateRefresh (line 91807)
+
+~~~text
+   91814:             var _closure0_slot131 = r38;
+   91815:             r38 = r37.unstable_scheduleCallback;
+   91816:             var _closure0_slot132 = r38;
+   91817:             r37 = r37.unstable_NormalPriority;
+   91818:             var _closure0_slot133 = r37;
+   91819:             r37 = {'$$typeof': null, 'Consumer': null, 'Provider': null, '_currentValue': null, '_currentValue2': null, '_threadCount': 0};
+   91820:             r37[0] = r9;
+   91821:             var _closure0_slot134 = r37;
+   91822:             var _closure0_slot136 = r3;
+   91823:             var _closure0_slot139 = r3;
+   91824:             var _closure0_slot140 = r3;
+   91825:             var _closure0_slot141 = r10;
+   91826:             var _closure0_slot142 = r10;
+   91827:             var _closure0_slot143 = r10;
+   91828:             var _closure0_slot144 = r7;
+   91829:             var _closure0_slot150 = r3;
+   91830:             var _closure0_slot151 = r7;
+   91831:             var _closure0_slot152 = r7;
+   91832:             var _closure0_slot153 = r3;
+   91833:             r37 = r4.S;
+   91834:             var _closure0_slot156 = r37;
+   91835:             r37 = function(a0, a1) { // Environment: r1
+   91836:                 _fun4353: for(var _fun4353_ip = 0; ; ) switch(_fun4353_ip) {
+   91837: case 0:
+   91838:                     r12 = a1;
+   91839:                     r11 = _closure0_slot84;
+   91840:                     r9 = undefined;
+   91841:                     r11 = r11.bind(r9)();
+   91842:                     _closure0_slot350 = r11;
+   91843:                     r7 = (typeof r12 === 'function' || r12 === null);
+   91844:                     if(!((typeof r12 === 'function' || r12 === null))) { _fun4353_ip = 40; continue _fun4353 }
+   91845: case 34:
+   91846:                     r6 = null;
+~~~
+
+#### Hit 10: pseudo-source line 91865
+
+Nearby function markers: updateLayoutEffect (line 91596); updateImperativeHandle (line 91608); mountDebugValue (line 91641); updateCallback (line 91645); updateMemo (line 91711); useHostTransitionStatus (line 91762); updateId (line 91800); updateRefresh (line 91807)
+
+~~~text
+   91851:                     r11 = r12.then;
+   91852:                     r7 = typeof r11 === 'object';
+   91853: case 53:
+   91854:                     if(!r7) { _fun4353_ip = 214; continue _fun4353 }
+   91855: case 59:
+   91856:                     r11 = _closure0_slot150;
+   91857:                     r7 = null;
+   91858:                     if(!(r7 === r11)) { _fun4353_ip = 188; continue _fun4353 }
+   91859: case 69:
+   91860:                     r11 = new Array(0);
+   91861:                     _closure0_slot150 = r11;
+   91862:                     var _closure1_slot0 = r11;
+   91863:                     r3 = 0;
+   91864:                     _closure0_slot151 = r3;
+   91865:                     r7 = _closure0_slot144;
+   91866:                     if(!(r3 === r7)) { _fun4353_ip = 161; continue _fun4353 }
+   91867: case 101:
+   91868:                     r6 = _closure0_slot152;
+   91869:                     if(!(r3 === r6)) { _fun4353_ip = 154; continue _fun4353 }
+   91870: case 109:
+   91871:                     r8 = _closure0_slot97;
+   91872:                     r5 = 1;
+   91873:                     r2 = r8 << r5;
+   91874:                     _closure0_slot97 = r2;
+   91875:                     r5 = 261888;
+   91876:                     r5 = r2 & r5;
+   91877:                     r6 = r8;
+   91878:                     if(!(r3 === r5)) { _fun4353_ip = 154; continue _fun4353 }
+   91879: case 141:
+   91880:                     r5 = 256;
+   91881:                     _closure0_slot97 = r5;
+   91882:                     r6 = r8;
+   91883: case 154:
+~~~
+
+#### Hit 11: pseudo-source line 91884
+
+Nearby function markers: updateLayoutEffect (line 91596); updateImperativeHandle (line 91608); mountDebugValue (line 91641); updateCallback (line 91645); updateMemo (line 91711); useHostTransitionStatus (line 91762); updateId (line 91800); updateRefresh (line 91807)
+
+~~~text
+   91870: case 109:
+   91871:                     r8 = _closure0_slot97;
+   91872:                     r5 = 1;
+   91873:                     r2 = r8 << r5;
+   91874:                     _closure0_slot97 = r2;
+   91875:                     r5 = 261888;
+   91876:                     r5 = r2 & r5;
+   91877:                     r6 = r8;
+   91878:                     if(!(r3 === r5)) { _fun4353_ip = 154; continue _fun4353 }
+   91879: case 141:
+   91880:                     r5 = 256;
+   91881:                     _closure0_slot97 = r5;
+   91882:                     r6 = r8;
+   91883: case 154:
+   91884:                     _closure0_slot144 = r6;
+   91885:                     r7 = r6;
+   91886: case 161:
+   91887:                     _closure0_slot152 = r7;
+   91888:                     r11 = {'status': 'pending', 'value': undefined, 'then': null};
+   91889:                     r13 = function(a0) { // Original name: then, environment: r13
+   91890:                         r3 = _closure1_slot0;
+   91891:                         r2 = r3.push;
+   91892:                         r1 = a0;
+   91893:                         r1 = r2.bind(r3)(r1);
+   91894:                         r0 = undefined;
+   91895:                         return r0;
+   91896:                     };
+   91897:                     r11[2] = r13;
+   91898:                     _closure0_slot153 = r11;
+   91899: case 188:
+   91900:                     r7 = _closure0_slot151;
+   91901:                     r5 = r7 + 1;
+   91902:                     _closure0_slot151 = r5;
+~~~
+
+#### Hit 12: pseudo-source line 289976
+
+Nearby function markers: get (line 289898); get (line 289909); get (line 289920); get (line 289931); get (line 289942); get (line 289953); get (line 289964); get (line 289975)
+
+~~~text
+  289962:             r6 = r7.defineProperty;
+  289963:             r5 = {'enumerable': true, 'get': null};
+  289964:             r4 = function() { // Original name: get, environment: r2
+  289965:                 r0 = _closure0_slot143;
+  289966:                 r0 = r0.isBrowserBundle;
+  289967:                 return r0;
+  289968:             };
+  289969:             r5[1] = r4;
+  289970:             r4 = 'isBrowserBundle';
+  289971:             r4 = r6.bind(r7)(r9, r4, r5);
+  289972:             r7 = r8.Object;
+  289973:             r6 = r7.defineProperty;
+  289974:             r5 = {'enumerable': true, 'get': null};
+  289975:             r4 = function() { // Original name: get, environment: r2
+  289976:                 r0 = _closure0_slot144;
+  289977:                 r0 = r0.addItemToEnvelope;
+  289978:                 return r0;
+  289979:             };
+  289980:             r5[1] = r4;
+  289981:             r4 = 'addItemToEnvelope';
+  289982:             r4 = r6.bind(r7)(r9, r4, r5);
+  289983:             r7 = r8.Object;
+  289984:             r6 = r7.defineProperty;
+  289985:             r5 = {'enumerable': true, 'get': null};
+  289986:             r4 = function() { // Original name: get, environment: r2
+  289987:                 r0 = _closure0_slot144;
+  289988:                 r0 = r0.createAttachmentEnvelopeItem;
+  289989:                 return r0;
+  289990:             };
+  289991:             r5[1] = r4;
+  289992:             r4 = 'createAttachmentEnvelopeItem';
+  289993:             r4 = r6.bind(r7)(r9, r4, r5);
+  289994:             r7 = r8.Object;
+~~~
+
+#### Hit 13: pseudo-source line 289987
+
+Nearby function markers: get (line 289909); get (line 289920); get (line 289931); get (line 289942); get (line 289953); get (line 289964); get (line 289975); get (line 289986)
+
+~~~text
+  289973:             r6 = r7.defineProperty;
+  289974:             r5 = {'enumerable': true, 'get': null};
+  289975:             r4 = function() { // Original name: get, environment: r2
+  289976:                 r0 = _closure0_slot144;
+  289977:                 r0 = r0.addItemToEnvelope;
+  289978:                 return r0;
+  289979:             };
+  289980:             r5[1] = r4;
+  289981:             r4 = 'addItemToEnvelope';
+  289982:             r4 = r6.bind(r7)(r9, r4, r5);
+  289983:             r7 = r8.Object;
+  289984:             r6 = r7.defineProperty;
+  289985:             r5 = {'enumerable': true, 'get': null};
+  289986:             r4 = function() { // Original name: get, environment: r2
+  289987:                 r0 = _closure0_slot144;
+  289988:                 r0 = r0.createAttachmentEnvelopeItem;
+  289989:                 return r0;
+  289990:             };
+  289991:             r5[1] = r4;
+  289992:             r4 = 'createAttachmentEnvelopeItem';
+  289993:             r4 = r6.bind(r7)(r9, r4, r5);
+  289994:             r7 = r8.Object;
+  289995:             r6 = r7.defineProperty;
+  289996:             r5 = {'enumerable': true, 'get': null};
+  289997:             r4 = function() { // Original name: get, environment: r2
+  289998:                 r0 = _closure0_slot144;
+  289999:                 r0 = r0.createEnvelope;
+  290000:                 return r0;
+  290001:             };
+  290002:             r5[1] = r4;
+  290003:             r4 = 'createEnvelope';
+  290004:             r4 = r6.bind(r7)(r9, r4, r5);
+  290005:             r7 = r8.Object;
+~~~
+
+#### Hit 14: pseudo-source line 289998
+
+Nearby function markers: get (line 289920); get (line 289931); get (line 289942); get (line 289953); get (line 289964); get (line 289975); get (line 289986); get (line 289997)
+
+~~~text
+  289984:             r6 = r7.defineProperty;
+  289985:             r5 = {'enumerable': true, 'get': null};
+  289986:             r4 = function() { // Original name: get, environment: r2
+  289987:                 r0 = _closure0_slot144;
+  289988:                 r0 = r0.createAttachmentEnvelopeItem;
+  289989:                 return r0;
+  289990:             };
+  289991:             r5[1] = r4;
+  289992:             r4 = 'createAttachmentEnvelopeItem';
+  289993:             r4 = r6.bind(r7)(r9, r4, r5);
+  289994:             r7 = r8.Object;
+  289995:             r6 = r7.defineProperty;
+  289996:             r5 = {'enumerable': true, 'get': null};
+  289997:             r4 = function() { // Original name: get, environment: r2
+  289998:                 r0 = _closure0_slot144;
+  289999:                 r0 = r0.createEnvelope;
+  290000:                 return r0;
+  290001:             };
+  290002:             r5[1] = r4;
+  290003:             r4 = 'createEnvelope';
+  290004:             r4 = r6.bind(r7)(r9, r4, r5);
+  290005:             r7 = r8.Object;
+  290006:             r6 = r7.defineProperty;
+  290007:             r5 = {'enumerable': true, 'get': null};
+  290008:             r4 = function() { // Original name: get, environment: r2
+  290009:                 r0 = _closure0_slot144;
+  290010:                 r0 = r0.createEventEnvelopeHeaders;
+  290011:                 return r0;
+  290012:             };
+  290013:             r5[1] = r4;
+  290014:             r4 = 'createEventEnvelopeHeaders';
+  290015:             r4 = r6.bind(r7)(r9, r4, r5);
+  290016:             r7 = r8.Object;
+~~~
+
+#### Hit 15: pseudo-source line 290009
+
+Nearby function markers: get (line 289931); get (line 289942); get (line 289953); get (line 289964); get (line 289975); get (line 289986); get (line 289997); get (line 290008)
+
+~~~text
+  289995:             r6 = r7.defineProperty;
+  289996:             r5 = {'enumerable': true, 'get': null};
+  289997:             r4 = function() { // Original name: get, environment: r2
+  289998:                 r0 = _closure0_slot144;
+  289999:                 r0 = r0.createEnvelope;
+  290000:                 return r0;
+  290001:             };
+  290002:             r5[1] = r4;
+  290003:             r4 = 'createEnvelope';
+  290004:             r4 = r6.bind(r7)(r9, r4, r5);
+  290005:             r7 = r8.Object;
+  290006:             r6 = r7.defineProperty;
+  290007:             r5 = {'enumerable': true, 'get': null};
+  290008:             r4 = function() { // Original name: get, environment: r2
+  290009:                 r0 = _closure0_slot144;
+  290010:                 r0 = r0.createEventEnvelopeHeaders;
+  290011:                 return r0;
+  290012:             };
+  290013:             r5[1] = r4;
+  290014:             r4 = 'createEventEnvelopeHeaders';
+  290015:             r4 = r6.bind(r7)(r9, r4, r5);
+  290016:             r7 = r8.Object;
+  290017:             r6 = r7.defineProperty;
+  290018:             r5 = {'enumerable': true, 'get': null};
+  290019:             r4 = function() { // Original name: get, environment: r2
+  290020:                 r0 = _closure0_slot144;
+  290021:                 r0 = r0.createSpanEnvelopeItem;
+  290022:                 return r0;
+  290023:             };
+  290024:             r5[1] = r4;
+  290025:             r4 = 'createSpanEnvelopeItem';
+  290026:             r4 = r6.bind(r7)(r9, r4, r5);
+  290027:             r7 = r8.Object;
+~~~
+
+#### Hit 16: pseudo-source line 290020
+
+Nearby function markers: get (line 289942); get (line 289953); get (line 289964); get (line 289975); get (line 289986); get (line 289997); get (line 290008); get (line 290019)
+
+~~~text
+  290006:             r6 = r7.defineProperty;
+  290007:             r5 = {'enumerable': true, 'get': null};
+  290008:             r4 = function() { // Original name: get, environment: r2
+  290009:                 r0 = _closure0_slot144;
+  290010:                 r0 = r0.createEventEnvelopeHeaders;
+  290011:                 return r0;
+  290012:             };
+  290013:             r5[1] = r4;
+  290014:             r4 = 'createEventEnvelopeHeaders';
+  290015:             r4 = r6.bind(r7)(r9, r4, r5);
+  290016:             r7 = r8.Object;
+  290017:             r6 = r7.defineProperty;
+  290018:             r5 = {'enumerable': true, 'get': null};
+  290019:             r4 = function() { // Original name: get, environment: r2
+  290020:                 r0 = _closure0_slot144;
+  290021:                 r0 = r0.createSpanEnvelopeItem;
+  290022:                 return r0;
+  290023:             };
+  290024:             r5[1] = r4;
+  290025:             r4 = 'createSpanEnvelopeItem';
+  290026:             r4 = r6.bind(r7)(r9, r4, r5);
+  290027:             r7 = r8.Object;
+  290028:             r6 = r7.defineProperty;
+  290029:             r5 = {'enumerable': true, 'get': null};
+  290030:             r4 = function() { // Original name: get, environment: r2
+  290031:                 r0 = _closure0_slot144;
+  290032:                 r0 = r0.envelopeContainsItemType;
+  290033:                 return r0;
+  290034:             };
+  290035:             r5[1] = r4;
+  290036:             r4 = 'envelopeContainsItemType';
+  290037:             r4 = r6.bind(r7)(r9, r4, r5);
+  290038:             r7 = r8.Object;
+~~~
+
+#### Hit 17: pseudo-source line 290031
+
+Nearby function markers: get (line 289953); get (line 289964); get (line 289975); get (line 289986); get (line 289997); get (line 290008); get (line 290019); get (line 290030)
+
+~~~text
+  290017:             r6 = r7.defineProperty;
+  290018:             r5 = {'enumerable': true, 'get': null};
+  290019:             r4 = function() { // Original name: get, environment: r2
+  290020:                 r0 = _closure0_slot144;
+  290021:                 r0 = r0.createSpanEnvelopeItem;
+  290022:                 return r0;
+  290023:             };
+  290024:             r5[1] = r4;
+  290025:             r4 = 'createSpanEnvelopeItem';
+  290026:             r4 = r6.bind(r7)(r9, r4, r5);
+  290027:             r7 = r8.Object;
+  290028:             r6 = r7.defineProperty;
+  290029:             r5 = {'enumerable': true, 'get': null};
+  290030:             r4 = function() { // Original name: get, environment: r2
+  290031:                 r0 = _closure0_slot144;
+  290032:                 r0 = r0.envelopeContainsItemType;
+  290033:                 return r0;
+  290034:             };
+  290035:             r5[1] = r4;
+  290036:             r4 = 'envelopeContainsItemType';
+  290037:             r4 = r6.bind(r7)(r9, r4, r5);
+  290038:             r7 = r8.Object;
+  290039:             r6 = r7.defineProperty;
+  290040:             r5 = {'enumerable': true, 'get': null};
+  290041:             r4 = function() { // Original name: get, environment: r2
+  290042:                 r0 = _closure0_slot144;
+  290043:                 r0 = r0.envelopeItemTypeToDataCategory;
+  290044:                 return r0;
+  290045:             };
+  290046:             r5[1] = r4;
+  290047:             r4 = 'envelopeItemTypeToDataCategory';
+  290048:             r4 = r6.bind(r7)(r9, r4, r5);
+  290049:             r7 = r8.Object;
+~~~
+
+#### Hit 18: pseudo-source line 290042
+
+Nearby function markers: get (line 289964); get (line 289975); get (line 289986); get (line 289997); get (line 290008); get (line 290019); get (line 290030); get (line 290041)
+
+~~~text
+  290028:             r6 = r7.defineProperty;
+  290029:             r5 = {'enumerable': true, 'get': null};
+  290030:             r4 = function() { // Original name: get, environment: r2
+  290031:                 r0 = _closure0_slot144;
+  290032:                 r0 = r0.envelopeContainsItemType;
+  290033:                 return r0;
+  290034:             };
+  290035:             r5[1] = r4;
+  290036:             r4 = 'envelopeContainsItemType';
+  290037:             r4 = r6.bind(r7)(r9, r4, r5);
+  290038:             r7 = r8.Object;
+  290039:             r6 = r7.defineProperty;
+  290040:             r5 = {'enumerable': true, 'get': null};
+  290041:             r4 = function() { // Original name: get, environment: r2
+  290042:                 r0 = _closure0_slot144;
+  290043:                 r0 = r0.envelopeItemTypeToDataCategory;
+  290044:                 return r0;
+  290045:             };
+  290046:             r5[1] = r4;
+  290047:             r4 = 'envelopeItemTypeToDataCategory';
+  290048:             r4 = r6.bind(r7)(r9, r4, r5);
+  290049:             r7 = r8.Object;
+  290050:             r6 = r7.defineProperty;
+  290051:             r5 = {'enumerable': true, 'get': null};
+  290052:             r4 = function() { // Original name: get, environment: r2
+  290053:                 r0 = _closure0_slot144;
+  290054:                 r0 = r0.forEachEnvelopeItem;
+  290055:                 return r0;
+  290056:             };
+  290057:             r5[1] = r4;
+  290058:             r4 = 'forEachEnvelopeItem';
+  290059:             r4 = r6.bind(r7)(r9, r4, r5);
+  290060:             r7 = r8.Object;
+~~~
+
+#### Hit 19: pseudo-source line 290053
+
+Nearby function markers: get (line 289975); get (line 289986); get (line 289997); get (line 290008); get (line 290019); get (line 290030); get (line 290041); get (line 290052)
+
+~~~text
+  290039:             r6 = r7.defineProperty;
+  290040:             r5 = {'enumerable': true, 'get': null};
+  290041:             r4 = function() { // Original name: get, environment: r2
+  290042:                 r0 = _closure0_slot144;
+  290043:                 r0 = r0.envelopeItemTypeToDataCategory;
+  290044:                 return r0;
+  290045:             };
+  290046:             r5[1] = r4;
+  290047:             r4 = 'envelopeItemTypeToDataCategory';
+  290048:             r4 = r6.bind(r7)(r9, r4, r5);
+  290049:             r7 = r8.Object;
+  290050:             r6 = r7.defineProperty;
+  290051:             r5 = {'enumerable': true, 'get': null};
+  290052:             r4 = function() { // Original name: get, environment: r2
+  290053:                 r0 = _closure0_slot144;
+  290054:                 r0 = r0.forEachEnvelopeItem;
+  290055:                 return r0;
+  290056:             };
+  290057:             r5[1] = r4;
+  290058:             r4 = 'forEachEnvelopeItem';
+  290059:             r4 = r6.bind(r7)(r9, r4, r5);
+  290060:             r7 = r8.Object;
+  290061:             r6 = r7.defineProperty;
+  290062:             r5 = {'enumerable': true, 'get': null};
+  290063:             r4 = function() { // Original name: get, environment: r2
+  290064:                 r0 = _closure0_slot144;
+  290065:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  290066:                 return r0;
+  290067:             };
+  290068:             r5[1] = r4;
+  290069:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  290070:             r4 = r6.bind(r7)(r9, r4, r5);
+  290071:             r7 = r8.Object;
+~~~
+
+#### Hit 20: pseudo-source line 290064
+
+Nearby function markers: get (line 289986); get (line 289997); get (line 290008); get (line 290019); get (line 290030); get (line 290041); get (line 290052); get (line 290063)
+
+~~~text
+  290050:             r6 = r7.defineProperty;
+  290051:             r5 = {'enumerable': true, 'get': null};
+  290052:             r4 = function() { // Original name: get, environment: r2
+  290053:                 r0 = _closure0_slot144;
+  290054:                 r0 = r0.forEachEnvelopeItem;
+  290055:                 return r0;
+  290056:             };
+  290057:             r5[1] = r4;
+  290058:             r4 = 'forEachEnvelopeItem';
+  290059:             r4 = r6.bind(r7)(r9, r4, r5);
+  290060:             r7 = r8.Object;
+  290061:             r6 = r7.defineProperty;
+  290062:             r5 = {'enumerable': true, 'get': null};
+  290063:             r4 = function() { // Original name: get, environment: r2
+  290064:                 r0 = _closure0_slot144;
+  290065:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  290066:                 return r0;
+  290067:             };
+  290068:             r5[1] = r4;
+  290069:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  290070:             r4 = r6.bind(r7)(r9, r4, r5);
+  290071:             r7 = r8.Object;
+  290072:             r6 = r7.defineProperty;
+  290073:             r5 = {'enumerable': true, 'get': null};
+  290074:             r4 = function() { // Original name: get, environment: r2
+  290075:                 r0 = _closure0_slot144;
+  290076:                 r0 = r0.parseEnvelope;
+  290077:                 return r0;
+  290078:             };
+  290079:             r5[1] = r4;
+  290080:             r4 = 'parseEnvelope';
+  290081:             r4 = r6.bind(r7)(r9, r4, r5);
+  290082:             r7 = r8.Object;
+~~~
+
+#### Hit 21: pseudo-source line 290075
+
+Nearby function markers: get (line 289997); get (line 290008); get (line 290019); get (line 290030); get (line 290041); get (line 290052); get (line 290063); get (line 290074)
+
+~~~text
+  290061:             r6 = r7.defineProperty;
+  290062:             r5 = {'enumerable': true, 'get': null};
+  290063:             r4 = function() { // Original name: get, environment: r2
+  290064:                 r0 = _closure0_slot144;
+  290065:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  290066:                 return r0;
+  290067:             };
+  290068:             r5[1] = r4;
+  290069:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  290070:             r4 = r6.bind(r7)(r9, r4, r5);
+  290071:             r7 = r8.Object;
+  290072:             r6 = r7.defineProperty;
+  290073:             r5 = {'enumerable': true, 'get': null};
+  290074:             r4 = function() { // Original name: get, environment: r2
+  290075:                 r0 = _closure0_slot144;
+  290076:                 r0 = r0.parseEnvelope;
+  290077:                 return r0;
+  290078:             };
+  290079:             r5[1] = r4;
+  290080:             r4 = 'parseEnvelope';
+  290081:             r4 = r6.bind(r7)(r9, r4, r5);
+  290082:             r7 = r8.Object;
+  290083:             r6 = r7.defineProperty;
+  290084:             r5 = {'enumerable': true, 'get': null};
+  290085:             r4 = function() { // Original name: get, environment: r2
+  290086:                 r0 = _closure0_slot144;
+  290087:                 r0 = r0.serializeEnvelope;
+  290088:                 return r0;
+  290089:             };
+  290090:             r5[1] = r4;
+  290091:             r4 = 'serializeEnvelope';
+  290092:             r4 = r6.bind(r7)(r9, r4, r5);
+  290093:             r7 = r8.Object;
+~~~
+
+#### Hit 22: pseudo-source line 290086
+
+Nearby function markers: get (line 290008); get (line 290019); get (line 290030); get (line 290041); get (line 290052); get (line 290063); get (line 290074); get (line 290085)
+
+~~~text
+  290072:             r6 = r7.defineProperty;
+  290073:             r5 = {'enumerable': true, 'get': null};
+  290074:             r4 = function() { // Original name: get, environment: r2
+  290075:                 r0 = _closure0_slot144;
+  290076:                 r0 = r0.parseEnvelope;
+  290077:                 return r0;
+  290078:             };
+  290079:             r5[1] = r4;
+  290080:             r4 = 'parseEnvelope';
+  290081:             r4 = r6.bind(r7)(r9, r4, r5);
+  290082:             r7 = r8.Object;
+  290083:             r6 = r7.defineProperty;
+  290084:             r5 = {'enumerable': true, 'get': null};
+  290085:             r4 = function() { // Original name: get, environment: r2
+  290086:                 r0 = _closure0_slot144;
+  290087:                 r0 = r0.serializeEnvelope;
+  290088:                 return r0;
+  290089:             };
+  290090:             r5[1] = r4;
+  290091:             r4 = 'serializeEnvelope';
+  290092:             r4 = r6.bind(r7)(r9, r4, r5);
+  290093:             r7 = r8.Object;
+  290094:             r6 = r7.defineProperty;
+  290095:             r5 = {'enumerable': true, 'get': null};
+  290096:             r4 = function() { // Original name: get, environment: r2
+  290097:                 r0 = _closure0_slot145;
+  290098:                 r0 = r0.createClientReportEnvelope;
+  290099:                 return r0;
+  290100:             };
+  290101:             r5[1] = r4;
+  290102:             r4 = 'createClientReportEnvelope';
+  290103:             r4 = r6.bind(r7)(r9, r4, r5);
+  290104:             r7 = r8.Object;
+~~~
+
+#### Hit 23: pseudo-source line 291464
+
+Nearby function markers: get (line 290877); get (line 290888); get (line 290899); get (line 290910); get (line 290921); get (line 290932); get (line 290942); get (line 291240)
+
+~~~text
+  291450:             r4 = r1[r140];
+  291451:             r4 = r3.bind(r0)(r4);
+  291452:             var _closure0_slot140 = r4;
+  291453:             r4 = r1[r141];
+  291454:             r4 = r3.bind(r0)(r4);
+  291455:             var _closure0_slot141 = r4;
+  291456:             r4 = r1[r142];
+  291457:             r4 = r3.bind(r0)(r4);
+  291458:             var _closure0_slot142 = r4;
+  291459:             r4 = r1[r143];
+  291460:             r4 = r3.bind(r0)(r4);
+  291461:             var _closure0_slot143 = r4;
+  291462:             r4 = r1[r144];
+  291463:             r4 = r3.bind(r0)(r4);
+  291464:             var _closure0_slot144 = r4;
+  291465:             r4 = r1[r145];
+  291466:             r4 = r3.bind(r0)(r4);
+  291467:             var _closure0_slot145 = r4;
+  291468:             r4 = r1[r146];
+  291469:             r4 = r3.bind(r0)(r4);
+  291470:             var _closure0_slot146 = r4;
+  291471:             r4 = r1[r147];
+  291472:             r4 = r3.bind(r0)(r4);
+  291473:             var _closure0_slot147 = r4;
+  291474:             r4 = r1[r148];
+  291475:             r4 = r3.bind(r0)(r4);
+  291476:             var _closure0_slot148 = r4;
+  291477:             r4 = r1[r149];
+  291478:             r4 = r3.bind(r0)(r4);
+  291479:             var _closure0_slot149 = r4;
+  291480:             r4 = r1[r150];
+  291481:             r4 = r3.bind(r0)(r4);
+  291482:             var _closure0_slot150 = r4;
+~~~
+
+#### Hit 24: pseudo-source line 314810
+
+Nearby function markers: get (line 314739); get (line 314749); get (line 314759); get (line 314769); get (line 314779); get (line 314789); get (line 314799); get (line 314809)
+
+~~~text
+  314796:         r7 = r1.Object;
+  314797:         r5 = r7.defineProperty;
+  314798:         r4 = {'enumerable': true, 'get': null};
+  314799:         r3 = function() { // Original name: get, environment: r2
+  314800:             r0 = _closure0_slot143;
+  314801:             return r0;
+  314802:         };
+  314803:         r4[1] = r3;
+  314804:         r3 = 'CACHE_KEY';
+  314805:         r3 = r5.bind(r7)(r6, r3, r4);
+  314806:         r7 = r1.Object;
+  314807:         r5 = r7.defineProperty;
+  314808:         r4 = {'enumerable': true, 'get': null};
+  314809:         r3 = function() { // Original name: get, environment: r2
+  314810:             r0 = _closure0_slot144;
+  314811:             return r0;
+  314812:         };
+  314813:         r4[1] = r3;
+  314814:         r3 = 'CACHE_OPERATION';
+  314815:         r3 = r5.bind(r7)(r6, r3, r4);
+  314816:         r7 = r1.Object;
+  314817:         r5 = r7.defineProperty;
+  314818:         r4 = {'enumerable': true, 'get': null};
+  314819:         r3 = function() { // Original name: get, environment: r2
+  314820:             r0 = _closure0_slot145;
+  314821:             return r0;
+  314822:         };
+  314823:         r4[1] = r3;
+  314824:         r3 = 'CACHE_TTL';
+  314825:         r3 = r5.bind(r7)(r6, r3, r4);
+  314826:         r7 = r1.Object;
+  314827:         r5 = r7.defineProperty;
+  314828:         r4 = {'enumerable': true, 'get': null};
+~~~
+
+#### Hit 25: pseudo-source line 321105
+
+Nearby function markers: get (line 320739); get (line 320749); get (line 320759); get (line 320769); get (line 320779); get (line 320789); get (line 320799); get (line 320809)
+
+~~~text
+  321091:         var _closure0_slot137 = r1;
+  321092:         r1 = 'browser.web_vital.lcp.value';
+  321093:         var _closure0_slot138 = r1;
+  321094:         r1 = 'browser.web_vital.ttfb.request_time';
+  321095:         var _closure0_slot139 = r1;
+  321096:         r1 = 'browser.web_vital.ttfb.value';
+  321097:         var _closure0_slot140 = r1;
+  321098:         r1 = 'cache.hit';
+  321099:         var _closure0_slot141 = r1;
+  321100:         r1 = 'cache.item_size';
+  321101:         var _closure0_slot142 = r1;
+  321102:         r1 = 'cache.key';
+  321103:         var _closure0_slot143 = r1;
+  321104:         r1 = 'cache.operation';
+  321105:         var _closure0_slot144 = r1;
+  321106:         r1 = 'cache.ttl';
+  321107:         var _closure0_slot145 = r1;
+  321108:         r1 = 'cache.write';
+  321109:         var _closure0_slot146 = r1;
+  321110:         r1 = 'channel';
+  321111:         var _closure0_slot147 = r1;
+  321112:         r1 = 'client.address';
+  321113:         var _closure0_slot148 = r1;
+  321114:         r1 = 'client.port';
+  321115:         var _closure0_slot149 = r1;
+  321116:         r1 = 'cloudflare.d1.duration';
+  321117:         var _closure0_slot150 = r1;
+  321118:         r1 = 'cloudflare.d1.query_type';
+  321119:         var _closure0_slot151 = r1;
+  321120:         r1 = 'cloudflare.d1.rows_read';
+  321121:         var _closure0_slot152 = r1;
+  321122:         r1 = 'cloudflare.d1.rows_written';
+  321123:         var _closure0_slot153 = r1;
+~~~
+
+#### Hit 26: pseudo-source line 386411
+
+Nearby function markers: get (line 386333); get (line 386344); get (line 386355); get (line 386366); get (line 386377); get (line 386388); get (line 386399); get (line 386410)
+
+~~~text
+  386397:             r6 = r7.defineProperty;
+  386398:             r5 = {'enumerable': true, 'get': null};
+  386399:             r4 = function() { // Original name: get, environment: r2
+  386400:                 r0 = _closure0_slot143;
+  386401:                 r0 = r0.isBrowserBundle;
+  386402:                 return r0;
+  386403:             };
+  386404:             r5[1] = r4;
+  386405:             r4 = 'isBrowserBundle';
+  386406:             r4 = r6.bind(r7)(r9, r4, r5);
+  386407:             r7 = r8.Object;
+  386408:             r6 = r7.defineProperty;
+  386409:             r5 = {'enumerable': true, 'get': null};
+  386410:             r4 = function() { // Original name: get, environment: r2
+  386411:                 r0 = _closure0_slot144;
+  386412:                 r0 = r0.addItemToEnvelope;
+  386413:                 return r0;
+  386414:             };
+  386415:             r5[1] = r4;
+  386416:             r4 = 'addItemToEnvelope';
+  386417:             r4 = r6.bind(r7)(r9, r4, r5);
+  386418:             r7 = r8.Object;
+  386419:             r6 = r7.defineProperty;
+  386420:             r5 = {'enumerable': true, 'get': null};
+  386421:             r4 = function() { // Original name: get, environment: r2
+  386422:                 r0 = _closure0_slot144;
+  386423:                 r0 = r0.createAttachmentEnvelopeItem;
+  386424:                 return r0;
+  386425:             };
+  386426:             r5[1] = r4;
+  386427:             r4 = 'createAttachmentEnvelopeItem';
+  386428:             r4 = r6.bind(r7)(r9, r4, r5);
+  386429:             r7 = r8.Object;
+~~~
+
+#### Hit 27: pseudo-source line 386422
+
+Nearby function markers: get (line 386344); get (line 386355); get (line 386366); get (line 386377); get (line 386388); get (line 386399); get (line 386410); get (line 386421)
+
+~~~text
+  386408:             r6 = r7.defineProperty;
+  386409:             r5 = {'enumerable': true, 'get': null};
+  386410:             r4 = function() { // Original name: get, environment: r2
+  386411:                 r0 = _closure0_slot144;
+  386412:                 r0 = r0.addItemToEnvelope;
+  386413:                 return r0;
+  386414:             };
+  386415:             r5[1] = r4;
+  386416:             r4 = 'addItemToEnvelope';
+  386417:             r4 = r6.bind(r7)(r9, r4, r5);
+  386418:             r7 = r8.Object;
+  386419:             r6 = r7.defineProperty;
+  386420:             r5 = {'enumerable': true, 'get': null};
+  386421:             r4 = function() { // Original name: get, environment: r2
+  386422:                 r0 = _closure0_slot144;
+  386423:                 r0 = r0.createAttachmentEnvelopeItem;
+  386424:                 return r0;
+  386425:             };
+  386426:             r5[1] = r4;
+  386427:             r4 = 'createAttachmentEnvelopeItem';
+  386428:             r4 = r6.bind(r7)(r9, r4, r5);
+  386429:             r7 = r8.Object;
+  386430:             r6 = r7.defineProperty;
+  386431:             r5 = {'enumerable': true, 'get': null};
+  386432:             r4 = function() { // Original name: get, environment: r2
+  386433:                 r0 = _closure0_slot144;
+  386434:                 r0 = r0.createEnvelope;
+  386435:                 return r0;
+  386436:             };
+  386437:             r5[1] = r4;
+  386438:             r4 = 'createEnvelope';
+  386439:             r4 = r6.bind(r7)(r9, r4, r5);
+  386440:             r7 = r8.Object;
+~~~
+
+#### Hit 28: pseudo-source line 386433
+
+Nearby function markers: get (line 386355); get (line 386366); get (line 386377); get (line 386388); get (line 386399); get (line 386410); get (line 386421); get (line 386432)
+
+~~~text
+  386419:             r6 = r7.defineProperty;
+  386420:             r5 = {'enumerable': true, 'get': null};
+  386421:             r4 = function() { // Original name: get, environment: r2
+  386422:                 r0 = _closure0_slot144;
+  386423:                 r0 = r0.createAttachmentEnvelopeItem;
+  386424:                 return r0;
+  386425:             };
+  386426:             r5[1] = r4;
+  386427:             r4 = 'createAttachmentEnvelopeItem';
+  386428:             r4 = r6.bind(r7)(r9, r4, r5);
+  386429:             r7 = r8.Object;
+  386430:             r6 = r7.defineProperty;
+  386431:             r5 = {'enumerable': true, 'get': null};
+  386432:             r4 = function() { // Original name: get, environment: r2
+  386433:                 r0 = _closure0_slot144;
+  386434:                 r0 = r0.createEnvelope;
+  386435:                 return r0;
+  386436:             };
+  386437:             r5[1] = r4;
+  386438:             r4 = 'createEnvelope';
+  386439:             r4 = r6.bind(r7)(r9, r4, r5);
+  386440:             r7 = r8.Object;
+  386441:             r6 = r7.defineProperty;
+  386442:             r5 = {'enumerable': true, 'get': null};
+  386443:             r4 = function() { // Original name: get, environment: r2
+  386444:                 r0 = _closure0_slot144;
+  386445:                 r0 = r0.createEventEnvelopeHeaders;
+  386446:                 return r0;
+  386447:             };
+  386448:             r5[1] = r4;
+  386449:             r4 = 'createEventEnvelopeHeaders';
+  386450:             r4 = r6.bind(r7)(r9, r4, r5);
+  386451:             r7 = r8.Object;
+~~~
+
+#### Hit 29: pseudo-source line 386444
+
+Nearby function markers: get (line 386366); get (line 386377); get (line 386388); get (line 386399); get (line 386410); get (line 386421); get (line 386432); get (line 386443)
+
+~~~text
+  386430:             r6 = r7.defineProperty;
+  386431:             r5 = {'enumerable': true, 'get': null};
+  386432:             r4 = function() { // Original name: get, environment: r2
+  386433:                 r0 = _closure0_slot144;
+  386434:                 r0 = r0.createEnvelope;
+  386435:                 return r0;
+  386436:             };
+  386437:             r5[1] = r4;
+  386438:             r4 = 'createEnvelope';
+  386439:             r4 = r6.bind(r7)(r9, r4, r5);
+  386440:             r7 = r8.Object;
+  386441:             r6 = r7.defineProperty;
+  386442:             r5 = {'enumerable': true, 'get': null};
+  386443:             r4 = function() { // Original name: get, environment: r2
+  386444:                 r0 = _closure0_slot144;
+  386445:                 r0 = r0.createEventEnvelopeHeaders;
+  386446:                 return r0;
+  386447:             };
+  386448:             r5[1] = r4;
+  386449:             r4 = 'createEventEnvelopeHeaders';
+  386450:             r4 = r6.bind(r7)(r9, r4, r5);
+  386451:             r7 = r8.Object;
+  386452:             r6 = r7.defineProperty;
+  386453:             r5 = {'enumerable': true, 'get': null};
+  386454:             r4 = function() { // Original name: get, environment: r2
+  386455:                 r0 = _closure0_slot144;
+  386456:                 r0 = r0.createSpanEnvelopeItem;
+  386457:                 return r0;
+  386458:             };
+  386459:             r5[1] = r4;
+  386460:             r4 = 'createSpanEnvelopeItem';
+  386461:             r4 = r6.bind(r7)(r9, r4, r5);
+  386462:             r7 = r8.Object;
+~~~
+
+#### Hit 30: pseudo-source line 386455
+
+Nearby function markers: get (line 386377); get (line 386388); get (line 386399); get (line 386410); get (line 386421); get (line 386432); get (line 386443); get (line 386454)
+
+~~~text
+  386441:             r6 = r7.defineProperty;
+  386442:             r5 = {'enumerable': true, 'get': null};
+  386443:             r4 = function() { // Original name: get, environment: r2
+  386444:                 r0 = _closure0_slot144;
+  386445:                 r0 = r0.createEventEnvelopeHeaders;
+  386446:                 return r0;
+  386447:             };
+  386448:             r5[1] = r4;
+  386449:             r4 = 'createEventEnvelopeHeaders';
+  386450:             r4 = r6.bind(r7)(r9, r4, r5);
+  386451:             r7 = r8.Object;
+  386452:             r6 = r7.defineProperty;
+  386453:             r5 = {'enumerable': true, 'get': null};
+  386454:             r4 = function() { // Original name: get, environment: r2
+  386455:                 r0 = _closure0_slot144;
+  386456:                 r0 = r0.createSpanEnvelopeItem;
+  386457:                 return r0;
+  386458:             };
+  386459:             r5[1] = r4;
+  386460:             r4 = 'createSpanEnvelopeItem';
+  386461:             r4 = r6.bind(r7)(r9, r4, r5);
+  386462:             r7 = r8.Object;
+  386463:             r6 = r7.defineProperty;
+  386464:             r5 = {'enumerable': true, 'get': null};
+  386465:             r4 = function() { // Original name: get, environment: r2
+  386466:                 r0 = _closure0_slot144;
+  386467:                 r0 = r0.envelopeContainsItemType;
+  386468:                 return r0;
+  386469:             };
+  386470:             r5[1] = r4;
+  386471:             r4 = 'envelopeContainsItemType';
+  386472:             r4 = r6.bind(r7)(r9, r4, r5);
+  386473:             r7 = r8.Object;
+~~~
+
+#### Hit 31: pseudo-source line 386466
+
+Nearby function markers: get (line 386388); get (line 386399); get (line 386410); get (line 386421); get (line 386432); get (line 386443); get (line 386454); get (line 386465)
+
+~~~text
+  386452:             r6 = r7.defineProperty;
+  386453:             r5 = {'enumerable': true, 'get': null};
+  386454:             r4 = function() { // Original name: get, environment: r2
+  386455:                 r0 = _closure0_slot144;
+  386456:                 r0 = r0.createSpanEnvelopeItem;
+  386457:                 return r0;
+  386458:             };
+  386459:             r5[1] = r4;
+  386460:             r4 = 'createSpanEnvelopeItem';
+  386461:             r4 = r6.bind(r7)(r9, r4, r5);
+  386462:             r7 = r8.Object;
+  386463:             r6 = r7.defineProperty;
+  386464:             r5 = {'enumerable': true, 'get': null};
+  386465:             r4 = function() { // Original name: get, environment: r2
+  386466:                 r0 = _closure0_slot144;
+  386467:                 r0 = r0.envelopeContainsItemType;
+  386468:                 return r0;
+  386469:             };
+  386470:             r5[1] = r4;
+  386471:             r4 = 'envelopeContainsItemType';
+  386472:             r4 = r6.bind(r7)(r9, r4, r5);
+  386473:             r7 = r8.Object;
+  386474:             r6 = r7.defineProperty;
+  386475:             r5 = {'enumerable': true, 'get': null};
+  386476:             r4 = function() { // Original name: get, environment: r2
+  386477:                 r0 = _closure0_slot144;
+  386478:                 r0 = r0.envelopeItemTypeToDataCategory;
+  386479:                 return r0;
+  386480:             };
+  386481:             r5[1] = r4;
+  386482:             r4 = 'envelopeItemTypeToDataCategory';
+  386483:             r4 = r6.bind(r7)(r9, r4, r5);
+  386484:             r7 = r8.Object;
+~~~
+
+#### Hit 32: pseudo-source line 386477
+
+Nearby function markers: get (line 386399); get (line 386410); get (line 386421); get (line 386432); get (line 386443); get (line 386454); get (line 386465); get (line 386476)
+
+~~~text
+  386463:             r6 = r7.defineProperty;
+  386464:             r5 = {'enumerable': true, 'get': null};
+  386465:             r4 = function() { // Original name: get, environment: r2
+  386466:                 r0 = _closure0_slot144;
+  386467:                 r0 = r0.envelopeContainsItemType;
+  386468:                 return r0;
+  386469:             };
+  386470:             r5[1] = r4;
+  386471:             r4 = 'envelopeContainsItemType';
+  386472:             r4 = r6.bind(r7)(r9, r4, r5);
+  386473:             r7 = r8.Object;
+  386474:             r6 = r7.defineProperty;
+  386475:             r5 = {'enumerable': true, 'get': null};
+  386476:             r4 = function() { // Original name: get, environment: r2
+  386477:                 r0 = _closure0_slot144;
+  386478:                 r0 = r0.envelopeItemTypeToDataCategory;
+  386479:                 return r0;
+  386480:             };
+  386481:             r5[1] = r4;
+  386482:             r4 = 'envelopeItemTypeToDataCategory';
+  386483:             r4 = r6.bind(r7)(r9, r4, r5);
+  386484:             r7 = r8.Object;
+  386485:             r6 = r7.defineProperty;
+  386486:             r5 = {'enumerable': true, 'get': null};
+  386487:             r4 = function() { // Original name: get, environment: r2
+  386488:                 r0 = _closure0_slot144;
+  386489:                 r0 = r0.forEachEnvelopeItem;
+  386490:                 return r0;
+  386491:             };
+  386492:             r5[1] = r4;
+  386493:             r4 = 'forEachEnvelopeItem';
+  386494:             r4 = r6.bind(r7)(r9, r4, r5);
+  386495:             r7 = r8.Object;
+~~~
+
+#### Hit 33: pseudo-source line 386488
+
+Nearby function markers: get (line 386410); get (line 386421); get (line 386432); get (line 386443); get (line 386454); get (line 386465); get (line 386476); get (line 386487)
+
+~~~text
+  386474:             r6 = r7.defineProperty;
+  386475:             r5 = {'enumerable': true, 'get': null};
+  386476:             r4 = function() { // Original name: get, environment: r2
+  386477:                 r0 = _closure0_slot144;
+  386478:                 r0 = r0.envelopeItemTypeToDataCategory;
+  386479:                 return r0;
+  386480:             };
+  386481:             r5[1] = r4;
+  386482:             r4 = 'envelopeItemTypeToDataCategory';
+  386483:             r4 = r6.bind(r7)(r9, r4, r5);
+  386484:             r7 = r8.Object;
+  386485:             r6 = r7.defineProperty;
+  386486:             r5 = {'enumerable': true, 'get': null};
+  386487:             r4 = function() { // Original name: get, environment: r2
+  386488:                 r0 = _closure0_slot144;
+  386489:                 r0 = r0.forEachEnvelopeItem;
+  386490:                 return r0;
+  386491:             };
+  386492:             r5[1] = r4;
+  386493:             r4 = 'forEachEnvelopeItem';
+  386494:             r4 = r6.bind(r7)(r9, r4, r5);
+  386495:             r7 = r8.Object;
+  386496:             r6 = r7.defineProperty;
+  386497:             r5 = {'enumerable': true, 'get': null};
+  386498:             r4 = function() { // Original name: get, environment: r2
+  386499:                 r0 = _closure0_slot144;
+  386500:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  386501:                 return r0;
+  386502:             };
+  386503:             r5[1] = r4;
+  386504:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  386505:             r4 = r6.bind(r7)(r9, r4, r5);
+  386506:             r7 = r8.Object;
+~~~
+
+#### Hit 34: pseudo-source line 386499
+
+Nearby function markers: get (line 386421); get (line 386432); get (line 386443); get (line 386454); get (line 386465); get (line 386476); get (line 386487); get (line 386498)
+
+~~~text
+  386485:             r6 = r7.defineProperty;
+  386486:             r5 = {'enumerable': true, 'get': null};
+  386487:             r4 = function() { // Original name: get, environment: r2
+  386488:                 r0 = _closure0_slot144;
+  386489:                 r0 = r0.forEachEnvelopeItem;
+  386490:                 return r0;
+  386491:             };
+  386492:             r5[1] = r4;
+  386493:             r4 = 'forEachEnvelopeItem';
+  386494:             r4 = r6.bind(r7)(r9, r4, r5);
+  386495:             r7 = r8.Object;
+  386496:             r6 = r7.defineProperty;
+  386497:             r5 = {'enumerable': true, 'get': null};
+  386498:             r4 = function() { // Original name: get, environment: r2
+  386499:                 r0 = _closure0_slot144;
+  386500:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  386501:                 return r0;
+  386502:             };
+  386503:             r5[1] = r4;
+  386504:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  386505:             r4 = r6.bind(r7)(r9, r4, r5);
+  386506:             r7 = r8.Object;
+  386507:             r6 = r7.defineProperty;
+  386508:             r5 = {'enumerable': true, 'get': null};
+  386509:             r4 = function() { // Original name: get, environment: r2
+  386510:                 r0 = _closure0_slot144;
+  386511:                 r0 = r0.parseEnvelope;
+  386512:                 return r0;
+  386513:             };
+  386514:             r5[1] = r4;
+  386515:             r4 = 'parseEnvelope';
+  386516:             r4 = r6.bind(r7)(r9, r4, r5);
+  386517:             r7 = r8.Object;
+~~~
+
+#### Hit 35: pseudo-source line 386510
+
+Nearby function markers: get (line 386432); get (line 386443); get (line 386454); get (line 386465); get (line 386476); get (line 386487); get (line 386498); get (line 386509)
+
+~~~text
+  386496:             r6 = r7.defineProperty;
+  386497:             r5 = {'enumerable': true, 'get': null};
+  386498:             r4 = function() { // Original name: get, environment: r2
+  386499:                 r0 = _closure0_slot144;
+  386500:                 r0 = r0.getSdkMetadataForEnvelopeHeader;
+  386501:                 return r0;
+  386502:             };
+  386503:             r5[1] = r4;
+  386504:             r4 = 'getSdkMetadataForEnvelopeHeader';
+  386505:             r4 = r6.bind(r7)(r9, r4, r5);
+  386506:             r7 = r8.Object;
+  386507:             r6 = r7.defineProperty;
+  386508:             r5 = {'enumerable': true, 'get': null};
+  386509:             r4 = function() { // Original name: get, environment: r2
+  386510:                 r0 = _closure0_slot144;
+  386511:                 r0 = r0.parseEnvelope;
+  386512:                 return r0;
+  386513:             };
+  386514:             r5[1] = r4;
+  386515:             r4 = 'parseEnvelope';
+  386516:             r4 = r6.bind(r7)(r9, r4, r5);
+  386517:             r7 = r8.Object;
+  386518:             r6 = r7.defineProperty;
+  386519:             r5 = {'enumerable': true, 'get': null};
+  386520:             r4 = function() { // Original name: get, environment: r2
+  386521:                 r0 = _closure0_slot144;
+  386522:                 r0 = r0.serializeEnvelope;
+  386523:                 return r0;
+  386524:             };
+  386525:             r5[1] = r4;
+  386526:             r4 = 'serializeEnvelope';
+  386527:             r4 = r6.bind(r7)(r9, r4, r5);
+  386528:             r7 = r8.Object;
+~~~
+
+#### Hit 36: pseudo-source line 386521
+
+Nearby function markers: get (line 386443); get (line 386454); get (line 386465); get (line 386476); get (line 386487); get (line 386498); get (line 386509); get (line 386520)
+
+~~~text
+  386507:             r6 = r7.defineProperty;
+  386508:             r5 = {'enumerable': true, 'get': null};
+  386509:             r4 = function() { // Original name: get, environment: r2
+  386510:                 r0 = _closure0_slot144;
+  386511:                 r0 = r0.parseEnvelope;
+  386512:                 return r0;
+  386513:             };
+  386514:             r5[1] = r4;
+  386515:             r4 = 'parseEnvelope';
+  386516:             r4 = r6.bind(r7)(r9, r4, r5);
+  386517:             r7 = r8.Object;
+  386518:             r6 = r7.defineProperty;
+  386519:             r5 = {'enumerable': true, 'get': null};
+  386520:             r4 = function() { // Original name: get, environment: r2
+  386521:                 r0 = _closure0_slot144;
+  386522:                 r0 = r0.serializeEnvelope;
+  386523:                 return r0;
+  386524:             };
+  386525:             r5[1] = r4;
+  386526:             r4 = 'serializeEnvelope';
+  386527:             r4 = r6.bind(r7)(r9, r4, r5);
+  386528:             r7 = r8.Object;
+  386529:             r6 = r7.defineProperty;
+  386530:             r5 = {'enumerable': true, 'get': null};
+  386531:             r4 = function() { // Original name: get, environment: r2
+  386532:                 r0 = _closure0_slot145;
+  386533:                 r0 = r0.createClientReportEnvelope;
+  386534:                 return r0;
+  386535:             };
+  386536:             r5[1] = r4;
+  386537:             r4 = 'createClientReportEnvelope';
+  386538:             r4 = r6.bind(r7)(r9, r4, r5);
+  386539:             r7 = r8.Object;
+~~~
+
+#### Hit 37: pseudo-source line 387514
+
+Nearby function markers: get (line 386927); get (line 386938); get (line 386949); get (line 386960); get (line 386971); get (line 386982); get (line 386992); get (line 387290)
+
+~~~text
+  387500:             r4 = r1[r140];
+  387501:             r4 = r3.bind(r0)(r4);
+  387502:             var _closure0_slot140 = r4;
+  387503:             r4 = r1[r141];
+  387504:             r4 = r3.bind(r0)(r4);
+  387505:             var _closure0_slot141 = r4;
+  387506:             r4 = r1[r142];
+  387507:             r4 = r3.bind(r0)(r4);
+  387508:             var _closure0_slot142 = r4;
+  387509:             r4 = r1[r143];
+  387510:             r4 = r3.bind(r0)(r4);
+  387511:             var _closure0_slot143 = r4;
+  387512:             r4 = r1[r144];
+  387513:             r4 = r3.bind(r0)(r4);
+  387514:             var _closure0_slot144 = r4;
+  387515:             r4 = r1[r145];
+  387516:             r4 = r3.bind(r0)(r4);
+  387517:             var _closure0_slot145 = r4;
+  387518:             r4 = r1[r146];
+  387519:             r4 = r3.bind(r0)(r4);
+  387520:             var _closure0_slot146 = r4;
+  387521:             r4 = r1[r147];
+  387522:             r4 = r3.bind(r0)(r4);
+  387523:             var _closure0_slot147 = r4;
+  387524:             r4 = r1[r148];
+  387525:             r4 = r3.bind(r0)(r4);
+  387526:             var _closure0_slot148 = r4;
+  387527:             r4 = r1[r149];
+  387528:             r4 = r3.bind(r0)(r4);
+  387529:             var _closure0_slot149 = r4;
+  387530:             r4 = r1[r150];
+  387531:             r4 = r3.bind(r0)(r4);
+  387532:             var _closure0_slot150 = r4;
+~~~
+
+#### Hit 38: pseudo-source line 418005
+
+Nearby function markers: record (line 417422); keepIframeSrcFn (line 417638); eventProcessor (line 417762); wrappedEmit (line 417810); wrappedMutationEmit (line 417948); wrappedScrollEmit (line 417967); wrappedCanvasMutationEmit (line 417986)
+
+~~~text
+  417991:                         r2[0] = r4;
+  417992:                         r4 = {'source': null};
+  417993:                         r5 = _closure0_slot103;
+  417994:                         r5 = r5.CanvasMutation;
+  417995:                         r4[0] = r5;
+  417996:                         r6 = a0;
+  417997:                         r7 = r4;
+  417998:                         r5 = copyDataProperties(r8, r7);
+  417999:                         r2[1] = r4;
+  418000:                         r0 = undefined;
+  418001:                         r1 = r3.bind(r0)(r2);
+  418002:                         return r0;
+  418003:                     };
+  418004:                     _closure1_slot39 = r1;
+  418005:                     r6 = _closure0_slot144;
+  418006:                     r1 = {'mutationCb': null, 'adoptedStyleSheetCb': null};
+  418007:                     r1[0] = r36;
+  418008:                     r7 = function(a0) { // Original name: wrappedAdoptedStyleSheetEmit, environment: r4
+  418009:                         r3 = _closure0_slot146;
+  418010:                         r2 = {'type': null, 'data': null};
+  418011:                         r4 = _closure0_slot102;
+  418012:                         r4 = r4.IncrementalSnapshot;
+  418013:                         r2[0] = r4;
+  418014:                         r4 = {'source': null};
+  418015:                         r5 = _closure0_slot103;
+  418016:                         r5 = r5.AdoptedStyleSheet;
+  418017:                         r4[0] = r5;
+  418018:                         r6 = a0;
+  418019:                         r7 = r4;
+  418020:                         r5 = copyDataProperties(r8, r7);
+  418021:                         r2[1] = r4;
+  418022:                         r0 = undefined;
+  418023:                         r1 = r3.bind(r0)(r2);
+~~~
+
+#### Hit 39: pseudo-source line 430123
+
+Nearby function markers: observeAttachShadow (line 429827); patchAttachShadow (line 429853); reset (line 429907); attachLinkElement (line 429947); trackLinkElement (line 429984); adoptStyleSheets (line 430008); reset (line 430101); trackStylesheetInLinkElement (line 430118)
+
+~~~text
+  430109:                 r4 = r3;
+  430110:                 r1 = new r5[r1](r4);
+  430111:                 r1 = r1 instanceof Object ? r1 : r3;
+  430112:                 r2['trackedLinkElements'] = r1;
+  430113:                 r0 = undefined;
+  430114:                 return r0;
+  430115:             };
+  430116:             r13[10] = r8;
+  430117:             r10 = 'trackStylesheetInLinkElement';
+  430118:             r8 = function(a0) { // Original name: trackStylesheetInLinkElement
+  430119:                 r0 = undefined;
+  430120:                 return r0;
+  430121:             };
+  430122:             r13[10] = r8;
+  430123:             var _closure0_slot144 = r7;
+  430124:             // Unsupported instruction: 00000de7: <CreateBaseClass>: <Reg8: 7, Reg8: 8, Reg8: 0, UInt16: 11466>;
+  430125:             r10 = r8;
+  430126:             r13 = 'inOtherBuffer';
+  430127:             r8 = function(a0, a1) { // Original name: inOtherBuffer
+  430128:                 _fun11467: for(var _fun11467_ip = 0; ; ) switch(_fun11467_ip) {
+  430129: case 0:
+  430130:                     r0 = a1;
+  430131:                     var _closure0_slot0 = r0;
+  430132:                     r0 = this;
+  430133:                     r3 = r0.nodeMap;
+  430134:                     r2 = r3.get;
+  430135:                     r0 = a0;
+  430136:                     r4 = r2.bind(r3)(r0);
+  430137:                     r0 = r4;
+  430138:                     if(!r0) { _fun11467_ip = 71; continue _fun11467 }
+  430139: case 38:
+  430140:                     r2 = global;
+  430141:                     r3 = r2.Array;
+~~~
+
+#### Hit 40: pseudo-source line 542215
+
+Nearby function markers: get (line 542144); get (line 542154); get (line 542164); get (line 542174); get (line 542184); get (line 542194); get (line 542204); get (line 542214)
+
+~~~text
+  542201:         r7 = r1.Object;
+  542202:         r5 = r7.defineProperty;
+  542203:         r4 = {'enumerable': true, 'get': null};
+  542204:         r3 = function() { // Original name: get, environment: r2
+  542205:             r0 = _closure0_slot143;
+  542206:             return r0;
+  542207:         };
+  542208:         r4[1] = r3;
+  542209:         r3 = 'osa';
+  542210:         r3 = r5.bind(r7)(r6, r3, r4);
+  542211:         r7 = r1.Object;
+  542212:         r5 = r7.defineProperty;
+  542213:         r4 = {'enumerable': true, 'get': null};
+  542214:         r3 = function() { // Original name: get, environment: r2
+  542215:             r0 = _closure0_slot144;
+  542216:             return r0;
+  542217:         };
+  542218:         r4[1] = r3;
+  542219:         r3 = 'pa';
+  542220:         r3 = r5.bind(r7)(r6, r3, r4);
+  542221:         r7 = r1.Object;
+  542222:         r5 = r7.defineProperty;
+  542223:         r4 = {'enumerable': true, 'get': null};
+  542224:         r3 = function() { // Original name: get, environment: r2
+  542225:             r0 = _closure0_slot145;
+  542226:             return r0;
+  542227:         };
+  542228:         r4[1] = r3;
+  542229:         r3 = 'pap';
+  542230:         r3 = r5.bind(r7)(r6, r3, r4);
+  542231:         r7 = r1.Object;
+  542232:         r5 = r7.defineProperty;
+  542233:         r4 = {'enumerable': true, 'get': null};
+~~~
+
+#### Hit 41: pseudo-source line 547038
+
+Nearby function markers: lv (line 546480); mk (line 546585); mo (line 546687); mr (line 546755); ms (line 546800); mt (line 546820); ne (line 546900); or (line 546957)
+
+~~~text
+  547024:                 r6 = 'many';
+  547025: case 185:
+  547026:                 r5 = r6;
+  547027: case 188:
+  547028:                 r4 = r5;
+  547029: case 191:
+  547030:                 r3 = r4;
+  547031: case 194:
+  547032:                 return r3;
+  547033:             }
+  547034:         };
+  547035:         var _closure0_slot141 = r8;
+  547036:         var _closure0_slot142 = r5;
+  547037:         var _closure0_slot143 = r3;
+  547038:         var _closure0_slot144 = r6;
+  547039:         var _closure0_slot145 = r5;
+  547040:         var _closure0_slot146 = r1;
+  547041:         r8 = function(a0, a1) { // Original name: pl
+  547042:             _fun13526: for(var _fun13526_ip = 0; ; ) switch(_fun13526_ip) {
+  547043: case 0:
+  547044:                 r3 = a0;
+  547045:                 r4 = global;
+  547046:                 r4 = r4.String;
+  547047:                 r2 = undefined;
+  547048:                 r6 = r4.bind(r2)(r3);
+  547049:                 r5 = r6.split;
+  547050:                 r4 = '.';
+  547051:                 r4 = r5.bind(r6)(r4);
+  547052:                 r6 = r4[r0];
+  547053:                 r8 = r4[r1];
+  547054:                 r2 = !r8;
+  547055:                 r4 = r6.slice;
+  547056:                 r0 = -1;
+~~~
+
+#### Hit 42: pseudo-source line 726893
+
+Nearby function markers: ownKeys (line 726433); setPrototypeOf (line 726534); Yr (line 726559); Gr (line 726585); lt (line 726599); ut (line 726626); pt (line 726803); gt (line 726818)
+
+~~~text
+  726879:                             r4 = new r13[r6](r12, r11);
+  726880:                             r4 = r4 instanceof Object ? r4 : r5;
+  726881:                             throw r4;
+  726882: case 193:
+  726883:                             r4 = global;
+  726884:                             r6 = r4.Error;
+  726885:                             r5 = Object.create(r6.prototype);
+  726886:                             r11 = 'https://svelte.dev/e/effect_orphan';
+  726887:                             r12 = r5;
+  726888:                             r4 = new r13[r6](r12, r11);
+  726889:                             r4 = r4 instanceof Object ? r4 : r5;
+  726890:                             throw r4;
+  726891:                         }
+  726892:                     };
+  726893:                     var _closure0_slot144 = r25;
+  726894:                     r25 = function(a0) { // Original name: mt, environment: r28
+  726895:                         r4 = _closure0_slot142;
+  726896:                         r2 = false;
+  726897:                         r0 = 1048580;
+  726898:                         r1 = 0;
+  726899:                         r3 = a0;
+  726900:                         r3 = r4.bind(r1)(r0, r3, r2);
+  726901:                         return r3;
+  726902:                     };
+  726903:                     var _closure0_slot145 = r25;
+  726904:                     r25 = function(a0) { // Original name: xt, environment: r28
+  726905:                         r4 = _closure0_slot142;
+  726906:                         r2 = true;
+  726907:                         r0 = 524320;
+  726908:                         r1 = 0;
+  726909:                         r3 = a0;
+  726910:                         r3 = r4.bind(r1)(r0, r3, r2);
+  726911:                         return r3;
+~~~
+
+#### Hit 43: pseudo-source line 729778
+
+Nearby function markers: _loop2 (line 729259); Oa (line 729309); l (line 729389); pending (line 729480); Za (line 729681); Qa (line 729749)
+
+~~~text
+  729764:                                     r1 = r2.bind(r0)(r1);
+  729765:                                     return r1;
+  729766:                                 };
+  729767:                                 return r0;
+  729768:                             };
+  729769:                             var _closure1_slot0 = r5;
+  729770:                             if(r2) { _fun26651_ip = 156; continue _fun26651 }
+  729771: case 44:
+  729772:                             r2 = _closure0_slot55;
+  729773:                             if(!r2) { _fun26651_ip = 60; continue _fun26651 }
+  729774: case 51:
+  729775:                             r6 = r6.l;
+  729776:                             if(!(r1 === r6)) { _fun26651_ip = 78; continue _fun26651 }
+  729777: case 60:
+  729778:                             r6 = _closure0_slot144;
+  729779:                             r0 = 0;
+  729780:                             r4 = function() { // Environment: r4
+  729781:                                 _fun33216: for(var _fun33216_ip = 0; ; ) switch(_fun33216_ip) {
+  729782: case 0:
+  729783:                                     r3 = _closure0_slot181;
+  729784:                                     r2 = _closure1_slot0;
+  729785:                                     r0 = 0;
+  729786:                                     r2 = r3.bind(r0)(r2);
+  729787:                                     if(!(typeof r2 !== 'object')) { _fun33216_ip = 33; continue _fun33216 }
+  729788: case 29:
+  729789:                                     r1 = undefined;
+  729790:                                     return r1;
+  729791: case 33:
+  729792:                                     return r2;
+  729793:                                 }
+  729794:                             };
+  729795:                             r4 = r6.bind(r0)(r4);
+  729796:                             _fun26651_ip = 152; continue _fun26651;
+~~~
+
+#### Hit 44: pseudo-source line 733479
+
+Nearby function markers: Tn (line 733015); zn (line 733117); $n (line 733134); Kn (line 733240); Hn (line 733256); to (line 733270); a (line 733293); a (line 733428)
+
+~~~text
+  733465:                                     r0 = r0 + r1;
+  733466:                                     r4 = r5.length;
+  733467:                                     if(r0 < r4) { _fun33256_ip = 50; continue _fun33256 }
+  733468: case 71:
+  733469:                                     r3 = undefined;
+  733470:                                     return r3;
+  733471:                                 }
+  733472:                             };
+  733473:                             r7 = _closure0_slot142;
+  733474:                             r3 = true;
+  733475:                             r1 = 1048584;
+  733476:                             r0 = 0;
+  733477:                             r7 = r7.bind(r0)(r1, r9, r3);
+  733478: case 275:
+  733479:                             r7 = _closure0_slot144;
+  733480:                             r0 = 0;
+  733481:                             r9 = function() { // Environment: r6
+  733482:                                 r3 = _closure0_slot181;
+  733483:                                 r0 = 0;
+  733484:                                 r2 = function() { // Environment: r2
+  733485:                                     r0 = _closure1_slot1;
+  733486:                                     r2 = r0.m;
+  733487:                                     r1 = r2.map;
+  733488:                                     r0 = _closure0_slot26;
+  733489:                                     r0 = r1.bind(r2)(r0);
+  733490:                                     return r0;
+  733491:                                 };
+  733492:                                 r2 = r3.bind(r0)(r2);
+  733493:                                 var _closure2_slot0 = r2;
+  733494:                                 r1 = function() { // Environment: r1
+  733495:                                     _fun36838: for(var _fun36838_ip = 0; ; ) switch(_fun36838_ip) {
+  733496: case 0:
+  733497:                                         r0 = undefined;
+~~~
+
+#### Hit 45: pseudo-source line 741803
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  741789:                             r14 = _closure0_slot165;
+  741790:                             if(!(r3 !== r14)) { _fun26706_ip = 5748; continue _fun26706 }
+  741791: case 5736:
+  741792:                             r13 = r14.push;
+  741793:                             r13 = r13.bind(r14)(r10);
+  741794:                             _fun26706_ip = 5760; continue _fun26706;
+  741795: case 5748:
+  741796:                             r13 = new Array(1);
+  741797:                             r13[0] = r10;
+  741798:                             _closure0_slot165 = r13;
+  741799: case 5760:
+  741800:                             var _closure1_slot50 = r10;
+  741801:                             if(!r9) { _fun26706_ip = 5781; continue _fun26706 }
+  741802: case 5767:
+  741803:                             r10 = _closure0_slot144;
+  741804:                             r9 = function() { // Environment: r12
+  741805:                                 _fun33338: for(var _fun33338_ip = 0; ; ) switch(_fun33338_ip) {
+  741806: case 0:
+  741807:                                     r3 = _closure1_slot36;
+  741808:                                     r2 = r3.updateSatisfaction;
+  741809:                                     r5 = _closure0_slot178;
+  741810:                                     r1 = _closure1_slot50;
+  741811:                                     r0 = undefined;
+  741812:                                     r6 = r5.bind(r0)(r1);
+  741813:                                     r1 = !r6;
+  741814:                                     if(!r6) { _fun33338_ip = 46; continue _fun33338 }
+  741815: case 37:
+  741816:                                     r4 = _closure1_slot5;
+  741817:                                     r1 = r5.bind(r0)(r4);
+  741818: case 46:
+  741819:                                     r1 = r2.bind(r3)(r1);
+  741820:                                     return r0;
+  741821:                                 }
+~~~
+
+#### Hit 46: pseudo-source line 742319
+
+Nearby function markers: te (line 741875); vl (line 742015); yl (line 742103)
+
+~~~text
+  742305:                             if(!(r2 !== r10)) { _fun26708_ip = 671; continue _fun26708 }
+  742306: case 639:
+  742307:                             r11 = _closure0_slot165;
+  742308:                             if(!(r2 !== r11)) { _fun26708_ip = 659; continue _fun26708 }
+  742309: case 647:
+  742310:                             r10 = r11.push;
+  742311:                             r10 = r10.bind(r11)(r8);
+  742312:                             _fun26708_ip = 671; continue _fun26708;
+  742313: case 659:
+  742314:                             r10 = new Array(1);
+  742315:                             r10[0] = r8;
+  742316:                             _closure0_slot165 = r10;
+  742317: case 671:
+  742318:                             var _closure1_slot6 = r8;
+  742319:                             r10 = _closure0_slot144;
+  742320:                             r8 = function() { // Environment: r9
+  742321:                                 _fun33343: for(var _fun33343_ip = 0; ; ) switch(_fun33343_ip) {
+  742322: case 0:
+  742323:                                     r5 = _closure0_slot178;
+  742324:                                     r4 = _closure1_slot6;
+  742325:                                     r1 = undefined;
+  742326:                                     r4 = r5.bind(r1)(r4);
+  742327:                                     if(r4) { _fun33343_ip = 26; continue _fun33343 }
+  742328: case 24:
+  742329:                                     return r1;
+  742330: case 26:
+  742331:                                     r3 = _closure0_slot181;
+  742332:                                     r0 = 0;
+  742333:                                     r2 = function() { // Environment: r2
+  742334:                                         r0 = false;
+  742335:                                         var _closure2_slot2 = r0;
+  742336:                                         r2 = global;
+  742337:                                         r3 = r2.performance;
+~~~
+
+#### Hit 47: pseudo-source line 745350
+
+Nearby function markers: Ul (line 745060); Xl (line 745161); d (line 745166)
+
+~~~text
+  745336: case 151:
+  745337:                                     r1 = undefined;
+  745338:                                     return r1;
+  745339:                                 }
+  745340:                             };
+  745341:                             var _closure1_slot0 = r12;
+  745342:                             r8 = _closure0_slot56;
+  745343:                             if(!(r3 !== r8)) { _fun26711_ip = 1124; continue _fun26711 }
+  745344: case 406:
+  745345:                             if(!r2) { _fun26711_ip = 418; continue _fun26711 }
+  745346: case 409:
+  745347:                             r8 = r8.l;
+  745348:                             if(!(r3 === r8)) { _fun26711_ip = 434; continue _fun26711 }
+  745349: case 418:
+  745350:                             r8 = _closure0_slot144;
+  745351:                             r7 = /* fn#33216 already emitted */;
+  745352:                             r7 = r8.bind(r1)(r7);
+  745353:                             _fun26711_ip = 508; continue _fun26711;
+  745354: case 434:
+  745355:                             r7 = _closure0_slot56;
+  745356:                             r13 = r7.l;
+  745357:                             r7 = r13.u;
+  745358:                             if(!(r7 == r3)) { _fun26711_ip = 492; continue _fun26711 }
+  745359: case 453:
+  745360:                             r8 = {'a': null, 'b': null, 'm': null};
+  745361:                             r14 = new Array(0);
+  745362:                             r8[0] = r14;
+  745363:                             r14 = new Array(0);
+  745364:                             r8[1] = r14;
+  745365:                             r14 = new Array(0);
+  745366:                             r8[2] = r14;
+  745367:                             r13['u'] = r8;
+  745368:                             r7 = r8;
+~~~
+
+#### Hit 48: pseudo-source line 745374
+
+Nearby function markers: Ul (line 745060); Xl (line 745161); d (line 745166)
+
+~~~text
+  745360:                             r8 = {'a': null, 'b': null, 'm': null};
+  745361:                             r14 = new Array(0);
+  745362:                             r8[0] = r14;
+  745363:                             r14 = new Array(0);
+  745364:                             r8[1] = r14;
+  745365:                             r14 = new Array(0);
+  745366:                             r8[2] = r14;
+  745367:                             r13['u'] = r8;
+  745368:                             r7 = r8;
+  745369: case 492:
+  745370:                             r8 = r7.m;
+  745371:                             r7 = r8.push;
+  745372:                             r7 = r7.bind(r8)(r12);
+  745373: case 508:
+  745374:                             r8 = _closure0_slot144;
+  745375:                             r7 = function() { // Environment: r11
+  745376:                                 r3 = _closure1_slot0;
+  745377:                                 r3 = r3.url;
+  745378:                                 r3 = _closure1_slot1;
+  745379:                                 r1 = undefined;
+  745380:                                 r3 = r3.bind(r1)();
+  745381:                                 r4 = _closure0_slot181;
+  745382:                                 r0 = 0;
+  745383:                                 r3 = function() { // Environment: r2
+  745384:                                     r3 = _closure0_slot130;
+  745385:                                     r4 = _closure1_slot4;
+  745386:                                     r1 = false;
+  745387:                                     r0 = 0;
+  745388:                                     r4 = r3.bind(r0)(r4, r1);
+  745389:                                     r2 = _closure1_slot6;
+  745390:                                     r2 = r3.bind(r0)(r2, r1);
+  745391:                                     r1 = undefined;
+  745392:                                     return r1;
+~~~
+
+#### Hit 49: pseudo-source line 753421
+
+Nearby function markers: get nodeData (line 752906); dd (line 752934); Vd (line 753044); t (line 753067); r (line 753386)
+
+~~~text
+  753407:                                     r0 = undefined;
+  753408:                                     return r0;
+  753409:                                 };
+  753410:                                 return r2;
+  753411:                             };
+  753412:                             var _closure1_slot0 = r14;
+  753413:                             r10 = _closure0_slot56;
+  753414:                             if(!(r4 !== r10)) { _fun26728_ip = 1272; continue _fun26728 }
+  753415: case 864:
+  753416:                             if(!r5) { _fun26728_ip = 876; continue _fun26728 }
+  753417: case 867:
+  753418:                             r10 = r10.l;
+  753419:                             if(!(r4 === r10)) { _fun26728_ip = 892; continue _fun26728 }
+  753420: case 876:
+  753421:                             r10 = _closure0_slot144;
+  753422:                             r9 = /* fn#33216 already emitted */;
+  753423:                             r9 = r10.bind(r1)(r9);
+  753424:                             _fun26728_ip = 966; continue _fun26728;
+  753425: case 892:
+  753426:                             r9 = _closure0_slot56;
+  753427:                             r15 = r9.l;
+  753428:                             r9 = r15.u;
+  753429:                             if(!(r9 == r4)) { _fun26728_ip = 950; continue _fun26728 }
+  753430: case 911:
+  753431:                             r10 = {'a': null, 'b': null, 'm': null};
+  753432:                             r16 = new Array(0);
+  753433:                             r10[0] = r16;
+  753434:                             r16 = new Array(0);
+  753435:                             r10[1] = r16;
+  753436:                             r16 = new Array(0);
+  753437:                             r10[2] = r16;
+  753438:                             r15['u'] = r10;
+  753439:                             r9 = r10;
+~~~
+
+#### Hit 50: pseudo-source line 753445
+
+Nearby function markers: get nodeData (line 752906); dd (line 752934); Vd (line 753044); t (line 753067); r (line 753386)
+
+~~~text
+  753431:                             r10 = {'a': null, 'b': null, 'm': null};
+  753432:                             r16 = new Array(0);
+  753433:                             r10[0] = r16;
+  753434:                             r16 = new Array(0);
+  753435:                             r10[1] = r16;
+  753436:                             r16 = new Array(0);
+  753437:                             r10[2] = r16;
+  753438:                             r15['u'] = r10;
+  753439:                             r9 = r10;
+  753440: case 950:
+  753441:                             r10 = r9.m;
+  753442:                             r9 = r10.push;
+  753443:                             r9 = r9.bind(r10)(r14);
+  753444: case 966:
+  753445:                             r10 = _closure0_slot144;
+  753446:                             r9 = function() { // Environment: r13
+  753447:                                 _fun33447: for(var _fun33447_ip = 0; ; ) switch(_fun33447_ip) {
+  753448: case 0:
+  753449:                                     r5 = _closure0_slot178;
+  753450:                                     r6 = _closure1_slot7;
+  753451:                                     r1 = undefined;
+  753452:                                     r7 = r5.bind(r1)(r6);
+  753453:                                     r6 = !r7;
+  753454:                                     if(r7) { _fun33447_ip = 36; continue _fun33447 }
+  753455: case 27:
+  753456:                                     r7 = _closure1_slot6;
+  753457:                                     r6 = r5.bind(r1)(r7);
+  753458: case 36:
+  753459:                                     if(!r6) { _fun33447_ip = 137; continue _fun33447 }
+  753460: case 39:
+  753461:                                     r7 = _closure0_slot130;
+  753462:                                     r6 = _closure1_slot9;
+  753463:                                     r2 = false;
+~~~
+
+#### Hit 51: pseudo-source line 756845
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  756831:                                     r3 = r4.bind(r1)(r3);
+  756832: case 206:
+  756833:                                     return r1;
+  756834:                                 }
+  756835:                             };
+  756836:                             var _closure1_slot0 = r20;
+  756837:                             r17 = _closure0_slot56;
+  756838:                             if(!(r8 !== r17)) { _fun26731_ip = 5200; continue _fun26731 }
+  756839: case 4271:
+  756840:                             if(!r11) { _fun26731_ip = 4283; continue _fun26731 }
+  756841: case 4274:
+  756842:                             r17 = r17.l;
+  756843:                             if(!(r8 === r17)) { _fun26731_ip = 4299; continue _fun26731 }
+  756844: case 4283:
+  756845:                             r17 = _closure0_slot144;
+  756846:                             r14 = /* fn#33216 already emitted */;
+  756847:                             r14 = r17.bind(r4)(r14);
+  756848:                             _fun26731_ip = 4373; continue _fun26731;
+  756849: case 4299:
+  756850:                             r14 = _closure0_slot56;
+  756851:                             r21 = r14.l;
+  756852:                             r14 = r21.u;
+  756853:                             if(!(r14 == r8)) { _fun26731_ip = 4357; continue _fun26731 }
+  756854: case 4318:
+  756855:                             r17 = {'a': null, 'b': null, 'm': null};
+  756856:                             r22 = new Array(0);
+  756857:                             r17[0] = r22;
+  756858:                             r22 = new Array(0);
+  756859:                             r17[1] = r22;
+  756860:                             r22 = new Array(0);
+  756861:                             r17[2] = r22;
+  756862:                             r21['u'] = r17;
+  756863:                             r14 = r17;
+~~~
+
+#### Hit 52: pseudo-source line 762654
+
+Nearby function markers: A (line 762651)
+
+~~~text
+  762640:                             r13[2] = r9;
+  762641:                             var _closure1_slot27 = r13;
+  762642:                             r10 = _closure0_slot245;
+  762643:                             r9 = function(a0) { // Environment: r12
+  762644:                                 r1 = _closure1_slot5;
+  762645:                                 r0 = a0;
+  762646:                                 r0 = r1[r0];
+  762647:                                 return r0;
+  762648:                             };
+  762649:                             r15 = r10.bind(r1)(r13, r9);
+  762650:                             var _closure1_slot28 = r15;
+  762651:                             r9 = function(a0) { // Original name: A, environment: r12
+  762652:                             };
+  762653:                             var _closure1_slot29 = r9;
+  762654:                             r14 = _closure0_slot144;
+  762655:                             r9 = function() { // Environment: r12
+  762656:                                 _fun33555: for(var _fun33555_ip = 0; ; ) switch(_fun33555_ip) {
+  762657: case 0:
+  762658:                                     r8 = _closure0_slot178;
+  762659:                                     r7 = _closure1_slot19;
+  762660:                                     r3 = undefined;
+  762661:                                     r7 = r8.bind(r3)(r7);
+  762662:                                     if(!r7) { _fun33555_ip = 133; continue _fun33555 }
+  762663: case 24:
+  762664:                                     r8 = _closure1_slot7;
+  762665:                                     r2 = null;
+  762666:                                     if(!(r2 != r8)) { _fun33555_ip = 133; continue _fun33555 }
+  762667: case 34:
+  762668:                                     r7 = r8.length;
+  762669:                                     if(!r7) { _fun33555_ip = 133; continue _fun33555 }
+  762670: case 42:
+  762671:                                     r7 = _closure1_slot5;
+  762672:                                     r11 = _closure0_slot248;
+~~~
+
+#### Hit 53: pseudo-source line 773058
+
+Nearby function markers: a (line 772814)
+
+~~~text
+  773044:                             if(!(r3 !== r12)) { _fun26749_ip = 2556; continue _fun26749 }
+  773045: case 2524:
+  773046:                             r14 = _closure0_slot165;
+  773047:                             if(!(r3 !== r14)) { _fun26749_ip = 2544; continue _fun26749 }
+  773048: case 2532:
+  773049:                             r12 = r14.push;
+  773050:                             r12 = r12.bind(r14)(r8);
+  773051:                             _fun26749_ip = 2556; continue _fun26749;
+  773052: case 2544:
+  773053:                             r12 = new Array(1);
+  773054:                             r12[0] = r8;
+  773055:                             _closure0_slot165 = r12;
+  773056: case 2556:
+  773057:                             var _closure1_slot19 = r8;
+  773058:                             r12 = _closure0_slot144;
+  773059:                             r8 = function() { // Environment: r11
+  773060:                                 _fun33667: for(var _fun33667_ip = 0; ; ) switch(_fun33667_ip) {
+  773061: case 0:
+  773062:                                     r6 = _closure0_slot178;
+  773063:                                     r5 = _closure1_slot17;
+  773064:                                     r1 = undefined;
+  773065:                                     r4 = r6.bind(r1)(r5);
+  773066:                                     r4 = r4.width;
+  773067:                                     if(r4) { _fun33667_ip = 126; continue _fun33667 }
+  773068: case 29:
+  773069:                                     r4 = r6.bind(r1)(r5);
+  773070:                                     r4 = r4.height;
+  773071:                                     if(r4) { _fun33667_ip = 126; continue _fun33667 }
+  773072: case 42:
+  773073:                                     r7 = global;
+  773074:                                     r7 = r7.window;
+  773075:                                     r7 = r7.Image;
+  773076:                                     r8 = Object.create(r7.prototype);
+~~~
+
+#### Hit 54: pseudo-source line 775172
+
+Nearby function markers: w (line 774702); E (line 774796); vp (line 775097); t (line 775109)
+
+~~~text
+  775158:                             var _closure1_slot2 = r2;
+  775159:                             r6 = global;
+  775160:                             r13 = r6.Set;
+  775161:                             r14 = Object.create(r13.prototype);
+  775162:                             r23 = r14;
+  775163:                             r13 = new r24[r13](r23);
+  775164:                             r13 = r13 instanceof Object ? r13 : r14;
+  775165:                             _closure1_slot3 = r13;
+  775166:                             r14 = {'set': null, 'update': null, 'subscribe': null};
+  775167:                             r14[0] = r12;
+  775168:                             r14[1] = r11;
+  775169:                             r10 = /* fn#33263 already emitted */;
+  775170:                             r14[2] = r10;
+  775171:                             var _closure1_slot3 = r14;
+  775172:                             r11 = _closure0_slot144;
+  775173:                             r1 = 0;
+  775174:                             r10 = function() { // Environment: r9
+  775175:                                 r3 = _closure1_slot3;
+  775176:                                 r2 = r3.set;
+  775177:                                 r1 = _closure1_slot0;
+  775178:                                 r1 = r1.package_id;
+  775179:                                 r1 = r2.bind(r3)(r1);
+  775180:                                 r0 = undefined;
+  775181:                                 return r0;
+  775182:                             };
+  775183:                             r10 = r11.bind(r1)(r10);
+  775184:                             r13 = _closure0_slot506;
+  775185:                             r10 = _closure0_slot56;
+  775186:                             if(!(r2 !== r10)) { _fun26750_ip = 1941; continue _fun26750 }
+  775187: case 283:
+  775188:                             r12 = r10.c;
+  775189:                             if(!(r12 == r2)) { _fun26750_ip = 372; continue _fun26750 }
+  775190: case 292:
+~~~
+
+#### Hit 55: pseudo-source line 777247
+
+Nearby function markers: Rp (line 776681); t (line 776703); t (line 776976)
+
+~~~text
+  777233:                             if(!(r3 !== r18)) { _fun26756_ip = 869; continue _fun26756 }
+  777234: case 857:
+  777235:                             r16 = r18.push;
+  777236:                             r16 = r16.bind(r18)(r12);
+  777237:                             _fun26756_ip = 881; continue _fun26756;
+  777238: case 869:
+  777239:                             r16 = new Array(1);
+  777240:                             r16[0] = r12;
+  777241:                             _closure0_slot165 = r16;
+  777242: case 881:
+  777243:                             var _closure1_slot7 = r12;
+  777244:                             r12 = r8.Symbol;
+  777245:                             r12 = r12.bind(r4)();
+  777246:                             var _closure1_slot8 = r12;
+  777247:                             r16 = _closure0_slot144;
+  777248:                             r12 = function() { // Environment: r11
+  777249:                                 _fun33710: for(var _fun33710_ip = 0; ; ) switch(_fun33710_ip) {
+  777250: case 0:
+  777251:                                     r8 = _closure1_slot8;
+  777252:                                     r9 = _closure0_slot178;
+  777253:                                     r5 = _closure1_slot7;
+  777254:                                     r3 = undefined;
+  777255:                                     r10 = r9.bind(r3)(r5);
+  777256:                                     r5 = _closure1_slot0;
+  777257:                                     r14 = r5.paywallData;
+  777258:                                     r7 = _closure1_slot6;
+  777259:                                     if(!(typeof r7 !== 'object')) { _fun33710_ip = 55; continue _fun33710 }
+  777260: case 47:
+  777261:                                     r25 = 'Trying to call a non-function';
+  777262:                                     r9 = throwTypeError(r26);
+  777263: case 55:
+  777264:                                     r7 = _closure0_slot0;
+  777265:                                     r13 = r7.preferredColorMode;
+~~~
+
+#### Hit 56: pseudo-source line 779523
+
+Nearby function markers: ?anon_0_ (line 778978); ?anon_0_ (line 778985); _loop6 (line 779112); ?anon_2__loop6 (line 779118); ?anon_2__loop6 (line 779123)
+
+~~~text
+  779509:                                 r2 = r2.bind(r0)(r3);
+  779510:                                 r1 = !r2;
+  779511:                                 return r0;
+  779512:                             };
+  779513:                             var _closure1_slot0 = r16;
+  779514:                             r15 = _closure0_slot56;
+  779515:                             if(!(r3 !== r15)) { _fun26756_ip = 4300; continue _fun26756 }
+  779516: case 3421:
+  779517:                             r5 = _closure0_slot55;
+  779518:                             if(!r5) { _fun26756_ip = 3437; continue _fun26756 }
+  779519: case 3428:
+  779520:                             r15 = r15.l;
+  779521:                             if(!(r3 === r15)) { _fun26756_ip = 3453; continue _fun26756 }
+  779522: case 3437:
+  779523:                             r15 = _closure0_slot144;
+  779524:                             r14 = /* fn#33216 already emitted */;
+  779525:                             r14 = r15.bind(r1)(r14);
+  779526:                             _fun26756_ip = 3527; continue _fun26756;
+  779527: case 3453:
+  779528:                             r14 = _closure0_slot56;
+  779529:                             r17 = r14.l;
+  779530:                             r14 = r17.u;
+  779531:                             if(!(r14 == r3)) { _fun26756_ip = 3511; continue _fun26756 }
+  779532: case 3472:
+  779533:                             r15 = {'a': null, 'b': null, 'm': null};
+  779534:                             r18 = new Array(0);
+  779535:                             r15[0] = r18;
+  779536:                             r18 = new Array(0);
+  779537:                             r15[1] = r18;
+  779538:                             r18 = new Array(0);
+  779539:                             r15[2] = r18;
+  779540:                             r17['u'] = r15;
+  779541:                             r14 = r15;
+~~~
+
+#### Hit 57: pseudo-source line 781980
+
+Nearby function markers: v (line 781880); onButtonAction (line 781887)
+
+~~~text
+  781966:                                                 };
+  781967:                                                 r1 = r2.bind(r0)(r1);
+  781968:                                                 return r0;
+  781969:                                             };
+  781970:                                             var _closure1_slot0 = r17;
+  781971:                                             r16 = _closure0_slot56;
+  781972:                                             if(!(r6 !== r16)) { _fun37062_ip = 2714; continue _fun37062 }
+  781973: case 1886:
+  781974:                                             r7 = _closure0_slot55;
+  781975:                                             if(!r7) { _fun37062_ip = 1902; continue _fun37062 }
+  781976: case 1893:
+  781977:                                             r16 = r16.l;
+  781978:                                             if(!(r6 === r16)) { _fun37062_ip = 1918; continue _fun37062 }
+  781979: case 1902:
+  781980:                                             r16 = _closure0_slot144;
+  781981:                                             r14 = /* fn#33216 already emitted */;
+  781982:                                             r14 = r16.bind(r2)(r14);
+  781983:                                             _fun37062_ip = 1992; continue _fun37062;
+  781984: case 1918:
+  781985:                                             r14 = _closure0_slot56;
+  781986:                                             r18 = r14.l;
+  781987:                                             r14 = r18.u;
+  781988:                                             if(!(r14 == r6)) { _fun37062_ip = 1976; continue _fun37062 }
+  781989: case 1937:
+  781990:                                             r16 = {'a': null, 'b': null, 'm': null};
+  781991:                                             r19 = new Array(0);
+  781992:                                             r16[0] = r19;
+  781993:                                             r19 = new Array(0);
+  781994:                                             r16[1] = r19;
+  781995:                                             r19 = new Array(0);
+  781996:                                             r16[2] = r19;
+  781997:                                             r18['u'] = r16;
+  781998:                                             r14 = r16;
+~~~
+
+#### Hit 58: pseudo-source line 788583
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  788569:                             if(!(r3 !== r12)) { _fun26760_ip = 3516; continue _fun26760 }
+  788570: case 3484:
+  788571:                             r14 = _closure0_slot165;
+  788572:                             if(!(r3 !== r14)) { _fun26760_ip = 3504; continue _fun26760 }
+  788573: case 3492:
+  788574:                             r12 = r14.push;
+  788575:                             r12 = r12.bind(r14)(r8);
+  788576:                             _fun26760_ip = 3516; continue _fun26760;
+  788577: case 3504:
+  788578:                             r12 = new Array(1);
+  788579:                             r12[0] = r8;
+  788580:                             _closure0_slot165 = r12;
+  788581: case 3516:
+  788582:                             var _closure1_slot28 = r8;
+  788583:                             r12 = _closure0_slot144;
+  788584:                             r8 = function() { // Environment: r11
+  788585:                                 _fun33771: for(var _fun33771_ip = 0; ; ) switch(_fun33771_ip) {
+  788586: case 0:
+  788587:                                     r7 = _closure0_slot178;
+  788588:                                     r6 = _closure1_slot21;
+  788589:                                     r1 = undefined;
+  788590:                                     r8 = r7.bind(r1)(r6);
+  788591:                                     if(r8) { _fun33771_ip = 209; continue _fun33771 }
+  788592: case 30:
+  788593:                                     r11 = _closure1_slot22;
+  788594:                                     r8 = r7.bind(r1)(r11);
+  788595:                                     if(!r8) { _fun33771_ip = 247; continue _fun33771 }
+  788596: case 45:
+  788597:                                     r8 = r7.bind(r1)(r11);
+  788598:                                     r8 = r8.width;
+  788599:                                     if(!r8) { _fun33771_ip = 71; continue _fun33771 }
+  788600: case 58:
+  788601:                                     r8 = r7.bind(r1)(r11);
+~~~
+
+#### Hit 59: pseudo-source line 792937
+
+Nearby function markers: h_ (line 792401); t (line 792424); a (line 792427); p (line 792669)
+
+~~~text
+  792923:                                 r2 = r3.bind(r0)(r2, r1);
+  792924:                                 r1 = undefined;
+  792925:                                 return r1;
+  792926:                             };
+  792927:                             var _closure1_slot0 = r13;
+  792928:                             r11 = _closure0_slot56;
+  792929:                             if(!(r2 !== r11)) { _fun26764_ip = 2311; continue _fun26764 }
+  792930: case 1023:
+  792931:                             r3 = _closure0_slot55;
+  792932:                             if(!r3) { _fun26764_ip = 1039; continue _fun26764 }
+  792933: case 1030:
+  792934:                             r11 = r11.l;
+  792935:                             if(!(r2 === r11)) { _fun26764_ip = 1055; continue _fun26764 }
+  792936: case 1039:
+  792937:                             r11 = _closure0_slot144;
+  792938:                             r7 = /* fn#33216 already emitted */;
+  792939:                             r7 = r11.bind(r1)(r7);
+  792940:                             _fun26764_ip = 1129; continue _fun26764;
+  792941: case 1055:
+  792942:                             r7 = _closure0_slot56;
+  792943:                             r14 = r7.l;
+  792944:                             r7 = r14.u;
+  792945:                             if(!(r7 == r2)) { _fun26764_ip = 1113; continue _fun26764 }
+  792946: case 1074:
+  792947:                             r11 = {'a': null, 'b': null, 'm': null};
+  792948:                             r15 = new Array(0);
+  792949:                             r11[0] = r15;
+  792950:                             r15 = new Array(0);
+  792951:                             r11[1] = r15;
+  792952:                             r15 = new Array(0);
+  792953:                             r11[2] = r15;
+  792954:                             r14['u'] = r11;
+  792955:                             r7 = r11;
+~~~
+
+#### Hit 60: pseudo-source line 793689
+
+Nearby function markers: v (line 793203)
+
+~~~text
+  793675:                             if(!(r2 !== r8)) { _fun26764_ip = 2000; continue _fun26764 }
+  793676: case 1968:
+  793677:                             r11 = _closure0_slot165;
+  793678:                             if(!(r2 !== r11)) { _fun26764_ip = 1988; continue _fun26764 }
+  793679: case 1976:
+  793680:                             r8 = r11.push;
+  793681:                             r8 = r8.bind(r11)(r7);
+  793682:                             _fun26764_ip = 2000; continue _fun26764;
+  793683: case 1988:
+  793684:                             r8 = new Array(1);
+  793685:                             r8[0] = r7;
+  793686:                             _closure0_slot165 = r8;
+  793687: case 2000:
+  793688:                             var _closure1_slot22 = r7;
+  793689:                             r8 = _closure0_slot144;
+  793690:                             r7 = function() { // Environment: r10
+  793691:                                 _fun33800: for(var _fun33800_ip = 0; ; ) switch(_fun33800_ip) {
+  793692: case 0:
+  793693:                                     r8 = _closure0_slot178;
+  793694:                                     r6 = _closure1_slot12;
+  793695:                                     r1 = undefined;
+  793696:                                     r6 = r8.bind(r1)(r6);
+  793697:                                     var _closure2_slot0 = r6;
+  793698:                                     r7 = _closure1_slot19;
+  793699:                                     if(!(r6 !== r7)) { _fun33800_ip = 66; continue _fun33800 }
+  793700: case 36:
+  793701:                                     r9 = _closure0_slot130;
+  793702:                                     r7 = _closure1_slot14;
+  793703:                                     r0 = 0;
+  793704:                                     r7 = r9.bind(r0)(r7, r1);
+  793705:                                     r7 = _closure1_slot15;
+  793706:                                     r7 = r9.bind(r0)(r7, r1);
+  793707:                                     var _closure1_slot19 = r6;
+~~~
+
+Omitted 21 further hits.
+
+### \`_closure0_slot145\`
+
+Source-line hits: **18**
+
+#### Hit 1: pseudo-source line 61122
+
+Nearby function markers: propagateContextChanges (line 60557); propagateParentContextChanges (line 60827); releaseCache (line 60957); claimQueuedTransitionTypes (line 60987); noop (line 60995); ensureRootIsScheduled (line 61000)
+
+~~~text
+   61108:                             r6 = _closure0_slot147;
+   61109:                             r4 = undefined;
+   61110:                             r6 = r8.bind(r4)(r7, r6);
+   61111: case 218:
+   61112:                             r4 = undefined;
+   61113:                             return r4;
+   61114:                         }
+   61115:                     };
+   61116:                     r2 = r3.bind(r0)(r2);
+   61117: case 95:
+   61118:                     r0 = undefined;
+   61119:                     return r0;
+   61120:                 }
+   61121:             };
+   61122:             var _closure0_slot145 = r3;
+   61123:             r3 = function(a0, a1) { // Original name: flushSyncWorkAcrossRoots_impl, environment: r1
+   61124:                 _fun4126: for(var _fun4126_ip = 0; ; ) switch(_fun4126_ip) {
+   61125: case 0:
+   61126:                     r21 = a1;
+   61127:                     r20 = _closure0_slot143;
+   61128:                     if(r20) { _fun4126_ip = 504; continue _fun4126 }
+   61129: case 16:
+   61130:                     r20 = _closure0_slot142;
+   61131:                     if(!r20) { _fun4126_ip = 504; continue _fun4126 }
+   61132: case 26:
+   61133:                     r17 = true;
+   61134:                     _closure0_slot143 = r17;
+   61135:                     r20 = false;
+   61136:                     r19 = null;
+   61137:                     r2 = 0;
+   61138:                     r14 = undefined;
+   61139:                     r3 = 1;
+   61140:                     r7 = 2;
+~~~
+
+#### Hit 2: pseudo-source line 83214
+
+Nearby function markers: commitRoot (line 82797); flushAfterMutationEffects (line 82926); flushMutationEffects (line 82947); flushLayoutEffects (line 83002); flushSpawnedWork (line 83055)
+
+~~~text
+   83200:                     r8 = _closure0_slot357;
+   83201:                     r7 = 3;
+   83202:                     r8 = r8 & r7;
+   83203:                     r7 = r6 !== r8;
+   83204:                     if(!(r6 !== r8)) { _fun4301_ip = 524; continue _fun4301 }
+   83205: case 515:
+   83206:                     r8 = r3.tag;
+   83207:                     r7 = r6 !== r8;
+   83208: case 524:
+   83209:                     if(!r7) { _fun4301_ip = 536; continue _fun4301 }
+   83210: case 527:
+   83211:                     r7 = _closure0_slot392;
+   83212:                     r7 = r7.bind(r6)();
+   83213: case 536:
+   83214:                     r7 = _closure0_slot145;
+   83215:                     r7 = r7.bind(r6)(r3);
+   83216:                     r8 = r3.pendingLanes;
+   83217:                     r7 = 261930;
+   83218:                     r7 = r9 & r7;
+   83219:                     if(!(r6 !== r7)) { _fun4301_ip = 576; continue _fun4301 }
+   83220: case 565:
+   83221:                     r7 = 42;
+   83222:                     r7 = r8 & r7;
+   83223:                     if(!(r6 === r7)) { _fun4301_ip = 588; continue _fun4301 }
+   83224: case 576:
+   83225:                     _closure0_slot364 = r6;
+   83226:                     _closure0_slot365 = r5;
+   83227:                     _fun4301_ip = 622; continue _fun4301;
+   83228: case 588:
+   83229:                     r5 = _closure0_slot365;
+   83230:                     if(!(r3 !== r5)) { _fun4301_ip = 609; continue _fun4301 }
+   83231: case 597:
+   83232:                     _closure0_slot364 = r6;
+~~~
+
+#### Hit 3: pseudo-source line 290097
+
+Nearby function markers: get (line 290019); get (line 290030); get (line 290041); get (line 290052); get (line 290063); get (line 290074); get (line 290085); get (line 290096)
+
+~~~text
+  290083:             r6 = r7.defineProperty;
+  290084:             r5 = {'enumerable': true, 'get': null};
+  290085:             r4 = function() { // Original name: get, environment: r2
+  290086:                 r0 = _closure0_slot144;
+  290087:                 r0 = r0.serializeEnvelope;
+  290088:                 return r0;
+  290089:             };
+  290090:             r5[1] = r4;
+  290091:             r4 = 'serializeEnvelope';
+  290092:             r4 = r6.bind(r7)(r9, r4, r5);
+  290093:             r7 = r8.Object;
+  290094:             r6 = r7.defineProperty;
+  290095:             r5 = {'enumerable': true, 'get': null};
+  290096:             r4 = function() { // Original name: get, environment: r2
+  290097:                 r0 = _closure0_slot145;
+  290098:                 r0 = r0.createClientReportEnvelope;
+  290099:                 return r0;
+  290100:             };
+  290101:             r5[1] = r4;
+  290102:             r4 = 'createClientReportEnvelope';
+  290103:             r4 = r6.bind(r7)(r9, r4, r5);
+  290104:             r7 = r8.Object;
+  290105:             r6 = r7.defineProperty;
+  290106:             r5 = {'enumerable': true, 'get': null};
+  290107:             r4 = function() { // Original name: get, environment: r2
+  290108:                 r0 = _closure0_slot146;
+  290109:                 r0 = r0.DEFAULT_RETRY_AFTER;
+  290110:                 return r0;
+  290111:             };
+  290112:             r5[1] = r4;
+  290113:             r4 = 'DEFAULT_RETRY_AFTER';
+  290114:             r4 = r6.bind(r7)(r9, r4, r5);
+  290115:             r7 = r8.Object;
+~~~
+
+#### Hit 4: pseudo-source line 291467
+
+Nearby function markers: get (line 290877); get (line 290888); get (line 290899); get (line 290910); get (line 290921); get (line 290932); get (line 290942); get (line 291240)
+
+~~~text
+  291453:             r4 = r1[r141];
+  291454:             r4 = r3.bind(r0)(r4);
+  291455:             var _closure0_slot141 = r4;
+  291456:             r4 = r1[r142];
+  291457:             r4 = r3.bind(r0)(r4);
+  291458:             var _closure0_slot142 = r4;
+  291459:             r4 = r1[r143];
+  291460:             r4 = r3.bind(r0)(r4);
+  291461:             var _closure0_slot143 = r4;
+  291462:             r4 = r1[r144];
+  291463:             r4 = r3.bind(r0)(r4);
+  291464:             var _closure0_slot144 = r4;
+  291465:             r4 = r1[r145];
+  291466:             r4 = r3.bind(r0)(r4);
+  291467:             var _closure0_slot145 = r4;
+  291468:             r4 = r1[r146];
+  291469:             r4 = r3.bind(r0)(r4);
+  291470:             var _closure0_slot146 = r4;
+  291471:             r4 = r1[r147];
+  291472:             r4 = r3.bind(r0)(r4);
+  291473:             var _closure0_slot147 = r4;
+  291474:             r4 = r1[r148];
+  291475:             r4 = r3.bind(r0)(r4);
+  291476:             var _closure0_slot148 = r4;
+  291477:             r4 = r1[r149];
+  291478:             r4 = r3.bind(r0)(r4);
+  291479:             var _closure0_slot149 = r4;
+  291480:             r4 = r1[r150];
+  291481:             r4 = r3.bind(r0)(r4);
+  291482:             var _closure0_slot150 = r4;
+  291483:             r4 = r1[r151];
+  291484:             r4 = r3.bind(r0)(r4);
+  291485:             var _closure0_slot151 = r4;
+~~~
+
+#### Hit 5: pseudo-source line 314820
+
+Nearby function markers: get (line 314749); get (line 314759); get (line 314769); get (line 314779); get (line 314789); get (line 314799); get (line 314809); get (line 314819)
+
+~~~text
+  314806:         r7 = r1.Object;
+  314807:         r5 = r7.defineProperty;
+  314808:         r4 = {'enumerable': true, 'get': null};
+  314809:         r3 = function() { // Original name: get, environment: r2
+  314810:             r0 = _closure0_slot144;
+  314811:             return r0;
+  314812:         };
+  314813:         r4[1] = r3;
+  314814:         r3 = 'CACHE_OPERATION';
+  314815:         r3 = r5.bind(r7)(r6, r3, r4);
+  314816:         r7 = r1.Object;
+  314817:         r5 = r7.defineProperty;
+  314818:         r4 = {'enumerable': true, 'get': null};
+  314819:         r3 = function() { // Original name: get, environment: r2
+  314820:             r0 = _closure0_slot145;
+  314821:             return r0;
+  314822:         };
+  314823:         r4[1] = r3;
+  314824:         r3 = 'CACHE_TTL';
+  314825:         r3 = r5.bind(r7)(r6, r3, r4);
+  314826:         r7 = r1.Object;
+  314827:         r5 = r7.defineProperty;
+  314828:         r4 = {'enumerable': true, 'get': null};
+  314829:         r3 = function() { // Original name: get, environment: r2
+  314830:             r0 = _closure0_slot146;
+  314831:             return r0;
+  314832:         };
+  314833:         r4[1] = r3;
+  314834:         r3 = 'CACHE_WRITE';
+  314835:         r3 = r5.bind(r7)(r6, r3, r4);
+  314836:         r7 = r1.Object;
+  314837:         r5 = r7.defineProperty;
+  314838:         r4 = {'enumerable': true, 'get': null};
+~~~
+
+#### Hit 6: pseudo-source line 321107
+
+Nearby function markers: get (line 320739); get (line 320749); get (line 320759); get (line 320769); get (line 320779); get (line 320789); get (line 320799); get (line 320809)
+
+~~~text
+  321093:         var _closure0_slot138 = r1;
+  321094:         r1 = 'browser.web_vital.ttfb.request_time';
+  321095:         var _closure0_slot139 = r1;
+  321096:         r1 = 'browser.web_vital.ttfb.value';
+  321097:         var _closure0_slot140 = r1;
+  321098:         r1 = 'cache.hit';
+  321099:         var _closure0_slot141 = r1;
+  321100:         r1 = 'cache.item_size';
+  321101:         var _closure0_slot142 = r1;
+  321102:         r1 = 'cache.key';
+  321103:         var _closure0_slot143 = r1;
+  321104:         r1 = 'cache.operation';
+  321105:         var _closure0_slot144 = r1;
+  321106:         r1 = 'cache.ttl';
+  321107:         var _closure0_slot145 = r1;
+  321108:         r1 = 'cache.write';
+  321109:         var _closure0_slot146 = r1;
+  321110:         r1 = 'channel';
+  321111:         var _closure0_slot147 = r1;
+  321112:         r1 = 'client.address';
+  321113:         var _closure0_slot148 = r1;
+  321114:         r1 = 'client.port';
+  321115:         var _closure0_slot149 = r1;
+  321116:         r1 = 'cloudflare.d1.duration';
+  321117:         var _closure0_slot150 = r1;
+  321118:         r1 = 'cloudflare.d1.query_type';
+  321119:         var _closure0_slot151 = r1;
+  321120:         r1 = 'cloudflare.d1.rows_read';
+  321121:         var _closure0_slot152 = r1;
+  321122:         r1 = 'cloudflare.d1.rows_written';
+  321123:         var _closure0_slot153 = r1;
+  321124:         r1 = 'cloudflare.durable_object.query.bindings';
+  321125:         var _closure0_slot154 = r1;
+~~~
+
+#### Hit 7: pseudo-source line 386532
+
+Nearby function markers: get (line 386454); get (line 386465); get (line 386476); get (line 386487); get (line 386498); get (line 386509); get (line 386520); get (line 386531)
+
+~~~text
+  386518:             r6 = r7.defineProperty;
+  386519:             r5 = {'enumerable': true, 'get': null};
+  386520:             r4 = function() { // Original name: get, environment: r2
+  386521:                 r0 = _closure0_slot144;
+  386522:                 r0 = r0.serializeEnvelope;
+  386523:                 return r0;
+  386524:             };
+  386525:             r5[1] = r4;
+  386526:             r4 = 'serializeEnvelope';
+  386527:             r4 = r6.bind(r7)(r9, r4, r5);
+  386528:             r7 = r8.Object;
+  386529:             r6 = r7.defineProperty;
+  386530:             r5 = {'enumerable': true, 'get': null};
+  386531:             r4 = function() { // Original name: get, environment: r2
+  386532:                 r0 = _closure0_slot145;
+  386533:                 r0 = r0.createClientReportEnvelope;
+  386534:                 return r0;
+  386535:             };
+  386536:             r5[1] = r4;
+  386537:             r4 = 'createClientReportEnvelope';
+  386538:             r4 = r6.bind(r7)(r9, r4, r5);
+  386539:             r7 = r8.Object;
+  386540:             r6 = r7.defineProperty;
+  386541:             r5 = {'enumerable': true, 'get': null};
+  386542:             r4 = function() { // Original name: get, environment: r2
+  386543:                 r0 = _closure0_slot146;
+  386544:                 r0 = r0.DEFAULT_RETRY_AFTER;
+  386545:                 return r0;
+  386546:             };
+  386547:             r5[1] = r4;
+  386548:             r4 = 'DEFAULT_RETRY_AFTER';
+  386549:             r4 = r6.bind(r7)(r9, r4, r5);
+  386550:             r7 = r8.Object;
+~~~
+
+#### Hit 8: pseudo-source line 387517
+
+Nearby function markers: get (line 386927); get (line 386938); get (line 386949); get (line 386960); get (line 386971); get (line 386982); get (line 386992); get (line 387290)
+
+~~~text
+  387503:             r4 = r1[r141];
+  387504:             r4 = r3.bind(r0)(r4);
+  387505:             var _closure0_slot141 = r4;
+  387506:             r4 = r1[r142];
+  387507:             r4 = r3.bind(r0)(r4);
+  387508:             var _closure0_slot142 = r4;
+  387509:             r4 = r1[r143];
+  387510:             r4 = r3.bind(r0)(r4);
+  387511:             var _closure0_slot143 = r4;
+  387512:             r4 = r1[r144];
+  387513:             r4 = r3.bind(r0)(r4);
+  387514:             var _closure0_slot144 = r4;
+  387515:             r4 = r1[r145];
+  387516:             r4 = r3.bind(r0)(r4);
+  387517:             var _closure0_slot145 = r4;
+  387518:             r4 = r1[r146];
+  387519:             r4 = r3.bind(r0)(r4);
+  387520:             var _closure0_slot146 = r4;
+  387521:             r4 = r1[r147];
+  387522:             r4 = r3.bind(r0)(r4);
+  387523:             var _closure0_slot147 = r4;
+  387524:             r4 = r1[r148];
+  387525:             r4 = r3.bind(r0)(r4);
+  387526:             var _closure0_slot148 = r4;
+  387527:             r4 = r1[r149];
+  387528:             r4 = r3.bind(r0)(r4);
+  387529:             var _closure0_slot149 = r4;
+  387530:             r4 = r1[r150];
+  387531:             r4 = r3.bind(r0)(r4);
+  387532:             var _closure0_slot150 = r4;
+  387533:             r4 = r1[r151];
+  387534:             r4 = r3.bind(r0)(r4);
+  387535:             var _closure0_slot151 = r4;
+~~~
+
+#### Hit 9: pseudo-source line 418095
+
+Nearby function markers: keepIframeSrcFn (line 417638); eventProcessor (line 417762); wrappedEmit (line 417810); wrappedMutationEmit (line 417948); wrappedScrollEmit (line 417967); wrappedCanvasMutationEmit (line 417986); wrappedAdoptedStyleSheetEmit (line 418008)
+
+~~~text
+  418081:                     r9 = r42;
+  418082:                     r39[0] = r42;
+  418083:                     r42 = r8.crossOriginIframeMirror;
+  418084:                     r39[1] = r42;
+  418085:                     r42 = r8.crossOriginIframeStyleMirror;
+  418086:                     r39[2] = r42;
+  418087:                     r39 = r40.bind(r41)(r39);
+  418088: case 1302:
+  418089:                     _fun11275_ip = 1225; continue _fun11275;
+  418090: case 1304: // try_end1 // catch_target1
+  418091:                     CatchBlockStart(arg_register=6);
+  418092:                     r7.return();
+  418093:                     throw r6;
+  418094: case 1311:
+  418095:                     r6 = _closure0_slot145;
+  418096:                     r7 = Object.create(r6.prototype);
+  418097:                     r46 = undefined;
+  418098:                     r13 = new r47[r6](r46);
+  418099:                     _closure1_slot42 = r13;
+  418100:                     r7 = _closure0_slot150;
+  418101:                     r6 = {'mirror': null, 'win': null, 'mutationCb': null, 'recordCanvas': null, 'blockClass': null, 'blockSelector': null, 'unblockSelector': null, 'maxCanvasSize': null, 'sampling': null, 'dataURLOptions': null, 'errorHandler': null};
+  418102:                     r39 = _closure0_slot148;
+  418103:                     r9 = r39;
+  418104:                     r6[0] = r39;
+  418105:                     r39 = r1.window;
+  418106:                     r6[1] = r39;
+  418107:                     r39 = function(a0) { // Original name: mutationCb, environment: r4
+  418108:                         r3 = _closure0_slot146;
+  418109:                         r2 = {'type': null, 'data': null};
+  418110:                         r4 = _closure0_slot102;
+  418111:                         r4 = r4.IncrementalSnapshot;
+  418112:                         r2[0] = r4;
+  418113:                         r4 = {'source': null};
+~~~
+
+#### Hit 10: pseudo-source line 430215
+
+Nearby function markers: attachLinkElement (line 429947); trackLinkElement (line 429984); adoptStyleSheets (line 430008); reset (line 430101); trackStylesheetInLinkElement (line 430118); inOtherBuffer (line 430127); add (line 430157); destroy (line 430210)
+
+~~~text
+  430201:                     r1 = r6.add;
+  430202:                     r1 = r1.bind(r6)(r5);
+  430203:                     r1 = r2.bind(r3)(r4, r1);
+  430204:                     r0 = undefined;
+  430205:                     return r0;
+  430206:                 }
+  430207:             };
+  430208:             r10[11] = r8;
+  430209:             r11 = 'destroy';
+  430210:             r8 = function() { // Original name: destroy
+  430211:                 r0 = undefined;
+  430212:                 return r0;
+  430213:             };
+  430214:             r10[11] = r8;
+  430215:             var _closure0_slot145 = r7;
+  430216: case 3610: // try_start_0
+  430217:             r13 = r1.Array;
+  430218:             r10 = r13.from;
+  430219:             r8 = function(a0) {
+  430220:                 r0 = 2;
+  430221:                 r1 = a0;
+  430222:                 r0 = r1 * r0;
+  430223:                 return r0;
+  430224:             };
+  430225:             r7 = [1];
+  430226:             r7 = r10.bind(r13)(r7, r8);
+  430227:             r8 = r7[r0];
+  430228:             r7 = 2;
+  430229:             if(!(r8 !== r7)) { _fun1113_ip = 3775; continue _fun1113 }
+  430230: case 3654:
+  430231:             r10 = r1.document;
+  430232:             r8 = r10.createElement;
+  430233:             r7 = 'iframe';
+~~~
+
+#### Hit 11: pseudo-source line 542225
+
+Nearby function markers: get (line 542154); get (line 542164); get (line 542174); get (line 542184); get (line 542194); get (line 542204); get (line 542214); get (line 542224)
+
+~~~text
+  542211:         r7 = r1.Object;
+  542212:         r5 = r7.defineProperty;
+  542213:         r4 = {'enumerable': true, 'get': null};
+  542214:         r3 = function() { // Original name: get, environment: r2
+  542215:             r0 = _closure0_slot144;
+  542216:             return r0;
+  542217:         };
+  542218:         r4[1] = r3;
+  542219:         r3 = 'pa';
+  542220:         r3 = r5.bind(r7)(r6, r3, r4);
+  542221:         r7 = r1.Object;
+  542222:         r5 = r7.defineProperty;
+  542223:         r4 = {'enumerable': true, 'get': null};
+  542224:         r3 = function() { // Original name: get, environment: r2
+  542225:             r0 = _closure0_slot145;
+  542226:             return r0;
+  542227:         };
+  542228:         r4[1] = r3;
+  542229:         r3 = 'pap';
+  542230:         r3 = r5.bind(r7)(r6, r3, r4);
+  542231:         r7 = r1.Object;
+  542232:         r5 = r7.defineProperty;
+  542233:         r4 = {'enumerable': true, 'get': null};
+  542234:         r3 = function() { // Original name: get, environment: r2
+  542235:             r0 = _closure0_slot146;
+  542236:             return r0;
+  542237:         };
+  542238:         r4[1] = r3;
+  542239:         r3 = 'pcm';
+  542240:         r3 = r5.bind(r7)(r6, r3, r4);
+  542241:         r7 = r1.Object;
+  542242:         r5 = r7.defineProperty;
+  542243:         r4 = {'enumerable': true, 'get': null};
+~~~
+
+#### Hit 12: pseudo-source line 547039
+
+Nearby function markers: lv (line 546480); mk (line 546585); mo (line 546687); mr (line 546755); ms (line 546800); mt (line 546820); ne (line 546900); or (line 546957)
+
+~~~text
+  547025: case 185:
+  547026:                 r5 = r6;
+  547027: case 188:
+  547028:                 r4 = r5;
+  547029: case 191:
+  547030:                 r3 = r4;
+  547031: case 194:
+  547032:                 return r3;
+  547033:             }
+  547034:         };
+  547035:         var _closure0_slot141 = r8;
+  547036:         var _closure0_slot142 = r5;
+  547037:         var _closure0_slot143 = r3;
+  547038:         var _closure0_slot144 = r6;
+  547039:         var _closure0_slot145 = r5;
+  547040:         var _closure0_slot146 = r1;
+  547041:         r8 = function(a0, a1) { // Original name: pl
+  547042:             _fun13526: for(var _fun13526_ip = 0; ; ) switch(_fun13526_ip) {
+  547043: case 0:
+  547044:                 r3 = a0;
+  547045:                 r4 = global;
+  547046:                 r4 = r4.String;
+  547047:                 r2 = undefined;
+  547048:                 r6 = r4.bind(r2)(r3);
+  547049:                 r5 = r6.split;
+  547050:                 r4 = '.';
+  547051:                 r4 = r5.bind(r6)(r4);
+  547052:                 r6 = r4[r0];
+  547053:                 r8 = r4[r1];
+  547054:                 r2 = !r8;
+  547055:                 r4 = r6.slice;
+  547056:                 r0 = -1;
+  547057:                 r5 = r4.bind(r6)(r0);
+~~~
+
+#### Hit 13: pseudo-source line 723480
+
+Nearby function markers: A (line 723293); q (line 723317); ie (line 723370); se (line 723378); le (line 723408); ue (line 723440); ge (line 723447); me (line 723460)
+
+~~~text
+  723466:                             if(!(r1 !== r0)) { _fun26589_ip = 66; continue _fun26589 }
+  723467: case 18:
+  723468:                             r2['e'] = r1;
+  723469:                             r6 = r0;
+  723470:                             r4 = r6[Symbol.iterator];
+  723471:                             r6 = r4().next;
+  723472:                             r5 = 0;
+  723473:                             r0 = undefined;
+  723474: case 34:
+  723475:                             r7 = r6;
+  723476:                             r8 = r7().value;
+  723477:                             r7 = r4;
+  723478:                             if(!(r7 !== r0)) { _fun26589_ip = 66; continue _fun26589 }
+  723479: case 48: // try_start_0
+  723480:                             r7 = _closure0_slot145;
+  723481:                             r7 = r7.bind(r5)(r8);
+  723482:                             _fun26589_ip = 34; continue _fun26589;
+  723483: case 59: // try_end0 // catch_target0
+  723484:                             CatchBlockStart(arg_register=0);
+  723485:                             r4.return();
+  723486:                             throw r0;
+  723487: case 66:
+  723488:                             r0 = a0;
+  723489:                             r4 = undefined;
+  723490:                             if(!(r4 !== r0)) { _fun26589_ip = 81; continue _fun26589 }
+  723491: case 75:
+  723492:                             r2['x'] = r0;
+  723493: case 81:
+  723494:                             r4 = true;
+  723495:                             r2['i'] = r4;
+  723496:                             r2 = r2.p;
+  723497:                             _closure0_slot56 = r2;
+  723498:                             if(!(r0 == r1)) { _fun26589_ip = 104; continue _fun26589 }
+~~~
+
+#### Hit 14: pseudo-source line 726903
+
+Nearby function markers: setPrototypeOf (line 726534); Yr (line 726559); Gr (line 726585); lt (line 726599); ut (line 726626); pt (line 726803); gt (line 726818); mt (line 726894)
+
+~~~text
+  726889:                             r4 = r4 instanceof Object ? r4 : r5;
+  726890:                             throw r4;
+  726891:                         }
+  726892:                     };
+  726893:                     var _closure0_slot144 = r25;
+  726894:                     r25 = function(a0) { // Original name: mt, environment: r28
+  726895:                         r4 = _closure0_slot142;
+  726896:                         r2 = false;
+  726897:                         r0 = 1048580;
+  726898:                         r1 = 0;
+  726899:                         r3 = a0;
+  726900:                         r3 = r4.bind(r1)(r0, r3, r2);
+  726901:                         return r3;
+  726902:                     };
+  726903:                     var _closure0_slot145 = r25;
+  726904:                     r25 = function(a0) { // Original name: xt, environment: r28
+  726905:                         r4 = _closure0_slot142;
+  726906:                         r2 = true;
+  726907:                         r0 = 524320;
+  726908:                         r1 = 0;
+  726909:                         r3 = a0;
+  726910:                         r3 = r4.bind(r1)(r0, r3, r2);
+  726911:                         return r3;
+  726912:                     };
+  726913:                     var _closure0_slot146 = r25;
+  726914:                     r25 = function(a0) { // Original name: Ct, environment: r28
+  726915:                         _fun26622: for(var _fun26622_ip = 0; ; ) switch(_fun26622_ip) {
+  726916: case 0:
+  726917:                             r0 = a0;
+  726918:                             r6 = r0.teardown;
+  726919:                             r0 = null;
+  726920:                             if(!(r0 !== r6)) { _fun26622_ip = 78; continue _fun26622 }
+  726921: case 15:
+~~~
+
+#### Hit 15: pseudo-source line 1427152
+
+Nearby function markers: buf2string (line 1426658); utf8border (line 1426860); inflate_fast (line 1427145)
+
+~~~text
+ 1427138:                 }
+ 1427139:             };
+ 1427140:             r15['onEnd'] = r14;
+ 1427141:             r16 = 16209;
+ 1427142:             var _closure0_slot140 = r16;
+ 1427143:             r17 = 16191;
+ 1427144:             var _closure0_slot141 = r17;
+ 1427145:             r14 = function(a0, a1) { // Original name: inflate_fast, environment: r2
+ 1427146:             };
+ 1427147:             var _closure0_slot142 = r14;
+ 1427148:             var _closure0_slot143 = r13;
+ 1427149:             r15 = 852;
+ 1427150:             var _closure0_slot144 = r15;
+ 1427151:             r14 = 592;
+ 1427152:             var _closure0_slot145 = r14;
+ 1427153:             var _closure0_slot146 = r20;
+ 1427154:             var _closure0_slot147 = r19;
+ 1427155:             var _closure0_slot148 = r18;
+ 1427156:             r23 = r1.Uint16Array;
+ 1427157:             r22 = Object.create(r23.prototype);
+ 1427158:             r33 = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0];
+ 1427159:             r34 = r22;
+ 1427160:             r21 = new r35[r23](r34, r33);
+ 1427161:             r21 = r21 instanceof Object ? r21 : r22;
+ 1427162:             var _closure0_slot149 = r21;
+ 1427163:             r23 = r1.Uint8Array;
+ 1427164:             r22 = Object.create(r23.prototype);
+ 1427165:             r33 = [16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 16, 199, 75];
+ 1427166:             r34 = r22;
+ 1427167:             r21 = new r35[r23](r34, r33);
+ 1427168:             r21 = r21 instanceof Object ? r21 : r22;
+ 1427169:             var _closure0_slot150 = r21;
+ 1427170:             r23 = r1.Uint16Array;
+~~~
+
+#### Hit 16: pseudo-source line 1427365
+
+Nearby function markers: utf8border (line 1426860); inflate_fast (line 1427145); inflate_table (line 1427184)
+
+~~~text
+ 1427351:                     r24 = _closure0_slot148;
+ 1427352:                     r14 = -1;
+ 1427353:                     r7 = 24;
+ 1427354:                     r23 = 96;
+ 1427355:                     r17 = 0;
+ 1427356:                     r18 = r14;
+ 1427357:                     r13 = 0;
+ 1427358:                     r12 = r0;
+ 1427359:                     r35 = 0;
+ 1427360:                     r34 = r30;
+ 1427361:                     r10 = 0;
+ 1427362:                     r33 = r11;
+ 1427363:                     if(!(r25 === r24)) { _fun21557_ip = 566; continue _fun21557 }
+ 1427364: case 535:
+ 1427365:                     r24 = _closure0_slot145;
+ 1427366:                     r17 = 0;
+ 1427367:                     r18 = r14;
+ 1427368:                     r13 = 0;
+ 1427369:                     r35 = 0;
+ 1427370:                     r34 = r30;
+ 1427371:                     r10 = 0;
+ 1427372:                     r33 = r11;
+ 1427373:                     r12 = r0;
+ 1427374:                     if(!(!(r12 > r24))) { _fun21557_ip = 1096; continue _fun21557 }
+ 1427375: case 566:
+ 1427376:                     r46 = r33 - r35;
+ 1427377:                     r31 = r38[r10];
+ 1427378:                     r43 = r31 + r6;
+ 1427379:                     r11 = r17;
+ 1427380:                     r5 = r18;
+ 1427381:                     r8 = r13;
+ 1427382:                     r16 = r12;
+ 1427383:                     r32 = r35;
+~~~
+
+#### Hit 17: pseudo-source line 1427515
+
+Nearby function markers: inflate_fast (line 1427145); inflate_table (line 1427184)
+
+~~~text
+ 1427501:                     r44 = r47;
+ 1427502:                     if(r46 < r26) { _fun21557_ip = 910; continue _fun21557 }
+ 1427503: case 953:
+ 1427504:                     r5 = r6 << r44;
+ 1427505:                     r5 = r16 + r5;
+ 1427506:                     r24 = _closure0_slot147;
+ 1427507:                     if(!(r25 === r24)) { _fun21557_ip = 977; continue _fun21557 }
+ 1427508: case 969:
+ 1427509:                     r24 = _closure0_slot144;
+ 1427510:                     if(!(!(r5 > r24))) { _fun21557_ip = 1053; continue _fun21557 }
+ 1427511: case 977:
+ 1427512:                     r24 = _closure0_slot148;
+ 1427513:                     if(!(r25 === r24)) { _fun21557_ip = 993; continue _fun21557 }
+ 1427514: case 985:
+ 1427515:                     r24 = _closure0_slot145;
+ 1427516:                     if(!(!(r5 > r24))) { _fun21557_ip = 1053; continue _fun21557 }
+ 1427517: case 993:
+ 1427518:                     r19 = r11 + r19;
+ 1427519:                     r8 = r30 << r7;
+ 1427520:                     r16 = r44 << r15;
+ 1427521:                     r3 = r19 - r20;
+ 1427522:                     r16 = r8 | r16;
+ 1427523:                     r16 = r16 | r3;
+ 1427524:                     r16 = r16 | 0;
+ 1427525:                     r29[r2] = r16;
+ 1427526:                     r17 = r19;
+ 1427527:                     r18 = r2;
+ 1427528:                     r13 = r0;
+ 1427529:                     r12 = r5;
+ 1427530:                     r35 = r45;
+ 1427531:                     r34 = r44;
+ 1427532:                     r10 = r14;
+ 1427533:                     r33 = r43;
+~~~
+
+#### Hit 18: pseudo-source line 1440211
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
+
+~~~text
+ 1440197:                     r3 = r3.bind(r0)();
+ 1440198:                     r3 = 'On';
+ 1440199:                     if(!(r4 !== r3)) { _fun21609_ip = 105; continue _fun21609 }
+ 1440200: case 89:
+ 1440201:                     r3 = _closure0_slot7;
+ 1440202:                     r2 = r3.restoreSystemBrightnessAsync;
+ 1440203:                     r2 = r2.bind(r3)();
+ 1440204:                     return r0;
+ 1440205: case 105:
+ 1440206:                     return r0;
+ 1440207: case 107:
+ 1440208:                     return r0;
+ 1440209:                 }
+ 1440210:             };
+ 1440211:             var _closure0_slot145 = r7;
+ 1440212:             r7 = async function(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13) { // Original name: toggleRecording, environment: r6
+ 1440213:                 r0 = undefined;
+ 1440214:                 r2 = undefined;
+ 1440215:                 r2 = arguments;
+ 1440216:                 r4 = r2;
+ 1440217:                 r3 = makeAsyncIterator;
+ 1440218:                 r2 = function* (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13) { // Original name: ?anon_0_toggleRecording, environment: r2
+ 1440219:                     r2 = a0;
+ 1440220:                     var _closure1_slot0 = r2;
+ 1440221:                     r2 = a1;
+ 1440222:                     var _closure1_slot1 = r2;
+ 1440223:                     r2 = a2;
+ 1440224:                     var _closure1_slot2 = r2;
+ 1440225:                     r2 = a3;
+ 1440226:                     var _closure1_slot3 = r2;
+ 1440227:                     r2 = a4;
+ 1440228:                     var _closure1_slot4 = r2;
+ 1440229:                     r2 = a5;
+~~~
+
+### \`setBrightnessAsync\`
+
+Source-line hits: **10**
+
+#### Hit 1: pseudo-source line 1440107
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
+
+~~~text
+ 1440093:                             r7 = r7.setProximityLock;
+ 1440094:                             r9 = undefined;
+ 1440095:                             r7 = r7.bind(r9)(r10);
+ 1440096:                             _closure0_slot143 = r8;
+ 1440097:                             r7 = 'Off';
+ 1440098:                             if(!(r8 !== r7)) { _fun35905_ip = 172; continue _fun35905 }
+ 1440099: case 103:
+ 1440100:                             r7 = _closure0_slot9;
+ 1440101:                             r7 = r7.activateKeepAwakeAsync;
+ 1440102:                             r7 = r7.bind(r9)();
+ 1440103:                             r7 = 'On';
+ 1440104:                             if(!(r8 !== r7)) { _fun35905_ip = 157; continue _fun35905 }
+ 1440105: case 125:
+ 1440106:                             r8 = _closure0_slot7;
+ 1440107:                             r7 = r8.setBrightnessAsync;
+ 1440108:                             r5 = 0;
+ 1440109:                             r5 = r7.bind(r8)(r5);
+ 1440110:                             r2 = r6;
+ 1440111:                             _closure1_slot2 = r6;
+ 1440112: case 149: // try_end0
+ 1440113:                             r5 = {'value': undefined, 'done': true};
+ 1440114:                             return r5;
+ 1440115: case 157: // try_start_1
+ 1440116:                             r2 = r6;
+ 1440117:                             _closure1_slot2 = r6;
+ 1440118: case 164: // try_end1
+ 1440119:                             r5 = {'value': undefined, 'done': true};
+ 1440120:                             return r5;
+ 1440121: case 172: // try_start_2
+ 1440122:                             r2 = r6;
+ 1440123:                             _closure1_slot2 = r6;
+ 1440124: case 179: // try_end2
+ 1440125:                             r5 = {'value': undefined, 'done': true};
+~~~
+
+#### Hit 2: pseudo-source line 1450221
+
+Nearby function markers: handleUserInteraction (line 1450169)
+
+~~~text
+ 1450207:                                     r5 = _closure0_slot143;
+ 1450208:                                     r4 = 'On & Dim';
+ 1450209:                                     r1 = r5 === r4;
+ 1450210:                                     if(r1) { _fun35934_ip = 26; continue _fun35934 }
+ 1450211: case 18:
+ 1450212:                                     r4 = 'On & Black';
+ 1450213:                                     r1 = r5 === r4;
+ 1450214: case 26:
+ 1450215:                                     if(!r1) { _fun35934_ip = 81; continue _fun35934 }
+ 1450216: case 29:
+ 1450217:                                     r5 = _closure1_slot1;
+ 1450218:                                     if(!r5) { _fun35934_ip = 81; continue _fun35934 }
+ 1450219: case 39:
+ 1450220:                                     r6 = _closure0_slot7;
+ 1450221:                                     r5 = r6.setBrightnessAsync;
+ 1450222:                                     r0 = 0;
+ 1450223:                                     r5 = r5.bind(r6)(r0);
+ 1450224:                                     r6 = _closure0_slot143;
+ 1450225:                                     r5 = 'On & Black';
+ 1450226:                                     if(!(r6 === r5)) { _fun35934_ip = 81; continue _fun35934 }
+ 1450227: case 68:
+ 1450228:                                     r4 = _closure1_slot3;
+ 1450229:                                     r2 = true;
+ 1450230:                                     r1 = undefined;
+ 1450231:                                     r4 = r4.bind(r1)(r2);
+ 1450232: case 81:
+ 1450233:                                     r1 = null;
+ 1450234:                                     _closure0_slot142 = r1;
+ 1450235:                                     r1 = undefined;
+ 1450236:                                     return r1;
+ 1450237:                                 }
+ 1450238:                             };
+ 1450239:                             r3 = r5.bind(r1)(r3, r0);
+~~~
+
+#### Hit 3: pseudo-source line 1456738
+
+Nearby function markers: get (line 1456517); isAvailableAsync (line 1456524); ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738)
+
+~~~text
+ 1456724:                             r0 = 3;
+ 1456725:                             r2 = r0;
+ 1456726:                             _closure1_slot0 = r0;
+ 1456727:                             r13 = 'Generator functions may not be called on executing generators';
+ 1456728:                             r0 = throwTypeError(r14);
+ 1456729:                         }
+ 1456730:                     };
+ 1456731:                     return r1;
+ 1456732:                 };
+ 1456733:                 r1 = this;
+ 1456734:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1456735:                 return r1;
+ 1456736:             };
+ 1456737:             r8['getBrightnessAsync'] = r9;
+ 1456738:             r9 = async function(a0) { // Original name: setBrightnessAsync, environment: r3
+ 1456739:                 r0 = undefined;
+ 1456740:                 r1 = undefined;
+ 1456741:                 r1 = arguments;
+ 1456742:                 r4 = r1;
+ 1456743:                 r3 = makeAsyncIterator;
+ 1456744:                 r2 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456745:                     r2 = a0;
+ 1456746:                     var _closure1_slot0 = r2;
+ 1456747:                     r0 = 0;
+ 1456748:                     var _closure1_slot2 = r0;
+ 1456749:                     var _closure1_slot1 = r0;
+ 1456750:                     r1 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456751:                         _fun35977: for(var _fun35977_ip = 0; ; ) switch(_fun35977_ip) {
+ 1456752: case 0:
+ 1456753:                             r0 = _closure1_slot1;
+ 1456754:                             r2 = r0;
+ 1456755:                             r4 = 2;
+ 1456756:                             if(!(r0 !== r4)) { _fun35977_ip = 397; continue _fun35977 }
+~~~
+
+#### Hit 4: pseudo-source line 1456744
+
+Nearby function markers: isAvailableAsync (line 1456524); ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744)
+
+~~~text
+ 1456730:                     };
+ 1456731:                     return r1;
+ 1456732:                 };
+ 1456733:                 r1 = this;
+ 1456734:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1456735:                 return r1;
+ 1456736:             };
+ 1456737:             r8['getBrightnessAsync'] = r9;
+ 1456738:             r9 = async function(a0) { // Original name: setBrightnessAsync, environment: r3
+ 1456739:                 r0 = undefined;
+ 1456740:                 r1 = undefined;
+ 1456741:                 r1 = arguments;
+ 1456742:                 r4 = r1;
+ 1456743:                 r3 = makeAsyncIterator;
+ 1456744:                 r2 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456745:                     r2 = a0;
+ 1456746:                     var _closure1_slot0 = r2;
+ 1456747:                     r0 = 0;
+ 1456748:                     var _closure1_slot2 = r0;
+ 1456749:                     var _closure1_slot1 = r0;
+ 1456750:                     r1 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456751:                         _fun35977: for(var _fun35977_ip = 0; ; ) switch(_fun35977_ip) {
+ 1456752: case 0:
+ 1456753:                             r0 = _closure1_slot1;
+ 1456754:                             r2 = r0;
+ 1456755:                             r4 = 2;
+ 1456756:                             if(!(r0 !== r4)) { _fun35977_ip = 397; continue _fun35977 }
+ 1456757: case 20:
+ 1456758:                             r0 = arguments[1];
+ 1456759:                             r3 = a0;
+ 1456760:                             r5 = r2;
+ 1456761:                             r6 = 3;
+ 1456762:                             if(!(r5 !== r6)) { _fun35977_ip = 364; continue _fun35977 }
+~~~
+
+#### Hit 5: pseudo-source line 1456750
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456736:             };
+ 1456737:             r8['getBrightnessAsync'] = r9;
+ 1456738:             r9 = async function(a0) { // Original name: setBrightnessAsync, environment: r3
+ 1456739:                 r0 = undefined;
+ 1456740:                 r1 = undefined;
+ 1456741:                 r1 = arguments;
+ 1456742:                 r4 = r1;
+ 1456743:                 r3 = makeAsyncIterator;
+ 1456744:                 r2 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456745:                     r2 = a0;
+ 1456746:                     var _closure1_slot0 = r2;
+ 1456747:                     r0 = 0;
+ 1456748:                     var _closure1_slot2 = r0;
+ 1456749:                     var _closure1_slot1 = r0;
+ 1456750:                     r1 = function* (a0) { // Original name: ?anon_0_setBrightnessAsync, environment: r1
+ 1456751:                         _fun35977: for(var _fun35977_ip = 0; ; ) switch(_fun35977_ip) {
+ 1456752: case 0:
+ 1456753:                             r0 = _closure1_slot1;
+ 1456754:                             r2 = r0;
+ 1456755:                             r4 = 2;
+ 1456756:                             if(!(r0 !== r4)) { _fun35977_ip = 397; continue _fun35977 }
+ 1456757: case 20:
+ 1456758:                             r0 = arguments[1];
+ 1456759:                             r3 = a0;
+ 1456760:                             r5 = r2;
+ 1456761:                             r6 = 3;
+ 1456762:                             if(!(r5 !== r6)) { _fun35977_ip = 364; continue _fun35977 }
+ 1456763: case 39: // try_start_0
+ 1456764:                             r2 = r4;
+ 1456765:                             _closure1_slot1 = r4;
+ 1456766:                             r5 = _closure1_slot2;
+ 1456767:                             r13 = 0;
+ 1456768:                             if(!(r13 !== r5)) { _fun35977_ip = 114; continue _fun35977 }
+~~~
+
+#### Hit 6: pseudo-source line 1456801
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456787:                             return r5;
+ 1456788: case 105: // try_start_2
+ 1456789:                             r2 = r6;
+ 1456790:                             _closure1_slot1 = r6;
+ 1456791:                             throw r0;
+ 1456792: case 114:
+ 1456793:                             r7 = 1;
+ 1456794:                             if(!(r3 !== r7)) { _fun35977_ip = 344; continue _fun35977 }
+ 1456795: case 124:
+ 1456796:                             if(!(r3 !== r4)) { _fun35977_ip = 325; continue _fun35977 }
+ 1456797: case 131:
+ 1456798:                             r9 = _closure1_slot0;
+ 1456799:                             r8 = _closure0_slot1;
+ 1456800:                             r10 = r8.default;
+ 1456801:                             r10 = r10.setBrightnessAsync;
+ 1456802:                             if(r10) { _fun35977_ip = 191; continue _fun35977 }
+ 1456803: case 156:
+ 1456804:                             r5 = _closure0_slot0;
+ 1456805:                             r12 = r5.UnavailabilityError;
+ 1456806:                             r10 = Object.create(r12.prototype);
+ 1456807:                             r15 = 'setBrightnessAsync';
+ 1456808:                             r16 = 'expo-brightness';
+ 1456809:                             r17 = r10;
+ 1456810:                             r5 = new r18[r12](r17, r16, r15);
+ 1456811:                             r5 = r5 instanceof Object ? r5 : r10;
+ 1456812:                             throw r5;
+ 1456813: case 191:
+ 1456814:                             r5 = global;
+ 1456815:                             r12 = r5.Math;
+ 1456816:                             r11 = r12.max;
+ 1456817:                             r14 = r5.Math;
+ 1456818:                             r10 = r14.min;
+ 1456819:                             r10 = r10.bind(r14)(r9, r7);
+~~~
+
+#### Hit 7: pseudo-source line 1456807
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456793:                             r7 = 1;
+ 1456794:                             if(!(r3 !== r7)) { _fun35977_ip = 344; continue _fun35977 }
+ 1456795: case 124:
+ 1456796:                             if(!(r3 !== r4)) { _fun35977_ip = 325; continue _fun35977 }
+ 1456797: case 131:
+ 1456798:                             r9 = _closure1_slot0;
+ 1456799:                             r8 = _closure0_slot1;
+ 1456800:                             r10 = r8.default;
+ 1456801:                             r10 = r10.setBrightnessAsync;
+ 1456802:                             if(r10) { _fun35977_ip = 191; continue _fun35977 }
+ 1456803: case 156:
+ 1456804:                             r5 = _closure0_slot0;
+ 1456805:                             r12 = r5.UnavailabilityError;
+ 1456806:                             r10 = Object.create(r12.prototype);
+ 1456807:                             r15 = 'setBrightnessAsync';
+ 1456808:                             r16 = 'expo-brightness';
+ 1456809:                             r17 = r10;
+ 1456810:                             r5 = new r18[r12](r17, r16, r15);
+ 1456811:                             r5 = r5 instanceof Object ? r5 : r10;
+ 1456812:                             throw r5;
+ 1456813: case 191:
+ 1456814:                             r5 = global;
+ 1456815:                             r12 = r5.Math;
+ 1456816:                             r11 = r12.max;
+ 1456817:                             r14 = r5.Math;
+ 1456818:                             r10 = r14.min;
+ 1456819:                             r10 = r10.bind(r14)(r9, r7);
+ 1456820:                             r11 = r11.bind(r12)(r13, r10);
+ 1456821:                             r12 = r5.isNaN;
+ 1456822:                             r10 = undefined;
+ 1456823:                             r10 = r12.bind(r10)(r11);
+ 1456824:                             if(r10) { _fun35977_ip = 282; continue _fun35977 }
+ 1456825: case 243:
+~~~
+
+#### Hit 8: pseudo-source line 1456827
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456813: case 191:
+ 1456814:                             r5 = global;
+ 1456815:                             r12 = r5.Math;
+ 1456816:                             r11 = r12.max;
+ 1456817:                             r14 = r5.Math;
+ 1456818:                             r10 = r14.min;
+ 1456819:                             r10 = r10.bind(r14)(r9, r7);
+ 1456820:                             r11 = r11.bind(r12)(r13, r10);
+ 1456821:                             r12 = r5.isNaN;
+ 1456822:                             r10 = undefined;
+ 1456823:                             r10 = r12.bind(r10)(r11);
+ 1456824:                             if(r10) { _fun35977_ip = 282; continue _fun35977 }
+ 1456825: case 243:
+ 1456826:                             r10 = r8.default;
+ 1456827:                             r8 = r10.setBrightnessAsync;
+ 1456828:                             r8 = r8.bind(r10)(r11);
+ 1456829:                             _closure1_slot2 = r7;
+ 1456830:                             r2 = r7;
+ 1456831:                             _closure1_slot1 = r7;
+ 1456832: case 270: // try_end2
+ 1456833:                             r7 = {'value': null, 'done': false};
+ 1456834:                             r7[0] = r8;
+ 1456835:                             return r7;
+ 1456836: case 282: // try_start_3
+ 1456837:                             r8 = r5.TypeError;
+ 1456838:                             r5 = r5.HermesInternal;
+ 1456839:                             r7 = r5.concat;
+ 1456840:                             r5 = 'setBrightnessAsync cannot be called with ';
+ 1456841:                             r16 = r7.bind(r5)(r9);
+ 1456842:                             r7 = Object.create(r8.prototype);
+ 1456843:                             r17 = r7;
+ 1456844:                             r5 = new r18[r8](r17, r16);
+ 1456845:                             r5 = r5 instanceof Object ? r5 : r7;
+~~~
+
+#### Hit 9: pseudo-source line 1456840
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456826:                             r10 = r8.default;
+ 1456827:                             r8 = r10.setBrightnessAsync;
+ 1456828:                             r8 = r8.bind(r10)(r11);
+ 1456829:                             _closure1_slot2 = r7;
+ 1456830:                             r2 = r7;
+ 1456831:                             _closure1_slot1 = r7;
+ 1456832: case 270: // try_end2
+ 1456833:                             r7 = {'value': null, 'done': false};
+ 1456834:                             r7[0] = r8;
+ 1456835:                             return r7;
+ 1456836: case 282: // try_start_3
+ 1456837:                             r8 = r5.TypeError;
+ 1456838:                             r5 = r5.HermesInternal;
+ 1456839:                             r7 = r5.concat;
+ 1456840:                             r5 = 'setBrightnessAsync cannot be called with ';
+ 1456841:                             r16 = r7.bind(r5)(r9);
+ 1456842:                             r7 = Object.create(r8.prototype);
+ 1456843:                             r17 = r7;
+ 1456844:                             r5 = new r18[r8](r17, r16);
+ 1456845:                             r5 = r5 instanceof Object ? r5 : r7;
+ 1456846:                             throw r5;
+ 1456847: case 325:
+ 1456848:                             r2 = r6;
+ 1456849:                             _closure1_slot1 = r6;
+ 1456850: case 332: // try_end3
+ 1456851:                             r5 = {'value': null, 'done': true};
+ 1456852:                             r5[0] = r0;
+ 1456853:                             return r5;
+ 1456854: case 344: // try_start_4
+ 1456855:                             r2 = r6;
+ 1456856:                             _closure1_slot1 = r6;
+ 1456857:                             throw r0;
+ 1456858: case 353: // try_end4 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+~~~
+
+#### Hit 10: pseudo-source line 1456891
+
+Nearby function markers: ?anon_0_isAvailableAsync (line 1456530); ?anon_0_isAvailableAsync (line 1456533); getBrightnessAsync (line 1456610); ?anon_0_getBrightnessAsync (line 1456616); ?anon_0_getBrightnessAsync (line 1456620); setBrightnessAsync (line 1456738); ?anon_0_setBrightnessAsync (line 1456744); ?anon_0_setBrightnessAsync (line 1456750)
+
+~~~text
+ 1456877: case 397:
+ 1456878:                             r0 = 3;
+ 1456879:                             r2 = r0;
+ 1456880:                             _closure1_slot1 = r0;
+ 1456881:                             r16 = 'Generator functions may not be called on executing generators';
+ 1456882:                             r0 = throwTypeError(r17);
+ 1456883:                         }
+ 1456884:                     };
+ 1456885:                     return r1;
+ 1456886:                 };
+ 1456887:                 r1 = this;
+ 1456888:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1456889:                 return r1;
+ 1456890:             };
+ 1456891:             r8['setBrightnessAsync'] = r9;
+ 1456892:             r9 = async function() { // Original name: getSystemBrightnessAsync, environment: r3
+ 1456893:                 r0 = undefined;
+ 1456894:                 r1 = undefined;
+ 1456895:                 r1 = arguments;
+ 1456896:                 r4 = r1;
+ 1456897:                 r3 = makeAsyncIterator;
+ 1456898:                 r2 = function* () { // Original name: ?anon_0_getSystemBrightnessAsync, environment: r1
+ 1456899:                     r0 = 0;
+ 1456900:                     var _closure1_slot1 = r0;
+ 1456901:                     var _closure1_slot0 = r0;
+ 1456902:                     r1 = function* () { // Original name: ?anon_0_getSystemBrightnessAsync, environment: r1
+ 1456903:                         _fun35978: for(var _fun35978_ip = 0; ; ) switch(_fun35978_ip) {
+ 1456904: case 0:
+ 1456905:                             r0 = _closure1_slot0;
+ 1456906:                             r2 = r0;
+ 1456907:                             r4 = 2;
+ 1456908:                             if(!(r0 !== r4)) { _fun35978_ip = 242; continue _fun35978 }
+ 1456909: case 20:
+~~~
+
+### \`restoreSystemBrightnessAsync\`
+
+Source-line hits: **7**
+
+#### Hit 1: pseudo-source line 1440202
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
+
+~~~text
+ 1440188:                     r3 = r4.bind(r0)(r3);
+ 1440189:                     _closure0_slot142 = r1;
+ 1440190: case 56:
+ 1440191:                     r4 = a0;
+ 1440192:                     r3 = 'Off';
+ 1440193:                     if(!(r4 !== r3)) { _fun21609_ip = 107; continue _fun21609 }
+ 1440194: case 67:
+ 1440195:                     r3 = _closure0_slot9;
+ 1440196:                     r3 = r3.deactivateKeepAwake;
+ 1440197:                     r3 = r3.bind(r0)();
+ 1440198:                     r3 = 'On';
+ 1440199:                     if(!(r4 !== r3)) { _fun21609_ip = 105; continue _fun21609 }
+ 1440200: case 89:
+ 1440201:                     r3 = _closure0_slot7;
+ 1440202:                     r2 = r3.restoreSystemBrightnessAsync;
+ 1440203:                     r2 = r2.bind(r3)();
+ 1440204:                     return r0;
+ 1440205: case 105:
+ 1440206:                     return r0;
+ 1440207: case 107:
+ 1440208:                     return r0;
+ 1440209:                 }
+ 1440210:             };
+ 1440211:             var _closure0_slot145 = r7;
+ 1440212:             r7 = async function(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13) { // Original name: toggleRecording, environment: r6
+ 1440213:                 r0 = undefined;
+ 1440214:                 r2 = undefined;
+ 1440215:                 r2 = arguments;
+ 1440216:                 r4 = r2;
+ 1440217:                 r3 = makeAsyncIterator;
+ 1440218:                 r2 = function* (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13) { // Original name: ?anon_0_toggleRecording, environment: r2
+ 1440219:                     r2 = a0;
+ 1440220:                     var _closure1_slot0 = r2;
+~~~
+
+#### Hit 2: pseudo-source line 1450195
+
+Nearby function markers: handleUserInteraction (line 1450169)
+
+~~~text
+ 1450181: case 29:
+ 1450182:                             r5 = _closure1_slot1;
+ 1450183:                             if(!r5) { _fun30399_ip = 121; continue _fun30399 }
+ 1450184: case 39:
+ 1450185:                             r5 = _closure0_slot142;
+ 1450186:                             if(!r5) { _fun30399_ip = 65; continue _fun30399 }
+ 1450187: case 46:
+ 1450188:                             r5 = global;
+ 1450189:                             r6 = r5.clearTimeout;
+ 1450190:                             r5 = _closure0_slot142;
+ 1450191:                             r1 = undefined;
+ 1450192:                             r5 = r6.bind(r1)(r5);
+ 1450193: case 65:
+ 1450194:                             r6 = _closure0_slot7;
+ 1450195:                             r5 = r6.restoreSystemBrightnessAsync;
+ 1450196:                             r5 = r5.bind(r6)();
+ 1450197:                             r5 = _closure1_slot3;
+ 1450198:                             r2 = false;
+ 1450199:                             r1 = undefined;
+ 1450200:                             r5 = r5.bind(r1)(r2);
+ 1450201:                             r5 = global;
+ 1450202:                             r5 = r5.setTimeout;
+ 1450203:                             r0 = 5000;
+ 1450204:                             r3 = function() { // Environment: r3
+ 1450205:                                 _fun35934: for(var _fun35934_ip = 0; ; ) switch(_fun35934_ip) {
+ 1450206: case 0:
+ 1450207:                                     r5 = _closure0_slot143;
+ 1450208:                                     r4 = 'On & Dim';
+ 1450209:                                     r1 = r5 === r4;
+ 1450210:                                     if(r1) { _fun35934_ip = 26; continue _fun35934 }
+ 1450211: case 18:
+ 1450212:                                     r4 = 'On & Black';
+ 1450213:                                     r1 = r5 === r4;
+~~~
+
+#### Hit 3: pseudo-source line 1457146
+
+Nearby function markers: ?anon_0_setBrightnessAsync (line 1456750); getSystemBrightnessAsync (line 1456892); ?anon_0_getSystemBrightnessAsync (line 1456898); ?anon_0_getSystemBrightnessAsync (line 1456902); setSystemBrightnessAsync (line 1457006); ?anon_0_setSystemBrightnessAsync (line 1457012); ?anon_0_setSystemBrightnessAsync (line 1457018); restoreSystemBrightnessAsync (line 1457146)
+
+~~~text
+ 1457132:                             r0 = 3;
+ 1457133:                             r2 = r0;
+ 1457134:                             _closure1_slot1 = r0;
+ 1457135:                             r15 = 'Generator functions may not be called on executing generators';
+ 1457136:                             r0 = throwTypeError(r16);
+ 1457137:                         }
+ 1457138:                     };
+ 1457139:                     return r1;
+ 1457140:                 };
+ 1457141:                 r1 = this;
+ 1457142:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1457143:                 return r1;
+ 1457144:             };
+ 1457145:             r8['setSystemBrightnessAsync'] = r9;
+ 1457146:             r9 = async function() { // Original name: restoreSystemBrightnessAsync, environment: r3
+ 1457147:                 r0 = undefined;
+ 1457148:                 r1 = undefined;
+ 1457149:                 r1 = arguments;
+ 1457150:                 r4 = r1;
+ 1457151:                 r3 = makeAsyncIterator;
+ 1457152:                 r2 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457153:                     r0 = 0;
+ 1457154:                     var _closure1_slot1 = r0;
+ 1457155:                     var _closure1_slot0 = r0;
+ 1457156:                     r1 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457157:                         _fun35980: for(var _fun35980_ip = 0; ; ) switch(_fun35980_ip) {
+ 1457158: case 0:
+ 1457159:                             r0 = _closure1_slot0;
+ 1457160:                             r2 = r0;
+ 1457161:                             r4 = 2;
+ 1457162:                             if(!(r0 !== r4)) { _fun35980_ip = 242; continue _fun35980 }
+ 1457163: case 20:
+ 1457164:                             r0 = arguments[1];
+~~~
+
+#### Hit 4: pseudo-source line 1457152
+
+Nearby function markers: getSystemBrightnessAsync (line 1456892); ?anon_0_getSystemBrightnessAsync (line 1456898); ?anon_0_getSystemBrightnessAsync (line 1456902); setSystemBrightnessAsync (line 1457006); ?anon_0_setSystemBrightnessAsync (line 1457012); ?anon_0_setSystemBrightnessAsync (line 1457018); restoreSystemBrightnessAsync (line 1457146); ?anon_0_restoreSystemBrightnessAsync (line 1457152)
+
+~~~text
+ 1457138:                     };
+ 1457139:                     return r1;
+ 1457140:                 };
+ 1457141:                 r1 = this;
+ 1457142:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1457143:                 return r1;
+ 1457144:             };
+ 1457145:             r8['setSystemBrightnessAsync'] = r9;
+ 1457146:             r9 = async function() { // Original name: restoreSystemBrightnessAsync, environment: r3
+ 1457147:                 r0 = undefined;
+ 1457148:                 r1 = undefined;
+ 1457149:                 r1 = arguments;
+ 1457150:                 r4 = r1;
+ 1457151:                 r3 = makeAsyncIterator;
+ 1457152:                 r2 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457153:                     r0 = 0;
+ 1457154:                     var _closure1_slot1 = r0;
+ 1457155:                     var _closure1_slot0 = r0;
+ 1457156:                     r1 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457157:                         _fun35980: for(var _fun35980_ip = 0; ; ) switch(_fun35980_ip) {
+ 1457158: case 0:
+ 1457159:                             r0 = _closure1_slot0;
+ 1457160:                             r2 = r0;
+ 1457161:                             r4 = 2;
+ 1457162:                             if(!(r0 !== r4)) { _fun35980_ip = 242; continue _fun35980 }
+ 1457163: case 20:
+ 1457164:                             r0 = arguments[1];
+ 1457165:                             r3 = arguments[0];
+ 1457166:                             r5 = r2;
+ 1457167:                             r6 = 3;
+ 1457168:                             if(!(r5 !== r6)) { _fun35980_ip = 209; continue _fun35980 }
+ 1457169: case 39: // try_start_0
+ 1457170:                             r2 = r4;
+~~~
+
+#### Hit 5: pseudo-source line 1457156
+
+Nearby function markers: ?anon_0_getSystemBrightnessAsync (line 1456898); ?anon_0_getSystemBrightnessAsync (line 1456902); setSystemBrightnessAsync (line 1457006); ?anon_0_setSystemBrightnessAsync (line 1457012); ?anon_0_setSystemBrightnessAsync (line 1457018); restoreSystemBrightnessAsync (line 1457146); ?anon_0_restoreSystemBrightnessAsync (line 1457152); ?anon_0_restoreSystemBrightnessAsync (line 1457156)
+
+~~~text
+ 1457142:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1457143:                 return r1;
+ 1457144:             };
+ 1457145:             r8['setSystemBrightnessAsync'] = r9;
+ 1457146:             r9 = async function() { // Original name: restoreSystemBrightnessAsync, environment: r3
+ 1457147:                 r0 = undefined;
+ 1457148:                 r1 = undefined;
+ 1457149:                 r1 = arguments;
+ 1457150:                 r4 = r1;
+ 1457151:                 r3 = makeAsyncIterator;
+ 1457152:                 r2 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457153:                     r0 = 0;
+ 1457154:                     var _closure1_slot1 = r0;
+ 1457155:                     var _closure1_slot0 = r0;
+ 1457156:                     r1 = function* () { // Original name: ?anon_0_restoreSystemBrightnessAsync, environment: r1
+ 1457157:                         _fun35980: for(var _fun35980_ip = 0; ; ) switch(_fun35980_ip) {
+ 1457158: case 0:
+ 1457159:                             r0 = _closure1_slot0;
+ 1457160:                             r2 = r0;
+ 1457161:                             r4 = 2;
+ 1457162:                             if(!(r0 !== r4)) { _fun35980_ip = 242; continue _fun35980 }
+ 1457163: case 20:
+ 1457164:                             r0 = arguments[1];
+ 1457165:                             r3 = arguments[0];
+ 1457166:                             r5 = r2;
+ 1457167:                             r6 = 3;
+ 1457168:                             if(!(r5 !== r6)) { _fun35980_ip = 209; continue _fun35980 }
+ 1457169: case 39: // try_start_0
+ 1457170:                             r2 = r4;
+ 1457171:                             _closure1_slot0 = r4;
+ 1457172:                             r7 = _closure1_slot1;
+ 1457173:                             r5 = 0;
+ 1457174:                             if(!(r5 !== r7)) { _fun35980_ip = 114; continue _fun35980 }
+~~~
+
+#### Hit 6: pseudo-source line 1457206
+
+Nearby function markers: ?anon_0_getSystemBrightnessAsync (line 1456898); ?anon_0_getSystemBrightnessAsync (line 1456902); setSystemBrightnessAsync (line 1457006); ?anon_0_setSystemBrightnessAsync (line 1457012); ?anon_0_setSystemBrightnessAsync (line 1457018); restoreSystemBrightnessAsync (line 1457146); ?anon_0_restoreSystemBrightnessAsync (line 1457152); ?anon_0_restoreSystemBrightnessAsync (line 1457156)
+
+~~~text
+ 1457192:                             r5[0] = r0;
+ 1457193:                             return r5;
+ 1457194: case 105: // try_start_2
+ 1457195:                             r2 = r6;
+ 1457196:                             _closure1_slot0 = r6;
+ 1457197:                             throw r0;
+ 1457198: case 114:
+ 1457199:                             r5 = 1;
+ 1457200:                             if(!(r3 !== r5)) { _fun35980_ip = 189; continue _fun35980 }
+ 1457201: case 121:
+ 1457202:                             if(!(r3 !== r4)) { _fun35980_ip = 170; continue _fun35980 }
+ 1457203: case 125:
+ 1457204:                             r7 = _closure0_slot1;
+ 1457205:                             r8 = r7.default;
+ 1457206:                             r7 = r8.restoreSystemBrightnessAsync;
+ 1457207:                             r7 = r7.bind(r8)();
+ 1457208:                             _closure1_slot1 = r5;
+ 1457209:                             r2 = r5;
+ 1457210:                             _closure1_slot0 = r5;
+ 1457211: case 158: // try_end2
+ 1457212:                             r5 = {'value': null, 'done': false};
+ 1457213:                             r5[0] = r7;
+ 1457214:                             return r5;
+ 1457215: case 170: // try_start_3
+ 1457216:                             r2 = r6;
+ 1457217:                             _closure1_slot0 = r6;
+ 1457218: case 177: // try_end3
+ 1457219:                             r5 = {'value': null, 'done': true};
+ 1457220:                             r5[0] = r0;
+ 1457221:                             return r5;
+ 1457222: case 189: // try_start_4
+ 1457223:                             r2 = r6;
+ 1457224:                             _closure1_slot0 = r6;
+~~~
+
+#### Hit 7: pseudo-source line 1457259
+
+Nearby function markers: ?anon_0_getSystemBrightnessAsync (line 1456898); ?anon_0_getSystemBrightnessAsync (line 1456902); setSystemBrightnessAsync (line 1457006); ?anon_0_setSystemBrightnessAsync (line 1457012); ?anon_0_setSystemBrightnessAsync (line 1457018); restoreSystemBrightnessAsync (line 1457146); ?anon_0_restoreSystemBrightnessAsync (line 1457152); ?anon_0_restoreSystemBrightnessAsync (line 1457156)
+
+~~~text
+ 1457245: case 242:
+ 1457246:                             r0 = 3;
+ 1457247:                             r2 = r0;
+ 1457248:                             _closure1_slot0 = r0;
+ 1457249:                             r9 = 'Generator functions may not be called on executing generators';
+ 1457250:                             r0 = throwTypeError(r10);
+ 1457251:                         }
+ 1457252:                     };
+ 1457253:                     return r1;
+ 1457254:                 };
+ 1457255:                 r1 = this;
+ 1457256:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1457257:                 return r1;
+ 1457258:             };
+ 1457259:             r8['restoreSystemBrightnessAsync'] = r9;
+ 1457260:             r9 = async function() { // Original name: isUsingSystemBrightnessAsync, environment: r3
+ 1457261:                 r0 = undefined;
+ 1457262:                 r1 = undefined;
+ 1457263:                 r1 = arguments;
+ 1457264:                 r4 = r1;
+ 1457265:                 r3 = makeAsyncIterator;
+ 1457266:                 r2 = function* () { // Original name: ?anon_0_isUsingSystemBrightnessAsync, environment: r1
+ 1457267:                     r0 = 0;
+ 1457268:                     var _closure1_slot1 = r0;
+ 1457269:                     var _closure1_slot0 = r0;
+ 1457270:                     r1 = function* () { // Original name: ?anon_0_isUsingSystemBrightnessAsync, environment: r1
+ 1457271:                         _fun35981: for(var _fun35981_ip = 0; ; ) switch(_fun35981_ip) {
+ 1457272: case 0:
+ 1457273:                             r0 = _closure1_slot0;
+ 1457274:                             r2 = r0;
+ 1457275:                             r4 = 2;
+ 1457276:                             if(!(r0 !== r4)) { _fun35981_ip = 242; continue _fun35981 }
+ 1457277: case 20:
+~~~
+
+### \`activateKeepAwakeAsync\`
+
+Source-line hits: **10**
+
+#### Hit 1: pseudo-source line 1061122
+
+Nearby function markers: makePath (line 1060597); sharePaths (line 1060759); ?anon_0_sharePaths (line 1060765); ?anon_0_sharePaths (line 1060783); prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967)
+
+~~~text
+ 1061108:                                 r3 = _closure1_slot6;
+ 1061109:                                 r2 = r3.includes;
+ 1061110:                                 r1 = a0;
+ 1061111:                                 r1 = r2.bind(r3)(r1);
+ 1061112:                                 r0 = !r1;
+ 1061113:                                 return r0;
+ 1061114:                             };
+ 1061115:                             r12 = r14.bind(r15)(r12);
+ 1061116:                             _closure1_slot7 = r12;
+ 1061117:                             r12 = _closure0_slot18;
+ 1061118:                             r12 = r12.getUniqueDeviceId;
+ 1061119:                             r12 = r12.bind(r9)(r13);
+ 1061120:                             _closure1_slot8 = r12;
+ 1061121:                             r8 = _closure0_slot5;
+ 1061122:                             r12 = r8.activateKeepAwakeAsync;
+ 1061123:                             r8 = 'export';
+ 1061124:                             r8 = r12.bind(r9)(r8);
+ 1061125:                             r8 = true;
+ 1061126:                             r8 = r10.bind(r9)(r8);
+ 1061127:                             r8 = new Array(0);
+ 1061128:                             _closure1_slot9 = r8;
+ 1061129:                             r8 = new Array(0);
+ 1061130:                             _closure1_slot10 = r8;
+ 1061131:                             r8 = global;
+ 1061132:                             r9 = r8.Promise;
+ 1061133:                             r8 = r9.all;
+ 1061134:                             r10 = r11.map;
+ 1061135:                             r7 = async function(a0) { // Environment: r7
+ 1061136:                                 r0 = undefined;
+ 1061137:                                 r1 = undefined;
+ 1061138:                                 r1 = arguments;
+ 1061139:                                 r4 = r1;
+ 1061140:                                 r3 = makeAsyncIterator;
+~~~
+
+#### Hit 2: pseudo-source line 1062612
+
+Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
+
+~~~text
+ 1062598:                             r11 = undefined;
+ 1062599:                             if(r10) { _fun34917_ip = 383; continue _fun34917 }
+ 1062600: case 377:
+ 1062601:                             r11 = r9.deleteAfterUpload;
+ 1062602: case 383:
+ 1062603:                             r9 = _closure1_slot7;
+ 1062604:                             r10 = _closure1_slot8;
+ 1062605:                             _env_r9_slot14 = r11;
+ 1062606:                             r11 = _env_r9_slot7;
+ 1062607:                             r12 = r11[r0];
+ 1062608:                             r11 = 'upload';
+ 1062609:                             r11 = r11 + r12;
+ 1062610:                             _env_r9_slot15 = r11;
+ 1062611:                             r11 = _env_r10_slot5;
+ 1062612:                             r12 = r11.activateKeepAwakeAsync;
+ 1062613:                             r11 = _env_r9_slot15;
+ 1062614:                             r11 = r12.bind(r17)(r11);
+ 1062615:                             r10 = _env_r10_slot19;
+ 1062616:                             r16 = r10.uploadFile;
+ 1062617:                             r10 = _env_r9_slot13;
+ 1062618:                             r15 = 'study';
+ 1062619:                             r9 = 'Bring Your Own Bucket';
+ 1062620:                             if(!(r10 === r9)) { _fun34917_ip = 464; continue _fun34917 }
+ 1062621: case 460:
+ 1062622:                             r15 = 'byob';
+ 1062623: case 464:
+ 1062624:                             r9 = _closure1_slot7;
+ 1062625:                             r10 = _closure1_slot8;
+ 1062626:                             r11 = _env_r10_slot18;
+ 1062627:                             r12 = r11.getCustomerId;
+ 1062628:                             r11 = _env_r9_slot3;
+ 1062629:                             r23 = r12.bind(r17)(r11);
+ 1062630:                             r13 = {'studyId': null, 'questionAnswers': null};
+~~~
+
+#### Hit 3: pseudo-source line 1070896
+
+Nearby function markers: clearSync (line 1070717); getAllKeys (line 1070728); delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896)
+
+~~~text
+ 1070882:         var _closure0_slot1 = r1;
+ 1070883:         return r0;
+ 1070884:     };
+ 1070885:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1070886:     r8 = r0.__d;
+ 1070887:     r7 = 2464;
+ 1070888:     r6 = [543, 53, 2465, 2466];
+ 1070889:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1070890:         _fun2471: for(var _fun2471_ip = 0; ; ) switch(_fun2471_ip) {
+ 1070891: case 0:
+ 1070892:             r4 = a1;
+ 1070893:             r6 = a5;
+ 1070894:             var _closure0_slot0 = r6;
+ 1070895:             r3 = a6;
+ 1070896:             r7 = async function() { // Original name: activateKeepAwakeAsync, environment: r2
+ 1070897:                 r0 = undefined;
+ 1070898:                 r1 = undefined;
+ 1070899:                 r1 = arguments;
+ 1070900:                 r4 = r1;
+ 1070901:                 r3 = makeAsyncIterator;
+ 1070902:                 r2 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070903:                     r2 = arguments[0];
+ 1070904:                     var _closure1_slot0 = r2;
+ 1070905:                     r0 = 0;
+ 1070906:                     var _closure1_slot3 = r0;
+ 1070907:                     var _closure1_slot4 = r0;
+ 1070908:                     r1 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070909:                         _fun34954: for(var _fun34954_ip = 0; ; ) switch(_fun34954_ip) {
+ 1070910: case 0:
+ 1070911:                             r0 = _closure1_slot4;
+ 1070912:                             r2 = r0;
+ 1070913:                             r4 = 2;
+ 1070914:                             if(!(r0 !== r4)) { _fun34954_ip = 360; continue _fun34954 }
+~~~
+
+#### Hit 4: pseudo-source line 1070902
+
+Nearby function markers: getAllKeys (line 1070728); delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902)
+
+~~~text
+ 1070888:     r6 = [543, 53, 2465, 2466];
+ 1070889:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1070890:         _fun2471: for(var _fun2471_ip = 0; ; ) switch(_fun2471_ip) {
+ 1070891: case 0:
+ 1070892:             r4 = a1;
+ 1070893:             r6 = a5;
+ 1070894:             var _closure0_slot0 = r6;
+ 1070895:             r3 = a6;
+ 1070896:             r7 = async function() { // Original name: activateKeepAwakeAsync, environment: r2
+ 1070897:                 r0 = undefined;
+ 1070898:                 r1 = undefined;
+ 1070899:                 r1 = arguments;
+ 1070900:                 r4 = r1;
+ 1070901:                 r3 = makeAsyncIterator;
+ 1070902:                 r2 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070903:                     r2 = arguments[0];
+ 1070904:                     var _closure1_slot0 = r2;
+ 1070905:                     r0 = 0;
+ 1070906:                     var _closure1_slot3 = r0;
+ 1070907:                     var _closure1_slot4 = r0;
+ 1070908:                     r1 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070909:                         _fun34954: for(var _fun34954_ip = 0; ; ) switch(_fun34954_ip) {
+ 1070910: case 0:
+ 1070911:                             r0 = _closure1_slot4;
+ 1070912:                             r2 = r0;
+ 1070913:                             r4 = 2;
+ 1070914:                             if(!(r0 !== r4)) { _fun34954_ip = 360; continue _fun34954 }
+ 1070915: case 20:
+ 1070916:                             r0 = arguments[1];
+ 1070917:                             r3 = arguments[0];
+ 1070918:                             r5 = r2;
+ 1070919:                             r6 = 3;
+ 1070920:                             if(!(r5 !== r6)) { _fun34954_ip = 327; continue _fun34954 }
+~~~
+
+#### Hit 5: pseudo-source line 1070908
+
+Nearby function markers: delete (line 1070747); close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908)
+
+~~~text
+ 1070894:             var _closure0_slot0 = r6;
+ 1070895:             r3 = a6;
+ 1070896:             r7 = async function() { // Original name: activateKeepAwakeAsync, environment: r2
+ 1070897:                 r0 = undefined;
+ 1070898:                 r1 = undefined;
+ 1070899:                 r1 = arguments;
+ 1070900:                 r4 = r1;
+ 1070901:                 r3 = makeAsyncIterator;
+ 1070902:                 r2 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070903:                     r2 = arguments[0];
+ 1070904:                     var _closure1_slot0 = r2;
+ 1070905:                     r0 = 0;
+ 1070906:                     var _closure1_slot3 = r0;
+ 1070907:                     var _closure1_slot4 = r0;
+ 1070908:                     r1 = function* () { // Original name: ?anon_0_activateKeepAwakeAsync, environment: r1
+ 1070909:                         _fun34954: for(var _fun34954_ip = 0; ; ) switch(_fun34954_ip) {
+ 1070910: case 0:
+ 1070911:                             r0 = _closure1_slot4;
+ 1070912:                             r2 = r0;
+ 1070913:                             r4 = 2;
+ 1070914:                             if(!(r0 !== r4)) { _fun34954_ip = 360; continue _fun34954 }
+ 1070915: case 20:
+ 1070916:                             r0 = arguments[1];
+ 1070917:                             r3 = arguments[0];
+ 1070918:                             r5 = r2;
+ 1070919:                             r6 = 3;
+ 1070920:                             if(!(r5 !== r6)) { _fun34954_ip = 327; continue _fun34954 }
+ 1070921: case 39: // try_start_0
+ 1070922:                             r2 = r4;
+ 1070923:                             _closure1_slot4 = r4;
+ 1070924:                             r7 = _closure1_slot3;
+ 1070925:                             r5 = 0;
+ 1070926:                             if(!(r5 !== r7)) { _fun34954_ip = 219; continue _fun34954 }
+~~~
+
+#### Hit 6: pseudo-source line 1071494
+
+Nearby function markers: ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
+
+~~~text
+ 1071480:             };
+ 1071481:             r6['useKeepAwake'] = r8;
+ 1071482:             r8 = function() { // Original name: activateKeepAwake, environment: r2
+ 1071483:                 _fun18427: for(var _fun18427_ip = 0; ; ) switch(_fun18427_ip) {
+ 1071484: case 0:
+ 1071485:                     r2 = arguments[0];
+ 1071486:                     r0 = undefined;
+ 1071487:                     if(!(r2 === r0)) { _fun18427_ip = 16; continue _fun18427 }
+ 1071488: case 12:
+ 1071489:                     r2 = _closure0_slot5;
+ 1071490: case 16:
+ 1071491:                     r3 = global;
+ 1071492:                     r5 = r3.console;
+ 1071493:                     r4 = r5.warn;
+ 1071494:                     r3 = '`activateKeepAwake` is deprecated. Use `activateKeepAwakeAsync` instead.';
+ 1071495:                     r3 = r4.bind(r5)(r3);
+ 1071496:                     r1 = _closure0_slot6;
+ 1071497:                     r1 = r1.bind(r0)(r2);
+ 1071498:                     return r1;
+ 1071499:                 }
+ 1071500:             };
+ 1071501:             r6['activateKeepAwake'] = r8;
+ 1071502:             r6['activateKeepAwakeAsync'] = r7;
+ 1071503:             r6['deactivateKeepAwake'] = r5;
+ 1071504:             r5 = function(a0, a1) { // Original name: addListener, environment: r2
+ 1071505:                 _fun18430: for(var _fun18430_ip = 0; ; ) switch(_fun18430_ip) {
+ 1071506: case 0:
+ 1071507:                     r0 = _closure0_slot3;
+ 1071508:                     r1 = r0.default;
+ 1071509:                     r1 = r1.addListenerForTag;
+ 1071510:                     if(r1) { _fun18430_ip = 56; continue _fun18430 }
+ 1071511: case 21:
+ 1071512:                     r1 = _closure0_slot1;
+~~~
+
+#### Hit 7: pseudo-source line 1071502
+
+Nearby function markers: ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
+
+~~~text
+ 1071488: case 12:
+ 1071489:                     r2 = _closure0_slot5;
+ 1071490: case 16:
+ 1071491:                     r3 = global;
+ 1071492:                     r5 = r3.console;
+ 1071493:                     r4 = r5.warn;
+ 1071494:                     r3 = '`activateKeepAwake` is deprecated. Use `activateKeepAwakeAsync` instead.';
+ 1071495:                     r3 = r4.bind(r5)(r3);
+ 1071496:                     r1 = _closure0_slot6;
+ 1071497:                     r1 = r1.bind(r0)(r2);
+ 1071498:                     return r1;
+ 1071499:                 }
+ 1071500:             };
+ 1071501:             r6['activateKeepAwake'] = r8;
+ 1071502:             r6['activateKeepAwakeAsync'] = r7;
+ 1071503:             r6['deactivateKeepAwake'] = r5;
+ 1071504:             r5 = function(a0, a1) { // Original name: addListener, environment: r2
+ 1071505:                 _fun18430: for(var _fun18430_ip = 0; ; ) switch(_fun18430_ip) {
+ 1071506: case 0:
+ 1071507:                     r0 = _closure0_slot3;
+ 1071508:                     r1 = r0.default;
+ 1071509:                     r1 = r1.addListenerForTag;
+ 1071510:                     if(r1) { _fun18430_ip = 56; continue _fun18430 }
+ 1071511: case 21:
+ 1071512:                     r1 = _closure0_slot1;
+ 1071513:                     r5 = r1.UnavailabilityError;
+ 1071514:                     r3 = Object.create(r5.prototype);
+ 1071515:                     r6 = 'addListenerForTag';
+ 1071516:                     r7 = 'ExpoKeepAwake';
+ 1071517:                     r8 = r3;
+ 1071518:                     r1 = new r9[r5](r8, r7, r6);
+ 1071519:                     r1 = r1 instanceof Object ? r1 : r3;
+ 1071520:                     throw r1;
+~~~
+
+#### Hit 8: pseudo-source line 1350021
+
+Nearby function markers: submitPort (line 1349427); onPress (line 1349524); startServer (line 1349837); ?anon_0_startServer (line 1349843); ?anon_0_startServer (line 1349848)
+
+~~~text
+ 1350007: case 516:
+ 1350008:                                     r19 = _closure2_slot0;
+ 1350009:                                     r18 = _closure2_slot1;
+ 1350010:                                     r20 = _closure1_slot5;
+ 1350011:                                     r19 = _env_r19_slot0;
+ 1350012:                                     r19 = r20.bind(r15)(r19);
+ 1350013:                                     r20 = _closure1_slot7;
+ 1350014:                                     r19 = _closure1_slot21;
+ 1350015:                                     r19 = r20.bind(r15)(r19);
+ 1350016:                                     r19 = _closure1_slot4;
+ 1350017:                                     r19 = r19.bind(r15)(r13);
+ 1350018:                                     r19 = _closure1_slot17;
+ 1350019:                                     r19['current'] = r13;
+ 1350020:                                     r19 = _closure1_slot4;
+ 1350021:                                     r19 = r19.activateKeepAwakeAsync;
+ 1350022:                                     r18 = _closure1_slot19;
+ 1350023:                                     r20 = r19.bind(r15)(r18);
+ 1350024:                                     r19 = r20.catch;
+ 1350025:                                     r18 = function() {
+ 1350026:                                         r0 = undefined;
+ 1350027:                                         return r0;
+ 1350028:                                     };
+ 1350029:                                     r19 = r19.bind(r20)(r18);
+ 1350030:                                     _closure2_slot4 = r9;
+ 1350031:                                     r2 = r5;
+ 1350032:                                     _closure2_slot5 = r5;
+ 1350033: case 618: // try_end3
+ 1350034:                                     r18 = {'value': null, 'done': false};
+ 1350035:                                     r18[0] = r19;
+ 1350036:                                     return r18;
+ 1350037: case 630: // try_start_4
+ 1350038:                                     r18 = _closure2_slot1;
+ 1350039:                                     r18 = _closure1_slot16;
+~~~
+
+#### Hit 9: pseudo-source line 1361245
+
+Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
+
+~~~text
+ 1361231: case 324:
+ 1361232:                             r23 = _closure1_slot7;
+ 1361233:                             _env_r23_slot6 = r0;
+ 1361234:                             r23 = _env_r23_slot6;
+ 1361235:                             r23 = r23.length;
+ 1361236:                             if(!(r23 !== r22)) { _fun35690_ip = 536; continue _fun35690 }
+ 1361237: case 348:
+ 1361238:                             r23 = _closure1_slot7;
+ 1361239:                             r24 = _closure1_slot8;
+ 1361240:                             r25 = _env_r23_slot0;
+ 1361241:                             r25 = r25.path;
+ 1361242:                             r25 = r9 + r25;
+ 1361243:                             _env_r23_slot7 = r25;
+ 1361244:                             r24 = _env_r24_slot3;
+ 1361245:                             r24 = r24.activateKeepAwakeAsync;
+ 1361246:                             r23 = _env_r23_slot7;
+ 1361247:                             r23 = r24.bind(r16)(r23);
+ 1361248:                             r23 = _closure1_slot7;
+ 1361249:                             r24 = _closure1_slot8;
+ 1361250:                             _closure1_slot10 = r5;
+ 1361251:                             r25 = _env_r24_slot8;
+ 1361252:                             r29 = r25.uploadFile;
+ 1361253:                             r26 = _env_r24_slot7;
+ 1361254:                             r27 = r26.getCustomerId;
+ 1361255:                             r26 = _env_r23_slot1;
+ 1361256:                             r35 = r27.bind(r16)(r26);
+ 1361257:                             r27 = {'createdOn': null, 'tags': null};
+ 1361258:                             r26 = _env_r23_slot0;
+ 1361259:                             r26 = r26.date;
+ 1361260:                             r27[0] = r26;
+ 1361261:                             r25 = r25.urlEncodeJson;
+ 1361262:                             r26 = _env_r24_slot20;
+ 1361263:                             r24 = _env_r23_slot0;
+~~~
+
+#### Hit 10: pseudo-source line 1440101
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069)
+
+~~~text
+ 1440087: case 56:
+ 1440088:                             if(!(r3 !== r4)) { _fun35905_ip = 187; continue _fun35905 }
+ 1440089: case 63:
+ 1440090:                             r8 = _closure1_slot0;
+ 1440091:                             r10 = _closure1_slot1;
+ 1440092:                             r7 = _closure0_slot14;
+ 1440093:                             r7 = r7.setProximityLock;
+ 1440094:                             r9 = undefined;
+ 1440095:                             r7 = r7.bind(r9)(r10);
+ 1440096:                             _closure0_slot143 = r8;
+ 1440097:                             r7 = 'Off';
+ 1440098:                             if(!(r8 !== r7)) { _fun35905_ip = 172; continue _fun35905 }
+ 1440099: case 103:
+ 1440100:                             r7 = _closure0_slot9;
+ 1440101:                             r7 = r7.activateKeepAwakeAsync;
+ 1440102:                             r7 = r7.bind(r9)();
+ 1440103:                             r7 = 'On';
+ 1440104:                             if(!(r8 !== r7)) { _fun35905_ip = 157; continue _fun35905 }
+ 1440105: case 125:
+ 1440106:                             r8 = _closure0_slot7;
+ 1440107:                             r7 = r8.setBrightnessAsync;
+ 1440108:                             r5 = 0;
+ 1440109:                             r5 = r7.bind(r8)(r5);
+ 1440110:                             r2 = r6;
+ 1440111:                             _closure1_slot2 = r6;
+ 1440112: case 149: // try_end0
+ 1440113:                             r5 = {'value': undefined, 'done': true};
+ 1440114:                             return r5;
+ 1440115: case 157: // try_start_1
+ 1440116:                             r2 = r6;
+ 1440117:                             _closure1_slot2 = r6;
+ 1440118: case 164: // try_end1
+ 1440119:                             r5 = {'value': undefined, 'done': true};
+~~~
+
+### \`deactivateKeepAwake\`
+
+Source-line hits: **13**
+
+#### Hit 1: pseudo-source line 1060995
+
+Nearby function markers: TouchIcon (line 1060487); makePath (line 1060597); sharePaths (line 1060759); ?anon_0_sharePaths (line 1060765); ?anon_0_sharePaths (line 1060783); prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967)
+
+~~~text
+ 1060981:                             r2 = r4;
+ 1060982:                             _closure1_slot9 = r4;
+ 1060983:                             r5 = _closure1_slot8;
+ 1060984:                             r7 = 0;
+ 1060985:                             if(!(r7 !== r5)) { _fun34916_ip = 283; continue _fun34916 }
+ 1060986: case 59:
+ 1060987:                             r5 = 1;
+ 1060988:                             if(!(r3 !== r5)) { _fun34916_ip = 274; continue _fun34916 }
+ 1060989: case 69:
+ 1060990:                             if(!(r3 !== r4)) { _fun34916_ip = 255; continue _fun34916 }
+ 1060991: case 76:
+ 1060992:                             r5 = _closure1_slot6;
+ 1060993:                             r8 = _closure1_slot7;
+ 1060994:                             r8 = _env_r8_slot5;
+ 1060995:                             r9 = r8.deactivateKeepAwake;
+ 1060996:                             r8 = 'export';
+ 1060997:                             r10 = undefined;
+ 1060998:                             r8 = r9.bind(r10)(r8);
+ 1060999:                             r9 = _env_r5_slot4;
+ 1061000:                             r8 = false;
+ 1061001:                             r8 = r9.bind(r10)(r8);
+ 1061002:                             r5 = _env_r5_slot10;
+ 1061003:                             r5 = r5.length;
+ 1061004:                             if(!(r5 > r7)) { _fun34916_ip = 228; continue _fun34916 }
+ 1061005: case 129:
+ 1061006:                             r5 = _closure1_slot6;
+ 1061007:                             r7 = _closure1_slot7;
+ 1061008:                             r8 = _env_r7_slot10;
+ 1061009:                             r9 = r8.Alert;
+ 1061010:                             r8 = r9.alert;
+ 1061011:                             r10 = _env_r7_slot28;
+ 1061012:                             r12 = r10.i18n;
+ 1061013:                             r11 = r12.t;
+~~~
+
+#### Hit 2: pseudo-source line 1062507
+
+Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
+
+~~~text
+ 1062493:                             r5 = 1;
+ 1062494:                             if(!(r5 !== r7)) { _fun34917_ip = 690; continue _fun34917 }
+ 1062495: case 69:
+ 1062496:                             if(!(r4 !== r7)) { _fun34917_ip = 265; continue _fun34917 }
+ 1062497: case 76:
+ 1062498:                             if(!(r6 !== r7)) { _fun34917_ip = 171; continue _fun34917 }
+ 1062499: case 80:
+ 1062500:                             if(!(r3 !== r5)) { _fun34917_ip = 162; continue _fun34917 }
+ 1062501: case 84:
+ 1062502:                             if(!(r3 !== r4)) { _fun34917_ip = 143; continue _fun34917 }
+ 1062503: case 88:
+ 1062504:                             r7 = _closure1_slot7;
+ 1062505:                             r9 = _closure1_slot8;
+ 1062506:                             r9 = _env_r9_slot5;
+ 1062507:                             r11 = r9.deactivateKeepAwake;
+ 1062508:                             r9 = _env_r7_slot15;
+ 1062509:                             r10 = undefined;
+ 1062510:                             r9 = r11.bind(r10)(r9);
+ 1062511:                             r9 = _env_r7_slot2;
+ 1062512:                             r7 = false;
+ 1062513:                             r7 = r9.bind(r10)(r7);
+ 1062514:                             r2 = r6;
+ 1062515:                             _closure1_slot10 = r6;
+ 1062516: case 135: // try_end0
+ 1062517:                             r7 = {'value': undefined, 'done': true};
+ 1062518:                             return r7;
+ 1062519: case 143: // try_start_1
+ 1062520:                             r2 = r6;
+ 1062521:                             _closure1_slot10 = r6;
+ 1062522: case 150: // try_end1
+ 1062523:                             r7 = {'value': null, 'done': true};
+ 1062524:                             r7[0] = r0;
+ 1062525:                             return r7;
+~~~
+
+#### Hit 3: pseudo-source line 1071056
+
+Nearby function markers: close (line 1070757); ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056)
+
+~~~text
+ 1071042:                             _closure1_slot4 = r0;
+ 1071043:                             r11 = 'Generator functions may not be called on executing generators';
+ 1071044:                             r0 = throwTypeError(r12);
+ 1071045:                         }
+ 1071046:                     };
+ 1071047:                     r2 = r1.next;
+ 1071048:                     r2 = r2.bind(r1)();
+ 1071049:                     return r1;
+ 1071050:                 };
+ 1071051:                 r1 = this;
+ 1071052:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1071053:                 return r1;
+ 1071054:             };
+ 1071055:             var _closure0_slot6 = r7;
+ 1071056:             r5 = async function() { // Original name: deactivateKeepAwake, environment: r2
+ 1071057:                 r0 = undefined;
+ 1071058:                 r1 = undefined;
+ 1071059:                 r1 = arguments;
+ 1071060:                 r4 = r1;
+ 1071061:                 r3 = makeAsyncIterator;
+ 1071062:                 r2 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071063:                     r2 = arguments[0];
+ 1071064:                     var _closure1_slot0 = r2;
+ 1071065:                     r0 = 0;
+ 1071066:                     var _closure1_slot3 = r0;
+ 1071067:                     var _closure1_slot4 = r0;
+ 1071068:                     r1 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071069:                         _fun34955: for(var _fun34955_ip = 0; ; ) switch(_fun34955_ip) {
+ 1071070: case 0:
+ 1071071:                             r0 = _closure1_slot4;
+ 1071072:                             r2 = r0;
+ 1071073:                             r4 = 2;
+ 1071074:                             if(!(r0 !== r4)) { _fun34955_ip = 360; continue _fun34955 }
+~~~
+
+#### Hit 4: pseudo-source line 1071062
+
+Nearby function markers: ?anon_0_close (line 1070763); ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062)
+
+~~~text
+ 1071048:                     r2 = r2.bind(r1)();
+ 1071049:                     return r1;
+ 1071050:                 };
+ 1071051:                 r1 = this;
+ 1071052:                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1071053:                 return r1;
+ 1071054:             };
+ 1071055:             var _closure0_slot6 = r7;
+ 1071056:             r5 = async function() { // Original name: deactivateKeepAwake, environment: r2
+ 1071057:                 r0 = undefined;
+ 1071058:                 r1 = undefined;
+ 1071059:                 r1 = arguments;
+ 1071060:                 r4 = r1;
+ 1071061:                 r3 = makeAsyncIterator;
+ 1071062:                 r2 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071063:                     r2 = arguments[0];
+ 1071064:                     var _closure1_slot0 = r2;
+ 1071065:                     r0 = 0;
+ 1071066:                     var _closure1_slot3 = r0;
+ 1071067:                     var _closure1_slot4 = r0;
+ 1071068:                     r1 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071069:                         _fun34955: for(var _fun34955_ip = 0; ; ) switch(_fun34955_ip) {
+ 1071070: case 0:
+ 1071071:                             r0 = _closure1_slot4;
+ 1071072:                             r2 = r0;
+ 1071073:                             r4 = 2;
+ 1071074:                             if(!(r0 !== r4)) { _fun34955_ip = 360; continue _fun34955 }
+ 1071075: case 20:
+ 1071076:                             r0 = arguments[1];
+ 1071077:                             r3 = arguments[0];
+ 1071078:                             r5 = r2;
+ 1071079:                             r6 = 3;
+ 1071080:                             if(!(r5 !== r6)) { _fun34955_ip = 327; continue _fun34955 }
+~~~
+
+#### Hit 5: pseudo-source line 1071068
+
+Nearby function markers: ?anon_0_close (line 1070769); closeSync (line 1070873); activateKeepAwakeAsync (line 1070896); ?anon_0_activateKeepAwakeAsync (line 1070902); ?anon_0_activateKeepAwakeAsync (line 1070908); deactivateKeepAwake (line 1071056); ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068)
+
+~~~text
+ 1071054:             };
+ 1071055:             var _closure0_slot6 = r7;
+ 1071056:             r5 = async function() { // Original name: deactivateKeepAwake, environment: r2
+ 1071057:                 r0 = undefined;
+ 1071058:                 r1 = undefined;
+ 1071059:                 r1 = arguments;
+ 1071060:                 r4 = r1;
+ 1071061:                 r3 = makeAsyncIterator;
+ 1071062:                 r2 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071063:                     r2 = arguments[0];
+ 1071064:                     var _closure1_slot0 = r2;
+ 1071065:                     r0 = 0;
+ 1071066:                     var _closure1_slot3 = r0;
+ 1071067:                     var _closure1_slot4 = r0;
+ 1071068:                     r1 = function* () { // Original name: ?anon_0_deactivateKeepAwake, environment: r1
+ 1071069:                         _fun34955: for(var _fun34955_ip = 0; ; ) switch(_fun34955_ip) {
+ 1071070: case 0:
+ 1071071:                             r0 = _closure1_slot4;
+ 1071072:                             r2 = r0;
+ 1071073:                             r4 = 2;
+ 1071074:                             if(!(r0 !== r4)) { _fun34955_ip = 360; continue _fun34955 }
+ 1071075: case 20:
+ 1071076:                             r0 = arguments[1];
+ 1071077:                             r3 = arguments[0];
+ 1071078:                             r5 = r2;
+ 1071079:                             r6 = 3;
+ 1071080:                             if(!(r5 !== r6)) { _fun34955_ip = 327; continue _fun34955 }
+ 1071081: case 39: // try_start_0
+ 1071082:                             r2 = r4;
+ 1071083:                             _closure1_slot4 = r4;
+ 1071084:                             r7 = _closure1_slot3;
+ 1071085:                             r5 = 0;
+ 1071086:                             if(!(r5 !== r7)) { _fun34955_ip = 219; continue _fun34955 }
+~~~
+
+#### Hit 6: pseudo-source line 1071503
+
+Nearby function markers: ?anon_0_deactivateKeepAwake (line 1071062); ?anon_0_deactivateKeepAwake (line 1071068); get (line 1071225); isAvailableAsync (line 1071232); ?anon_0_isAvailableAsync (line 1071238); ?anon_0_isAvailableAsync (line 1071242); useKeepAwake (line 1071356); activateKeepAwake (line 1071482)
+
+~~~text
+ 1071489:                     r2 = _closure0_slot5;
+ 1071490: case 16:
+ 1071491:                     r3 = global;
+ 1071492:                     r5 = r3.console;
+ 1071493:                     r4 = r5.warn;
+ 1071494:                     r3 = '`activateKeepAwake` is deprecated. Use `activateKeepAwakeAsync` instead.';
+ 1071495:                     r3 = r4.bind(r5)(r3);
+ 1071496:                     r1 = _closure0_slot6;
+ 1071497:                     r1 = r1.bind(r0)(r2);
+ 1071498:                     return r1;
+ 1071499:                 }
+ 1071500:             };
+ 1071501:             r6['activateKeepAwake'] = r8;
+ 1071502:             r6['activateKeepAwakeAsync'] = r7;
+ 1071503:             r6['deactivateKeepAwake'] = r5;
+ 1071504:             r5 = function(a0, a1) { // Original name: addListener, environment: r2
+ 1071505:                 _fun18430: for(var _fun18430_ip = 0; ; ) switch(_fun18430_ip) {
+ 1071506: case 0:
+ 1071507:                     r0 = _closure0_slot3;
+ 1071508:                     r1 = r0.default;
+ 1071509:                     r1 = r1.addListenerForTag;
+ 1071510:                     if(r1) { _fun18430_ip = 56; continue _fun18430 }
+ 1071511: case 21:
+ 1071512:                     r1 = _closure0_slot1;
+ 1071513:                     r5 = r1.UnavailabilityError;
+ 1071514:                     r3 = Object.create(r5.prototype);
+ 1071515:                     r6 = 'addListenerForTag';
+ 1071516:                     r7 = 'ExpoKeepAwake';
+ 1071517:                     r8 = r3;
+ 1071518:                     r1 = new r9[r5](r8, r7, r6);
+ 1071519:                     r1 = r1 instanceof Object ? r1 : r3;
+ 1071520:                     throw r1;
+ 1071521: case 56:
+~~~
+
+#### Hit 7: pseudo-source line 1348895
+
+Nearby function markers: MainButton (line 1348361); Tip (line 1348404); FileServerScreen (line 1348447); ?anon_0_ (line 1348864); ?anon_0_ (line 1348868)
+
+~~~text
+ 1348881: case 39: // try_start_0
+ 1348882:                                     r2 = r4;
+ 1348883:                                     _closure2_slot3 = r4;
+ 1348884:                                     r7 = _closure2_slot2;
+ 1348885:                                     r5 = 0;
+ 1348886:                                     if(!(r5 !== r7)) { _fun37989_ip = 188; continue _fun37989 }
+ 1348887: case 59:
+ 1348888:                                     r5 = 1;
+ 1348889:                                     if(!(r3 !== r5)) { _fun37989_ip = 179; continue _fun37989 }
+ 1348890: case 66:
+ 1348891:                                     if(!(r3 !== r4)) { _fun37989_ip = 160; continue _fun37989 }
+ 1348892: case 70:
+ 1348893:                                     r5 = _closure2_slot1;
+ 1348894:                                     r8 = _closure1_slot4;
+ 1348895:                                     r9 = r8.deactivateKeepAwake;
+ 1348896:                                     r7 = _closure1_slot19;
+ 1348897:                                     r8 = undefined;
+ 1348898:                                     r10 = r9.bind(r8)(r7);
+ 1348899:                                     r9 = r10.catch;
+ 1348900:                                     r7 = function() {
+ 1348901:                                         r0 = undefined;
+ 1348902:                                         return r0;
+ 1348903:                                     };
+ 1348904:                                     r7 = r9.bind(r10)(r7);
+ 1348905:                                     r9 = _env_r5_slot4;
+ 1348906:                                     r7 = false;
+ 1348907:                                     r7 = r9.bind(r8)(r7);
+ 1348908:                                     r9 = _env_r5_slot5;
+ 1348909:                                     r7 = null;
+ 1348910:                                     r9 = r9.bind(r8)(r7);
+ 1348911:                                     r5 = _env_r5_slot7;
+ 1348912:                                     r5 = r5.bind(r8)(r7);
+ 1348913:                                     r2 = r6;
+~~~
+
+#### Hit 8: pseudo-source line 1349059
+
+Nearby function markers: ?anon_0_ (line 1348864); ?anon_0_ (line 1348868); onStats (line 1349016); onServerError (line 1349024); onStopped (line 1349048)
+
+~~~text
+ 1349045:                             }
+ 1349046:                         };
+ 1349047:                         var _closure2_slot2 = r7;
+ 1349048:                         r5 = function() { // Original name: onStopped, environment: r3
+ 1349049:                             _fun35657: for(var _fun35657_ip = 0; ; ) switch(_fun35657_ip) {
+ 1349050: case 0:
+ 1349051:                                 r2 = _closure0_slot16;
+ 1349052:                                 r2 = r2.getFileServerStatus;
+ 1349053:                                 r0 = undefined;
+ 1349054:                                 r2 = r2.bind(r0)();
+ 1349055:                                 r2 = r2.running;
+ 1349056:                                 if(r2) { _fun35657_ip = 96; continue _fun35657 }
+ 1349057: case 28:
+ 1349058:                                 r4 = _closure0_slot4;
+ 1349059:                                 r4 = r4.deactivateKeepAwake;
+ 1349060:                                 r3 = _closure0_slot19;
+ 1349061:                                 r5 = r4.bind(r0)(r3);
+ 1349062:                                 r4 = r5.catch;
+ 1349063:                                 r3 = function() {
+ 1349064:                                     r0 = undefined;
+ 1349065:                                     return r0;
+ 1349066:                                 };
+ 1349067:                                 r3 = r4.bind(r5)(r3);
+ 1349068:                                 r3 = _closure1_slot4;
+ 1349069:                                 r1 = false;
+ 1349070:                                 r3 = r3.bind(r0)(r1);
+ 1349071:                                 r3 = _closure1_slot5;
+ 1349072:                                 r1 = null;
+ 1349073:                                 r3 = r3.bind(r0)(r1);
+ 1349074:                                 r2 = _closure1_slot7;
+ 1349075:                                 r2 = r2.bind(r0)(r1);
+ 1349076: case 96:
+ 1349077:                                 return r0;
+~~~
+
+#### Hit 9: pseudo-source line 1349901
+
+Nearby function markers: submitPort (line 1349427); onPress (line 1349524); startServer (line 1349837); ?anon_0_startServer (line 1349843); ?anon_0_startServer (line 1349848)
+
+~~~text
+ 1349887:                                     if(!(r3 !== r4)) { _fun37992_ip = 207; continue _fun37992 }
+ 1349888: case 124:
+ 1349889:                                     r18 = _closure2_slot1;
+ 1349890:                                     r18 = _env_r18_slot18;
+ 1349891:                                     r18 = r18.current;
+ 1349892:                                     if(!r18) { _fun37992_ip = 156; continue _fun37992 }
+ 1349893: case 140:
+ 1349894:                                     r18 = _closure2_slot1;
+ 1349895:                                     r18 = _env_r18_slot17;
+ 1349896:                                     r18 = r18.current;
+ 1349897:                                     if(r18) { _fun37992_ip = 198; continue _fun37992 }
+ 1349898: case 156:
+ 1349899:                                     r18 = _closure2_slot1;
+ 1349900:                                     r19 = _closure1_slot4;
+ 1349901:                                     r19 = r19.deactivateKeepAwake;
+ 1349902:                                     r18 = _closure1_slot19;
+ 1349903:                                     r20 = r19.bind(r15)(r18);
+ 1349904:                                     r19 = r20.catch;
+ 1349905:                                     r18 = function() {
+ 1349906:                                         r0 = undefined;
+ 1349907:                                         return r0;
+ 1349908:                                     };
+ 1349909:                                     r18 = r19.bind(r20)(r18);
+ 1349910: case 198:
+ 1349911:                                     _closure2_slot3 = r5;
+ 1349912:                                     _fun37992_ip = 818; continue _fun37992;
+ 1349913: case 207:
+ 1349914:                                     _closure2_slot3 = r17;
+ 1349915:                                     r18 = _closure2_slot1;
+ 1349916:                                     r19 = _closure1_slot19;
+ 1349917:                                     r19['current'] = r14;
+ 1349918:                                     r18 = _closure1_slot18;
+ 1349919:                                     r18 = r18.current;
+~~~
+
+#### Hit 10: pseudo-source line 1361183
+
+Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
+
+~~~text
+ 1361169:                             if(!(r22 !== r23)) { _fun35690_ip = 666; continue _fun35690 }
+ 1361170: case 111:
+ 1361171:                             if(!(r5 !== r23)) { _fun35690_ip = 310; continue _fun35690 }
+ 1361172: case 118:
+ 1361173:                             if(!(r4 !== r23)) { _fun35690_ip = 270; continue _fun35690 }
+ 1361174: case 125:
+ 1361175:                             if(!(r3 !== r5)) { _fun35690_ip = 261; continue _fun35690 }
+ 1361176: case 132:
+ 1361177:                             if(!(r3 !== r4)) { _fun35690_ip = 211; continue _fun35690 }
+ 1361178: case 136:
+ 1361179:                             _closure1_slot10 = r22;
+ 1361180:                             r23 = _closure1_slot7;
+ 1361181:                             r24 = _closure1_slot8;
+ 1361182:                             r24 = _env_r24_slot3;
+ 1361183:                             r24 = r24.deactivateKeepAwake;
+ 1361184:                             r23 = _env_r23_slot7;
+ 1361185:                             r23 = r24.bind(r16)(r23);
+ 1361186:                             r23 = _closure1_slot7;
+ 1361187:                             r24 = _closure1_slot8;
+ 1361188:                             r23 = _env_r23_slot3;
+ 1361189:                             r23 = r23.bind(r16)(r10);
+ 1361190:                             r23 = _env_r24_slot21;
+ 1361191:                             r23 = r23 - r5;
+ 1361192:                             _env_r24_slot21 = r23;
+ 1361193:                             r2 = r7;
+ 1361194:                             _closure1_slot12 = r7;
+ 1361195: case 203: // try_end0
+ 1361196:                             r23 = {'value': undefined, 'done': true};
+ 1361197:                             return r23;
+ 1361198: case 211: // try_start_1
+ 1361199:                             _closure1_slot10 = r22;
+ 1361200:                             r23 = _closure1_slot7;
+ 1361201:                             r24 = _closure1_slot8;
+~~~
+
+#### Hit 11: pseudo-source line 1361203
+
+Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
+
+~~~text
+ 1361189:                             r23 = r23.bind(r16)(r10);
+ 1361190:                             r23 = _env_r24_slot21;
+ 1361191:                             r23 = r23 - r5;
+ 1361192:                             _env_r24_slot21 = r23;
+ 1361193:                             r2 = r7;
+ 1361194:                             _closure1_slot12 = r7;
+ 1361195: case 203: // try_end0
+ 1361196:                             r23 = {'value': undefined, 'done': true};
+ 1361197:                             return r23;
+ 1361198: case 211: // try_start_1
+ 1361199:                             _closure1_slot10 = r22;
+ 1361200:                             r23 = _closure1_slot7;
+ 1361201:                             r24 = _closure1_slot8;
+ 1361202:                             r24 = _env_r24_slot3;
+ 1361203:                             r24 = r24.deactivateKeepAwake;
+ 1361204:                             r23 = _env_r23_slot7;
+ 1361205:                             r23 = r24.bind(r16)(r23);
+ 1361206:                             r2 = r7;
+ 1361207:                             _closure1_slot12 = r7;
+ 1361208: case 249: // try_end1
+ 1361209:                             r23 = {'value': null, 'done': true};
+ 1361210:                             r23[0] = r0;
+ 1361211:                             return r23;
+ 1361212: case 261: // try_start_2
+ 1361213:                             r2 = r7;
+ 1361214:                             _closure1_slot12 = r7;
+ 1361215:                             throw r0;
+ 1361216: case 270:
+ 1361217:                             r24 = _closure1_slot7;
+ 1361218:                             r25 = _closure1_slot8;
+ 1361219:                             r23 = _closure1_slot9;
+ 1361220:                             r6 = r23;
+ 1361221:                             _closure1_slot10 = r22;
+~~~
+
+#### Hit 12: pseudo-source line 1361223
+
+Nearby function markers: createDismissEvtParams (line 1360815); createNeutralEvtParams (line 1360835); CloudRecordingUploadScreen (line 1360867); Recordings (line 1360970); getTags (line 1361098); uploadItem (line 1361112); ?anon_2_uploadItem (line 1361118); ?anon_2_uploadItem (line 1361137)
+
+~~~text
+ 1361209:                             r23 = {'value': null, 'done': true};
+ 1361210:                             r23[0] = r0;
+ 1361211:                             return r23;
+ 1361212: case 261: // try_start_2
+ 1361213:                             r2 = r7;
+ 1361214:                             _closure1_slot12 = r7;
+ 1361215:                             throw r0;
+ 1361216: case 270:
+ 1361217:                             r24 = _closure1_slot7;
+ 1361218:                             r25 = _closure1_slot8;
+ 1361219:                             r23 = _closure1_slot9;
+ 1361220:                             r6 = r23;
+ 1361221:                             _closure1_slot10 = r22;
+ 1361222:                             r25 = _env_r25_slot3;
+ 1361223:                             r25 = r25.deactivateKeepAwake;
+ 1361224:                             r24 = _env_r24_slot7;
+ 1361225:                             r24 = r25.bind(r16)(r24);
+ 1361226:                             throw r23;
+ 1361227: case 310:
+ 1361228:                             if(!(r3 !== r5)) { _fun35690_ip = 657; continue _fun35690 }
+ 1361229: case 317:
+ 1361230:                             if(!(r3 !== r4)) { _fun35690_ip = 638; continue _fun35690 }
+ 1361231: case 324:
+ 1361232:                             r23 = _closure1_slot7;
+ 1361233:                             _env_r23_slot6 = r0;
+ 1361234:                             r23 = _env_r23_slot6;
+ 1361235:                             r23 = r23.length;
+ 1361236:                             if(!(r23 !== r22)) { _fun35690_ip = 536; continue _fun35690 }
+ 1361237: case 348:
+ 1361238:                             r23 = _closure1_slot7;
+ 1361239:                             r24 = _closure1_slot8;
+ 1361240:                             r25 = _env_r23_slot0;
+ 1361241:                             r25 = r25.path;
+~~~
+
+#### Hit 13: pseudo-source line 1440196
+
+Nearby function markers: mqttPushData (line 1439661); disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172)
+
+~~~text
+ 1440182:                     r3 = _closure0_slot142;
+ 1440183:                     if(!r3) { _fun21609_ip = 56; continue _fun21609 }
+ 1440184: case 35:
+ 1440185:                     r3 = global;
+ 1440186:                     r4 = r3.clearTimeout;
+ 1440187:                     r3 = _closure0_slot142;
+ 1440188:                     r3 = r4.bind(r0)(r3);
+ 1440189:                     _closure0_slot142 = r1;
+ 1440190: case 56:
+ 1440191:                     r4 = a0;
+ 1440192:                     r3 = 'Off';
+ 1440193:                     if(!(r4 !== r3)) { _fun21609_ip = 107; continue _fun21609 }
+ 1440194: case 67:
+ 1440195:                     r3 = _closure0_slot9;
+ 1440196:                     r3 = r3.deactivateKeepAwake;
+ 1440197:                     r3 = r3.bind(r0)();
+ 1440198:                     r3 = 'On';
+ 1440199:                     if(!(r4 !== r3)) { _fun21609_ip = 105; continue _fun21609 }
+ 1440200: case 89:
+ 1440201:                     r3 = _closure0_slot7;
+ 1440202:                     r2 = r3.restoreSystemBrightnessAsync;
+ 1440203:                     r2 = r2.bind(r3)();
+ 1440204:                     return r0;
+ 1440205: case 105:
+ 1440206:                     return r0;
+ 1440207: case 107:
+ 1440208:                     return r0;
+ 1440209:                 }
+ 1440210:             };
+ 1440211:             var _closure0_slot145 = r7;
+ 1440212:             r7 = async function(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13) { // Original name: toggleRecording, environment: r6
+ 1440213:                 r0 = undefined;
+ 1440214:                 r2 = undefined;
+~~~
+
+### \`_closure1_slot53\`
+
+Source-line hits: **113**
+
+#### Hit 1: pseudo-source line 597974
+
+Nearby function markers: ctor (line 597505); literal (line 597525); class (line 597593); any (line 597780); end (line 597785); other (line 597790); peg$parse (line 597933); peg$parsetransforms (line 597939)
+
+~~~text
+  597960:                         r9 = r6.push;
+  597961:                         r9 = r9.bind(r6)(r8);
+  597962:                         r9 = _closure1_slot56;
+  597963:                         r8 = r9.bind(r0)();
+  597964:                         r5 = _closure1_slot1;
+  597965:                         if(r8 !== r5) { _fun25774_ip = 59; continue _fun25774 }
+  597966: case 85:
+  597967:                         if(!(r6 === r5)) { _fun25774_ip = 104; continue _fun25774 }
+  597968: case 89:
+  597969:                         _closure1_slot48 = r1;
+  597970:                         r2 = r5;
+  597971:                         r4 = r2;
+  597972:                         _fun25774_ip = 313; continue _fun25774;
+  597973: case 104:
+  597974:                         r6 = _closure1_slot53;
+  597975:                         r6 = r6.bind(r0)();
+  597976:                         if(!(r6 === r5)) { _fun25774_ip = 131; continue _fun25774 }
+  597977: case 116:
+  597978:                         _closure1_slot48 = r1;
+  597979:                         r2 = r5;
+  597980:                         r4 = r2;
+  597981:                         _fun25774_ip = 313; continue _fun25774;
+  597982: case 131:
+  597983:                         r8 = _closure1_slot3;
+  597984:                         if(!(typeof r8 !== 'object')) { _fun25774_ip = 151; continue _fun25774 }
+  597985: case 143:
+  597986:                         r21 = 'Trying to call a non-function';
+  597987:                         r8 = throwTypeError(r22);
+  597988: case 151:
+  597989:                         r19 = r7[r0];
+  597990:                         r10 = r7[r1];
+  597991:                         r18 = r7[r2];
+  597992:                         r15 = r7[r3];
+~~~
+
+#### Hit 2: pseudo-source line 598039
+
+Nearby function markers: ctor (line 597505); literal (line 597525); class (line 597593); any (line 597780); end (line 597785); other (line 597790); peg$parse (line 597933); peg$parsetransforms (line 597939)
+
+~~~text
+  598025:                         r6[3] = r9;
+  598026:                         r6[4] = r8;
+  598027:                         r6[5] = r7;
+  598028:                         r2 = r6;
+  598029:                         r4 = r5;
+  598030: case 313:
+  598031:                         if(!(r2 === r4)) { _fun25774_ip = 325; continue _fun25774 }
+  598032: case 317:
+  598033:                         r3 = _closure1_slot54;
+  598034:                         r2 = r3.bind(r0)();
+  598035: case 325:
+  598036:                         return r2;
+  598037:                     }
+  598038:                 };
+  598039:                 var _closure1_slot53 = r4;
+  598040:                 r4 = function() { // Original name: peg$parsetransform, environment: r8
+  598041:                     _fun25775: for(var _fun25775_ip = 0; ; ) switch(_fun25775_ip) {
+  598042: case 0:
+  598043:                         r7 = _closure1_slot48;
+  598044:                         r11 = _closure1_slot0;
+  598045:                         r8 = r11.substr;
+  598046:                         r4 = _closure1_slot48;
+  598047:                         r1 = 6;
+  598048:                         r8 = r8.bind(r11)(r4, r1);
+  598049:                         r9 = _closure1_slot4;
+  598050:                         if(!(r8 !== r9)) { _fun25775_ip = 109; continue _fun25775 }
+  598051: case 38:
+  598052:                         r10 = _closure1_slot1;
+  598053:                         r4 = _closure1_slot52;
+  598054:                         r2 = 0;
+  598055:                         r8 = r10;
+  598056:                         if(!(r4 === r2)) { _fun25775_ip = 124; continue _fun25775 }
+  598057: case 55:
+~~~
+
+#### Hit 3: pseudo-source line 601765
+
+Nearby function markers: peg$parseexponent (line 601368); peg$parsedigitSequence (line 601508); peg$parsewsp (line 601610); peg$parsetransformList (line 601662)
+
+~~~text
+  601751:                         r0 = r2 + 1;
+  601752:                         _closure1_slot48 = r0;
+  601753: case 302:
+  601754:                         r11 = _closure1_slot1;
+  601755:                         r7 = r10;
+  601756:                         r8 = r12;
+  601757:                         if(r7 !== r11) { _fun25773_ip = 159; continue _fun25773 }
+  601758: case 319:
+  601759:                         if(!(r5 === r11)) { _fun25773_ip = 335; continue _fun25773 }
+  601760: case 323:
+  601761:                         _closure1_slot48 = r4;
+  601762:                         r5 = r11;
+  601763:                         _fun25773_ip = 574; continue _fun25773;
+  601764: case 335:
+  601765:                         r7 = _closure1_slot53;
+  601766:                         r7 = r7.bind(r1)();
+  601767:                         if(!(r7 === r11)) { _fun25773_ip = 349; continue _fun25773 }
+  601768: case 347:
+  601769:                         r7 = null;
+  601770: case 349:
+  601771:                         if(!(r7 === r11)) { _fun25773_ip = 365; continue _fun25773 }
+  601772: case 353:
+  601773:                         _closure1_slot48 = r4;
+  601774:                         r5 = r11;
+  601775:                         _fun25773_ip = 574; continue _fun25773;
+  601776: case 365:
+  601777:                         r9 = new Array(0);
+  601778:                         r2 = undefined;
+  601779:                         r10 = r8.bind(r2)();
+  601780:                         r8 = r11;
+  601781:                         if(!(r10 !== r11)) { _fun25773_ip = 538; continue _fun25773 }
+  601782: case 385:
+  601783:                         r11 = r9.push;
+~~~
+
+#### Hit 4: pseudo-source line 602897
+
+Nearby function markers: literal (line 602462); class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  602883:                         r8 = r14.substr;
+  602884:                         r4 = _closure1_slot50;
+  602885:                         r2 = 7;
+  602886:                         r8 = r8.bind(r14)(r4, r2);
+  602887:                         r10 = _closure1_slot3;
+  602888:                         if(!(r8 !== r10)) { _fun25806_ip = 135; continue _fun25806 }
+  602889: case 66:
+  602890:                         r11 = _closure1_slot1;
+  602891:                         r4 = _closure1_slot55;
+  602892:                         r8 = r11;
+  602893:                         if(!(r4 === r0)) { _fun25806_ip = 150; continue _fun25806 }
+  602894: case 81:
+  602895:                         r16 = _closure1_slot20;
+  602896:                         r4 = _closure1_slot50;
+  602897:                         r6 = _closure1_slot53;
+  602898:                         r8 = r11;
+  602899:                         if(!(!(r4 < r6))) { _fun25806_ip = 150; continue _fun25806 }
+  602900: case 100:
+  602901:                         if(!(r4 > r6)) { _fun25806_ip = 116; continue _fun25806 }
+  602902: case 104:
+  602903:                         _closure1_slot53 = r4;
+  602904:                         r13 = new Array(0);
+  602905:                         _closure1_slot54 = r13;
+  602906: case 116:
+  602907:                         r15 = _closure1_slot54;
+  602908:                         r13 = r15.push;
+  602909:                         r13 = r13.bind(r15)(r16);
+  602910:                         r8 = r11;
+  602911:                         _fun25806_ip = 150; continue _fun25806;
+  602912: case 135:
+  602913:                         r4 = _closure1_slot50;
+  602914:                         r1 = r4 + r2;
+  602915:                         _closure1_slot50 = r1;
+~~~
+
+#### Hit 5: pseudo-source line 602903
+
+Nearby function markers: literal (line 602462); class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  602889: case 66:
+  602890:                         r11 = _closure1_slot1;
+  602891:                         r4 = _closure1_slot55;
+  602892:                         r8 = r11;
+  602893:                         if(!(r4 === r0)) { _fun25806_ip = 150; continue _fun25806 }
+  602894: case 81:
+  602895:                         r16 = _closure1_slot20;
+  602896:                         r4 = _closure1_slot50;
+  602897:                         r6 = _closure1_slot53;
+  602898:                         r8 = r11;
+  602899:                         if(!(!(r4 < r6))) { _fun25806_ip = 150; continue _fun25806 }
+  602900: case 100:
+  602901:                         if(!(r4 > r6)) { _fun25806_ip = 116; continue _fun25806 }
+  602902: case 104:
+  602903:                         _closure1_slot53 = r4;
+  602904:                         r13 = new Array(0);
+  602905:                         _closure1_slot54 = r13;
+  602906: case 116:
+  602907:                         r15 = _closure1_slot54;
+  602908:                         r13 = r15.push;
+  602909:                         r13 = r13.bind(r15)(r16);
+  602910:                         r8 = r11;
+  602911:                         _fun25806_ip = 150; continue _fun25806;
+  602912: case 135:
+  602913:                         r4 = _closure1_slot50;
+  602914:                         r1 = r4 + r2;
+  602915:                         _closure1_slot50 = r1;
+  602916:                         r8 = r10;
+  602917: case 150:
+  602918:                         r10 = _closure1_slot1;
+  602919:                         if(!(r8 === r10)) { _fun25806_ip = 170; continue _fun25806 }
+  602920: case 158:
+  602921:                         _closure1_slot50 = r5;
+~~~
+
+#### Hit 6: pseudo-source line 603012
+
+Nearby function markers: literal (line 602462); class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  602998: case 394:
+  602999:                         r11 = r12.bind(r0)();
+  603000:                         r11 = r14.charCodeAt;
+  603001:                         r4 = _closure1_slot50;
+  603002:                         r11 = r11.bind(r14)(r4);
+  603003:                         r1 = 41;
+  603004:                         if(!(r11 !== r1)) { _fun25806_ip = 484; continue _fun25806 }
+  603005: case 419:
+  603006:                         r4 = _closure1_slot55;
+  603007:                         r11 = r10;
+  603008:                         if(!(r4 === r0)) { _fun25806_ip = 499; continue _fun25806 }
+  603009: case 430:
+  603010:                         r25 = _closure1_slot21;
+  603011:                         r4 = _closure1_slot50;
+  603012:                         r6 = _closure1_slot53;
+  603013:                         r11 = r10;
+  603014:                         if(!(!(r4 < r6))) { _fun25806_ip = 499; continue _fun25806 }
+  603015: case 449:
+  603016:                         if(!(r4 > r6)) { _fun25806_ip = 465; continue _fun25806 }
+  603017: case 453:
+  603018:                         _closure1_slot53 = r4;
+  603019:                         r13 = new Array(0);
+  603020:                         _closure1_slot54 = r13;
+  603021: case 465:
+  603022:                         r24 = _closure1_slot54;
+  603023:                         r13 = r24.push;
+  603024:                         r13 = r13.bind(r24)(r25);
+  603025:                         r11 = r10;
+  603026:                         _fun25806_ip = 499; continue _fun25806;
+  603027: case 484:
+  603028:                         r11 = _closure1_slot4;
+  603029:                         r4 = _closure1_slot50;
+  603030:                         r1 = r4 + 1;
+~~~
+
+#### Hit 7: pseudo-source line 603018
+
+Nearby function markers: literal (line 602462); class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603004:                         if(!(r11 !== r1)) { _fun25806_ip = 484; continue _fun25806 }
+  603005: case 419:
+  603006:                         r4 = _closure1_slot55;
+  603007:                         r11 = r10;
+  603008:                         if(!(r4 === r0)) { _fun25806_ip = 499; continue _fun25806 }
+  603009: case 430:
+  603010:                         r25 = _closure1_slot21;
+  603011:                         r4 = _closure1_slot50;
+  603012:                         r6 = _closure1_slot53;
+  603013:                         r11 = r10;
+  603014:                         if(!(!(r4 < r6))) { _fun25806_ip = 499; continue _fun25806 }
+  603015: case 449:
+  603016:                         if(!(r4 > r6)) { _fun25806_ip = 465; continue _fun25806 }
+  603017: case 453:
+  603018:                         _closure1_slot53 = r4;
+  603019:                         r13 = new Array(0);
+  603020:                         _closure1_slot54 = r13;
+  603021: case 465:
+  603022:                         r24 = _closure1_slot54;
+  603023:                         r13 = r24.push;
+  603024:                         r13 = r13.bind(r24)(r25);
+  603025:                         r11 = r10;
+  603026:                         _fun25806_ip = 499; continue _fun25806;
+  603027: case 484:
+  603028:                         r11 = _closure1_slot4;
+  603029:                         r4 = _closure1_slot50;
+  603030:                         r1 = r4 + 1;
+  603031:                         _closure1_slot50 = r1;
+  603032: case 499:
+  603033:                         if(!(r11 === r10)) { _fun25806_ip = 512; continue _fun25806 }
+  603034: case 503:
+  603035:                         _closure1_slot50 = r5;
+  603036:                         r8 = r10;
+~~~
+
+#### Hit 8: pseudo-source line 603071
+
+Nearby function markers: class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603057:                         r13[8] = r15;
+  603058:                         r11[0] = r13;
+  603059:                         r8 = r11;
+  603060: case 593:
+  603061:                         r5 = _closure1_slot55;
+  603062:                         r1 = r5 - 1;
+  603063:                         _closure1_slot55 = r1;
+  603064:                         r5 = r8 === r10;
+  603065:                         if(!r5) { _fun25806_ip = 661; continue _fun25806 }
+  603066: case 611:
+  603067:                         if(!(r1 === r0)) { _fun25806_ip = 661; continue _fun25806 }
+  603068: case 615:
+  603069:                         r15 = _closure1_slot19;
+  603070:                         r4 = _closure1_slot50;
+  603071:                         r6 = _closure1_slot53;
+  603072:                         if(!(!(r4 < r6))) { _fun25806_ip = 661; continue _fun25806 }
+  603073: case 631:
+  603074:                         if(!(r4 > r6)) { _fun25806_ip = 647; continue _fun25806 }
+  603075: case 635:
+  603076:                         _closure1_slot53 = r4;
+  603077:                         r11 = new Array(0);
+  603078:                         _closure1_slot54 = r11;
+  603079: case 647:
+  603080:                         r13 = _closure1_slot54;
+  603081:                         r11 = r13.push;
+  603082:                         r11 = r11.bind(r13)(r15);
+  603083: case 661:
+  603084:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603085: case 667:
+  603086:                         r5 = _closure1_slot55;
+  603087:                         r1 = r5 + 1;
+  603088:                         _closure1_slot55 = r1;
+  603089:                         r5 = _closure1_slot50;
+~~~
+
+#### Hit 9: pseudo-source line 603076
+
+Nearby function markers: class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603062:                         r1 = r5 - 1;
+  603063:                         _closure1_slot55 = r1;
+  603064:                         r5 = r8 === r10;
+  603065:                         if(!r5) { _fun25806_ip = 661; continue _fun25806 }
+  603066: case 611:
+  603067:                         if(!(r1 === r0)) { _fun25806_ip = 661; continue _fun25806 }
+  603068: case 615:
+  603069:                         r15 = _closure1_slot19;
+  603070:                         r4 = _closure1_slot50;
+  603071:                         r6 = _closure1_slot53;
+  603072:                         if(!(!(r4 < r6))) { _fun25806_ip = 661; continue _fun25806 }
+  603073: case 631:
+  603074:                         if(!(r4 > r6)) { _fun25806_ip = 647; continue _fun25806 }
+  603075: case 635:
+  603076:                         _closure1_slot53 = r4;
+  603077:                         r11 = new Array(0);
+  603078:                         _closure1_slot54 = r11;
+  603079: case 647:
+  603080:                         r13 = _closure1_slot54;
+  603081:                         r11 = r13.push;
+  603082:                         r11 = r11.bind(r13)(r15);
+  603083: case 661:
+  603084:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603085: case 667:
+  603086:                         r5 = _closure1_slot55;
+  603087:                         r1 = r5 + 1;
+  603088:                         _closure1_slot55 = r1;
+  603089:                         r5 = _closure1_slot50;
+  603090:                         r11 = r12.bind(r0)();
+  603091:                         r11 = r14.substr;
+  603092:                         r4 = _closure1_slot50;
+  603093:                         r1 = 10;
+  603094:                         r11 = r11.bind(r14)(r4, r1);
+~~~
+
+#### Hit 10: pseudo-source line 603104
+
+Nearby function markers: class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603090:                         r11 = r12.bind(r0)();
+  603091:                         r11 = r14.substr;
+  603092:                         r4 = _closure1_slot50;
+  603093:                         r1 = 10;
+  603094:                         r11 = r11.bind(r14)(r4, r1);
+  603095:                         r13 = _closure1_slot5;
+  603096:                         if(!(r11 !== r13)) { _fun25806_ip = 778; continue _fun25806 }
+  603097: case 713:
+  603098:                         r4 = _closure1_slot55;
+  603099:                         r11 = r10;
+  603100:                         if(!(r4 === r0)) { _fun25806_ip = 793; continue _fun25806 }
+  603101: case 724:
+  603102:                         r17 = _closure1_slot23;
+  603103:                         r4 = _closure1_slot50;
+  603104:                         r6 = _closure1_slot53;
+  603105:                         r11 = r10;
+  603106:                         if(!(!(r4 < r6))) { _fun25806_ip = 793; continue _fun25806 }
+  603107: case 743:
+  603108:                         if(!(r4 > r6)) { _fun25806_ip = 759; continue _fun25806 }
+  603109: case 747:
+  603110:                         _closure1_slot53 = r4;
+  603111:                         r15 = new Array(0);
+  603112:                         _closure1_slot54 = r15;
+  603113: case 759:
+  603114:                         r16 = _closure1_slot54;
+  603115:                         r15 = r16.push;
+  603116:                         r15 = r15.bind(r16)(r17);
+  603117:                         r11 = r10;
+  603118:                         _fun25806_ip = 793; continue _fun25806;
+  603119: case 778:
+  603120:                         r4 = _closure1_slot50;
+  603121:                         r1 = r4 + r1;
+  603122:                         _closure1_slot50 = r1;
+~~~
+
+#### Hit 11: pseudo-source line 603110
+
+Nearby function markers: class (line 602530); any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603096:                         if(!(r11 !== r13)) { _fun25806_ip = 778; continue _fun25806 }
+  603097: case 713:
+  603098:                         r4 = _closure1_slot55;
+  603099:                         r11 = r10;
+  603100:                         if(!(r4 === r0)) { _fun25806_ip = 793; continue _fun25806 }
+  603101: case 724:
+  603102:                         r17 = _closure1_slot23;
+  603103:                         r4 = _closure1_slot50;
+  603104:                         r6 = _closure1_slot53;
+  603105:                         r11 = r10;
+  603106:                         if(!(!(r4 < r6))) { _fun25806_ip = 793; continue _fun25806 }
+  603107: case 743:
+  603108:                         if(!(r4 > r6)) { _fun25806_ip = 759; continue _fun25806 }
+  603109: case 747:
+  603110:                         _closure1_slot53 = r4;
+  603111:                         r15 = new Array(0);
+  603112:                         _closure1_slot54 = r15;
+  603113: case 759:
+  603114:                         r16 = _closure1_slot54;
+  603115:                         r15 = r16.push;
+  603116:                         r15 = r15.bind(r16)(r17);
+  603117:                         r11 = r10;
+  603118:                         _fun25806_ip = 793; continue _fun25806;
+  603119: case 778:
+  603120:                         r4 = _closure1_slot50;
+  603121:                         r1 = r4 + r1;
+  603122:                         _closure1_slot50 = r1;
+  603123:                         r11 = r13;
+  603124: case 793:
+  603125:                         if(!(r11 === r10)) { _fun25806_ip = 809; continue _fun25806 }
+  603126: case 797:
+  603127:                         _closure1_slot50 = r5;
+  603128:                         r11 = r10;
+~~~
+
+#### Hit 12: pseudo-source line 603160
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603146: case 855:
+  603147:                         r13 = r12.bind(r0)();
+  603148:                         r13 = r14.charCodeAt;
+  603149:                         r4 = _closure1_slot50;
+  603150:                         r13 = r13.bind(r14)(r4);
+  603151:                         r1 = 41;
+  603152:                         if(!(r13 !== r1)) { _fun25806_ip = 945; continue _fun25806 }
+  603153: case 880:
+  603154:                         r4 = _closure1_slot55;
+  603155:                         r13 = r10;
+  603156:                         if(!(r4 === r0)) { _fun25806_ip = 960; continue _fun25806 }
+  603157: case 891:
+  603158:                         r19 = _closure1_slot21;
+  603159:                         r4 = _closure1_slot50;
+  603160:                         r6 = _closure1_slot53;
+  603161:                         r13 = r10;
+  603162:                         if(!(!(r4 < r6))) { _fun25806_ip = 960; continue _fun25806 }
+  603163: case 910:
+  603164:                         if(!(r4 > r6)) { _fun25806_ip = 926; continue _fun25806 }
+  603165: case 914:
+  603166:                         _closure1_slot53 = r4;
+  603167:                         r15 = new Array(0);
+  603168:                         _closure1_slot54 = r15;
+  603169: case 926:
+  603170:                         r18 = _closure1_slot54;
+  603171:                         r15 = r18.push;
+  603172:                         r15 = r15.bind(r18)(r19);
+  603173:                         r13 = r10;
+  603174:                         _fun25806_ip = 960; continue _fun25806;
+  603175: case 945:
+  603176:                         r13 = _closure1_slot4;
+  603177:                         r4 = _closure1_slot50;
+  603178:                         r1 = r4 + 1;
+~~~
+
+#### Hit 13: pseudo-source line 603166
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603152:                         if(!(r13 !== r1)) { _fun25806_ip = 945; continue _fun25806 }
+  603153: case 880:
+  603154:                         r4 = _closure1_slot55;
+  603155:                         r13 = r10;
+  603156:                         if(!(r4 === r0)) { _fun25806_ip = 960; continue _fun25806 }
+  603157: case 891:
+  603158:                         r19 = _closure1_slot21;
+  603159:                         r4 = _closure1_slot50;
+  603160:                         r6 = _closure1_slot53;
+  603161:                         r13 = r10;
+  603162:                         if(!(!(r4 < r6))) { _fun25806_ip = 960; continue _fun25806 }
+  603163: case 910:
+  603164:                         if(!(r4 > r6)) { _fun25806_ip = 926; continue _fun25806 }
+  603165: case 914:
+  603166:                         _closure1_slot53 = r4;
+  603167:                         r15 = new Array(0);
+  603168:                         _closure1_slot54 = r15;
+  603169: case 926:
+  603170:                         r18 = _closure1_slot54;
+  603171:                         r15 = r18.push;
+  603172:                         r15 = r15.bind(r18)(r19);
+  603173:                         r13 = r10;
+  603174:                         _fun25806_ip = 960; continue _fun25806;
+  603175: case 945:
+  603176:                         r13 = _closure1_slot4;
+  603177:                         r4 = _closure1_slot50;
+  603178:                         r1 = r4 + 1;
+  603179:                         _closure1_slot50 = r1;
+  603180: case 960:
+  603181:                         if(!(r13 === r10)) { _fun25806_ip = 973; continue _fun25806 }
+  603182: case 964:
+  603183:                         _closure1_slot50 = r5;
+  603184:                         r11 = r10;
+~~~
+
+#### Hit 14: pseudo-source line 603221
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603207:                         r13 = r15;
+  603208: case 1044:
+  603209:                         r11 = r13;
+  603210: case 1047:
+  603211:                         r5 = _closure1_slot55;
+  603212:                         r1 = r5 - 1;
+  603213:                         _closure1_slot55 = r1;
+  603214:                         r5 = r11 === r10;
+  603215:                         if(!r5) { _fun25806_ip = 1115; continue _fun25806 }
+  603216: case 1065:
+  603217:                         if(!(r1 === r0)) { _fun25806_ip = 1115; continue _fun25806 }
+  603218: case 1069:
+  603219:                         r16 = _closure1_slot22;
+  603220:                         r4 = _closure1_slot50;
+  603221:                         r6 = _closure1_slot53;
+  603222:                         if(!(!(r4 < r6))) { _fun25806_ip = 1115; continue _fun25806 }
+  603223: case 1085:
+  603224:                         if(!(r4 > r6)) { _fun25806_ip = 1101; continue _fun25806 }
+  603225: case 1089:
+  603226:                         _closure1_slot53 = r4;
+  603227:                         r13 = new Array(0);
+  603228:                         _closure1_slot54 = r13;
+  603229: case 1101:
+  603230:                         r15 = _closure1_slot54;
+  603231:                         r13 = r15.push;
+  603232:                         r13 = r13.bind(r15)(r16);
+  603233: case 1115:
+  603234:                         r8 = r11;
+  603235:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603236: case 1124:
+  603237:                         r5 = _closure1_slot55;
+  603238:                         r1 = r5 + 1;
+  603239:                         _closure1_slot55 = r1;
+~~~
+
+#### Hit 15: pseudo-source line 603226
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603212:                         r1 = r5 - 1;
+  603213:                         _closure1_slot55 = r1;
+  603214:                         r5 = r11 === r10;
+  603215:                         if(!r5) { _fun25806_ip = 1115; continue _fun25806 }
+  603216: case 1065:
+  603217:                         if(!(r1 === r0)) { _fun25806_ip = 1115; continue _fun25806 }
+  603218: case 1069:
+  603219:                         r16 = _closure1_slot22;
+  603220:                         r4 = _closure1_slot50;
+  603221:                         r6 = _closure1_slot53;
+  603222:                         if(!(!(r4 < r6))) { _fun25806_ip = 1115; continue _fun25806 }
+  603223: case 1085:
+  603224:                         if(!(r4 > r6)) { _fun25806_ip = 1101; continue _fun25806 }
+  603225: case 1089:
+  603226:                         _closure1_slot53 = r4;
+  603227:                         r13 = new Array(0);
+  603228:                         _closure1_slot54 = r13;
+  603229: case 1101:
+  603230:                         r15 = _closure1_slot54;
+  603231:                         r13 = r15.push;
+  603232:                         r13 = r13.bind(r15)(r16);
+  603233: case 1115:
+  603234:                         r8 = r11;
+  603235:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603236: case 1124:
+  603237:                         r5 = _closure1_slot55;
+  603238:                         r1 = r5 + 1;
+  603239:                         _closure1_slot55 = r1;
+  603240:                         r5 = _closure1_slot50;
+  603241:                         r11 = r12.bind(r0)();
+  603242:                         r11 = r14.substr;
+  603243:                         r4 = _closure1_slot50;
+  603244:                         r1 = 6;
+~~~
+
+#### Hit 16: pseudo-source line 603255
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603241:                         r11 = r12.bind(r0)();
+  603242:                         r11 = r14.substr;
+  603243:                         r4 = _closure1_slot50;
+  603244:                         r1 = 6;
+  603245:                         r11 = r11.bind(r14)(r4, r1);
+  603246:                         r13 = _closure1_slot6;
+  603247:                         if(!(r11 !== r13)) { _fun25806_ip = 1235; continue _fun25806 }
+  603248: case 1170:
+  603249:                         r4 = _closure1_slot55;
+  603250:                         r11 = r10;
+  603251:                         if(!(r4 === r0)) { _fun25806_ip = 1250; continue _fun25806 }
+  603252: case 1181:
+  603253:                         r17 = _closure1_slot25;
+  603254:                         r4 = _closure1_slot50;
+  603255:                         r6 = _closure1_slot53;
+  603256:                         r11 = r10;
+  603257:                         if(!(!(r4 < r6))) { _fun25806_ip = 1250; continue _fun25806 }
+  603258: case 1200:
+  603259:                         if(!(r4 > r6)) { _fun25806_ip = 1216; continue _fun25806 }
+  603260: case 1204:
+  603261:                         _closure1_slot53 = r4;
+  603262:                         r15 = new Array(0);
+  603263:                         _closure1_slot54 = r15;
+  603264: case 1216:
+  603265:                         r16 = _closure1_slot54;
+  603266:                         r15 = r16.push;
+  603267:                         r15 = r15.bind(r16)(r17);
+  603268:                         r11 = r10;
+  603269:                         _fun25806_ip = 1250; continue _fun25806;
+  603270: case 1235:
+  603271:                         r4 = _closure1_slot50;
+  603272:                         r3 = r4 + r1;
+  603273:                         _closure1_slot50 = r3;
+~~~
+
+#### Hit 17: pseudo-source line 603261
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603247:                         if(!(r11 !== r13)) { _fun25806_ip = 1235; continue _fun25806 }
+  603248: case 1170:
+  603249:                         r4 = _closure1_slot55;
+  603250:                         r11 = r10;
+  603251:                         if(!(r4 === r0)) { _fun25806_ip = 1250; continue _fun25806 }
+  603252: case 1181:
+  603253:                         r17 = _closure1_slot25;
+  603254:                         r4 = _closure1_slot50;
+  603255:                         r6 = _closure1_slot53;
+  603256:                         r11 = r10;
+  603257:                         if(!(!(r4 < r6))) { _fun25806_ip = 1250; continue _fun25806 }
+  603258: case 1200:
+  603259:                         if(!(r4 > r6)) { _fun25806_ip = 1216; continue _fun25806 }
+  603260: case 1204:
+  603261:                         _closure1_slot53 = r4;
+  603262:                         r15 = new Array(0);
+  603263:                         _closure1_slot54 = r15;
+  603264: case 1216:
+  603265:                         r16 = _closure1_slot54;
+  603266:                         r15 = r16.push;
+  603267:                         r15 = r15.bind(r16)(r17);
+  603268:                         r11 = r10;
+  603269:                         _fun25806_ip = 1250; continue _fun25806;
+  603270: case 1235:
+  603271:                         r4 = _closure1_slot50;
+  603272:                         r3 = r4 + r1;
+  603273:                         _closure1_slot50 = r3;
+  603274:                         r11 = r13;
+  603275: case 1250:
+  603276:                         if(!(r11 === r10)) { _fun25806_ip = 1266; continue _fun25806 }
+  603277: case 1254:
+  603278:                         _closure1_slot50 = r5;
+  603279:                         r11 = r10;
+~~~
+
+#### Hit 18: pseudo-source line 603311
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603297: case 1312:
+  603298:                         r13 = r12.bind(r0)();
+  603299:                         r13 = r14.charCodeAt;
+  603300:                         r4 = _closure1_slot50;
+  603301:                         r13 = r13.bind(r14)(r4);
+  603302:                         r3 = 41;
+  603303:                         if(!(r13 !== r3)) { _fun25806_ip = 1402; continue _fun25806 }
+  603304: case 1337:
+  603305:                         r4 = _closure1_slot55;
+  603306:                         r13 = r10;
+  603307:                         if(!(r4 === r0)) { _fun25806_ip = 1417; continue _fun25806 }
+  603308: case 1348:
+  603309:                         r19 = _closure1_slot21;
+  603310:                         r4 = _closure1_slot50;
+  603311:                         r6 = _closure1_slot53;
+  603312:                         r13 = r10;
+  603313:                         if(!(!(r4 < r6))) { _fun25806_ip = 1417; continue _fun25806 }
+  603314: case 1367:
+  603315:                         if(!(r4 > r6)) { _fun25806_ip = 1383; continue _fun25806 }
+  603316: case 1371:
+  603317:                         _closure1_slot53 = r4;
+  603318:                         r15 = new Array(0);
+  603319:                         _closure1_slot54 = r15;
+  603320: case 1383:
+  603321:                         r18 = _closure1_slot54;
+  603322:                         r15 = r18.push;
+  603323:                         r15 = r15.bind(r18)(r19);
+  603324:                         r13 = r10;
+  603325:                         _fun25806_ip = 1417; continue _fun25806;
+  603326: case 1402:
+  603327:                         r13 = _closure1_slot4;
+  603328:                         r4 = _closure1_slot50;
+  603329:                         r3 = r4 + 1;
+~~~
+
+#### Hit 19: pseudo-source line 603317
+
+Nearby function markers: any (line 602717); end (line 602722); other (line 602727); describeExpectation (line 602735); peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603303:                         if(!(r13 !== r3)) { _fun25806_ip = 1402; continue _fun25806 }
+  603304: case 1337:
+  603305:                         r4 = _closure1_slot55;
+  603306:                         r13 = r10;
+  603307:                         if(!(r4 === r0)) { _fun25806_ip = 1417; continue _fun25806 }
+  603308: case 1348:
+  603309:                         r19 = _closure1_slot21;
+  603310:                         r4 = _closure1_slot50;
+  603311:                         r6 = _closure1_slot53;
+  603312:                         r13 = r10;
+  603313:                         if(!(!(r4 < r6))) { _fun25806_ip = 1417; continue _fun25806 }
+  603314: case 1367:
+  603315:                         if(!(r4 > r6)) { _fun25806_ip = 1383; continue _fun25806 }
+  603316: case 1371:
+  603317:                         _closure1_slot53 = r4;
+  603318:                         r15 = new Array(0);
+  603319:                         _closure1_slot54 = r15;
+  603320: case 1383:
+  603321:                         r18 = _closure1_slot54;
+  603322:                         r15 = r18.push;
+  603323:                         r15 = r15.bind(r18)(r19);
+  603324:                         r13 = r10;
+  603325:                         _fun25806_ip = 1417; continue _fun25806;
+  603326: case 1402:
+  603327:                         r13 = _closure1_slot4;
+  603328:                         r4 = _closure1_slot50;
+  603329:                         r3 = r4 + 1;
+  603330:                         _closure1_slot50 = r3;
+  603331: case 1417:
+  603332:                         if(!(r13 === r10)) { _fun25806_ip = 1430; continue _fun25806 }
+  603333: case 1421:
+  603334:                         _closure1_slot50 = r5;
+  603335:                         r11 = r10;
+~~~
+
+#### Hit 20: pseudo-source line 603374
+
+Nearby function markers: peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603360:                         r13 = r15;
+  603361: case 1511:
+  603362:                         r11 = r13;
+  603363: case 1514:
+  603364:                         r5 = _closure1_slot55;
+  603365:                         r3 = r5 - 1;
+  603366:                         _closure1_slot55 = r3;
+  603367:                         r5 = r11 === r10;
+  603368:                         if(!r5) { _fun25806_ip = 1582; continue _fun25806 }
+  603369: case 1532:
+  603370:                         if(!(r3 === r0)) { _fun25806_ip = 1582; continue _fun25806 }
+  603371: case 1536:
+  603372:                         r16 = _closure1_slot24;
+  603373:                         r4 = _closure1_slot50;
+  603374:                         r6 = _closure1_slot53;
+  603375:                         if(!(!(r4 < r6))) { _fun25806_ip = 1582; continue _fun25806 }
+  603376: case 1552:
+  603377:                         if(!(r4 > r6)) { _fun25806_ip = 1568; continue _fun25806 }
+  603378: case 1556:
+  603379:                         _closure1_slot53 = r4;
+  603380:                         r13 = new Array(0);
+  603381:                         _closure1_slot54 = r13;
+  603382: case 1568:
+  603383:                         r15 = _closure1_slot54;
+  603384:                         r13 = r15.push;
+  603385:                         r13 = r13.bind(r15)(r16);
+  603386: case 1582:
+  603387:                         r8 = r11;
+  603388:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603389: case 1591:
+  603390:                         r5 = _closure1_slot55;
+  603391:                         r3 = r5 + 1;
+  603392:                         _closure1_slot55 = r3;
+~~~
+
+#### Hit 21: pseudo-source line 603379
+
+Nearby function markers: peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603365:                         r3 = r5 - 1;
+  603366:                         _closure1_slot55 = r3;
+  603367:                         r5 = r11 === r10;
+  603368:                         if(!r5) { _fun25806_ip = 1582; continue _fun25806 }
+  603369: case 1532:
+  603370:                         if(!(r3 === r0)) { _fun25806_ip = 1582; continue _fun25806 }
+  603371: case 1536:
+  603372:                         r16 = _closure1_slot24;
+  603373:                         r4 = _closure1_slot50;
+  603374:                         r6 = _closure1_slot53;
+  603375:                         if(!(!(r4 < r6))) { _fun25806_ip = 1582; continue _fun25806 }
+  603376: case 1552:
+  603377:                         if(!(r4 > r6)) { _fun25806_ip = 1568; continue _fun25806 }
+  603378: case 1556:
+  603379:                         _closure1_slot53 = r4;
+  603380:                         r13 = new Array(0);
+  603381:                         _closure1_slot54 = r13;
+  603382: case 1568:
+  603383:                         r15 = _closure1_slot54;
+  603384:                         r13 = r15.push;
+  603385:                         r13 = r13.bind(r15)(r16);
+  603386: case 1582:
+  603387:                         r8 = r11;
+  603388:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603389: case 1591:
+  603390:                         r5 = _closure1_slot55;
+  603391:                         r3 = r5 + 1;
+  603392:                         _closure1_slot55 = r3;
+  603393:                         r5 = _closure1_slot50;
+  603394:                         r11 = r12.bind(r0)();
+  603395:                         r11 = r14.substr;
+  603396:                         r4 = _closure1_slot50;
+  603397:                         r11 = r11.bind(r14)(r4, r2);
+~~~
+
+#### Hit 22: pseudo-source line 603407
+
+Nearby function markers: peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603393:                         r5 = _closure1_slot50;
+  603394:                         r11 = r12.bind(r0)();
+  603395:                         r11 = r14.substr;
+  603396:                         r4 = _closure1_slot50;
+  603397:                         r11 = r11.bind(r14)(r4, r2);
+  603398:                         r13 = _closure1_slot7;
+  603399:                         if(!(r11 !== r13)) { _fun25806_ip = 1699; continue _fun25806 }
+  603400: case 1634:
+  603401:                         r4 = _closure1_slot55;
+  603402:                         r11 = r10;
+  603403:                         if(!(r4 === r0)) { _fun25806_ip = 1714; continue _fun25806 }
+  603404: case 1645:
+  603405:                         r17 = _closure1_slot27;
+  603406:                         r4 = _closure1_slot50;
+  603407:                         r6 = _closure1_slot53;
+  603408:                         r11 = r10;
+  603409:                         if(!(!(r4 < r6))) { _fun25806_ip = 1714; continue _fun25806 }
+  603410: case 1664:
+  603411:                         if(!(r4 > r6)) { _fun25806_ip = 1680; continue _fun25806 }
+  603412: case 1668:
+  603413:                         _closure1_slot53 = r4;
+  603414:                         r15 = new Array(0);
+  603415:                         _closure1_slot54 = r15;
+  603416: case 1680:
+  603417:                         r16 = _closure1_slot54;
+  603418:                         r15 = r16.push;
+  603419:                         r15 = r15.bind(r16)(r17);
+  603420:                         r11 = r10;
+  603421:                         _fun25806_ip = 1714; continue _fun25806;
+  603422: case 1699:
+  603423:                         r4 = _closure1_slot50;
+  603424:                         r2 = r4 + r2;
+  603425:                         _closure1_slot50 = r2;
+~~~
+
+#### Hit 23: pseudo-source line 603413
+
+Nearby function markers: peg$parse (line 602864); peg$parsefunction (line 602870)
+
+~~~text
+  603399:                         if(!(r11 !== r13)) { _fun25806_ip = 1699; continue _fun25806 }
+  603400: case 1634:
+  603401:                         r4 = _closure1_slot55;
+  603402:                         r11 = r10;
+  603403:                         if(!(r4 === r0)) { _fun25806_ip = 1714; continue _fun25806 }
+  603404: case 1645:
+  603405:                         r17 = _closure1_slot27;
+  603406:                         r4 = _closure1_slot50;
+  603407:                         r6 = _closure1_slot53;
+  603408:                         r11 = r10;
+  603409:                         if(!(!(r4 < r6))) { _fun25806_ip = 1714; continue _fun25806 }
+  603410: case 1664:
+  603411:                         if(!(r4 > r6)) { _fun25806_ip = 1680; continue _fun25806 }
+  603412: case 1668:
+  603413:                         _closure1_slot53 = r4;
+  603414:                         r15 = new Array(0);
+  603415:                         _closure1_slot54 = r15;
+  603416: case 1680:
+  603417:                         r16 = _closure1_slot54;
+  603418:                         r15 = r16.push;
+  603419:                         r15 = r15.bind(r16)(r17);
+  603420:                         r11 = r10;
+  603421:                         _fun25806_ip = 1714; continue _fun25806;
+  603422: case 1699:
+  603423:                         r4 = _closure1_slot50;
+  603424:                         r2 = r4 + r2;
+  603425:                         _closure1_slot50 = r2;
+  603426:                         r11 = r13;
+  603427: case 1714:
+  603428:                         if(!(r11 === r10)) { _fun25806_ip = 1730; continue _fun25806 }
+  603429: case 1718:
+  603430:                         _closure1_slot50 = r5;
+  603431:                         r11 = r10;
+~~~
+
+#### Hit 24: pseudo-source line 603486
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603472:                         r15[0] = r17;
+  603473:                         r15[1] = r16;
+  603474:                         r13 = r15;
+  603475: case 1858:
+  603476:                         r4 = _closure1_slot55;
+  603477:                         r2 = r4 - 1;
+  603478:                         _closure1_slot55 = r2;
+  603479:                         r4 = r13 === r10;
+  603480:                         if(!r4) { _fun25806_ip = 1926; continue _fun25806 }
+  603481: case 1876:
+  603482:                         if(!(r2 === r0)) { _fun25806_ip = 1926; continue _fun25806 }
+  603483: case 1880:
+  603484:                         r17 = _closure1_slot28;
+  603485:                         r6 = _closure1_slot50;
+  603486:                         r7 = _closure1_slot53;
+  603487:                         if(!(!(r6 < r7))) { _fun25806_ip = 1926; continue _fun25806 }
+  603488: case 1896:
+  603489:                         if(!(r6 > r7)) { _fun25806_ip = 1912; continue _fun25806 }
+  603490: case 1900:
+  603491:                         _closure1_slot53 = r6;
+  603492:                         r15 = new Array(0);
+  603493:                         _closure1_slot54 = r15;
+  603494: case 1912:
+  603495:                         r16 = _closure1_slot54;
+  603496:                         r15 = r16.push;
+  603497:                         r15 = r15.bind(r16)(r17);
+  603498: case 1926:
+  603499:                         if(!r4) { _fun25806_ip = 1931; continue _fun25806 }
+  603500: case 1929:
+  603501:                         r13 = null;
+  603502: case 1931:
+  603503:                         r15 = r12.bind(r0)();
+  603504:                         r15 = r14.charCodeAt;
+~~~
+
+#### Hit 25: pseudo-source line 603491
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603477:                         r2 = r4 - 1;
+  603478:                         _closure1_slot55 = r2;
+  603479:                         r4 = r13 === r10;
+  603480:                         if(!r4) { _fun25806_ip = 1926; continue _fun25806 }
+  603481: case 1876:
+  603482:                         if(!(r2 === r0)) { _fun25806_ip = 1926; continue _fun25806 }
+  603483: case 1880:
+  603484:                         r17 = _closure1_slot28;
+  603485:                         r6 = _closure1_slot50;
+  603486:                         r7 = _closure1_slot53;
+  603487:                         if(!(!(r6 < r7))) { _fun25806_ip = 1926; continue _fun25806 }
+  603488: case 1896:
+  603489:                         if(!(r6 > r7)) { _fun25806_ip = 1912; continue _fun25806 }
+  603490: case 1900:
+  603491:                         _closure1_slot53 = r6;
+  603492:                         r15 = new Array(0);
+  603493:                         _closure1_slot54 = r15;
+  603494: case 1912:
+  603495:                         r16 = _closure1_slot54;
+  603496:                         r15 = r16.push;
+  603497:                         r15 = r15.bind(r16)(r17);
+  603498: case 1926:
+  603499:                         if(!r4) { _fun25806_ip = 1931; continue _fun25806 }
+  603500: case 1929:
+  603501:                         r13 = null;
+  603502: case 1931:
+  603503:                         r15 = r12.bind(r0)();
+  603504:                         r15 = r14.charCodeAt;
+  603505:                         r4 = _closure1_slot50;
+  603506:                         r15 = r15.bind(r14)(r4);
+  603507:                         r2 = 41;
+  603508:                         if(!(r15 !== r2)) { _fun25806_ip = 2021; continue _fun25806 }
+  603509: case 1956:
+~~~
+
+#### Hit 26: pseudo-source line 603516
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603502: case 1931:
+  603503:                         r15 = r12.bind(r0)();
+  603504:                         r15 = r14.charCodeAt;
+  603505:                         r4 = _closure1_slot50;
+  603506:                         r15 = r15.bind(r14)(r4);
+  603507:                         r2 = 41;
+  603508:                         if(!(r15 !== r2)) { _fun25806_ip = 2021; continue _fun25806 }
+  603509: case 1956:
+  603510:                         r4 = _closure1_slot55;
+  603511:                         r15 = r10;
+  603512:                         if(!(r4 === r0)) { _fun25806_ip = 2036; continue _fun25806 }
+  603513: case 1967:
+  603514:                         r18 = _closure1_slot21;
+  603515:                         r4 = _closure1_slot50;
+  603516:                         r6 = _closure1_slot53;
+  603517:                         r15 = r10;
+  603518:                         if(!(!(r4 < r6))) { _fun25806_ip = 2036; continue _fun25806 }
+  603519: case 1986:
+  603520:                         if(!(r4 > r6)) { _fun25806_ip = 2002; continue _fun25806 }
+  603521: case 1990:
+  603522:                         _closure1_slot53 = r4;
+  603523:                         r16 = new Array(0);
+  603524:                         _closure1_slot54 = r16;
+  603525: case 2002:
+  603526:                         r17 = _closure1_slot54;
+  603527:                         r16 = r17.push;
+  603528:                         r16 = r16.bind(r17)(r18);
+  603529:                         r15 = r10;
+  603530:                         _fun25806_ip = 2036; continue _fun25806;
+  603531: case 2021:
+  603532:                         r15 = _closure1_slot4;
+  603533:                         r4 = _closure1_slot50;
+  603534:                         r2 = r4 + 1;
+~~~
+
+#### Hit 27: pseudo-source line 603522
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603508:                         if(!(r15 !== r2)) { _fun25806_ip = 2021; continue _fun25806 }
+  603509: case 1956:
+  603510:                         r4 = _closure1_slot55;
+  603511:                         r15 = r10;
+  603512:                         if(!(r4 === r0)) { _fun25806_ip = 2036; continue _fun25806 }
+  603513: case 1967:
+  603514:                         r18 = _closure1_slot21;
+  603515:                         r4 = _closure1_slot50;
+  603516:                         r6 = _closure1_slot53;
+  603517:                         r15 = r10;
+  603518:                         if(!(!(r4 < r6))) { _fun25806_ip = 2036; continue _fun25806 }
+  603519: case 1986:
+  603520:                         if(!(r4 > r6)) { _fun25806_ip = 2002; continue _fun25806 }
+  603521: case 1990:
+  603522:                         _closure1_slot53 = r4;
+  603523:                         r16 = new Array(0);
+  603524:                         _closure1_slot54 = r16;
+  603525: case 2002:
+  603526:                         r17 = _closure1_slot54;
+  603527:                         r16 = r17.push;
+  603528:                         r16 = r16.bind(r17)(r18);
+  603529:                         r15 = r10;
+  603530:                         _fun25806_ip = 2036; continue _fun25806;
+  603531: case 2021:
+  603532:                         r15 = _closure1_slot4;
+  603533:                         r4 = _closure1_slot50;
+  603534:                         r2 = r4 + 1;
+  603535:                         _closure1_slot50 = r2;
+  603536: case 2036:
+  603537:                         if(!(r15 === r10)) { _fun25806_ip = 2052; continue _fun25806 }
+  603538: case 2040:
+  603539:                         _closure1_slot50 = r5;
+  603540:                         r11 = r10;
+~~~
+
+#### Hit 28: pseudo-source line 603588
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603574:                         r13 = r15;
+  603575: case 2173:
+  603576:                         r11 = r13;
+  603577: case 2176:
+  603578:                         r5 = _closure1_slot55;
+  603579:                         r2 = r5 - 1;
+  603580:                         _closure1_slot55 = r2;
+  603581:                         r5 = r11 === r10;
+  603582:                         if(!r5) { _fun25806_ip = 2244; continue _fun25806 }
+  603583: case 2194:
+  603584:                         if(!(r2 === r0)) { _fun25806_ip = 2244; continue _fun25806 }
+  603585: case 2198:
+  603586:                         r16 = _closure1_slot26;
+  603587:                         r4 = _closure1_slot50;
+  603588:                         r6 = _closure1_slot53;
+  603589:                         if(!(!(r4 < r6))) { _fun25806_ip = 2244; continue _fun25806 }
+  603590: case 2214:
+  603591:                         if(!(r4 > r6)) { _fun25806_ip = 2230; continue _fun25806 }
+  603592: case 2218:
+  603593:                         _closure1_slot53 = r4;
+  603594:                         r13 = new Array(0);
+  603595:                         _closure1_slot54 = r13;
+  603596: case 2230:
+  603597:                         r15 = _closure1_slot54;
+  603598:                         r13 = r15.push;
+  603599:                         r13 = r13.bind(r15)(r16);
+  603600: case 2244:
+  603601:                         r8 = r11;
+  603602:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603603: case 2253:
+  603604:                         r5 = _closure1_slot55;
+  603605:                         r2 = r5 + 1;
+  603606:                         _closure1_slot55 = r2;
+~~~
+
+#### Hit 29: pseudo-source line 603593
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603579:                         r2 = r5 - 1;
+  603580:                         _closure1_slot55 = r2;
+  603581:                         r5 = r11 === r10;
+  603582:                         if(!r5) { _fun25806_ip = 2244; continue _fun25806 }
+  603583: case 2194:
+  603584:                         if(!(r2 === r0)) { _fun25806_ip = 2244; continue _fun25806 }
+  603585: case 2198:
+  603586:                         r16 = _closure1_slot26;
+  603587:                         r4 = _closure1_slot50;
+  603588:                         r6 = _closure1_slot53;
+  603589:                         if(!(!(r4 < r6))) { _fun25806_ip = 2244; continue _fun25806 }
+  603590: case 2214:
+  603591:                         if(!(r4 > r6)) { _fun25806_ip = 2230; continue _fun25806 }
+  603592: case 2218:
+  603593:                         _closure1_slot53 = r4;
+  603594:                         r13 = new Array(0);
+  603595:                         _closure1_slot54 = r13;
+  603596: case 2230:
+  603597:                         r15 = _closure1_slot54;
+  603598:                         r13 = r15.push;
+  603599:                         r13 = r13.bind(r15)(r16);
+  603600: case 2244:
+  603601:                         r8 = r11;
+  603602:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603603: case 2253:
+  603604:                         r5 = _closure1_slot55;
+  603605:                         r2 = r5 + 1;
+  603606:                         _closure1_slot55 = r2;
+  603607:                         r5 = _closure1_slot50;
+  603608:                         r11 = r12.bind(r0)();
+  603609:                         r11 = r14.substr;
+  603610:                         r4 = _closure1_slot50;
+  603611:                         r11 = r11.bind(r14)(r4, r1);
+~~~
+
+#### Hit 30: pseudo-source line 603621
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603607:                         r5 = _closure1_slot50;
+  603608:                         r11 = r12.bind(r0)();
+  603609:                         r11 = r14.substr;
+  603610:                         r4 = _closure1_slot50;
+  603611:                         r11 = r11.bind(r14)(r4, r1);
+  603612:                         r13 = _closure1_slot8;
+  603613:                         if(!(r11 !== r13)) { _fun25806_ip = 2361; continue _fun25806 }
+  603614: case 2296:
+  603615:                         r4 = _closure1_slot55;
+  603616:                         r11 = r10;
+  603617:                         if(!(r4 === r0)) { _fun25806_ip = 2376; continue _fun25806 }
+  603618: case 2307:
+  603619:                         r17 = _closure1_slot30;
+  603620:                         r4 = _closure1_slot50;
+  603621:                         r6 = _closure1_slot53;
+  603622:                         r11 = r10;
+  603623:                         if(!(!(r4 < r6))) { _fun25806_ip = 2376; continue _fun25806 }
+  603624: case 2326:
+  603625:                         if(!(r4 > r6)) { _fun25806_ip = 2342; continue _fun25806 }
+  603626: case 2330:
+  603627:                         _closure1_slot53 = r4;
+  603628:                         r15 = new Array(0);
+  603629:                         _closure1_slot54 = r15;
+  603630: case 2342:
+  603631:                         r16 = _closure1_slot54;
+  603632:                         r15 = r16.push;
+  603633:                         r15 = r15.bind(r16)(r17);
+  603634:                         r11 = r10;
+  603635:                         _fun25806_ip = 2376; continue _fun25806;
+  603636: case 2361:
+  603637:                         r4 = _closure1_slot50;
+  603638:                         r2 = r4 + r1;
+  603639:                         _closure1_slot50 = r2;
+~~~
+
+#### Hit 31: pseudo-source line 603627
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603613:                         if(!(r11 !== r13)) { _fun25806_ip = 2361; continue _fun25806 }
+  603614: case 2296:
+  603615:                         r4 = _closure1_slot55;
+  603616:                         r11 = r10;
+  603617:                         if(!(r4 === r0)) { _fun25806_ip = 2376; continue _fun25806 }
+  603618: case 2307:
+  603619:                         r17 = _closure1_slot30;
+  603620:                         r4 = _closure1_slot50;
+  603621:                         r6 = _closure1_slot53;
+  603622:                         r11 = r10;
+  603623:                         if(!(!(r4 < r6))) { _fun25806_ip = 2376; continue _fun25806 }
+  603624: case 2326:
+  603625:                         if(!(r4 > r6)) { _fun25806_ip = 2342; continue _fun25806 }
+  603626: case 2330:
+  603627:                         _closure1_slot53 = r4;
+  603628:                         r15 = new Array(0);
+  603629:                         _closure1_slot54 = r15;
+  603630: case 2342:
+  603631:                         r16 = _closure1_slot54;
+  603632:                         r15 = r16.push;
+  603633:                         r15 = r15.bind(r16)(r17);
+  603634:                         r11 = r10;
+  603635:                         _fun25806_ip = 2376; continue _fun25806;
+  603636: case 2361:
+  603637:                         r4 = _closure1_slot50;
+  603638:                         r2 = r4 + r1;
+  603639:                         _closure1_slot50 = r2;
+  603640:                         r11 = r13;
+  603641: case 2376:
+  603642:                         if(!(r11 === r10)) { _fun25806_ip = 2392; continue _fun25806 }
+  603643: case 2380:
+  603644:                         _closure1_slot50 = r5;
+  603645:                         r11 = r10;
+~~~
+
+#### Hit 32: pseudo-source line 603670
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603656: case 2420:
+  603657:                         r13 = r12.bind(r0)();
+  603658:                         r13 = r14.charCodeAt;
+  603659:                         r4 = _closure1_slot50;
+  603660:                         r13 = r13.bind(r14)(r4);
+  603661:                         r2 = 41;
+  603662:                         if(!(r13 !== r2)) { _fun25806_ip = 2510; continue _fun25806 }
+  603663: case 2445:
+  603664:                         r4 = _closure1_slot55;
+  603665:                         r13 = r10;
+  603666:                         if(!(r4 === r0)) { _fun25806_ip = 2525; continue _fun25806 }
+  603667: case 2456:
+  603668:                         r17 = _closure1_slot21;
+  603669:                         r4 = _closure1_slot50;
+  603670:                         r6 = _closure1_slot53;
+  603671:                         r13 = r10;
+  603672:                         if(!(!(r4 < r6))) { _fun25806_ip = 2525; continue _fun25806 }
+  603673: case 2475:
+  603674:                         if(!(r4 > r6)) { _fun25806_ip = 2491; continue _fun25806 }
+  603675: case 2479:
+  603676:                         _closure1_slot53 = r4;
+  603677:                         r15 = new Array(0);
+  603678:                         _closure1_slot54 = r15;
+  603679: case 2491:
+  603680:                         r16 = _closure1_slot54;
+  603681:                         r15 = r16.push;
+  603682:                         r15 = r15.bind(r16)(r17);
+  603683:                         r13 = r10;
+  603684:                         _fun25806_ip = 2525; continue _fun25806;
+  603685: case 2510:
+  603686:                         r13 = _closure1_slot4;
+  603687:                         r4 = _closure1_slot50;
+  603688:                         r2 = r4 + 1;
+~~~
+
+#### Hit 33: pseudo-source line 603676
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603662:                         if(!(r13 !== r2)) { _fun25806_ip = 2510; continue _fun25806 }
+  603663: case 2445:
+  603664:                         r4 = _closure1_slot55;
+  603665:                         r13 = r10;
+  603666:                         if(!(r4 === r0)) { _fun25806_ip = 2525; continue _fun25806 }
+  603667: case 2456:
+  603668:                         r17 = _closure1_slot21;
+  603669:                         r4 = _closure1_slot50;
+  603670:                         r6 = _closure1_slot53;
+  603671:                         r13 = r10;
+  603672:                         if(!(!(r4 < r6))) { _fun25806_ip = 2525; continue _fun25806 }
+  603673: case 2475:
+  603674:                         if(!(r4 > r6)) { _fun25806_ip = 2491; continue _fun25806 }
+  603675: case 2479:
+  603676:                         _closure1_slot53 = r4;
+  603677:                         r15 = new Array(0);
+  603678:                         _closure1_slot54 = r15;
+  603679: case 2491:
+  603680:                         r16 = _closure1_slot54;
+  603681:                         r15 = r16.push;
+  603682:                         r15 = r15.bind(r16)(r17);
+  603683:                         r13 = r10;
+  603684:                         _fun25806_ip = 2525; continue _fun25806;
+  603685: case 2510:
+  603686:                         r13 = _closure1_slot4;
+  603687:                         r4 = _closure1_slot50;
+  603688:                         r2 = r4 + 1;
+  603689:                         _closure1_slot50 = r2;
+  603690: case 2525:
+  603691:                         if(!(r13 === r10)) { _fun25806_ip = 2538; continue _fun25806 }
+  603692: case 2529:
+  603693:                         _closure1_slot50 = r5;
+  603694:                         r11 = r10;
+~~~
+
+#### Hit 34: pseudo-source line 603727
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603713:                         r13 = new Array(1);
+  603714:                         r13[0] = r15;
+  603715:                         r11 = r13;
+  603716: case 2614:
+  603717:                         r5 = _closure1_slot55;
+  603718:                         r2 = r5 - 1;
+  603719:                         _closure1_slot55 = r2;
+  603720:                         r5 = r11 === r10;
+  603721:                         if(!r5) { _fun25806_ip = 2682; continue _fun25806 }
+  603722: case 2632:
+  603723:                         if(!(r2 === r0)) { _fun25806_ip = 2682; continue _fun25806 }
+  603724: case 2636:
+  603725:                         r16 = _closure1_slot29;
+  603726:                         r4 = _closure1_slot50;
+  603727:                         r6 = _closure1_slot53;
+  603728:                         if(!(!(r4 < r6))) { _fun25806_ip = 2682; continue _fun25806 }
+  603729: case 2652:
+  603730:                         if(!(r4 > r6)) { _fun25806_ip = 2668; continue _fun25806 }
+  603731: case 2656:
+  603732:                         _closure1_slot53 = r4;
+  603733:                         r13 = new Array(0);
+  603734:                         _closure1_slot54 = r13;
+  603735: case 2668:
+  603736:                         r15 = _closure1_slot54;
+  603737:                         r13 = r15.push;
+  603738:                         r13 = r13.bind(r15)(r16);
+  603739: case 2682:
+  603740:                         r8 = r11;
+  603741:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603742: case 2691:
+  603743:                         r5 = _closure1_slot55;
+  603744:                         r2 = r5 + 1;
+  603745:                         _closure1_slot55 = r2;
+~~~
+
+#### Hit 35: pseudo-source line 603732
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603718:                         r2 = r5 - 1;
+  603719:                         _closure1_slot55 = r2;
+  603720:                         r5 = r11 === r10;
+  603721:                         if(!r5) { _fun25806_ip = 2682; continue _fun25806 }
+  603722: case 2632:
+  603723:                         if(!(r2 === r0)) { _fun25806_ip = 2682; continue _fun25806 }
+  603724: case 2636:
+  603725:                         r16 = _closure1_slot29;
+  603726:                         r4 = _closure1_slot50;
+  603727:                         r6 = _closure1_slot53;
+  603728:                         if(!(!(r4 < r6))) { _fun25806_ip = 2682; continue _fun25806 }
+  603729: case 2652:
+  603730:                         if(!(r4 > r6)) { _fun25806_ip = 2668; continue _fun25806 }
+  603731: case 2656:
+  603732:                         _closure1_slot53 = r4;
+  603733:                         r13 = new Array(0);
+  603734:                         _closure1_slot54 = r13;
+  603735: case 2668:
+  603736:                         r15 = _closure1_slot54;
+  603737:                         r13 = r15.push;
+  603738:                         r13 = r13.bind(r15)(r16);
+  603739: case 2682:
+  603740:                         r8 = r11;
+  603741:                         if(!r5) { _fun25806_ip = 3129; continue _fun25806 }
+  603742: case 2691:
+  603743:                         r5 = _closure1_slot55;
+  603744:                         r2 = r5 + 1;
+  603745:                         _closure1_slot55 = r2;
+  603746:                         r5 = _closure1_slot50;
+  603747:                         r11 = r12.bind(r0)();
+  603748:                         r11 = r14.substr;
+  603749:                         r4 = _closure1_slot50;
+  603750:                         r11 = r11.bind(r14)(r4, r1);
+~~~
+
+#### Hit 36: pseudo-source line 603760
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603746:                         r5 = _closure1_slot50;
+  603747:                         r11 = r12.bind(r0)();
+  603748:                         r11 = r14.substr;
+  603749:                         r4 = _closure1_slot50;
+  603750:                         r11 = r11.bind(r14)(r4, r1);
+  603751:                         r13 = _closure1_slot9;
+  603752:                         if(!(r11 !== r13)) { _fun25806_ip = 2799; continue _fun25806 }
+  603753: case 2734:
+  603754:                         r4 = _closure1_slot55;
+  603755:                         r11 = r10;
+  603756:                         if(!(r4 === r0)) { _fun25806_ip = 2814; continue _fun25806 }
+  603757: case 2745:
+  603758:                         r17 = _closure1_slot32;
+  603759:                         r4 = _closure1_slot50;
+  603760:                         r6 = _closure1_slot53;
+  603761:                         r11 = r10;
+  603762:                         if(!(!(r4 < r6))) { _fun25806_ip = 2814; continue _fun25806 }
+  603763: case 2764:
+  603764:                         if(!(r4 > r6)) { _fun25806_ip = 2780; continue _fun25806 }
+  603765: case 2768:
+  603766:                         _closure1_slot53 = r4;
+  603767:                         r15 = new Array(0);
+  603768:                         _closure1_slot54 = r15;
+  603769: case 2780:
+  603770:                         r16 = _closure1_slot54;
+  603771:                         r15 = r16.push;
+  603772:                         r15 = r15.bind(r16)(r17);
+  603773:                         r11 = r10;
+  603774:                         _fun25806_ip = 2814; continue _fun25806;
+  603775: case 2799:
+  603776:                         r4 = _closure1_slot50;
+  603777:                         r1 = r4 + r1;
+  603778:                         _closure1_slot50 = r1;
+~~~
+
+#### Hit 37: pseudo-source line 603766
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603752:                         if(!(r11 !== r13)) { _fun25806_ip = 2799; continue _fun25806 }
+  603753: case 2734:
+  603754:                         r4 = _closure1_slot55;
+  603755:                         r11 = r10;
+  603756:                         if(!(r4 === r0)) { _fun25806_ip = 2814; continue _fun25806 }
+  603757: case 2745:
+  603758:                         r17 = _closure1_slot32;
+  603759:                         r4 = _closure1_slot50;
+  603760:                         r6 = _closure1_slot53;
+  603761:                         r11 = r10;
+  603762:                         if(!(!(r4 < r6))) { _fun25806_ip = 2814; continue _fun25806 }
+  603763: case 2764:
+  603764:                         if(!(r4 > r6)) { _fun25806_ip = 2780; continue _fun25806 }
+  603765: case 2768:
+  603766:                         _closure1_slot53 = r4;
+  603767:                         r15 = new Array(0);
+  603768:                         _closure1_slot54 = r15;
+  603769: case 2780:
+  603770:                         r16 = _closure1_slot54;
+  603771:                         r15 = r16.push;
+  603772:                         r15 = r15.bind(r16)(r17);
+  603773:                         r11 = r10;
+  603774:                         _fun25806_ip = 2814; continue _fun25806;
+  603775: case 2799:
+  603776:                         r4 = _closure1_slot50;
+  603777:                         r1 = r4 + r1;
+  603778:                         _closure1_slot50 = r1;
+  603779:                         r11 = r13;
+  603780: case 2814:
+  603781:                         if(!(r11 === r10)) { _fun25806_ip = 2830; continue _fun25806 }
+  603782: case 2818:
+  603783:                         _closure1_slot50 = r5;
+  603784:                         r11 = r10;
+~~~
+
+#### Hit 38: pseudo-source line 603809
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603795: case 2858:
+  603796:                         r13 = r12.bind(r0)();
+  603797:                         r13 = r14.charCodeAt;
+  603798:                         r4 = _closure1_slot50;
+  603799:                         r13 = r13.bind(r14)(r4);
+  603800:                         r1 = 41;
+  603801:                         if(!(r13 !== r1)) { _fun25806_ip = 2948; continue _fun25806 }
+  603802: case 2883:
+  603803:                         r4 = _closure1_slot55;
+  603804:                         r13 = r10;
+  603805:                         if(!(r4 === r0)) { _fun25806_ip = 2963; continue _fun25806 }
+  603806: case 2894:
+  603807:                         r17 = _closure1_slot21;
+  603808:                         r4 = _closure1_slot50;
+  603809:                         r6 = _closure1_slot53;
+  603810:                         r13 = r10;
+  603811:                         if(!(!(r4 < r6))) { _fun25806_ip = 2963; continue _fun25806 }
+  603812: case 2913:
+  603813:                         if(!(r4 > r6)) { _fun25806_ip = 2929; continue _fun25806 }
+  603814: case 2917:
+  603815:                         _closure1_slot53 = r4;
+  603816:                         r14 = new Array(0);
+  603817:                         _closure1_slot54 = r14;
+  603818: case 2929:
+  603819:                         r15 = _closure1_slot54;
+  603820:                         r14 = r15.push;
+  603821:                         r14 = r14.bind(r15)(r17);
+  603822:                         r13 = r10;
+  603823:                         _fun25806_ip = 2963; continue _fun25806;
+  603824: case 2948:
+  603825:                         r13 = _closure1_slot4;
+  603826:                         r4 = _closure1_slot50;
+  603827:                         r1 = r4 + 1;
+~~~
+
+#### Hit 39: pseudo-source line 603815
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603801:                         if(!(r13 !== r1)) { _fun25806_ip = 2948; continue _fun25806 }
+  603802: case 2883:
+  603803:                         r4 = _closure1_slot55;
+  603804:                         r13 = r10;
+  603805:                         if(!(r4 === r0)) { _fun25806_ip = 2963; continue _fun25806 }
+  603806: case 2894:
+  603807:                         r17 = _closure1_slot21;
+  603808:                         r4 = _closure1_slot50;
+  603809:                         r6 = _closure1_slot53;
+  603810:                         r13 = r10;
+  603811:                         if(!(!(r4 < r6))) { _fun25806_ip = 2963; continue _fun25806 }
+  603812: case 2913:
+  603813:                         if(!(r4 > r6)) { _fun25806_ip = 2929; continue _fun25806 }
+  603814: case 2917:
+  603815:                         _closure1_slot53 = r4;
+  603816:                         r14 = new Array(0);
+  603817:                         _closure1_slot54 = r14;
+  603818: case 2929:
+  603819:                         r15 = _closure1_slot54;
+  603820:                         r14 = r15.push;
+  603821:                         r14 = r14.bind(r15)(r17);
+  603822:                         r13 = r10;
+  603823:                         _fun25806_ip = 2963; continue _fun25806;
+  603824: case 2948:
+  603825:                         r13 = _closure1_slot4;
+  603826:                         r4 = _closure1_slot50;
+  603827:                         r1 = r4 + 1;
+  603828:                         _closure1_slot50 = r1;
+  603829: case 2963:
+  603830:                         if(!(r13 === r10)) { _fun25806_ip = 2976; continue _fun25806 }
+  603831: case 2967:
+  603832:                         _closure1_slot50 = r5;
+  603833:                         r11 = r10;
+~~~
+
+#### Hit 40: pseudo-source line 603867
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603853:                         r12[0] = r13;
+  603854:                         r11 = r12;
+  603855: case 3052:
+  603856:                         r5 = _closure1_slot55;
+  603857:                         r1 = r5 - 1;
+  603858:                         _closure1_slot55 = r1;
+  603859:                         r8 = r11;
+  603860:                         if(!(r11 === r10)) { _fun25806_ip = 3129; continue _fun25806 }
+  603861: case 3070:
+  603862:                         r8 = r11;
+  603863:                         if(!(r1 === r0)) { _fun25806_ip = 3129; continue _fun25806 }
+  603864: case 3077:
+  603865:                         r14 = _closure1_slot31;
+  603866:                         r5 = _closure1_slot50;
+  603867:                         r4 = _closure1_slot53;
+  603868:                         r8 = r11;
+  603869:                         if(!(!(r5 < r4))) { _fun25806_ip = 3129; continue _fun25806 }
+  603870: case 3096:
+  603871:                         if(!(r5 > r4)) { _fun25806_ip = 3112; continue _fun25806 }
+  603872: case 3100:
+  603873:                         _closure1_slot53 = r5;
+  603874:                         r12 = new Array(0);
+  603875:                         _closure1_slot54 = r12;
+  603876: case 3112:
+  603877:                         r13 = _closure1_slot54;
+  603878:                         r12 = r13.push;
+  603879:                         r12 = r12.bind(r13)(r14);
+  603880:                         r8 = r11;
+  603881: case 3129:
+  603882:                         r5 = _closure1_slot55;
+  603883:                         r1 = r5 - 1;
+  603884:                         _closure1_slot55 = r1;
+  603885:                         if(!(r8 === r10)) { _fun25806_ip = 3194; continue _fun25806 }
+~~~
+
+#### Hit 41: pseudo-source line 603873
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603859:                         r8 = r11;
+  603860:                         if(!(r11 === r10)) { _fun25806_ip = 3129; continue _fun25806 }
+  603861: case 3070:
+  603862:                         r8 = r11;
+  603863:                         if(!(r1 === r0)) { _fun25806_ip = 3129; continue _fun25806 }
+  603864: case 3077:
+  603865:                         r14 = _closure1_slot31;
+  603866:                         r5 = _closure1_slot50;
+  603867:                         r4 = _closure1_slot53;
+  603868:                         r8 = r11;
+  603869:                         if(!(!(r5 < r4))) { _fun25806_ip = 3129; continue _fun25806 }
+  603870: case 3096:
+  603871:                         if(!(r5 > r4)) { _fun25806_ip = 3112; continue _fun25806 }
+  603872: case 3100:
+  603873:                         _closure1_slot53 = r5;
+  603874:                         r12 = new Array(0);
+  603875:                         _closure1_slot54 = r12;
+  603876: case 3112:
+  603877:                         r13 = _closure1_slot54;
+  603878:                         r12 = r13.push;
+  603879:                         r12 = r12.bind(r13)(r14);
+  603880:                         r8 = r11;
+  603881: case 3129:
+  603882:                         r5 = _closure1_slot55;
+  603883:                         r1 = r5 - 1;
+  603884:                         _closure1_slot55 = r1;
+  603885:                         if(!(r8 === r10)) { _fun25806_ip = 3194; continue _fun25806 }
+  603886: case 3144:
+  603887:                         if(!(r1 === r0)) { _fun25806_ip = 3194; continue _fun25806 }
+  603888: case 3148:
+  603889:                         r11 = _closure1_slot18;
+  603890:                         r5 = _closure1_slot50;
+  603891:                         r4 = _closure1_slot53;
+~~~
+
+#### Hit 42: pseudo-source line 603891
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603877:                         r13 = _closure1_slot54;
+  603878:                         r12 = r13.push;
+  603879:                         r12 = r12.bind(r13)(r14);
+  603880:                         r8 = r11;
+  603881: case 3129:
+  603882:                         r5 = _closure1_slot55;
+  603883:                         r1 = r5 - 1;
+  603884:                         _closure1_slot55 = r1;
+  603885:                         if(!(r8 === r10)) { _fun25806_ip = 3194; continue _fun25806 }
+  603886: case 3144:
+  603887:                         if(!(r1 === r0)) { _fun25806_ip = 3194; continue _fun25806 }
+  603888: case 3148:
+  603889:                         r11 = _closure1_slot18;
+  603890:                         r5 = _closure1_slot50;
+  603891:                         r4 = _closure1_slot53;
+  603892:                         if(!(!(r5 < r4))) { _fun25806_ip = 3194; continue _fun25806 }
+  603893: case 3164:
+  603894:                         if(!(r5 > r4)) { _fun25806_ip = 3180; continue _fun25806 }
+  603895: case 3168:
+  603896:                         _closure1_slot53 = r5;
+  603897:                         r10 = new Array(0);
+  603898:                         _closure1_slot54 = r10;
+  603899: case 3180:
+  603900:                         r10 = _closure1_slot54;
+  603901:                         r9 = r10.push;
+  603902:                         r9 = r9.bind(r10)(r11);
+  603903: case 3194:
+  603904:                         return r8;
+  603905:                     }
+  603906:                 };
+  603907:                 var _closure1_slot56 = r6;
+  603908:                 r6 = function() { // Original name: peg$parsespaceOrComma, environment: r5
+  603909:                     _fun25807: for(var _fun25807_ip = 0; ; ) switch(_fun25807_ip) {
+~~~
+
+#### Hit 43: pseudo-source line 603896
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+  603882:                         r5 = _closure1_slot55;
+  603883:                         r1 = r5 - 1;
+  603884:                         _closure1_slot55 = r1;
+  603885:                         if(!(r8 === r10)) { _fun25806_ip = 3194; continue _fun25806 }
+  603886: case 3144:
+  603887:                         if(!(r1 === r0)) { _fun25806_ip = 3194; continue _fun25806 }
+  603888: case 3148:
+  603889:                         r11 = _closure1_slot18;
+  603890:                         r5 = _closure1_slot50;
+  603891:                         r4 = _closure1_slot53;
+  603892:                         if(!(!(r5 < r4))) { _fun25806_ip = 3194; continue _fun25806 }
+  603893: case 3164:
+  603894:                         if(!(r5 > r4)) { _fun25806_ip = 3180; continue _fun25806 }
+  603895: case 3168:
+  603896:                         _closure1_slot53 = r5;
+  603897:                         r10 = new Array(0);
+  603898:                         _closure1_slot54 = r10;
+  603899: case 3180:
+  603900:                         r10 = _closure1_slot54;
+  603901:                         r9 = r10.push;
+  603902:                         r9 = r9.bind(r10)(r11);
+  603903: case 3194:
+  603904:                         return r8;
+  603905:                     }
+  603906:                 };
+  603907:                 var _closure1_slot56 = r6;
+  603908:                 r6 = function() { // Original name: peg$parsespaceOrComma, environment: r5
+  603909:                     _fun25807: for(var _fun25807_ip = 0; ; ) switch(_fun25807_ip) {
+  603910: case 0:
+  603911:                         r2 = _closure1_slot55;
+  603912:                         r0 = r2 + 1;
+  603913:                         _closure1_slot55 = r0;
+  603914:                         r6 = _closure1_slot0;
+~~~
+
+#### Hit 44: pseudo-source line 603931
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603917:                         r4 = r4.bind(r6)(r2);
+  603918:                         r7 = _closure1_slot12;
+  603919:                         r6 = r7.test;
+  603920:                         r6 = r6.bind(r7)(r4);
+  603921:                         if(r6) { _fun25807_ip = 120; continue _fun25807 }
+  603922: case 49:
+  603923:                         r6 = _closure1_slot1;
+  603924:                         r2 = _closure1_slot55;
+  603925:                         r0 = 0;
+  603926:                         r7 = r6;
+  603927:                         if(!(r2 === r0)) { _fun25807_ip = 134; continue _fun25807 }
+  603928: case 66:
+  603929:                         r10 = _closure1_slot34;
+  603930:                         r2 = _closure1_slot50;
+  603931:                         r3 = _closure1_slot53;
+  603932:                         r7 = r6;
+  603933:                         if(!(!(r2 < r3))) { _fun25807_ip = 134; continue _fun25807 }
+  603934: case 85:
+  603935:                         if(!(r2 > r3)) { _fun25807_ip = 101; continue _fun25807 }
+  603936: case 89:
+  603937:                         _closure1_slot53 = r2;
+  603938:                         r8 = new Array(0);
+  603939:                         _closure1_slot54 = r8;
+  603940: case 101:
+  603941:                         r9 = _closure1_slot54;
+  603942:                         r8 = r9.push;
+  603943:                         r8 = r8.bind(r9)(r10);
+  603944:                         r7 = r6;
+  603945:                         _fun25807_ip = 134; continue _fun25807;
+  603946: case 120:
+  603947:                         r2 = _closure1_slot50;
+  603948:                         r0 = r2 + 1;
+  603949:                         _closure1_slot50 = r0;
+~~~
+
+#### Hit 45: pseudo-source line 603937
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603923:                         r6 = _closure1_slot1;
+  603924:                         r2 = _closure1_slot55;
+  603925:                         r0 = 0;
+  603926:                         r7 = r6;
+  603927:                         if(!(r2 === r0)) { _fun25807_ip = 134; continue _fun25807 }
+  603928: case 66:
+  603929:                         r10 = _closure1_slot34;
+  603930:                         r2 = _closure1_slot50;
+  603931:                         r3 = _closure1_slot53;
+  603932:                         r7 = r6;
+  603933:                         if(!(!(r2 < r3))) { _fun25807_ip = 134; continue _fun25807 }
+  603934: case 85:
+  603935:                         if(!(r2 > r3)) { _fun25807_ip = 101; continue _fun25807 }
+  603936: case 89:
+  603937:                         _closure1_slot53 = r2;
+  603938:                         r8 = new Array(0);
+  603939:                         _closure1_slot54 = r8;
+  603940: case 101:
+  603941:                         r9 = _closure1_slot54;
+  603942:                         r8 = r9.push;
+  603943:                         r8 = r8.bind(r9)(r10);
+  603944:                         r7 = r6;
+  603945:                         _fun25807_ip = 134; continue _fun25807;
+  603946: case 120:
+  603947:                         r2 = _closure1_slot50;
+  603948:                         r0 = r2 + 1;
+  603949:                         _closure1_slot50 = r0;
+  603950:                         r7 = r4;
+  603951: case 134:
+  603952:                         r4 = new Array(0);
+  603953:                         r6 = _closure1_slot1;
+  603954:                         r1 = 0;
+  603955:                         if(!(r7 !== r6)) { _fun25807_ip = 293; continue _fun25807 }
+~~~
+
+#### Hit 46: pseudo-source line 603975
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603961:                         r2 = _closure1_slot50;
+  603962:                         r6 = r6.bind(r8)(r2);
+  603963:                         r9 = _closure1_slot12;
+  603964:                         r8 = r9.test;
+  603965:                         r8 = r8.bind(r9)(r6);
+  603966:                         if(r8) { _fun25807_ip = 265; continue _fun25807 }
+  603967: case 196:
+  603968:                         r9 = _closure1_slot1;
+  603969:                         r2 = _closure1_slot55;
+  603970:                         r8 = r9;
+  603971:                         if(!(r2 === r1)) { _fun25807_ip = 279; continue _fun25807 }
+  603972: case 211:
+  603973:                         r12 = _closure1_slot34;
+  603974:                         r2 = _closure1_slot50;
+  603975:                         r3 = _closure1_slot53;
+  603976:                         r8 = r9;
+  603977:                         if(!(!(r2 < r3))) { _fun25807_ip = 279; continue _fun25807 }
+  603978: case 230:
+  603979:                         if(!(r2 > r3)) { _fun25807_ip = 246; continue _fun25807 }
+  603980: case 234:
+  603981:                         _closure1_slot53 = r2;
+  603982:                         r10 = new Array(0);
+  603983:                         _closure1_slot54 = r10;
+  603984: case 246:
+  603985:                         r11 = _closure1_slot54;
+  603986:                         r10 = r11.push;
+  603987:                         r10 = r10.bind(r11)(r12);
+  603988:                         r8 = r9;
+  603989:                         _fun25807_ip = 279; continue _fun25807;
+  603990: case 265:
+  603991:                         r2 = _closure1_slot50;
+  603992:                         r0 = r2 + 1;
+  603993:                         _closure1_slot50 = r0;
+~~~
+
+#### Hit 47: pseudo-source line 603981
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603967: case 196:
+  603968:                         r9 = _closure1_slot1;
+  603969:                         r2 = _closure1_slot55;
+  603970:                         r8 = r9;
+  603971:                         if(!(r2 === r1)) { _fun25807_ip = 279; continue _fun25807 }
+  603972: case 211:
+  603973:                         r12 = _closure1_slot34;
+  603974:                         r2 = _closure1_slot50;
+  603975:                         r3 = _closure1_slot53;
+  603976:                         r8 = r9;
+  603977:                         if(!(!(r2 < r3))) { _fun25807_ip = 279; continue _fun25807 }
+  603978: case 230:
+  603979:                         if(!(r2 > r3)) { _fun25807_ip = 246; continue _fun25807 }
+  603980: case 234:
+  603981:                         _closure1_slot53 = r2;
+  603982:                         r10 = new Array(0);
+  603983:                         _closure1_slot54 = r10;
+  603984: case 246:
+  603985:                         r11 = _closure1_slot54;
+  603986:                         r10 = r11.push;
+  603987:                         r10 = r10.bind(r11)(r12);
+  603988:                         r8 = r9;
+  603989:                         _fun25807_ip = 279; continue _fun25807;
+  603990: case 265:
+  603991:                         r2 = _closure1_slot50;
+  603992:                         r0 = r2 + 1;
+  603993:                         _closure1_slot50 = r0;
+  603994:                         r8 = r6;
+  603995: case 279:
+  603996:                         r6 = _closure1_slot1;
+  603997:                         r7 = r8;
+  603998:                         if(r7 !== r6) { _fun25807_ip = 151; continue _fun25807 }
+  603999: case 293:
+~~~
+
+#### Hit 48: pseudo-source line 604007
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603993:                         _closure1_slot50 = r0;
+  603994:                         r8 = r6;
+  603995: case 279:
+  603996:                         r6 = _closure1_slot1;
+  603997:                         r7 = r8;
+  603998:                         if(r7 !== r6) { _fun25807_ip = 151; continue _fun25807 }
+  603999: case 293:
+  604000:                         r2 = _closure1_slot55;
+  604001:                         r0 = r2 - 1;
+  604002:                         _closure1_slot55 = r0;
+  604003:                         if(!(r0 === r1)) { _fun25807_ip = 354; continue _fun25807 }
+  604004: case 308:
+  604005:                         r7 = _closure1_slot33;
+  604006:                         r2 = _closure1_slot50;
+  604007:                         r3 = _closure1_slot53;
+  604008:                         if(!(!(r2 < r3))) { _fun25807_ip = 354; continue _fun25807 }
+  604009: case 324:
+  604010:                         if(!(r2 > r3)) { _fun25807_ip = 340; continue _fun25807 }
+  604011: case 328:
+  604012:                         _closure1_slot53 = r2;
+  604013:                         r6 = new Array(0);
+  604014:                         _closure1_slot54 = r6;
+  604015: case 340:
+  604016:                         r6 = _closure1_slot54;
+  604017:                         r5 = r6.push;
+  604018:                         r5 = r5.bind(r6)(r7);
+  604019: case 354:
+  604020:                         return r4;
+  604021:                     }
+  604022:                 };
+  604023:                 var _closure1_slot57 = r6;
+  604024:                 r6 = function() { // Original name: peg$parse_, environment: r5
+  604025:                     _fun25808: for(var _fun25808_ip = 0; ; ) switch(_fun25808_ip) {
+~~~
+
+#### Hit 49: pseudo-source line 604012
+
+Nearby function markers: peg$parsespaceOrComma (line 603908)
+
+~~~text
+  603998:                         if(r7 !== r6) { _fun25807_ip = 151; continue _fun25807 }
+  603999: case 293:
+  604000:                         r2 = _closure1_slot55;
+  604001:                         r0 = r2 - 1;
+  604002:                         _closure1_slot55 = r0;
+  604003:                         if(!(r0 === r1)) { _fun25807_ip = 354; continue _fun25807 }
+  604004: case 308:
+  604005:                         r7 = _closure1_slot33;
+  604006:                         r2 = _closure1_slot50;
+  604007:                         r3 = _closure1_slot53;
+  604008:                         if(!(!(r2 < r3))) { _fun25807_ip = 354; continue _fun25807 }
+  604009: case 324:
+  604010:                         if(!(r2 > r3)) { _fun25807_ip = 340; continue _fun25807 }
+  604011: case 328:
+  604012:                         _closure1_slot53 = r2;
+  604013:                         r6 = new Array(0);
+  604014:                         _closure1_slot54 = r6;
+  604015: case 340:
+  604016:                         r6 = _closure1_slot54;
+  604017:                         r5 = r6.push;
+  604018:                         r5 = r5.bind(r6)(r7);
+  604019: case 354:
+  604020:                         return r4;
+  604021:                     }
+  604022:                 };
+  604023:                 var _closure1_slot57 = r6;
+  604024:                 r6 = function() { // Original name: peg$parse_, environment: r5
+  604025:                     _fun25808: for(var _fun25808_ip = 0; ; ) switch(_fun25808_ip) {
+  604026: case 0:
+  604027:                         r2 = _closure1_slot55;
+  604028:                         r0 = r2 + 1;
+  604029:                         _closure1_slot55 = r0;
+  604030:                         r6 = _closure1_slot0;
+~~~
+
+#### Hit 50: pseudo-source line 604047
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604033:                         r4 = r4.bind(r6)(r2);
+  604034:                         r7 = _closure1_slot13;
+  604035:                         r6 = r7.test;
+  604036:                         r6 = r6.bind(r7)(r4);
+  604037:                         if(r6) { _fun25808_ip = 120; continue _fun25808 }
+  604038: case 49:
+  604039:                         r6 = _closure1_slot1;
+  604040:                         r2 = _closure1_slot55;
+  604041:                         r0 = 0;
+  604042:                         r7 = r6;
+  604043:                         if(!(r2 === r0)) { _fun25808_ip = 134; continue _fun25808 }
+  604044: case 66:
+  604045:                         r10 = _closure1_slot36;
+  604046:                         r2 = _closure1_slot50;
+  604047:                         r3 = _closure1_slot53;
+  604048:                         r7 = r6;
+  604049:                         if(!(!(r2 < r3))) { _fun25808_ip = 134; continue _fun25808 }
+  604050: case 85:
+  604051:                         if(!(r2 > r3)) { _fun25808_ip = 101; continue _fun25808 }
+  604052: case 89:
+  604053:                         _closure1_slot53 = r2;
+  604054:                         r8 = new Array(0);
+  604055:                         _closure1_slot54 = r8;
+  604056: case 101:
+  604057:                         r9 = _closure1_slot54;
+  604058:                         r8 = r9.push;
+  604059:                         r8 = r8.bind(r9)(r10);
+  604060:                         r7 = r6;
+  604061:                         _fun25808_ip = 134; continue _fun25808;
+  604062: case 120:
+  604063:                         r2 = _closure1_slot50;
+  604064:                         r0 = r2 + 1;
+  604065:                         _closure1_slot50 = r0;
+~~~
+
+#### Hit 51: pseudo-source line 604053
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604039:                         r6 = _closure1_slot1;
+  604040:                         r2 = _closure1_slot55;
+  604041:                         r0 = 0;
+  604042:                         r7 = r6;
+  604043:                         if(!(r2 === r0)) { _fun25808_ip = 134; continue _fun25808 }
+  604044: case 66:
+  604045:                         r10 = _closure1_slot36;
+  604046:                         r2 = _closure1_slot50;
+  604047:                         r3 = _closure1_slot53;
+  604048:                         r7 = r6;
+  604049:                         if(!(!(r2 < r3))) { _fun25808_ip = 134; continue _fun25808 }
+  604050: case 85:
+  604051:                         if(!(r2 > r3)) { _fun25808_ip = 101; continue _fun25808 }
+  604052: case 89:
+  604053:                         _closure1_slot53 = r2;
+  604054:                         r8 = new Array(0);
+  604055:                         _closure1_slot54 = r8;
+  604056: case 101:
+  604057:                         r9 = _closure1_slot54;
+  604058:                         r8 = r9.push;
+  604059:                         r8 = r8.bind(r9)(r10);
+  604060:                         r7 = r6;
+  604061:                         _fun25808_ip = 134; continue _fun25808;
+  604062: case 120:
+  604063:                         r2 = _closure1_slot50;
+  604064:                         r0 = r2 + 1;
+  604065:                         _closure1_slot50 = r0;
+  604066:                         r7 = r4;
+  604067: case 134:
+  604068:                         r4 = new Array(0);
+  604069:                         r6 = _closure1_slot1;
+  604070:                         r1 = 0;
+  604071:                         if(!(r7 !== r6)) { _fun25808_ip = 293; continue _fun25808 }
+~~~
+
+#### Hit 52: pseudo-source line 604091
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604077:                         r2 = _closure1_slot50;
+  604078:                         r6 = r6.bind(r8)(r2);
+  604079:                         r9 = _closure1_slot13;
+  604080:                         r8 = r9.test;
+  604081:                         r8 = r8.bind(r9)(r6);
+  604082:                         if(r8) { _fun25808_ip = 265; continue _fun25808 }
+  604083: case 196:
+  604084:                         r9 = _closure1_slot1;
+  604085:                         r2 = _closure1_slot55;
+  604086:                         r8 = r9;
+  604087:                         if(!(r2 === r1)) { _fun25808_ip = 279; continue _fun25808 }
+  604088: case 211:
+  604089:                         r12 = _closure1_slot36;
+  604090:                         r2 = _closure1_slot50;
+  604091:                         r3 = _closure1_slot53;
+  604092:                         r8 = r9;
+  604093:                         if(!(!(r2 < r3))) { _fun25808_ip = 279; continue _fun25808 }
+  604094: case 230:
+  604095:                         if(!(r2 > r3)) { _fun25808_ip = 246; continue _fun25808 }
+  604096: case 234:
+  604097:                         _closure1_slot53 = r2;
+  604098:                         r10 = new Array(0);
+  604099:                         _closure1_slot54 = r10;
+  604100: case 246:
+  604101:                         r11 = _closure1_slot54;
+  604102:                         r10 = r11.push;
+  604103:                         r10 = r10.bind(r11)(r12);
+  604104:                         r8 = r9;
+  604105:                         _fun25808_ip = 279; continue _fun25808;
+  604106: case 265:
+  604107:                         r2 = _closure1_slot50;
+  604108:                         r0 = r2 + 1;
+  604109:                         _closure1_slot50 = r0;
+~~~
+
+#### Hit 53: pseudo-source line 604097
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604083: case 196:
+  604084:                         r9 = _closure1_slot1;
+  604085:                         r2 = _closure1_slot55;
+  604086:                         r8 = r9;
+  604087:                         if(!(r2 === r1)) { _fun25808_ip = 279; continue _fun25808 }
+  604088: case 211:
+  604089:                         r12 = _closure1_slot36;
+  604090:                         r2 = _closure1_slot50;
+  604091:                         r3 = _closure1_slot53;
+  604092:                         r8 = r9;
+  604093:                         if(!(!(r2 < r3))) { _fun25808_ip = 279; continue _fun25808 }
+  604094: case 230:
+  604095:                         if(!(r2 > r3)) { _fun25808_ip = 246; continue _fun25808 }
+  604096: case 234:
+  604097:                         _closure1_slot53 = r2;
+  604098:                         r10 = new Array(0);
+  604099:                         _closure1_slot54 = r10;
+  604100: case 246:
+  604101:                         r11 = _closure1_slot54;
+  604102:                         r10 = r11.push;
+  604103:                         r10 = r10.bind(r11)(r12);
+  604104:                         r8 = r9;
+  604105:                         _fun25808_ip = 279; continue _fun25808;
+  604106: case 265:
+  604107:                         r2 = _closure1_slot50;
+  604108:                         r0 = r2 + 1;
+  604109:                         _closure1_slot50 = r0;
+  604110:                         r8 = r6;
+  604111: case 279:
+  604112:                         r6 = _closure1_slot1;
+  604113:                         r7 = r8;
+  604114:                         if(r7 !== r6) { _fun25808_ip = 151; continue _fun25808 }
+  604115: case 293:
+~~~
+
+#### Hit 54: pseudo-source line 604123
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604109:                         _closure1_slot50 = r0;
+  604110:                         r8 = r6;
+  604111: case 279:
+  604112:                         r6 = _closure1_slot1;
+  604113:                         r7 = r8;
+  604114:                         if(r7 !== r6) { _fun25808_ip = 151; continue _fun25808 }
+  604115: case 293:
+  604116:                         r2 = _closure1_slot55;
+  604117:                         r0 = r2 - 1;
+  604118:                         _closure1_slot55 = r0;
+  604119:                         if(!(r0 === r1)) { _fun25808_ip = 354; continue _fun25808 }
+  604120: case 308:
+  604121:                         r7 = _closure1_slot35;
+  604122:                         r2 = _closure1_slot50;
+  604123:                         r3 = _closure1_slot53;
+  604124:                         if(!(!(r2 < r3))) { _fun25808_ip = 354; continue _fun25808 }
+  604125: case 324:
+  604126:                         if(!(r2 > r3)) { _fun25808_ip = 340; continue _fun25808 }
+  604127: case 328:
+  604128:                         _closure1_slot53 = r2;
+  604129:                         r6 = new Array(0);
+  604130:                         _closure1_slot54 = r6;
+  604131: case 340:
+  604132:                         r6 = _closure1_slot54;
+  604133:                         r5 = r6.push;
+  604134:                         r5 = r5.bind(r6)(r7);
+  604135: case 354:
+  604136:                         return r4;
+  604137:                     }
+  604138:                 };
+  604139:                 var _closure1_slot58 = r6;
+  604140:                 r6 = function() { // Original name: peg$parseNUM, environment: r5
+  604141:                     _fun25809: for(var _fun25809_ip = 0; ; ) switch(_fun25809_ip) {
+~~~
+
+#### Hit 55: pseudo-source line 604128
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024)
+
+~~~text
+  604114:                         if(r7 !== r6) { _fun25808_ip = 151; continue _fun25808 }
+  604115: case 293:
+  604116:                         r2 = _closure1_slot55;
+  604117:                         r0 = r2 - 1;
+  604118:                         _closure1_slot55 = r0;
+  604119:                         if(!(r0 === r1)) { _fun25808_ip = 354; continue _fun25808 }
+  604120: case 308:
+  604121:                         r7 = _closure1_slot35;
+  604122:                         r2 = _closure1_slot50;
+  604123:                         r3 = _closure1_slot53;
+  604124:                         if(!(!(r2 < r3))) { _fun25808_ip = 354; continue _fun25808 }
+  604125: case 324:
+  604126:                         if(!(r2 > r3)) { _fun25808_ip = 340; continue _fun25808 }
+  604127: case 328:
+  604128:                         _closure1_slot53 = r2;
+  604129:                         r6 = new Array(0);
+  604130:                         _closure1_slot54 = r6;
+  604131: case 340:
+  604132:                         r6 = _closure1_slot54;
+  604133:                         r5 = r6.push;
+  604134:                         r5 = r5.bind(r6)(r7);
+  604135: case 354:
+  604136:                         return r4;
+  604137:                     }
+  604138:                 };
+  604139:                 var _closure1_slot58 = r6;
+  604140:                 r6 = function() { // Original name: peg$parseNUM, environment: r5
+  604141:                     _fun25809: for(var _fun25809_ip = 0; ; ) switch(_fun25809_ip) {
+  604142: case 0:
+  604143:                         r5 = _closure1_slot50;
+  604144:                         r7 = _closure1_slot0;
+  604145:                         r6 = r7.charAt;
+  604146:                         r3 = _closure1_slot50;
+~~~
+
+#### Hit 56: pseudo-source line 604159
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024); peg$parseNUM (line 604140)
+
+~~~text
+  604145:                         r6 = r7.charAt;
+  604146:                         r3 = _closure1_slot50;
+  604147:                         r9 = r6.bind(r7)(r3);
+  604148:                         r8 = _closure1_slot14;
+  604149:                         r6 = r8.test;
+  604150:                         r6 = r6.bind(r8)(r9);
+  604151:                         if(r6) { _fun25809_ip = 100; continue _fun25809 }
+  604152: case 42:
+  604153:                         r3 = _closure1_slot55;
+  604154:                         r1 = 0;
+  604155:                         if(!(r3 === r1)) { _fun25809_ip = 111; continue _fun25809 }
+  604156: case 52:
+  604157:                         r9 = _closure1_slot37;
+  604158:                         r3 = _closure1_slot50;
+  604159:                         r2 = _closure1_slot53;
+  604160:                         if(!(!(r3 < r2))) { _fun25809_ip = 111; continue _fun25809 }
+  604161: case 68:
+  604162:                         if(!(r3 > r2)) { _fun25809_ip = 84; continue _fun25809 }
+  604163: case 72:
+  604164:                         _closure1_slot53 = r3;
+  604165:                         r6 = new Array(0);
+  604166:                         _closure1_slot54 = r6;
+  604167: case 84:
+  604168:                         r8 = _closure1_slot54;
+  604169:                         r6 = r8.push;
+  604170:                         r6 = r6.bind(r8)(r9);
+  604171:                         _fun25809_ip = 111; continue _fun25809;
+  604172: case 100:
+  604173:                         r3 = _closure1_slot50;
+  604174:                         r1 = r3 + 1;
+  604175:                         _closure1_slot50 = r1;
+  604176: case 111:
+  604177:                         r21 = _closure1_slot1;
+~~~
+
+#### Hit 57: pseudo-source line 604164
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024); peg$parseNUM (line 604140)
+
+~~~text
+  604150:                         r6 = r6.bind(r8)(r9);
+  604151:                         if(r6) { _fun25809_ip = 100; continue _fun25809 }
+  604152: case 42:
+  604153:                         r3 = _closure1_slot55;
+  604154:                         r1 = 0;
+  604155:                         if(!(r3 === r1)) { _fun25809_ip = 111; continue _fun25809 }
+  604156: case 52:
+  604157:                         r9 = _closure1_slot37;
+  604158:                         r3 = _closure1_slot50;
+  604159:                         r2 = _closure1_slot53;
+  604160:                         if(!(!(r3 < r2))) { _fun25809_ip = 111; continue _fun25809 }
+  604161: case 68:
+  604162:                         if(!(r3 > r2)) { _fun25809_ip = 84; continue _fun25809 }
+  604163: case 72:
+  604164:                         _closure1_slot53 = r3;
+  604165:                         r6 = new Array(0);
+  604166:                         _closure1_slot54 = r6;
+  604167: case 84:
+  604168:                         r8 = _closure1_slot54;
+  604169:                         r6 = r8.push;
+  604170:                         r6 = r6.bind(r8)(r9);
+  604171:                         _fun25809_ip = 111; continue _fun25809;
+  604172: case 100:
+  604173:                         r3 = _closure1_slot50;
+  604174:                         r1 = r3 + 1;
+  604175:                         _closure1_slot50 = r1;
+  604176: case 111:
+  604177:                         r21 = _closure1_slot1;
+  604178:                         r3 = _closure1_slot50;
+  604179:                         r6 = r7.charAt;
+  604180:                         r2 = _closure1_slot50;
+  604181:                         r9 = r6.bind(r7)(r2);
+  604182:                         r8 = _closure1_slot15;
+~~~
+
+#### Hit 58: pseudo-source line 604194
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024); peg$parseNUM (line 604140)
+
+~~~text
+  604180:                         r2 = _closure1_slot50;
+  604181:                         r9 = r6.bind(r7)(r2);
+  604182:                         r8 = _closure1_slot15;
+  604183:                         r6 = r8.test;
+  604184:                         r6 = r6.bind(r8)(r9);
+  604185:                         if(r6) { _fun25809_ip = 217; continue _fun25809 }
+  604186: case 150:
+  604187:                         r2 = _closure1_slot55;
+  604188:                         r1 = 0;
+  604189:                         r6 = r21;
+  604190:                         if(!(r2 === r1)) { _fun25809_ip = 231; continue _fun25809 }
+  604191: case 163:
+  604192:                         r13 = _closure1_slot38;
+  604193:                         r2 = _closure1_slot50;
+  604194:                         r4 = _closure1_slot53;
+  604195:                         r6 = r21;
+  604196:                         if(!(!(r2 < r4))) { _fun25809_ip = 231; continue _fun25809 }
+  604197: case 182:
+  604198:                         if(!(r2 > r4)) { _fun25809_ip = 198; continue _fun25809 }
+  604199: case 186:
+  604200:                         _closure1_slot53 = r2;
+  604201:                         r11 = new Array(0);
+  604202:                         _closure1_slot54 = r11;
+  604203: case 198:
+  604204:                         r12 = _closure1_slot54;
+  604205:                         r11 = r12.push;
+  604206:                         r11 = r11.bind(r12)(r13);
+  604207:                         r6 = r21;
+  604208:                         _fun25809_ip = 231; continue _fun25809;
+  604209: case 217:
+  604210:                         r2 = _closure1_slot50;
+  604211:                         r1 = r2 + 1;
+  604212:                         _closure1_slot50 = r1;
+~~~
+
+#### Hit 59: pseudo-source line 604200
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024); peg$parseNUM (line 604140)
+
+~~~text
+  604186: case 150:
+  604187:                         r2 = _closure1_slot55;
+  604188:                         r1 = 0;
+  604189:                         r6 = r21;
+  604190:                         if(!(r2 === r1)) { _fun25809_ip = 231; continue _fun25809 }
+  604191: case 163:
+  604192:                         r13 = _closure1_slot38;
+  604193:                         r2 = _closure1_slot50;
+  604194:                         r4 = _closure1_slot53;
+  604195:                         r6 = r21;
+  604196:                         if(!(!(r2 < r4))) { _fun25809_ip = 231; continue _fun25809 }
+  604197: case 182:
+  604198:                         if(!(r2 > r4)) { _fun25809_ip = 198; continue _fun25809 }
+  604199: case 186:
+  604200:                         _closure1_slot53 = r2;
+  604201:                         r11 = new Array(0);
+  604202:                         _closure1_slot54 = r11;
+  604203: case 198:
+  604204:                         r12 = _closure1_slot54;
+  604205:                         r11 = r12.push;
+  604206:                         r11 = r11.bind(r12)(r13);
+  604207:                         r6 = r21;
+  604208:                         _fun25809_ip = 231; continue _fun25809;
+  604209: case 217:
+  604210:                         r2 = _closure1_slot50;
+  604211:                         r1 = r2 + 1;
+  604212:                         _closure1_slot50 = r1;
+  604213:                         r6 = r9;
+  604214: case 231:
+  604215:                         r19 = new Array(0);
+  604216:                         r1 = 0;
+  604217:                         r24 = r7;
+  604218:                         r23 = r8;
+~~~
+
+#### Hit 60: pseudo-source line 604240
+
+Nearby function markers: peg$parsespaceOrComma (line 603908); peg$parse_ (line 604024); peg$parseNUM (line 604140)
+
+~~~text
+  604226:                         r2 = _closure1_slot50;
+  604227:                         r8 = r8.bind(r11)(r2);
+  604228:                         r12 = _closure1_slot15;
+  604229:                         r9 = r12.test;
+  604230:                         r9 = r9.bind(r12)(r8);
+  604231:                         if(r9) { _fun25809_ip = 367; continue _fun25809 }
+  604232: case 298:
+  604233:                         r13 = _closure1_slot1;
+  604234:                         r2 = _closure1_slot55;
+  604235:                         r9 = r13;
+  604236:                         if(!(r2 === r1)) { _fun25809_ip = 381; continue _fun25809 }
+  604237: case 313:
+  604238:                         r16 = _closure1_slot38;
+  604239:                         r2 = _closure1_slot50;
+  604240:                         r4 = _closure1_slot53;
+  604241:                         r9 = r13;
+  604242:                         if(!(!(r2 < r4))) { _fun25809_ip = 381; continue _fun25809 }
+  604243: case 332:
+  604244:                         if(!(r2 > r4)) { _fun25809_ip = 348; continue _fun25809 }
+  604245: case 336:
+  604246:                         _closure1_slot53 = r2;
+  604247:                         r14 = new Array(0);
+  604248:                         _closure1_slot54 = r14;
+  604249: case 348:
+  604250:                         r15 = _closure1_slot54;
+  604251:                         r14 = r15.push;
+  604252:                         r14 = r14.bind(r15)(r16);
+  604253:                         r9 = r13;
+  604254:                         _fun25809_ip = 381; continue _fun25809;
+  604255: case 367:
+  604256:                         r2 = _closure1_slot50;
+  604257:                         r0 = r2 + 1;
+  604258:                         _closure1_slot50 = r0;
+~~~
+
+Omitted 53 further hits.
+
+### \`setRecordOnBoot\`
+
+Source-line hits: **5**
+
+#### Hit 1: pseudo-source line 571497
+
+Nearby function markers: getWorkflow (line 571391); setWorkflow (line 571410); getEnableSmartName (line 571420); setEnableSmartName (line 571439); getSmartNamePriority (line 571449); setSmartNamePriority (line 571468); getRecordOnBoot (line 571478); setRecordOnBoot (line 571497)
+
+~~~text
+  571483:                     r1 = r3 == r0;
+  571484:                     r2 = undefined;
+  571485:                     if(r1) { _fun13720_ip = 20; continue _fun13720 }
+  571486: case 14:
+  571487:                     r2 = r3.recordOnBoot;
+  571488: case 20:
+  571489:                     if(!(r2 == r0)) { _fun13720_ip = 26; continue _fun13720 }
+  571490: case 24:
+  571491:                     r2 = false;
+  571492: case 26:
+  571493:                     return r2;
+  571494:                 }
+  571495:             };
+  571496:             r6['getRecordOnBoot'] = r11;
+  571497:             r11 = function(a0, a1) { // Original name: setRecordOnBoot
+  571498:                 r2 = {'recordOnBoot': null};
+  571499:                 r1 = a1;
+  571500:                 r2[0] = r1;
+  571501:                 r0 = undefined;
+  571502:                 r1 = a0;
+  571503:                 r1 = r1.bind(r0)(r2);
+  571504:                 return r1;
+  571505:             };
+  571506:             r6['setRecordOnBoot'] = r11;
+  571507:             r11 = function(a0) { // Original name: getStorageLocation
+  571508:                 _fun13722: for(var _fun13722_ip = 0; ; ) switch(_fun13722_ip) {
+  571509: case 0:
+  571510:                     r2 = a0;
+  571511:                     r0 = null;
+  571512:                     r0 = r2 == r0;
+  571513:                     r1 = undefined;
+  571514:                     if(r0) { _fun13722_ip = 20; continue _fun13722 }
+  571515: case 14:
+~~~
+
+#### Hit 2: pseudo-source line 571506
+
+Nearby function markers: getWorkflow (line 571391); setWorkflow (line 571410); getEnableSmartName (line 571420); setEnableSmartName (line 571439); getSmartNamePriority (line 571449); setSmartNamePriority (line 571468); getRecordOnBoot (line 571478); setRecordOnBoot (line 571497)
+
+~~~text
+  571492: case 26:
+  571493:                     return r2;
+  571494:                 }
+  571495:             };
+  571496:             r6['getRecordOnBoot'] = r11;
+  571497:             r11 = function(a0, a1) { // Original name: setRecordOnBoot
+  571498:                 r2 = {'recordOnBoot': null};
+  571499:                 r1 = a1;
+  571500:                 r2[0] = r1;
+  571501:                 r0 = undefined;
+  571502:                 r1 = a0;
+  571503:                 r1 = r1.bind(r0)(r2);
+  571504:                 return r1;
+  571505:             };
+  571506:             r6['setRecordOnBoot'] = r11;
+  571507:             r11 = function(a0) { // Original name: getStorageLocation
+  571508:                 _fun13722: for(var _fun13722_ip = 0; ; ) switch(_fun13722_ip) {
+  571509: case 0:
+  571510:                     r2 = a0;
+  571511:                     r0 = null;
+  571512:                     r0 = r2 == r0;
+  571513:                     r1 = undefined;
+  571514:                     if(r0) { _fun13722_ip = 20; continue _fun13722 }
+  571515: case 14:
+  571516:                     r1 = r2.storageLocation;
+  571517: case 20:
+  571518:                     return r1;
+  571519:                 }
+  571520:             };
+  571521:             r6['getStorageLocation'] = r11;
+  571522:             r11 = function(a0, a1) { // Original name: setStorageLocation
+  571523:                 r2 = {'storageLocation': null};
+  571524:                 r1 = a1;
+~~~
+
+#### Hit 3: pseudo-source line 1173631
+
+Nearby function markers: onPress (line 1173359); sortOverlayPermissions (line 1173410); ?anon_2_sortOverlayPermissions (line 1173416); ?anon_2_sortOverlayPermissions (line 1173420); onPress (line 1173474); setupRecordOnBoot (line 1173587); ?anon_0_setupRecordOnBoot (line 1173593); ?anon_0_setupRecordOnBoot (line 1173599)
+
+~~~text
+ 1173617:                             if(!(r5 !== r7)) { _fun35280_ip = 199; continue _fun35280 }
+ 1173618: case 59:
+ 1173619:                             r5 = 1;
+ 1173620:                             if(!(r3 !== r5)) { _fun35280_ip = 190; continue _fun35280 }
+ 1173621: case 69:
+ 1173622:                             if(!(r3 !== r4)) { _fun35280_ip = 171; continue _fun35280 }
+ 1173623: case 73:
+ 1173624:                             r7 = _closure1_slot1;
+ 1173625:                             _env_r7_slot1 = r0;
+ 1173626:                             r8 = _env_r7_slot1;
+ 1173627:                             r5 = _closure1_slot2;
+ 1173628:                             if(r8) { _fun35280_ip = 116; continue _fun35280 }
+ 1173629: case 92:
+ 1173630:                             r8 = _env_r5_slot26;
+ 1173631:                             r9 = r8.setRecordOnBoot;
+ 1173632:                             r8 = _env_r7_slot0;
+ 1173633:                             r7 = undefined;
+ 1173634:                             r7 = r9.bind(r7)(r8, r7);
+ 1173635:                             _fun35280_ip = 156; continue _fun35280;
+ 1173636: case 116:
+ 1173637:                             r7 = _env_r5_slot8;
+ 1173638:                             r7 = r7.default;
+ 1173639:                             r10 = r7.fs;
+ 1173640:                             r9 = r10.writeFile;
+ 1173641:                             r8 = _env_r5_slot43;
+ 1173642:                             r7 = 'utf8';
+ 1173643:                             r5 = 'sensorlogger://boot';
+ 1173644:                             r5 = r9.bind(r10)(r8, r5, r7);
+ 1173645: case 156:
+ 1173646:                             r2 = r6;
+ 1173647:                             _closure1_slot4 = r6;
+ 1173648: case 163: // try_end0
+ 1173649:                             r5 = {'value': undefined, 'done': true};
+~~~
+
+#### Hit 4: pseudo-source line 1186641
+
+Nearby function markers: setValue (line 1186272); setValue (line 1186337); setSelected (line 1186403); setValue (line 1186503); setValue (line 1186540); setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603)
+
+~~~text
+ 1186627: case 70:
+ 1186628:                                     r2 = r6;
+ 1186629:                                     _closure2_slot2 = r6;
+ 1186630: case 77: // try_end0
+ 1186631:                                     r5 = {'value': null, 'done': true};
+ 1186632:                                     r5[0] = r0;
+ 1186633:                                     return r5;
+ 1186634: case 89: // try_start_1
+ 1186635:                                     r2 = r6;
+ 1186636:                                     _closure2_slot2 = r6;
+ 1186637:                                     throw r0;
+ 1186638: case 98:
+ 1186639:                                     r11 = _closure2_slot0;
+ 1186640:                                     r10 = _closure1_slot26;
+ 1186641:                                     r12 = r10.setRecordOnBoot;
+ 1186642:                                     r8 = _closure1_slot5;
+ 1186643:                                     r7 = undefined;
+ 1186644:                                     r12 = r12.bind(r7)(r8, r11);
+ 1186645:                                     if(r11) { _fun37880_ip = 179; continue _fun37880 }
+ 1186646: case 134:
+ 1186647:                                     r11 = _closure1_slot28;
+ 1186648:                                     r12 = r11.safeUnlink;
+ 1186649:                                     r11 = _closure1_slot43;
+ 1186650:                                     r12 = r12.bind(r7)(r11);
+ 1186651:                                     r11 = 1;
+ 1186652:                                     _closure2_slot3 = r11;
+ 1186653:                                     r2 = r11;
+ 1186654:                                     _closure2_slot2 = r11;
+ 1186655: case 167: // try_end1
+ 1186656:                                     r11 = {'value': null, 'done': false};
+ 1186657:                                     r11[0] = r12;
+ 1186658:                                     return r11;
+ 1186659: case 179: // try_start_2
+~~~
+
+#### Hit 5: pseudo-source line 1186698
+
+Nearby function markers: setValue (line 1186272); setValue (line 1186337); setSelected (line 1186403); setValue (line 1186503); setValue (line 1186540); setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603)
+
+~~~text
+ 1186684:                                     if(!(r11 !== r10)) { _fun37880_ip = 313; continue _fun37880 }
+ 1186685: case 254:
+ 1186686:                                     r10 = _closure1_slot28;
+ 1186687:                                     r14 = r10.subscriptionNag;
+ 1186688:                                     r20 = _closure1_slot0;
+ 1186689:                                     r10 = _closure1_slot36;
+ 1186690:                                     r12 = r10.i18n;
+ 1186691:                                     r11 = r12.t;
+ 1186692:                                     r10 = 'settings.subscribersOnly';
+ 1186693:                                     r17 = r11.bind(r12)(r10);
+ 1186694:                                     r16 = false;
+ 1186695:                                     r18 = 'Start Recording on Boot';
+ 1186696:                                     r19 = function() { // Environment: r9
+ 1186697:                                         r1 = _closure0_slot26;
+ 1186698:                                         r2 = r1.setRecordOnBoot;
+ 1186699:                                         r1 = _closure1_slot5;
+ 1186700:                                         r0 = undefined;
+ 1186701:                                         r1 = r2.bind(r0)(r1, r0);
+ 1186702:                                         return r1;
+ 1186703:                                     };
+ 1186704:                                     r22 = undefined;
+ 1186705:                                     r21 = r15;
+ 1186706:                                     r9 = r23[r14](r22, r21, r20, r19, r18, r17, r16);
+ 1186707:                                     _fun37880_ip = 322; continue _fun37880;
+ 1186708: case 313:
+ 1186709:                                     r5 = _closure1_slot53;
+ 1186710:                                     r5 = r5.bind(r7)(r8);
+ 1186711: case 322:
+ 1186712:                                     r2 = r6;
+ 1186713:                                     _closure2_slot2 = r6;
+ 1186714: case 329: // try_end2
+ 1186715:                                     r5 = {'value': undefined, 'done': true};
+ 1186716:                                     return r5;
+~~~
+
+### \`safeUnlink\`
+
+Source-line hits: **34**
+
+#### Hit 1: pseudo-source line 617449
+
+Nearby function markers: get (line 617175); SvgWifi (line 617202); get (line 617256); SvgWrist (line 617283); getStudyLogoUrl (line 617316); preloadStudyLogos (line 617365); fetchConfig (line 617428); safeUnlink (line 617449)
+
+~~~text
+  617435:                     r4 = {};
+  617436: case 11:
+  617437:                     r1 = _closure0_slot1;
+  617438:                     r3 = r1.default;
+  617439:                     r2 = r3.config;
+  617440:                     r1 = {'timeout': 300000};
+  617441:                     r6 = r1;
+  617442:                     r5 = r4;
+  617443:                     r4 = copyDataProperties(r7, r6);
+  617444:                     r1 = r2.bind(r3)(r1);
+  617445:                     return r1;
+  617446:                 }
+  617447:             };
+  617448:             var _closure0_slot17 = r5;
+  617449:             r5 = async function(a0) { // Original name: safeUnlink, environment: r3
+  617450:                 r0 = undefined;
+  617451:                 r2 = undefined;
+  617452:                 r2 = arguments;
+  617453:                 r4 = r2;
+  617454:                 r3 = makeAsyncIterator;
+  617455:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r2
+  617456:                     r2 = a0;
+  617457:                     var _closure1_slot0 = r2;
+  617458:                     r0 = 0;
+  617459:                     var _closure1_slot5 = r0;
+  617460:                     var _closure1_slot6 = r0;
+  617461:                     var _closure1_slot4 = r0;
+  617462:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  617463:                         _fun32651: for(var _fun32651_ip = 0; ; ) switch(_fun32651_ip) {
+  617464: case 0:
+  617465:                             r0 = _closure1_slot6;
+  617466:                             r2 = r0;
+  617467:                             r4 = 2;
+~~~
+
+#### Hit 2: pseudo-source line 617455
+
+Nearby function markers: SvgWifi (line 617202); get (line 617256); SvgWrist (line 617283); getStudyLogoUrl (line 617316); preloadStudyLogos (line 617365); fetchConfig (line 617428); safeUnlink (line 617449); ?anon_0_safeUnlink (line 617455)
+
+~~~text
+  617441:                     r6 = r1;
+  617442:                     r5 = r4;
+  617443:                     r4 = copyDataProperties(r7, r6);
+  617444:                     r1 = r2.bind(r3)(r1);
+  617445:                     return r1;
+  617446:                 }
+  617447:             };
+  617448:             var _closure0_slot17 = r5;
+  617449:             r5 = async function(a0) { // Original name: safeUnlink, environment: r3
+  617450:                 r0 = undefined;
+  617451:                 r2 = undefined;
+  617452:                 r2 = arguments;
+  617453:                 r4 = r2;
+  617454:                 r3 = makeAsyncIterator;
+  617455:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r2
+  617456:                     r2 = a0;
+  617457:                     var _closure1_slot0 = r2;
+  617458:                     r0 = 0;
+  617459:                     var _closure1_slot5 = r0;
+  617460:                     var _closure1_slot6 = r0;
+  617461:                     var _closure1_slot4 = r0;
+  617462:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  617463:                         _fun32651: for(var _fun32651_ip = 0; ; ) switch(_fun32651_ip) {
+  617464: case 0:
+  617465:                             r0 = _closure1_slot6;
+  617466:                             r2 = r0;
+  617467:                             r4 = 2;
+  617468:                             if(!(r0 !== r4)) { _fun32651_ip = 425; continue _fun32651 }
+  617469: case 20:
+  617470:                             r0 = arguments[1];
+  617471:                             r3 = a0;
+  617472:                             r10 = r2;
+  617473:                             r7 = 3;
+~~~
+
+#### Hit 3: pseudo-source line 617462
+
+Nearby function markers: get (line 617256); SvgWrist (line 617283); getStudyLogoUrl (line 617316); preloadStudyLogos (line 617365); fetchConfig (line 617428); safeUnlink (line 617449); ?anon_0_safeUnlink (line 617455); ?anon_0_safeUnlink (line 617462)
+
+~~~text
+  617448:             var _closure0_slot17 = r5;
+  617449:             r5 = async function(a0) { // Original name: safeUnlink, environment: r3
+  617450:                 r0 = undefined;
+  617451:                 r2 = undefined;
+  617452:                 r2 = arguments;
+  617453:                 r4 = r2;
+  617454:                 r3 = makeAsyncIterator;
+  617455:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r2
+  617456:                     r2 = a0;
+  617457:                     var _closure1_slot0 = r2;
+  617458:                     r0 = 0;
+  617459:                     var _closure1_slot5 = r0;
+  617460:                     var _closure1_slot6 = r0;
+  617461:                     var _closure1_slot4 = r0;
+  617462:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  617463:                         _fun32651: for(var _fun32651_ip = 0; ; ) switch(_fun32651_ip) {
+  617464: case 0:
+  617465:                             r0 = _closure1_slot6;
+  617466:                             r2 = r0;
+  617467:                             r4 = 2;
+  617468:                             if(!(r0 !== r4)) { _fun32651_ip = 425; continue _fun32651 }
+  617469: case 20:
+  617470:                             r0 = arguments[1];
+  617471:                             r3 = a0;
+  617472:                             r10 = r2;
+  617473:                             r7 = 3;
+  617474:                             r5 = 1;
+  617475:                             r9 = 0;
+  617476:                             if(!(r10 !== r7)) { _fun32651_ip = 395; continue _fun32651 }
+  617477: case 47: // try_start_0
+  617478:                             r2 = r4;
+  617479:                             _closure1_slot6 = r4;
+  617480:                             r10 = _closure1_slot5;
+~~~
+
+#### Hit 4: pseudo-source line 682237
+
+Nearby function markers: get (line 681927); SvgPaw (line 681954); get (line 681996); SvgQuote (line 682023); processQueue (line 682056); ?anon_0_processQueue (line 682062); ?anon_0_processQueue (line 682067); safeUnlink (line 682237)
+
+~~~text
+  682223:                             r0 = 3;
+  682224:                             r2 = r0;
+  682225:                             _closure1_slot5 = r0;
+  682226:                             r16 = 'Generator functions may not be called on executing generators';
+  682227:                             r0 = throwTypeError(r17);
+  682228:                         }
+  682229:                     };
+  682230:                     return r1;
+  682231:                 };
+  682232:                 r1 = this;
+  682233:                 r2 = r3.bind(r0)(r2, r1, r4);
+  682234:                 return r2;
+  682235:             };
+  682236:             var _closure0_slot28 = r3;
+  682237:             r16 = async function(a0) { // Original name: safeUnlink, environment: r4
+  682238:                 r0 = undefined;
+  682239:                 r1 = undefined;
+  682240:                 r1 = arguments;
+  682241:                 r4 = r1;
+  682242:                 r3 = makeAsyncIterator;
+  682243:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682244:                     r2 = a0;
+  682245:                     var _closure1_slot0 = r2;
+  682246:                     r0 = 0;
+  682247:                     var _closure1_slot5 = r0;
+  682248:                     var _closure1_slot6 = r0;
+  682249:                     var _closure1_slot4 = r0;
+  682250:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682251:                         _fun32879: for(var _fun32879_ip = 0; ; ) switch(_fun32879_ip) {
+  682252: case 0:
+  682253:                             r0 = _closure1_slot6;
+  682254:                             r2 = r0;
+  682255:                             r4 = 2;
+~~~
+
+#### Hit 5: pseudo-source line 682243
+
+Nearby function markers: SvgPaw (line 681954); get (line 681996); SvgQuote (line 682023); processQueue (line 682056); ?anon_0_processQueue (line 682062); ?anon_0_processQueue (line 682067); safeUnlink (line 682237); ?anon_0_safeUnlink (line 682243)
+
+~~~text
+  682229:                     };
+  682230:                     return r1;
+  682231:                 };
+  682232:                 r1 = this;
+  682233:                 r2 = r3.bind(r0)(r2, r1, r4);
+  682234:                 return r2;
+  682235:             };
+  682236:             var _closure0_slot28 = r3;
+  682237:             r16 = async function(a0) { // Original name: safeUnlink, environment: r4
+  682238:                 r0 = undefined;
+  682239:                 r1 = undefined;
+  682240:                 r1 = arguments;
+  682241:                 r4 = r1;
+  682242:                 r3 = makeAsyncIterator;
+  682243:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682244:                     r2 = a0;
+  682245:                     var _closure1_slot0 = r2;
+  682246:                     r0 = 0;
+  682247:                     var _closure1_slot5 = r0;
+  682248:                     var _closure1_slot6 = r0;
+  682249:                     var _closure1_slot4 = r0;
+  682250:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682251:                         _fun32879: for(var _fun32879_ip = 0; ; ) switch(_fun32879_ip) {
+  682252: case 0:
+  682253:                             r0 = _closure1_slot6;
+  682254:                             r2 = r0;
+  682255:                             r4 = 2;
+  682256:                             if(!(r0 !== r4)) { _fun32879_ip = 425; continue _fun32879 }
+  682257: case 20:
+  682258:                             r0 = arguments[1];
+  682259:                             r3 = a0;
+  682260:                             r10 = r2;
+  682261:                             r7 = 3;
+~~~
+
+#### Hit 6: pseudo-source line 682250
+
+Nearby function markers: get (line 681996); SvgQuote (line 682023); processQueue (line 682056); ?anon_0_processQueue (line 682062); ?anon_0_processQueue (line 682067); safeUnlink (line 682237); ?anon_0_safeUnlink (line 682243); ?anon_0_safeUnlink (line 682250)
+
+~~~text
+  682236:             var _closure0_slot28 = r3;
+  682237:             r16 = async function(a0) { // Original name: safeUnlink, environment: r4
+  682238:                 r0 = undefined;
+  682239:                 r1 = undefined;
+  682240:                 r1 = arguments;
+  682241:                 r4 = r1;
+  682242:                 r3 = makeAsyncIterator;
+  682243:                 r2 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682244:                     r2 = a0;
+  682245:                     var _closure1_slot0 = r2;
+  682246:                     r0 = 0;
+  682247:                     var _closure1_slot5 = r0;
+  682248:                     var _closure1_slot6 = r0;
+  682249:                     var _closure1_slot4 = r0;
+  682250:                     r1 = function* (a0) { // Original name: ?anon_0_safeUnlink, environment: r1
+  682251:                         _fun32879: for(var _fun32879_ip = 0; ; ) switch(_fun32879_ip) {
+  682252: case 0:
+  682253:                             r0 = _closure1_slot6;
+  682254:                             r2 = r0;
+  682255:                             r4 = 2;
+  682256:                             if(!(r0 !== r4)) { _fun32879_ip = 425; continue _fun32879 }
+  682257: case 20:
+  682258:                             r0 = arguments[1];
+  682259:                             r3 = a0;
+  682260:                             r10 = r2;
+  682261:                             r7 = 3;
+  682262:                             r5 = 1;
+  682263:                             r9 = 0;
+  682264:                             if(!(r10 !== r7)) { _fun32879_ip = 395; continue _fun32879 }
+  682265: case 47: // try_start_0
+  682266:                             r2 = r4;
+  682267:                             _closure1_slot6 = r4;
+  682268:                             r10 = _closure1_slot5;
+~~~
+
+#### Hit 7: pseudo-source line 685417
+
+Nearby function markers: getCameraDeviceInternal (line 684976); get (line 685152); queueExportTask (line 685160); get (line 685191); checkReserved (line 685198); writeTagsCsv (line 685234); ?anon_2_writeTagsCsv (line 685240); ?anon_2_writeTagsCsv (line 685248)
+
+~~~text
+  685403:                             r0 = 3;
+  685404:                             r2 = r0;
+  685405:                             _closure1_slot3 = r0;
+  685406:                             r16 = 'Generator functions may not be called on executing generators';
+  685407:                             r0 = throwTypeError(r17);
+  685408:                         }
+  685409:                     };
+  685410:                     return r1;
+  685411:                 };
+  685412:                 r1 = this;
+  685413:                 r1 = r3.bind(r0)(r2, r1, r4);
+  685414:                 return r1;
+  685415:             };
+  685416:             r6['writeTagsCsv'] = r17;
+  685417:             r6['safeUnlink'] = r16;
+  685418:             r6['alertInStudy'] = r15;
+  685419:             r18 = r3.Object;
+  685420:             r17 = r18.defineProperty;
+  685421:             r16 = {'enumerable': true, 'get': null};
+  685422:             r15 = function() { // Original name: get, environment: r4
+  685423:                 r0 = _closure0_slot32;
+  685424:                 return r0;
+  685425:             };
+  685426:             r16[1] = r15;
+  685427:             r15 = 'titleTextStyle';
+  685428:             r15 = r17.bind(r18)(r6, r15, r16);
+  685429:             r6['BetaBadge'] = r14;
+  685430:             r14 = function() { // Original name: OffBadge, environment: r4
+  685431:                 r1 = _closure0_slot23;
+  685432:                 r3 = r1.jsx;
+  685433:                 r2 = _closure0_slot34;
+  685434:                 r1 = {'accentColor': null, 'text': 'Off'};
+  685435:                 r4 = _closure0_slot10;
+~~~
+
+#### Hit 8: pseudo-source line 1061265
+
+Nearby function markers: sharePaths (line 1060759); ?anon_0_sharePaths (line 1060765); ?anon_0_sharePaths (line 1060783); prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967); ?anon_0_ (line 1061141); ?anon_0_ (line 1061148)
+
+~~~text
+ 1061251:                                             r21[0] = r0;
+ 1061252:                                             return r21;
+ 1061253: case 312: // try_start_4
+ 1061254:                                             r2 = r7;
+ 1061255:                                             _closure2_slot6 = r7;
+ 1061256:                                             throw r0;
+ 1061257: case 321:
+ 1061258:                                             r21 = _closure2_slot1;
+ 1061259:                                             r22 = _closure2_slot2;
+ 1061260:                                             r23 = _closure2_slot3;
+ 1061261:                                             r6 = r23;
+ 1061262:                                             _closure2_slot4 = r20;
+ 1061263:                                             _env_r21_slot5 = r23;
+ 1061264:                                             r22 = _closure1_slot21;
+ 1061265:                                             r22 = r22.safeUnlink;
+ 1061266:                                             r21 = _env_r21_slot4;
+ 1061267:                                             r22 = r22.bind(r18)(r21);
+ 1061268:                                             _closure2_slot5 = r9;
+ 1061269:                                             r2 = r5;
+ 1061270:                                             _closure2_slot6 = r5;
+ 1061271: case 378: // try_end4
+ 1061272:                                             r21 = {'value': null, 'done': false};
+ 1061273:                                             r21[0] = r22;
+ 1061274:                                             return r21;
+ 1061275: case 390: // try_start_5
+ 1061276:                                             if(!(r3 !== r5)) { _fun39578_ip = 696; continue _fun39578 }
+ 1061277: case 397:
+ 1061278:                                             if(!(r3 !== r4)) { _fun39578_ip = 677; continue _fun39578 }
+ 1061279: case 404:
+ 1061280:                                             if(r0) { _fun39578_ip = 525; continue _fun39578 }
+ 1061281: case 407:
+ 1061282:                                             r22 = _closure2_slot1;
+ 1061283:                                             r21 = _closure2_slot2;
+~~~
+
+#### Hit 9: pseudo-source line 1061461
+
+Nearby function markers: prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967); ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061447: case 415: // try_start_6
+ 1061448:                                                             r2 = r7;
+ 1061449:                                                             _closure2_slot13 = r7;
+ 1061450:                                                             throw r0;
+ 1061451: case 424:
+ 1061452:                                                             if(!(r3 !== r5)) { _fun39997_ip = 555; continue _fun39997 }
+ 1061453: case 431:
+ 1061454:                                                             var _closure2_slot4 = r0;
+ 1061455:                                                             if(!(r3 !== r4)) { _fun39997_ip = 497; continue _fun39997 }
+ 1061456: case 439:
+ 1061457:                                                             _closure2_slot10 = r44;
+ 1061458:                                                             r48 = _closure2_slot9;
+ 1061459:                                                             r49 = _closure2_slot8;
+ 1061460:                                                             r49 = _closure0_slot21;
+ 1061461:                                                             r49 = r49.safeUnlink;
+ 1061462:                                                             r48 = _env_r48_slot4;
+ 1061463:                                                             r49 = r49.bind(r42)(r48);
+ 1061464:                                                             _closure2_slot12 = r8;
+ 1061465:                                                             r2 = r5;
+ 1061466:                                                             _closure2_slot13 = r5;
+ 1061467: case 485: // try_end6
+ 1061468:                                                             r48 = {'value': null, 'done': false};
+ 1061469:                                                             r48[0] = r49;
+ 1061470:                                                             return r48;
+ 1061471: case 497: // try_start_7
+ 1061472:                                                             _closure2_slot10 = r44;
+ 1061473:                                                             r48 = _closure2_slot9;
+ 1061474:                                                             r49 = _closure2_slot8;
+ 1061475:                                                             r49 = _closure0_slot21;
+ 1061476:                                                             r49 = r49.safeUnlink;
+ 1061477:                                                             r48 = _env_r48_slot4;
+ 1061478:                                                             r49 = r49.bind(r42)(r48);
+ 1061479:                                                             _closure2_slot12 = r9;
+~~~
+
+#### Hit 10: pseudo-source line 1061476
+
+Nearby function markers: prepareExport (line 1060945); ?anon_2_prepareExport (line 1060951); ?anon_2_prepareExport (line 1060967); ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061462:                                                             r48 = _env_r48_slot4;
+ 1061463:                                                             r49 = r49.bind(r42)(r48);
+ 1061464:                                                             _closure2_slot12 = r8;
+ 1061465:                                                             r2 = r5;
+ 1061466:                                                             _closure2_slot13 = r5;
+ 1061467: case 485: // try_end6
+ 1061468:                                                             r48 = {'value': null, 'done': false};
+ 1061469:                                                             r48[0] = r49;
+ 1061470:                                                             return r48;
+ 1061471: case 497: // try_start_7
+ 1061472:                                                             _closure2_slot10 = r44;
+ 1061473:                                                             r48 = _closure2_slot9;
+ 1061474:                                                             r49 = _closure2_slot8;
+ 1061475:                                                             r49 = _closure0_slot21;
+ 1061476:                                                             r49 = r49.safeUnlink;
+ 1061477:                                                             r48 = _env_r48_slot4;
+ 1061478:                                                             r49 = r49.bind(r42)(r48);
+ 1061479:                                                             _closure2_slot12 = r9;
+ 1061480:                                                             r2 = r5;
+ 1061481:                                                             _closure2_slot13 = r5;
+ 1061482: case 543: // try_end7
+ 1061483:                                                             r48 = {'value': null, 'done': false};
+ 1061484:                                                             r48[0] = r49;
+ 1061485:                                                             return r48;
+ 1061486: case 555: // try_start_8
+ 1061487:                                                             r2 = r7;
+ 1061488:                                                             _closure2_slot13 = r7;
+ 1061489:                                                             throw r0;
+ 1061490: case 564:
+ 1061491:                                                             r48 = _closure2_slot11;
+ 1061492:                                                             r6 = r48;
+ 1061493:                                                             _closure2_slot10 = r4;
+ 1061494:                                                             r49 = _closure2_slot1;
+~~~
+
+#### Hit 11: pseudo-source line 1061605
+
+Nearby function markers: ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061591:                                                             r54 = _closure2_slot3;
+ 1061592:                                                             r53 = _env_r52_slot6;
+ 1061593:                                                             r52 = r20.HermesInternal;
+ 1061594:                                                             r52 = r52.concat;
+ 1061595:                                                             r48 = r52.bind(r18)(r54, r10, r53);
+ 1061596: case 895:
+ 1061597:                                                             r48 = r49.bind(r50)(r48);
+ 1061598:                                                             _closure2_slot10 = r4;
+ 1061599:                                                             _fun39997_ip = 752; continue _fun39997;
+ 1061600: case 909:
+ 1061601:                                                             _closure2_slot10 = r44;
+ 1061602:                                                             r48 = _closure2_slot9;
+ 1061603:                                                             r49 = _closure2_slot8;
+ 1061604:                                                             r49 = _closure0_slot21;
+ 1061605:                                                             r49 = r49.safeUnlink;
+ 1061606:                                                             r48 = _closure1_slot4;
+ 1061607:                                                             r49 = r49.bind(r42)(r48);
+ 1061608:                                                             _closure2_slot12 = r11;
+ 1061609:                                                             r2 = r5;
+ 1061610:                                                             _closure2_slot13 = r5;
+ 1061611: case 955: // try_end12
+ 1061612:                                                             r48 = {'value': null, 'done': false};
+ 1061613:                                                             r48[0] = r49;
+ 1061614:                                                             return r48;
+ 1061615: case 967: // try_start_13
+ 1061616:                                                             _closure2_slot10 = r44;
+ 1061617:                                                             r48 = _closure2_slot9;
+ 1061618:                                                             r49 = _closure2_slot8;
+ 1061619:                                                             r49 = _closure0_slot21;
+ 1061620:                                                             r49 = r49.safeUnlink;
+ 1061621:                                                             r48 = _closure1_slot4;
+ 1061622:                                                             r49 = r49.bind(r42)(r48);
+ 1061623:                                                             _closure2_slot12 = r12;
+~~~
+
+#### Hit 12: pseudo-source line 1061620
+
+Nearby function markers: ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061606:                                                             r48 = _closure1_slot4;
+ 1061607:                                                             r49 = r49.bind(r42)(r48);
+ 1061608:                                                             _closure2_slot12 = r11;
+ 1061609:                                                             r2 = r5;
+ 1061610:                                                             _closure2_slot13 = r5;
+ 1061611: case 955: // try_end12
+ 1061612:                                                             r48 = {'value': null, 'done': false};
+ 1061613:                                                             r48[0] = r49;
+ 1061614:                                                             return r48;
+ 1061615: case 967: // try_start_13
+ 1061616:                                                             _closure2_slot10 = r44;
+ 1061617:                                                             r48 = _closure2_slot9;
+ 1061618:                                                             r49 = _closure2_slot8;
+ 1061619:                                                             r49 = _closure0_slot21;
+ 1061620:                                                             r49 = r49.safeUnlink;
+ 1061621:                                                             r48 = _closure1_slot4;
+ 1061622:                                                             r49 = r49.bind(r42)(r48);
+ 1061623:                                                             _closure2_slot12 = r12;
+ 1061624:                                                             r2 = r5;
+ 1061625:                                                             _closure2_slot13 = r5;
+ 1061626: case 1013: // try_end13
+ 1061627:                                                             r48 = {'value': null, 'done': false};
+ 1061628:                                                             r48[0] = r49;
+ 1061629:                                                             return r48;
+ 1061630: case 1025: // try_start_14
+ 1061631:                                                             r2 = r7;
+ 1061632:                                                             _closure2_slot13 = r7;
+ 1061633:                                                             throw r0;
+ 1061634: case 1034:
+ 1061635:                                                             if(!(r3 !== r5)) { _fun39997_ip = 1171; continue _fun39997 }
+ 1061636: case 1041:
+ 1061637:                                                             var _closure2_slot6 = r0;
+ 1061638:                                                             if(!(r3 !== r4)) { _fun39997_ip = 1113; continue _fun39997 }
+~~~
+
+#### Hit 13: pseudo-source line 1061660
+
+Nearby function markers: ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061646:                                                             r48 = _closure1_slot4;
+ 1061647:                                                             r49 = r50.bind(r42)(r49, r48, r44);
+ 1061648:                                                             _closure2_slot12 = r13;
+ 1061649:                                                             r2 = r5;
+ 1061650:                                                             _closure2_slot13 = r5;
+ 1061651: case 1101: // try_end14
+ 1061652:                                                             r48 = {'value': null, 'done': false};
+ 1061653:                                                             r48[0] = r49;
+ 1061654:                                                             return r48;
+ 1061655: case 1113: // try_start_15
+ 1061656:                                                             _closure2_slot10 = r44;
+ 1061657:                                                             r48 = _closure2_slot9;
+ 1061658:                                                             r49 = _closure2_slot8;
+ 1061659:                                                             r49 = _closure0_slot21;
+ 1061660:                                                             r49 = r49.safeUnlink;
+ 1061661:                                                             r48 = _closure1_slot4;
+ 1061662:                                                             r49 = r49.bind(r42)(r48);
+ 1061663:                                                             _closure2_slot12 = r14;
+ 1061664:                                                             r2 = r5;
+ 1061665:                                                             _closure2_slot13 = r5;
+ 1061666: case 1159: // try_end15
+ 1061667:                                                             r48 = {'value': null, 'done': false};
+ 1061668:                                                             r48[0] = r49;
+ 1061669:                                                             return r48;
+ 1061670: case 1171: // try_start_16
+ 1061671:                                                             r2 = r7;
+ 1061672:                                                             _closure2_slot13 = r7;
+ 1061673:                                                             throw r0;
+ 1061674: case 1180:
+ 1061675:                                                             r48 = _closure2_slot9;
+ 1061676:                                                             r49 = _closure2_slot8;
+ 1061677:                                                             r50 = _closure2_slot11;
+ 1061678:                                                             r6 = r50;
+~~~
+
+#### Hit 14: pseudo-source line 1061717
+
+Nearby function markers: ?anon_0_ (line 1061141); ?anon_0_ (line 1061148); ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061703:                                                             var _closure2_slot0 = r48;
+ 1061704:                                                             if(!(r48 == r34)) { _fun39997_ip = 1316; continue _fun39997 }
+ 1061705: case 1304:
+ 1061706:                                                             r48 = _closure2_slot9;
+ 1061707:                                                             r48 = _closure1_slot7;
+ 1061708:                                                             _closure2_slot0 = r48;
+ 1061709: case 1316:
+ 1061710:                                                             r48 = _closure2_slot8;
+ 1061711:                                                             r54 = _closure2_slot0;
+ 1061712:                                                             r49 = r20.HermesInternal;
+ 1061713:                                                             r49 = r49.concat;
+ 1061714:                                                             r49 = r49.bind(r18)(r55, r19, r54);
+ 1061715:                                                             r49 = r52.bind(r53)(r50, r49);
+ 1061716:                                                             r49 = _closure0_slot21;
+ 1061717:                                                             r49 = r49.safeUnlink;
+ 1061718:                                                             r48 = _closure1_slot4;
+ 1061719:                                                             r49 = r49.bind(r42)(r48);
+ 1061720:                                                             _closure2_slot12 = r17;
+ 1061721:                                                             r2 = r5;
+ 1061722:                                                             _closure2_slot13 = r5;
+ 1061723: case 1382: // try_end16
+ 1061724:                                                             r48 = {'value': null, 'done': false};
+ 1061725:                                                             r48[0] = r49;
+ 1061726:                                                             return r48;
+ 1061727: case 1394: // try_start_17
+ 1061728:                                                             if(!(r3 !== r5)) { _fun39997_ip = 1427; continue _fun39997 }
+ 1061729: case 1398:
+ 1061730:                                                             if(!(r3 !== r4)) { _fun39997_ip = 1408; continue _fun39997 }
+ 1061731: case 1402:
+ 1061732:                                                             r48 = _closure2_slot7;
+ 1061733:                                                             throw r48;
+ 1061734: case 1408:
+ 1061735:                                                             r2 = r7;
+~~~
+
+#### Hit 15: pseudo-source line 1061753
+
+Nearby function markers: ?anon_0_ (line 1061305); ?anon_0_ (line 1061310)
+
+~~~text
+ 1061739:                                                             r48[0] = r0;
+ 1061740:                                                             return r48;
+ 1061741: case 1427: // try_start_18
+ 1061742:                                                             r2 = r7;
+ 1061743:                                                             _closure2_slot13 = r7;
+ 1061744:                                                             throw r0;
+ 1061745: case 1436:
+ 1061746:                                                             r48 = _closure2_slot9;
+ 1061747:                                                             r49 = _closure2_slot8;
+ 1061748:                                                             r50 = _closure2_slot11;
+ 1061749:                                                             r6 = r50;
+ 1061750:                                                             var _closure2_slot7 = r50;
+ 1061751:                                                             _closure2_slot10 = r44;
+ 1061752:                                                             r49 = _closure0_slot21;
+ 1061753:                                                             r49 = r49.safeUnlink;
+ 1061754:                                                             r48 = _closure1_slot4;
+ 1061755:                                                             r49 = r49.bind(r42)(r48);
+ 1061756:                                                             _closure2_slot12 = r21;
+ 1061757:                                                             r2 = r5;
+ 1061758:                                                             _closure2_slot13 = r5;
+ 1061759: case 1493: // try_end18
+ 1061760:                                                             r48 = {'value': null, 'done': false};
+ 1061761:                                                             r48[0] = r49;
+ 1061762:                                                             return r48;
+ 1061763: case 1505: // try_start_19
+ 1061764:                                                             if(!(r3 !== r5)) { _fun39997_ip = 1789; continue _fun39997 }
+ 1061765: case 1512:
+ 1061766:                                                             if(!(r3 !== r4)) { _fun39997_ip = 1770; continue _fun39997 }
+ 1061767: case 1519:
+ 1061768:                                                             r48 = _closure2_slot9;
+ 1061769:                                                             r49 = _closure2_slot8;
+ 1061770:                                                             _closure1_slot2 = r0;
+ 1061771:                                                             r49 = _closure0_slot27;
+~~~
+
+#### Hit 16: pseudo-source line 1062301
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+ 1062287:                                             r24 = _closure1_slot1;
+ 1062288:                                             r21 = r16.HermesInternal;
+ 1062289:                                             r21 = r21.concat;
+ 1062290:                                             r21 = r21.bind(r15)(r24);
+ 1062291:                                             r21 = r22.bind(r23)(r21);
+ 1062292:                                             r2 = r7;
+ 1062293:                                             _closure2_slot6 = r7;
+ 1062294: case 615: // try_end6
+ 1062295:                                             r21 = {'value': undefined, 'done': true};
+ 1062296:                                             return r21;
+ 1062297: case 623: // try_start_7
+ 1062298:                                             r21 = _closure2_slot1;
+ 1062299:                                             r22 = _closure2_slot2;
+ 1062300:                                             r22 = _closure1_slot21;
+ 1062301:                                             r22 = r22.safeUnlink;
+ 1062302:                                             r21 = _closure1_slot1;
+ 1062303:                                             r22 = r22.bind(r18)(r21);
+ 1062304:                                             _closure2_slot5 = r7;
+ 1062305:                                             r2 = r5;
+ 1062306:                                             _closure2_slot6 = r5;
+ 1062307: case 665: // try_end7
+ 1062308:                                             r21 = {'value': null, 'done': false};
+ 1062309:                                             r21[0] = r22;
+ 1062310:                                             return r21;
+ 1062311: case 677: // try_start_8
+ 1062312:                                             r2 = r7;
+ 1062313:                                             _closure2_slot6 = r7;
+ 1062314: case 684: // try_end8
+ 1062315:                                             r21 = {'value': null, 'done': true};
+ 1062316:                                             r21[0] = r0;
+ 1062317:                                             return r21;
+ 1062318: case 696: // try_start_9
+ 1062319:                                             r2 = r7;
+~~~
+
+#### Hit 17: pseudo-source line 1062721
+
+Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
+
+~~~text
+ 1062707:                                                 r3 = r0.PARQUET_FORMAT;
+ 1062708:                                                 r0 = ['.json', '.zip', '.csv', '.xlsx', '.kml', '.sqlite'];
+ 1062709:                                                 r0[6] = r3;
+ 1062710:                                                 r3 = r0;
+ 1062711:                                                 r4 = r3[Symbol.iterator];
+ 1062712:                                                 r3 = r4().next;
+ 1062713:                                                 r0 = undefined;
+ 1062714: case 70:
+ 1062715:                                                 r7 = r3;
+ 1062716:                                                 r9 = r7().value;
+ 1062717:                                                 r7 = r4;
+ 1062718:                                                 if(!(r7 !== r0)) { _fun28277_ip = 125; continue _fun28277 }
+ 1062719: case 84: // try_start_0
+ 1062720:                                                 r7 = _env_r1_slot21;
+ 1062721:                                                 r8 = r7.safeUnlink;
+ 1062722:                                                 r7 = r6.HermesInternal;
+ 1062723:                                                 r7 = r7.concat;
+ 1062724:                                                 r7 = r7.bind(r5)(r2, r9);
+ 1062725:                                                 r7 = r8.bind(r0)(r7);
+ 1062726:                                                 _fun28277_ip = 70; continue _fun28277;
+ 1062727: case 118: // try_end0 // catch_target0
+ 1062728:                                                 CatchBlockStart(arg_register=3);
+ 1062729:                                                 r4.return();
+ 1062730:                                                 throw r3;
+ 1062731: case 125:
+ 1062732:                                                 r1 = _env_r1_slot21;
+ 1062733:                                                 r1 = r1.safeUnlink;
+ 1062734:                                                 r1 = r1.bind(r0)(r2);
+ 1062735:                                                 return r0;
+ 1062736:                                             }
+ 1062737:                                         };
+ 1062738:                                         r2 = r4.bind(r3)(r2);
+ 1062739:                                         r1 = _env_r1_slot18;
+~~~
+
+#### Hit 18: pseudo-source line 1062733
+
+Nearby function markers: exportRecordingToServer (line 1062449); ?anon_2_exportRecordingToServer (line 1062455); ?anon_2_exportRecordingToServer (line 1062473)
+
+~~~text
+ 1062719: case 84: // try_start_0
+ 1062720:                                                 r7 = _env_r1_slot21;
+ 1062721:                                                 r8 = r7.safeUnlink;
+ 1062722:                                                 r7 = r6.HermesInternal;
+ 1062723:                                                 r7 = r7.concat;
+ 1062724:                                                 r7 = r7.bind(r5)(r2, r9);
+ 1062725:                                                 r7 = r8.bind(r0)(r7);
+ 1062726:                                                 _fun28277_ip = 70; continue _fun28277;
+ 1062727: case 118: // try_end0 // catch_target0
+ 1062728:                                                 CatchBlockStart(arg_register=3);
+ 1062729:                                                 r4.return();
+ 1062730:                                                 throw r3;
+ 1062731: case 125:
+ 1062732:                                                 r1 = _env_r1_slot21;
+ 1062733:                                                 r1 = r1.safeUnlink;
+ 1062734:                                                 r1 = r1.bind(r0)(r2);
+ 1062735:                                                 return r0;
+ 1062736:                                             }
+ 1062737:                                         };
+ 1062738:                                         r2 = r4.bind(r3)(r2);
+ 1062739:                                         r1 = _env_r1_slot18;
+ 1062740:                                         r2 = r1.removeRecordings;
+ 1062741:                                         r0 = undefined;
+ 1062742:                                         r1 = a0;
+ 1062743:                                         r1 = r2.bind(r0)(r1, r3);
+ 1062744:                                         return r1;
+ 1062745:                                     };
+ 1062746:                                     r3 = r4.bind(r0)(r3);
+ 1062747:                                     r3 = _env_r2_slot6;
+ 1062748:                                     r1 = null;
+ 1062749:                                     if(!(r3 != r1)) { _fun37756_ip = 64; continue _fun37756 }
+ 1062750: case 60:
+ 1062751:                                     r3 = r3.bind(r0)();
+~~~
+
+#### Hit 19: pseudo-source line 1064461
+
+Nearby function markers: _loop (line 1063864); ?anon_2__loop (line 1063870); ?anon_2__loop (line 1063874); ?anon_0_ (line 1063960); ?anon_0_ (line 1063966)
+
+~~~text
+ 1064447:                             r31 = _env_r29_slot17;
+ 1064448:                             r31 = r32.bind(r33)(r31);
+ 1064449:                             r31 = _env_r30_slot10;
+ 1064450:                             r34 = r31.Alert;
+ 1064451:                             r33 = r34.alert;
+ 1064452:                             r31 = _env_r30_slot28;
+ 1064453:                             r35 = r31.i18n;
+ 1064454:                             r32 = r35.t;
+ 1064455:                             r32 = r32.bind(r35)(r21);
+ 1064456:                             r35 = r31.i18n;
+ 1064457:                             r31 = r35.t;
+ 1064458:                             r31 = r31.bind(r35)(r20);
+ 1064459:                             r31 = r33.bind(r34)(r32, r31);
+ 1064460:                             r30 = _env_r30_slot21;
+ 1064461:                             r30 = r30.safeUnlink;
+ 1064462:                             r29 = _env_r29_slot1;
+ 1064463:                             r30 = r30.bind(r26)(r29);
+ 1064464:                             _closure1_slot8 = r7;
+ 1064465:                             r2 = r5;
+ 1064466:                             _closure1_slot9 = r5;
+ 1064467: case 1305: // try_end10
+ 1064468:                             r29 = {'value': null, 'done': false};
+ 1064469:                             r29[0] = r30;
+ 1064470:                             return r29;
+ 1064471: case 1317: // try_start_11
+ 1064472:                             r30 = _closure1_slot4;
+ 1064473:                             r29 = _closure1_slot6;
+ 1064474:                             r6 = r29;
+ 1064475:                             _closure1_slot7 = r28;
+ 1064476:                             r31 = _env_r30_slot4;
+ 1064477:                             r30 = r31.close;
+ 1064478:                             r30 = r30.bind(r31)();
+ 1064479:                             throw r29;
+~~~
+
+#### Hit 20: pseudo-source line 1163794
+
+Nearby function markers: ?anon_2_syncMetadata (line 1163216); ?anon_2_syncMetadata (line 1163225); buildMeta (line 1163414); ?anon_2_buildMeta (line 1163420); ?anon_2_buildMeta (line 1163431); performBackupUpload (line 1163651); ?anon_2_performBackupUpload (line 1163657); ?anon_2_performBackupUpload (line 1163674)
+
+~~~text
+ 1163780:                             r38 = r39.bind(r28)(r38);
+ 1163781: case 336:
+ 1163782:                             r38 = _closure1_slot11;
+ 1163783:                             r39 = _env_r38_slot8;
+ 1163784:                             if(r39) { _fun35244_ip = 362; continue _fun35244 }
+ 1163785: case 347:
+ 1163786:                             r2 = r7;
+ 1163787:                             _closure1_slot19 = r7;
+ 1163788: case 354: // try_end3
+ 1163789:                             r39 = {'value': false, 'done': true};
+ 1163790:                             return r39;
+ 1163791: case 362: // try_start_4
+ 1163792:                             r39 = _closure1_slot10;
+ 1163793:                             r39 = _env_r39_slot6;
+ 1163794:                             r39 = r39.safeUnlink;
+ 1163795:                             r38 = _env_r38_slot6;
+ 1163796:                             r39 = r39.bind(r28)(r38);
+ 1163797:                             _closure1_slot18 = r8;
+ 1163798:                             r2 = r5;
+ 1163799:                             _closure1_slot19 = r5;
+ 1163800: case 396: // try_end4
+ 1163801:                             r38 = {'value': null, 'done': false};
+ 1163802:                             r38[0] = r39;
+ 1163803:                             return r38;
+ 1163804: case 408: // try_start_5
+ 1163805:                             _closure1_slot16 = r37;
+ 1163806:                             r38 = _closure1_slot11;
+ 1163807:                             r39 = _env_r38_slot9;
+ 1163808:                             if(!r39) { _fun35244_ip = 438; continue _fun35244 }
+ 1163809: case 423:
+ 1163810:                             r39 = r36.clearTimeout;
+ 1163811:                             r38 = _env_r38_slot9;
+ 1163812:                             r38 = r39.bind(r28)(r38);
+~~~
+
+#### Hit 21: pseudo-source line 1163828
+
+Nearby function markers: buildMeta (line 1163414); ?anon_2_buildMeta (line 1163420); ?anon_2_buildMeta (line 1163431); performBackupUpload (line 1163651); ?anon_2_performBackupUpload (line 1163657); ?anon_2_performBackupUpload (line 1163674)
+
+~~~text
+ 1163814:                             r38 = _closure1_slot11;
+ 1163815:                             r39 = _env_r38_slot8;
+ 1163816:                             if(r39) { _fun35244_ip = 472; continue _fun35244 }
+ 1163817: case 449:
+ 1163818:                             r2 = r7;
+ 1163819:                             _closure1_slot19 = r7;
+ 1163820: case 456: // try_end5
+ 1163821:                             r40 = _closure1_slot6;
+ 1163822:                             r39 = {'value': null, 'done': true};
+ 1163823:                             r39[0] = r40;
+ 1163824:                             return r39;
+ 1163825: case 472: // try_start_6
+ 1163826:                             r39 = _closure1_slot10;
+ 1163827:                             r39 = _env_r39_slot6;
+ 1163828:                             r39 = r39.safeUnlink;
+ 1163829:                             r38 = _env_r38_slot6;
+ 1163830:                             r39 = r39.bind(r28)(r38);
+ 1163831:                             _closure1_slot18 = r9;
+ 1163832:                             r2 = r5;
+ 1163833:                             _closure1_slot19 = r5;
+ 1163834: case 506: // try_end6
+ 1163835:                             r38 = {'value': null, 'done': false};
+ 1163836:                             r38[0] = r39;
+ 1163837:                             return r38;
+ 1163838: case 518: // try_start_7
+ 1163839:                             r2 = r7;
+ 1163840:                             _closure1_slot19 = r7;
+ 1163841:                             throw r0;
+ 1163842: case 527:
+ 1163843:                             if(!(r3 !== r5)) { _fun35244_ip = 557; continue _fun35244 }
+ 1163844: case 531:
+ 1163845:                             if(!(r3 === r4)) { _fun35244_ip = 676; continue _fun35244 }
+ 1163846: case 538:
+~~~
+
+#### Hit 22: pseudo-source line 1163904
+
+Nearby function markers: buildMeta (line 1163414); ?anon_2_buildMeta (line 1163420); ?anon_2_buildMeta (line 1163431); performBackupUpload (line 1163651); ?anon_2_performBackupUpload (line 1163657); ?anon_2_performBackupUpload (line 1163674)
+
+~~~text
+ 1163890:                             r38 = _closure1_slot11;
+ 1163891:                             r39 = _env_r38_slot8;
+ 1163892:                             if(r39) { _fun35244_ip = 699; continue _fun35244 }
+ 1163893: case 676:
+ 1163894:                             r2 = r7;
+ 1163895:                             _closure1_slot19 = r7;
+ 1163896: case 683: // try_end9
+ 1163897:                             r40 = _closure1_slot13;
+ 1163898:                             r39 = {'value': null, 'done': true};
+ 1163899:                             r39[0] = r40;
+ 1163900:                             return r39;
+ 1163901: case 699: // try_start_10
+ 1163902:                             r39 = _closure1_slot10;
+ 1163903:                             r39 = _env_r39_slot6;
+ 1163904:                             r39 = r39.safeUnlink;
+ 1163905:                             r38 = _env_r38_slot6;
+ 1163906:                             r39 = r39.bind(r28)(r38);
+ 1163907:                             _closure1_slot18 = r10;
+ 1163908:                             r2 = r5;
+ 1163909:                             _closure1_slot19 = r5;
+ 1163910: case 733: // try_end10
+ 1163911:                             r38 = {'value': null, 'done': false};
+ 1163912:                             r38[0] = r39;
+ 1163913:                             return r38;
+ 1163914: case 745: // try_start_11
+ 1163915:                             _closure1_slot16 = r37;
+ 1163916:                             r38 = _closure1_slot11;
+ 1163917:                             r39 = _env_r38_slot9;
+ 1163918:                             if(!r39) { _fun35244_ip = 775; continue _fun35244 }
+ 1163919: case 760:
+ 1163920:                             r39 = r36.clearTimeout;
+ 1163921:                             r38 = _env_r38_slot9;
+ 1163922:                             r38 = r39.bind(r28)(r38);
+~~~
+
+#### Hit 23: pseudo-source line 1163938
+
+Nearby function markers: buildMeta (line 1163414); ?anon_2_buildMeta (line 1163420); ?anon_2_buildMeta (line 1163431); performBackupUpload (line 1163651); ?anon_2_performBackupUpload (line 1163657); ?anon_2_performBackupUpload (line 1163674)
+
+~~~text
+ 1163924:                             r38 = _closure1_slot11;
+ 1163925:                             r39 = _env_r38_slot8;
+ 1163926:                             if(r39) { _fun35244_ip = 809; continue _fun35244 }
+ 1163927: case 786:
+ 1163928:                             r2 = r7;
+ 1163929:                             _closure1_slot19 = r7;
+ 1163930: case 793: // try_end11
+ 1163931:                             r40 = _closure1_slot8;
+ 1163932:                             r39 = {'value': null, 'done': true};
+ 1163933:                             r39[0] = r40;
+ 1163934:                             return r39;
+ 1163935: case 809: // try_start_12
+ 1163936:                             r39 = _closure1_slot10;
+ 1163937:                             r39 = _env_r39_slot6;
+ 1163938:                             r39 = r39.safeUnlink;
+ 1163939:                             r38 = _env_r38_slot6;
+ 1163940:                             r39 = r39.bind(r28)(r38);
+ 1163941:                             _closure1_slot18 = r11;
+ 1163942:                             r2 = r5;
+ 1163943:                             _closure1_slot19 = r5;
+ 1163944: case 843: // try_end12
+ 1163945:                             r38 = {'value': null, 'done': false};
+ 1163946:                             r38[0] = r39;
+ 1163947:                             return r38;
+ 1163948: case 855: // try_start_13
+ 1163949:                             r2 = r7;
+ 1163950:                             _closure1_slot19 = r7;
+ 1163951:                             throw r0;
+ 1163952: case 864:
+ 1163953:                             if(!(r3 !== r5)) { _fun35244_ip = 894; continue _fun35244 }
+ 1163954: case 868:
+ 1163955:                             if(!(r3 === r4)) { _fun35244_ip = 1500; continue _fun35244 }
+ 1163956: case 875:
+~~~
+
+#### Hit 24: pseudo-source line 1164331
+
+Nearby function markers: resetTimeout (line 1164089)
+
+~~~text
+ 1164317:                             r38 = _closure1_slot11;
+ 1164318:                             r39 = _env_r38_slot8;
+ 1164319:                             if(r39) { _fun35244_ip = 1523; continue _fun35244 }
+ 1164320: case 1500:
+ 1164321:                             r2 = r7;
+ 1164322:                             _closure1_slot19 = r7;
+ 1164323: case 1507: // try_end16
+ 1164324:                             r40 = _closure1_slot9;
+ 1164325:                             r39 = {'value': null, 'done': true};
+ 1164326:                             r39[0] = r40;
+ 1164327:                             return r39;
+ 1164328: case 1523: // try_start_17
+ 1164329:                             r39 = _closure1_slot10;
+ 1164330:                             r39 = _env_r39_slot6;
+ 1164331:                             r39 = r39.safeUnlink;
+ 1164332:                             r38 = _env_r38_slot6;
+ 1164333:                             r39 = r39.bind(r28)(r38);
+ 1164334:                             _closure1_slot18 = r14;
+ 1164335:                             r2 = r5;
+ 1164336:                             _closure1_slot19 = r5;
+ 1164337: case 1557: // try_end17
+ 1164338:                             r38 = {'value': null, 'done': false};
+ 1164339:                             r38[0] = r39;
+ 1164340:                             return r38;
+ 1164341: case 1569: // try_start_18
+ 1164342:                             r2 = r7;
+ 1164343:                             _closure1_slot19 = r7;
+ 1164344:                             throw r0;
+ 1164345: case 1578:
+ 1164346:                             if(!(r3 !== r5)) { _fun35244_ip = 1706; continue _fun35244 }
+ 1164347: case 1585:
+ 1164348:                             var _closure1_slot15 = r0;
+ 1164349:                             if(!(r3 === r4)) { _fun35244_ip = 1831; continue _fun35244 }
+~~~
+
+#### Hit 25: pseudo-source line 1164374
+
+Nearby function markers: resetTimeout (line 1164089)
+
+~~~text
+ 1164360:                             r38 = _closure1_slot11;
+ 1164361:                             r39 = _env_r38_slot8;
+ 1164362:                             if(r39) { _fun35244_ip = 1660; continue _fun35244 }
+ 1164363: case 1637:
+ 1164364:                             r2 = r7;
+ 1164365:                             _closure1_slot19 = r7;
+ 1164366: case 1644: // try_end18
+ 1164367:                             r40 = _closure1_slot15;
+ 1164368:                             r39 = {'value': null, 'done': true};
+ 1164369:                             r39[0] = r40;
+ 1164370:                             return r39;
+ 1164371: case 1660: // try_start_19
+ 1164372:                             r39 = _closure1_slot10;
+ 1164373:                             r39 = _env_r39_slot6;
+ 1164374:                             r39 = r39.safeUnlink;
+ 1164375:                             r38 = _env_r38_slot6;
+ 1164376:                             r39 = r39.bind(r28)(r38);
+ 1164377:                             _closure1_slot18 = r15;
+ 1164378:                             r2 = r5;
+ 1164379:                             _closure1_slot19 = r5;
+ 1164380: case 1694: // try_end19
+ 1164381:                             r38 = {'value': null, 'done': false};
+ 1164382:                             r38[0] = r39;
+ 1164383:                             return r38;
+ 1164384: case 1706: // try_start_20
+ 1164385:                             r2 = r7;
+ 1164386:                             _closure1_slot19 = r7;
+ 1164387:                             throw r0;
+ 1164388: case 1715:
+ 1164389:                             if(!(r3 !== r5)) { _fun35244_ip = 1745; continue _fun35244 }
+ 1164390: case 1719:
+ 1164391:                             if(!(r3 === r4)) { _fun35244_ip = 1926; continue _fun35244 }
+ 1164392: case 1726:
+~~~
+
+#### Hit 26: pseudo-source line 1164629
+
+Nearby function markers: resetTimeout (line 1164089); ?anon_0_ (line 1164423); ?anon_0_ (line 1164427)
+
+~~~text
+ 1164615:                             r38 = _closure1_slot11;
+ 1164616:                             r39 = _env_r38_slot8;
+ 1164617:                             if(r39) { _fun35244_ip = 1949; continue _fun35244 }
+ 1164618: case 1926:
+ 1164619:                             r2 = r7;
+ 1164620:                             _closure1_slot19 = r7;
+ 1164621: case 1933: // try_end23
+ 1164622:                             r40 = _closure1_slot14;
+ 1164623:                             r39 = {'value': null, 'done': true};
+ 1164624:                             r39[0] = r40;
+ 1164625:                             return r39;
+ 1164626: case 1949: // try_start_24
+ 1164627:                             r39 = _closure1_slot10;
+ 1164628:                             r39 = _env_r39_slot6;
+ 1164629:                             r39 = r39.safeUnlink;
+ 1164630:                             r38 = _env_r38_slot6;
+ 1164631:                             r39 = r39.bind(r28)(r38);
+ 1164632:                             _closure1_slot18 = r18;
+ 1164633:                             r2 = r5;
+ 1164634:                             _closure1_slot19 = r5;
+ 1164635: case 1983: // try_end24
+ 1164636:                             r38 = {'value': null, 'done': false};
+ 1164637:                             r38[0] = r39;
+ 1164638:                             return r38;
+ 1164639: case 1995: // try_start_25
+ 1164640:                             r2 = r7;
+ 1164641:                             _closure1_slot19 = r7;
+ 1164642:                             throw r0;
+ 1164643: case 2004:
+ 1164644:                             if(!(r3 !== r5)) { _fun35244_ip = 2179; continue _fun35244 }
+ 1164645: case 2011:
+ 1164646:                             var _closure1_slot7 = r0;
+ 1164647:                             if(!(r3 !== r4)) { _fun35244_ip = 2069; continue _fun35244 }
+~~~
+
+#### Hit 27: pseudo-source line 1164652
+
+Nearby function markers: resetTimeout (line 1164089); ?anon_0_ (line 1164423); ?anon_0_ (line 1164427)
+
+~~~text
+ 1164638:                             return r38;
+ 1164639: case 1995: // try_start_25
+ 1164640:                             r2 = r7;
+ 1164641:                             _closure1_slot19 = r7;
+ 1164642:                             throw r0;
+ 1164643: case 2004:
+ 1164644:                             if(!(r3 !== r5)) { _fun35244_ip = 2179; continue _fun35244 }
+ 1164645: case 2011:
+ 1164646:                             var _closure1_slot7 = r0;
+ 1164647:                             if(!(r3 !== r4)) { _fun35244_ip = 2069; continue _fun35244 }
+ 1164648: case 2019:
+ 1164649:                             r38 = _closure1_slot11;
+ 1164650:                             r39 = _closure1_slot10;
+ 1164651:                             r39 = _env_r39_slot6;
+ 1164652:                             r39 = r39.safeUnlink;
+ 1164653:                             r38 = _env_r38_slot7;
+ 1164654:                             r39 = r39.bind(r28)(r38);
+ 1164655:                             _closure1_slot18 = r19;
+ 1164656:                             r2 = r5;
+ 1164657:                             _closure1_slot19 = r5;
+ 1164658: case 2057: // try_end25
+ 1164659:                             r38 = {'value': null, 'done': false};
+ 1164660:                             r38[0] = r39;
+ 1164661:                             return r38;
+ 1164662: case 2069: // try_start_26
+ 1164663:                             _closure1_slot16 = r37;
+ 1164664:                             r38 = _closure1_slot11;
+ 1164665:                             r39 = _env_r38_slot9;
+ 1164666:                             if(!r39) { _fun35244_ip = 2099; continue _fun35244 }
+ 1164667: case 2084:
+ 1164668:                             r39 = r36.clearTimeout;
+ 1164669:                             r38 = _env_r38_slot9;
+ 1164670:                             r38 = r39.bind(r28)(r38);
+~~~
+
+#### Hit 28: pseudo-source line 1164686
+
+Nearby function markers: resetTimeout (line 1164089); ?anon_0_ (line 1164423); ?anon_0_ (line 1164427)
+
+~~~text
+ 1164672:                             r38 = _closure1_slot11;
+ 1164673:                             r39 = _env_r38_slot8;
+ 1164674:                             if(r39) { _fun35244_ip = 2133; continue _fun35244 }
+ 1164675: case 2110:
+ 1164676:                             r2 = r7;
+ 1164677:                             _closure1_slot19 = r7;
+ 1164678: case 2117: // try_end26
+ 1164679:                             r40 = _closure1_slot7;
+ 1164680:                             r39 = {'value': null, 'done': true};
+ 1164681:                             r39[0] = r40;
+ 1164682:                             return r39;
+ 1164683: case 2133: // try_start_27
+ 1164684:                             r39 = _closure1_slot10;
+ 1164685:                             r39 = _env_r39_slot6;
+ 1164686:                             r39 = r39.safeUnlink;
+ 1164687:                             r38 = _env_r38_slot6;
+ 1164688:                             r39 = r39.bind(r28)(r38);
+ 1164689:                             _closure1_slot18 = r20;
+ 1164690:                             r2 = r5;
+ 1164691:                             _closure1_slot19 = r5;
+ 1164692: case 2167: // try_end27
+ 1164693:                             r38 = {'value': null, 'done': false};
+ 1164694:                             r38[0] = r39;
+ 1164695:                             return r38;
+ 1164696: case 2179: // try_start_28
+ 1164697:                             r2 = r7;
+ 1164698:                             _closure1_slot19 = r7;
+ 1164699:                             throw r0;
+ 1164700: case 2188:
+ 1164701:                             r38 = _closure1_slot11;
+ 1164702:                             r39 = _closure1_slot10;
+ 1164703:                             r40 = _closure1_slot17;
+ 1164704:                             r6 = r40;
+~~~
+
+#### Hit 29: pseudo-source line 1164716
+
+Nearby function markers: ?anon_0_ (line 1164423); ?anon_0_ (line 1164427)
+
+~~~text
+ 1164702:                             r39 = _closure1_slot10;
+ 1164703:                             r40 = _closure1_slot17;
+ 1164704:                             r6 = r40;
+ 1164705:                             _closure1_slot16 = r5;
+ 1164706:                             _env_r38_slot21 = r40;
+ 1164707:                             r43 = r36.console;
+ 1164708:                             r42 = r43.error;
+ 1164709:                             r41 = _env_r38_slot2;
+ 1164710:                             r40 = r36.HermesInternal;
+ 1164711:                             r40 = r40.concat;
+ 1164712:                             r41 = r40.bind(r21)(r41, r22);
+ 1164713:                             r40 = _env_r38_slot21;
+ 1164714:                             r40 = r42.bind(r43)(r41, r40);
+ 1164715:                             r39 = _env_r39_slot6;
+ 1164716:                             r39 = r39.safeUnlink;
+ 1164717:                             r38 = _env_r38_slot6;
+ 1164718:                             r39 = r39.bind(r28)(r38);
+ 1164719:                             _closure1_slot18 = r7;
+ 1164720:                             r2 = r5;
+ 1164721:                             _closure1_slot19 = r5;
+ 1164722: case 2283: // try_end28
+ 1164723:                             r38 = {'value': null, 'done': false};
+ 1164724:                             r38[0] = r39;
+ 1164725:                             return r38;
+ 1164726: case 2295: // try_start_29
+ 1164727:                             r38 = _closure1_slot11;
+ 1164728:                             r39 = _closure1_slot17;
+ 1164729:                             r6 = r39;
+ 1164730:                             var _closure1_slot12 = r39;
+ 1164731:                             _closure1_slot16 = r37;
+ 1164732:                             r39 = _env_r38_slot9;
+ 1164733:                             if(!r39) { _fun35244_ip = 2336; continue _fun35244 }
+ 1164734: case 2321:
+~~~
+
+#### Hit 30: pseudo-source line 1164745
+
+Nearby function markers: ?anon_0_ (line 1164423); ?anon_0_ (line 1164427)
+
+~~~text
+ 1164731:                             _closure1_slot16 = r37;
+ 1164732:                             r39 = _env_r38_slot9;
+ 1164733:                             if(!r39) { _fun35244_ip = 2336; continue _fun35244 }
+ 1164734: case 2321:
+ 1164735:                             r39 = r36.clearTimeout;
+ 1164736:                             r38 = _env_r38_slot9;
+ 1164737:                             r38 = r39.bind(r28)(r38);
+ 1164738: case 2336:
+ 1164739:                             r38 = _closure1_slot11;
+ 1164740:                             r39 = _env_r38_slot8;
+ 1164741:                             if(!r39) { _fun35244_ip = 2769; continue _fun35244 }
+ 1164742: case 2350:
+ 1164743:                             r39 = _closure1_slot10;
+ 1164744:                             r39 = _env_r39_slot6;
+ 1164745:                             r39 = r39.safeUnlink;
+ 1164746:                             r38 = _env_r38_slot6;
+ 1164747:                             r39 = r39.bind(r28)(r38);
+ 1164748:                             _closure1_slot18 = r23;
+ 1164749:                             r2 = r5;
+ 1164750:                             _closure1_slot19 = r5;
+ 1164751: case 2384: // try_end29
+ 1164752:                             r38 = {'value': null, 'done': false};
+ 1164753:                             r38[0] = r39;
+ 1164754:                             return r38;
+ 1164755: case 2396: // try_start_30
+ 1164756:                             if(!(r3 !== r5)) { _fun35244_ip = 2752; continue _fun35244 }
+ 1164757: case 2403:
+ 1164758:                             if(!(r3 !== r4)) { _fun35244_ip = 2733; continue _fun35244 }
+ 1164759: case 2410:
+ 1164760:                             var _closure1_slot10 = r29;
+ 1164761:                             var _closure1_slot11 = r40;
+ 1164762:                             r38 = _closure1_slot0;
+ 1164763:                             var _closure1_slot0 = r38;
+~~~
+
+#### Hit 31: pseudo-source line 1186648
+
+Nearby function markers: setValue (line 1186272); setValue (line 1186337); setSelected (line 1186403); setValue (line 1186503); setValue (line 1186540); setValue (line 1186591); ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603)
+
+~~~text
+ 1186634: case 89: // try_start_1
+ 1186635:                                     r2 = r6;
+ 1186636:                                     _closure2_slot2 = r6;
+ 1186637:                                     throw r0;
+ 1186638: case 98:
+ 1186639:                                     r11 = _closure2_slot0;
+ 1186640:                                     r10 = _closure1_slot26;
+ 1186641:                                     r12 = r10.setRecordOnBoot;
+ 1186642:                                     r8 = _closure1_slot5;
+ 1186643:                                     r7 = undefined;
+ 1186644:                                     r12 = r12.bind(r7)(r8, r11);
+ 1186645:                                     if(r11) { _fun37880_ip = 179; continue _fun37880 }
+ 1186646: case 134:
+ 1186647:                                     r11 = _closure1_slot28;
+ 1186648:                                     r12 = r11.safeUnlink;
+ 1186649:                                     r11 = _closure1_slot43;
+ 1186650:                                     r12 = r12.bind(r7)(r11);
+ 1186651:                                     r11 = 1;
+ 1186652:                                     _closure2_slot3 = r11;
+ 1186653:                                     r2 = r11;
+ 1186654:                                     _closure2_slot2 = r11;
+ 1186655: case 167: // try_end1
+ 1186656:                                     r11 = {'value': null, 'done': false};
+ 1186657:                                     r11[0] = r12;
+ 1186658:                                     return r11;
+ 1186659: case 179: // try_start_2
+ 1186660:                                     r10 = r10.getActiveStudy;
+ 1186661:                                     r15 = _closure1_slot4;
+ 1186662:                                     r11 = r10.bind(r7)(r15);
+ 1186663:                                     r12 = null;
+ 1186664:                                     r13 = r11 == r12;
+ 1186665:                                     r10 = undefined;
+ 1186666:                                     if(r13) { _fun37880_ip = 210; continue _fun37880 }
+~~~
+
+#### Hit 32: pseudo-source line 1368348
+
+Nearby function markers: headerRight (line 1368014); onPress (line 1368022); headerRight (line 1368054); onPress (line 1368075); handleDownloadBackup (line 1368152); ?anon_0_handleDownloadBackup (line 1368158); ?anon_0_handleDownloadBackup (line 1368165)
+
+~~~text
+ 1368334:                                             r3 = new Array(1);
+ 1368335:                                             r3[0] = r4;
+ 1368336:                                             r7 = r1.recordings;
+ 1368337:                                             r6 = 1;
+ 1368338:                                             r8 = r3;
+ 1368339:                                             r0 = arraySpread(r9, r8, r7);
+ 1368340:                                             r2[0] = r3;
+ 1368341:                                             return r2;
+ 1368342: case 70:
+ 1368343:                                             return r1;
+ 1368344:                                         }
+ 1368345:                                     };
+ 1368346:                                     r38 = r39.bind(r34)(r38);
+ 1368347:                                     r37 = _closure1_slot5;
+ 1368348:                                     r37 = r37.safeUnlink;
+ 1368349:                                     r36 = _env_r36_slot3;
+ 1368350:                                     r37 = r37.bind(r34)(r36);
+ 1368351:                                     _closure2_slot9 = r8;
+ 1368352:                                     r2 = r5;
+ 1368353:                                     _closure2_slot10 = r5;
+ 1368354: case 506: // try_end2
+ 1368355:                                     r36 = {'value': null, 'done': false};
+ 1368356:                                     r36[0] = r37;
+ 1368357:                                     return r36;
+ 1368358: case 518: // try_start_3
+ 1368359:                                     _closure2_slot8 = r35;
+ 1368360:                                     r36 = _closure2_slot5;
+ 1368361:                                     r37 = _closure2_slot6;
+ 1368362:                                     r37 = _closure1_slot28;
+ 1368363:                                     r36 = /* fn#39099 already emitted */;
+ 1368364:                                     r36 = r37.bind(r34)(r36);
+ 1368365:                                     r2 = r7;
+ 1368366:                                     _closure2_slot10 = r7;
+~~~
+
+#### Hit 33: pseudo-source line 1368684
+
+Nearby function markers: handleDownloadBackup (line 1368152); ?anon_0_handleDownloadBackup (line 1368158); ?anon_0_handleDownloadBackup (line 1368165)
+
+~~~text
+ 1368670:                                     r36 = _closure2_slot6;
+ 1368671:                                     r36 = _closure1_slot3;
+ 1368672:                                     r41 = r36.i18n;
+ 1368673:                                     r36 = r41.t;
+ 1368674:                                     r37 = r36.bind(r41)(r20);
+ 1368675: case 1597:
+ 1368676:                                     r36 = _closure2_slot5;
+ 1368677:                                     r37 = r39.bind(r40)(r38, r37);
+ 1368678:                                     r36 = _closure1_slot5;
+ 1368679:                                     if(r36) { _fun38011_ip = 1668; continue _fun38011 }
+ 1368680: case 1614:
+ 1368681:                                     r36 = _closure2_slot5;
+ 1368682:                                     r37 = _closure2_slot6;
+ 1368683:                                     r37 = _closure1_slot5;
+ 1368684:                                     r37 = r37.safeUnlink;
+ 1368685:                                     r36 = _closure1_slot3;
+ 1368686:                                     r37 = r37.bind(r34)(r36);
+ 1368687:                                     _closure2_slot9 = r21;
+ 1368688:                                     r2 = r5;
+ 1368689:                                     _closure2_slot10 = r5;
+ 1368690: case 1656: // try_end12
+ 1368691:                                     r36 = {'value': null, 'done': false};
+ 1368692:                                     r36[0] = r37;
+ 1368693:                                     return r36;
+ 1368694: case 1668: // try_start_13
+ 1368695:                                     r36 = _closure2_slot5;
+ 1368696:                                     r37 = _closure2_slot6;
+ 1368697:                                     r37 = _closure1_slot5;
+ 1368698:                                     r37 = r37.safeUnlink;
+ 1368699:                                     r36 = _closure1_slot4;
+ 1368700:                                     r37 = r37.bind(r34)(r36);
+ 1368701:                                     _closure2_slot9 = r22;
+ 1368702:                                     r2 = r5;
+~~~
+
+#### Hit 34: pseudo-source line 1368698
+
+Nearby function markers: handleDownloadBackup (line 1368152); ?anon_0_handleDownloadBackup (line 1368158); ?anon_0_handleDownloadBackup (line 1368165)
+
+~~~text
+ 1368684:                                     r37 = r37.safeUnlink;
+ 1368685:                                     r36 = _closure1_slot3;
+ 1368686:                                     r37 = r37.bind(r34)(r36);
+ 1368687:                                     _closure2_slot9 = r21;
+ 1368688:                                     r2 = r5;
+ 1368689:                                     _closure2_slot10 = r5;
+ 1368690: case 1656: // try_end12
+ 1368691:                                     r36 = {'value': null, 'done': false};
+ 1368692:                                     r36[0] = r37;
+ 1368693:                                     return r36;
+ 1368694: case 1668: // try_start_13
+ 1368695:                                     r36 = _closure2_slot5;
+ 1368696:                                     r37 = _closure2_slot6;
+ 1368697:                                     r37 = _closure1_slot5;
+ 1368698:                                     r37 = r37.safeUnlink;
+ 1368699:                                     r36 = _closure1_slot4;
+ 1368700:                                     r37 = r37.bind(r34)(r36);
+ 1368701:                                     _closure2_slot9 = r22;
+ 1368702:                                     r2 = r5;
+ 1368703:                                     _closure2_slot10 = r5;
+ 1368704: case 1710: // try_end13
+ 1368705:                                     r36 = {'value': null, 'done': false};
+ 1368706:                                     r36[0] = r37;
+ 1368707:                                     return r36;
+ 1368708: case 1722: // try_start_14
+ 1368709:                                     r37 = _closure2_slot5;
+ 1368710:                                     r38 = _closure2_slot6;
+ 1368711:                                     r36 = _closure2_slot7;
+ 1368712:                                     r6 = r36;
+ 1368713:                                     _closure2_slot8 = r35;
+ 1368714:                                     r38 = _closure1_slot28;
+ 1368715:                                     r37 = /* fn#39099 already emitted */;
+ 1368716:                                     r37 = r38.bind(r34)(r37);
+~~~
+
+### \`DocumentDir\`
+
+Source-line hits: **22**
+
+#### Hit 1: pseudo-source line 629955
+
+Nearby function markers: get (line 629803); get (line 629813); get (line 629823); _interopDefault (line 629853); addCode (line 629870); get (line 629886); _loop (line 629921); get (line 629929)
+
+~~~text
+  629941:                         r1 = r1.bind(r3)();
+  629942:                         _closure0_slot5 = r1;
+  629943: case 43:
+  629944:                         r2 = _closure0_slot5;
+  629945:                         r1 = _closure1_slot0;
+  629946:                         r1 = r2[r1];
+  629947:                         return r1;
+  629948:                     }
+  629949:                 };
+  629950:                 r1[1] = r6;
+  629951:                 r1 = r3.bind(r4)(r2, r5, r1);
+  629952:                 r0 = undefined;
+  629953:                 return r0;
+  629954:             };
+  629955:             r1 = ['DocumentDir', 'CacheDir', 'PictureDir', 'MusicDir', 'MovieDir', 'DownloadDir', 'DCIMDir', 'SDCardDir', 'SDCardApplicationDir', 'MainBundleDir', 'LibraryDir', 'ApplicationSupportDir', 'LegacyPictureDir', 'LegacyMusicDir', 'LegacyMovieDir', 'LegacyDownloadDir', 'LegacyDCIMDir', 'LegacySDCardDir'];
+  629956:             r3 = r1[Symbol.iterator];
+  629957:             r1 = r3().next;
+  629958: case 230:
+  629959:             r7 = r1;
+  629960:             r7 = r7().value;
+  629961:             r8 = r3;
+  629962:             if(!(r8 !== r0)) { _fun1727_ip = 258; continue _fun1727 }
+  629963: case 244: // try_start_0
+  629964:             r7 = r4.bind(r5)(r7);
+  629965:             _fun1727_ip = 230; continue _fun1727;
+  629966: case 251: // try_end0 // catch_target0
+  629967:             CatchBlockStart(arg_register=1);
+  629968:             r3.return();
+  629969:             throw r1;
+  629970: case 258:
+  629971:             r26 = function(a0) { // Original name: session, environment: r2
+  629972:                 _fun14728: for(var _fun14728_ip = 0; ; ) switch(_fun14728_ip) {
+  629973: case 0:
+~~~
+
+#### Hit 2: pseudo-source line 632970
+
+Nearby function markers: decode (line 632459); get (line 632631); createMixedBlobData (line 632752); get (line 632890)
+
+~~~text
+  632956: case 269:
+  632957:             r5 = {'default': null};
+  632958:             r5[0] = r6;
+  632959:             r1 = r5;
+  632960: case 282:
+  632961:             r6 = r4.default;
+  632962:             r5 = Object.create(r6.prototype);
+  632963:             r12 = 'Blob';
+  632964:             r13 = r5;
+  632965:             r4 = new r14[r6](r13, r12);
+  632966:             r4 = r4 instanceof Object ? r4 : r5;
+  632967:             var _closure0_slot3 = r4;
+  632968:             r3 = r3.default;
+  632969:             r3 = r3.dirs;
+  632970:             r5 = r3.DocumentDir;
+  632971:             r3 = '/ReactNativeBlobUtil-blobs/';
+  632972:             r3 = r5 + r3;
+  632973:             var _closure0_slot4 = r3;
+  632974:             r3 = r4.disable;
+  632975:             r3 = r3.bind(r4)();
+  632976:             var _closure0_slot7 = r0;
+  632977:             r1 = r1.default;
+  632978:             // Unsupported instruction: 00000166: <CreateDerivedClass>: <Reg8: 1, Reg8: 3, Reg8: 2, Reg8: 1, UInt16: 14792>;
+  632979:             r5 = r3;
+  632980:             r4 = 'clearCache';
+  632981:             r3 = function() { // Original name: clearCache, environment: r2
+  632982:                 r1 = _closure0_slot0;
+  632983:                 r3 = r1.default;
+  632984:                 r2 = r3.unlink;
+  632985:                 r1 = _closure0_slot4;
+  632986:                 r2 = r2.bind(r3)(r1);
+  632987:                 r1 = r2.then;
+  632988:                 r0 = function() { // Environment: r0
+~~~
+
+#### Hit 3: pseudo-source line 690753
+
+Nearby function markers: onPress (line 690280); onPress (line 690301); onPress (line 690343); onPress (line 690391); get (line 690569)
+
+~~~text
+  690739:             r9 = r8.bind(r1)(r9);
+  690740:             var _closure0_slot21 = r9;
+  690741:             r9 = r7[r23];
+  690742:             r9 = r8.bind(r1)(r9);
+  690743:             var _closure0_slot22 = r9;
+  690744:             r9 = r7[r24];
+  690745:             r9 = r8.bind(r1)(r9);
+  690746:             var _closure0_slot23 = r9;
+  690747:             r7 = r7[r25];
+  690748:             r7 = r8.bind(r1)(r7);
+  690749:             var _closure0_slot24 = r7;
+  690750:             r6 = r6.default;
+  690751:             r6 = r6.fs;
+  690752:             r6 = r6.dirs;
+  690753:             r6 = r6.DocumentDir;
+  690754:             var _closure0_slot25 = r6;
+  690755:             r6 = new Array(0);
+  690756:             var _closure0_slot26 = r6;
+  690757:             r2 = false;
+  690758:             var _closure0_slot27 = r2;
+  690759:             r0 = 20;
+  690760:             var _closure0_slot29 = r0;
+  690761:             r6 = {'paddingLeft': 20, 'fontSize': 20, 'fontFamily': null};
+  690762:             r7 = r5.default;
+  690763:             r7 = r7.boldFont;
+  690764:             r6[2] = r7;
+  690765:             var _closure0_slot32 = r6;
+  690766:             r6 = r3.Set;
+  690767:             r7 = Object.create(r6.prototype);
+  690768:             r24 = r7;
+  690769:             r6 = new r25[r6](r24);
+  690770:             r6 = r6 instanceof Object ? r6 : r7;
+  690771:             var _closure0_slot35 = r6;
+~~~
+
+#### Hit 4: pseudo-source line 929179
+
+Nearby function markers: ?anon_0_getContentUriAsync (line 928882); writeAsStringAsync (line 928953); ?anon_0_writeAsStringAsync (line 928959); ?anon_0_writeAsStringAsync (line 928965); deleteAsync (line 929066); ?anon_0_deleteAsync (line 929072); ?anon_0_deleteAsync (line 929078); deleteLegacyDocumentDirectoryAndroid (line 929179)
+
+~~~text
+  929165:                         _closure1_slot3 = r0;
+  929166:                         r9 = 'Generator functions may not be called on executing generators';
+  929167:                         r0 = throwTypeError(r10);
+  929168:                     }
+  929169:                 };
+  929170:                 r2 = r1.next;
+  929171:                 r2 = r2.bind(r1)();
+  929172:                 return r1;
+  929173:             };
+  929174:             r1 = this;
+  929175:             r1 = r3.bind(r0)(r2, r1, r4);
+  929176:             return r1;
+  929177:         };
+  929178:         r2['deleteAsync'] = r3;
+  929179:         r3 = async function() { // Original name: deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929180:             r0 = undefined;
+  929181:             r1 = undefined;
+  929182:             r1 = arguments;
+  929183:             r4 = r1;
+  929184:             r3 = makeAsyncIterator;
+  929185:             r2 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929186:                 r0 = 0;
+  929187:                 var _closure1_slot0 = r0;
+  929188:                 r1 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929189:                     _fun34583: for(var _fun34583_ip = 0; ; ) switch(_fun34583_ip) {
+  929190: case 0:
+  929191:                         r0 = _closure1_slot0;
+  929192:                         r2 = r0;
+  929193:                         r4 = 2;
+  929194:                         if(!(r0 !== r4)) { _fun34583_ip = 146; continue _fun34583 }
+  929195: case 20:
+  929196:                         r0 = arguments[1];
+  929197:                         r3 = arguments[0];
+~~~
+
+#### Hit 5: pseudo-source line 929185
+
+Nearby function markers: writeAsStringAsync (line 928953); ?anon_0_writeAsStringAsync (line 928959); ?anon_0_writeAsStringAsync (line 928965); deleteAsync (line 929066); ?anon_0_deleteAsync (line 929072); ?anon_0_deleteAsync (line 929078); deleteLegacyDocumentDirectoryAndroid (line 929179); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929185)
+
+~~~text
+  929171:                 r2 = r2.bind(r1)();
+  929172:                 return r1;
+  929173:             };
+  929174:             r1 = this;
+  929175:             r1 = r3.bind(r0)(r2, r1, r4);
+  929176:             return r1;
+  929177:         };
+  929178:         r2['deleteAsync'] = r3;
+  929179:         r3 = async function() { // Original name: deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929180:             r0 = undefined;
+  929181:             r1 = undefined;
+  929182:             r1 = arguments;
+  929183:             r4 = r1;
+  929184:             r3 = makeAsyncIterator;
+  929185:             r2 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929186:                 r0 = 0;
+  929187:                 var _closure1_slot0 = r0;
+  929188:                 r1 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929189:                     _fun34583: for(var _fun34583_ip = 0; ; ) switch(_fun34583_ip) {
+  929190: case 0:
+  929191:                         r0 = _closure1_slot0;
+  929192:                         r2 = r0;
+  929193:                         r4 = 2;
+  929194:                         if(!(r0 !== r4)) { _fun34583_ip = 146; continue _fun34583 }
+  929195: case 20:
+  929196:                         r0 = arguments[1];
+  929197:                         r3 = arguments[0];
+  929198:                         r5 = r2;
+  929199:                         r6 = 3;
+  929200:                         if(!(r5 !== r6)) { _fun34583_ip = 113; continue _fun34583 }
+  929201: case 36: // try_start_0
+  929202:                         r2 = r4;
+  929203:                         _closure1_slot0 = r4;
+~~~
+
+#### Hit 6: pseudo-source line 929188
+
+Nearby function markers: ?anon_0_writeAsStringAsync (line 928959); ?anon_0_writeAsStringAsync (line 928965); deleteAsync (line 929066); ?anon_0_deleteAsync (line 929072); ?anon_0_deleteAsync (line 929078); deleteLegacyDocumentDirectoryAndroid (line 929179); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929185); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929188)
+
+~~~text
+  929174:             r1 = this;
+  929175:             r1 = r3.bind(r0)(r2, r1, r4);
+  929176:             return r1;
+  929177:         };
+  929178:         r2['deleteAsync'] = r3;
+  929179:         r3 = async function() { // Original name: deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929180:             r0 = undefined;
+  929181:             r1 = undefined;
+  929182:             r1 = arguments;
+  929183:             r4 = r1;
+  929184:             r3 = makeAsyncIterator;
+  929185:             r2 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929186:                 r0 = 0;
+  929187:                 var _closure1_slot0 = r0;
+  929188:                 r1 = function* () { // Original name: ?anon_0_deleteLegacyDocumentDirectoryAndroid, environment: r1
+  929189:                     _fun34583: for(var _fun34583_ip = 0; ; ) switch(_fun34583_ip) {
+  929190: case 0:
+  929191:                         r0 = _closure1_slot0;
+  929192:                         r2 = r0;
+  929193:                         r4 = 2;
+  929194:                         if(!(r0 !== r4)) { _fun34583_ip = 146; continue _fun34583 }
+  929195: case 20:
+  929196:                         r0 = arguments[1];
+  929197:                         r3 = arguments[0];
+  929198:                         r5 = r2;
+  929199:                         r6 = 3;
+  929200:                         if(!(r5 !== r6)) { _fun34583_ip = 113; continue _fun34583 }
+  929201: case 36: // try_start_0
+  929202:                         r2 = r4;
+  929203:                         _closure1_slot0 = r4;
+  929204:                         r5 = 1;
+  929205:                         if(!(r3 !== r5)) { _fun34583_ip = 93; continue _fun34583 }
+  929206: case 50:
+~~~
+
+#### Hit 7: pseudo-source line 929210
+
+Nearby function markers: ?anon_0_writeAsStringAsync (line 928959); ?anon_0_writeAsStringAsync (line 928965); deleteAsync (line 929066); ?anon_0_deleteAsync (line 929072); ?anon_0_deleteAsync (line 929078); deleteLegacyDocumentDirectoryAndroid (line 929179); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929185); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929188)
+
+~~~text
+  929196:                         r0 = arguments[1];
+  929197:                         r3 = arguments[0];
+  929198:                         r5 = r2;
+  929199:                         r6 = 3;
+  929200:                         if(!(r5 !== r6)) { _fun34583_ip = 113; continue _fun34583 }
+  929201: case 36: // try_start_0
+  929202:                         r2 = r4;
+  929203:                         _closure1_slot0 = r4;
+  929204:                         r5 = 1;
+  929205:                         if(!(r3 !== r5)) { _fun34583_ip = 93; continue _fun34583 }
+  929206: case 50:
+  929207:                         if(!(r3 !== r4)) { _fun34583_ip = 74; continue _fun34583 }
+  929208: case 54:
+  929209:                         r8 = _closure0_slot0;
+  929210:                         r7 = 'deleteLegacyDocumentDirectoryAndroid';
+  929211:                         r5 = 0;
+  929212:                         r5 = r8.bind(r5)(r7);
+  929213:                         throw r5;
+  929214: case 74:
+  929215:                         r2 = r6;
+  929216:                         _closure1_slot0 = r6;
+  929217: case 81: // try_end0
+  929218:                         r5 = {'value': null, 'done': true};
+  929219:                         r5[0] = r0;
+  929220:                         return r5;
+  929221: case 93: // try_start_1
+  929222:                         r2 = r6;
+  929223:                         _closure1_slot0 = r6;
+  929224:                         throw r0;
+  929225: case 102: // try_end1 // catch_target0 // catch_target1
+  929226:                         CatchBlockStart(arg_register=5);
+  929227:                         r2 = r6;
+  929228:                         _closure1_slot0 = r6;
+~~~
+
+#### Hit 8: pseudo-source line 929258
+
+Nearby function markers: ?anon_0_writeAsStringAsync (line 928959); ?anon_0_writeAsStringAsync (line 928965); deleteAsync (line 929066); ?anon_0_deleteAsync (line 929072); ?anon_0_deleteAsync (line 929078); deleteLegacyDocumentDirectoryAndroid (line 929179); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929185); ?anon_0_deleteLegacyDocumentDirectoryAndroid (line 929188)
+
+~~~text
+  929244: case 146:
+  929245:                         r0 = 3;
+  929246:                         r2 = r0;
+  929247:                         _closure1_slot0 = r0;
+  929248:                         r9 = 'Generator functions may not be called on executing generators';
+  929249:                         r0 = throwTypeError(r10);
+  929250:                     }
+  929251:                 };
+  929252:                 return r1;
+  929253:             };
+  929254:             r1 = this;
+  929255:             r1 = r3.bind(r0)(r2, r1, r4);
+  929256:             return r1;
+  929257:         };
+  929258:         r2['deleteLegacyDocumentDirectoryAndroid'] = r3;
+  929259:         r3 = async function(a0) { // Original name: moveAsync, environment: r1
+  929260:             r0 = undefined;
+  929261:             r1 = undefined;
+  929262:             r1 = arguments;
+  929263:             r4 = r1;
+  929264:             r3 = makeAsyncIterator;
+  929265:             r2 = function* (a0) { // Original name: ?anon_0_moveAsync, environment: r1
+  929266:                 r0 = 0;
+  929267:                 var _closure1_slot0 = r0;
+  929268:                 r1 = function* (a0) { // Original name: ?anon_0_moveAsync, environment: r1
+  929269:                     _fun34584: for(var _fun34584_ip = 0; ; ) switch(_fun34584_ip) {
+  929270: case 0:
+  929271:                         r0 = _closure1_slot0;
+  929272:                         r2 = r0;
+  929273:                         r4 = 2;
+  929274:                         if(!(r0 !== r4)) { _fun34584_ip = 146; continue _fun34584 }
+  929275: case 20:
+  929276:                         r0 = arguments[1];
+~~~
+
+#### Hit 9: pseudo-source line 935222
+
+Nearby function markers: dataCallback (line 934685); get (line 935105)
+
+~~~text
+  935208: case 798:
+  935209:             var _closure0_slot8 = r9;
+  935210:             r7 = r7[r9];
+  935211:             r7 = r8.bind(r1)(r7);
+  935212:             var _closure0_slot9 = r7;
+  935213:             r0 = 52428800;
+  935214:             var _closure0_slot10 = r0;
+  935215:             r7 = "If you wish to allow background recording you must allow location 'all the time'.";
+  935216:             var _closure0_slot11 = r7;
+  935217:             r7 = {};
+  935218:             var _closure0_slot17 = r7;
+  935219:             r6 = r6.default;
+  935220:             r6 = r6.fs;
+  935221:             r6 = r6.dirs;
+  935222:             r6 = r6.DocumentDir;
+  935223:             var _closure0_slot18 = r6;
+  935224:             r3 = false;
+  935225:             var _closure0_slot21 = r3;
+  935226:             r6 = {};
+  935227:             var _closure0_slot25 = r6;
+  935228:             r6 = {};
+  935229:             var _closure0_slot26 = r6;
+  935230:             r2 = null;
+  935231:             var _closure0_slot28 = r2;
+  935232:             var _closure0_slot30 = r3;
+  935233:             var _closure0_slot31 = r3;
+  935234:             var _closure0_slot33 = r1;
+  935235:             r6 = r4.Promise;
+  935236:             r4 = r6.resolve;
+  935237:             r4 = r4.bind(r6)();
+  935238:             r4 = {};
+  935239:             var _closure0_slot37 = r4;
+  935240:             return r1;
+~~~
+
+#### Hit 10: pseudo-source line 1067616
+
+Nearby function markers: get (line 1067091); get (line 1067101); get (line 1067111); deletePaths (line 1067123); fixName (line 1067137); get (line 1067264); getFormatOptions (line 1067481)
+
+~~~text
+ 1067602:             r4[0] = r5;
+ 1067603:             r3[15] = r4;
+ 1067604:             r4 = {'sequence': null, 'id': 'DATETIME_UTC_FORMATTED-AGGREGATION_OPTION'};
+ 1067605:             r5 = ['DATETIME_UTC_FORMATTED', 'AGGREGATION_OPTION'];
+ 1067606:             r4[0] = r5;
+ 1067607:             r3[16] = r4;
+ 1067608:             r4 = {'sequence': null, 'id': 'RECORDING_NAME-AGGREGATION_OPTION'};
+ 1067609:             r5 = ['RECORDING_NAME', 'AGGREGATION_OPTION'];
+ 1067610:             r4[0] = r5;
+ 1067611:             r3[17] = r4;
+ 1067612:             var _closure0_slot32 = r3;
+ 1067613:             r1 = r1.default;
+ 1067614:             r1 = r1.fs;
+ 1067615:             r1 = r1.dirs;
+ 1067616:             r1 = r1.DocumentDir;
+ 1067617:             var _closure0_slot33 = r1;
+ 1067618:             r1 = {};
+ 1067619:             var _closure0_slot45 = r1;
+ 1067620:             return r0;
+ 1067621:         }
+ 1067622:     };
+ 1067623:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1067624:     r8 = r0.__d;
+ 1067625:     r7 = 2461;
+ 1067626:     r6 = [295, 2462, 2463];
+ 1067627:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1067628:         _fun2468: for(var _fun2468_ip = 0; ; ) switch(_fun2468_ip) {
+ 1067629: case 0:
+ 1067630:             r4 = a1;
+ 1067631:             r9 = a5;
+ 1067632:             var _closure0_slot0 = r9;
+ 1067633:             r1 = a6;
+ 1067634:             r5 = global;
+~~~
+
+#### Hit 11: pseudo-source line 1160284
+
+Nearby function markers: onPress (line 1159703); onPress (line 1159734); onPress (line 1159932); onPress (line 1159986); get (line 1160046); clearExportCache (line 1160053); get (line 1160199)
+
+~~~text
+ 1160270:             r7 = r5.bind(r0)(r7);
+ 1160271:             var _closure0_slot17 = r7;
+ 1160272:             r7 = r4[r18];
+ 1160273:             r7 = r5.bind(r0)(r7);
+ 1160274:             var _closure0_slot18 = r7;
+ 1160275:             r7 = r4[r19];
+ 1160276:             r7 = r5.bind(r0)(r7);
+ 1160277:             var _closure0_slot19 = r7;
+ 1160278:             r4 = r4[r20];
+ 1160279:             r4 = r5.bind(r0)(r4);
+ 1160280:             var _closure0_slot20 = r4;
+ 1160281:             r3 = r3.default;
+ 1160282:             r3 = r3.fs;
+ 1160283:             r3 = r3.dirs;
+ 1160284:             r3 = r3.DocumentDir;
+ 1160285:             var _closure0_slot21 = r3;
+ 1160286:             r4 = r1.StyleSheet;
+ 1160287:             r3 = r4.create;
+ 1160288:             r1 = {'item': null, 'title': null, 'subtitle': null, 'button': null};
+ 1160289:             r5 = {'paddingVertical': 12, 'paddingHorizontal': 10, 'borderBottomWidth': 1, 'borderBottomColor': null, 'flexDirection': 'row', 'alignItems': 'center'};
+ 1160290:             r7 = r6.default;
+ 1160291:             r7 = r7.grey5;
+ 1160292:             r5[3] = r7;
+ 1160293:             r1[0] = r5;
+ 1160294:             r5 = {'fontSize': 20, 'fontFamily': null};
+ 1160295:             r7 = r6.default;
+ 1160296:             r7 = r7.boldFont;
+ 1160297:             r5[1] = r7;
+ 1160298:             r1[1] = r5;
+ 1160299:             r5 = {'fontSize': 14, 'color': null, 'marginRight': 7, 'marginTop': 4, 'fontFamily': null};
+ 1160300:             r7 = r6.default;
+ 1160301:             r7 = r7.grey3;
+ 1160302:             r5[1] = r7;
+~~~
+
+#### Hit 12: pseudo-source line 1165154
+
+Nearby function markers: isQuotaBlocked (line 1164919); subscribeToUploadingBackups (line 1164927); useBackupCoordinator (line 1164944)
+
+~~~text
+ 1165140:             r7 = r6.bind(r0)(r7);
+ 1165141:             var _closure0_slot5 = r7;
+ 1165142:             r7 = r5[r6];
+ 1165143:             r7 = r6.bind(r0)(r7);
+ 1165144:             var _closure0_slot6 = r7;
+ 1165145:             r7 = r5[r7];
+ 1165146:             r7 = r6.bind(r0)(r7);
+ 1165147:             var _closure0_slot7 = r7;
+ 1165148:             r5 = r5[r8];
+ 1165149:             r5 = r6.bind(r0)(r5);
+ 1165150:             var _closure0_slot8 = r5;
+ 1165151:             r4 = r4.default;
+ 1165152:             r4 = r4.fs;
+ 1165153:             r4 = r4.dirs;
+ 1165154:             r4 = r4.DocumentDir;
+ 1165155:             var _closure0_slot9 = r4;
+ 1165156:             r1 = false;
+ 1165157:             var _closure0_slot10 = r1;
+ 1165158:             var _closure0_slot11 = r1;
+ 1165159:             r4 = r2.Set;
+ 1165160:             r5 = Object.create(r4.prototype);
+ 1165161:             r16 = r5;
+ 1165162:             r4 = new r17[r4](r16);
+ 1165163:             r4 = r4 instanceof Object ? r4 : r5;
+ 1165164:             var _closure0_slot12 = r4;
+ 1165165:             r4 = r2.Set;
+ 1165166:             r5 = Object.create(r4.prototype);
+ 1165167:             r16 = r5;
+ 1165168:             r4 = new r17[r4](r16);
+ 1165169:             r4 = r4 instanceof Object ? r4 : r5;
+ 1165170:             var _closure0_slot13 = r4;
+ 1165171:             r4 = r2.Set;
+ 1165172:             r5 = Object.create(r4.prototype);
+~~~
+
+#### Hit 13: pseudo-source line 1187058
+
+Nearby function markers: ?anon_0_setValue (line 1186597); ?anon_0_setValue (line 1186603); setValue (line 1186777); setValue (line 1186807); setValue (line 1186835); setValue (line 1186875); setValue (line 1186926); setValue (line 1186997)
+
+~~~text
+ 1187044:             r11 = r10.bind(r1)(r11);
+ 1187045:             var _closure0_slot39 = r11;
+ 1187046:             r11 = r9[r39];
+ 1187047:             r11 = r10.bind(r1)(r11);
+ 1187048:             var _closure0_slot40 = r11;
+ 1187049:             r11 = r9[r40];
+ 1187050:             r11 = r10.bind(r1)(r11);
+ 1187051:             var _closure0_slot41 = r11;
+ 1187052:             r9 = r9[r41];
+ 1187053:             r9 = r10.bind(r1)(r9);
+ 1187054:             var _closure0_slot42 = r9;
+ 1187055:             r4 = r4.default;
+ 1187056:             r4 = r4.fs;
+ 1187057:             r4 = r4.dirs;
+ 1187058:             r9 = r4.DocumentDir;
+ 1187059:             r4 = '/boot';
+ 1187060:             r4 = r9 + r4;
+ 1187061:             var _closure0_slot43 = r4;
+ 1187062:             r4 = {'paddingHorizontal': 20, 'fontSize': 15, 'color': null, 'fontFamily': null, 'lineHeight': 20};
+ 1187063:             r9 = r8.default;
+ 1187064:             r9 = r9.grey3;
+ 1187065:             r4[2] = r9;
+ 1187066:             r9 = r8.default;
+ 1187067:             r9 = r9.regularFont;
+ 1187068:             r4[3] = r9;
+ 1187069:             var _closure0_slot44 = r4;
+ 1187070:             r4 = {'paddingLeft': 20, 'marginRight': 10, 'fontSize': 17, 'color': null, 'fontFamily': null};
+ 1187071:             r9 = r8.default;
+ 1187072:             r9 = r9.grey3;
+ 1187073:             r4[3] = r9;
+ 1187074:             r8 = r8.default;
+ 1187075:             r8 = r8.boldFont;
+ 1187076:             r4[4] = r8;
+~~~
+
+#### Hit 14: pseudo-source line 1319254
+
+Nearby function markers: deleteDecoderFile (line 1318734); ?anon_0_deleteDecoderFile (line 1318740); ?anon_0_deleteDecoderFile (line 1318746); loadAllCustomDecoders (line 1318897); ?anon_0_loadAllCustomDecoders (line 1318903); ?anon_0_loadAllCustomDecoders (line 1318910)
+
+~~~text
+ 1319240:             r2 = r7;
+ 1319241:             if(r6) { _fun2798_ip = 252; continue _fun2798 }
+ 1319242: case 239:
+ 1319243:             r6 = {'default': null};
+ 1319244:             r6[0] = r7;
+ 1319245:             r2 = r6;
+ 1319246: case 252:
+ 1319247:             var _closure0_slot1 = r2;
+ 1319248:             r4 = r4[r2];
+ 1319249:             r4 = r5.bind(r1)(r4);
+ 1319250:             var _closure0_slot2 = r4;
+ 1319251:             r2 = r2.default;
+ 1319252:             r2 = r2.fs;
+ 1319253:             r2 = r2.dirs;
+ 1319254:             r4 = r2.DocumentDir;
+ 1319255:             r2 = '/decoders/';
+ 1319256:             r2 = r4 + r2;
+ 1319257:             var _closure0_slot3 = r2;
+ 1319258:             r4 = {'pattern': null, 'name': 'fetch'};
+ 1319259:             r2 = /\bfetch\s*\(/;
+ 1319260:             r4[0] = r2;
+ 1319261:             r2 = new Array(11);
+ 1319262:             r2[0] = r4;
+ 1319263:             r4 = {'pattern': null, 'name': 'XMLHttpRequest'};
+ 1319264:             r5 = /\bXMLHttpRequest\b/;
+ 1319265:             r4[0] = r5;
+ 1319266:             r2[1] = r4;
+ 1319267:             r4 = {'pattern': null, 'name': 'WebSocket'};
+ 1319268:             r5 = /\bWebSocket\b/;
+ 1319269:             r4[0] = r5;
+ 1319270:             r2[2] = r4;
+ 1319271:             r4 = {'pattern': null, 'name': 'AsyncStorage'};
+ 1319272:             r5 = /\bAsyncStorage\b/;
+~~~
+
+#### Hit 15: pseudo-source line 1325461
+
+Nearby function markers: CopyableLink (line 1325045); copy (line 1325125); ?anon_0_copy (line 1325131); ?anon_0_copy (line 1325135); ShareableQRCode (line 1325322); handleQRExport (line 1325343); ?anon_0_handleQRExport (line 1325349); ?anon_0_handleQRExport (line 1325354)
+
+~~~text
+ 1325447: case 309:
+ 1325448:                                     r17 = _closure2_slot0;
+ 1325449:                                     r18 = _closure2_slot1;
+ 1325450:                                     _closure1_slot0 = r0;
+ 1325451:                                     r20 = _closure1_slot0;
+ 1325452:                                     r19 = r20.split;
+ 1325453:                                     r20 = r19.bind(r20)(r11);
+ 1325454:                                     r19 = r20.pop;
+ 1325455:                                     r19 = r19.bind(r20)();
+ 1325456:                                     var _closure1_slot1 = r19;
+ 1325457:                                     r18 = _closure1_slot3;
+ 1325458:                                     r19 = r18.default;
+ 1325459:                                     r19 = r19.fs;
+ 1325460:                                     r19 = r19.dirs;
+ 1325461:                                     r19 = r19.DocumentDir;
+ 1325462:                                     var _closure1_slot2 = r19;
+ 1325463:                                     r21 = _closure1_slot2;
+ 1325464:                                     r20 = _closure1_slot1;
+ 1325465:                                     r19 = r12.HermesInternal;
+ 1325466:                                     r19 = r19.concat;
+ 1325467:                                     r19 = r19.bind(r10)(r21, r11, r20);
+ 1325468:                                     var _closure1_slot3 = r19;
+ 1325469:                                     r18 = r18.default;
+ 1325470:                                     r20 = r18.fs;
+ 1325471:                                     r19 = r20.mv;
+ 1325472:                                     r18 = _closure1_slot0;
+ 1325473:                                     r17 = _closure1_slot3;
+ 1325474:                                     r18 = r19.bind(r20)(r18, r17);
+ 1325475:                                     _closure2_slot4 = r7;
+ 1325476:                                     r2 = r5;
+ 1325477:                                     _closure2_slot5 = r5;
+ 1325478: case 455: // try_end3
+ 1325479:                                     r17 = {'value': null, 'done': false};
+~~~
+
+#### Hit 16: pseudo-source line 1357158
+
+Nearby function markers: stopFileServer (line 1356895); ?anon_2_stopFileServer (line 1356901); ?anon_2_stopFileServer (line 1356906); finish (line 1356998)
+
+~~~text
+ 1357144: case 417:
+ 1357145:             var _closure0_slot1 = r6;
+ 1357146:             r8 = r5[r2];
+ 1357147:             r8 = r7.bind(r1)(r8);
+ 1357148:             var _closure0_slot2 = r8;
+ 1357149:             r8 = r5[r3];
+ 1357150:             r8 = r7.bind(r1)(r8);
+ 1357151:             var _closure0_slot3 = r8;
+ 1357152:             r5 = r5[r4];
+ 1357153:             r5 = r7.bind(r1)(r5);
+ 1357154:             var _closure0_slot4 = r5;
+ 1357155:             r6 = r6.default;
+ 1357156:             r6 = r6.fs;
+ 1357157:             r6 = r6.dirs;
+ 1357158:             r6 = r6.DocumentDir;
+ 1357159:             var _closure0_slot6 = r6;
+ 1357160:             r0 = 131072;
+ 1357161:             var _closure0_slot7 = r0;
+ 1357162:             r0 = 8;
+ 1357163:             var _closure0_slot8 = r0;
+ 1357164:             r0 = 16384;
+ 1357165:             var _closure0_slot9 = r0;
+ 1357166:             r0 = 16;
+ 1357167:             var _closure0_slot10 = r0;
+ 1357168:             r0 = 30000;
+ 1357169:             var _closure0_slot11 = r0;
+ 1357170:             r0 = 10;
+ 1357171:             var _closure0_slot12 = r0;
+ 1357172:             r6 = {200: 'OK', 206: 'Partial Content', 301: 'Moved Permanently', 400: 'Bad Request', 404: 'Not Found', 405: 'Method Not Allowed', 416: 'Range Not Satisfiable', 431: 'Request Header Fields Too Large', 500: 'Internal Server Error', 503: 'Service Unavailable', 507: 'Insufficient Storage'};
+ 1357173:             var _closure0_slot13 = r6;
+ 1357174:             r6 = {'.csv': 'text/csv; charset=utf-8', '.json': 'application/json', '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.zip': 'application/zip', '.sqlite': 'application/octet-stream'};
+ 1357175:             var _closure0_slot14 = r6;
+ 1357176:             // Unsupported instruction: 00000236: <CreateBaseClass>: <Reg8: 6, Reg8: 7, Reg8: 1, UInt16: 20865>;
+~~~
+
+#### Hit 17: pseudo-source line 1362028
+
+Nearby function markers: UploadRecording (line 1361539); onPress (line 1361644); WatchTransferWarning (line 1361748); Icon (line 1361847); get (line 1361872); get (line 1361932)
+
+~~~text
+ 1362014:             r6 = r4[r15];
+ 1362015:             r6 = r5.bind(r1)(r6);
+ 1362016:             var _closure0_slot15 = r6;
+ 1362017:             r6 = r4[r16];
+ 1362018:             r6 = r5.bind(r1)(r6);
+ 1362019:             var _closure0_slot16 = r6;
+ 1362020:             r4 = r4[r17];
+ 1362021:             r4 = r5.bind(r1)(r4);
+ 1362022:             var _closure0_slot17 = r4;
+ 1362023:             r0 = 0;
+ 1362024:             var _closure0_slot21 = r0;
+ 1362025:             r2 = r2.default;
+ 1362026:             r2 = r2.fs;
+ 1362027:             r2 = r2.dirs;
+ 1362028:             r2 = r2.DocumentDir;
+ 1362029:             var _closure0_slot23 = r2;
+ 1362030:             return r1;
+ 1362031:         }
+ 1362032:     };
+ 1362033:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1362034:     r8 = r0.__d;
+ 1362035:     r7 = 2877;
+ 1362036:     r6 = [53, 295, 615, 1319, 1563, 2878, 2448, 2441, 2403, 2879, 2880, 2881, 2882, 2883, 2884, 2885, 2886, 2887, 2888, 2889, 2890, 2891, 2892, 2893, 2894, 2895, 2896, 2897, 2898, 2899, 2900, 2901, 2902, 2903, 2904, 2905, 2906, 2907, 2908, 2909, 2910, 2911, 2912, 230];
+ 1362037:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1362038:         _fun2884: for(var _fun2884_ip = 0; ; ) switch(_fun2884_ip) {
+ 1362039: case 0:
+ 1362040:             r39 = a1;
+ 1362041:             r3 = a5;
+ 1362042:             r4 = a6;
+ 1362043:             r1 = function(a0) { // Original name: TopStickyBar, environment: r2
+ 1362044:                 r2 = a0;
+ 1362045:                 r9 = r2.instruction;
+ 1362046:                 r6 = r2.children;
+~~~
+
+#### Hit 18: pseudo-source line 1368777
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+ 1368763:                                     r38 = r38.dirs;
+ 1368764:                                     r45 = r38.CacheDir;
+ 1368765:                                     r38 = r31.HermesInternal;
+ 1368766:                                     r38 = r38.concat;
+ 1368767:                                     r46 = r28;
+ 1368768:                                     r44 = r29;
+ 1368769:                                     r43 = r41;
+ 1368770:                                     r42 = r30;
+ 1368771:                                     r38 = r47[r38](r46, r45, r44, r43, r42);
+ 1368772:                                     _closure2_slot3 = r38;
+ 1368773:                                     r38 = _closure1_slot10;
+ 1368774:                                     r38 = r38.default;
+ 1368775:                                     r38 = r38.fs;
+ 1368776:                                     r38 = r38.dirs;
+ 1368777:                                     r39 = r38.DocumentDir;
+ 1368778:                                     r38 = r31.HermesInternal;
+ 1368779:                                     r38 = r38.concat;
+ 1368780:                                     r38 = r38.bind(r28)(r39, r29, r40);
+ 1368781:                                     _closure2_slot4 = r38;
+ 1368782:                                     r40 = _closure1_slot28;
+ 1368783:                                     r39 = function(a0) { // Environment: r37
+ 1368784:                                         r1 = {};
+ 1368785:                                         r3 = a0;
+ 1368786:                                         r4 = r1;
+ 1368787:                                         r2 = copyDataProperties(r5, r4);
+ 1368788:                                         r2 = _closure2_slot1;
+ 1368789:                                         r0 = 0.01;
+ 1368790:                                         r1[2] = r0;
+ 1368791:                                         return r1;
+ 1368792:                                     };
+ 1368793:                                     r39 = r40.bind(r34)(r39);
+ 1368794:                                     _closure2_slot5 = r27;
+ 1368795:                                     _closure2_slot8 = r4;
+~~~
+
+#### Hit 19: pseudo-source line 1385179
+
+Nearby function markers: MultiPlot (line 1384671); get (line 1384767); persistMetadata (line 1384775); camelCaseToTitleCase (line 1384811); get (line 1384916)
+
+~~~text
+ 1385165:             r10 = r9.bind(r1)(r10);
+ 1385166:             var _closure0_slot36 = r10;
+ 1385167:             r10 = r6[r36];
+ 1385168:             r10 = r9.bind(r1)(r10);
+ 1385169:             var _closure0_slot37 = r10;
+ 1385170:             r10 = r6[r37];
+ 1385171:             r10 = r9.bind(r1)(r10);
+ 1385172:             var _closure0_slot38 = r10;
+ 1385173:             r6 = r6[r38];
+ 1385174:             r6 = r9.bind(r1)(r6);
+ 1385175:             var _closure0_slot39 = r6;
+ 1385176:             r5 = r5.default;
+ 1385177:             r5 = r5.fs;
+ 1385178:             r5 = r5.dirs;
+ 1385179:             r5 = r5.DocumentDir;
+ 1385180:             var _closure0_slot40 = r5;
+ 1385181:             r0 = 10000;
+ 1385182:             var _closure0_slot41 = r0;
+ 1385183:             r0 = 50000;
+ 1385184:             var _closure0_slot42 = r0;
+ 1385185:             r0 = 104857600;
+ 1385186:             var _closure0_slot43 = r0;
+ 1385187:             r5 = ['Bluetooth.csv', 'WiFi.csv', 'Mqtt.csv'];
+ 1385188:             var _closure0_slot44 = r5;
+ 1385189:             r0 = 100;
+ 1385190:             var _closure0_slot45 = r0;
+ 1385191:             r5 = {'fontSize': 15, 'color': null, 'fontFamily': null, 'lineHeight': 20, 'marginVertical': 10};
+ 1385192:             r6 = r8.default;
+ 1385193:             r6 = r6.grey3;
+ 1385194:             r5[1] = r6;
+ 1385195:             r6 = r8.default;
+ 1385196:             r6 = r6.regularFont;
+ 1385197:             r5[2] = r6;
+~~~
+
+#### Hit 20: pseudo-source line 1454300
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+ 1454286:             var _closure0_slot65 = r9;
+ 1454287:             r9 = {'small': null, 'medium': null};
+ 1454288:             r13 = {'width': 40, 'height': 40};
+ 1454289:             r9[0] = r13;
+ 1454290:             r13 = {'width': 175, 'height': 175};
+ 1454291:             r9[1] = r13;
+ 1454292:             var _closure0_slot66 = r9;
+ 1454293:             r9 = {'isRecording': false};
+ 1454294:             var _closure0_slot67 = r9;
+ 1454295:             r9 = {'offsetNs': null, 'lastUpdated': null};
+ 1454296:             var _closure0_slot68 = r9;
+ 1454297:             r8 = r8.default;
+ 1454298:             r8 = r8.fs;
+ 1454299:             r8 = r8.dirs;
+ 1454300:             r8 = r8.DocumentDir;
+ 1454301:             var _closure0_slot71 = r8;
+ 1454302:             r4 = false;
+ 1454303:             var _closure0_slot73 = r4;
+ 1454304:             r3 = null;
+ 1454305:             var _closure0_slot74 = r3;
+ 1454306:             var _closure0_slot75 = r3;
+ 1454307:             var _closure0_slot76 = r4;
+ 1454308:             var _closure0_slot77 = r3;
+ 1454309:             r8 = {'No Limit': 4294966297, '> -70dBm': 4294967226, '> -60dBm': 4294967236};
+ 1454310:             var _closure0_slot80 = r8;
+ 1454311:             r9 = r12.memo;
+ 1454312:             r8 = function(a0, a1) {
+ 1454313:                 r5 = a0;
+ 1454314:                 var _closure0_slot0 = r5;
+ 1454315:                 r3 = a1;
+ 1454316:                 var _closure0_slot1 = r3;
+ 1454317:                 r3 = global;
+ 1454318:                 r4 = r3.Object;
+~~~
+
+#### Hit 21: pseudo-source line 1463919
+
+Nearby function markers: No nearby Original name marker found in the preceding 250 pseudo-source lines.
+
+~~~text
+ 1463905:                                         throw r0;
+ 1463906: case 4625:
+ 1463907:                                         if(!(r3 !== r5)) { _fun39159_ip = 4826; continue _fun39159 }
+ 1463908: case 4632:
+ 1463909:                                         if(!(r3 !== r4)) { _fun39159_ip = 4803; continue _fun39159 }
+ 1463910: case 4639:
+ 1463911:                                         if(r0) { _fun39159_ip = 4738; continue _fun39159 }
+ 1463912: case 4642:
+ 1463913:                                         r48 = _closure2_slot9;
+ 1463914:                                         r49 = _closure2_slot8;
+ 1463915:                                         r50 = _closure1_slot6;
+ 1463916:                                         r50 = r50.default;
+ 1463917:                                         r50 = r50.fs;
+ 1463918:                                         r50 = r50.dirs;
+ 1463919:                                         r50 = r50.DocumentDir;
+ 1463920:                                         var _closure1_slot3 = r50;
+ 1463921:                                         r49 = _closure1_slot6;
+ 1463922:                                         r49 = r49.default;
+ 1463923:                                         r50 = r49.fs;
+ 1463924:                                         r49 = r50.exists;
+ 1463925:                                         r48 = _closure1_slot3;
+ 1463926:                                         r49 = r49.bind(r50)(r48);
+ 1463927:                                         _closure2_slot13 = r36;
+ 1463928:                                         r2 = r5;
+ 1463929:                                         _closure2_slot14 = r5;
+ 1463930: case 4726: // try_end26
+ 1463931:                                         r48 = {'value': null, 'done': false};
+ 1463932:                                         r48[0] = r49;
+ 1463933:                                         return r48;
+ 1463934: case 4738: // try_start_27
+ 1463935:                                         r48 = _closure2_slot9;
+ 1463936:                                         r49 = _closure2_slot8;
+ 1463937:                                         r49 = _closure1_slot6;
+~~~
+
+#### Hit 22: pseudo-source line 1465267
+
+Nearby function markers: ?anon_2_reportInterruptedRecordings (line 1464786); ?anon_2_reportInterruptedRecordings (line 1464793); recoverAudio (line 1464947); ?anon_0_recoverAudio (line 1464953); ?anon_0_recoverAudio (line 1464960); get (line 1465111); getRecoveredStudyRecording (line 1465118); get (line 1465164)
+
+~~~text
+ 1465253:             r4 = r5[r9];
+ 1465254:             r4 = r6.bind(r0)(r4);
+ 1465255:             var _closure0_slot9 = r4;
+ 1465256:             r4 = r5[r10];
+ 1465257:             r4 = r6.bind(r0)(r4);
+ 1465258:             r5 = r5[r11];
+ 1465259:             r5 = r6.bind(r0)(r5);
+ 1465260:             r6 = r5.installZooLab;
+ 1465261:             r5 = r4.FUSION_CATEGORIES;
+ 1465262:             r4 = r4.FUSION_FILTERS;
+ 1465263:             r4 = r6.bind(r0)(r5, r4);
+ 1465264:             r3 = r3.default;
+ 1465265:             r3 = r3.fs;
+ 1465266:             r3 = r3.dirs;
+ 1465267:             r3 = r3.DocumentDir;
+ 1465268:             var _closure0_slot10 = r3;
+ 1465269:             r3 = {'sensorState': null, 'recordings': null};
+ 1465270:             r4 = {};
+ 1465271:             r3[0] = r4;
+ 1465272:             r4 = new Array(0);
+ 1465273:             r3[1] = r4;
+ 1465274:             var _closure0_slot11 = r3;
+ 1465275:             r1 = false;
+ 1465276:             var _closure0_slot12 = r1;
+ 1465277:             r1 = null;
+ 1465278:             var _closure0_slot13 = r1;
+ 1465279:             return r0;
+ 1465280:         }
+ 1465281:     };
+ 1465282:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1465283:     r8 = r0.__d;
+ 1465284:     r7 = 3030;
+ 1465285:     r6 = [3031, 3032];
+~~~
+
 ## Record on Boot and boot-marker state
 
 The Settings callback stores recordOnBoot, removes DocumentDirectory/boot when disabled, and delegates enabled behavior through a captured closure. The closure must be identified before specifying the rebuild boot integration.
