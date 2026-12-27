@@ -2,6 +2,7 @@ name: Trace original Sensor Logger 1.72 subscription and entitlement
 
 concurrency:
   # Serialize trace publications while keeping later source-script revisions queued.
+  # The trace extracts source windows from the full 1.72 bundle only.
   group: original-apk-entitlement-172
   cancel-in-progress: false
 
