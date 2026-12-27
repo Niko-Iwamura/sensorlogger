@@ -217,7 +217,7 @@ Some sections configure excluded remote services; their presence in the original
 
 The editor loads the saved `zooLocation.Route`, validates/decodes its polyline and per-point labels, and provides map point-add, marker drag, sortable-point reorder, point label, delete, Undo, Clear, GeoJSON import and 17 bundled samples. It is read-only in study mode. Unsaved changes have a discard/back guard; Save writes through the shared route setter only when the Location filter is enabled and not in System mode.
 
-Its persisted model separates encoded polyline geometry from per-point values. The shared Route contract enforces a 5,000-point cap; text labels have a separate 32 UTF-16 code-unit limit and spreadsheet-formula-prefix restriction. During recording, the Location filter projects fixes onto the route and appends `distance`, `marker` and `offset` to Location output.
+Its persisted model separates encoded polyline geometry from per-point values. The original app enforces a 5,000-point cap, a 32 UTF-16 code-unit label limit and spreadsheet-formula-prefix rejection; these are app-imposed restrictions, not rebuild requirements. Do not copy them. Accept additional valid points and longer labels subject only to actual memory/storage/filesystem and platform constraints; preserve valid geometry and safe serialization. During recording, the Location filter projects fixes onto the route and appends `distance`, `marker` and `offset` to Location output.
 
 The detailed behavior and the apparent GeoJSON importer file-size/state-slot defect are documented in [ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md). The defect remains a static candidate pending an original-app import fixture.
 
@@ -255,7 +255,7 @@ Control behavior:
 - Custom mode offers **Frequency** or **Period** input. The prompt uses a decimal keypad. Frequency is converted to interval as 1000 / Hz; period is stored directly in milliseconds.
 - The original app checks custom values against source-specific min/max intervals. Do not copy those arbitrary application bounds. Require a finite positive numeric value and apply the actual sensor/Location API capabilities and OS-reported limits; surface genuine platform errors rather than silently clamping.
 - The grouped inertial selector calls checkFusionRequirements before committing a grouped rate change. The Location setter is one source, while the native bridge subsequently expands that interval to its fused/GPS/network provider descriptors as documented in [the Location sampling report](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
-- Camera and Bluetooth have their own warning callouts. In-study editing routes to the app's study guard rather than applying a normal local setting change.
+- Camera and Bluetooth have their own warning callouts. The original also blocks some edits in Study mode; ignore that account/product-state restriction in the local rebuild.
 
 **Anchors:** SamplingFrequencyView **1176428–1176673**; SamplingSelector **1176674–1177250**; custom frequency and period validation **1176800–1177163**; input-type chooser **1177164–1177214**.
 
@@ -264,7 +264,7 @@ Control behavior:
 | Section | Visible controls and choices | Persisted effect / notes |
 |---|---|---|
 | Bluetooth Configuration | Scanning duration; RSSI threshold presets; GATT Device Info: Off, Scan, Always; Decode Values toggle; supported-device link. | Uses Bluetooth scanning-duration, RSSI-threshold, GATT-mode and decoding setters. Presets are conveniences, not a whitelist: accept custom thresholds and do not impose an original-app sensor-count cap. Preserve only actual BLE stack, device and permission limits. Custom decoder management is a separate `customDecoders` subsection under the Device Settings group; its local file/state/parser/registry lifecycle is traced in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). |
-| GPS / Location Configuration | Coordinate cloaking: Precise, To 0.001°, To 0.1°, Drop; Prewarm Location toggle. | Cloaking changes the stored coordinate-cloaking mode and invokes the Sensor Zoo fusion-requirements check. Prewarm is shown only when the prewarm feature flag is unlocked. |
+| GPS / Location Configuration | Coordinate cloaking: Precise, To 0.001°, To 0.1°, Drop; Prewarm Location toggle. | Cloaking changes the stored coordinate-cloaking mode and invokes the Sensor Zoo fusion-requirements check. Do not hide Prewarm behind the original feature flag; expose it and rely on actual Android location permissions/provider capabilities. |
 | Microphone Configuration | Microphone quality: Lossless, Lossy, Loudness Only. | UI values map to lossless, lossy, and disable; the setter receives the exact Microphone source. Ignore the original subscription gate. This is separate from the Microphone dBFS sample-rate control and the physical media-recorder file. |
 | Camera Configuration | Camera: Front/Rear; Flash; image quality; Images/Snapshot/Video; target video FPS; lens order; capture depth. | Camera settings are independently persisted. Lens preference is reorderable. Ignore Pro metadata and the original fixed FPS choice list. Query the actual camera device/format/frame-rate capabilities and expose supported values; see [media persistence](MEDIA_FILE_PERSISTENCE_1.72.md). |
 | Additional Data | Uncalibrated values: Calibrated Only, Both, Uncalibrated Only; Additional Location Data toggle; Additional Orientation Data toggle. | The selection changes source descriptor/payload options; changing Location or Orientation extras runs the Sensor Zoo fusion-requirements check. UI also provides source-specific help links. |
@@ -278,10 +278,10 @@ Control behavior:
 |---|---|---|
 | Recording Mechanism | Confirm Before Ending; Live Activity; Smart Name; Keep Awake (Off, On, On & Dim, On & Black); Proximity Lock. | Separate setters are used. Proximity Lock is its own toggle; it is not the same state as Keep Awake. Smart Name controls naming behavior described in [the Smart Name report](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md). |
 | Device Settings | Inline Preview; Inline Preview History; Start Recording on Boot. | History count is persisted as a preference, not a cap on captured data. Do not restrict the history value to the original 50/100/200 presets. Start-on-boot uses an asynchronous OS/file-marker path; preserve only a real Android boot receiver, permission and process-lifecycle integration once statically verified. |
-| Recording Workflow | Classic or Integrated; Cache Names toggle. | Workflow changes are blocked while in a study. Cache Names is independently persisted; it is not the Smart Name toggle itself. |
+| Recording Workflow | Classic or Integrated; Cache Names toggle. | Classic/Integrated and Cache Names are independently persisted. Ignore the original Study-mode change block; Cache Names is not the Smart Name toggle itself. |
 | Checkpoint | Enable checkpoint; interval in hours; mode Relative or Time of Day. | Interval/mode controls are local settings. Ignore the Pro row metadata and any preset-only interval restriction; support valid hour values and rely on timer/process limits of the platform. The cloud-backup callout is not part of local recording parity. |
 | Audio Indicator | Start/Stop Tone toggle; Interval Tone toggle; interval selection in minutes/seconds/custom; numeric interval prompt; preview-start, preview-stop and preview buttons. | These are audible cues, not Microphone sensor data or MediaRecorder capture. The original custom interval handler rejects values above 86,400 seconds; do not copy that application-imposed 24-hour ceiling. Require a representable positive interval and respect actual timer/process constraints. |
-| Timestamps | Human-readable timestamp option, UTC/Local timestamp-format selector, and NTP subsection. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. NTP's disabled/default-server getter, Device Clock/NTP toggle, server editor, Fetch NTP test are traced in [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). |
+| Timestamps | Human-readable timestamp option, UTC/Local timestamp-format selector, and NTP subsection. | UTC and Local are explicit format values. Ignore the original entitlement branch for human-readable timestamps. NTP's disabled/default-server getter, Device Clock/NTP toggle, server editor, Fetch NTP test are traced in [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). |
 | Sampling Reference | Contribute Anonymously toggle and View Sampling Reference link. | Contribution preference is stored locally; the reference action is informational. |
 | Standardisation | Standardisation title/subtitle control. | The toggle is tied to the persisted standardisation state and influences source processing; event transformation details are separately documented. |
 
@@ -291,8 +291,8 @@ Control behavior:
 
 - **Sensor Sections:** OrderSensors creates a drag list from the saved sensor-section order, uses a long-press gesture to start dragging, and persists the resulting key order through setSensorSectionOrder (HBC **1175833–6008**).
 - **Camera Lens Order:** OrderCameraLenses uses the same long-press drag pattern and persists the new lens sequence through the camera-lens-order setter (HBC **1176009–6206**).
-- **Annotation Presets:** OrderAnnotations supports drag reordering and delete-with-confirmation outside study mode (HBC **1176207–6427**). Add-preset UI validates empty and duplicate names, has original length/count/paywall branches (HBC **1182188–2478**). Do not reproduce product-imposed length/count quotas or upgrade prompts; only preserve input handling needed for valid annotation data.
-- **Export, Share & Restore:** the settings section includes explanatory export text, copy-deep-link and restore-from-clipboard actions, with explicit failure alerts and a cannot-export-in-study branch (HBC **1183318–3641**). The remote/share wording is not itself a requirement to implement remote services; preserve only the local settings/restore behaviors included in scope.
+- **Annotation Presets:** OrderAnnotations supports drag reordering and delete-with-confirmation (HBC **1176207–6427**). The original add-preset UI rejects empty/duplicate names and has length/count/paywall branches (HBC **1182188–2478**). Do not copy those arbitrary name/length/count restrictions or upgrade prompts. The rebuild may use stable internal IDs so identical display labels do not collide.
+- **Export, Share & Restore:** the settings section includes explanatory export text, copy-deep-link and restore-from-clipboard actions, with explicit failure alerts and an original cannot-export-in-Study branch (HBC **1183318–3641**). Ignore the Study-mode export restriction; keep this rebuild path local and implement the supported local restore behavior.
 - **Sensor Zoo:** category-specific filter/enabler/configuration behavior remains in [the Sensor Zoo catalogue report](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md); it is not duplicated here.
 
 ### Cross-cutting gates
@@ -355,10 +355,10 @@ The format list is rendered by the ExportScreen `fileFormat` section. `RenderFil
 
 ### Naming-pattern compatibility and selection
 
-The naming-pattern list is generated as 18 built-in sequences (also inventoried in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md)). Two behaviors are enforced in the ExportScreen picker:
+The naming-pattern list is generated as 18 built-in sequences (also inventoried in [FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md](FILENAME_PRESET_AND_EXPORT_PATH_AUDIT_1.71.md)). The original ExportScreen includes a format/name compatibility rejection rule, which is not a rebuild requirement:
 
-- Any preset whose ID contains `AGGREGATION_OPTION` is compatible only with Combined CSV (`.csv`). Selecting such a name with another format shows the localized incompatible-naming-pattern alert.
-- Selecting a naming preset containing `AGGREGATION_OPTION` while the selected format is `.csv` does not use it as an ordinary token. It can select that preset; the combined export then includes the aggregation-option token in the output naming sequence.
+- The original picker rejects an `AGGREGATION_OPTION` preset when the format is not Combined CSV (`.csv`). Do not reproduce this block or alert. Allow every naming preset with every supported format.
+- When the selected format is Combined CSV, `AGGREGATION_OPTION` expands to the aggregation-option naming component. For other formats, selection remains allowed; define a non-blocking token rendering (for example, preserve it literally) rather than rejecting the selection.
 
 Custom filename selection and advanced-format selection are separately gated in the original app; ignore both gates. The built-in pattern list and `AGGREGATION_OPTION` mapping are in HBC **1374140–1374460**. Make all supported formats and naming options available without paywalls or arbitrary compatibility rejection.
 
@@ -420,10 +420,10 @@ The Parquet screen's footer warns that temporary files are created on-device and
 2. Expose all seven supported formats without a paid/free distinction or entitlement state.
 3. Treat Combined CSV resampling as an export pipeline setting with seconds-based bin widths and typed numeric/categorical aggregators.
 4. Preserve Parquet's fixed precision exceptions and Zstandard compression-level mapping if byte/schema parity is required.
-5. Keep naming-token compatibility tied to the selected output format; especially do not silently allow `AGGREGATION_OPTION` on JSON/ZIP/Parquet/XLSX/KML/SQLite.
+5. Do not enforce the original naming-pattern/format compatibility rejection. Allow the pattern selection for every format; only expand `AGGREGATION_OPTION` when the selected exporter supplies aggregation options, otherwise preserve it as a literal token or apply another non-blocking naming rule.
 6. Verify which navigation actions the nested settings callers emit on return. Static code shows that Aggregation/Parquet `beforeRemove` saves on non-`RESET` and skips `RESET`; physical navigation/dirty-state behavior remains untested.
 
-**Static conclusion:** all seven format choices, their pro flags, the two advanced-settings screens, option values/defaults, worker argument mappings, naming-format compatibility check and the UI's save-on-non-RESET/skip-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
+**Static conclusion:** all seven format choices, their original Pro flags (reference only), the two advanced-settings screens, option values/defaults, worker argument mappings, original naming compatibility rejection (not to be implemented) and the UI's save-on-non-RESET/skip-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
 
 ### Map Selector and geofence evaluator
 
