@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md analysis/LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md
+          git add analysis/SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md analysis/LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md analysis/LOCAL_SETTINGS_CONTROL_TRACE_1.72.md
           if ! git diff --cached --quiet; then
             git commit -m "Trace original 1.72 subscription and entitlement paths"
             git fetch origin inspect-original-apks
