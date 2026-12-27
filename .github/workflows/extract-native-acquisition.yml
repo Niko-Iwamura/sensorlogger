@@ -215,6 +215,11 @@ jobs:
           git add analysis/original-apk-1.72/apktool-text/AndroidManifest.xml analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md
           if ! git diff --cached --quiet; then
             git commit -m "Retain 1.72 acquisition Smali and Android boot evidence"
+            # Other analysis commits may land while the APK extraction runs.
+            # Rebase this generated evidence commit before pushing so the
+            # workflow does not lose a race against documentation updates.
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
 
