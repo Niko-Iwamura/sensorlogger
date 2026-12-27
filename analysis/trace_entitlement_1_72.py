@@ -487,7 +487,99 @@ def write_local_settings_control_trace() -> None:
     print(f"Pseudo-source lines: {len(lines):,}; windows: {len(windows)}; setter names: {len(setter_names)}")
 
 
+def write_local_settings_side_effect_trace() -> None:
+    """Locate boot-marker and Keep Awake/Proximity Lock consumers in the full 1.72 bundle."""
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    groups = [
+        (
+            "Record on Boot and boot-marker state",
+            re.compile(r"recordOnBoot|setRecordOnBoot|safeUnlink|/boot|_closure[01]_slot53|DocumentDir"),
+            1180000,
+            1190000,
+            80,
+            "The Settings callback stores recordOnBoot, removes DocumentDirectory/boot when disabled, and delegates enabled behavior through a captured closure. The closure must be identified before specifying the rebuild boot integration.",
+        ),
+        (
+            "Keep Awake and Proximity Lock state consumers",
+            re.compile(r"getKeepAwake|setKeepAwake|getProximityLock|setProximityLock|activateKeepAwake|deactivateKeepAwake|KeepAwake|ProximityLock|FLAG_KEEP_SCREEN_ON|WakeLock"),
+            None,
+            None,
+            100,
+            "Separate the persisted UI value from any actual Android screen-on/wake-lock operation. Do not equate Keep Awake and Proximity Lock.",
+        ),
+        (
+            "Live Activity/platform capability references",
+            re.compile(r"getLiveActivity|setLiveActivity|liveActivity|ActivityKit|LiveActivities|Platform\\.OS|Platform\\.isPad"),
+            None,
+            None,
+            80,
+            "Determine whether the UI preference maps to a meaningful Android local operation or is an iOS-only presentation setting.",
+        ),
+    ]
+
+    out = [
+        "# Sensor Logger Android 1.72 — local settings side-effect trace",
+        "",
+        "**Target:** original Android Sensor Logger 1.72 only.",
+        "**Scope:** genuine OS/platform behavior and local setting effects; no app-imposed entitlement or product restrictions.",
+        "**Evidence warning:** reconstructed Hermes pseudo-source is navigational evidence, not original JavaScript. Line labels are not raw HBC byte offsets. Resolve ambiguous closure/register flow against raw HBC/Smali.",
+        "",
+        f"- Input: {SOURCE.as_posix()}",
+        f"- Pseudo-source lines: {len(lines):,}",
+        "",
+    ]
+
+    for title, rx, start, end, limit, purpose in groups:
+        hits = [
+            i for i, line in enumerate(lines)
+            if rx.search(line)
+            and (start is None or start <= i + 1 <= end)
+        ]
+        out += [
+            f"## {title}",
+            "",
+            purpose,
+            "",
+            f"Matched source lines: **{len(hits)}**",
+            "",
+        ]
+        for n, i in enumerate(hits[:limit], 1):
+            lo, hi = max(0, i - 12), min(len(lines), i + 15)
+            out += [
+                f"### Hit {n}: pseudo-source line {i+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, i, lookback=400)}",
+                "",
+                "~~~text",
+            ]
+            for j in range(lo, hi):
+                out.append(f"{j+1:>8}: {lines[j][:1100]}")
+            out += ["~~~", ""]
+        if len(hits) > limit:
+            out += [f"Omitted {len(hits)-limit} further matches.", ""]
+
+    out += [
+        "## Interpretation boundary",
+        "",
+        "- A persisted \`recordOnBoot\` preference is not, on its own, proof that Android will start the app or a recording after boot.",
+        "- A file marker under the app's document directory is application state, not an Android boot permission. Trace the actual receiver/service/boot-completed path separately.",
+        "- A Keep Awake setting and a Proximity Lock setting are distinct preferences; trace their consumers before assigning Android behavior.",
+        "- iOS-only Live Activity behavior must not be ported as a fake Android feature.",
+        "- Any actual Android permission, boot receiver restriction, foreground-service requirement, wake-lock requirement, hardware capability or filesystem error remains in scope.",
+        "",
+    ]
+    target = Path("analysis/LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md")
+    target.write_text("\n".join(out), encoding="utf-8")
+    print(f"Wrote {target} ({target.stat().st_size:,} bytes)")
+    print(f"Pseudo-source lines: {len(lines):,}; grouped searches: {len(groups)}")
+
+
+
+
 if __name__ == "__main__":
     main()
     write_local_feature_gate_audit()
     write_local_settings_control_trace()
+    write_local_settings_side_effect_trace()
