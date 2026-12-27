@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Extract full original 1.72 source windows for the active-recording effects matrix.
+
+This creates a reproducible evidence report from the checked-in gzip-compressed
+Hermes pseudo-source. It deliberately preserves complete function/source windows
+and makes no runtime claims from a setter definition alone.
+"""
+from __future__ import annotations
+
+import gzip
+from pathlib import Path
+
+ROOT = Path("analysis/original-apk-1.72")
+PSEUDO = ROOT / "original-app-pseudo-1.72.js.gz"
+OUTPUT = Path("analysis/ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md")
+
+WINDOWS = [
+    (1_168_180, 1_168_440, "Sensor enable controls and fusion checks"),
+    (1_176_430, 1_176_670, "Per-source sampling-frequency controls"),
+    (1_184_290, 1_185_000, "Camera capture settings"),
+    (1_185_430, 1_185_795, "Audio indicator and interval tone settings"),
+    (1_185_800, 1_186_020, "Checkpoint settings"),
+    (1_186_170, 1_186_243, "Timestamp format and NTP settings"),
+    (1_440_000, 1_441_500, "Recording start/stop coordinator setup"),
+    (1_438_060, 1_438_300, "Sensor event normalization and timestamp path"),
+    (1_447_800, 1_447_950, "LoggerScreen NTP refresh effect"),
+    (1_450_900, 1_451_280, "Sensor item enable handler and active-recording props"),
+    (1_453_650, 1_454_200, "Sensor item render/consumer"),
+]
+
+TOKENS = [
+    "adjustFrequency",
+    "setSensorEnabled",
+    "setSensorSpeed",
+    "getSensorSpeed",
+    "setCameraMode",
+    "setCameraFps",
+    "setCameraDepth",
+    "setImageQuality",
+    "setIntervalTone",
+    "setIntervalToneSeconds",
+    "setIntervalToneType",
+    "setCheckpoint",
+    "setCheckpointHours",
+    "setCheckpointMode",
+    "setHumanReadableTimestampsFormat",
+    "getHumanReadableTimestampsFormat",
+    "updateNtpOffset",
+    "getNtpCorrectedTimestamp",
+    "getNtp",
+    "setNtp",
+    "onRecordingFinished",
+    "firstFrameTimestampMs",
+    "isRecording",
+    "samplingFrequency",
+    "camera",
+]
+
+
+def read_source() -> list[str]:
+    with gzip.open(PSEUDO, "rt", encoding="utf-8", errors="replace") as stream:
+        return stream.readlines()
+
+
+def nearest_marker(lines: list[str], index: int, lookback: int = 450) -> str:
+    for position in range(index, max(-1, index - lookback), -1):
+        text = lines[position].strip()
+        if "Original name:" in text:
+            return f"line {position + 1}: {text[:220]}"
+    return "no nearby Original name marker"
+
+
+def main() -> None:
+    if not PSEUDO.is_file():
+        raise SystemExit(f"Missing original 1.72 pseudo-source: {PSEUDO}")
+
+    lines = read_source()
+    report = [
+        "# Sensor Logger Android 1.72 — active-recording settings source trace",
+        "",
+        "**Target:** original Android Sensor Logger 1.72 only.",
+        "**Evidence:** complete reconstructed Hermes pseudo-source from the original base APK.",
+        "**Purpose:** support the active-recording effects matrix. A setter or UI callback is not, by itself, evidence that the acquisition pipeline reconfigures live.",
+        "**Caution:** source line labels are navigational locators, not HBC byte offsets. Closure names are local to their compiled environment.",
+        "",
+        f"- Pseudo-source lines scanned: {len(lines):,}",
+        "- No 1.71 comparison is performed.",
+        "- No physical-device/runtime result is claimed.",
+        "",
+        "## 1. Full source windows",
+        "",
+        "The following windows are retained intact so that callers, guards, state setters, callback captures and downstream side effects can be read in their original surrounding context.",
+        "",
+    ]
+
+    for start, end, label in WINDOWS:
+        report += [
+            f"### {label} — pseudo-source {start:,}–{end:,}",
+            "",
+            "~~~text",
+        ]
+        for index in range(start - 1, min(end, len(lines))):
+            report.append(f"{index + 1:>9}: {lines[index].rstrip()}")
+        report += ["~~~", ""]
+
+    report += [
+        "## 2. Whole-bundle reference census",
+        "",
+        "These counts locate references throughout the bundle. Each row includes the nearest reconstructed function marker and the exact source line. Definitions, prop names, and call sites are all counted; inspect the full windows above before classifying a setting.",
+        "",
+    ]
+
+    for token in TOKENS:
+        hits = [index for index, line in enumerate(lines) if token in line]
+        report += [
+            f"### {token} — {len(hits)} exact line hit(s)",
+            "",
+        ]
+        if not hits:
+            report += ["No exact pseudo-source line hit.", ""]
+            continue
+        report += [
+            "| Source line | Nearest function marker | Exact line |",
+            "|---:|---|---|",
+        ]
+        for index in hits[:100]:
+            exact = lines[index].strip().replace("|", "/")
+            report.append(
+                f"| {index + 1:,} | {nearest_marker(lines, index)} | {exact[:240]} |"
+            )
+        if len(hits) > 100:
+            report.append(f"| … | … | {len(hits) - 100} further hits omitted from this table |")
+        report.append("")
+
+    report += [
+        "## 3. Classification rules for the follow-up effects matrix",
+        "",
+        "- **Live reconfiguration:** a setting change reaches a callback that updates active bridge/manager state and causes active native providers or capture workers to be reconfigured.",
+        "- **Next session / start snapshot:** the setting is read when runRecordingStart constructs descriptors or capture options, but no live update path is found.",
+        "- **UI/persisted state only:** the control updates storage/render state, with no demonstrated active recording consumer or provider update.",
+        "- **Disabled while recording:** the UI/handler explicitly guards the action using the active-recording state.",
+        "- **Runtime open:** source does not establish exact observable effect or failure behavior; keep it separate from a positive or negative claim.",
+        "",
+        "Do not classify a setting as live merely because it writes to a shared state object. Conversely, do not classify it as next-session-only where an explicit adjustFrequency, camera reconfiguration, timer update, or active event-pipeline consumer is present.",
+        "",
+        "Product restrictions and app-imposed limits are outside the rebuild contract. Retain only real OS, permission, hardware/API, filesystem, process and data-integrity constraints.",
+        "",
+    ]
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text("\n".join(report), encoding="utf-8")
+    print(
+        f"Wrote {OUTPUT}: {len(report):,} report lines; "
+        f"scanned {len(lines):,} pseudo-source lines."
+    )
+
+
+if __name__ == "__main__":
+    main()
