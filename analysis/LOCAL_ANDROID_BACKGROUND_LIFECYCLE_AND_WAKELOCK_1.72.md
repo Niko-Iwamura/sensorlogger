@@ -20,9 +20,11 @@ The LoggerScreen source defines:
 - On deactivation, it turns Proximity Lock off, clears the outstanding interaction timeout if present, calls deactivateKeepAwake() unless mode is Off, and restores system brightness for non-On modes.
 - UI values are Off, On, On & Dim, and On & Black; the setter persists the selected string.
 
-The user-interaction handler handleUserInteraction is at **1,450,169**. It schedules a **5-second** timeout and checks the current mode. Both On & Dim and On & Black have a brightness transition; the Black branch additionally runs a separate state callback. This is distinct from Proximity Lock and from the CPU wake lock. Exact UI overlay appearance and how those two modes restore after touch remain visual/runtime validation items.
+The user-interaction handler handleUserInteraction is at **1,450,169** and is passed as the root View's onTouchStart callback at **1,450,246–1,450,250**. It checks a shared mode variable, restores system brightness on interaction, clears/replaces its timer, and after **5 seconds** sets brightness to zero for On & Dim / On & Black; the Black branch additionally enables a separate overlay/state flag. Exact rendered appearance remains a visual/runtime validation item.
 
-**Rebuild guidance:** expose screen-awake behavior as a real Android display/keep-awake feature. Keep display awake, dim/black handling and Proximity Lock independently controlled.
+**Important static wiring caveat — feature operation not proven:** the helpers are defined and stored in module closure slots (keepAwakeOn as _closure0_slot131; keepAwakeOff as _closure0_slot144), but the complete LoggerScreen component window **1,446,436–1,450,460** contains no reference to either helper/closure. The component reads getKeepAwake at **1,447,222** into _closure1_slot38, but that captured value has no later reference in the component window. Its onTouchStart handler is present, but it reads _closure0_slot143, which is set by keepAwakeOn and cleared by keepAwakeOff; neither helper has a recovered invocation in LoggerScreen. The separate toggleRecording function (**1,440,212–1,440,365**) calls the recording start/stop closures (_closure0_slot148 / _closure0_slot155), not the Keep Awake helpers. Thus the original bundle proves the platform helper code and touch callback exist, but **does not prove an end-to-end call path that activates or deactivates them**. This may be dead/unwired original code or a decompiler/closure reconstruction gap; verify against raw HBC/runtime before treating original behavior as functional.
+
+**Rebuild guidance:** screen-awake behavior is a genuine Android display capability and can be implemented as a deliberate local feature, but do not claim the original 1.72 app's stored Keep Awake setting actually drives it until the missing call path is resolved. Keep display-awake, brightness/overlay behavior and Proximity Lock independently controlled. No product-tier check is part of any of these paths.
 
 ### B. Proximity Lock — screen-off proximity wake lock
 
@@ -109,9 +111,9 @@ The Settings UI:
 
 | Concern | Treatment |
 |---|---|
-| Keep screen awake during capture | Implement as real Android display/keep-awake behavior. |
-| Dim/black after inactivity | Implement as separate display/brightness behavior if desired; do not merge with proximity lock. |
-| Proximity Lock | Implement only when Android reports the wake-lock level supported; acquire/release idempotently and guarantee cleanup. |
+| Keep screen awake during capture | Genuine Android display capability; implement as a deliberate local setting, but original 1.72 end-to-end caller wiring remains unproven. |
+| Dim/black after inactivity | Original helper and touch handler are present, but helper invocation is unproven. Implement separately from proximity lock only after behavior is specified/validated. |
+| Proximity Lock | Native Android capability exists when the wake-lock level is supported; end-to-end JS caller wiring is unproven. Implement only when supported, acquire/release idempotently and guarantee cleanup. |
 | CPU wake lock during background acquisition | Use a partial wake lock only while the background acquisition service requires it; release on stop/failure/destroy. |
 | Foreground service | Use current Android service types, notification/channel and permission checks; distinguish location-only from microphone capture. |
 | Process death / task swipe | Do not copy the original explicit process-kill as an OS requirement. Decide interrupted-recording recovery independently. |
