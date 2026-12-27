@@ -574,6 +574,44 @@ def write_local_settings_side_effect_trace() -> None:
             out.append(f"{j+1:>8}: {lines[j][:1100]}")
         out += ["~~~", ""]
 
+    out += [
+        "## Exact Keep Awake and boot-handler symbol/reference census",
+        "",
+        "These names/closure slots are indexed across the entire reconstructed bundle. Definitions are separated from other references so that the component that actually invokes the behavior can be located.",
+        "",
+    ]
+    exact_symbols = [
+        "keepAwakeOn",
+        "keepAwakeOff",
+        "_closure0_slot144",
+        "_closure0_slot145",
+        "setBrightnessAsync",
+        "restoreSystemBrightnessAsync",
+        "activateKeepAwakeAsync",
+        "deactivateKeepAwake",
+        "_closure1_slot53",
+        "setRecordOnBoot",
+        "safeUnlink",
+        "DocumentDir",
+    ]
+    for symbol in exact_symbols:
+        hits = [i for i, line in enumerate(lines) if symbol in line]
+        out += [f"### \`{symbol}\`", "", f"Source-line hits: **{len(hits)}**", ""]
+        for n, i in enumerate(hits[:60], 1):
+            lo, hi = max(0, i - 14), min(len(lines), i + 19)
+            out += [
+                f"#### Hit {n}: pseudo-source line {i+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, i, lookback=600)}",
+                "",
+                "~~~text",
+            ]
+            for j in range(lo, hi):
+                out.append(f"{j+1:>8}: {lines[j][:1100]}")
+            out += ["~~~", ""]
+        if len(hits) > 60:
+            out += [f"Omitted {len(hits)-60} further hits.", ""]
+
     for title, rx, start, end, limit, purpose in groups:
         hits = [
             i for i, line in enumerate(lines)
