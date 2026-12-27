@@ -51,3 +51,23 @@ The same bundle has Pro/Ultimate prompts for Study storage-region selection, Stu
 Do not spend further static-analysis time on RevenueCat customer-info refresh ordering, subscription setter census, purchase success/cancel/failure, restore paths, expiration/revocation, purchase UI or paid-tier runtime fixtures. Those belong to billing-product parity, not the current local-only rewrite.
 
 The focused source locator is [LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md](LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md); the expanded source windows and exact helper-reference census are in [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md).
+
+
+## Explicit rebuild policy clarified by the project owner
+
+**Do not implement app-imposed restrictions, regardless of how the original 1.72 UI presents them.** This includes subscription/Pro/Ultimate gates, feature paywalls, recording-count caps, per-feature quotas, maximum enabled-sensor counts, rule/preset-count limits, export-format restrictions, premium-setting restrictions, and account/Study plan restrictions.
+
+The only constraints that should remain are those imposed by the real operating environment:
+- Android/OS permissions, privacy/security rules, background-service and lifecycle requirements.
+- Actual hardware and API capability/availability, supported sensor/source combinations, camera/microphone constraints and device limits.
+- Genuine storage/filesystem constraints such as free space, file handles, unavailable destinations and I/O failures.
+- Shell/process/platform constraints when the implementation is run in a shell or system service.
+
+Consequences for the local rewrite:
+- Make every supported local export format available without paid-tier checks.
+- Do not cap recording count, active Bluetooth sensor selection, annotation presets or local rules merely to imitate product packaging.
+- Do not add a synthetic entitlement state or paid/free policy layer.
+- Keep input validation needed for correctness and data integrity, but do not reproduce arbitrary product quotas or premium gates.
+- Preserve hardware/OS capability checks and surface their real errors clearly.
+
+The 1.72 evidence above remains useful to understand original UI behavior, but these business restrictions are **documented only, intentionally not implemented**. This policy supersedes earlier wording that suggested reproducing an individual limit for exact UI parity.
