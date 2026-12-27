@@ -246,5 +246,105 @@ def main() -> None:
     for group, hits in all_hits.items():
         print(f"{group}: {len(hits)} source-line hits")
 
+
+def write_local_feature_gate_audit() -> None:
+    """Emit a focused call-site audit for local features in the 1.72 app."""
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    out = [
+        "# Sensor Logger Android 1.72 — local-feature entitlement gate audit",
+        "",
+        "**Scope:** recording admission, stored-recording limits, sensor/Bluetooth selection, local filters/Rule Engine, and local export options.",
+        "**Target:** original Android Sensor Logger 1.72 only. No 1.71 offsets or evidence are used.",
+        "**Method:** scan the complete reconstructed 1.72 Hermes pseudo-source for executable-looking references to the app's entitlement helpers and local limit fields. This is a navigation/extraction report, not a claim that every keyword hit is an executed feature gate.",
+        "**Caution:** reconstructed pseudo-source is not original JavaScript. Line labels are source positions, not raw HBC byte offsets. Check ambiguous branches against raw HBC before treating decompiler register flow as definitive.",
+        "",
+        f"- Input: {SOURCE.as_posix()}",
+        f"- Pseudo-source lines: {len(lines):,}",
+        "",
+        "## 1. Gate-call-site census",
+        "",
+        "The groups below distinguish helper definitions from references/call sites. Function markers are nearby decompiler labels and may describe an enclosing closure rather than the complete logical React component.",
+        "",
+    ]
+
+    groups = [
+        ("subscriptionNag property references", re.compile(r"\\.subscriptionNag\\b")),
+        ("getSubscription property references", re.compile(r"\\.getSubscription\\b")),
+        ("isPaidSubscriber property references", re.compile(r"\\.isPaidSubscriber\\b")),
+        ("freeTierLimits property references", re.compile(r"\\.freeTierLimits\\b")),
+        ("Recording-limit symbols and strings", re.compile(r"maxRecordings|Maximum Number of Stored Recordings|logger\\.maxRecordings")),
+        ("Bluetooth entitlement/limit symbols and strings", re.compile(r"bluetoothUpgradeMessage|Maximum Bluetooth Sensors|more than 5 Bluetooth|allBluetoothSensors")),
+        ("Paid/Ultimate UI metadata and predicate symbols", re.compile(r"proOnly|isPaidSubscriber|ultimate")),
+    ]
+
+    for title, rx in groups:
+        hits = [i for i, line in enumerate(lines) if rx.search(line)]
+        out += [f"### {title}", "", f"Matches: {len(hits)}", ""]
+        if not hits:
+            out += ["No matching source lines found.", ""]
+            continue
+        clusters: list[list[int]] = []
+        for i in hits:
+            if clusters and i - clusters[-1][-1] <= 4:
+                clusters[-1].append(i)
+            else:
+                clusters.append([i])
+        for n, cluster in enumerate(clusters[:240], 1):
+            center = cluster[0]
+            lo, hi = max(0, center - 7), min(len(lines), cluster[-1] + 10)
+            out += [
+                f"#### Hit cluster {n}: pseudo-source lines {center+1}–{cluster[-1]+1}",
+                "",
+                f"Nearby function markers: {marker_context(lines, center)}",
+                "",
+                "~~~text",
+            ]
+            for j in range(lo, hi):
+                out.append(f"{j+1:>8}: {lines[j][:900]}")
+            out += ["~~~", ""]
+        if len(clusters) > 240:
+            out += [f"Omitted {len(clusters)-240} further clusters in this group.", ""]
+
+    state_patterns = [
+        re.compile(r"\\.subscription\\b"),
+        re.compile(r"['\\\"]subscription['\\\"]"),
+        re.compile(r"freeTierLimits"),
+        re.compile(r"subscriptionNag"),
+    ]
+    state_hits = sorted({i for i, line in enumerate(lines) if any(rx.search(line) for rx in state_patterns)})
+    out += [
+        "## 2. Subscription-state and limit-field index",
+        "",
+        "Compact index of likely local state/property checks. Resource strings and SDK internals are retained as candidates but are not automatically treated as executable gates.",
+        "",
+    ]
+    for i in state_hits[:1600]:
+        markers = marker_context(lines, i, lookback=400)
+        out.append(f"- Line {i+1}: {markers} — {lines[i][:420]}")
+    if len(state_hits) > 1600:
+        out.append(f"- Omitted {len(state_hits)-1600} further hits.")
+
+    out += [
+        "",
+        "## 3. Interpretation rules",
+        "",
+        "- A call to subscriptionNag is a UI prompt; its presence alone does not prove that the underlying feature is inaccessible.",
+        "- A proOnly prop/label is UI metadata unless the event handler or feature operation independently blocks execution.",
+        "- getSubscription and isPaidSubscriber must be read with their actual branch predicates. Null, free, an unknown tier string, and ultimate must not be conflated.",
+        "- A free-tier count limit is a real local gate only where it is compared against current state and the action is prevented, capped, or rolled back.",
+        "- Do not infer cloud/server enforcement from local UI code.",
+        "- No purchase/restore lifecycle is in scope for this audit.",
+        "",
+    ]
+    target = Path("analysis/LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md")
+    target.write_text("\\n".join(out), encoding="utf-8")
+    print(f"Wrote {target} ({target.stat().st_size:,} bytes)")
+    print(f"Pseudo-source lines: {len(lines):,}; indexed state/property hits: {len(state_hits):,}")
+
+
+
 if __name__ == "__main__":
     main()
+    write_local_feature_gate_audit()
