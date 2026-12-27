@@ -2760,6 +2760,455 @@
  1187085:                     r9 = r3.navigation;
 ~~~
 
+### LoggerScreen recording-state initialization
+
+- Pseudo-source positions: 1,446,500–1,446,530
+- Purpose: Identifies the first LoggerScreen state value, its clean initial value and its captured state value used by the autoStart consumer.
+- Nearby function markers: AnnotationPanel (line 1446064); onPress (line 1446288); onScroll (line 1446347); onPressOut (line 1446378); onPressOut (line 1446414); LoggerScreen (line 1446436)
+
+~~~text
+ 1446500:                     var _closure1_slot55 = r4;
+ 1446501:                     var _closure1_slot56 = r4;
+ 1446502:                     var _closure1_slot57 = r4;
+ 1446503:                     var _closure1_slot58 = r4;
+ 1446504:                     var _closure1_slot59 = r4;
+ 1446505:                     var _closure1_slot60 = r4;
+ 1446506:                     r49 = _closure0_slot11;
+ 1446507:                     r0 = r49.useState;
+ 1446508:                     r12 = false;
+ 1446509:                     r1 = r0.bind(r49)(r12);
+ 1446510:                     r2 = r1;
+ 1446511:                     r0 = r2[Symbol.iterator];
+ 1446512:                     r2 = r0().next;
+ 1446513:                     r1 = r2;
+ 1446514:                     r3 = r1().value;
+ 1446515:                     r1 = r0;
+ 1446516:                     r1 = r1 === r4;
+ 1446517:                     r26 = undefined;
+ 1446518:                     if(r1) { _fun21628_ip = 310; continue _fun21628 }
+ 1446519: case 307:
+ 1446520:                     r26 = r3;
+ 1446521: case 310:
+ 1446522:                     _closure1_slot1 = r26;
+ 1446523:                     r61 = undefined;
+ 1446524:                     if(r1) { _fun21628_ip = 344; continue _fun21628 }
+ 1446525: case 319:
+ 1446526:                     r3 = r2().value;
+ 1446527:                     r2 = r0;
+ 1446528:                     r2 = r2 === r4;
+ 1446529:                     r61 = undefined;
+ 1446530:                     r1 = r2;
+~~~
+
+### LoggerScreen autoStart action consumer
+
+- Pseudo-source positions: 1,448,788–1,448,850
+- Purpose: Reads and clears the shared action, handles start/stop idempotently against current recording state, and dispatches the toggle helper.
+- Nearby function markers: ?anon_0_ (line 1448443); onRecordingFinished (line 1448474); onRecordingError (line 1448544); stopVideo (line 1448602); ?anon_0_stopVideo (line 1448608); ?anon_0_stopVideo (line 1448612); headerRight (line 1448730); onPress (line 1448744)
+
+~~~text
+ 1448788:                             r2 = r3.setOptions;
+ 1448789:                             r1 = {'headerRight': undefined};
+ 1448790:                             r1 = r2.bind(r3)(r1);
+ 1448791:                             r0 = undefined;
+ 1448792:                             return r0;
+ 1448793:                         };
+ 1448794:                         return r0;
+ 1448795:                     };
+ 1448796:                     r9 = r63.bind(r49)(r9, r62);
+ 1448797:                     r9 = r31.bind(r4)(r9);
+ 1448798:                     r9 = r7.autoStart;
+ 1448799:                     r9 = r9.action;
+ 1448800:                     if(!(r9 != r27)) { _fun21628_ip = 2789; continue _fun21628 }
+ 1448801: case 2676:
+ 1448802:                     r9 = r7.autoStart;
+ 1448803:                     r31 = r9.action;
+ 1448804:                     r7 = r7.autoStart;
+ 1448805:                     r7['action'] = r27;
+ 1448806:                     r7 = 'start';
+ 1448807:                     r7 = r31 === r7;
+ 1448808:                     if(!r7) { _fun21628_ip = 2714; continue _fun21628 }
+ 1448809: case 2711:
+ 1448810:                     r7 = r26;
+ 1448811: case 2714:
+ 1448812:                     if(r7) { _fun21628_ip = 2734; continue _fun21628 }
+ 1448813: case 2717:
+ 1448814:                     r9 = 'stop';
+ 1448815:                     r9 = r31 === r9;
+ 1448816:                     if(!r9) { _fun21628_ip = 2731; continue _fun21628 }
+ 1448817: case 2728:
+ 1448818:                     r9 = !r26;
+ 1448819: case 2731:
+ 1448820:                     r7 = r9;
+ 1448821: case 2734:
+ 1448822:                     if(r7) { _fun21628_ip = 2789; continue _fun21628 }
+ 1448823: case 2737:
+ 1448824:                     r31 = _closure0_slot146;
+ 1448825:                     r69 = true;
+ 1448826:                     r74 = function() {
+ 1448827:                         r0 = undefined;
+ 1448828:                         return r0;
+ 1448829:                     };
+ 1448830:                     r80 = undefined;
+ 1448831:                     r79 = r26;
+ 1448832:                     r78 = r61;
+ 1448833:                     r77 = r2;
+ 1448834:                     r76 = r60;
+ 1448835:                     r75 = false;
+ 1448836:                     r73 = r57;
+ 1448837:                     r72 = r56;
+ 1448838:                     r71 = r54;
+ 1448839:                     r70 = r45;
+ 1448840:                     r68 = r52;
+ 1448841:                     r67 = r37;
+ 1448842:                     r66 = r59;
+ 1448843:                     r7 = r81[r31](r80, r79, r78, r77, r76, r75, r74, r73, r72, r71, r70, r69, r68, r67, r66);
+ 1448844: case 2789:
+ 1448845:                     r31 = r49.useEffect;
+ 1448846:                     r9 = new Array(2);
+ 1448847:                     r9[0] = r26;
+ 1448848:                     r9[1] = r2;
+ 1448849:                     r7 = function() { // Environment: r22
+ 1448850:                         _fun30407: for(var _fun30407_ip = 0; ; ) switch(_fun30407_ip) {
+~~~
+
+### toggleRecording start/end routing
+
+- Pseudo-source positions: 1,440,280–1,440,320
+- Purpose: Branches on the current recording-state argument and invokes the start or end helper slot.
+- Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172); toggleRecording (line 1440212); ?anon_0_toggleRecording (line 1440218); ?anon_0_toggleRecording (line 1440249)
+
+~~~text
+ 1440280:                             r8 = _closure1_slot10;
+ 1440281:                             r16 = _closure1_slot11;
+ 1440282:                             r22 = _closure1_slot12;
+ 1440283:                             r15 = _closure1_slot13;
+ 1440284:                             r21 = false;
+ 1440285:                             r7 = undefined;
+ 1440286:                             r21 = r22.bind(r7)(r21);
+ 1440287:                             if(r14) { _fun35906_ip = 179; continue _fun35906 }
+ 1440288: case 134:
+ 1440289:                             r14 = _closure0_slot148;
+ 1440290:                             r34 = undefined;
+ 1440291:                             r33 = r13;
+ 1440292:                             r32 = r12;
+ 1440293:                             r31 = r11;
+ 1440294:                             r30 = r20;
+ 1440295:                             r29 = r19;
+ 1440296:                             r28 = r18;
+ 1440297:                             r27 = r17;
+ 1440298:                             r26 = r8;
+ 1440299:                             r25 = r16;
+ 1440300:                             r24 = r9;
+ 1440301:                             r23 = r15;
+ 1440302:                             r14 = r35[r14](r34, r33, r32, r31, r30, r29, r28, r27, r26, r25, r24, r23);
+ 1440303:                             _fun35906_ip = 207; continue _fun35906;
+ 1440304: case 179:
+ 1440305:                             r5 = _closure0_slot155;
+ 1440306:                             r34 = undefined;
+ 1440307:                             r33 = r13;
+ 1440308:                             r32 = r12;
+ 1440309:                             r31 = r11;
+ 1440310:                             r30 = r10;
+ 1440311:                             r29 = r9;
+ 1440312:                             r28 = r8;
+ 1440313:                             r5 = r35[r5](r34, r33, r32, r31, r30, r29, r28);
+ 1440314: case 207:
+ 1440315:                             r2 = r6;
+ 1440316:                             _closure1_slot14 = r6;
+ 1440317: case 214: // try_end0
+ 1440318:                             r5 = {'value': undefined, 'done': true};
+ 1440319:                             return r5;
+ 1440320: case 222: // try_start_1
+~~~
+
+### toggleRecordingStart and runRecordingStart bindings
+
+- Pseudo-source positions: 1,440,360–1,440,570
+- Purpose: Names the start helper and follows its binding to runRecordingStart.
+- Nearby function markers: disconnectMqtt (line 1440037); keepAwakeOn (line 1440056); ?anon_0_keepAwakeOn (line 1440062); ?anon_0_keepAwakeOn (line 1440069); keepAwakeOff (line 1440172); toggleRecording (line 1440212); ?anon_0_toggleRecording (line 1440218); ?anon_0_toggleRecording (line 1440249)
+
+~~~text
+ 1440360:                 r1 = this;
+ 1440361:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1440362:                 return r2;
+ 1440363:             };
+ 1440364:             var _closure0_slot146 = r7;
+ 1440365:             r7 = async function() { // Original name: toggleRecordingStart, environment: r6
+ 1440366:                 r0 = undefined;
+ 1440367:                 r2 = undefined;
+ 1440368:                 r2 = arguments;
+ 1440369:                 r4 = r2;
+ 1440370:                 r3 = makeAsyncIterator;
+ 1440371:                 r2 = function* () { // Original name: ?anon_0_toggleRecordingStart, environment: r2
+ 1440372:                     r0 = 0;
+ 1440373:                     r3 = 0;
+ 1440374:                     r2 = copyRestArgs(r4);
+ 1440375:                     var _closure1_slot0 = r2;
+ 1440376:                     var _closure1_slot5 = r0;
+ 1440377:                     var _closure1_slot6 = r0;
+ 1440378:                     var _closure1_slot4 = r0;
+ 1440379:                     r1 = function* () { // Original name: ?anon_0_toggleRecordingStart, environment: r1
+ 1440380:                         _fun35907: for(var _fun35907_ip = 0; ; ) switch(_fun35907_ip) {
+ 1440381: case 0:
+ 1440382:                             r0 = _closure1_slot6;
+ 1440383:                             r2 = r0;
+ 1440384:                             r4 = 2;
+ 1440385:                             if(!(r0 !== r4)) { _fun35907_ip = 445; continue _fun35907 }
+ 1440386: case 20:
+ 1440387:                             r0 = arguments[1];
+ 1440388:                             r3 = arguments[0];
+ 1440389:                             r13 = r2;
+ 1440390:                             r7 = 3;
+ 1440391:                             r12 = 0;
+ 1440392:                             r5 = 1;
+ 1440393:                             r10 = true;
+ 1440394:                             r8 = false;
+ 1440395:                             if(!(r13 !== r7)) { _fun35907_ip = 415; continue _fun35907 }
+ 1440396: case 51: // try_start_0
+ 1440397:                             r2 = r4;
+ 1440398:                             _closure1_slot6 = r4;
+ 1440399:                             r13 = _closure1_slot5;
+ 1440400:                             if(!(r12 !== r13)) { _fun35907_ip = 303; continue _fun35907 }
+ 1440401: case 69:
+ 1440402:                             if(!(r5 !== r13)) { _fun35907_ip = 173; continue _fun35907 }
+ 1440403: case 73:
+ 1440404:                             if(!(r4 !== r13)) { _fun35907_ip = 152; continue _fun35907 }
+ 1440405: case 77:
+ 1440406:                             if(!(r3 !== r5)) { _fun35907_ip = 143; continue _fun35907 }
+ 1440407: case 81:
+ 1440408:                             if(!(r3 !== r4)) { _fun35907_ip = 112; continue _fun35907 }
+ 1440409: case 85:
+ 1440410:                             _closure1_slot4 = r12;
+ 1440411:                             r13 = _closure1_slot2;
+ 1440412:                             _env_r13_slot147 = r8;
+ 1440413:                             r2 = r7;
+ 1440414:                             _closure1_slot6 = r7;
+ 1440415: case 104: // try_end0
+ 1440416:                             r13 = {'value': undefined, 'done': true};
+ 1440417:                             return r13;
+ 1440418: case 112: // try_start_1
+ 1440419:                             _closure1_slot4 = r12;
+ 1440420:                             r13 = _closure1_slot2;
+ 1440421:                             _env_r13_slot147 = r8;
+ 1440422:                             r2 = r7;
+ 1440423:                             _closure1_slot6 = r7;
+ 1440424: case 131: // try_end1
+ 1440425:                             r13 = {'value': null, 'done': true};
+ 1440426:                             r13[0] = r0;
+ 1440427:                             return r13;
+ 1440428: case 143: // try_start_2
+ 1440429:                             r2 = r7;
+ 1440430:                             _closure1_slot6 = r7;
+ 1440431:                             throw r0;
+ 1440432: case 152:
+ 1440433:                             r14 = _closure1_slot2;
+ 1440434:                             r13 = _closure1_slot3;
+ 1440435:                             r6 = r13;
+ 1440436:                             _closure1_slot4 = r12;
+ 1440437:                             _env_r14_slot147 = r8;
+ 1440438:                             throw r13;
+ 1440439: case 173:
+ 1440440:                             if(!(r3 !== r5)) { _fun35907_ip = 294; continue _fun35907 }
+ 1440441: case 177:
+ 1440442:                             if(!(r3 !== r4)) { _fun35907_ip = 275; continue _fun35907 }
+ 1440443: case 181:
+ 1440444:                             r14 = _closure1_slot2;
+ 1440445:                             r13 = _env_r14_slot147;
+ 1440446:                             if(r13) { _fun35907_ip = 260; continue _fun35907 }
+ 1440447: case 192:
+ 1440448:                             _env_r14_slot147 = r10;
+ 1440449:                             r13 = _closure1_slot1;
+ 1440450:                             _closure1_slot4 = r5;
+ 1440451:                             r14 = _env_r14_slot149;
+ 1440452:                             r17 = _env_r13_slot0;
+ 1440453:                             r13 = new Array(0);
+ 1440454:                             r18 = r13;
+ 1440455:                             r16 = 0;
+ 1440456:                             r15 = arraySpread(r19, r18, r17);
+ 1440457:                             r18 = r14;
+ 1440458:                             r17 = r13;
+ 1440459:                             r16 = undefined;
+ 1440460:                             r14 = apply(r19, r18, r17);
+ 1440461:                             _closure1_slot5 = r7;
+ 1440462:                             r2 = r5;
+ 1440463:                             _closure1_slot6 = r5;
+ 1440464: case 248: // try_end2
+ 1440465:                             r13 = {'value': null, 'done': false};
+ 1440466:                             r13[0] = r14;
+ 1440467:                             return r13;
+ 1440468: case 260: // try_start_3
+ 1440469:                             r2 = r7;
+ 1440470:                             _closure1_slot6 = r7;
+ 1440471: case 267: // try_end3
+ 1440472:                             r13 = {'value': undefined, 'done': true};
+ 1440473:                             return r13;
+ 1440474: case 275: // try_start_4
+ 1440475:                             r2 = r7;
+ 1440476:                             _closure1_slot6 = r7;
+ 1440477: case 282: // try_end4
+ 1440478:                             r13 = {'value': null, 'done': true};
+ 1440479:                             r13[0] = r0;
+ 1440480:                             return r13;
+ 1440481: case 294: // try_start_5
+ 1440482:                             r2 = r7;
+ 1440483:                             _closure1_slot6 = r7;
+ 1440484:                             throw r0;
+ 1440485: case 303:
+ 1440486:                             if(!(r3 !== r5)) { _fun35907_ip = 371; continue _fun35907 }
+ 1440487: case 307:
+ 1440488:                             if(!(r3 !== r4)) { _fun35907_ip = 352; continue _fun35907 }
+ 1440489: case 311:
+ 1440490:                             var _closure1_slot2 = r11;
+ 1440491:                             var _closure1_slot1 = r14;
+ 1440492:                             r13 = _closure1_slot0;
+ 1440493:                             var _closure2_slot0 = r13;
+ 1440494:                             _closure1_slot5 = r5;
+ 1440495:                             r2 = r5;
+ 1440496:                             _closure1_slot6 = r5;
+ 1440497: case 344: // try_end5
+ 1440498:                             r13 = {'value': undefined, 'done': false};
+ 1440499:                             return r13;
+ 1440500: case 352: // try_start_6
+ 1440501:                             r2 = r7;
+ 1440502:                             _closure1_slot6 = r7;
+ 1440503: case 359: // try_end6
+ 1440504:                             r13 = {'value': null, 'done': true};
+ 1440505:                             r13[0] = r0;
+ 1440506:                             return r13;
+ 1440507: case 371: // try_start_7
+ 1440508:                             r2 = r7;
+ 1440509:                             _closure1_slot6 = r7;
+ 1440510:                             throw r0;
+ 1440511: case 380: // try_end7 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4 // catch_target5 // catch_target6 // catch_target7
+ 1440512:                             CatchBlockStart(arg_register=13);
+ 1440513:                             r6 = r13;
+ 1440514:                             var _closure1_slot3 = r13;
+ 1440515:                             r13 = _closure1_slot4;
+ 1440516:                             if(!(r12 !== r13)) { _fun35907_ip = 406; continue _fun35907 }
+ 1440517: case 397:
+ 1440518:                             _closure1_slot5 = r4;
+ 1440519:                             _fun35907_ip = 51; continue _fun35907;
+ 1440520: case 406:
+ 1440521:                             r2 = r7;
+ 1440522:                             _closure1_slot6 = r7;
+ 1440523:                             throw r6;
+ 1440524: case 415:
+ 1440525:                             if(!(r3 !== r5)) { _fun35907_ip = 443; continue _fun35907 }
+ 1440526: case 419:
+ 1440527:                             if(!(r3 !== r4)) { _fun35907_ip = 431; continue _fun35907 }
+ 1440528: case 423:
+ 1440529:                             r3 = {'value': undefined, 'done': true};
+ 1440530:                             return r3;
+ 1440531: case 431:
+ 1440532:                             r3 = {'value': null, 'done': true};
+ 1440533:                             r3[0] = r0;
+ 1440534:                             return r3;
+ 1440535: case 443:
+ 1440536:                             throw r0;
+ 1440537: case 445:
+ 1440538:                             r0 = 3;
+ 1440539:                             r2 = r0;
+ 1440540:                             _closure1_slot6 = r0;
+ 1440541:                             r18 = 'Generator functions may not be called on executing generators';
+ 1440542:                             r0 = throwTypeError(r19);
+ 1440543:                         }
+ 1440544:                     };
+ 1440545:                     r2 = r1.next;
+ 1440546:                     r2 = r2.bind(r1)();
+ 1440547:                     return r1;
+ 1440548:                 };
+ 1440549:                 r1 = this;
+ 1440550:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1440551:                 return r2;
+ 1440552:             };
+ 1440553:             var _closure0_slot148 = r7;
+ 1440554:             r7 = async function(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) { // Original name: runRecordingStart, environment: r6
+ 1440555:                 r0 = undefined;
+ 1440556:                 r1 = undefined;
+ 1440557:                 r1 = arguments;
+ 1440558:                 r4 = r1;
+ 1440559:                 r3 = makeAsyncIterator;
+ 1440560:                 r2 = function* (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) { // Original name: ?anon_2_runRecordingStart, environment: r1
+ 1440561:                     r2 = a0;
+ 1440562:                     var _closure1_slot0 = r2;
+ 1440563:                     r2 = a1;
+ 1440564:                     var _closure1_slot1 = r2;
+ 1440565:                     r2 = a2;
+ 1440566:                     var _closure1_slot2 = r2;
+ 1440567:                     r2 = a3;
+ 1440568:                     var _closure1_slot3 = r2;
+ 1440569:                     r2 = a4;
+ 1440570:                     var _closure1_slot4 = r2;
+~~~
+
+### toggleRecordingEnd and end-helper binding
+
+- Pseudo-source positions: 1,444,318–1,444,350
+- Purpose: Names the LoggerScreen end helper; paired with the slot assignment near 1,444,835.
+- Nearby function markers: splitRecording (line 1443883); ?anon_0_splitRecording (line 1443889); ?anon_0_splitRecording (line 1443898); getStreamHintBar (line 1444186); onPress (line 1444257); onPress (line 1444279)
+
+~~~text
+ 1444318: case 464:
+ 1444319:                     r1[3] = r2;
+ 1444320:                     return r1;
+ 1444321:                 }
+ 1444322:             };
+ 1444323:             var _closure0_slot154 = r7;
+ 1444324:             r7 = async function(a0, a1, a2, a3, a4, a5) { // Original name: toggleRecordingEnd, environment: r6
+ 1444325:                 r0 = undefined;
+ 1444326:                 r2 = undefined;
+ 1444327:                 r2 = arguments;
+ 1444328:                 r4 = r2;
+ 1444329:                 r3 = makeAsyncIterator;
+ 1444330:                 r2 = function* (a0, a1, a2, a3, a4, a5) { // Original name: ?anon_2_toggleRecordingEnd, environment: r2
+ 1444331:                     r2 = a0;
+ 1444332:                     var _closure1_slot0 = r2;
+ 1444333:                     r2 = a1;
+ 1444334:                     var _closure1_slot1 = r2;
+ 1444335:                     r2 = a2;
+ 1444336:                     var _closure1_slot2 = r2;
+ 1444337:                     r2 = a3;
+ 1444338:                     var _closure1_slot3 = r2;
+ 1444339:                     r2 = a4;
+ 1444340:                     var _closure1_slot4 = r2;
+ 1444341:                     r2 = a5;
+ 1444342:                     var _closure1_slot5 = r2;
+ 1444343:                     r0 = 0;
+ 1444344:                     var _closure1_slot6 = r0;
+ 1444345:                     r1 = function* (a0, a1, a2, a3, a4, a5) { // Original name: ?anon_2_toggleRecordingEnd, environment: r1
+ 1444346:                         _fun35911: for(var _fun35911_ip = 0; ; ) switch(_fun35911_ip) {
+ 1444347: case 0:
+ 1444348:                             r0 = _closure1_slot6;
+ 1444349:                             r2 = r0;
+ 1444350:                             r4 = 2;
+~~~
+
+### toggleRecordingEnd closure-slot assignment
+
+- Pseudo-source positions: 1,444,825–1,444,840
+- Purpose: Shows the assignment of the completed toggleRecordingEnd function to the parent closure slot used by toggleRecording.
+- Nearby function markers: ?anon_0_ (line 1444408); ?anon_0_ (line 1444412)
+
+~~~text
+ 1444825:                             r15 = 'Generator functions may not be called on executing generators';
+ 1444826:                             r0 = throwTypeError(r16);
+ 1444827:                         }
+ 1444828:                     };
+ 1444829:                     return r1;
+ 1444830:                 };
+ 1444831:                 r1 = this;
+ 1444832:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1444833:                 return r2;
+ 1444834:             };
+ 1444835:             var _closure0_slot155 = r7;
+ 1444836:             r7 = async function(a0) { // Original name: clearEmptyAndroidWatchFiles, environment: r6
+ 1444837:                 r0 = undefined;
+ 1444838:                 r2 = undefined;
+ 1444839:                 r2 = arguments;
+ 1444840:                 r4 = r2;
+~~~
+
 ## 2. Full-bundle boot-symbol census
 
 These hits locate code and strings; they do not prove Android broadcast registration.
@@ -8417,6 +8866,12 @@ The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot
 
 The full Smali source for RNBlobUtil's Ll37.d(ReactApplicationContext) proves that DocumentDir is populated from Context.getFilesDir().getAbsolutePath(). Therefore DocumentDir/boot written by the Settings helper and filesDir/boot read by SenBootReceiver are the same app-private file path.
 
-The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes setAutoStart("toggle") before navigating to Logger; start and stop deep links invoke the same function with start and stop respectively. setAutoStart writes the supplied action string into the shared action object and calls its internalClear update trigger. The code that consumes this state and performs the recording action is not yet proven by this report; no device runtime result is claimed.
+The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes setAutoStart("toggle") before navigating to Logger; start and stop deep links invoke the same function with start and stop respectively. setAutoStart writes the supplied action string into the shared action object and calls its internalClear update trigger.
+
+LoggerScreen's recording-state hook initializes the current-recording Boolean to false at pseudo-source lines 1,446,507–1,446,522. Its autoStart consumer at 1,448,798–1,448,843 reads the queued action, clears the action field, then applies idempotent rules: start is ignored if already recording; stop is ignored if not recording; toggle always dispatches. The dispatch calls toggleRecording with the current recording-state Boolean.
+
+toggleRecording at 1,440,212 branches on that Boolean: false calls _closure0_slot148, the start helper named runRecordingStart at 1,440,554; true calls _closure0_slot155, the function toggleRecordingEnd declared at 1,444,324 and assigned to that slot at 1,444,835. Therefore the boot URI's toggle action reaches the normal LoggerScreen start path when recording is inactive, and the normal stop path if recording is already active. The receiver still does not start acquisition directly.
+
+This closes the reconstructed static JS/DEX control chain from BOOT_COMPLETED through the marker, ACTION_VIEW, handleUrl, setAutoStart, LoggerScreen state consumer and normal recording start/end coordinator. The exact Settings captured closure _closure1_slot53 → setupRecordOnBoot remains unproven in pseudo-source. No physical-device test confirms that Android delivers the broadcast, allows the Activity launch, or completes a recording start.
 
 **Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.
