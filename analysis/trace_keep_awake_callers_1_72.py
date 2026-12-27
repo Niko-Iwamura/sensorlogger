@@ -176,20 +176,19 @@ def main() -> None:
             ]
             dynamic_ids = set()
             for line in named_index:
-                match = re.search(r"Function #(\\d+)", line)
+                match = re.search(r"Function #([0-9]+)", line)
                 if match:
                     dynamic_ids.add(int(match.group(1)))
             target_ids = sorted(dynamic_ids | {21608, 21609, 21610, 21628, 35905, 35906, 35907, 35908, 35911})
             report += ["### Relevant function-index entries", "", "~~~text", *named_index, "~~~", ""]
             report += ["### Raw function body cross-reference", ""]
             for function_id in target_ids:
-                marker = re.compile(rf"=> \\[Function #{function_id}(?:\\s|\\])")
-                starts = [i for i, line in enumerate(raw_lines) if marker.search(line)]
+                starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
                 if not starts:
                     continue
                 for start in starts[:3]:
                     end = start + 1
-                    while end < len(raw_lines) and not re.match(r"=> \\[(?:Function|Generator function|Async function) #", raw_lines[end]):
+                    while end < len(raw_lines) and not (raw_lines[end].startswith("=> [") and any(kind in raw_lines[end] for kind in ("Function #", "Generator function #", "Async function #"))):
                         end += 1
                     block = raw_lines[start:end]
                     report += [f"#### Function #{function_id} — {raw_lines[start].strip()}", ""]
@@ -203,7 +202,7 @@ def main() -> None:
                     report += ["~~~", ""]
             report += ["### Closure creation references to the Keep Awake helpers", ""]
             for function_id in (21608, 21609):
-                hits = [i for i, line in enumerate(raw_lines) if "CreateClosure" in line and f"function_id: {function_id}" in line]
+                hits = [i for i, line in enumerate(raw_lines) if "CreateClosure" in line and str(function_id) in line]
                 report.append(f"- Function #{function_id}: {len(hits)} CreateClosure reference(s)")
                 for hit in hits[:20]:
                     report += [f"  - Assembly line {hit + 1}: {raw_lines[hit].strip()}"]
