@@ -16,6 +16,8 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 WINDOWS = [
     ("setupRecordOnBoot helper and marker writer", 1173550, 1173675,
      "Named helper; includes the marker writer and preference-clearing branch."),
+    ("URL handler enclosing scope and injected recording-action dispatcher", 684500, 684760,
+     "Trace the assignment that creates the callback captured by handleUrl as _closure0_slot53. Closure slot numbers are local to the same parent environment."),
     ("URL handler enclosing scope and injected recording-action dispatcher", 688700, 689360,
      "The outer function scope in which handleUrl is created; inspect the captured closure slot used for start/stop/toggle actions."),
     ("Application deep-link URL handler", 689320, 690650,
@@ -276,16 +278,18 @@ def main() -> None:
 
     report += ["", "## 7. Static conclusion", ""]
     if app_receiver and receiver_path:
-        report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED; the receiver's full DEX/Smali implementation is reproduced above. Follow its method calls before deciding whether it consumes the marker, launches an Activity, or starts acquisition.")
+        report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.")
     elif boot_receivers:
         report.append("The decoded 1.72 manifest declares standard boot-action receivers, but the app-owned Sensor Logger receiver implementation was not found in the decoded base APK. Do not equate framework/library receivers with the app's recording feature.")
     else:
         report.append("The decoded 1.72 manifest declares no receiver with a standard Android boot action. A RECEIVE_BOOT_COMPLETED permission by itself does not register a receiver.")
     report += [
         "",
-        "The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDirectory/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.",
+        "The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDir/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.",
         "",
-        "The marker file alone is not Android broadcast registration; in this APK, the manifest separately declares the custom SenBootReceiver. The sensorlogger://boot payload must be followed through the receiver/Activity/JS path before claiming that boot actually starts a recording.",
+        "The full Smali source for RNBlobUtil's Ll37.d(ReactApplicationContext) proves that DocumentDir is populated from Context.getFilesDir().getAbsolutePath(). Therefore DocumentDir/boot written by the Settings helper and filesDir/boot read by SenBootReceiver are the same app-private file path.",
+        "",
+        "The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes its injected action callback with toggle before navigating to Logger. start and stop deep links invoke the same callback with start and stop respectively. The callback's exact implementation and the Settings captured-helper binding remain unresolved in reconstructed pseudo-source; no device runtime result is claimed.",
         "",
         "**Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.",
         "",
