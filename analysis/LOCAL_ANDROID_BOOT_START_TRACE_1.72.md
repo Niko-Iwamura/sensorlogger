@@ -1882,12 +1882,17 @@ Every decoded Smali file is scanned, not only the previously selected acquisitio
 | smali_classes2/expo/modules/notifications/service/NotificationsService.smali | 188 | const-string v1, "com.htc.intent.action.QUICKBOOT_POWERON" |
 | smali_classes2/expo/modules/notifications/service/NotificationsService.smali | 192 | const-string v2, "android.intent.action.BOOT_COMPLETED" |
 
-## 4. Static conclusion
+## 4. App-owned boot receiver DEX implementation
 
-The decoded 1.72 manifest declares a receiver with a standard boot action. Its DEX implementation still needs to be followed before claiming that it starts recording.
+- Manifest declares com.reactlibrary.SenBootReceiver, but its Smali descriptor was not located in the decoded base APK.
+
+
+## 5. Static conclusion
+
+The decoded 1.72 manifest declares standard boot-action receivers, but the app-owned Sensor Logger receiver implementation was not found in the decoded base APK. Do not equate framework/library receivers with the app's recording feature.
 
 The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot to a captured file path in one branch, and clears the recordOnBoot preference in the other. The Settings toggle persists the Boolean, deletes DocumentDirectory/boot when disabled, and invokes a captured setup callback on its enabled path after an original-app Study/subscription branch. That product gate is excluded from the local rebuild.
 
-The marker is application data, not an Android boot event registration. The sensorlogger://boot URI may be a deep-link payload or integration token; its presence alone does not establish that Android launches the app after reboot.
+The marker file alone is not Android broadcast registration; in this APK, the manifest separately declares the custom SenBootReceiver. The sensorlogger://boot payload must be followed through the receiver/Activity/JS path before claiming that boot actually starts a recording.
 
-**Rebuild scope:** do not reproduce the original Study/subscription gate or treat the original marker convention as a feature requirement. Any local boot-start implementation must be designed independently around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.
+**Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.

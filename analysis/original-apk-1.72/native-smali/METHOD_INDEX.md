@@ -485,6 +485,12 @@ The files are retained for source verification; the human-readable contracts rem
   - `public static y0(Ljava/lang/Iterable;)Ljava/util/List;`
   - `public static z0(Ljava/util/ArrayList;)[J`
 
+## smali_classes2/com/reactlibrary/SenBootReceiver.smali
+- .class public final Lcom/reactlibrary/SenBootReceiver;
+- methods:
+  - `public constructor <init>()V`
+  - `public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V`
+
 ## smali_classes2/expo/modules/audio/AndroidAudioEncoder.smali
 - .class public final enum Lexpo/modules/audio/AndroidAudioEncoder;
 - methods:
