@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Extract subscription/entitlement evidence from the original Sensor Logger 1.72 HBC pseudo-source.
+
+The input is reconstructed Hermes output, not original JavaScript. This script preserves
+source windows and nearby decompiler function markers so each finding can be checked
+against the raw 1.72 HBC disassembly.
+"""
+from __future__ import annotations
+
+import gzip
+import re
+from collections import defaultdict
+from pathlib import Path
+
+SOURCE = Path("analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz")
+OUT = Path("analysis/SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md")
+
+GROUPS = {
+    "Subscription state and accessors": [
+        r"subscription", r"subscriber", r"entitlement", r"isPaid", r"getSubscription",
+        r"setSubscription", r"subscriptionNag", r"subscriptionStatus", r"subscriptionType",
+        r"productId", r"subscriptionId",
+    ],
+    "Purchases and billing": [
+        r"purchase", r"billing", r"restorePurchases", r"restorePurchase", r"RevenueCat",
+        r"Purchases", r"in.?app.?purchase", r"StoreKit", r"IAP",
+    ],
+    "Tier labels and paid-feature gates": [
+        r"proOnly", r"premium", r"paid tier", r"paid subscriber", r"paid features",
+        r"upgrade", r"Subscribe", r"subscribeSubtext", r"subscriptionRequired",
+        r"advancedExportFormats", r"customIconsMessage",
+    ],
+    "Local feature limits": [
+        r"maxRecordings", r"Maximum Number of Stored Recordings",
+        r"maxRecordingsReached", r"10 locally stored recordings",
+        r"bluetoothUpgradeMessage", r"reservedColoursMessage",
+    ],
+}
+
+FUNCTION_MARKER = re.compile(r"Original name:\s*([^,;]+)")
+FUNCTION_HEADER = re.compile(r"=> \[(?:(?:Async|Generator) )?function #(\d+).*?\]")
+HBC_LABEL = re.compile(r"^\s*(\d{5,7}):")
+
+def clip(lines: list[str], index: int, before: int = 5, after: int = 9) -> str:
+    lo, hi = max(0, index - before), min(len(lines), index + after + 1)
+    return "\n".join(f"{i+1:>8}: {lines[i][:1800]}" for i in range(lo, hi))
+
+def marker_context(lines: list[str], index: int, lookback: int = 250) -> str:
+    lo = max(0, index - lookback)
+    hits = []
+    for i in range(lo, index + 1):
+        m = FUNCTION_MARKER.search(lines[i])
+        if m:
+            hits.append((i + 1, m.group(1).strip()))
+    if not hits:
+        return "No nearby Original name marker found in the preceding 250 pseudo-source lines."
+    return "; ".join(f"{name} (line {line_no})" for line_no, name in hits[-8:])
+
+def main() -> None:
+    if not SOURCE.is_file():
+        raise SystemExit(f"missing 1.72 Hermes pseudo-source: {SOURCE}")
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().splitlines()
+
+    report = [
+        "# Sensor Logger Android 1.72 — subscription and entitlement source trace",
+        "",
+        "**Target:** Sensor Logger Android 1.72 only.",
+        "**Evidence:** full reconstructed Hermes pseudo-source extracted from the checked-in 1.72 bundle.",
+        "**Important:** pseudo-source is decompiler output, not original JavaScript. Numeric labels identify reconstructed source positions, not raw HBC byte offsets. Use raw HBC disassembly as the controlling evidence for ambiguous control flow.",
+        "",
+        f"- Input: `{SOURCE.as_posix()}`",
+        f"- Pseudo-source lines: {len(lines):,}",
+        "",
+        "## 1. Search inventory",
+        "",
+        "Counts below are source-line hits, not unique runtime call sites. Translation/resource tables are deliberately retained but must be distinguished from executable code.",
+        "",
+    ]
+
+    all_hits: dict[str, list[int]] = {}
+    seen: set[int] = set()
+    for group, patterns in GROUPS.items():
+        rx = re.compile("|".join(f"(?:{p})" for p in patterns), re.I)
+        hits = [i for i, line in enumerate(lines) if rx.search(line)]
+        all_hits[group] = hits
+        seen.update(hits)
+        report += [f"### {group}", "", f"Source lines matched: **{len(hits)}**", ""]
+        by_function: dict[str, int] = defaultdict(int)
+        for i in hits:
+            markers = FUNCTION_MARKER.findall("\n".join(lines[max(0, i-250):i+1]))
+            by_function[markers[-1].strip() if markers else "(no nearby function marker)"] += 1
+        if by_function:
+            report.append("Most frequent nearest function markers:")
+            for name, count in sorted(by_function.items(), key=lambda item: (-item[1], item[0]))[:35]:
+                report.append(f"- `{name}`: {count} matching line(s)")
+            report.append("")
+
+    report += [
+        "## 2. Source windows",
+        "",
+        "Each match is labeled with nearby decompiler function markers. Adjacent matches within six source lines are coalesced to reduce duplicate excerpts.",
+        "",
+    ]
+
+    for group, patterns in GROUPS.items():
+        hits = all_hits[group]
+        report += [f"### {group}", ""]
+        if not hits:
+            report += ["No matching source lines were found.", ""]
+            continue
+        clusters: list[list[int]] = []
+        for i in hits:
+            if clusters and i - clusters[-1][-1] <= 6:
+                clusters[-1].append(i)
+            else:
+                clusters.append([i])
+        report.append(f"Clusters: {len(clusters)}")
+        report.append("")
+        for n, cluster in enumerate(clusters[:120], 1):
+            center = cluster[0]
+            report += [
+                f"#### Cluster {n}: source lines {cluster[0]+1}–{cluster[-1]+1}",
+                "",
+                f"Nearest function markers: {marker_context(lines, center)}",
+                "",
+                "~~~text",
+                clip(lines, center, before=5, after=min(16, 9 + len(cluster))),
+                "~~~",
+                "",
+            ]
+        if len(clusters) > 120:
+            report += [f"Omitted {len(clusters)-120} further clusters; see the full pseudo-source.", ""]
+
+    report += [
+        "## 3. Combined source-line index",
+        "",
+        "A compact index of every line matching at least one group. This helps locate additional callers and state mutations without relying on search-engine indexing.",
+        "",
+    ]
+    for i in sorted(seen):
+        labels = [name for name, hits in all_hits.items() if i in hits]
+        report.append(f"- Line {i+1}: {', '.join(labels)} — `{lines[i][:320]}`")
+
+    report += [
+        "",
+        "## 4. Static-analysis cautions",
+        "",
+        "- A translated string mentioning subscriptions is not proof that the corresponding gate is reachable or used by the local recording path.",
+        "- A UI `proOnly` flag is not, by itself, proof of purchase validation or server-side entitlement.",
+        "- State getter/setter behavior must be traced from executable call sites and module dependencies, not inferred from resource text.",
+        "- A subscription value's default cannot be established from one helper; trace base-state construction, persisted-state hydration, remote/account hydration and every state mutation path.",
+        "- Do not transplant 1.71 source offsets or function identities into this report.",
+        "",
+    ]
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("\n".join(report), encoding="utf-8")
+    print(f"Wrote {OUT} ({OUT.stat().st_size:,} bytes)")
+    print(f"Pseudo-source lines: {len(lines):,}; distinct matched lines: {len(seen):,}")
+    for group, hits in all_hits.items():
+        print(f"{group}: {len(hits)} source-line hits")
+
+if __name__ == "__main__":
+    main()
