@@ -360,32 +360,41 @@ All supported local capture, processing, settings and export functions are to be
 
 ### ST-08 — Complete control-level local settings semantics (1.72 only)
 
-**Status: STATIC PARTIAL / ACTIVE.** Continue from the existing 1.72 route inventory and getter-default report. Work only on settings that change local capture, processing, persistence, timekeeping or export. Do not spend effort mapping subscription prompts or product-tier restrictions.
+**Status: STATIC PARTIAL / ACTIVE.** Continue from the 1.72 route inventory and getter-default report. Work only on local capture, processing, persistence, timekeeping and export semantics. Do not map or reproduce app-imposed subscription/premium gates, quotas, preset-only choices, fixed input bounds or format/naming rejection rules.
 
-**Target outcome:** one source-backed contract per in-scope control, with exact input values, type conversion, state setter, persistence behavior, immediate side effect, and any relevant effect while recording is active.
+**Target outcome:** one source-backed contract per in-scope control, with exact input values/conversion, state setter, persistence behavior, immediate side effect, and any relevant effect while recording is active.
 
-**Priority order**
-1. **Recording and persistence:** confirmation-before-ending, Live Activity/platform behavior, Smart Name vs Cache Names, Keep Awake, proximity lock, recording workflow, boot start (OS/permission path only), checkpoint enabled/interval/mode, audio indicators and timestamp format.
-2. **Capture/source configuration:** sampling frequency custom input (frequency/period conversion and validation), inertial fusion requirements, Location prewarm and coordinate cloaking, Additional Location/Orientation Data, microphone quality and Camera mode/options.
-3. **Export settings:** File Format, Naming Pattern, Combined CSV aggregation settings and Parquet settings. Trace local state draft → navigation return/RESET → persisted setter → worker arguments. Treat every supported format/name option as available; no premium flags or product gates.
-4. **Other local settings:** annotation presets and sensor/lens reordering only for persistence and data behavior; ignore app-imposed count/length limits and upgrade prompts.
+**Already established in this pass**
+1. **Aggregation and Parquet drafts:** both settings screens' `beforeRemove` handlers skip persistence on `RESET`; non-`RESET` removal schedules persistence after 1 ms. Exact caller navigation action remains runtime-open. Corrected in [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md).
+2. **Sampling input:** custom frequency is converted to period using `1000 / Hz`; period is stored directly in milliseconds. Do not copy source-specific app min/max intervals; preserve finite-positive input and use actual sensor/Location API capabilities.
+3. **Audio interval:** original input handler parses integer seconds and enforces 1–86,400. Do not copy the 24-hour app ceiling; retain only representability/validity and real timer/process constraints.
+4. **Keep Awake/Proximity Lock:** the native bridge implements Android's `PROXIMITY_SCREEN_OFF_WAKE_LOCK` only when `isWakeLockLevelSupported(0x20)` returns true. The background module separately holds `PARTIAL_WAKE_LOCK` (level 1) while background sensor acquisition is active. These are distinct from display brightness/screen-on behavior.
+5. **Foreground capture:** BackgroundService uses an ongoing notification. It requests location+microphone FGS type when RECORD_AUDIO permission is granted, otherwise location-only; SecurityException on microphone promotion falls back to location-only. Background startup falls back to the in-process acquisition path when the location-permission check or service-start path fails. Use current Android platform requirements in the rewrite, not copied numeric SDK policy.
+6. **Native acquisition lifecycle:** `onHostPause/onHostResume` pause/restart acquisition when no background service is active. Background service uses `START_NOT_STICKY`; task removal explicitly kills the original app process, which is not an OS requirement. Decide interrupted-recording behavior independently.
+7. **Boot preference:** original UI persists `recordOnBoot`, deletes a marker at DocumentDirectory + `/boot` when disabled, and calls a captured closure when enabled. The closure identity and manifest/receiver path are unresolved; a marker file alone is not proof of reboot-start behavior.
+8. **Keep Awake wiring caveat:** the 1.72 bundle defines `keepAwakeOn/keepAwakeOff`, and LoggerScreen has a touch handler with a five-second brightness timer. However, the full LoggerScreen component scan does not show calls to either helper; it reads `getKeepAwake` into a captured value which has no later reference in that component window. The separate `toggleRecording` helper calls recording start/stop closures, not Keep Awake. Treat the UI-to-native Keep Awake/Proximity Lock chain as **unproven / possible dead path**, not confirmed working original behavior. Verify raw HBC before finalizing.
+9. **Live Activity:** preference state exists in the shared settings surface; Android native behavior is not established. Do not invent an Android imitation of an iOS-only feature.
 
-**Evidence requirements**
-- Use original 1.72 Hermes source and/or raw HBC/Smali. Pseudo-source line labels are navigation locators, not byte offsets.
-- Separate a UI prop such as `pro`, `proOnly` or `subscriptionNag` from the actual control callback and state setter.
-- Record malformed-input/data-integrity validation separately from arbitrary product quotas. Preserve the former only where it protects correct data or prevents invalid API use.
-- Trace each draft state and beforeRemove/back/RESET branch precisely; do not assume back, pop and RESET persist the same way.
-- For active-recording settings, identify whether the setter causes immediate re-registration/reconfiguration, applies only to future recording, or merely changes persisted state. Do not infer this from a setter name.
-- Cite exact HBC function/offset and Smali method/offset where available; identify unresolved dynamic/native behavior as runtime-open.
+**Next static priority**
+1. Resolve the Keep Awake / Proximity Lock call chain against raw HBC and the complete 1.72 module source. Establish whether the helper functions have any genuine caller or are dead/unwired; do not infer functionality from their definitions alone.
+2. Recover the exact Start Recording on Boot closure and inspect the original decoded Android manifest/receiver/service path. Only implement actual OS-supported boot behavior if it is truly present and allowed by current Android rules.
+3. Finish the active-recording effects matrix for recording workflow, checkpoint settings, audio cues, timestamp format/NTP, microphone, camera, Bluetooth and Location. For each, determine immediate reconfiguration vs future-session-only vs UI/persisted-state only.
+4. Complete local export preference contracts: file format, naming pattern, Combined CSV and Parquet draft state, navigation return semantics, and worker arguments. All supported formats and names remain available; do not copy original product gates or format/name rejection.
+5. Resolve data-integrity validation separately from arbitrary app limits. Keep valid serialization, required API parameter constraints and storage failure behavior; discard arbitrary count/length/preset/range caps.
+6. Raw HBC/Smali cross-check ambiguous register/closure flow. Pseudo-source line labels are navigation locators, not byte offsets.
 
-**Existing starting evidence**
-- [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md), especially sections 8, 9 and 9B.
-- [SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md).
-- [NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md).
-- [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
-- [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
+**Evidence reports**
+- [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md)
+- [SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md)
+- [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md)
+- [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md)
+- [LOCAL_ANDROID_BACKGROUND_LIFECYCLE_AND_WAKELOCK_1.72.md](LOCAL_ANDROID_BACKGROUND_LIFECYCLE_AND_WAKELOCK_1.72.md)
+- [NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md)
+- [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md)
+- [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md)
 - [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md) and focused format reports.
 
+**Runtime-open items:** physical wake-lock support/acquire/release; actual FGS permission/type behavior on supported OS versions; active-recording setting effects; save behavior for back/pop/reset actions; process death and task-removal recording recovery; boot-receiver behavior if any. No physical-device test is claimed complete.
 
 ---
 
@@ -424,7 +433,7 @@ Do this after the high-risk source questions and required validation are explici
 4. **RT-04 — Writer durability:** inject disk-full/partial-write/close failures and process death; record exact persisted bytes without claiming power-loss durability unless measured.
 5. **RT-05–RT-09:** validate sensors, Location, network, media, Sensor Zoo algorithms and local Rule Engine behavior.
 6. **Export fixtures:** validate exact output for each supported format.
-7. **Records/UI matrix:** complete remaining dialogs, entitlement/destination/failure states and visual inventory.
+7. **Records/UI matrix:** complete remaining non-paywall dialogs, destination/failure states and visual inventory; product paywalls and account-tier states are excluded.
 8. **P3:** consolidate implementation-ready contracts and acceptance tests.
 9. **MCP/remote integrations:** only after the local-only scope is complete.
 
