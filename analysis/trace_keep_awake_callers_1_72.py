@@ -183,7 +183,7 @@ def main() -> None:
             report += ["### Relevant function-index entries", "", "~~~text", *named_index, "~~~", ""]
             report += ["### Raw function body cross-reference", ""]
             for function_id in target_ids:
-                starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
+                starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"#{function_id}" in line]
                 if not starts:
                     continue
                 for start in starts[:3]:
