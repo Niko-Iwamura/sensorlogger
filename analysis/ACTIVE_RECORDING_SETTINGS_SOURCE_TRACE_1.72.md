@@ -1917,7 +1917,7 @@ The following windows are retained intact so that callers, guards, state setters
   1186243: case 11204:
 ~~~
 
-### Recording start/stop coordinator setup — pseudo-source 1,440,000–1,441,500
+### Recording start/stop coordinator and capture-option construction — pseudo-source 1,440,000–1,443,500
 
 ~~~text
   1440000: case 362: // try_end0 // catch_target0
@@ -3421,6 +3421,2006 @@ The following windows are retained intact so that callers, guards, state setters
   1441498:                             r60 = r61.map;
   1441499:                             r59 = function(a0) { // Environment: r58
   1441500:                                 _fun38087: for(var _fun38087_ip = 0; ; ) switch(_fun38087_ip) {
+  1441501: case 0:
+  1441502:                                     r3 = a0;
+  1441503:                                     r7 = r3.title;
+  1441504:                                     r5 = r7.startsWith;
+  1441505:                                     r4 = 'bluetooth';
+  1441506:                                     r4 = r5.bind(r7)(r4);
+  1441507:                                     if(r4) { _fun38087_ip = 122; continue _fun38087 }
+  1441508: case 28:
+  1441509:                                     r4 = 'Microphone';
+  1441510:                                     if(!(r7 !== r4)) { _fun38087_ip = 77; continue _fun38087 }
+  1441511: case 36:
+  1441512:                                     r4 = {'name': null, 'sampleFrequencyMs': null};
+  1441513:                                     r4[0] = r7;
+  1441514:                                     r5 = _env_r5_slot38;
+  1441515:                                     r6 = r5.getSensorSpeed;
+  1441516:                                     r5 = _env_r2_slot1;
+  1441517:                                     r1 = undefined;
+  1441518:                                     r5 = r6.bind(r1)(r5, r7);
+  1441519:                                     r4[1] = r5;
+  1441520:                                     return r4;
+  1441521: case 77:
+  1441522:                                     r4 = {'name': null, 'quality': null, 'sampleFrequencyMs': 100};
+  1441523:                                     r4[0] = r7;
+  1441524:                                     r5 = _env_r5_slot38;
+  1441525:                                     r6 = r5.getSensorSpeed;
+  1441526:                                     r5 = _env_r2_slot1;
+  1441527:                                     r1 = undefined;
+  1441528:                                     r5 = r6.bind(r1)(r5, r7);
+  1441529:                                     r4[1] = r5;
+  1441530:                                     return r4;
+  1441531: case 122:
+  1441532:                                     r4 = r7.substring;
+  1441533:                                     r0 = 10;
+  1441534:                                     r5 = r4.bind(r7)(r0);
+  1441535:                                     r4 = _env_r2_slot23;
+  1441536:                                     r2 = r4.push;
+  1441537:                                     r2 = r2.bind(r4)(r5);
+  1441538:                                     r2 = {'name': null, 'decoderName': null};
+  1441539:                                     r6 = r7.replaceAll;
+  1441540:                                     r5 = '';
+  1441541:                                     r4 = ':';
+  1441542:                                     r4 = r6.bind(r7)(r4, r5);
+  1441543:                                     r2[0] = r4;
+  1441544:                                     r3 = r3.auxiliaryData;
+  1441545:                                     r3 = r3.decoderName;
+  1441546:                                     r2[1] = r3;
+  1441547:                                     return r2;
+  1441548:                                 }
+  1441549:                             };
+  1441550:                             r59 = r60.bind(r61)(r59);
+  1441551:                             _env_r58_slot24 = r59;
+  1441552:                             r58 = _env_r58_slot24;
+  1441553:                             r58 = r58.length;
+  1441554:                             if(!(r58 === r56)) { _fun35908_ip = 2687; continue _fun35908 }
+  1441555: case 2602:
+  1441556:                             r58 = _closure1_slot19;
+  1441557:                             r58 = _env_r58_slot1;
+  1441558:                             r58 = r58.recordings;
+  1441559:                             r58 = r58.length;
+  1441560:                             if(!(r58 <= r4)) { _fun35908_ip = 2687; continue _fun35908 }
+  1441561: case 2625:
+  1441562:                             r58 = _closure1_slot20;
+  1441563:                             r59 = _env_r58_slot13;
+  1441564:                             r61 = r59.Alert;
+  1441565:                             r60 = r61.alert;
+  1441566:                             r59 = _env_r58_slot29;
+  1441567:                             r62 = r59.i18n;
+  1441568:                             r59 = r62.t;
+  1441569:                             r59 = r59.bind(r62)(r25);
+  1441570:                             r58 = _env_r58_slot29;
+  1441571:                             r62 = r58.i18n;
+  1441572:                             r58 = r62.t;
+  1441573:                             r58 = r58.bind(r62)(r24);
+  1441574:                             r58 = r60.bind(r61)(r59, r58);
+  1441575: case 2687:
+  1441576:                             r58 = _closure1_slot19;
+  1441577:                             r61 = _env_r58_slot24;
+  1441578:                             r60 = r61.push;
+  1441579:                             r59 = {'name': 'Annotation'};
+  1441580:                             r59 = r60.bind(r61)(r59);
+  1441581:                             r61 = _env_r58_slot24;
+  1441582:                             r60 = r61.find;
+  1441583:                             r59 = function(a0) {
+  1441584:                                 r1 = a0;
+  1441585:                                 r2 = r1.name;
+  1441586:                                 r1 = 'Accelerometer';
+  1441587:                                 r0 = r2 === r1;
+  1441588:                                 return r0;
+  1441589:                             };
+  1441590:                             r59 = r60.bind(r61)(r59);
+  1441591:                             _env_r58_slot25 = r59;
+  1441592:                             r58 = _env_r58_slot25;
+  1441593:                             if(!r58) { _fun35908_ip = 2787; continue _fun35908 }
+  1441594: case 2745:
+  1441595:                             r61 = _closure1_slot19;
+  1441596:                             r60 = _env_r61_slot24;
+  1441597:                             r59 = r60.push;
+  1441598:                             r58 = {'name': 'TotalAcceleration', 'sampleFrequencyMs': null};
+  1441599:                             r61 = _env_r61_slot25;
+  1441600:                             r61 = r61.sampleFrequencyMs;
+  1441601:                             r58[1] = r61;
+  1441602:                             r58 = r59.bind(r60)(r58);
+  1441603: case 2787:
+  1441604:                             r58 = _closure1_slot19;
+  1441605:                             r59 = _env_r58_slot25;
+  1441606:                             if(!r59) { _fun35908_ip = 2849; continue _fun35908 }
+  1441607: case 2798:
+  1441608:                             r58 = _env_r58_slot1;
+  1441609:                             r59 = r58.sensors;
+  1441610:                             r58 = r59.indexOf;
+  1441611:                             r58 = r58.bind(r59)(r26);
+  1441612:                             if(!(r58 === r32)) { _fun35908_ip = 2849; continue _fun35908 }
+  1441613: case 2822:
+  1441614:                             r59 = _closure1_slot19;
+  1441615:                             r61 = _env_r59_slot24;
+  1441616:                             r60 = r61.filter;
+  1441617:                             r58 = function(a0) {
+  1441618:                                 r1 = a0;
+  1441619:                                 r2 = r1.name;
+  1441620:                                 r1 = 'Accelerometer';
+  1441621:                                 r0 = r2 !== r1;
+  1441622:                                 return r0;
+  1441623:                             };
+  1441624:                             r58 = r60.bind(r61)(r58);
+  1441625:                             _env_r59_slot24 = r58;
+  1441626: case 2849:
+  1441627:                             r58 = _closure1_slot19;
+  1441628:                             r61 = _env_r58_slot24;
+  1441629:                             r60 = r61.find;
+  1441630:                             r59 = function(a0) {
+  1441631:                                 r1 = a0;
+  1441632:                                 r2 = r1.name;
+  1441633:                                 r1 = 'Location';
+  1441634:                                 r0 = r2 === r1;
+  1441635:                                 return r0;
+  1441636:                             };
+  1441637:                             r59 = r60.bind(r61)(r59);
+  1441638:                             _env_r58_slot26 = r59;
+  1441639:                             r58 = _env_r58_slot26;
+  1441640:                             if(!r58) { _fun35908_ip = 3020; continue _fun35908 }
+  1441641: case 2886:
+  1441642:                             r58 = _closure1_slot19;
+  1441643:                             r59 = _closure1_slot20;
+  1441644:                             r59 = _env_r59_slot38;
+  1441645:                             r59 = r59.getAdditionalLocation;
+  1441646:                             r58 = _env_r58_slot1;
+  1441647:                             r58 = r59.bind(r55)(r58);
+  1441648:                             if(!r58) { _fun35908_ip = 3020; continue _fun35908 }
+  1441649: case 2916:
+  1441650:                             r61 = _closure1_slot19;
+  1441651:                             r62 = _closure1_slot20;
+  1441652:                             r60 = _env_r61_slot24;
+  1441653:                             r59 = r60.push;
+  1441654:                             r58 = {'name': 'LocationNetwork', 'sampleFrequencyMs': null};
+  1441655:                             r63 = _env_r62_slot38;
+  1441656:                             r64 = r63.getSensorSpeed;
+  1441657:                             r63 = _env_r61_slot1;
+  1441658:                             r63 = r64.bind(r55)(r63, r27);
+  1441659:                             r58[1] = r63;
+  1441660:                             r58 = r59.bind(r60)(r58);
+  1441661:                             r60 = _env_r61_slot24;
+  1441662:                             r59 = r60.push;
+  1441663:                             r58 = {'name': 'LocationGps', 'sampleFrequencyMs': null};
+  1441664:                             r62 = _env_r62_slot38;
+  1441665:                             r62 = r62.getSensorSpeed;
+  1441666:                             r61 = _env_r61_slot1;
+  1441667:                             r61 = r62.bind(r55)(r61, r27);
+  1441668:                             r58[1] = r61;
+  1441669:                             r58 = r59.bind(r60)(r58);
+  1441670: case 3020:
+  1441671:                             r58 = _closure1_slot19;
+  1441672:                             r59 = _env_r58_slot26;
+  1441673:                             if(!r59) { _fun35908_ip = 3054; continue _fun35908 }
+  1441674: case 3031:
+  1441675:                             r59 = _closure1_slot20;
+  1441676:                             r59 = _env_r59_slot38;
+  1441677:                             r59 = r59.getLocationNavigation;
+  1441678:                             r58 = _env_r58_slot1;
+  1441679:                             r58 = r59.bind(r55)(r58);
+  1441680: case 3054:
+  1441681:                             r58 = _closure1_slot19;
+  1441682:                             r61 = ['Battery', 'Battery Temp', 'Brightness', 'Network', 'WiFi'];
+  1441683:                             r60 = r61.forEach;
+  1441684:                             r59 = function(a0) { // Environment: r58
+  1441685:                                 _fun38091: for(var _fun38091_ip = 0; ; ) switch(_fun38091_ip) {
+  1441686: case 0:
+  1441687:                                     NewInnerEnvironmentToken(dest_register=2, parent_register=1, number_of_slots=1);
+  1441688:                                     r6 = a0;
+  1441689:                                     _env_r2_slot0 = r6;
+  1441690:                                     r4 = _env_r3_slot24;
+  1441691:                                     r3 = r4.find;
+  1441692:                                     r2 = function(a0) { // Environment: r2
+  1441693:                                         r1 = a0;
+  1441694:                                         r2 = r1.name;
+  1441695:                                         r1 = _env_r1_slot0;
+  1441696:                                         r0 = r2 === r1;
+  1441697:                                         return r0;
+  1441698:                                     };
+  1441699:                                     r4 = r3.bind(r4)(r2);
+  1441700:                                     if(!r4) { _fun38091_ip = 86; continue _fun38091 }
+  1441701: case 42:
+  1441702:                                     r3 = _env_r1_slot132;
+  1441703:                                     r2 = r3.push;
+  1441704:                                     r5 = _env_r1_slot34;
+  1441705:                                     r5 = r5.getUpdates;
+  1441706:                                     r4 = r4.sampleFrequencyMs;
+  1441707:                                     r0 = undefined;
+  1441708:                                     r1 = function(a0) { // Environment: r1
+  1441709:                                         _fun39131: for(var _fun39131_ip = 0; ; ) switch(_fun39131_ip) {
+  1441710: case 0:
+  1441711:                                             r3 = _env_r1_slot15;
+  1441712:                                             r2 = r3.recordNewData;
+  1441713:                                             r0 = null;
+  1441714:                                             if(!(r2 != r0)) { _fun39131_ip = 27; continue _fun39131 }
+  1441715: case 19:
+  1441716:                                             r1 = a0;
+  1441717:                                             r1 = r2.bind(r3)(r1);
+  1441718: case 27:
+  1441719:                                             r0 = undefined;
+  1441720:                                             return r0;
+  1441721:                                         }
+  1441722:                                     };
+  1441723:                                     r1 = r5.bind(r0)(r6, r4, r1);
+  1441724:                                     r1 = r2.bind(r3)(r1);
+  1441725: case 86:
+  1441726:                                     r0 = undefined;
+  1441727:                                     return r0;
+  1441728:                                 }
+  1441729:                             };
+  1441730:                             r59 = r60.bind(r61)(r59);
+  1441731:                             r60 = _env_r58_slot24;
+  1441732:                             r59 = r60.find;
+  1441733:                             r58 = function(a0) {
+  1441734:                                 r1 = a0;
+  1441735:                                 r2 = r1.name;
+  1441736:                                 r1 = 'Activity';
+  1441737:                                 r0 = r2 === r1;
+  1441738:                                 return r0;
+  1441739:                             };
+  1441740:                             r58 = r59.bind(r60)(r58);
+  1441741:                             if(!r58) { _fun35908_ip = 3149; continue _fun35908 }
+  1441742: case 3103:
+  1441743:                             r58 = _closure1_slot19;
+  1441744:                             r61 = _closure1_slot20;
+  1441745:                             r60 = _env_r61_slot132;
+  1441746:                             r59 = r60.push;
+  1441747:                             r61 = _env_r61_slot40;
+  1441748:                             r61 = r61.recordActivityData;
+  1441749:                             r58 = function(a0) { // Environment: r58
+  1441750:                                 _fun38093: for(var _fun38093_ip = 0; ; ) switch(_fun38093_ip) {
+  1441751: case 0:
+  1441752:                                     r2 = global;
+  1441753:                                     r3 = r2.Date;
+  1441754:                                     r2 = r3.now;
+  1441755:                                     r2 = r2.bind(r3)();
+  1441756:                                     r0 = 1000000;
+  1441757:                                     r0 = r2 * r0;
+  1441758:                                     r4 = _closure0_slot15;
+  1441759:                                     r3 = r4.recordNewData;
+  1441760:                                     r1 = null;
+  1441761:                                     if(!(r3 != r1)) { _fun38093_ip = 88; continue _fun38093 }
+  1441762: case 46:
+  1441763:                                     r6 = a0;
+  1441764:                                     r2 = {'name': 'activity', 'time': null, 'values': null};
+  1441765:                                     r2[1] = r0;
+  1441766:                                     r5 = {'activity': null};
+  1441767:                                     r6 = r6.activity;
+  1441768:                                     r5[0] = r6;
+  1441769:                                     r2[2] = r5;
+  1441770:                                     r2 = r3.bind(r4)(r2);
+  1441771: case 88:
+  1441772:                                     r1 = undefined;
+  1441773:                                     return r1;
+  1441774:                                 }
+  1441775:                             };
+  1441776:                             r58 = r61.bind(r55)(r58);
+  1441777:                             r58 = r59.bind(r60)(r58);
+  1441778: case 3149:
+  1441779:                             r58 = _closure1_slot19;
+  1441780:                             r61 = _closure0_slot24;
+  1441781:                             r60 = r61.filter;
+  1441782:                             r59 = function(a0) {
+  1441783:                                 r1 = a0;
+  1441784:                                 r1 = r1.decoderName;
+  1441785:                                 r0 = null;
+  1441786:                                 r0 = r1 != r0;
+  1441787:                                 return r0;
+  1441788:                             };
+  1441789:                             r61 = r60.bind(r61)(r59);
+  1441790:                             r60 = r61.map;
+  1441791:                             r59 = function(a0) {
+  1441792:                                 r1 = a0;
+  1441793:                                 r0 = {};
+  1441794:                                 r7 = r0;
+  1441795:                                 r6 = r1;
+  1441796:                                 r2 = copyDataProperties(r8, r7);
+  1441797:                                 r4 = r1.name;
+  1441798:                                 r3 = r4.replace;
+  1441799:                                 r5 = r1.decoderName;
+  1441800:                                 r1 = global;
+  1441801:                                 r1 = r1.HermesInternal;
+  1441802:                                 r2 = r1.concat;
+  1441803:                                 r1 = 'bluetooth-data-';
+  1441804:                                 r2 = r2.bind(r1)(r5);
+  1441805:                                 r1 = 'bluetooth';
+  1441806:                                 r1 = r3.bind(r4)(r1, r2);
+  1441807:                                 r0['name'] = r1;
+  1441808:                                 return r0;
+  1441809:                             };
+  1441810:                             r59 = r60.bind(r61)(r59);
+  1441811:                             _closure0_slot27 = r59;
+  1441812:                             r61 = _closure0_slot24;
+  1441813:                             r60 = r61.find;
+  1441814:                             r59 = function(a0) {
+  1441815:                                 r1 = a0;
+  1441816:                                 r2 = r1.name;
+  1441817:                                 r1 = 'Bluetooth';
+  1441818:                                 r0 = r2 === r1;
+  1441819:                                 return r0;
+  1441820:                             };
+  1441821:                             r59 = r60.bind(r61)(r59);
+  1441822:                             _closure0_slot28 = r59;
+  1441823:                             r58 = _closure0_slot28;
+  1441824:                             if(!r58) { _fun35908_ip = 3248; continue _fun35908 }
+  1441825: case 3221:
+  1441826:                             r59 = _closure1_slot19;
+  1441827:                             r61 = _env_r59_slot24;
+  1441828:                             r60 = r61.filter;
+  1441829:                             r58 = function(a0) {
+  1441830:                                 r1 = a0;
+  1441831:                                 r3 = r1.name;
+  1441832:                                 r2 = r3.startsWith;
+  1441833:                                 r1 = 'bluetooth';
+  1441834:                                 r1 = r2.bind(r3)(r1);
+  1441835:                                 r0 = !r1;
+  1441836:                                 return r0;
+  1441837:                             };
+  1441838:                             r58 = r60.bind(r61)(r58);
+  1441839:                             _env_r59_slot24 = r58;
+  1441840: case 3248:
+  1441841:                             r58 = _closure1_slot19;
+  1441842:                             r61 = _closure0_slot24;
+  1441843:                             r60 = r61.concat;
+  1441844:                             r59 = _closure0_slot27;
+  1441845:                             r59 = r60.bind(r61)(r59);
+  1441846:                             _closure0_slot24 = r59;
+  1441847:                             r58 = _closure0_slot28;
+  1441848:                             if(r58) { _fun35908_ip = 3301; continue _fun35908 }
+  1441849: case 3281:
+  1441850:                             r58 = _closure1_slot19;
+  1441851:                             r58 = _closure0_slot23;
+  1441852:                             r58 = r58.length;
+  1441853:                             if(!(r58 > r56)) { _fun35908_ip = 3554; continue _fun35908 }
+  1441854: case 3301:
+  1441855:                             r58 = _closure1_slot19;
+  1441856:                             r59 = _closure1_slot20;
+  1441857:                             r62 = r42.Set;
+  1441858:                             r110 = _closure0_slot23;
+  1441859:                             r61 = Object.create(r62.prototype);
+  1441860:                             r111 = r61;
+  1441861:                             r60 = new r112[r62](r111, r110);
+  1441862:                             r60 = r60 instanceof Object ? r60 : r61;
+  1441863:                             _closure0_slot29 = r60;
+  1441864:                             r60 = _env_r59_slot38;
+  1441865:                             r61 = r60.getSensorSpeed;
+  1441866:                             r60 = _closure0_slot1;
+  1441867:                             r60 = r61.bind(r55)(r60, r28);
+  1441868:                             _closure0_slot30 = r60;
+  1441869:                             r62 = _closure0_slot24;
+  1441870:                             r61 = r62.push;
+  1441871:                             r60 = {'name': 'BluetoothMetadata', 'sampleFrequencyMs': 0};
+  1441872:                             r60 = r61.bind(r62)(r60);
+  1441873:                             r60 = {};
+  1441874:                             _closure0_slot31 = r60;
+  1441875:                             r60 = {};
+  1441876:                             _closure0_slot32 = r60;
+  1441877:                             r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58
+  1441878:                             };
+  1441879:                             _closure0_slot33 = r60;
+  1441880:                             r60 = {};
+  1441881:                             _closure0_slot34 = r60;
+  1441882:                             r62 = _closure0_slot23;
+  1441883:                             r61 = r62.forEach;
+  1441884:                             r60 = function(a0) { // Environment: r58
+  1441885:                                 _fun38099: for(var _fun38099_ip = 0; ; ) switch(_fun38099_ip) {
+  1441886: case 0:
+  1441887:                                     r5 = a0;
+  1441888:                                     r4 = _env_r3_slot28;
+  1441889:                                     r7 = r4.findDecoderForPeripheral;
+  1441890:                                     r3 = _env_r3_slot42;
+  1441891:                                     r4 = r3.getPeripheral;
+  1441892:                                     r1 = undefined;
+  1441893:                                     r6 = r4.bind(r1)(r5);
+  1441894:                                     r4 = _closure0_slot18;
+  1441895:                                     r4 = r7.bind(r1)(r6, r4);
+  1441896:                                     r7 = _closure0_slot34;
+  1441897:                                     r0 = null;
+  1441898:                                     r6 = r4;
+  1441899:                                     if(!(r6 == r0)) { _fun38099_ip = 61; continue _fun38099 }
+  1441900: case 59:
+  1441901:                                     r6 = null;
+  1441902: case 61:
+  1441903:                                     r7[r5] = r6;
+  1441904:                                     if(!(r4 != r0)) { _fun38099_ip = 134; continue _fun38099 }
+  1441905: case 69:
+  1441906:                                     r6 = r4.start;
+  1441907:                                     if(!(r6 != r0)) { _fun38099_ip = 134; continue _fun38099 }
+  1441908: case 78:
+  1441909:                                     r3 = r3.connectPeripheral;
+  1441910:                                     r2 = _closure0_slot33;
+  1441911:                                     if(!(typeof r2 !== 'object')) { _fun38099_ip = 104; continue _fun38099 }
+  1441912: case 96:
+  1441913:                                     r11 = 'Trying to call a non-function';
+  1441914:                                     r2 = throwTypeError(r12);
+  1441915: case 104:
+  1441916:                                     var _closure1_slot0 = r5;
+  1441917:                                     var _closure1_slot1 = r4;
+  1441918:                                     r8 = false;
+  1441919:                                     r9 = function(a0) { // Environment: r2
+  1441920:                                         _fun39132: for(var _fun39132_ip = 0; ; ) switch(_fun39132_ip) {
+  1441921: case 0:
+  1441922:                                             r2 = _env_r2_slot15;
+  1441923:                                             r3 = r2.recordNewData;
+  1441924:                                             r1 = null;
+  1441925:                                             if(!(r3 != r1)) { _fun39132_ip = 300; continue _fun39132 }
+  1441926: case 22:
+  1441927:                                             r8 = a0;
+  1441928:                                             r3 = _closure0_slot32;
+  1441929:                                             r9 = _closure1_slot0;
+  1441930:                                             r3 = r3[r9];
+  1441931:                                             if(!(r3 == r1)) { _fun39132_ip = 88; continue _fun39132 }
+  1441932: case 47:
+  1441933:                                             r3 = global;
+  1441934:                                             r6 = r3.Date;
+  1441935:                                             r3 = r6.now;
+  1441936:                                             r7 = r3.bind(r6)();
+  1441937:                                             r3 = r8.timestamp;
+  1441938:                                             if(!(r3 == r1)) { _fun39132_ip = 76; continue _fun39132 }
+  1441939: case 73:
+  1441940:                                             r3 = r7;
+  1441941: case 76:
+  1441942:                                             r6 = _closure0_slot32;
+  1441943:                                             r3 = r7 - r3;
+  1441944:                                             r6[r9] = r3;
+  1441945: case 88:
+  1441946:                                             r7 = r8.timestamp;
+  1441947:                                             if(!(r7 == r1)) { _fun39132_ip = 114; continue _fun39132 }
+  1441948: case 97:
+  1441949:                                             r3 = global;
+  1441950:                                             r6 = r3.Date;
+  1441951:                                             r3 = r6.now;
+  1441952:                                             r7 = r3.bind(r6)();
+  1441953: case 114:
+  1441954:                                             r3 = r2.recordNewData;
+  1441955:                                             r2 = {'name': null, 'time': null, 'values': null};
+  1441956:                                             r4 = _closure1_slot1;
+  1441957:                                             r13 = r4.decoderName;
+  1441958:                                             r6 = global;
+  1441959:                                             r10 = r6.HermesInternal;
+  1441960:                                             r12 = r10.concat;
+  1441961:                                             r11 = '-';
+  1441962:                                             r10 = 'bluetooth-data-';
+  1441963:                                             r11 = r12.bind(r10)(r13, r11);
+  1441964:                                             r13 = r9.replaceAll;
+  1441965:                                             r12 = '';
+  1441966:                                             r10 = ':';
+  1441967:                                             r12 = r13.bind(r9)(r10, r12);
+  1441968:                                             r10 = r12.toLowerCase;
+  1441969:                                             r10 = r10.bind(r12)();
+  1441970:                                             r10 = r11 + r10;
+  1441971:                                             r2[0] = r10;
+  1441972:                                             r5 = _closure0_slot32;
+  1441973:                                             r5 = r5[r9];
+  1441974:                                             r5 = r7 + r5;
+  1441975:                                             r0 = 1000000;
+  1441976:                                             r0 = r5 * r0;
+  1441977:                                             r2[1] = r0;
+  1441978:                                             r5 = r4.variableFormat;
+  1441979:                                             r4 = r8;
+  1441980:                                             if(!r5) { _fun39132_ip = 287; continue _fun39132 }
+  1441981: case 238:
+  1441982:                                             r5 = {'_decoded': null};
+  1441983:                                             r7 = r6.JSON;
+  1441984:                                             r6 = r7.stringify;
+  1441985:                                             r9 = r6.bind(r7)(r8);
+  1441986:                                             r8 = r9.replaceAll;
+  1441987:                                             r7 = '|';
+  1441988:                                             r6 = ',';
+  1441989:                                             r6 = r8.bind(r9)(r6, r7);
+  1441990:                                             r5[0] = r6;
+  1441991:                                             r4 = r5;
+  1441992: case 287:
+  1441993:                                             r2[2] = r4;
+  1441994:                                             r1 = undefined;
+  1441995:                                             r2 = r3.bind(r1)(r2);
+  1441996:                                             return r1;
+  1441997: case 300:
+  1441998:                                             r1 = undefined;
+  1441999:                                             return r1;
+  1442000:                                         }
+  1442001:                                     };
+  1442002:                                     r12 = undefined;
+  1442003:                                     r11 = r5;
+  1442004:                                     r10 = r4;
+  1442005:                                     r2 = r13[r3](r12, r11, r10, r9, r8);
+  1442006: case 134:
+  1442007:                                     return r1;
+  1442008:                                 }
+  1442009:                             };
+  1442010:                             r60 = r61.bind(r62)(r60);
+  1442011:                             r59 = _env_r59_slot42;
+  1442012:                             r64 = r59.startScan;
+  1442013:                             r58 = _closure0_slot28;
+  1442014:                             if(r58) { _fun35908_ip = 3459; continue _fun35908 }
+  1442015: case 3449:
+  1442016:                             r58 = _closure1_slot19;
+  1442017:                             r63 = _closure0_slot23;
+  1442018:                             _fun35908_ip = 3463; continue _fun35908;
+  1442019: case 3459:
+  1442020:                             r63 = new Array(0);
+  1442021: case 3463:
+  1442022:                             r109 = function() {
+  1442023:                                 r0 = undefined;
+  1442024:                                 return r0;
+  1442025:                             };
+  1442026:                             r59 = _closure1_slot19;
+  1442027:                             r58 = _closure1_slot20;
+  1442028:                             r105 = _env_r59_slot30;
+  1442029:                             r60 = _env_r59_slot19;
+  1442030:                             r104 = r60 === r29;
+  1442031:                             r106 = function(a0) {
+  1442032:                                 _fun38101: for(var _fun38101_ip = 0; ; ) switch(_fun38101_ip) {
+  1442033: case 0:
+  1442034:                                     r9 = a0;
+  1442035:                                     r13 = global;
+  1442036:                                     r8 = r13.Date;
+  1442037:                                     r7 = r8.now;
+  1442038:                                     r7 = r7.bind(r8)();
+  1442039:                                     r0 = 1000000;
+  1442040:                                     r2 = r7 * r0;
+  1442041:                                     r8 = _env_r6_slot31;
+  1442042:                                     r7 = r9.id;
+  1442043:                                     r10 = r8[r7];
+  1442044:                                     r8 = _env_r7_slot15;
+  1442045:                                     r11 = r8.recordNewData;
+  1442046:                                     r4 = null;
+  1442047:                                     if(!(r11 != r4)) { _fun38101_ip = 309; continue _fun38101 }
+  1442048: case 68:
+  1442049:                                     if(!(r10 != r4)) { _fun38101_ip = 94; continue _fun38101 }
+  1442050: case 72:
+  1442051:                                     r1 = 1;
+  1442052:                                     if(!(r10 === r1)) { _fun38101_ip = 309; continue _fun38101 }
+  1442053: case 82:
+  1442054:                                     r10 = r9.hasDeviceInfo;
+  1442055:                                     if(!r10) { _fun38101_ip = 309; continue _fun38101 }
+  1442056: case 94:
+  1442057:                                     r12 = r9.hasDeviceInfo;
+  1442058:                                     r11 = _env_r6_slot31;
+  1442059:                                     r10 = r9.id;
+  1442060:                                     if(r12) { _fun38101_ip = 121; continue _fun38101 }
+  1442061: case 112:
+  1442062:                                     r1 = 1;
+  1442063:                                     r11[r10] = r1;
+  1442064:                                     _fun38101_ip = 128; continue _fun38101;
+  1442065: case 121:
+  1442066:                                     r1 = 2;
+  1442067:                                     r11[r10] = r1;
+  1442068: case 128:
+  1442069:                                     r11 = r8.recordNewData;
+  1442070:                                     r10 = {'name': 'bluetoothmetadata', 'time': null, 'values': null};
+  1442071:                                     r10[1] = r2;
+  1442072:                                     r12 = {'id': null, 'name': null, 'localName': null, 'isConnectable': null, 'serviceUUIDs': null, 'manufacturer': null, 'model': null};
+  1442073:                                     r14 = r9.id;
+  1442074:                                     r12[0] = r14;
+  1442075:                                     r14 = r9.name;
+  1442076:                                     r12[1] = r14;
+  1442077:                                     r14 = r9.localName;
+  1442078:                                     r12[2] = r14;
+  1442079:                                     r14 = r9.isConnectable;
+  1442080:                                     r12[3] = r14;
+  1442081:                                     r14 = r9.serviceUUIDs;
+  1442082:                                     r12[4] = r14;
+  1442083:                                     r18 = r9.manufacturer;
+  1442084:                                     r3 = r18 == r4;
+  1442085:                                     r14 = null;
+  1442086:                                     if(r3) { _fun38101_ip = 246; continue _fun38101 }
+  1442087: case 217:
+  1442088:                                     r17 = r18.replace;
+  1442089:                                     r16 = '';
+  1442090:                                     r15 = /[^a-zA-Z0-9 \-_\.\(\):+=&'\/\\"]/g;
+  1442091:                                     r14 = r17.bind(r18)(r15, r16);
+  1442092: case 246:
+  1442093:                                     r12[5] = r14;
+  1442094:                                     r18 = r9.model;
+  1442095:                                     r3 = r18 == r4;
+  1442096:                                     r14 = null;
+  1442097:                                     if(r3) { _fun38101_ip = 294; continue _fun38101 }
+  1442098: case 265:
+  1442099:                                     r17 = r18.replace;
+  1442100:                                     r16 = '';
+  1442101:                                     r15 = /[^a-zA-Z0-9 \-_\.\(\):+=&'\/\\"]/g;
+  1442102:                                     r14 = r17.bind(r18)(r15, r16);
+  1442103: case 294:
+  1442104:                                     r12[6] = r14;
+  1442105:                                     r10[2] = r12;
+  1442106:                                     r3 = undefined;
+  1442107:                                     r10 = r11.bind(r3)(r10);
+  1442108: case 309:
+  1442109:                                     r12 = _env_r6_slot29;
+  1442110:                                     r11 = r12.has;
+  1442111:                                     r10 = r9.id;
+  1442112:                                     r12 = r11.bind(r12)(r10);
+  1442113:                                     r10 = r9.manufacturerData;
+  1442114:                                     if(r10) { _fun38101_ip = 343; continue _fun38101 }
+  1442115: case 337:
+  1442116:                                     r10 = r9.serviceData;
+  1442117: case 343:
+  1442118:                                     if(r12) { _fun38101_ip = 351; continue _fun38101 }
+  1442119: case 346:
+  1442120:                                     r11 = null;
+  1442121:                                     if(!r10) { _fun38101_ip = 373; continue _fun38101 }
+  1442122: case 351:
+  1442123:                                     r14 = _env_r7_slot28;
+  1442124:                                     r15 = r14.findDecoderForPeripheral;
+  1442125:                                     r14 = _env_r6_slot18;
+  1442126:                                     r3 = undefined;
+  1442127:                                     r11 = r15.bind(r3)(r9, r14);
+  1442128: case 373:
+  1442129:                                     if(!r12) { _fun38101_ip = 479; continue _fun38101 }
+  1442130: case 376:
+  1442131:                                     r16 = r11;
+  1442132:                                     if(!(r16 == r4)) { _fun38101_ip = 396; continue _fun38101 }
+  1442133: case 383:
+  1442134:                                     r14 = _env_r6_slot34;
+  1442135:                                     r12 = r9.id;
+  1442136:                                     r16 = r14[r12];
+  1442137: case 396:
+  1442138:                                     if(!(r16 != r4)) { _fun38101_ip = 479; continue _fun38101 }
+  1442139: case 400:
+  1442140:                                     r12 = r16.start;
+  1442141:                                     if(!(r12 != r4)) { _fun38101_ip = 479; continue _fun38101 }
+  1442142: case 409:
+  1442143:                                     r12 = _env_r7_slot42;
+  1442144:                                     r15 = r12.connectPeripheral;
+  1442145:                                     r14 = r9.id;
+  1442146:                                     r12 = _env_r6_slot33;
+  1442147:                                     r17 = r9.id;
+  1442148:                                     if(!(typeof r12 !== 'object')) { _fun38101_ip = 449; continue _fun38101 }
+  1442149: case 441:
+  1442150:                                     r22 = 'Trying to call a non-function';
+  1442151:                                     r12 = throwTypeError(r23);
+  1442152: case 449:
+  1442153:                                     var _closure0_slot0 = r17;
+  1442154:                                     var _closure0_slot1 = r16;
+  1442155:                                     r19 = false;
+  1442156:                                     r23 = undefined;
+  1442157:                                     r20 = /* fn#39132 already emitted */;
+  1442158:                                     r22 = r14;
+  1442159:                                     r21 = r16;
+  1442160:                                     r12 = r24[r15](r23, r22, r21, r20, r19);
+  1442161: case 479:
+  1442162:                                     if(!r10) { _fun38101_ip = 715; continue _fun38101 }
+  1442163: case 485:
+  1442164:                                     if(!(r11 != r4)) { _fun38101_ip = 715; continue _fun38101 }
+  1442165: case 492:
+  1442166:                                     r10 = r11.advertisementDecode;
+  1442167:                                     if(!(r10 != r4)) { _fun38101_ip = 715; continue _fun38101 }
+  1442168: case 505:
+  1442169:                                     r7 = _env_r7_slot42;
+  1442170:                                     r7 = r7.advertisementDecode;
+  1442171:                                     r3 = undefined;
+  1442172:                                     r15 = r7.bind(r3)(r11, r9);
+  1442173:                                     if(!(r15 != r4)) { _fun38101_ip = 715; continue _fun38101 }
+  1442174: case 530:
+  1442175:                                     r10 = r8.recordNewData;
+  1442176:                                     if(!(r10 != r4)) { _fun38101_ip = 715; continue _fun38101 }
+  1442177: case 543:
+  1442178:                                     r7 = {'name': null, 'time': null, 'values': null};
+  1442179:                                     r17 = r11.decoderName;
+  1442180:                                     r12 = r13.HermesInternal;
+  1442181:                                     r16 = r12.concat;
+  1442182:                                     r14 = '-';
+  1442183:                                     r12 = 'bluetooth-data-';
+  1442184:                                     r14 = r16.bind(r12)(r17, r14);
+  1442185:                                     r18 = r9.id;
+  1442186:                                     r17 = r18.replaceAll;
+  1442187:                                     r16 = '';
+  1442188:                                     r12 = ':';
+  1442189:                                     r16 = r17.bind(r18)(r12, r16);
+  1442190:                                     r12 = r16.toLowerCase;
+  1442191:                                     r12 = r12.bind(r16)();
+  1442192:                                     r12 = r14 + r12;
+  1442193:                                     r7[0] = r12;
+  1442194:                                     r14 = r13.Date;
+  1442195:                                     r12 = r14.now;
+  1442196:                                     r12 = r12.bind(r14)();
+  1442197:                                     r0 = r12 * r0;
+  1442198:                                     r7[1] = r0;
+  1442199:                                     r12 = r11.variableFormat;
+  1442200:                                     r11 = r15;
+  1442201:                                     if(!r12) { _fun38101_ip = 706; continue _fun38101 }
+  1442202: case 657:
+  1442203:                                     r12 = {'_decoded': null};
+  1442204:                                     r14 = r13.JSON;
+  1442205:                                     r13 = r14.stringify;
+  1442206:                                     r16 = r13.bind(r14)(r15);
+  1442207:                                     r15 = r16.replaceAll;
+  1442208:                                     r14 = '|';
+  1442209:                                     r13 = ',';
+  1442210:                                     r13 = r15.bind(r16)(r13, r14);
+  1442211:                                     r12[0] = r13;
+  1442212:                                     r11 = r12;
+  1442213: case 706:
+  1442214:                                     r7[2] = r11;
+  1442215:                                     r7 = r10.bind(r8)(r7);
+  1442216: case 715:
+  1442217:                                     r7 = 'name';
+  1442218:                                     r3 = delete r9[r7];
+  1442219:                                     r7 = 'localName';
+  1442220:                                     r3 = delete r9[r7];
+  1442221:                                     r7 = 'isConnectable';
+  1442222:                                     r3 = delete r9[r7];
+  1442223:                                     r7 = 'serviceUUIDs';
+  1442224:                                     r3 = delete r9[r7];
+  1442225:                                     r7 = 'manufacturer';
+  1442226:                                     r3 = delete r9[r7];
+  1442227:                                     r7 = 'model';
+  1442228:                                     r3 = delete r9[r7];
+  1442229:                                     r7 = 'hasDeviceInfo';
+  1442230:                                     r3 = delete r9[r7];
+  1442231:                                     r7 = r8.recordNewData;
+  1442232:                                     if(!(r7 != r4)) { _fun38101_ip = 864; continue _fun38101 }
+  1442233: case 788:
+  1442234:                                     r6 = _env_r6_slot28;
+  1442235:                                     r10 = 'bluetooth';
+  1442236:                                     if(r6) { _fun38101_ip = 841; continue _fun38101 }
+  1442237: case 799:
+  1442238:                                     r13 = r9.id;
+  1442239:                                     r12 = r13.replaceAll;
+  1442240:                                     r11 = '';
+  1442241:                                     r6 = ':';
+  1442242:                                     r11 = r12.bind(r13)(r6, r11);
+  1442243:                                     r6 = r11.toLowerCase;
+  1442244:                                     r11 = r6.bind(r11)();
+  1442245:                                     r6 = 'bluetooth-';
+  1442246:                                     r10 = r6 + r11;
+  1442247: case 841:
+  1442248:                                     r6 = {'name': null, 'time': null, 'values': null};
+  1442249:                                     r6[0] = r10;
+  1442250:                                     r6[1] = r2;
+  1442251:                                     r6[2] = r9;
+  1442252:                                     r6 = r7.bind(r8)(r6);
+  1442253: case 864:
+  1442254:                                     r4 = undefined;
+  1442255:                                     return r4;
+  1442256:                                 }
+  1442257:                             };
+  1442258:                             r111 = undefined;
+  1442259:                             r110 = false;
+  1442260:                             r108 = r63;
+  1442261:                             r107 = 0;
+  1442262:                             r59 = r112[r64](r111, r110, r109, r108, r107, r106, r105, r104);
+  1442263:                             r61 = _closure0_slot132;
+  1442264:                             r60 = r61.push;
+  1442265:                             r59 = _closure0_slot42;
+  1442266:                             r59 = r59.stopScan;
+  1442267:                             r59 = r60.bind(r61)(r59);
+  1442268:                             r60 = _closure0_slot132;
+  1442269:                             r59 = r60.push;
+  1442270:                             r58 = _closure0_slot42;
+  1442271:                             r58 = r58.disconnectAll;
+  1442272:                             r58 = r59.bind(r60)(r58);
+  1442273: case 3554:
+  1442274:                             r58 = _closure1_slot19;
+  1442275:                             r59 = _closure1_slot20;
+  1442276:                             r60 = _env_r59_slot38;
+  1442277:                             r61 = r60.getHttpPush;
+  1442278:                             r60 = _closure0_slot1;
+  1442279:                             r60 = r61.bind(r55)(r60);
+  1442280:                             _closure0_slot35 = r60;
+  1442281:                             r60 = _env_r59_slot38;
+  1442282:                             r61 = r60.getMqtt;
+  1442283:                             r60 = _closure0_slot1;
+  1442284:                             r60 = r61.bind(r55)(r60);
+  1442285:                             _closure0_slot36 = r60;
+  1442286:                             r59 = _env_r59_slot38;
+  1442287:                             r59 = r59.getPushInterruptions;
+  1442288:                             r58 = _closure0_slot1;
+  1442289:                             r58 = r59.bind(r55)(r58);
+  1442290:                             r58 = r58.notify;
+  1442291:                             if(!r58) { _fun35908_ip = 3788; continue _fun35908 }
+  1442292: case 3639:
+  1442293:                             r58 = _closure1_slot19;
+  1442294:                             r59 = _closure1_slot20;
+  1442295:                             r59 = _env_r59_slot38;
+  1442296:                             r60 = r59.areNotificationsEnabledForStudy;
+  1442297:                             r59 = _closure0_slot1;
+  1442298:                             r61 = _closure0_slot17;
+  1442299:                             r62 = r61 == r45;
+  1442300:                             r58 = undefined;
+  1442301:                             if(r62) { _fun35908_ip = 3680; continue _fun35908 }
+  1442302: case 3674:
+  1442303:                             r58 = r61.studyId;
+  1442304: case 3680:
+  1442305:                             r58 = r60.bind(r55)(r59, r58);
+  1442306:                             if(!r58) { _fun35908_ip = 3788; continue _fun35908 }
+  1442307: case 3689:
+  1442308:                             r58 = _closure1_slot19;
+  1442309:                             r58 = _closure0_slot35;
+  1442310:                             r58 = r58.enabled;
+  1442311:                             if(!(r58 !== r40)) { _fun35908_ip = 3723; continue _fun35908 }
+  1442312: case 3706:
+  1442313:                             r58 = _closure1_slot19;
+  1442314:                             r58 = _closure0_slot36;
+  1442315:                             r58 = r58.enabled;
+  1442316:                             if(!(r58 === r40)) { _fun35908_ip = 3788; continue _fun35908 }
+  1442317: case 3723:
+  1442318:                             r58 = _closure1_slot20;
+  1442319:                             r58 = _closure0_slot13;
+  1442320:                             r58 = r58.AppState;
+  1442321:                             r58 = r58.currentState;
+  1442322:                             if(!(r58 === r30)) { _fun35908_ip = 3788; continue _fun35908 }
+  1442323: case 3747:
+  1442324:                             r58 = _closure1_slot19;
+  1442325:                             r59 = _closure1_slot20;
+  1442326:                             r59 = _env_r59_slot47;
+  1442327:                             r59 = r59.requestNotificationPermissionsIfUnasked;
+  1442328:                             r60 = r59.bind(r55)();
+  1442329:                             r59 = r60.catch;
+  1442330:                             r58 = function(a0) { // Environment: r58
+  1442331:                                 r2 = _closure0_slot4;
+  1442332:                                 r1 = r2.captureException;
+  1442333:                                 r0 = a0;
+  1442334:                                 r0 = r1.bind(r2)(r0);
+  1442335:                                 return r0;
+  1442336:                             };
+  1442337:                             r58 = r59.bind(r60)(r58);
+  1442338: case 3788:
+  1442339:                             r58 = _closure1_slot19;
+  1442340:                             r60 = _closure1_slot20;
+  1442341:                             r59 = _env_r60_slot38;
+  1442342:                             r61 = r59.getSubscription;
+  1442343:                             r59 = _closure0_slot1;
+  1442344:                             r59 = r61.bind(r55)(r59);
+  1442345:                             _closure0_slot37 = r59;
+  1442346:                             r59 = _env_r60_slot38;
+  1442347:                             r61 = r59.getCustomerId;
+  1442348:                             r59 = _closure0_slot1;
+  1442349:                             r59 = r61.bind(r55)(r59);
+  1442350:                             _closure0_slot38 = r59;
+  1442351:                             r59 = _env_r60_slot38;
+  1442352:                             r61 = r59.getCoordinatesCloaking;
+  1442353:                             r59 = _closure0_slot1;
+  1442354:                             r59 = r61.bind(r55)(r59);
+  1442355:                             _closure0_slot39 = r59;
+  1442356:                             r59 = _env_r60_slot38;
+  1442357:                             r61 = r59.getStandardise;
+  1442358:                             r59 = _closure0_slot1;
+  1442359:                             r59 = r61.bind(r55)(r59);
+  1442360:                             _closure0_slot40 = r59;
+  1442361:                             _env_r60_slot133 = r45;
+  1442362:                             _env_r60_slot136 = r45;
+  1442363:                             _env_r60_slot137 = r38;
+  1442364:                             _env_r60_slot138 = r56;
+  1442365:                             r59 = new Array(0);
+  1442366:                             _env_r60_slot139 = r59;
+  1442367:                             r59 = new Array(0);
+  1442368:                             _env_r60_slot141 = r59;
+  1442369:                             r59 = _env_r60_slot38;
+  1442370:                             r61 = r59.getEnableSmartName;
+  1442371:                             r59 = _closure0_slot1;
+  1442372:                             r59 = r61.bind(r55)(r59);
+  1442373:                             _closure0_slot41 = r59;
+  1442374:                             r59 = _env_r60_slot38;
+  1442375:                             r61 = r59.getSmartNamePriority;
+  1442376:                             r59 = _closure0_slot1;
+  1442377:                             r59 = r61.bind(r55)(r59);
+  1442378:                             _closure0_slot42 = r59;
+  1442379:                             r59 = _env_r60_slot38;
+  1442380:                             r61 = r59.getCachedNames;
+  1442381:                             r59 = _closure0_slot1;
+  1442382:                             r59 = r61.bind(r55)(r59);
+  1442383:                             _closure0_slot43 = r59;
+  1442384:                             r59 = _env_r60_slot38;
+  1442385:                             r61 = r59.getGlobalRecordingEndingCount;
+  1442386:                             r59 = _closure0_slot1;
+  1442387:                             r59 = r61.bind(r55)(r59);
+  1442388:                             _closure0_slot44 = r59;
+  1442389:                             r59 = _env_r60_slot38;
+  1442390:                             r61 = r59.getRulesEnabled;
+  1442391:                             r59 = _closure0_slot1;
+  1442392:                             r59 = r61.bind(r55)(r59);
+  1442393:                             _closure0_slot45 = r59;
+  1442394:                             r59 = _env_r60_slot38;
+  1442395:                             r61 = r59.getRulesLogging;
+  1442396:                             r59 = _closure0_slot1;
+  1442397:                             r59 = r61.bind(r55)(r59);
+  1442398:                             _closure0_slot46 = r59;
+  1442399:                             r59 = _env_r60_slot38;
+  1442400:                             r61 = r59.getRulesRateLimit;
+  1442401:                             r59 = _closure0_slot1;
+  1442402:                             r59 = r61.bind(r55)(r59);
+  1442403:                             _closure0_slot47 = r59;
+  1442404:                             r59 = _env_r60_slot55;
+  1442405:                             r59 = r59.clearLogLines;
+  1442406:                             r59 = r59.bind(r55)();
+  1442407:                             r59 = _env_r60_slot59;
+  1442408:                             r62 = r59.filterRulesToRelevantSensors;
+  1442409:                             r60 = _env_r60_slot38;
+  1442410:                             r61 = r60.getRules;
+  1442411:                             r60 = _closure0_slot1;
+  1442412:                             r61 = r61.bind(r55)(r60);
+  1442413:                             r60 = function(a0) { // Environment: r58
+  1442414:                                 r2 = _env_r1_slot38;
+  1442415:                                 r3 = r2.getSensorEnabled;
+  1442416:                                 r2 = _closure0_slot1;
+  1442417:                                 r1 = _env_r1_slot51;
+  1442418:                                 r4 = r1.camelCaseToSpacedTitleCase;
+  1442419:                                 r0 = undefined;
+  1442420:                                 r1 = a0;
+  1442421:                                 r1 = r4.bind(r0)(r1);
+  1442422:                                 r1 = r3.bind(r0)(r2, r1);
+  1442423:                                 return r1;
+  1442424:                             };
+  1442425:                             r60 = r62.bind(r55)(r61, r60);
+  1442426:                             _closure0_slot48 = r60;
+  1442427:                             r60 = r59.formatRules;
+  1442428:                             r59 = _closure0_slot48;
+  1442429:                             r59 = r60.bind(r55)(r59);
+  1442430:                             _closure0_slot48 = r59;
+  1442431:                             r58 = _closure0_slot45;
+  1442432:                             if(!r58) { _fun35908_ip = 4193; continue _fun35908 }
+  1442433: case 4165:
+  1442434:                             r58 = _closure1_slot19;
+  1442435:                             r60 = _closure0_slot24;
+  1442436:                             r59 = r60.push;
+  1442437:                             r58 = {'name': 'Rules'};
+  1442438:                             r58 = r59.bind(r60)(r58);
+  1442439: case 4193:
+  1442440:                             r58 = _closure1_slot19;
+  1442441:                             r58 = _closure0_slot36;
+  1442442:                             r58 = r58.subscribeEnabled;
+  1442443:                             if(!r58) { _fun35908_ip = 4270; continue _fun35908 }
+  1442444: case 4210:
+  1442445:                             r58 = _closure1_slot19;
+  1442446:                             r58 = _closure0_slot36;
+  1442447:                             r59 = r58.subscribeTopics;
+  1442448:                             r60 = r59 == r45;
+  1442449:                             r58 = undefined;
+  1442450:                             if(r60) { _fun35908_ip = 4238; continue _fun35908 }
+  1442451: case 4233:
+  1442452:                             r58 = r59.length;
+  1442453: case 4238:
+  1442454:                             if(!(r58 > r56)) { _fun35908_ip = 4270; continue _fun35908 }
+  1442455: case 4242:
+  1442456:                             r58 = _closure1_slot19;
+  1442457:                             r60 = _closure0_slot24;
+  1442458:                             r59 = r60.push;
+  1442459:                             r58 = {'name': 'Mqtt'};
+  1442460:                             r58 = r59.bind(r60)(r58);
+  1442461: case 4270:
+  1442462:                             r58 = _closure1_slot19;
+  1442463:                             r59 = _closure1_slot20;
+  1442464:                             r59 = _env_r59_slot38;
+  1442465:                             r60 = r59.getAdditionalOrientation;
+  1442466:                             r59 = _closure0_slot1;
+  1442467:                             r59 = r60.bind(r55)(r59);
+  1442468:                             _closure0_slot49 = r59;
+  1442469:                             r58 = _closure0_slot49;
+  1442470:                             if(!r58) { _fun35908_ip = 4526; continue _fun35908 }
+  1442471: case 4311:
+  1442472:                             r58 = _closure1_slot19;
+  1442473:                             r60 = _closure0_slot24;
+  1442474:                             r59 = r60.find;
+  1442475:                             r58 = function(a0) {
+  1442476:                                 r1 = a0;
+  1442477:                                 r2 = r1.name;
+  1442478:                                 r1 = 'Orientation';
+  1442479:                                 r0 = r2 === r1;
+  1442480:                                 return r0;
+  1442481:                             };
+  1442482:                             r58 = r59.bind(r60)(r58);
+  1442483:                             if(!r58) { _fun35908_ip = 4526; continue _fun35908 }
+  1442484: case 4340:
+  1442485:                             r58 = _closure1_slot19;
+  1442486:                             r59 = _closure0_slot1;
+  1442487:                             r60 = r59.sensors;
+  1442488:                             r59 = r60.indexOf;
+  1442489:                             r59 = r59.bind(r60)(r33);
+  1442490:                             r59 = r59 !== r32;
+  1442491:                             _closure0_slot50 = r59;
+  1442492:                             r59 = _closure0_slot1;
+  1442493:                             r60 = r59.sensors;
+  1442494:                             r59 = r60.indexOf;
+  1442495:                             r59 = r59.bind(r60)(r31);
+  1442496:                             r59 = r59 !== r32;
+  1442497:                             _closure0_slot51 = r59;
+  1442498:                             r58 = _closure0_slot50;
+  1442499:                             if(!r58) { _fun35908_ip = 4463; continue _fun35908 }
+  1442500: case 4407:
+  1442501:                             r61 = _closure1_slot19;
+  1442502:                             r62 = _closure1_slot20;
+  1442503:                             r60 = _env_r61_slot24;
+  1442504:                             r59 = r60.push;
+  1442505:                             r58 = {'name': 'GameOrientation', 'sampleFrequencyMs': null};
+  1442506:                             r62 = _env_r62_slot38;
+  1442507:                             r62 = r62.getSensorSpeed;
+  1442508:                             r61 = _env_r61_slot1;
+  1442509:                             r61 = r62.bind(r55)(r61, r34);
+  1442510:                             r58[1] = r61;
+  1442511:                             r58 = r59.bind(r60)(r58);
+  1442512: case 4463:
+  1442513:                             r61 = _closure1_slot19;
+  1442514:                             r58 = _env_r61_slot51;
+  1442515:                             if(!r58) { _fun35908_ip = 4526; continue _fun35908 }
+  1442516: case 4474:
+  1442517:                             r62 = _closure1_slot20;
+  1442518:                             r60 = _env_r61_slot24;
+  1442519:                             r59 = r60.push;
+  1442520:                             r58 = {'name': 'GeomagneticOrientation', 'sampleFrequencyMs': null};
+  1442521:                             r62 = _env_r62_slot38;
+  1442522:                             r62 = r62.getSensorSpeed;
+  1442523:                             r61 = _env_r61_slot1;
+  1442524:                             r61 = r62.bind(r55)(r61, r34);
+  1442525:                             r58[1] = r61;
+  1442526:                             r58 = r59.bind(r60)(r58);
+  1442527: case 4526:
+  1442528:                             r58 = _closure1_slot19;
+  1442529:                             r59 = _closure1_slot20;
+  1442530:                             r59 = _env_r59_slot38;
+  1442531:                             r60 = r59.getCheckpoint;
+  1442532:                             r59 = _closure0_slot1;
+  1442533:                             r59 = r60.bind(r55)(r59);
+  1442534:                             _closure0_slot52 = r59;
+  1442535:                             r58 = _closure0_slot52;
+  1442536:                             if(!r58) { _fun35908_ip = 4766; continue _fun35908 }
+  1442537: case 4567:
+  1442538:                             r58 = _closure1_slot19;
+  1442539:                             r59 = _closure1_slot20;
+  1442540:                             r60 = _env_r59_slot38;
+  1442541:                             r61 = r60.getCheckpointHours;
+  1442542:                             r60 = _closure0_slot1;
+  1442543:                             r60 = r61.bind(r55)(r60);
+  1442544:                             r60 = r60 * r37;
+  1442545:                             r60 = r60 * r37;
+  1442546:                             r60 = r60 * r36;
+  1442547:                             _closure0_slot53 = r60;
+  1442548:                             r59 = _env_r59_slot38;
+  1442549:                             r59 = r59.getCheckpointMode;
+  1442550:                             r58 = _closure0_slot1;
+  1442551:                             r58 = r59.bind(r55)(r58);
+  1442552:                             if(!(r58 !== r35)) { _fun35908_ip = 4691; continue _fun35908 }
+  1442553: case 4633:
+  1442554:                             r58 = _closure1_slot19;
+  1442555:                             r59 = _closure1_slot20;
+  1442556:                             r60 = _env_r59_slot14;
+  1442557:                             r62 = r60.setIntervalBg;
+  1442558:                             r61 = _closure0_slot53;
+  1442559:                             r60 = function() { // Environment: r58
+  1442560:                                 r4 = _env_r1_slot152;
+  1442561:                                 r3 = _closure0_slot1;
+  1442562:                                 r2 = _closure0_slot2;
+  1442563:                                 r0 = undefined;
+  1442564:                                 r3 = r4.bind(r0)(r3, r2);
+  1442565:                                 r2 = r3.catch;
+  1442566:                                 r1 = function(a0) { // Environment: r1
+  1442567:                                     r2 = _env_r0_slot4;
+  1442568:                                     r1 = r2.captureException;
+  1442569:                                     r0 = a0;
+  1442570:                                     r0 = r1.bind(r2)(r0);
+  1442571:                                     return r0;
+  1442572:                                 };
+  1442573:                                 r1 = r2.bind(r3)(r1);
+  1442574:                                 return r0;
+  1442575:                             };
+  1442576:                             r60 = r62.bind(r55)(r60, r61);
+  1442577:                             _closure0_slot58 = r60;
+  1442578:                             r60 = _env_r59_slot132;
+  1442579:                             r59 = r60.push;
+  1442580:                             r58 = function() { // Environment: r58
+  1442581:                                 r1 = _env_r1_slot14;
+  1442582:                                 r2 = r1.clearIntervalBg;
+  1442583:                                 r1 = _closure0_slot58;
+  1442584:                                 r0 = undefined;
+  1442585:                                 r1 = r2.bind(r0)(r1);
+  1442586:                                 return r1;
+  1442587:                             };
+  1442588:                             r58 = r59.bind(r60)(r58);
+  1442589:                             _fun35908_ip = 4766; continue _fun35908;
+  1442590: case 4691:
+  1442591:                             r58 = _closure1_slot19;
+  1442592:                             r59 = _closure1_slot20;
+  1442593:                             r60 = _env_r59_slot38;
+  1442594:                             r61 = r60.getCheckpointHours;
+  1442595:                             r60 = _closure0_slot1;
+  1442596:                             r60 = r61.bind(r55)(r60);
+  1442597:                             _closure0_slot54 = r60;
+  1442598:                             _closure0_slot55 = r45;
+  1442599:                             _closure0_slot56 = r38;
+  1442600:                             r60 = function() { // Original name: scheduleNext, environment: r58
+  1442601:                                 _fun38105: for(var _fun38105_ip = 0; ; ) switch(_fun38105_ip) {
+  1442602: case 0:
+  1442603:                                     r3 = _closure0_slot56;
+  1442604:                                     if(r3) { _fun38105_ip = 272; continue _fun38105 }
+  1442605: case 13:
+  1442606:                                     r4 = _env_r4_slot14;
+  1442607:                                     r7 = r4.setIntervalBg;
+  1442608:                                     r11 = _closure0_slot54;
+  1442609:                                     r4 = global;
+  1442610:                                     r9 = r4.Math;
+  1442611:                                     r8 = r9.max;
+  1442612:                                     r10 = r4.Math;
+  1442613:                                     r6 = r10.round;
+  1442614:                                     r6 = r6.bind(r10)(r11);
+  1442615:                                     r0 = 1;
+  1442616:                                     r9 = r8.bind(r9)(r0, r6);
+  1442617:                                     r6 = r4.Date;
+  1442618:                                     r8 = Object.create(r6.prototype);
+  1442619:                                     r15 = r8;
+  1442620:                                     r6 = new r16[r6](r15);
+  1442621:                                     r8 = r6 instanceof Object ? r6 : r8;
+  1442622:                                     r11 = r4.Math;
+  1442623:                                     r10 = r11.floor;
+  1442624:                                     r6 = r8.getHours;
+  1442625:                                     r6 = r6.bind(r8)();
+  1442626:                                     r6 = r6 / r9;
+  1442627:                                     r6 = r10.bind(r11)(r6);
+  1442628:                                     r6 = r6 + r0;
+  1442629:                                     r1 = r6 * r9;
+  1442630:                                     r6 = r4.Date;
+  1442631:                                     r10 = Object.create(r6.prototype);
+  1442632:                                     r15 = r10;
+  1442633:                                     r14 = r8;
+  1442634:                                     r6 = new r16[r6](r15, r14);
+  1442635:                                     r6 = r6 instanceof Object ? r6 : r10;
+  1442636:                                     r10 = r6.setMinutes;
+  1442637:                                     r0 = 0;
+  1442638:                                     r10 = r10.bind(r6)(r0, r0, r0);
+  1442639:                                     r10 = r6.setHours;
+  1442640:                                     r10 = r10.bind(r6)(r1);
+  1442641:                                     r10 = r6 - r8;
+  1442642:                                     r2 = 10000;
+  1442643:                                     if(!(!(r10 < r2))) { _fun38105_ip = 197; continue _fun38105 }
+  1442644: case 191:
+  1442645:                                     r6 = r6 - r8;
+  1442646:                                     _fun38105_ip = 253; continue _fun38105;
+  1442647: case 197:
+  1442648:                                     r10 = r1 + r9;
+  1442649:                                     r4 = r4.Date;
+  1442650:                                     r9 = Object.create(r4.prototype);
+  1442651:                                     r15 = r9;
+  1442652:                                     r14 = r8;
+  1442653:                                     r4 = new r16[r4](r15, r14);
+  1442654:                                     r4 = r4 instanceof Object ? r4 : r9;
+  1442655:                                     r9 = r4.setMinutes;
+  1442656:                                     r9 = r9.bind(r4)(r0, r0, r0);
+  1442657:                                     r9 = r4.setHours;
+  1442658:                                     r9 = r9.bind(r4)(r10);
+  1442659:                                     r6 = r4 - r8;
+  1442660: case 253:
+  1442661:                                     r4 = function() { // Environment: r5
+  1442662:                                         r5 = _env_r4_slot14;
+  1442663:                                         r6 = r5.clearIntervalBg;
+  1442664:                                         r5 = _closure0_slot55;
+  1442665:                                         r1 = undefined;
+  1442666:                                         r5 = r6.bind(r1)(r5);
+  1442667:                                         r7 = _env_r4_slot152;
+  1442668:                                         r6 = _closure0_slot1;
+  1442669:                                         r5 = _closure0_slot2;
+  1442670:                                         r6 = r7.bind(r1)(r6, r5);
+  1442671:                                         r5 = r6.catch;
+  1442672:                                         r4 = function(a0) { // Environment: r4
+  1442673:                                             r2 = _env_r0_slot4;
+  1442674:                                             r1 = r2.captureException;
+  1442675:                                             r0 = a0;
+  1442676:                                             r0 = r1.bind(r2)(r0);
+  1442677:                                             return r0;
+  1442678:                                         };
+  1442679:                                         r4 = r5.bind(r6)(r4);
+  1442680:                                         r3 = _closure0_slot57;
+  1442681:                                         r0 = 0;
+  1442682:                                         r2 = r3.bind(r0)();
+  1442683:                                         return r1;
+  1442684:                                     };
+  1442685:                                     r3 = undefined;
+  1442686:                                     r4 = r7.bind(r3)(r4, r6);
+  1442687:                                     _closure0_slot55 = r4;
+  1442688:                                     return r3;
+  1442689: case 272:
+  1442690:                                     r3 = undefined;
+  1442691:                                     return r3;
+  1442692:                                 }
+  1442693:                             };
+  1442694:                             _closure0_slot57 = r60;
+  1442695:                             r60 = _closure0_slot57;
+  1442696:                             r60 = r60.bind(r56)();
+  1442697:                             r60 = _env_r59_slot132;
+  1442698:                             r59 = r60.push;
+  1442699:                             r58 = function() { // Environment: r58
+  1442700:                                 r0 = true;
+  1442701:                                 _closure0_slot56 = r0;
+  1442702:                                 r2 = _env_r2_slot14;
+  1442703:                                 r2 = r2.clearIntervalBg;
+  1442704:                                 r1 = _closure0_slot55;
+  1442705:                                 r0 = undefined;
+  1442706:                                 r1 = r2.bind(r0)(r1);
+  1442707:                                 return r0;
+  1442708:                             };
+  1442709:                             r58 = r59.bind(r60)(r58);
+  1442710: case 4766:
+  1442711:                             r58 = _closure1_slot19;
+  1442712:                             r59 = _closure1_slot20;
+  1442713:                             r59 = _env_r59_slot38;
+  1442714:                             r60 = r59.getContributeSamplingReference;
+  1442715:                             r59 = _closure0_slot1;
+  1442716:                             r59 = r60.bind(r55)(r59);
+  1442717:                             _closure0_slot59 = r59;
+  1442718:                             r58 = _closure0_slot44;
+  1442719:                             r58 = r58 % r43;
+  1442720:                             r60 = r58 === r56;
+  1442721:                             if(!(r58 === r56)) { _fun35908_ip = 4825; continue _fun35908 }
+  1442722: case 4813:
+  1442723:                             r58 = _closure1_slot19;
+  1442724:                             r58 = _closure0_slot44;
+  1442725:                             r60 = r58 < r39;
+  1442726: case 4825:
+  1442727:                             if(!r60) { _fun35908_ip = 4836; continue _fun35908 }
+  1442728: case 4828:
+  1442729:                             r58 = _closure1_slot19;
+  1442730:                             r60 = _closure0_slot59;
+  1442731: case 4836:
+  1442732:                             r58 = _closure1_slot19;
+  1442733:                             r59 = _closure1_slot20;
+  1442734:                             _closure0_slot60 = r60;
+  1442735:                             r60 = {};
+  1442736:                             _env_r59_slot99 = r60;
+  1442737:                             r59 = _env_r59_slot38;
+  1442738:                             r60 = r59.getActiveFusionModes;
+  1442739:                             r59 = _closure0_slot1;
+  1442740:                             r59 = r60.bind(r55)(r59, r40);
+  1442741:                             _closure0_slot61 = r59;
+  1442742:                             r58 = _closure0_slot61;
+  1442743:                             r58 = r58.location;
+  1442744:                             if(!r58) { _fun35908_ip = 4975; continue _fun35908 }
+  1442745: case 4890:
+  1442746:                             r58 = _closure1_slot19;
+  1442747:                             r59 = _closure1_slot20;
+  1442748:                             r59 = _env_r59_slot31;
+  1442749:                             r60 = r59.getRoute;
+  1442750:                             r59 = _closure0_slot1;
+  1442751:                             r59 = r60.bind(r55)(r59);
+  1442752:                             r60 = r59.points;
+  1442753:                             _closure0_slot62 = r60;
+  1442754:                             r59 = r59.problem;
+  1442755:                             _closure0_slot63 = r59;
+  1442756:                             r58 = _closure0_slot63;
+  1442757:                             if(!(r58 == r45)) { _fun35908_ip = 4962; continue _fun35908 }
+  1442758: case 4945:
+  1442759:                             r58 = _closure1_slot19;
+  1442760:                             r58 = _closure0_slot62;
+  1442761:                             r58 = r58.length;
+  1442762:                             if(!(r58 === r56)) { _fun35908_ip = 4975; continue _fun35908 }
+  1442763: case 4962:
+  1442764:                             r58 = _closure1_slot19;
+  1442765:                             r58 = _closure0_slot61;
+  1442766:                             r58 = delete r58[r41];
+  1442767: case 4975:
+  1442768:                             r58 = _closure1_slot19;
+  1442769:                             r59 = _closure1_slot20;
+  1442770:                             r62 = r42.Object;
+  1442771:                             r61 = r62.keys;
+  1442772:                             r60 = _closure0_slot61;
+  1442773:                             r60 = r61.bind(r62)(r60);
+  1442774:                             r60 = r60.length;
+  1442775:                             r60 = r60 > r56;
+  1442776:                             _closure0_slot64 = r60;
+  1442777:                             r59 = _env_r59_slot38;
+  1442778:                             r60 = r59.getZooSystemBackup;
+  1442779:                             r59 = _closure0_slot1;
+  1442780:                             r59 = r60.bind(r55)(r59);
+  1442781:                             _closure0_slot65 = r59;
+  1442782:                             r60 = r42.Object;
+  1442783:                             r59 = r60.entries;
+  1442784:                             r58 = _closure0_slot61;
+  1442785:                             r58 = r59.bind(r60)(r58);
+  1442786:                             var _closure1_slot14 = r58;
+  1442787:                             r59 = r58;
+  1442788:                             r58 = r59[Symbol.iterator];
+  1442789:                             r59 = r58().next;
+  1442790:                             _closure1_slot14 = r59;
+  1442791:                             var _closure1_slot13 = r58;
+  1442792: case 5077:
+  1442793:                             r59 = _closure1_slot14;
+  1442794:                             r58 = _closure1_slot13;
+  1442795:                             r59 = r59().value;
+  1442796:                             _closure1_slot13 = r58;
+  1442797:                             if(!(r58 !== r55)) { _fun35908_ip = 5360; continue _fun35908 }
+  1442798: case 5100:
+  1442799:                             _closure1_slot22 = r5;
+  1442800:                             var _closure1_slot15 = r59;
+  1442801:                             r58 = r59;
+  1442802:                             r60 = r58[Symbol.iterator];
+  1442803:                             r58 = r60().next;
+  1442804:                             _closure1_slot15 = r58;
+  1442805:                             var _closure1_slot16 = r55;
+  1442806:                             r59 = r60;
+  1442807:                             r58 = r58().value;
+  1442808:                             r62 = r59;
+  1442809:                             r59 = r62 === r55;
+  1442810:                             if(r59) { _fun35908_ip = 5143; continue _fun35908 }
+  1442811: case 5139:
+  1442812:                             _closure1_slot16 = r58;
+  1442813: case 5143:
+  1442814:                             r60 = _closure1_slot19;
+  1442815:                             r58 = _closure1_slot16;
+  1442816:                             _env_r60_slot66 = r58;
+  1442817:                             _closure1_slot16 = r55;
+  1442818:                             r58 = r62;
+  1442819:                             if(r59) { _fun35908_ip = 5199; continue _fun35908 }
+  1442820: case 5165:
+  1442821:                             r61 = _closure1_slot15;
+  1442822:                             r60 = r62;
+  1442823:                             r62 = r61().value;
+  1442824:                             r61 = r60 === r55;
+  1442825:                             r59 = r61;
+  1442826:                             r58 = r60;
+  1442827:                             if(r61) { _fun35908_ip = 5199; continue _fun35908 }
+  1442828: case 5189:
+  1442829:                             _closure1_slot16 = r62;
+  1442830:                             r59 = r61;
+  1442831:                             r58 = r60;
+  1442832: case 5199:
+  1442833:                             if(r59) { _fun35908_ip = 5205; continue _fun35908 }
+  1442834: case 5202:
+  1442835:                             r58.return();
+  1442836: case 5205:
+  1442837:                             r58 = _closure1_slot19;
+  1442838:                             r59 = _closure1_slot20;
+  1442839:                             r59 = _env_r59_slot30;
+  1442840:                             r60 = r59.FUSION_CATEGORIES;
+  1442841:                             r59 = _closure0_slot66;
+  1442842:                             r59 = r60[r59];
+  1442843:                             _closure0_slot67 = r59;
+  1442844:                             r58 = _closure0_slot67;
+  1442845:                             if(!r58) { _fun35908_ip = 5351; continue _fun35908 }
+  1442846: case 5242:
+  1442847:                             r58 = _closure1_slot19;
+  1442848:                             r59 = async function(a0) { // Original name: _loop, environment: r58
+  1442849:                                 r0 = undefined;
+  1442850:                                 r2 = undefined;
+  1442851:                                 r2 = arguments;
+  1442852:                                 r4 = r2;
+  1442853:                                 r3 = makeAsyncIterator;
+  1442854:                                 r2 = function* (a0) { // Original name: ?anon_2__loop, environment: r2
+  1442855:                                     r2 = a0;
+  1442856:                                     var _closure1_slot0 = r2;
+  1442857:                                     r0 = 0;
+  1442858:                                     var _closure1_slot1 = r0;
+  1442859:                                     r1 = function* (a0) { // Original name: ?anon_2__loop, environment: r1
+  1442860:                                         _fun39636: for(var _fun39636_ip = 0; ; ) switch(_fun39636_ip) {
+  1442861: case 0:
+  1442862:                                             r0 = _closure1_slot1;
+  1442863:                                             r2 = r0;
+  1442864:                                             r4 = 2;
+  1442865:                                             if(!(r0 !== r4)) { _fun39636_ip = 265; continue _fun39636 }
+  1442866: case 20:
+  1442867:                                             r0 = arguments[1];
+  1442868:                                             r3 = a0;
+  1442869:                                             r5 = r2;
+  1442870:                                             r6 = 3;
+  1442871:                                             if(!(r5 !== r6)) { _fun39636_ip = 232; continue _fun39636 }
+  1442872: case 39: // try_start_0
+  1442873:                                             r2 = r4;
+  1442874:                                             _closure1_slot1 = r4;
+  1442875:                                             r5 = 1;
+  1442876:                                             if(!(r3 !== r5)) { _fun39636_ip = 212; continue _fun39636 }
+  1442877: case 56:
+  1442878:                                             if(!(r3 !== r4)) { _fun39636_ip = 193; continue _fun39636 }
+  1442879: case 63:
+  1442880:                                             r11 = _closure1_slot0;
+  1442881:                                             var _closure2_slot0 = r11;
+  1442882:                                             r8 = _closure0_slot65;
+  1442883:                                             if(!r8) { _fun39636_ip = 178; continue _fun39636 }
+  1442884: case 87:
+  1442885:                                             r8 = r11.replaces;
+  1442886:                                             if(!r8) { _fun39636_ip = 178; continue _fun39636 }
+  1442887: case 96:
+  1442888:                                             r9 = _closure0_slot24;
+  1442889:                                             r8 = r9.find;
+  1442890:                                             r7 = function(a0) { // Environment: r7
+  1442891:                                                 r1 = a0;
+  1442892:                                                 r2 = r1.name;
+  1442893:                                                 r1 = _closure2_slot0;
+  1442894:                                                 r1 = r1.replaces;
+  1442895:                                                 r0 = r2 === r1;
+  1442896:                                                 return r0;
+  1442897:                                             };
+  1442898:                                             r10 = r8.bind(r9)(r7);
+  1442899:                                             r9 = null;
+  1442900:                                             if(!(r10 != r9)) { _fun39636_ip = 178; continue _fun39636 }
+  1442901: case 121:
+  1442902:                                             r8 = _closure0_slot24;
+  1442903:                                             r7 = r8.push;
+  1442904:                                             r5 = {'name': null, 'sampleFrequencyMs': null};
+  1442905:                                             r12 = r11.replaces;
+  1442906:                                             r11 = 'System';
+  1442907:                                             r11 = r11 + r12;
+  1442908:                                             r5[0] = r11;
+  1442909:                                             r11 = r10 == r9;
+  1442910:                                             r9 = undefined;
+  1442911:                                             if(r11) { _fun39636_ip = 169; continue _fun39636 }
+  1442912: case 163:
+  1442913:                                             r9 = r10.sampleFrequencyMs;
+  1442914: case 169:
+  1442915:                                             r5[1] = r9;
+  1442916:                                             r5 = r7.bind(r8)(r5);
+  1442917: case 178:
+  1442918:                                             r2 = r6;
+  1442919:                                             _closure1_slot1 = r6;
+  1442920: case 185: // try_end0
+  1442921:                                             r5 = {'value': undefined, 'done': true};
+  1442922:                                             return r5;
+  1442923: case 193: // try_start_1
+  1442924:                                             r2 = r6;
+  1442925:                                             _closure1_slot1 = r6;
+  1442926: case 200: // try_end1
+  1442927:                                             r5 = {'value': null, 'done': true};
+  1442928:                                             r5[0] = r0;
+  1442929:                                             return r5;
+  1442930: case 212: // try_start_2
+  1442931:                                             r2 = r6;
+  1442932:                                             _closure1_slot1 = r6;
+  1442933:                                             throw r0;
+  1442934: case 221: // try_end2 // catch_target0 // catch_target1 // catch_target2
+  1442935:                                             CatchBlockStart(arg_register=5);
+  1442936:                                             r2 = r6;
+  1442937:                                             _closure1_slot1 = r6;
+  1442938:                                             throw r5;
+  1442939: case 232:
+  1442940:                                             r5 = 1;
+  1442941:                                             if(!(r3 !== r5)) { _fun39636_ip = 263; continue _fun39636 }
+  1442942: case 239:
+  1442943:                                             if(!(r3 !== r4)) { _fun39636_ip = 251; continue _fun39636 }
+  1442944: case 243:
+  1442945:                                             r3 = {'value': undefined, 'done': true};
+  1442946:                                             return r3;
+  1442947: case 251:
+  1442948:                                             r3 = {'value': null, 'done': true};
+  1442949:                                             r3[0] = r0;
+  1442950:                                             return r3;
+  1442951: case 263:
+  1442952:                                             throw r0;
+  1442953: case 265:
+  1442954:                                             r0 = 3;
+  1442955:                                             r2 = r0;
+  1442956:                                             _closure1_slot1 = r0;
+  1442957:                                             r13 = 'Generator functions may not be called on executing generators';
+  1442958:                                             r0 = throwTypeError(r14);
+  1442959:                                         }
+  1442960:                                     };
+  1442961:                                     return r1;
+  1442962:                                 };
+  1442963:                                 r1 = this;
+  1442964:                                 r2 = r3.bind(r0)(r2, r1, r4);
+  1442965:                                 return r2;
+  1442966:                             };
+  1442967:                             _closure0_slot68 = r59;
+  1442968:                             r58 = _closure0_slot67;
+  1442969:                             r58 = r58.outputs;
+  1442970:                             var _closure1_slot18 = r58;
+  1442971:                             r59 = r58;
+  1442972:                             r58 = r59[Symbol.iterator];
+  1442973:                             r59 = r58().next;
+  1442974:                             _closure1_slot18 = r59;
+  1442975:                             var _closure1_slot17 = r58;
+  1442976: case 5283:
+  1442977:                             r59 = _closure1_slot18;
+  1442978:                             r58 = _closure1_slot17;
+  1442979:                             r59 = r59().value;
+  1442980:                             _closure1_slot17 = r58;
+  1442981:                             if(!(r58 !== r55)) { _fun35908_ip = 5351; continue _fun35908 }
+  1442982: case 5303:
+  1442983:                             r58 = _closure1_slot19;
+  1442984:                             _closure1_slot22 = r4;
+  1442985:                             _closure0_slot69 = r59;
+  1442986:                             r59 = _closure0_slot68;
+  1442987:                             r58 = _closure0_slot69;
+  1442988:                             r59 = r59.bind(r55)(r58);
+  1442989:                             _closure1_slot23 = r43;
+  1442990:                             r2 = r5;
+  1442991:                             _closure1_slot24 = r5;
+  1442992: case 5339: // try_end11
+  1442993:                             r58 = {'value': null, 'done': false};
+  1442994:                             r58[0] = r59;
+  1442995:                             return r58;
+  1442996: case 5351: // try_start_12
+  1442997:                             _closure1_slot22 = r56;
+  1442998:                             _fun35908_ip = 5077; continue _fun35908;
+  1442999: case 5360:
+  1443000:                             r58 = _closure1_slot20;
+  1443001:                             r59 = _closure0_slot135;
+  1443002:                             r58 = r59.fn;
+  1443003:                             if(!(r58 != r45)) { _fun35908_ip = 5382; continue _fun35908 }
+  1443004: case 5377:
+  1443005:                             r58 = r58.bind(r59)(r45);
+  1443006: case 5382:
+  1443007:                             r58 = _closure1_slot19;
+  1443008:                             r59 = _closure1_slot20;
+  1443009:                             r61 = _closure0_slot2;
+  1443010:                             r60 = function(a0) {
+  1443011:                                 _fun38110: for(var _fun38110_ip = 0; ; ) switch(_fun38110_ip) {
+  1443012: case 0:
+  1443013:                                     r3 = a0;
+  1443014:                                     r2 = r3.recordingStream;
+  1443015:                                     r0 = null;
+  1443016:                                     r1 = r3;
+  1443017:                                     if(!(r2 != r0)) { _fun38110_ip = 41; continue _fun38110 }
+  1443018: case 18:
+  1443019:                                     r2 = {};
+  1443020:                                     r5 = r2;
+  1443021:                                     r4 = r3;
+  1443022:                                     r3 = copyDataProperties(r6, r5);
+  1443023:                                     r0 = undefined;
+  1443024:                                     r2['recordingStream'] = r0;
+  1443025:                                     r1 = r2;
+  1443026: case 41:
+  1443027:                                     return r1;
+  1443028:                                 }
+  1443029:                             };
+  1443030:                             r60 = r61.bind(r55)(r60);
+  1443031:                             r60 = _env_r59_slot16;
+  1443032:                             r62 = r60.createStream;
+  1443033:                             r60 = _env_r59_slot38;
+  1443034:                             r61 = r60.getStream;
+  1443035:                             r60 = _closure0_slot1;
+  1443036:                             r61 = r61.bind(r55)(r60);
+  1443037:                             r60 = function(a0) { // Environment: r58
+  1443038:                                 _fun38111: for(var _fun38111_ip = 0; ; ) switch(_fun38111_ip) {
+  1443039: case 0:
+  1443040:                                     NewInnerEnvironmentToken(dest_register=4, parent_register=3, number_of_slots=2);
+  1443041:                                     r5 = a0;
+  1443042:                                     _env_r4_slot0 = r5;
+  1443043:                                     r7 = r5.state;
+  1443044:                                     r6 = 'streaming';
+  1443045:                                     if(!(r7 === r6)) { _fun38111_ip = 147; continue _fun38111 }
+  1443046: case 30:
+  1443047:                                     r7 = _env_r3_slot59;
+  1443048:                                     r9 = r7.extraTags;
+  1443049:                                     r8 = r9.add;
+  1443050:                                     r7 = 'Stream';
+  1443051:                                     r7 = r8.bind(r9)(r7);
+  1443052:                                     r7 = r5.sessionId;
+  1443053:                                     r1 = null;
+  1443054:                                     if(!(r7 != r1)) { _fun38111_ip = 85; continue _fun38111 }
+  1443055: case 69:
+  1443056:                                     r8 = _closure0_slot2;
+  1443057:                                     r2 = undefined;
+  1443058:                                     r7 = function(a0) { // Environment: r4
+  1443059:                                         _fun39136: for(var _fun39136_ip = 0; ; ) switch(_fun39136_ip) {
+  1443060: case 0:
+  1443061:                                             r3 = a0;
+  1443062:                                             r1 = r3.recordingStream;
+  1443063:                                             r0 = null;
+  1443064:                                             r0 = r1 == r0;
+  1443065:                                             r5 = undefined;
+  1443066:                                             if(r0) { _fun39136_ip = 26; continue _fun39136 }
+  1443067: case 20:
+  1443068:                                             r5 = r1.sessionId;
+  1443069: case 26:
+  1443070:                                             r4 = _env_r1_slot0;
+  1443071:                                             r2 = r4.sessionId;
+  1443072:                                             r1 = r3;
+  1443073:                                             if(!(r5 !== r2)) { _fun39136_ip = 83; continue _fun39136 }
+  1443074: case 46:
+  1443075:                                             r2 = {};
+  1443076:                                             r7 = r2;
+  1443077:                                             r6 = r3;
+  1443078:                                             r3 = copyDataProperties(r8, r7);
+  1443079:                                             r3 = {'sessionId': null};
+  1443080:                                             r4 = r4.sessionId;
+  1443081:                                             r3[0] = r4;
+  1443082:                                             r2['recordingStream'] = r3;
+  1443083:                                             r1 = r2;
+  1443084: case 83:
+  1443085:                                             return r1;
+  1443086:                                         }
+  1443087:                                     };
+  1443088:                                     r7 = r8.bind(r2)(r7);
+  1443089: case 85:
+  1443090:                                     r7 = _env_r3_slot139;
+  1443091:                                     r7 = r7.length;
+  1443092:                                     r0 = 0;
+  1443093:                                     if(!(r7 > r0)) { _fun38111_ip = 147; continue _fun38111 }
+  1443094: case 100:
+  1443095:                                     r7 = r5.sessionId;
+  1443096:                                     if(!(r7 != r1)) { _fun38111_ip = 147; continue _fun38111 }
+  1443097: case 110:
+  1443098:                                     r11 = _env_r3_slot139;
+  1443099:                                     r7 = new Array(0);
+  1443100:                                     r12 = r7;
+  1443101:                                     r10 = 0;
+  1443102:                                     r0 = arraySpread(r13, r12, r11);
+  1443103:                                     _env_r4_slot1 = r7;
+  1443104:                                     r6 = _closure0_slot2;
+  1443105:                                     r1 = undefined;
+  1443106:                                     r4 = function(a0) { // Environment: r4
+  1443107:                                         _fun39137: for(var _fun39137_ip = 0; ; ) switch(_fun39137_ip) {
+  1443108: case 0:
+  1443109:                                             r0 = a0;
+  1443110:                                             r7 = undefined;
+  1443111:                                             r10 = undefined;
+  1443112:                                             r9 = undefined;
+  1443113:                                             r8 = undefined;
+  1443114:                                             r1 = _env_r11_slot1;
+  1443115:                                             r6 = r1;
+  1443116:                                             r2 = r6[Symbol.iterator];
+  1443117:                                             r6 = r2().next;
+  1443118:                                             r4 = 'Stream';
+  1443119:                                             r3 = null;
+  1443120: case 33:
+  1443121:                                             r12 = r6;
+  1443122:                                             r15 = r12().value;
+  1443123:                                             r12 = r2;
+  1443124:                                             if(!(r12 !== r7)) { _fun39137_ip = 234; continue _fun39137 }
+  1443125: case 50: // try_start_0
+  1443126:                                             r10 = r15;
+  1443127:                                             r12 = _env_r1_slot38;
+  1443128:                                             r14 = r12.getRecording;
+  1443129:                                             r13 = r0;
+  1443130:                                             r13 = r14.bind(r7)(r13, r15);
+  1443131:                                             r9 = r13;
+  1443132:                                             if(!(r13 != r3)) { _fun39137_ip = 222; continue _fun39137 }
+  1443133: case 82:
+  1443134:                                             r13 = r9;
+  1443135:                                             r13 = r13.stream;
+  1443136:                                             if(!(r13 == r3)) { _fun39137_ip = 222; continue _fun39137 }
+  1443137: case 98:
+  1443138:                                             r13 = r9;
+  1443139:                                             r17 = r13.tags;
+  1443140:                                             if(!(r17 == r3)) { _fun39137_ip = 114; continue _fun39137 }
+  1443141: case 110:
+  1443142:                                             r17 = new Array(0);
+  1443143: case 114:
+  1443144:                                             r8 = r17;
+  1443145:                                             r15 = r12.updateRecording;
+  1443146:                                             r14 = r0;
+  1443147:                                             r13 = r10;
+  1443148:                                             r12 = {};
+  1443149:                                             r20 = r9;
+  1443150:                                             r21 = r12;
+  1443151:                                             r16 = copyDataProperties(r22, r21);
+  1443152:                                             r16 = {'sessionId': null};
+  1443153:                                             r18 = _env_r11_slot0;
+  1443154:                                             r18 = r18.sessionId;
+  1443155:                                             r16[0] = r18;
+  1443156:                                             r12['stream'] = r16;
+  1443157:                                             r16 = r17.includes;
+  1443158:                                             r16 = r16.bind(r17)(r4);
+  1443159:                                             r17 = r8;
+  1443160:                                             if(r16) { _fun39137_ip = 206; continue _fun39137 }
+  1443161: case 183:
+  1443162:                                             r16 = new Array(1);
+  1443163:                                             r21 = r16;
+  1443164:                                             r20 = r17;
+  1443165:                                             r19 = 0;
+  1443166:                                             r18 = arraySpread(r22, r21, r20);
+  1443167:                                             r16[18] = r4;
+  1443168:                                             _fun39137_ip = 209; continue _fun39137;
+  1443169: case 206:
+  1443170:                                             r16 = r17;
+  1443171: case 209:
+  1443172:                                             r12['tags'] = r16;
+  1443173:                                             r0 = r15.bind(r7)(r14, r13, r12);
+  1443174: case 222:
+  1443175:                                             _fun39137_ip = 33; continue _fun39137;
+  1443176: case 227: // try_end0 // catch_target0
+  1443177:                                             CatchBlockStart(arg_register=1);
+  1443178:                                             r2.return();
+  1443179:                                             throw r1;
+  1443180: case 234:
+  1443181:                                             return r0;
+  1443182:                                         }
+  1443183:                                     };
+  1443184:                                     r4 = r6.bind(r1)(r4);
+  1443185: case 147:
+  1443186:                                     r4 = _env_r3_slot135;
+  1443187:                                     r3 = r4.fn;
+  1443188:                                     r1 = null;
+  1443189:                                     if(!(r3 != r1)) { _fun38111_ip = 167; continue _fun38111 }
+  1443190: case 162:
+  1443191:                                     r3 = r3.bind(r4)(r5);
+  1443192: case 167:
+  1443193:                                     r1 = undefined;
+  1443194:                                     return r1;
+  1443195:                                 }
+  1443196:                             };
+  1443197:                             r60 = r62.bind(r55)(r61, r60);
+  1443198:                             _env_r59_slot134 = r60;
+  1443199:                             r60 = _env_r59_slot63;
+  1443200:                             r60 = r60.createMeshtasticStreamer;
+  1443201:                             r59 = _env_r59_slot38;
+  1443202:                             r61 = r59.getMeshtastic;
+  1443203:                             r59 = _closure0_slot1;
+  1443204:                             r59 = r61.bind(r55)(r59);
+  1443205:                             r59 = r60.bind(r55)(r59);
+  1443206:                             _closure0_slot70 = r59;
+  1443207:                             r58 = _closure0_slot70;
+  1443208:                             if(!(r58 != r45)) { _fun35908_ip = 5521; continue _fun35908 }
+  1443209: case 5494:
+  1443210:                             r58 = _closure1_slot19;
+  1443211:                             r59 = _closure1_slot20;
+  1443212:                             r60 = _env_r59_slot132;
+  1443213:                             r59 = r60.push;
+  1443214:                             r58 = function() { // Environment: r58
+  1443215:                                 r1 = _closure0_slot70;
+  1443216:                                 r0 = r1.stop;
+  1443217:                                 r0 = r0.bind(r1)();
+  1443218:                                 return r0;
+  1443219:                             };
+  1443220:                             r58 = r59.bind(r60)(r58);
+  1443221: case 5521:
+  1443222:                             r58 = _closure1_slot19;
+  1443223:                             r59 = _closure1_slot20;
+  1443224:                             r60 = _env_r59_slot15;
+  1443225:                             r64 = r60.internalStartRecording;
+  1443226:                             r63 = _closure0_slot24;
+  1443227:                             r60 = _env_r59_slot38;
+  1443228:                             r61 = r60.getUniqueDeviceId;
+  1443229:                             r60 = _closure0_slot1;
+  1443230:                             r62 = r61.bind(r55)(r60);
+  1443231:                             r60 = _env_r59_slot38;
+  1443232:                             r61 = r60.getUncalibrated;
+  1443233:                             r60 = _closure0_slot1;
+  1443234:                             r61 = r61.bind(r55)(r60);
+  1443235:                             r60 = _closure0_slot40;
+  1443236:                             r87 = _env_r59_slot100;
+  1443237:                             r86 = _closure0_slot35;
+  1443238:                             r85 = _closure0_slot36;
+  1443239:                             r59 = _env_r59_slot38;
+  1443240:                             r65 = r59.getUniqueDeviceId;
+  1443241:                             r59 = _closure0_slot1;
+  1443242:                             r84 = r65.bind(r55)(r59);
+  1443243:                             r83 = _closure0_slot39;
+  1443244:                             r82 = _closure0_slot40;
+  1443245:                             r81 = _closure0_slot41;
+  1443246:                             r80 = _closure0_slot42;
+  1443247:                             r79 = _closure0_slot43;
+  1443248:                             r78 = _closure0_slot48;
+  1443249:                             r77 = _closure0_slot45;
+  1443250:                             if(!r77) { _fun35908_ip = 5664; continue _fun35908 }
+  1443251: case 5647:
+  1443252:                             r58 = _closure1_slot19;
+  1443253:                             r58 = _closure0_slot48;
+  1443254:                             r58 = r58.length;
+  1443255:                             r77 = r58 > r56;
+  1443256: case 5664:
+  1443257:                             r65 = _closure1_slot19;
+  1443258:                             r58 = _closure1_slot20;
+  1443259:                             r58 = _closure0_slot38;
+  1443260:                             r67 = r58.areNotificationsEnabledForStudy;
+  1443261:                             r59 = _env_r65_slot1;
+  1443262:                             r66 = _env_r65_slot17;
+  1443263:                             r68 = r66 == r45;
+  1443264:                             r58 = undefined;
+  1443265:                             if(r68) { _fun35908_ip = 5705; continue _fun35908 }
+  1443266: case 5699:
+  1443267:                             r58 = r66.studyId;
+  1443268: case 5705:
+  1443269:                             r100 = function() {
+  1443270:                                 r6 = _env_r3_slot155;
+  1443271:                                 r12 = _env_r2_slot0;
+  1443272:                                 r11 = _env_r2_slot1;
+  1443273:                                 r10 = _env_r2_slot2;
+  1443274:                                 r8 = _env_r2_slot9;
+  1443275:                                 r13 = undefined;
+  1443276:                                 r9 = false;
+  1443277:                                 r7 = false;
+  1443278:                                 r2 = r14[r6](r13, r12, r11, r10, r9, r8, r7);
+  1443279:                                 return r2;
+  1443280:                             };
+  1443281:                             r65 = _closure1_slot19;
+  1443282:                             r66 = _closure1_slot20;
+  1443283:                             r99 = r67.bind(r55)(r59, r58);
+  1443284:                             r98 = _env_r65_slot60;
+  1443285:                             r58 = _env_r66_slot38;
+  1443286:                             r59 = r58.getHumanReadableTimestampsFormat;
+  1443287:                             r58 = _env_r65_slot1;
+  1443288:                             r97 = r59.bind(r55)(r58);
+  1443289:                             r96 = _env_r65_slot46;
+  1443290:                             r95 = _env_r65_slot47;
+  1443291:                             r93 = _env_r65_slot1;
+  1443292:                             r92 = _env_r65_slot61;
+  1443293:                             r91 = _env_r65_slot65;
+  1443294:                             r90 = _env_r65_slot17;
+  1443295:                             r89 = _env_r66_slot134;
+  1443296:                             r88 = _env_r65_slot70;
+  1443297:                             r111 = 0;
+  1443298:                             r110 = r86;
+  1443299:                             r109 = r85;
+  1443300:                             r108 = r84;
+  1443301:                             r107 = r83;
+  1443302:                             r106 = r82;
+  1443303:                             r105 = r81;
+  1443304:                             r104 = r80;
+  1443305:                             r103 = r79;
+  1443306:                             r102 = r78;
+  1443307:                             r101 = r77;
+  1443308:                             r94 = 0;
+  1443309:                             r59 = r112[r87](r111, r110, r109, r108, r107, r106, r105, r104, r103, r102, r101, r100, r99, r98, r97, r96, r95, r94, r93, r92, r91, r90, r89, r88);
+  1443310:                             r58 = {'httpPush': null, 'stream': null, 'mqttPush': null, 'mqttSubscribe': null, 'subscription': null, 'customerId': null, 'rulesEnabled': null, 'numRules': null, 'numDecoders': null, 'startOnBoot': null, 'isInStudy': null, 'standardise': null, 'uncalibrated': null, 'sensorZoo': null, 'ignoringBatteryOptimizations': null};
+  1443311:                             r67 = _env_r65_slot35;
+  1443312:                             r67 = r67.enabled;
+  1443313:                             r58[0] = r67;
+  1443314:                             r66 = _env_r66_slot134;
+  1443315:                             r66 = r66 != r45;
+  1443316:                             r58[1] = r66;
+  1443317:                             r66 = _env_r65_slot36;
+  1443318:                             r66 = r66.enabled;
+  1443319:                             r58[2] = r66;
+  1443320:                             r65 = _env_r65_slot36;
+  1443321:                             r67 = r65.subscribeEnabled;
+  1443322:                             if(!r67) { _fun35908_ip = 5906; continue _fun35908 }
+  1443323: case 5874:
+  1443324:                             r65 = _closure1_slot19;
+  1443325:                             r65 = _env_r65_slot36;
+  1443326:                             r66 = r65.subscribeTopics;
+  1443327:                             r68 = r66 == r45;
+  1443328:                             r65 = undefined;
+  1443329:                             if(r68) { _fun35908_ip = 5902; continue _fun35908 }
+  1443330: case 5897:
+  1443331:                             r65 = r66.length;
+  1443332: case 5902:
+  1443333:                             r67 = r65 > r56;
+  1443334: case 5906:
+  1443335:                             r65 = _closure1_slot19;
+  1443336:                             r66 = _closure1_slot20;
+  1443337:                             r58[3] = r67;
+  1443338:                             r67 = _env_r65_slot37;
+  1443339:                             r58[4] = r67;
+  1443340:                             r67 = _env_r65_slot38;
+  1443341:                             r58[5] = r67;
+  1443342:                             r67 = _env_r65_slot45;
+  1443343:                             r58[6] = r67;
+  1443344:                             r67 = _env_r65_slot48;
+  1443345:                             r67 = r67.length;
+  1443346:                             r58[7] = r67;
+  1443347:                             r67 = _env_r66_slot38;
+  1443348:                             r68 = r67.getCustomDecoders;
+  1443349:                             r67 = _env_r65_slot1;
+  1443350:                             r67 = r68.bind(r55)(r67);
+  1443351:                             r67 = r67.length;
+  1443352:                             r58[8] = r67;
+  1443353:                             r67 = _env_r66_slot38;
+  1443354:                             r68 = r67.getRecordOnBoot;
+  1443355:                             r67 = _env_r65_slot1;
+  1443356:                             r67 = r68.bind(r55)(r67);
+  1443357:                             r58[9] = r67;
+  1443358:                             r67 = _env_r65_slot17;
+  1443359:                             r67 = r67 != r45;
+  1443360:                             r58[10] = r67;
+  1443361:                             r67 = _env_r65_slot40;
+  1443362:                             r58[11] = r67;
+  1443363:                             r66 = _env_r66_slot38;
+  1443364:                             r67 = r66.getUncalibrated;
+  1443365:                             r66 = _env_r65_slot1;
+  1443366:                             r66 = r67.bind(r55)(r66);
+  1443367:                             r58[12] = r66;
+  1443368:                             r66 = _env_r65_slot64;
+  1443369:                             r58[13] = r66;
+  1443370:                             r65 = _env_r65_slot11;
+  1443371:                             r58[14] = r65;
+  1443372:                             r111 = undefined;
+  1443373:                             r110 = r63;
+  1443374:                             r109 = r62;
+  1443375:                             r108 = r61;
+  1443376:                             r107 = r60;
+  1443377:                             r106 = r59;
+  1443378:                             r105 = r58;
+  1443379:                             r59 = r112[r64](r111, r110, r109, r108, r107, r106, r105);
+  1443380:                             _closure1_slot23 = r44;
+  1443381:                             r2 = r5;
+  1443382:                             _closure1_slot24 = r5;
+  1443383: case 6100: // try_end12
+  1443384:                             r58 = {'value': null, 'done': false};
+  1443385:                             r58[0] = r59;
+  1443386:                             return r58;
+  1443387: case 6112: // try_start_13
+  1443388:                             r58 = _closure1_slot20;
+  1443389:                             r58 = _closure0_slot13;
+  1443390:                             r59 = r58.Alert;
+  1443391:                             r58 = r59.alert;
+  1443392:                             r58 = r58.bind(r59)(r46, r47);
+  1443393:                             r2 = r7;
+  1443394:                             _closure1_slot24 = r7;
+  1443395: case 6143: // try_end13
+  1443396:                             r58 = {'value': undefined, 'done': true};
+  1443397:                             return r58;
+  1443398: case 6151: // try_start_14
+  1443399:                             r2 = r7;
+  1443400:                             _closure1_slot24 = r7;
+  1443401: case 6158: // try_end14
+  1443402:                             r58 = {'value': null, 'done': true};
+  1443403:                             r58[0] = r0;
+  1443404:                             return r58;
+  1443405: case 6170: // try_start_15
+  1443406:                             r2 = r7;
+  1443407:                             _closure1_slot24 = r7;
+  1443408:                             throw r0;
+  1443409: case 6179:
+  1443410:                             if(!(r3 !== r5)) { _fun35908_ip = 6922; continue _fun35908 }
+  1443411: case 6186:
+  1443412:                             if(!(r3 !== r4)) { _fun35908_ip = 6903; continue _fun35908 }
+  1443413: case 6193:
+  1443414:                             var _closure1_slot20 = r48;
+  1443415:                             var _closure1_slot19 = r66;
+  1443416:                             r58 = _closure1_slot0;
+  1443417:                             var _closure1_slot0 = r58;
+  1443418:                             r60 = _closure1_slot1;
+  1443419:                             var _closure1_slot1 = r60;
+  1443420:                             r58 = _closure1_slot2;
+  1443421:                             var _closure1_slot2 = r58;
+  1443422:                             r58 = _closure1_slot3;
+  1443423:                             var _closure1_slot3 = r58;
+  1443424:                             r58 = _closure1_slot4;
+  1443425:                             var _closure1_slot4 = r58;
+  1443426:                             r58 = _closure1_slot5;
+  1443427:                             var _closure1_slot5 = r58;
+  1443428:                             r58 = _closure1_slot6;
+  1443429:                             var _closure1_slot6 = r58;
+  1443430:                             r58 = _closure1_slot7;
+  1443431:                             var _closure1_slot7 = r58;
+  1443432:                             r59 = _closure1_slot8;
+  1443433:                             var _closure1_slot8 = r59;
+  1443434:                             r59 = _closure1_slot9;
+  1443435:                             var _closure1_slot9 = r59;
+  1443436:                             r59 = _closure1_slot10;
+  1443437:                             var _closure1_slot10 = r59;
+  1443438:                             var _closure1_slot11 = r55;
+  1443439:                             var _closure1_slot12 = r55;
+  1443440:                             var _closure1_slot13 = r55;
+  1443441:                             var _closure1_slot14 = r55;
+  1443442:                             var _closure1_slot15 = r55;
+  1443443:                             var _closure1_slot16 = r55;
+  1443444:                             var _closure1_slot17 = r55;
+  1443445:                             var _closure1_slot18 = r55;
+  1443446:                             var _closure1_slot19 = r55;
+  1443447:                             var _closure1_slot20 = r55;
+  1443448:                             var _closure1_slot21 = r55;
+  1443449:                             var _closure1_slot22 = r55;
+  1443450:                             var _closure1_slot23 = r55;
+  1443451:                             var _closure1_slot24 = r55;
+  1443452:                             var _closure1_slot25 = r55;
+  1443453:                             var _closure1_slot26 = r55;
+  1443454:                             var _closure1_slot27 = r55;
+  1443455:                             var _closure1_slot28 = r55;
+  1443456:                             var _closure1_slot29 = r55;
+  1443457:                             var _closure1_slot30 = r55;
+  1443458:                             var _closure1_slot31 = r55;
+  1443459:                             var _closure1_slot32 = r55;
+  1443460:                             var _closure1_slot33 = r55;
+  1443461:                             var _closure1_slot34 = r55;
+  1443462:                             var _closure1_slot35 = r55;
+  1443463:                             var _closure1_slot36 = r55;
+  1443464:                             var _closure1_slot37 = r55;
+  1443465:                             var _closure1_slot38 = r55;
+  1443466:                             var _closure1_slot39 = r55;
+  1443467:                             var _closure1_slot40 = r55;
+  1443468:                             var _closure1_slot41 = r55;
+  1443469:                             var _closure1_slot42 = r55;
+  1443470:                             var _closure1_slot43 = r55;
+  1443471:                             var _closure1_slot44 = r55;
+  1443472:                             var _closure1_slot45 = r55;
+  1443473:                             var _closure1_slot46 = r55;
+  1443474:                             var _closure1_slot47 = r55;
+  1443475:                             var _closure1_slot48 = r55;
+  1443476:                             var _closure1_slot49 = r55;
+  1443477:                             var _closure1_slot50 = r55;
+  1443478:                             var _closure1_slot51 = r55;
+  1443479:                             var _closure1_slot52 = r55;
+  1443480:                             var _closure1_slot53 = r55;
+  1443481:                             var _closure1_slot54 = r55;
+  1443482:                             var _closure1_slot55 = r55;
+  1443483:                             var _closure1_slot56 = r55;
+  1443484:                             var _closure1_slot57 = r55;
+  1443485:                             var _closure1_slot58 = r55;
+  1443486:                             var _closure1_slot59 = r55;
+  1443487:                             var _closure1_slot60 = r55;
+  1443488:                             var _closure1_slot61 = r55;
+  1443489:                             var _closure1_slot62 = r55;
+  1443490:                             var _closure1_slot63 = r55;
+  1443491:                             var _closure1_slot64 = r55;
+  1443492:                             var _closure1_slot65 = r55;
+  1443493:                             var _closure1_slot66 = r55;
+  1443494:                             var _closure1_slot67 = r55;
+  1443495:                             var _closure1_slot68 = r55;
+  1443496:                             var _closure1_slot69 = r55;
+  1443497:                             var _closure1_slot70 = r55;
+  1443498:                             var _closure1_slot71 = r55;
+  1443499:                             var _closure1_slot72 = r55;
+  1443500:                             var _closure1_slot73 = r55;
 ~~~
 
 ### Sensor event normalization and timestamp path — pseudo-source 1,438,060–1,438,300
@@ -3825,7 +5825,7 @@ The following windows are retained intact so that callers, guards, state setters
   1447950: case 39: // try_start_0
 ~~~
 
-### Sensor item enable handler and active-recording props — pseudo-source 1,450,900–1,451,280
+### Sensor item enable handler, recording guard and active-recording props — pseudo-source 1,450,900–1,451,700
 
 ~~~text
   1450900: case 0:
@@ -4209,6 +6209,537 @@ The following windows are retained intact so that callers, guards, state setters
   1451278:                             };
   1451279:                             r4[4] = r13;
   1451280:                             r13 = _closure1_slot1;
+  1451281:                             r4[5] = r13;
+  1451282:                             r15 = _closure1_slot21;
+  1451283:                             r3 = null;
+  1451284:                             r2 = r15 == r3;
+  1451285:                             r13 = undefined;
+  1451286:                             if(r2) { _fun30416_ip = 293; continue _fun30416 }
+  1451287: case 284:
+  1451288:                             r14 = r8.title;
+  1451289:                             r13 = r15[r14];
+  1451290: case 293:
+  1451291:                             r4[6] = r13;
+  1451292:                             r10 = async function() { // Original name: requestPermission, environment: r10
+  1451293:                                 r0 = undefined;
+  1451294:                                 r1 = undefined;
+  1451295:                                 r1 = arguments;
+  1451296:                                 r4 = r1;
+  1451297:                                 r3 = makeAsyncIterator;
+  1451298:                                 r2 = function* () { // Original name: ?anon_0_requestPermission, environment: r1
+  1451299:                                     r0 = 0;
+  1451300:                                     var _closure3_slot2 = r0;
+  1451301:                                     var _closure3_slot3 = r0;
+  1451302:                                     r1 = function* () { // Original name: ?anon_0_requestPermission, environment: r1
+  1451303:                                         _fun39155: for(var _fun39155_ip = 0; ; ) switch(_fun39155_ip) {
+  1451304: case 0:
+  1451305:                                             r0 = _closure3_slot3;
+  1451306:                                             r2 = r0;
+  1451307:                                             r4 = 2;
+  1451308:                                             if(!(r0 !== r4)) { _fun39155_ip = 291; continue _fun39155 }
+  1451309: case 20:
+  1451310:                                             r0 = arguments[1];
+  1451311:                                             r3 = arguments[0];
+  1451312:                                             r5 = r2;
+  1451313:                                             r6 = 3;
+  1451314:                                             if(!(r5 !== r6)) { _fun39155_ip = 258; continue _fun39155 }
+  1451315: case 39: // try_start_0
+  1451316:                                             r2 = r4;
+  1451317:                                             _closure3_slot3 = r4;
+  1451318:                                             r5 = _closure3_slot2;
+  1451319:                                             r8 = 0;
+  1451320:                                             if(!(r8 !== r5)) { _fun39155_ip = 176; continue _fun39155 }
+  1451321: case 56:
+  1451322:                                             r5 = 1;
+  1451323:                                             if(!(r3 !== r5)) { _fun39155_ip = 167; continue _fun39155 }
+  1451324: case 63:
+  1451325:                                             if(!(r3 !== r4)) { _fun39155_ip = 148; continue _fun39155 }
+  1451326: case 67:
+  1451327:                                             r5 = _closure3_slot0;
+  1451328:                                             r7 = _closure3_slot1;
+  1451329:                                             _env_r5_slot0 = r0;
+  1451330:                                             r10 = _closure2_slot22;
+  1451331:                                             r9 = {};
+  1451332:                                             r12 = _closure2_slot21;
+  1451333:                                             r13 = r9;
+  1451334:                                             r11 = copyDataProperties(r14, r13);
+  1451335:                                             r7 = _env_r7_slot0;
+  1451336:                                             r11 = r7.title;
+  1451337:                                             r7 = _env_r5_slot0;
+  1451338:                                             r9[11] = r7;
+  1451339:                                             r7 = undefined;
+  1451340:                                             r7 = r10.bind(r7)(r9);
+  1451341:                                             r7 = _env_r5_slot0;
+  1451342:                                             r2 = r6;
+  1451343:                                             _closure3_slot3 = r6;
+  1451344: case 136: // try_end0
+  1451345:                                             r5 = {'value': null, 'done': true};
+  1451346:                                             r5[0] = r7;
+  1451347:                                             return r5;
+  1451348: case 148: // try_start_1
+  1451349:                                             r2 = r6;
+  1451350:                                             _closure3_slot3 = r6;
+  1451351: case 155: // try_end1
+  1451352:                                             r5 = {'value': null, 'done': true};
+  1451353:                                             r5[0] = r0;
+  1451354:                                             return r5;
+  1451355: case 167: // try_start_2
+  1451356:                                             r2 = r6;
+  1451357:                                             _closure3_slot3 = r6;
+  1451358:                                             throw r0;
+  1451359: case 176:
+  1451360:                                             var _closure3_slot1 = r5;
+  1451361:                                             var _closure3_slot0 = r9;
+  1451362:                                             r7 = undefined;
+  1451363:                                             var _closure4_slot0 = r7;
+  1451364:                                             r7 = _closure1_slot161;
+  1451365:                                             r5 = _closure2_slot0;
+  1451366:                                             r5 = r5.title;
+  1451367:                                             r7 = r7.bind(r8)(r5);
+  1451368:                                             r5 = 1;
+  1451369:                                             _closure3_slot2 = r5;
+  1451370:                                             r2 = r5;
+  1451371:                                             _closure3_slot3 = r5;
+  1451372: case 235: // try_end2
+  1451373:                                             r5 = {'value': null, 'done': false};
+  1451374:                                             r5[0] = r7;
+  1451375:                                             return r5;
+  1451376: case 247: // catch_target0 // catch_target1 // catch_target2
+  1451377:                                             CatchBlockStart(arg_register=5);
+  1451378:                                             r2 = r6;
+  1451379:                                             _closure3_slot3 = r6;
+  1451380:                                             throw r5;
+  1451381: case 258:
+  1451382:                                             r5 = 1;
+  1451383:                                             if(!(r3 !== r5)) { _fun39155_ip = 289; continue _fun39155 }
+  1451384: case 265:
+  1451385:                                             if(!(r3 !== r4)) { _fun39155_ip = 277; continue _fun39155 }
+  1451386: case 269:
+  1451387:                                             r3 = {'value': undefined, 'done': true};
+  1451388:                                             return r3;
+  1451389: case 277:
+  1451390:                                             r3 = {'value': null, 'done': true};
+  1451391:                                             r3[0] = r0;
+  1451392:                                             return r3;
+  1451393: case 289:
+  1451394:                                             throw r0;
+  1451395: case 291:
+  1451396:                                             r0 = 3;
+  1451397:                                             r2 = r0;
+  1451398:                                             _closure3_slot3 = r0;
+  1451399:                                             r13 = 'Generator functions may not be called on executing generators';
+  1451400:                                             r0 = throwTypeError(r14);
+  1451401:                                         }
+  1451402:                                     };
+  1451403:                                     return r1;
+  1451404:                                 };
+  1451405:                                 r1 = this;
+  1451406:                                 r1 = r3.bind(r0)(r2, r1, r4);
+  1451407:                                 return r1;
+  1451408:                             };
+  1451409:                             r4[7] = r10;
+  1451410:                             r13 = r11.getSensorSpeed;
+  1451411:                             r10 = r8.title;
+  1451412:                             r10 = r13.bind(r1)(r12, r10);
+  1451413:                             r4[8] = r10;
+  1451414:                             r10 = _closure1_slot29;
+  1451415:                             r4[9] = r10;
+  1451416:                             r10 = {'ref': null, 'flash': null, 'cameraType': null, 'isAudioEnabled': null, 'mode': null, 'quality': null, 'fps': null, 'depth': null, 'lensOrder': null};
+  1451417:                             r13 = _closure1_slot34;
+  1451418:                             r10[0] = r13;
+  1451419:                             r13 = r11.getFlash;
+  1451420:                             r15 = r13.bind(r1)(r12);
+  1451421:                             r13 = r11.getCameraMode;
+  1451422:                             r16 = r13.bind(r1)(r12);
+  1451423:                             r14 = 'Video';
+  1451424:                             r13 = r15;
+  1451425:                             if(!(r16 === r14)) { _fun30416_ip = 397; continue _fun30416 }
+  1451426: case 382:
+  1451427:                             r14 = 'On';
+  1451428:                             r13 = r15;
+  1451429:                             if(!(r13 === r14)) { _fun30416_ip = 397; continue _fun30416 }
+  1451430: case 393:
+  1451431:                             r13 = 'Torch';
+  1451432: case 397:
+  1451433:                             r10[1] = r13;
+  1451434:                             r13 = r11.getCameraType;
+  1451435:                             r13 = r13.bind(r1)(r12);
+  1451436:                             r10[2] = r13;
+  1451437:                             r13 = _closure1_slot39;
+  1451438:                             r10[3] = r13;
+  1451439:                             r13 = r11.getCameraMode;
+  1451440:                             r13 = r13.bind(r1)(r12);
+  1451441:                             r10[4] = r13;
+  1451442:                             r13 = _closure1_slot36;
+  1451443:                             r10[5] = r13;
+  1451444:                             r13 = r11.getCameraFps;
+  1451445:                             r13 = r13.bind(r1)(r12);
+  1451446:                             r10[6] = r13;
+  1451447:                             r13 = r11.getCameraDepth;
+  1451448:                             r13 = r13.bind(r1)(r12);
+  1451449:                             r10[7] = r13;
+  1451450:                             r11 = r11.getCameraLensOrder;
+  1451451:                             r11 = r11.bind(r1)(r12);
+  1451452:                             r10[8] = r11;
+  1451453:                             r4[10] = r10;
+  1451454:                             r2 = _closure1_slot43;
+  1451455:                             r4[11] = r2;
+  1451456:                             r10 = _closure1_slot25;
+  1451457:                             r4[12] = r10;
+  1451458:                             r9 = _closure0_slot105;
+  1451459:                             r8 = r8.title;
+  1451460:                             r8 = r9[r8];
+  1451461:                             if(!(r8 == r3)) { _fun30416_ip = 533; continue _fun30416 }
+  1451462: case 529:
+  1451463:                             r8 = new Array(0);
+  1451464: case 533:
+  1451465:                             r4[13] = r8;
+  1451466:                             r7 = _closure1_slot35;
+  1451467:                             r4[14] = r7;
+  1451468:                             r4 = r6.bind(r1)(r5, r4);
+  1451469:                             return r4;
+  1451470:                         }
+  1451471:                     };
+  1451472:                     r16[6] = r30;
+  1451473:                     r30 = function(a0) { // Original name: renderSectionFooter, environment: r22
+  1451474:                         _fun30417: for(var _fun30417_ip = 0; ; ) switch(_fun30417_ip) {
+  1451475: case 0:
+  1451476:                             r1 = a0;
+  1451477:                             r1 = r1.section;
+  1451478:                             r11 = r1.footer;
+  1451479:                             if(!r11) { _fun30417_ip = 268; continue _fun30417 }
+  1451480: case 21:
+  1451481:                             r1 = _closure1_slot1;
+  1451482:                             if(r1) { _fun30417_ip = 268; continue _fun30417 }
+  1451483: case 34:
+  1451484:                             r9 = _closure0_slot64;
+  1451485:                             r3 = r9.jsx;
+  1451486:                             r8 = _closure0_slot13;
+  1451487:                             r2 = r8.View;
+  1451488:                             r1 = {'style': null, 'children': null};
+  1451489:                             r4 = _closure0_slot176;
+  1451490:                             r1[0] = r4;
+  1451491:                             r6 = r9.jsxs;
+  1451492:                             r5 = r8.TouchableOpacity;
+  1451493:                             r4 = {'style': null, 'onPress': null, 'disabled': null, 'children': null};
+  1451494:                             r10 = {'flexDirection': 'row', 'alignItems': 'center', 'justifyContent': 'center', 'paddingVertical': 25};
+  1451495:                             r4[0] = r10;
+  1451496:                             r10 = function() { // Original name: onPress, environment: r7
+  1451497:                                 r17 = _closure1_slot10;
+  1451498:                                 r16 = _closure1_slot11;
+  1451499:                                 r14 = _closure1_slot58;
+  1451500:                                 r10 = _closure1_slot59;
+  1451501:                                 r4 = _closure0_slot42;
+  1451502:                                 r5 = r4.startScan;
+  1451503:                                 r12 = 1000;
+  1451504:                                 r13 = null;
+  1451505:                                 r3 = undefined;
+  1451506:                                 r15 = new Array(0);
+  1451507:                                 r9 = 'Off';
+  1451508:                                 r11 = r10 !== r9;
+  1451509:                                 r18 = undefined;
+  1451510:                                 r4 = r19[r5](r18, r17, r16, r15, r14, r13, r12, r11);
+  1451511:                                 return r3;
+  1451512:                             };
+  1451513:                             r4[1] = r10;
+  1451514:                             r7 = _closure1_slot10;
+  1451515:                             r4[2] = r7;
+  1451516:                             r12 = r9.jsx;
+  1451517:                             r7 = _closure0_slot2;
+  1451518:                             r10 = r7.default;
+  1451519:                             r7 = {'name': 'bluetooth', 'size': 20, 'color': null};
+  1451520:                             r13 = _closure0_slot33;
+  1451521:                             r14 = r13.default;
+  1451522:                             r14 = r14.grey3;
+  1451523:                             r7[2] = r14;
+  1451524:                             r0 = undefined;
+  1451525:                             r10 = r12.bind(r0)(r10, r7);
+  1451526:                             r7 = new Array(2);
+  1451527:                             r7[0] = r10;
+  1451528:                             r10 = r9.jsx;
+  1451529:                             r9 = r8.Text;
+  1451530:                             r8 = {'style': null, 'children': null};
+  1451531:                             r12 = {'maxWidth': '80%', 'color': null, 'fontSize': 15, 'fontFamily': null, 'marginLeft': 5};
+  1451532:                             r14 = r13.default;
+  1451533:                             r14 = r14.grey3;
+  1451534:                             r12[1] = r14;
+  1451535:                             r13 = r13.default;
+  1451536:                             r13 = r13.boldFont;
+  1451537:                             r12[3] = r13;
+  1451538:                             r8[0] = r12;
+  1451539:                             r8[1] = r11;
+  1451540:                             r8 = r10.bind(r0)(r9, r8);
+  1451541:                             r7[1] = r8;
+  1451542:                             r4[3] = r7;
+  1451543:                             r4 = r6.bind(r0)(r5, r4);
+  1451544:                             r1[1] = r4;
+  1451545:                             r1 = r3.bind(r0)(r2, r1);
+  1451546:                             return r1;
+  1451547: case 268:
+  1451548:                             r0 = null;
+  1451549:                             return r0;
+  1451550:                         }
+  1451551:                     };
+  1451552:                     r16[7] = r30;
+  1451553:                     r30 = function(a0) { // Original name: renderSectionHeader, environment: r22
+  1451554:                         _fun30418: for(var _fun30418_ip = 0; ; ) switch(_fun30418_ip) {
+  1451555: case 0:
+  1451556:                             r3 = a0;
+  1451557:                             r3 = r3.section;
+  1451558:                             r14 = r3.title;
+  1451559:                             r9 = r3.refreshable;
+  1451560:                             r18 = _closure0_slot64;
+  1451561:                             r5 = r18.jsxs;
+  1451562:                             r17 = _closure0_slot13;
+  1451563:                             r4 = r17.View;
+  1451564:                             r3 = {'style': null, 'children': null};
+  1451565:                             r10 = _closure0_slot177;
+  1451566:                             r6 = r10.headerView;
+  1451567:                             r3[0] = r6;
+  1451568:                             r8 = r18.jsx;
+  1451569:                             r7 = r17.Text;
+  1451570:                             r6 = {'style': null, 'children': null};
+  1451571:                             r10 = r10.header;
+  1451572:                             r6[0] = r10;
+  1451573:                             r11 = _closure0_slot94;
+  1451574:                             r12 = r11[r14];
+  1451575:                             r10 = r14;
+  1451576:                             if(!r12) { _fun30418_ip = 146; continue _fun30418 }
+  1451577: case 101:
+  1451578:                             r12 = _closure0_slot29;
+  1451579:                             r13 = r12.i18n;
+  1451580:                             r12 = r13.t;
+  1451581:                             r15 = r11[r14];
+  1451582:                             r11 = global;
+  1451583:                             r11 = r11.HermesInternal;
+  1451584:                             r14 = r11.concat;
+  1451585:                             r11 = 'logger.sectionTitles.';
+  1451586:                             r11 = r14.bind(r11)(r15);
+  1451587:                             r10 = r12.bind(r13)(r11);
+  1451588: case 146:
+  1451589:                             r6[1] = r10;
+  1451590:                             r1 = undefined;
+  1451591:                             r7 = r8.bind(r1)(r7, r6);
+  1451592:                             r6 = new Array(2);
+  1451593:                             r6[0] = r7;
+  1451594:                             r12 = _closure0_slot51;
+  1451595:                             r8 = r12.renderIf;
+  1451596:                             if(!r9) { _fun30418_ip = 189; continue _fun30418 }
+  1451597: case 182:
+  1451598:                             r7 = _closure1_slot1;
+  1451599:                             r9 = !r7;
+  1451600: case 189:
+  1451601:                             r11 = r18.jsxs;
+  1451602:                             r10 = r17.View;
+  1451603:                             r7 = {'style': null, 'children': null};
+  1451604:                             r13 = {'flexDirection': 'row'};
+  1451605:                             r7[0] = r13;
+  1451606:                             r13 = r12.renderIf;
+  1451607:                             r12 = _closure1_slot60;
+  1451608:                             r12 = r12[r0];
+  1451609:                             r12 = r12.data;
+  1451610:                             r12 = r12.length;
+  1451611:                             r0 = 0;
+  1451612:                             r2 = r12 > r0;
+  1451613:                             r15 = r18.jsxs;
+  1451614:                             r14 = r17.TouchableOpacity;
+  1451615:                             r12 = {'style': null, 'onPressIn': null, 'children': null};
+  1451616:                             r16 = {'marginRight': 20, 'flexDirection': 'row', 'alignItems': 'center'};
+  1451617:                             r12[0] = r16;
+  1451618:                             r16 = function() { // Original name: onPressIn, environment: r19
+  1451619:                                 r3 = _closure0_slot42;
+  1451620:                                 r3 = r3.clearSensors;
+  1451621:                                 r1 = undefined;
+  1451622:                                 r3 = r3.bind(r1)();
+  1451623:                                 r3 = _closure1_slot16;
+  1451624:                                 r2 = _closure1_slot15;
+  1451625:                                 r0 = 1;
+  1451626:                                 r2 = r2 + r0;
+  1451627:                                 r2 = r3.bind(r1)(r2);
+  1451628:                                 return r1;
+  1451629:                             };
+  1451630:                             r12[1] = r16;
+  1451631:                             r24 = r18.jsx;
+  1451632:                             r16 = _closure0_slot1;
+  1451633:                             r22 = r16.default;
+  1451634:                             r20 = {'name': 'eraser', 'size': 15, 'color': null};
+  1451635:                             r23 = _closure0_slot33;
+  1451636:                             r25 = r23.default;
+  1451637:                             r25 = r25.grey3;
+  1451638:                             r20[2] = r25;
+  1451639:                             r22 = r24.bind(r1)(r22, r20);
+  1451640:                             r20 = new Array(2);
+  1451641:                             r20[0] = r22;
+  1451642:                             r25 = r18.jsx;
+  1451643:                             r24 = r17.Text;
+  1451644:                             r22 = {'style': null, 'children': null};
+  1451645:                             r26 = {'fontSize': 15, 'color': null, 'fontFamily': null, 'marginLeft': 5};
+  1451646:                             r27 = r23.default;
+  1451647:                             r27 = r27.grey3;
+  1451648:                             r26[1] = r27;
+  1451649:                             r27 = r23.default;
+  1451650:                             r27 = r27.boldFont;
+  1451651:                             r26[2] = r27;
+  1451652:                             r22[0] = r26;
+  1451653:                             r21 = _closure0_slot29;
+  1451654:                             r28 = r21.i18n;
+  1451655:                             r27 = r28.t;
+  1451656:                             r26 = 'logger.clear';
+  1451657:                             r26 = r27.bind(r28)(r26);
+  1451658:                             r22[1] = r26;
+  1451659:                             r22 = r25.bind(r1)(r24, r22);
+  1451660:                             r20[1] = r22;
+  1451661:                             r12[2] = r20;
+  1451662:                             r12 = r15.bind(r1)(r14, r12);
+  1451663:                             r13 = r13.bind(r1)(r2, r12);
+  1451664:                             r12 = new Array(2);
+  1451665:                             r12[0] = r13;
+  1451666:                             r15 = r18.jsxs;
+  1451667:                             r14 = r17.TouchableOpacity;
+  1451668:                             r13 = {'style': null, 'onPressIn': null, 'children': null};
+  1451669:                             r20 = {'marginRight': 10, 'flexDirection': 'row', 'alignItems': 'center'};
+  1451670:                             r13[0] = r20;
+  1451671:                             r20 = function() { // Original name: onPressIn, environment: r19
+  1451672:                                 r17 = _closure1_slot10;
+  1451673:                                 r16 = _closure1_slot11;
+  1451674:                                 r14 = _closure1_slot58;
+  1451675:                                 r10 = _closure1_slot59;
+  1451676:                                 r4 = _closure0_slot42;
+  1451677:                                 r5 = r4.startScan;
+  1451678:                                 r12 = 1000;
+  1451679:                                 r13 = null;
+  1451680:                                 r3 = undefined;
+  1451681:                                 r15 = new Array(0);
+  1451682:                                 r9 = 'Off';
+  1451683:                                 r11 = r10 !== r9;
+  1451684:                                 r18 = undefined;
+  1451685:                                 r4 = r19[r5](r18, r17, r16, r15, r14, r13, r12, r11);
+  1451686:                                 return r3;
+  1451687:                             };
+  1451688:                             r13[1] = r20;
+  1451689:                             r20 = _closure1_slot10;
+  1451690:                             r24 = r18.jsx;
+  1451691:                             if(r20) { _fun30418_ip = 543; continue _fun30418 }
+  1451692: case 506:
+  1451693:                             r19 = r16.default;
+  1451694:                             r16 = {'name': 'sync', 'size': 15, 'color': null};
+  1451695:                             r22 = r23.default;
+  1451696:                             r22 = r22.grey3;
+  1451697:                             r16[2] = r22;
+  1451698:                             r19 = r24.bind(r1)(r19, r16);
+  1451699:                             _fun30418_ip = 579; continue _fun30418;
+  1451700: case 543:
+~~~
+
+### Live sensor configuration-change dispatcher — pseudo-source 1,470,430–1,470,535
+
+~~~text
+  1470430:                                 r17 = r6.MAX_TAG_LENGTH;
+  1470431:                                 r6 = global;
+  1470432:                                 r6 = r6.HermesInternal;
+  1470433:                                 r11 = r6.concat;
+  1470434:                                 r16 = ' characters and was not added';
+  1470435:                                 r18 = '" is longer than ';
+  1470436:                                 r20 = 'Tag "';
+  1470437:                                 r19 = r10;
+  1470438:                                 r6 = r21[r11](r20, r19, r18, r17, r16);
+  1470439:                                 r6 = r7.bind(r2)(r6);
+  1470440:                                 return r2;
+  1470441: case 1285:
+  1470442:                                 r6 = _closure0_slot7;
+  1470443:                                 r7 = r6.addLogLine;
+  1470444:                                 r6 = global;
+  1470445:                                 r6 = r6.HermesInternal;
+  1470446:                                 r9 = r6.concat;
+  1470447:                                 r8 = '" is reserved and was not added';
+  1470448:                                 r6 = 'Tag "';
+  1470449:                                 r6 = r9.bind(r6)(r10, r8);
+  1470450:                                 r6 = r7.bind(r2)(r6);
+  1470451:                                 return r2;
+  1470452: case 1329:
+  1470453:                                 return r2;
+  1470454: case 1331:
+  1470455:                                 r7 = r5.sensor;
+  1470456:                                 r6 = 'accel, grav, gyro, orient & mag';
+  1470457:                                 if(!(r7 !== r6)) { _fun36020_ip = 1401; continue _fun36020 }
+  1470458: case 1345:
+  1470459:                                 r7 = r5.sensor;
+  1470460:                                 r6 = 'barometer';
+  1470461:                                 if(!(r7 !== r6)) { _fun36020_ip = 1389; continue _fun36020 }
+  1470462: case 1359:
+  1470463:                                 r9 = new Array(0);
+  1470464:                                 r7 = r5.sensor;
+  1470465:                                 r6 = 'location';
+  1470466:                                 if(!(r7 === r6)) { _fun36020_ip = 1411; continue _fun36020 }
+  1470467: case 1377:
+  1470468:                                 r9 = ['location', 'locationnetwork', 'locationgps'];
+  1470469:                                 _fun36020_ip = 1411; continue _fun36020;
+  1470470: case 1389:
+  1470471:                                 r9 = ['barometer'];
+  1470472:                                 _fun36020_ip = 1411; continue _fun36020;
+  1470473: case 1401:
+  1470474:                                 r9 = ['accelerometer', 'accelerometeruncalibrated', 'gravity', 'gyroscope', 'gyroscopeuncalibrated', 'orientation', 'totalacceleration', 'magnetometer', 'magnetometeruncalibrated'];
+  1470475: case 1411:
+  1470476:                                 r7 = r5.sensor;
+  1470477:                                 r6 = 'microphone';
+  1470478:                                 if(!(r7 !== r6)) { _fun36020_ip = 1492; continue _fun36020 }
+  1470479: case 1425:
+  1470480:                                 r7 = global;
+  1470481:                                 r8 = r7.parseInt;
+  1470482:                                 r7 = r5.sampling;
+  1470483:                                 r2 = undefined;
+  1470484:                                 r7 = r8.bind(r2)(r7);
+  1470485:                                 var _closure1_slot0 = r7;
+  1470486:                                 r7 = _closure0_slot1;
+  1470487:                                 r7 = r7.adjustFrequency;
+  1470488:                                 r8 = r9.map;
+  1470489:                                 r6 = function(a0) { // Environment: r6
+  1470490:                                     r0 = {'name': null, 'sampleFrequencyMs': null};
+  1470491:                                     r1 = a0;
+  1470492:                                     r0[0] = r1;
+  1470493:                                     r1 = _closure1_slot0;
+  1470494:                                     r0[1] = r1;
+  1470495:                                     return r0;
+  1470496:                                 };
+  1470497:                                 r6 = r8.bind(r9)(r6);
+  1470498:                                 r6 = r7.bind(r2)(r6);
+  1470499:                                 _fun36020_ip = 1618; continue _fun36020;
+  1470500: case 1492:
+  1470501:                                 r7 = r5.sampling;
+  1470502:                                 r6 = 'pause';
+  1470503:                                 if(!(r7 !== r6)) { _fun36020_ip = 1570; continue _fun36020 }
+  1470504: case 1506:
+  1470505:                                 r6 = r5.sampling;
+  1470506:                                 r5 = 'resume';
+  1470507:                                 if(!(r6 === r5)) { _fun36020_ip = 1618; continue _fun36020 }
+  1470508: case 1520:
+  1470509:                                 r3 = _closure0_slot33;
+  1470510:                                 r2 = true;
+  1470511:                                 if(!(r3 === r2)) { _fun36020_ip = 1618; continue _fun36020 }
+  1470512: case 1530:
+  1470513:                                 r2 = false;
+  1470514:                                 _closure0_slot33 = r2;
+  1470515:                                 r5 = _closure0_slot2;
+  1470516:                                 r6 = r5.recording;
+  1470517:                                 r2 = null;
+  1470518:                                 if(!(r6 != r2)) { _fun36020_ip = 1618; continue _fun36020 }
+  1470519: case 1552:
+  1470520:                                 r6 = r5.recording;
+  1470521:                                 r5 = r6.record;
+  1470522:                                 r5 = r5.bind(r6)();
+  1470523:                                 _fun36020_ip = 1618; continue _fun36020;
+  1470524: case 1570:
+  1470525:                                 r3 = _closure0_slot33;
+  1470526:                                 r2 = false;
+  1470527:                                 if(!(r3 === r2)) { _fun36020_ip = 1618; continue _fun36020 }
+  1470528: case 1580:
+  1470529:                                 r2 = true;
+  1470530:                                 _closure0_slot33 = r2;
+  1470531:                                 r4 = _closure0_slot2;
+  1470532:                                 r5 = r4.recording;
+  1470533:                                 r2 = null;
+  1470534:                                 if(!(r5 != r2)) { _fun36020_ip = 1618; continue _fun36020 }
+  1470535: case 1602:
 ~~~
 
 ### Sensor item render/consumer — pseudo-source 1,453,650–1,454,200
@@ -4921,6 +7452,261 @@ These counts locate references throughout the bundle. Each row includes the near
 | 571,757 | line 571757: r11 = function(a0, a1) { // Original name: setIntervalToneType | r11 = function(a0, a1) { // Original name: setIntervalToneType |
 | 571,766 | line 571757: r11 = function(a0, a1) { // Original name: setIntervalToneType | r6['setIntervalToneType'] = r11; |
 | 1,185,697 | line 1185695: r45 = function(a0) { // Original name: setValue, environment: r12 | r3 = r1.setIntervalToneType; |
+
+### playIntervalTone — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,185,673 | line 1185671: r49 = function() { // Original name: onPress, environment: r12 | r2 = r1.playIntervalTone; |
+| 1,319,845 | line 1319845: r3 = function(a0) { // Original name: playIntervalTone, environment: r2 | r3 = function(a0) { // Original name: playIntervalTone, environment: r2 |
+| 1,319,862 | line 1319845: r3 = function(a0) { // Original name: playIntervalTone, environment: r2 | r6['playIntervalTone'] = r3; |
+| 1,441,457 | no nearby Original name marker | r2 = r1.playIntervalTone; |
+| 1,470,147 | no nearby Original name marker | r7 = r6.playIntervalTone; |
+| 1,525,367 | line 1525364: r17 = function(a0) { // Original name: onChange, environment: r16 | r1 = r1.playIntervalTone; |
+
+### getIntervalTone — 12 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,680 | line 571680: r11 = function(a0) { // Original name: getIntervalTone | r11 = function(a0) { // Original name: getIntervalTone |
+| 571,698 | line 571680: r11 = function(a0) { // Original name: getIntervalTone | r6['getIntervalTone'] = r11; |
+| 571,709 | line 571709: r11 = function(a0) { // Original name: getIntervalToneSeconds | r11 = function(a0) { // Original name: getIntervalToneSeconds |
+| 571,727 | line 571709: r11 = function(a0) { // Original name: getIntervalToneSeconds | r6['getIntervalToneSeconds'] = r11; |
+| 571,738 | line 571738: r11 = function(a0) { // Original name: getIntervalToneType | r11 = function(a0) { // Original name: getIntervalToneType |
+| 571,756 | line 571738: r11 = function(a0) { // Original name: getIntervalToneType | r6['getIntervalToneType'] = r11; |
+| 1,181,760 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getIntervalTone; |
+| 1,181,762 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getIntervalToneSeconds; |
+| 1,181,765 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r6 = r4.getIntervalToneType; |
+| 1,441,423 | no nearby Original name marker | r59 = r59.getIntervalTone; |
+| 1,441,431 | no nearby Original name marker | r61 = r59.getIntervalToneSeconds; |
+| 1,441,436 | no nearby Original name marker | r61 = r59.getIntervalToneType; |
+
+### getIntervalToneSeconds — 4 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,709 | line 571709: r11 = function(a0) { // Original name: getIntervalToneSeconds | r11 = function(a0) { // Original name: getIntervalToneSeconds |
+| 571,727 | line 571709: r11 = function(a0) { // Original name: getIntervalToneSeconds | r6['getIntervalToneSeconds'] = r11; |
+| 1,181,762 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getIntervalToneSeconds; |
+| 1,441,431 | no nearby Original name marker | r61 = r59.getIntervalToneSeconds; |
+
+### getIntervalToneType — 4 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,738 | line 571738: r11 = function(a0) { // Original name: getIntervalToneType | r11 = function(a0) { // Original name: getIntervalToneType |
+| 571,756 | line 571738: r11 = function(a0) { // Original name: getIntervalToneType | r6['getIntervalToneType'] = r11; |
+| 1,181,765 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r6 = r4.getIntervalToneType; |
+| 1,441,436 | no nearby Original name marker | r61 = r59.getIntervalToneType; |
+
+### getCheckpoint — 21 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,019 | line 573019: r8 = function(a0) { // Original name: getCheckpoint | r8 = function(a0) { // Original name: getCheckpoint |
+| 573,037 | line 573019: r8 = function(a0) { // Original name: getCheckpoint | r6['getCheckpoint'] = r8; |
+| 573,058 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r8 = function(a0) { // Original name: getCheckpointHours |
+| 573,076 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r6['getCheckpointHours'] = r8; |
+| 573,097 | line 573097: r8 = function(a0) { // Original name: getCheckpointMode | r8 = function(a0) { // Original name: getCheckpointMode |
+| 573,115 | line 573097: r8 = function(a0) { // Original name: getCheckpointMode | r6['getCheckpointMode'] = r8; |
+| 573,126 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 |
+| 573,181 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r6['getCheckpointScheduleLabel'] = r8; |
+| 1,174,053 | line 1174053: r2 = function() { // Original name: getCheckpointIntervalOptions, environment: r3 | r2 = function() { // Original name: getCheckpointIntervalOptions, environment: r3 |
+| 1,174,086 | line 1174086: r2 = function() { // Original name: getCheckpointModeOptions, environment: r3 | r2 = function() { // Original name: getCheckpointModeOptions, environment: r3 |
+| 1,181,682 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r0 = r4.getCheckpoint; |
+| 1,181,684 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r0 = r4.getCheckpointHours; |
+| 1,181,686 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r0 = r4.getCheckpointMode; |
+| 1,442,531 | no nearby Original name marker | r60 = r59.getCheckpoint; |
+| 1,442,541 | no nearby Original name marker | r61 = r60.getCheckpointHours; |
+| 1,442,549 | no nearby Original name marker | r59 = r59.getCheckpointMode; |
+| 1,442,594 | no nearby Original name marker | r61 = r60.getCheckpointHours; |
+| 1,447,245 | no nearby Original name marker | r0 = r3.getCheckpoint; |
+| 1,449,871 | no nearby Original name marker | r0 = r3.getCheckpointHours; |
+| 1,449,873 | no nearby Original name marker | r21 = r3.getCheckpointMode; |
+| 1,449,905 | no nearby Original name marker | r0 = r3.getCheckpointScheduleLabel; |
+
+### getCheckpointHours — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,058 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r8 = function(a0) { // Original name: getCheckpointHours |
+| 573,076 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r6['getCheckpointHours'] = r8; |
+| 1,181,684 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r0 = r4.getCheckpointHours; |
+| 1,442,541 | no nearby Original name marker | r61 = r60.getCheckpointHours; |
+| 1,442,594 | no nearby Original name marker | r61 = r60.getCheckpointHours; |
+| 1,449,871 | no nearby Original name marker | r0 = r3.getCheckpointHours; |
+
+### getCheckpointMode — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,097 | line 573097: r8 = function(a0) { // Original name: getCheckpointMode | r8 = function(a0) { // Original name: getCheckpointMode |
+| 573,115 | line 573097: r8 = function(a0) { // Original name: getCheckpointMode | r6['getCheckpointMode'] = r8; |
+| 1,174,086 | line 1174086: r2 = function() { // Original name: getCheckpointModeOptions, environment: r3 | r2 = function() { // Original name: getCheckpointModeOptions, environment: r3 |
+| 1,181,686 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r0 = r4.getCheckpointMode; |
+| 1,442,549 | no nearby Original name marker | r59 = r59.getCheckpointMode; |
+| 1,449,873 | no nearby Original name marker | r21 = r3.getCheckpointMode; |
+
+### getCameraMode — 8 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,825 | line 571825: r11 = function(a0) { // Original name: getCameraMode | r11 = function(a0) { // Original name: getCameraMode |
+| 571,843 | line 571825: r11 = function(a0) { // Original name: getCameraMode | r6['getCameraMode'] = r11; |
+| 1,174,253 | line 1174253: r2 = function() { // Original name: getCameraModeOptions, environment: r3 | r2 = function() { // Original name: getCameraModeOptions, environment: r3 |
+| 1,174,274 | line 1174274: r2 = function() { // Original name: getCameraModeValMap, environment: r3 | r2 = function() { // Original name: getCameraModeValMap, environment: r3 |
+| 1,181,715 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getCameraMode; |
+| 1,440,680 | line 1440587: r1 = function* (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) { // Original name: ?anon_2_runRecordingStart, environment: r1 | r60 = r59.getCameraMode; |
+| 1,451,421 | line 1451302: r1 = function* () { // Original name: ?anon_0_requestPermission, environment: r1 | r13 = r11.getCameraMode; |
+| 1,451,439 | line 1451302: r1 = function* () { // Original name: ?anon_0_requestPermission, environment: r1 | r13 = r11.getCameraMode; |
+
+### getCameraFps — 5 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,854 | line 571854: r11 = function(a0) { // Original name: getCameraFps | r11 = function(a0) { // Original name: getCameraFps |
+| 571,872 | line 571854: r11 = function(a0) { // Original name: getCameraFps | r6['getCameraFps'] = r11; |
+| 1,174,311 | line 1174311: r2 = function(a0) { // Original name: getCameraFpsLabel, environment: r3 | r2 = function(a0) { // Original name: getCameraFpsLabel, environment: r3 |
+| 1,181,718 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getCameraFps; |
+| 1,451,444 | line 1451302: r1 = function* () { // Original name: ?anon_0_requestPermission, environment: r1 | r13 = r11.getCameraFps; |
+
+### getCameraDepth — 5 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,883 | line 571883: r11 = function(a0) { // Original name: getCameraDepth | r11 = function(a0) { // Original name: getCameraDepth |
+| 571,901 | line 571883: r11 = function(a0) { // Original name: getCameraDepth | r6['getCameraDepth'] = r11; |
+| 1,181,720 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getCameraDepth; |
+| 1,451,447 | line 1451302: r1 = function* () { // Original name: ?anon_0_requestPermission, environment: r1 | r13 = r11.getCameraDepth; |
+| 1,530,482 | line 1530066: r4 = function(a0) { // Original name: SensorSettings, environment: r2 | r8 = r6.getCameraDepth; |
+
+### getImageQuality — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 571,796 | line 571796: r11 = function(a0) { // Original name: getImageQuality | r11 = function(a0) { // Original name: getImageQuality |
+| 571,814 | line 571796: r11 = function(a0) { // Original name: getImageQuality | r6['getImageQuality'] = r11; |
+| 1,174,201 | line 1174201: r2 = function() { // Original name: getImageQualityOptions, environment: r3 | r2 = function() { // Original name: getImageQualityOptions, environment: r3 |
+| 1,174,227 | line 1174227: r2 = function() { // Original name: getImageQualityValMap, environment: r3 | r2 = function() { // Original name: getImageQualityValMap, environment: r3 |
+| 1,181,713 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getImageQuality; |
+| 1,447,216 | no nearby Original name marker | r0 = r3.getImageQuality; |
+
+### checkpoint — 118 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 504,296 | line 504285: r1 = function(a0, a1) { // Original name: getOrCreate, environment: r2 | r1 = {'checkpoints': null, 'listeners': null, 'aggregateReady': false, 'pendingUpFlip': null, 'sticky': null}; |
+| 504,349 | line 504345: r1 = function(a0) { // Original name: computeAggregate | r1 = r0.checkpoints; |
+| 504,354 | line 504345: r1 = function(a0) { // Original name: computeAggregate | r1 = r0.checkpoints; |
+| 504,509 | line 504499: r1 = function(a0, a1) { // Original name: isSoleBlocker | r1 = r0.checkpoints; |
+| 504,515 | line 504499: r1 = function(a0, a1) { // Original name: isSoleBlocker | r6 = r0.checkpoints; |
+| 504,523 | line 504499: r1 = function(a0, a1) { // Original name: isSoleBlocker | r6 = r0.checkpoints; |
+| 504,631 | line 504604: r1 = function(a0, a1, a2, a3) { // Original name: registerCheckpoint, environment: r2 | r9 = r2.checkpoints; |
+| 504,645 | line 504604: r1 = function(a0, a1, a2, a3) { // Original name: registerCheckpoint, environment: r2 | r6 = r2.checkpoints; |
+| 504,672 | line 504604: r1 = function(a0, a1, a2, a3) { // Original name: registerCheckpoint, environment: r2 | r8 = r6.checkpoints; |
+| 504,726 | line 504604: r1 = function(a0, a1, a2, a3) { // Original name: registerCheckpoint, environment: r2 | r7 = r6.checkpoints; |
+| 504,758 | line 504604: r1 = function(a0, a1, a2, a3) { // Original name: registerCheckpoint, environment: r2 | r7 = r6.checkpoints; |
+| 504,810 | line 504792: r1 = function(a0, a1, a2, a3) { // Original name: updateCheckpoint, environment: r2 | r8 = r4.checkpoints; |
+| 504,903 | line 504890: r1 = function(a0, a1) { // Original name: hasAnyCheckpoints, environment: r2 | r3 = r3.checkpoints; |
+| 504,927 | line 504912: r1 = function(a0, a1, a2) { // Original name: subscribe, environment: r2 | r2 = {'checkpoints': null, 'listeners': null, 'aggregateReady': false, 'pendingUpFlip': null, 'sticky': null}; |
+| 504,972 | line 504912: r1 = function(a0, a1, a2) { // Original name: subscribe, environment: r2 | r7 = r6.checkpoints; |
+| 565,330 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'startRecording': 'Start Recording', 'end': 'End', 'endRecording': 'End Recording', 'paused': 'Paused', 'seconds': 'seconds', 'note': 'Note:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Dropped', 'skipWriting': ' |
+| 565,336 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'language': 'Language', 'troubleshooting': 'For troubleshooting, tap to visit tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Reset to Defaults', 'restoreSettingsTitle': 'Restore Settings to Defaults', 'restoreSettingsMessage':  |
+| 565,339 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'recordingMechanism': 'Recording Mechanism', 'recordingWorkflow': 'Recording Workflow', 'timestamps': 'Timestamps', 'clock': 'Clock', 'microphone': 'Microphone', 'location': 'Location', 'bluetooth': 'Bluetooth', 'customDecoders': 'Cus |
+| 565,349 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'checkpoint': 'Enable Checkpoint', 'checkpointSubtitle': 'Recordings will be automatically chunked at the specified interval, with no interruption.', 'interval': 'Interval', 'hour': '1 hour', 'hours': '{{value}} hours', 'backupCallout |
+| 565,611 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'startRecording': 'Iniciar Grabación', 'end': 'Fin', 'endRecording': 'Fin grabación', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Datos descartados', 'skipWr |
+| 565,617 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'language': 'Idioma', 'troubleshooting': 'Para solucionar problemas, toca para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Restablecer', 'restoreSettingsTitle': 'Restaurar ajustes predeterminados', 'restoreSettingsMe |
+| 565,620 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'recordingMechanism': 'Mecanismo de Grabación', 'recordingWorkflow': 'Flujo de Grabación', 'timestamps': 'Tiempo', 'clock': 'Reloj', 'microphone': 'Micrófono', 'location': 'Ubicación', 'bluetooth': 'Bluetooth', 'customDecoders': 'Deco |
+| 565,630 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'checkpoint': 'Activar Checkpoint', 'checkpointSubtitle': 'Las grabaciones se dividirán automáticamente en el intervalo especificado, sin interrupción.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'backupCa |
+| 565,896 | no nearby Original name marker | r1 = {'startRecording': '开始记录', 'end': '结束', 'endRecording': '结束记录', 'paused': '已暂停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：数据已丢弃', 'skipWriting': '仅串流，不在本地保存记录', 'mqtt': 'MQTT', 'mqttPush': ' |
+| 565,902 | no nearby Original name marker | r1 = {'language': '语言', 'troubleshooting': '如需故障排除，点击访问 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置为预设值', 'restoreSettingsTitle': '恢复默认设置', 'restoreSettingsMessage': '确定要将所有设置恢复为默认值吗？已收集的数据不会受到影响。', 'restore': '恢复', 'sendPhotos |
+| 565,905 | no nearby Original name marker | r3 = {'recordingMechanism': '记录机制', 'recordingWorkflow': '记录工作流', 'timestamps': '时间戳', 'clock': '时钟', 'microphone': '麦克风', 'location': '位置', 'bluetooth': '蓝牙', 'customDecoders': '自定义解码器', 'additionalData': '附加数据', 'camera': '相机', 'watch': ' |
+| 565,915 | no nearby Original name marker | r3 = {'checkpoint': '启用检查点', 'checkpointSubtitle': '记录将按指定间隔自动分段，不会中断。', 'interval': '间隔', 'hour': '1小时', 'hours': '{{value}}小时', 'backupCallout': '与备份一起使用，可自动分段并上传长时间记录，无需手动操作。', 'mode': '时机', 'modeRelative': '相对', 'modeTimeOfDay': '每日时刻', |
+| 566,179 | no nearby Original name marker | r1 = {'startRecording': '開始記錄', 'end': '結束', 'endRecording': '結束記錄', 'paused': '已暫停', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP 推送', 'httpPushDataDropped': 'HTTP 推送：資料已丟棄', 'skipWriting': '僅串流，不儲存本機錄音', 'mqtt': 'MQTT', 'mqttPush': 'M |
+| 566,185 | no nearby Original name marker | r1 = {'language': '語言', 'troubleshooting': '如需排除故障，點擊訪問 tszheichoi.com/sensorloggerhelp', 'resetToDefaults': '重置為預設值', 'restoreSettingsTitle': '恢復預設設定', 'restoreSettingsMessage': '確定要將所有設定恢復為預設值嗎？已收集的資料不會受到影響。', 'restore': '恢復', 'sendPhotos |
+| 566,188 | no nearby Original name marker | r3 = {'recordingMechanism': '記錄機制', 'recordingWorkflow': '記錄工作流', 'timestamps': '時間戳', 'clock': '時鐘', 'microphone': '麥克風', 'location': '位置', 'bluetooth': '藍牙', 'customDecoders': '自訂解碼器', 'additionalData': '附加數據', 'camera': '相機', 'watch': 'A |
+| 566,198 | no nearby Original name marker | r3 = {'checkpoint': '啟用檢查點', 'checkpointSubtitle': '記錄將依指定間隔自動分段，不會中斷。', 'interval': '間隔', 'hour': '1小時', 'hours': '{{value}}小時', 'backupCallout': '與備份一起使用，可自動分段並上傳長時間記錄，無需手動操作。', 'mode': '時機', 'modeRelative': '相對', 'modeTimeOfDay': '每日時刻', |
+| 566,462 | no nearby Original name marker | r1 = {'startRecording': '記録開始', 'end': '終了', 'endRecording': '記録終了', 'paused': '一時停止中', 'seconds': '秒', 'note': '注意：', 'httpPush': 'HTTP プッシュ', 'httpPushDataDropped': 'HTTP プッシュ: データ破棄', 'skipWriting': 'ストリーミングのみ、ローカル録音なし', 'mqtt': 'MQTT',  |
+| 566,468 | no nearby Original name marker | r1 = {'language': '言語', 'troubleshooting': 'トラブルシューティングについては、tszheichoi.com/sensorloggerhelpをタップして訪問してください', 'resetToDefaults': 'デフォルトにリセット', 'restoreSettingsTitle': '設定をデフォルトに戻す', 'restoreSettingsMessage': 'すべての設定をデフォルトに戻しますか？収集済みのデータには影響し |
+| 566,471 | no nearby Original name marker | r3 = {'recordingMechanism': '記録メカニズム', 'recordingWorkflow': '記録ワークフロー', 'timestamps': 'タイムスタンプ', 'clock': '時計', 'microphone': 'マイク', 'location': '位置情報', 'bluetooth': 'Bluetooth', 'customDecoders': 'カスタムデコーダー', 'additionalData': '追加データ', 'ca |
+| 566,481 | no nearby Original name marker | r3 = {'checkpoint': 'チェックポイントを有効にする', 'checkpointSubtitle': '記録は指定された間隔で、中断なく自動的に分割されます。', 'interval': '間隔', 'hour': '1時間', 'hours': '{{value}}時間', 'backupCallout': 'バックアップと併用すると、長時間の記録を自動的に分割してアップロードできます。手動の操作は不要です。', 'mode': 'タイミング', 'mod |
+| 566,743 | no nearby Original name marker | r1 = {'startRecording': 'Aufnahme starten', 'end': 'Beenden', 'endRecording': 'Aufn. beenden', 'paused': 'Pausiert', 'seconds': 'Sekunden', 'note': 'Hinweis:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Daten verworfen', 's |
+| 566,749 | no nearby Original name marker | r1 = {'language': 'Sprache', 'troubleshooting': 'Zur Fehlerbehebung tippen Sie auf tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Auf Standardwerte zurücksetzen', 'restoreSettingsTitle': 'Einstellungen auf Standardwerte zurücksetzen' |
+| 566,752 | no nearby Original name marker | r3 = {'recordingMechanism': 'Aufnahmemechanismus', 'recordingWorkflow': 'Aufnahme-Workflow', 'timestamps': 'Zeitstempel', 'clock': 'Uhr', 'microphone': 'Mikrofon', 'location': 'Standort', 'bluetooth': 'Bluetooth', 'customDecoders': 'Benutze |
+| 566,762 | no nearby Original name marker | r3 = {'checkpoint': 'Checkpoint aktivieren', 'checkpointSubtitle': 'Aufnahmen werden im angegebenen Intervall automatisch und ohne Unterbrechung aufgeteilt.', 'interval': 'Intervall', 'hour': '1 Stunde', 'hours': '{{value}} Stunden', 'backu |
+| 567,026 | no nearby Original name marker | r1 = {'startRecording': "Démarrer l'enregistrement", 'end': 'Terminer', 'endRecording': 'Fin capture', 'paused': 'En pause', 'seconds': 'secondes', 'note': 'Note :', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push : Données perdu |
+| 567,032 | no nearby Original name marker | r1 = {'language': 'Langue', 'troubleshooting': 'Pour le dépannage, appuyez pour visiter tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Réinitialiser aux valeurs par défaut', 'restoreSettingsTitle': 'Restaurer les paramètres par défau |
+| 567,035 | no nearby Original name marker | r3 = {'recordingMechanism': "Mécanisme d'enregistrement", 'recordingWorkflow': "Flux de travail d'enregistrement", 'timestamps': 'Horodatages', 'clock': 'Horloge', 'microphone': 'Microphone', 'location': 'Localisation', 'bluetooth': 'Blueto |
+| 567,045 | no nearby Original name marker | r3 = {'checkpoint': 'Activer le point de contrôle', 'checkpointSubtitle': "Les enregistrements seront automatiquement découpés à l'intervalle spécifié, sans interruption.", 'interval': 'Intervalle', 'hour': '1 heure', 'hours': '{{value}} he |
+| 567,309 | no nearby Original name marker | r1 = {'startRecording': 'Iniciar Gravação', 'end': 'Encerrar', 'endRecording': 'Fim gravação', 'paused': 'Pausado', 'seconds': 'segundos', 'note': 'Nota:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Dados descartados', 'ski |
+| 567,315 | no nearby Original name marker | r1 = {'language': 'Idioma', 'troubleshooting': 'Para solução de problemas, toque para visitar tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Redefinir para Padrões', 'restoreSettingsTitle': 'Restaurar configurações padrão', 'restoreS |
+| 567,318 | no nearby Original name marker | r3 = {'recordingMechanism': 'Mecanismo de Gravação', 'recordingWorkflow': 'Fluxo de Trabalho de Gravação', 'timestamps': 'Timestamps', 'clock': 'Relógio', 'microphone': 'Microfone', 'location': 'Localização', 'bluetooth': 'Bluetooth', 'cust |
+| 567,328 | no nearby Original name marker | r3 = {'checkpoint': 'Ativar Ponto de Verificação', 'checkpointSubtitle': 'As gravações serão divididas automaticamente no intervalo especificado, sem interrupção.', 'interval': 'Intervalo', 'hour': '1 hora', 'hours': '{{value}} horas', 'bac |
+| 567,594 | no nearby Original name marker | r1 = {'startRecording': '녹화 시작', 'end': '종료', 'endRecording': '녹화 종료', 'paused': '일시정지', 'seconds': '초', 'note': '참고:', 'httpPush': 'HTTP 푸시', 'httpPushDataDropped': 'HTTP 푸시: 데이터 누락됨', 'skipWriting': '스트리밍만, 로컬 녹음 없음', 'mqtt': 'MQTT', 'mqt |
+| 567,600 | no nearby Original name marker | r1 = {'language': '언어', 'troubleshooting': '문제 해결을 위해 tszheichoi.com/sensorloggerhelp를 방문하세요', 'resetToDefaults': '기본값으로 재설정', 'restoreSettingsTitle': '설정을 기본값으로 복원', 'restoreSettingsMessage': '모든 설정을 기본값으로 복원하시겠습니까? 수집된 데이터에는 영향을 미치지 않습니다. |
+| 567,603 | no nearby Original name marker | r3 = {'recordingMechanism': '녹화 메커니즘', 'recordingWorkflow': '녹화 워크플로', 'timestamps': '타임스탬프', 'clock': '시계', 'microphone': '마이크', 'location': '위치', 'bluetooth': '블루투스', 'customDecoders': '사용자 지정 디코더', 'additionalData': '추가 데이터', 'camera': ' |
+| 567,613 | no nearby Original name marker | r3 = {'checkpoint': '체크포인트 활성화', 'checkpointSubtitle': '녹화는 지정된 간격으로 중단 없이 자동으로 분할됩니다.', 'interval': '간격', 'hour': '1시간', 'hours': '{{value}}시간', 'backupCallout': '백업과 함께 사용하면 긴 녹화를 자동으로 나누어 업로드하며, 수동 작업이 필요 없습니다.', 'mode': '시점', 'modeRelat |
+| 567,877 | no nearby Original name marker | r1 = {'startRecording': 'रिकॉर्डिंग शुरू करें', 'end': 'समाप्त', 'endRecording': 'रेकॉर्ड बंद', 'paused': 'रुका हुआ', 'seconds': 'सेकंड', 'note': 'नोट:', 'httpPush': 'HTTP पुश', 'httpPushDataDropped': 'HTTP पुश: डेटा छूट गया', 'skipWriting' |
+| 567,883 | no nearby Original name marker | r1 = {'language': 'भाषा', 'troubleshooting': 'समस्या निवारण के लिए, tszheichoi.com/sensorloggerhelp पर जाने के लिए टैप करें', 'resetToDefaults': 'डिफ़ॉल्ट पर रीसेट करें', 'restoreSettingsTitle': 'सेटिंग्स को डिफ़ॉल्ट पर पुनर्स्थापित करें',  |
+| 567,886 | no nearby Original name marker | r3 = {'recordingMechanism': 'रिकॉर्डिंग तंत्र', 'recordingWorkflow': 'रिकॉर्डिंग वर्कफ़्लो', 'timestamps': 'टाइमस्टैम्प', 'clock': 'घड़ी', 'microphone': 'माइक्रोफोन', 'location': 'स्थान', 'bluetooth': 'ब्लूटूथ', 'customDecoders': 'कस्टम डिक |
+| 567,896 | no nearby Original name marker | r3 = {'checkpoint': 'चेकपॉइंट सक्षम करें', 'checkpointSubtitle': 'रिकॉर्डिंग को निर्दिष्ट अंतराल पर बिना किसी रुकावट के स्वचालित रूप से विभाजित किया जाएगा।', 'interval': 'अंतराल', 'hour': '1 घंटा', 'hours': '{{value}} घंटे', 'backupCallout' |
+| 568,160 | no nearby Original name marker | r1 = {'startRecording': 'Bắt đầu ghi', 'end': 'Kết thúc', 'endRecording': 'Kết thúc ghi', 'paused': 'Đã tạm dừng', 'seconds': 'giây', 'note': 'Ghi chú:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Đã bỏ dữ liệu', 'skipWriti |
+| 568,166 | no nearby Original name marker | r1 = {'language': 'Ngôn ngữ', 'troubleshooting': 'Để khắc phục sự cố, nhấn để truy cập tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Đặt lại mặc định', 'restoreSettingsTitle': 'Khôi phục cài đặt mặc định', 'restoreSettingsMessage':  |
+| 568,169 | no nearby Original name marker | r3 = {'recordingMechanism': 'Cơ chế ghi', 'recordingWorkflow': 'Quy trình ghi', 'timestamps': 'Dấu thời gian', 'clock': 'Đồng hồ', 'microphone': 'Micrô', 'location': 'Vị trí', 'bluetooth': 'Bluetooth', 'customDecoders': 'Bộ giải mã tùy chỉn |
+| 568,179 | no nearby Original name marker | r3 = {'checkpoint': 'Bật điểm kiểm tra', 'checkpointSubtitle': 'Các bản ghi sẽ tự động được chia theo khoảng thời gian đã chỉ định, không gián đoạn.', 'interval': 'Khoảng thời gian', 'hour': '1 giờ', 'hours': '{{value}} giờ', 'backupCallout |
+| 568,443 | no nearby Original name marker | r1 = {'startRecording': 'Kaydı Başlat', 'end': 'Bitir', 'endRecording': 'Kaydı Bitir', 'paused': 'Duraklatıldı', 'seconds': 'saniye', 'note': 'Not:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Veri Kaybedildi', 'skipWriting |
+| 568,449 | no nearby Original name marker | r1 = {'language': 'Dil', 'troubleshooting': 'Sorun giderme için tszheichoi.com/sensorloggerhelp adresini ziyaret etmek üzere dokunun', 'resetToDefaults': 'Varsayılanlara Sıfırla', 'restoreSettingsTitle': 'Ayarları Varsayılanlara Geri Yükle' |
+| 568,452 | no nearby Original name marker | r3 = {'recordingMechanism': 'Kayıt Mekanizması', 'recordingWorkflow': 'Kayıt İş Akışı', 'timestamps': 'Zaman Damgaları', 'clock': 'Saat', 'microphone': 'Mikrofon', 'location': 'Konum', 'bluetooth': 'Bluetooth', 'customDecoders': 'Özel Kod Ç |
+| 568,462 | no nearby Original name marker | r3 = {'checkpoint': 'Kontrol Noktasını Etkinleştir', 'checkpointSubtitle': 'Kayıtlar, belirtilen aralıkta kesintisiz ve otomatik olarak bölünecektir.', 'interval': 'Aralık', 'hour': '1 saat', 'hours': '{{value}} saat', 'backupCallout': 'Uzu |
+| 568,726 | no nearby Original name marker | r1 = {'startRecording': 'Mulai Rekaman', 'end': 'Akhiri', 'endRecording': 'Akhiri Rekaman', 'paused': 'Dijeda', 'seconds': 'detik', 'note': 'Catatan:', 'httpPush': 'HTTP Push', 'httpPushDataDropped': 'HTTP Push: Data Terbuang', 'skipWriting |
+| 568,732 | no nearby Original name marker | r1 = {'language': 'Bahasa', 'troubleshooting': 'Untuk pemecahan masalah, ketuk untuk mengunjungi tszheichoi.com/sensorloggerhelp', 'resetToDefaults': 'Atur Ulang ke Default', 'restoreSettingsTitle': 'Kembalikan Pengaturan ke Default', 'rest |
+| 568,735 | no nearby Original name marker | r3 = {'recordingMechanism': 'Mekanisme Perekaman', 'recordingWorkflow': 'Alur Kerja Perekaman', 'timestamps': 'Tanda Waktu', 'clock': 'Jam', 'microphone': 'Mikrofon', 'location': 'Lokasi', 'bluetooth': 'Bluetooth', 'customDecoders': 'Dekode |
+| 568,745 | no nearby Original name marker | r3 = {'checkpoint': 'Aktifkan Titik Periksa', 'checkpointSubtitle': 'Rekaman akan otomatis dibagi pada interval yang ditentukan, tanpa gangguan.', 'interval': 'Interval', 'hour': '1 jam', 'hours': '{{value}} jam', 'backupCallout': 'Gunakan  |
+| 573,028 | line 573019: r8 = function(a0) { // Original name: getCheckpoint | r2 = r3.checkpoint; |
+| 573,039 | line 573038: r8 = function(a0, a1) { // Original name: setCheckpoint | r2 = {'checkpoint': null}; |
+| 573,067 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r3 = r4.checkpointHours; |
+| 573,078 | line 573077: r8 = function(a0, a1) { // Original name: setCheckpointHours | r2 = {'checkpointHours': null}; |
+| 573,106 | line 573097: r8 = function(a0) { // Original name: getCheckpointMode | r2 = r3.checkpointMode; |
+| 573,117 | line 573116: r8 = function(a0, a1) { // Original name: setCheckpointMode | r2 = {'checkpointMode': null}; |
+| 573,135 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r4 = r3.checkpointHours; |
+| 573,155 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r4 = 'settings.checkpoint.scheduleEvery'; |
+| 573,162 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r4 = 'settings.checkpoint.scheduleHour'; |
+| 573,169 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r4 = 'settings.checkpoint.scheduleHalfDay'; |
+| 573,176 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r3 = 'settings.checkpoint.scheduleDay'; |
+| 575,799 | no nearby Original name marker | r2 = ['workflow', 'camera', 'sensorState', 'http', 'mqtt', 'meshtastic', 'pushInterruptions', 'stream', 'flash', 'imageQuality', 'additionalLocation', 'uncalibrated', 'watchHighRateMotion', 'checkpoint', 'checkpointHours', 'checkpointMode', |
+| 575,801 | no nearby Original name marker | r2 = ['workflow', 'checkpointHours', 'checkpointMode', 'flash', 'imageQuality', 'rssiThreshold', 'cameraMode', 'cameraFps', 'cameraLensOrder', 'cameraDepth', 'audioIndicator', 'intervalTone', 'intervalToneSeconds', 'intervalToneType', 'mqtt |
+| 933,604 | line 933604: r11 = async function(a0) { // Original name: checkpointRecording, environment: r5 | r11 = async function(a0) { // Original name: checkpointRecording, environment: r5 |
+| 933,610 | line 933610: r2 = function* (a0) { // Original name: ?anon_2_checkpointRecording, environment: r1 | r2 = function* (a0) { // Original name: ?anon_2_checkpointRecording, environment: r1 |
+| 933,616 | line 933616: r1 = function* (a0) { // Original name: ?anon_2_checkpointRecording, environment: r1 | r1 = function* (a0) { // Original name: ?anon_2_checkpointRecording, environment: r1 |
+| 934,029 | line 933725: r1 = function* (a0) { // Original name: ?anon_0_, environment: r1 | r9['checkpointRecording'] = r11; |
+| 1,174,027 | line 1174027: r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3 | r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3 |
+| 1,174,039 | line 1174027: r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3 | r1 = 'settings.checkpoint.hours'; |
+| 1,174,046 | line 1174027: r2 = function(a0) { // Original name: checkpointIntervalLabel, environment: r3 | r2 = 'settings.checkpoint.hour'; |
+| 1,174,062 | line 1174062: r2 = function(a0) { // Original name: checkpointModeLabel, environment: r3 | r2 = function(a0) { // Original name: checkpointModeLabel, environment: r3 |
+| 1,174,072 | line 1174062: r2 = function(a0) { // Original name: checkpointModeLabel, environment: r3 | r0 = 'settings.checkpoint.modeRelative'; |
+| 1,174,079 | line 1174062: r2 = function(a0) { // Original name: checkpointModeLabel, environment: r3 | r1 = 'settings.checkpoint.modeTimeOfDay'; |
+| 1,177,781 | line 1177707: r6 = function() { // Original name: onPress, environment: r6 | r1['checkpoint'] = r0; |
+| 1,177,782 | line 1177707: r6 = function() { // Original name: onPress, environment: r6 | r1['checkpointHours'] = r0; |
+| 1,177,783 | line 1177707: r6 = function() { // Original name: onPress, environment: r6 | r1['checkpointMode'] = r0; |
+| 1,182,116 | line 1181854: r25 = function(a0, a1) { // Original name: getFormatForQuality, environment: r12 | r4 = 'checkpoint'; |
+| 1,185,802 | line 1185775: r41 = function() { // Original name: onPress, environment: r12 | r36 = 'settings.checkpoint.checkpoint'; |
+| 1,185,807 | line 1185775: r41 = function() { // Original name: onPress, environment: r12 | r36 = 'settings.checkpoint.checkpointSubtitle'; |
+| 1,185,831 | line 1185811: r35 = function(a0) { // Original name: setValue, environment: r12 | r36 = 'settings.checkpoint.interval'; |
+| 1,185,862 | line 1185841: r36 = function(a0) { // Original name: setValue, environment: r12 | r3 = 'settings.checkpoint.hours'; |
+| 1,185,869 | line 1185841: r36 = function(a0) { // Original name: setValue, environment: r12 | r1 = 'settings.checkpoint.hour'; |
+| 1,185,891 | line 1185841: r36 = function(a0) { // Original name: setValue, environment: r12 | r2 = 'settings.checkpoint.interval'; |
+| … | … | 18 further hits omitted from this table |
+
+### checkpointHours — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,067 | line 573058: r8 = function(a0) { // Original name: getCheckpointHours | r3 = r4.checkpointHours; |
+| 573,078 | line 573077: r8 = function(a0, a1) { // Original name: setCheckpointHours | r2 = {'checkpointHours': null}; |
+| 573,135 | line 573126: r8 = function(a0) { // Original name: getCheckpointScheduleLabel, environment: r3 | r4 = r3.checkpointHours; |
+| 575,799 | no nearby Original name marker | r2 = ['workflow', 'camera', 'sensorState', 'http', 'mqtt', 'meshtastic', 'pushInterruptions', 'stream', 'flash', 'imageQuality', 'additionalLocation', 'uncalibrated', 'watchHighRateMotion', 'checkpoint', 'checkpointHours', 'checkpointMode', |
+| 575,801 | no nearby Original name marker | r2 = ['workflow', 'checkpointHours', 'checkpointMode', 'flash', 'imageQuality', 'rssiThreshold', 'cameraMode', 'cameraFps', 'cameraLensOrder', 'cameraDepth', 'audioIndicator', 'intervalTone', 'intervalToneSeconds', 'intervalToneType', 'mqtt |
+| 1,177,782 | line 1177707: r6 = function() { // Original name: onPress, environment: r6 | r1['checkpointHours'] = r0; |
 
 ### setCheckpoint — 11 exact line hit(s)
 
