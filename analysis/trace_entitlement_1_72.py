@@ -270,11 +270,11 @@ def write_local_feature_gate_audit() -> None:
     ]
 
     groups = [
-        ("subscriptionNag property references", re.compile(r"\\.subscriptionNag\\b")),
-        ("getSubscription property references", re.compile(r"\\.getSubscription\\b")),
-        ("isPaidSubscriber property references", re.compile(r"\\.isPaidSubscriber\\b")),
-        ("freeTierLimits property references", re.compile(r"\\.freeTierLimits\\b")),
-        ("Recording-limit symbols and strings", re.compile(r"maxRecordings|Maximum Number of Stored Recordings|logger\\.maxRecordings")),
+        ("subscriptionNag property references", re.compile(r"\.subscriptionNag\b")),
+        ("getSubscription property references", re.compile(r"\.getSubscription\b")),
+        ("isPaidSubscriber property references", re.compile(r"\.isPaidSubscriber\b")),
+        ("freeTierLimits property references", re.compile(r"\.freeTierLimits\b")),
+        ("Recording-limit symbols and strings", re.compile(r"maxRecordings|Maximum Number of Stored Recordings|logger\.maxRecordings")),
         ("Bluetooth entitlement/limit symbols and strings", re.compile(r"bluetoothUpgradeMessage|Maximum Bluetooth Sensors|more than 5 Bluetooth|allBluetoothSensors")),
         ("Paid/Ultimate UI metadata and predicate symbols", re.compile(r"proOnly|isPaidSubscriber|ultimate")),
     ]
@@ -308,8 +308,8 @@ def write_local_feature_gate_audit() -> None:
             out += [f"Omitted {len(clusters)-240} further clusters in this group.", ""]
 
     state_patterns = [
-        re.compile(r"\\.subscription\\b"),
-        re.compile(r"['\\\"]subscription['\\\"]"),
+        re.compile(r"\.subscription\b"),
+        re.compile(r"""['"]subscription['"]"""),
         re.compile(r"freeTierLimits"),
         re.compile(r"subscriptionNag"),
     ]
@@ -339,7 +339,7 @@ def write_local_feature_gate_audit() -> None:
         "",
     ]
     target = Path("analysis/LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md")
-    target.write_text("\\n".join(out), encoding="utf-8")
+    target.write_text("\n".join(out), encoding="utf-8")
     print(f"Wrote {target} ({target.stat().st_size:,} bytes)")
     print(f"Pseudo-source lines: {len(lines):,}; indexed state/property hits: {len(state_hits):,}")
 
