@@ -4675,6 +4675,607 @@ Closure slot IDs are local to the function/environment. The following matches ar
   684755:                         _fun32904: for(var _fun32904_ip = 0; ; ) switch(_fun32904_ip) {
 ~~~
 
+### Enclosing-module reference at pseudo-source line 689622
+
+~~~text
+  689607:                     _fun15543_ip = 1659; continue _fun15543;
+  689608: case 929:
+  689609:                     r10 = r6.substring;
+  689610:                     r9 = 'sensorlogger://key?id=';
+  689611:                     r9 = r9.length;
+  689612:                     r21 = r10.bind(r6)(r9);
+  689613:                     r13 = _closure0_slot51;
+  689614:                     r9 = r3.getCustomerId;
+  689615:                     r22 = r9.bind(r0)(r8);
+  689616:                     r20 = false;
+  689617:                     r24 = undefined;
+  689618:                     r23 = r4;
+  689619:                     r9 = r25[r13](r24, r23, r22, r21, r20);
+  689620:                     _fun15543_ip = 1659; continue _fun15543;
+  689621: case 980:
+  689622:                     r13 = _closure0_slot53;
+  689623:                     r10 = 'stop';
+  689624:                     r9 = 0;
+  689625:                     r9 = r13.bind(r9)(r10);
+  689626:                     r14 = r11.navigate;
+  689627:                     r13 = 'TopLevelTabBar';
+  689628:                     r10 = {'pop': true};
+  689629:                     r9 = {'screen': 'Logger'};
+  689630:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689631:                     _fun15543_ip = 1659; continue _fun15543;
+  689632: case 1033:
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+  689638:                     r13 = 'TopLevelTabBar';
+  689639:                     r10 = {'pop': true};
+  689640:                     r9 = {'screen': 'Logger'};
+~~~
+
+### Enclosing-module reference at pseudo-source line 689633
+
+~~~text
+  689618:                     r23 = r4;
+  689619:                     r9 = r25[r13](r24, r23, r22, r21, r20);
+  689620:                     _fun15543_ip = 1659; continue _fun15543;
+  689621: case 980:
+  689622:                     r13 = _closure0_slot53;
+  689623:                     r10 = 'stop';
+  689624:                     r9 = 0;
+  689625:                     r9 = r13.bind(r9)(r10);
+  689626:                     r14 = r11.navigate;
+  689627:                     r13 = 'TopLevelTabBar';
+  689628:                     r10 = {'pop': true};
+  689629:                     r9 = {'screen': 'Logger'};
+  689630:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689631:                     _fun15543_ip = 1659; continue _fun15543;
+  689632: case 1033:
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+  689638:                     r13 = 'TopLevelTabBar';
+  689639:                     r10 = {'pop': true};
+  689640:                     r9 = {'screen': 'Logger'};
+  689641:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689642:                     _fun15543_ip = 1659; continue _fun15543;
+  689643: case 1086:
+  689644:                     r13 = _closure0_slot53;
+  689645:                     r10 = 'toggle';
+  689646:                     r9 = 0;
+  689647:                     r9 = r13.bind(r9)(r10);
+  689648:                     r14 = r11.navigate;
+  689649:                     r13 = 'TopLevelTabBar';
+  689650:                     r10 = {'pop': true};
+  689651:                     r9 = {'screen': 'Logger'};
+~~~
+
+### Enclosing-module reference at pseudo-source line 689644
+
+~~~text
+  689629:                     r9 = {'screen': 'Logger'};
+  689630:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689631:                     _fun15543_ip = 1659; continue _fun15543;
+  689632: case 1033:
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+  689638:                     r13 = 'TopLevelTabBar';
+  689639:                     r10 = {'pop': true};
+  689640:                     r9 = {'screen': 'Logger'};
+  689641:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689642:                     _fun15543_ip = 1659; continue _fun15543;
+  689643: case 1086:
+  689644:                     r13 = _closure0_slot53;
+  689645:                     r10 = 'toggle';
+  689646:                     r9 = 0;
+  689647:                     r9 = r13.bind(r9)(r10);
+  689648:                     r14 = r11.navigate;
+  689649:                     r13 = 'TopLevelTabBar';
+  689650:                     r10 = {'pop': true};
+  689651:                     r9 = {'screen': 'Logger'};
+  689652:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689653:                     _fun15543_ip = 1659; continue _fun15543;
+  689654: case 1139:
+  689655:                     r13 = _closure0_slot54;
+  689656:                     r9 = r3.getCustomerId;
+  689657:                     r10 = r9.bind(r0)(r8);
+  689658:                     r9 = r3.studyLinkToId;
+  689659:                     r9 = r9.bind(r0)(r6);
+  689660:                     r9 = r13.bind(r0)(r10, r9, r11);
+  689661:                     return r9;
+  689662: case 1174:
+~~~
+
+
+## 6. Auto-start state object and consumer census
+
+The deep-link callback is named setAutoStart. It writes the incoming action string to the shared _closure0_slot52 object's action field and calls internalClear with an increment function. This census searches only the same reconstructed parent-module range so closure slot IDs from unrelated modules are not mixed.
+
+### _closure0_slot52 — 2 parent-module hit(s)
+
+- Pseudo-source line 684716; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684705:                     };
+  684706:                     return r1;
+  684707:                 };
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+~~~
+
+- Pseudo-source line 689904; nearest markers: onPress (line 689712); ?anon_0_onPress (line 689718); ?anon_0_onPress (line 689722); get (line 689903)
+~~~text
+  689893:                     r1 = r6.bind(r7)(r1, r5);
+  689894:                     r1 = r3.bind(r4)(r2, r1);
+  689895: case 1659:
+  689896:                     return r0;
+  689897:                 }
+  689898:             };
+  689899:             r6['handleUrl'] = r9;
+  689900:             r12 = r3.Object;
+  689901:             r11 = r12.defineProperty;
+  689902:             r10 = {'enumerable': true, 'get': null};
+  689903:             r9 = function() { // Original name: get, environment: r4
+  689904:                 r0 = _closure0_slot52;
+  689905:                 return r0;
+  689906:             };
+  689907:             r10[1] = r9;
+  689908:             r9 = 'autoStart';
+  689909:             r9 = r11.bind(r12)(r6, r9, r10);
+  689910:             r9 = function(a0) { // Original name: encodeSsid
+  689911:                 _fun15548: for(var _fun15548_ip = 0; ; ) switch(_fun15548_ip) {
+  689912: case 0:
+  689913:                     r2 = a0;
+  689914:                     r1 = null;
+  689915:                     if(!(r2 != r1)) { _fun15548_ip = 66; continue _fun15548 }
+  689916: case 9:
+  689917:                     r4 = r2.indexOf;
+  689918:                     r3 = ',';
+  689919:                     r3 = r4.bind(r2)(r3);
+~~~
+
+### _closure0_slot53 — 4 parent-module hit(s)
+
+- Pseudo-source line 684737; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+  684734:                     return r0;
+  684735:                 }
+  684736:             };
+  684737:             var _closure0_slot53 = r3;
+  684738:             r3 = async function(a0, a1, a2) { // Original name: navigateToStudyId, environment: r4
+  684739:                 r0 = undefined;
+  684740:                 r2 = undefined;
+  684741:                 r2 = arguments;
+  684742:                 r4 = r2;
+  684743:                 r3 = makeAsyncIterator;
+  684744:                 r2 = function* (a0, a1, a2) { // Original name: ?anon_2_navigateToStudyId, environment: r2
+  684745:                     r2 = a0;
+  684746:                     var _closure1_slot0 = r2;
+  684747:                     r2 = a1;
+  684748:                     var _closure1_slot1 = r2;
+  684749:                     r2 = a2;
+  684750:                     var _closure1_slot2 = r2;
+  684751:                     r0 = 0;
+  684752:                     var _closure1_slot5 = r0;
+~~~
+
+- Pseudo-source line 689622; nearest markers: usePreventBackIfChanges (line 689207); onPress (line 689243); onPress (line 689256); ActivityProgress (line 689282); get (line 689333); get (line 689343); get (line 689353); handleUrl (line 689360)
+~~~text
+  689611:                     r9 = r9.length;
+  689612:                     r21 = r10.bind(r6)(r9);
+  689613:                     r13 = _closure0_slot51;
+  689614:                     r9 = r3.getCustomerId;
+  689615:                     r22 = r9.bind(r0)(r8);
+  689616:                     r20 = false;
+  689617:                     r24 = undefined;
+  689618:                     r23 = r4;
+  689619:                     r9 = r25[r13](r24, r23, r22, r21, r20);
+  689620:                     _fun15543_ip = 1659; continue _fun15543;
+  689621: case 980:
+  689622:                     r13 = _closure0_slot53;
+  689623:                     r10 = 'stop';
+  689624:                     r9 = 0;
+  689625:                     r9 = r13.bind(r9)(r10);
+  689626:                     r14 = r11.navigate;
+  689627:                     r13 = 'TopLevelTabBar';
+  689628:                     r10 = {'pop': true};
+  689629:                     r9 = {'screen': 'Logger'};
+  689630:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689631:                     _fun15543_ip = 1659; continue _fun15543;
+  689632: case 1033:
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+~~~
+
+- Pseudo-source line 689633; nearest markers: usePreventBackIfChanges (line 689207); onPress (line 689243); onPress (line 689256); ActivityProgress (line 689282); get (line 689333); get (line 689343); get (line 689353); handleUrl (line 689360)
+~~~text
+  689622:                     r13 = _closure0_slot53;
+  689623:                     r10 = 'stop';
+  689624:                     r9 = 0;
+  689625:                     r9 = r13.bind(r9)(r10);
+  689626:                     r14 = r11.navigate;
+  689627:                     r13 = 'TopLevelTabBar';
+  689628:                     r10 = {'pop': true};
+  689629:                     r9 = {'screen': 'Logger'};
+  689630:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689631:                     _fun15543_ip = 1659; continue _fun15543;
+  689632: case 1033:
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+  689638:                     r13 = 'TopLevelTabBar';
+  689639:                     r10 = {'pop': true};
+  689640:                     r9 = {'screen': 'Logger'};
+  689641:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689642:                     _fun15543_ip = 1659; continue _fun15543;
+  689643: case 1086:
+  689644:                     r13 = _closure0_slot53;
+  689645:                     r10 = 'toggle';
+  689646:                     r9 = 0;
+  689647:                     r9 = r13.bind(r9)(r10);
+  689648:                     r14 = r11.navigate;
+~~~
+
+- Pseudo-source line 689644; nearest markers: usePreventBackIfChanges (line 689207); onPress (line 689243); onPress (line 689256); ActivityProgress (line 689282); get (line 689333); get (line 689343); get (line 689353); handleUrl (line 689360)
+~~~text
+  689633:                     r13 = _closure0_slot53;
+  689634:                     r10 = 'start';
+  689635:                     r9 = 0;
+  689636:                     r9 = r13.bind(r9)(r10);
+  689637:                     r14 = r11.navigate;
+  689638:                     r13 = 'TopLevelTabBar';
+  689639:                     r10 = {'pop': true};
+  689640:                     r9 = {'screen': 'Logger'};
+  689641:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689642:                     _fun15543_ip = 1659; continue _fun15543;
+  689643: case 1086:
+  689644:                     r13 = _closure0_slot53;
+  689645:                     r10 = 'toggle';
+  689646:                     r9 = 0;
+  689647:                     r9 = r13.bind(r9)(r10);
+  689648:                     r14 = r11.navigate;
+  689649:                     r13 = 'TopLevelTabBar';
+  689650:                     r10 = {'pop': true};
+  689651:                     r9 = {'screen': 'Logger'};
+  689652:                     r9 = r14.bind(r11)(r13, r9, r10);
+  689653:                     _fun15543_ip = 1659; continue _fun15543;
+  689654: case 1139:
+  689655:                     r13 = _closure0_slot54;
+  689656:                     r9 = r3.getCustomerId;
+  689657:                     r10 = r9.bind(r0)(r8);
+  689658:                     r9 = r3.studyLinkToId;
+  689659:                     r9 = r9.bind(r0)(r6);
+~~~
+
+### setAutoStart — 1 parent-module hit(s)
+
+- Pseudo-source line 684713; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684702:                             r17 = 'Generator functions may not be called on executing generators';
+  684703:                             r0 = throwTypeError(r18);
+  684704:                         }
+  684705:                     };
+  684706:                     return r1;
+  684707:                 };
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+~~~
+
+### internalClear — 2 parent-module hit(s)
+
+- Pseudo-source line 684719; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+  684734:                     return r0;
+~~~
+
+- Pseudo-source line 684723; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+  684734:                     return r0;
+  684735:                 }
+  684736:             };
+  684737:             var _closure0_slot53 = r3;
+  684738:             r3 = async function(a0, a1, a2) { // Original name: navigateToStudyId, environment: r4
+~~~
+
+### autoStart — 1 parent-module hit(s)
+
+- Pseudo-source line 689908; nearest markers: onPress (line 689712); ?anon_0_onPress (line 689718); ?anon_0_onPress (line 689722); get (line 689903)
+~~~text
+  689897:                 }
+  689898:             };
+  689899:             r6['handleUrl'] = r9;
+  689900:             r12 = r3.Object;
+  689901:             r11 = r12.defineProperty;
+  689902:             r10 = {'enumerable': true, 'get': null};
+  689903:             r9 = function() { // Original name: get, environment: r4
+  689904:                 r0 = _closure0_slot52;
+  689905:                 return r0;
+  689906:             };
+  689907:             r10[1] = r9;
+  689908:             r9 = 'autoStart';
+  689909:             r9 = r11.bind(r12)(r6, r9, r10);
+  689910:             r9 = function(a0) { // Original name: encodeSsid
+  689911:                 _fun15548: for(var _fun15548_ip = 0; ; ) switch(_fun15548_ip) {
+  689912: case 0:
+  689913:                     r2 = a0;
+  689914:                     r1 = null;
+  689915:                     if(!(r2 != r1)) { _fun15548_ip = 66; continue _fun15548 }
+  689916: case 9:
+  689917:                     r4 = r2.indexOf;
+  689918:                     r3 = ',';
+  689919:                     r3 = r4.bind(r2)(r3);
+  689920:                     r0 = -1;
+  689921:                     if(!(r3 === r0)) { _fun15548_ip = 35; continue _fun15548 }
+  689922: case 33:
+  689923:                     return r2;
+~~~
+
+### recordingAction — 0 parent-module hit(s)
+
+### action — 5 parent-module hit(s)
+
+- Pseudo-source line 684718; nearest markers: PillButton (line 684265); waitUntilActive (line 684379); finish (line 684441); activateLicense (line 684499); ?anon_2_activateLicense (line 684505); ?anon_2_activateLicense (line 684517); onPress (line 684568); setAutoStart (line 684713)
+~~~text
+  684707:                 };
+  684708:                 r1 = this;
+  684709:                 r2 = r3.bind(r0)(r2, r1, r4);
+  684710:                 return r2;
+  684711:             };
+  684712:             var _closure0_slot51 = r3;
+  684713:             r3 = function(a0) { // Original name: setAutoStart, environment: r4
+  684714:                 _fun15546: for(var _fun15546_ip = 0; ; ) switch(_fun15546_ip) {
+  684715: case 0:
+  684716:                     r3 = _closure0_slot52;
+  684717:                     r1 = a0;
+  684718:                     r3['action'] = r1;
+  684719:                     r1 = r3.internalClear;
+  684720:                     r0 = null;
+  684721:                     if(!(r1 != r0)) { _fun15546_ip = 46; continue _fun15546 }
+  684722: case 28:
+  684723:                     r2 = r3.internalClear;
+  684724:                     r0 = undefined;
+  684725:                     r1 = function(a0) {
+  684726:                         r0 = 1;
+  684727:                         r1 = a0;
+  684728:                         r1 = r1 + r0;
+  684729:                         return r1;
+  684730:                     };
+  684731:                     r1 = r2.bind(r3)(r1);
+  684732: case 46:
+  684733:                     r0 = undefined;
+~~~
+
+- Pseudo-source line 688913; nearest markers: NavigationLink (line 688459); onPress (line 688480); ZeroState (line 688557); renderTable (line 688673); onPress (line 688719); onPress (line 688796); ActionButton (line 688907)
+~~~text
+  688902:                     return r2;
+  688903:                 }
+  688904:             };
+  688905:             r6['renderTable'] = r10;
+  688906:             r6['PillButton'] = r9;
+  688907:             r9 = function(a0) { // Original name: ActionButton, environment: r4
+  688908:                 _fun15536: for(var _fun15536_ip = 0; ; ) switch(_fun15536_ip) {
+  688909: case 0:
+  688910:                     r1 = a0;
+  688911:                     r8 = r1.label;
+  688912:                     r9 = r1.icon;
+  688913:                     r12 = r1.action;
+  688914:                     r3 = r1.disabled;
+  688915:                     r7 = r1.loading;
+  688916:                     r2 = _closure0_slot10;
+  688917:                     r1 = r2.default;
+  688918:                     if(r3) { _fun15536_ip = 55; continue _fun15536 }
+  688919: case 45:
+  688920:                     r11 = r1.grey3;
+  688921:                     r10 = r2;
+  688922:                     _fun15536_ip = 64; continue _fun15536;
+  688923: case 55:
+  688924:                     r11 = r1.grey5;
+  688925:                     r10 = r2;
+  688926: case 64:
+  688927:                     r6 = _closure0_slot23;
+  688928:                     r3 = r6.jsxs;
+~~~
+
+- Pseudo-source line 689225; nearest markers: onPress (line 688796); ActionButton (line 688907); DropdownPill (line 688984); onPress (line 689010); openActionSheet (line 689076); formatText (line 689104); removeSQliteExtension (line 689182); usePreventBackIfChanges (line 689207)
+~~~text
+  689214:                 r3 = _closure0_slot3;
+  689215:                 r3 = r3.usePreventRemove;
+  689216:                 r4 = a1;
+  689217:                 r0 = !r4;
+  689218:                 r1 = undefined;
+  689219:                 r2 = function(a0) { // Environment: r2
+  689220:                     _fun26244: for(var _fun26244_ip = 0; ; ) switch(_fun26244_ip) {
+  689221: case 0:
+  689222:                         r1 = a0;
+  689223:                         r1 = r1.data;
+  689224:                         var _closure2_slot0 = r1;
+  689225:                         r3 = r1.action;
+  689226:                         r4 = r3.type;
+  689227:                         r3 = 'RESET';
+  689228:                         if(!(r4 !== r3)) { _fun26244_ip = 172; continue _fun26244 }
+  689229: case 40:
+  689230:                         r4 = _closure0_slot8;
+  689231:                         r7 = r4.Alert;
+  689232:                         r6 = r7.alert;
+  689233:                         r5 = _closure1_slot1;
+  689234:                         r4 = _closure1_slot2;
+  689235:                         r8 = {'text': null, 'style': 'cancel', 'onPress': null};
+  689236:                         r10 = _closure0_slot11;
+  689237:                         r12 = r10.i18n;
+  689238:                         r11 = r12.t;
+  689239:                         r3 = 'common.continue';
+  689240:                         r3 = r11.bind(r12)(r3);
+~~~
+
+- Pseudo-source line 689260; nearest markers: DropdownPill (line 688984); onPress (line 689010); openActionSheet (line 689076); formatText (line 689104); removeSQliteExtension (line 689182); usePreventBackIfChanges (line 689207); onPress (line 689243); onPress (line 689256)
+~~~text
+  689249:                         r3[0] = r8;
+  689250:                         r8 = {'text': null, 'style': 'destructive', 'onPress': null};
+  689251:                         r12 = r10.i18n;
+  689252:                         r11 = r12.t;
+  689253:                         r10 = 'common.discard';
+  689254:                         r10 = r11.bind(r12)(r10);
+  689255:                         r8[0] = r10;
+  689256:                         r9 = function() { // Original name: onPress, environment: r9
+  689257:                             r2 = _closure1_slot0;
+  689258:                             r1 = r2.dispatch;
+  689259:                             r0 = _closure2_slot0;
+  689260:                             r0 = r0.action;
+  689261:                             r0 = r1.bind(r2)(r0);
+  689262:                             return r0;
+  689263:                         };
+  689264:                         r8[2] = r9;
+  689265:                         r3[1] = r8;
+  689266:                         r3 = r6.bind(r7)(r5, r4, r3);
+  689267:                         return r0;
+  689268: case 172:
+  689269:                         r3 = _closure1_slot0;
+  689270:                         r2 = r3.dispatch;
+  689271:                         r1 = r1.action;
+  689272:                         r1 = r2.bind(r3)(r1);
+  689273:                         r0 = undefined;
+  689274:                         return r0;
+  689275:                     }
+~~~
+
+- Pseudo-source line 689271; nearest markers: DropdownPill (line 688984); onPress (line 689010); openActionSheet (line 689076); formatText (line 689104); removeSQliteExtension (line 689182); usePreventBackIfChanges (line 689207); onPress (line 689243); onPress (line 689256)
+~~~text
+  689260:                             r0 = r0.action;
+  689261:                             r0 = r1.bind(r2)(r0);
+  689262:                             return r0;
+  689263:                         };
+  689264:                         r8[2] = r9;
+  689265:                         r3[1] = r8;
+  689266:                         r3 = r6.bind(r7)(r5, r4, r3);
+  689267:                         return r0;
+  689268: case 172:
+  689269:                         r3 = _closure1_slot0;
+  689270:                         r2 = r3.dispatch;
+  689271:                         r1 = r1.action;
+  689272:                         r1 = r2.bind(r3)(r1);
+  689273:                         r0 = undefined;
+  689274:                         return r0;
+  689275:                     }
+  689276:                 };
+  689277:                 r0 = !r0;
+  689278:                 r2 = r3.bind(r1)(r0, r2);
+  689279:                 return r1;
+  689280:             };
+  689281:             r6['usePreventBackIfChanges'] = r9;
+  689282:             r9 = function(a0) { // Original name: ActivityProgress, environment: r4
+  689283:                 r1 = a0;
+  689284:                 r12 = r1.size;
+  689285:                 r10 = r1.fontSize;
+  689286:                 r9 = r1.progress;
+~~~
+
 
 ## ReactNativeBlobUtil directory/path constants helper (Ll37)
 
@@ -7261,7 +7862,7 @@ Closure slot IDs are local to the function/environment. The following matches ar
 ~~~
 
 
-## 7. Static conclusion
+## 8. Static conclusion
 
 The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.
 
@@ -7269,6 +7870,6 @@ The named setupRecordOnBoot routine writes the UTF-8 payload sensorlogger://boot
 
 The full Smali source for RNBlobUtil's Ll37.d(ReactApplicationContext) proves that DocumentDir is populated from Context.getFilesDir().getAbsolutePath(). Therefore DocumentDir/boot written by the Settings helper and filesDir/boot read by SenBootReceiver are the same app-private file path.
 
-The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes its injected action callback with toggle before navigating to Logger. start and stop deep links invoke the same callback with start and stop respectively. The callback's exact implementation and the Settings captured-helper binding remain unresolved in reconstructed pseudo-source; no device runtime result is claimed.
+The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes setAutoStart("toggle") before navigating to Logger; start and stop deep links invoke the same function with start and stop respectively. setAutoStart writes the supplied action string into the shared action object and calls its internalClear update trigger. The code that consumes this state and performs the recording action is not yet proven by this report; no device runtime result is claimed.
 
 **Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.
