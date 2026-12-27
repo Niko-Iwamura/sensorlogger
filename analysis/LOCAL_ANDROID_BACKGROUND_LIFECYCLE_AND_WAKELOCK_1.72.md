@@ -1,0 +1,129 @@
+# Sensor Logger Android 1.72 — background lifecycle and wake-lock contract
+
+**Target:** original Android Sensor Logger 1.72 only.
+
+**Purpose:** distinguish real Android foreground-service, sensor lifecycle, wake-lock and screen-awake requirements from UI preferences. This is static source reconstruction, not a physical-device runtime test.
+
+**Implementation scope:** only real OS/permission, hardware/API, shell/process and filesystem constraints remain. Subscription tiers and app-imposed product restrictions are excluded.
+
+## 1. Three separate "keep awake" mechanisms
+
+Do not combine these into one generic boolean.
+
+### A. Keep Awake — display awake and brightness
+
+The LoggerScreen source defines:
+- keepAwakeOn(mode, proximityLock) at HBC pseudo-source **1,440,056**.
+- keepAwakeOff(mode) at **1,440,172**.
+- On activation, the handler calls native setProximityLock(proximityLock), then—unless mode is Off—calls Expo Keep Awake activateKeepAwakeAsync().
+- For modes other than simple On, it also calls Expo Brightness setBrightnessAsync(0).
+- On deactivation, it turns Proximity Lock off, clears the outstanding interaction timeout if present, calls deactivateKeepAwake() unless mode is Off, and restores system brightness for non-On modes.
+- UI values are Off, On, On & Dim, and On & Black; the setter persists the selected string.
+
+The user-interaction handler handleUserInteraction is at **1,450,169**. It schedules a **5-second** timeout and checks the current mode. Both On & Dim and On & Black have a brightness transition; the Black branch additionally runs a separate state callback. This is distinct from Proximity Lock and from the CPU wake lock. Exact UI overlay appearance and how those two modes restore after touch remain visual/runtime validation items.
+
+**Rebuild guidance:** expose screen-awake behavior as a real Android display/keep-awake feature. Keep display awake, dim/black handling and Proximity Lock independently controlled.
+
+### B. Proximity Lock — screen-off proximity wake lock
+
+Native file:
+analysis/original-apk-1.72/native-smali/acquisition/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali
+
+Evidence:
+- initialize(), lines **8670–9347**, obtains Android PowerManager.
+- It calls isWakeLockLevelSupported(0x20) at **8862**. Only when supported does it create newWakeLock(0x20, "sl:screenlock") at **8878** and retain it as proximityWakeLock at **8886**. Wake-lock level 0x20 is PROXIMITY_SCREEN_OFF_WAKE_LOCK.
+- Native setProximityLock(boolean), **12259–12319**, is a no-op if the device did not expose a supported wake lock. Otherwise it acquires only when asked to enable and the lock is not already held; it releases only when asked to disable and the lock is held.
+- The Settings row persists a separate proximityLock boolean. It is not the Keep Awake mode setter.
+
+This is a genuine hardware/platform capability, not a paid feature or arbitrary product restriction.
+
+**Rebuild guidance:** query platform support and handle unsupported devices as an unavailable capability. Make acquire/release idempotent and guarantee cleanup on end, cancellation, error and module/service teardown. No product-tier check belongs here.
+
+### C. Background recording — CPU partial wake lock
+
+The same native module:
+- Checks isWakeLockLevelSupported(1) in initialize(), line **8891**.
+- When supported, creates newWakeLock(1, "sl:cpulock") at **8907**, stored as cpuWakeLock at **8915**. Level 1 is PARTIAL_WAKE_LOCK.
+- startRecordingBackground(...), **12648–13131**, acquires the CPU wake lock if available and not already held (**12669–12689**).
+- stopRecordingBackground(), **13361–13468**, releases the lock if held (**13367–13387**) and stops the location/sensor callback layer and service.
+
+This CPU lock is independent of screen awake and proximity lock: it prevents CPU sleep while the app intentionally runs background acquisition, but it does not keep the display on.
+
+## 2. Foreground service and OS permission behavior
+
+Native file:
+analysis/original-apk-1.72/native-smali/acquisition/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali
+
+### Starting the background path
+
+startRecordingBackground(...) at **12648–13131**:
+1. Acquires the partial CPU wake lock if supported and not already held.
+2. Receives the interval/period argument as a double. A non-negative value is converted to a long; otherwise it falls back to **100 ms**. It stores both the corresponding interval in milliseconds and the period in milliseconds in native shared state.
+3. Passes the requested sensor list into the native sensor module.
+4. Checks location permissions through hasLocationPerms (**12763**). When that check fails, the code calls the ordinary in-process sensor-start path and returns without starting the background service. This branch is an OS permission decision, not a product quota.
+5. Otherwise marks BackgroundService.b active and starts BackgroundService. API 26+ uses the foreground-service start helper (**12852**); older versions call startService (**12861**).
+6. If service startup throws, it logs “Not allowed to start foreground service”, resets the service-active flag and falls back to the in-process sensor start path (**12871–12904**).
+
+A subtle source-derived point: the CPU lock is acquired before the permission and service-start branches. The exact release path for every failed-start branch must be handled deliberately in the rewrite rather than copied blindly.
+
+### Foreground notification and service type
+
+Native file:
+analysis/original-apk-1.72/native-smali/acquisition/smali/com/reactlibrary/BackgroundService.smali
+
+onStartCommand(Intent, int, int) is at lines **143–867**:
+- A null Intent returns integer **2** (START_NOT_STICKY).
+- API 26+ creates/registers a notification channel before starting foreground.
+- Notification title and description come from Intent extras, defaulting to Recording and Sensors are being recorded.
+- It creates a PendingIntent to reopen MainActivity and builds an ongoing recording notification.
+- It checks RECORD_AUDIO permission. When granted it requests foreground service types **0x88** (location + microphone); without it, **0x08** (location only).
+- If Android rejects microphone foreground promotion with SecurityException, it logs the fallback and retries location-only. Other failures are logged.
+
+The app therefore treats microphone FGS availability as conditional: location-only recording may continue when microphone permission/type promotion is unavailable. The rewrite must use the current OS's actual foreground-service permission/type requirements, not reproduce stale numeric policy across Android releases.
+
+### Stop, process and Activity lifecycle
+
+In ReactNativeBackgroundSensorsModule.smali:
+- onHostPause(), **9853–9942**, pauses the native location/sensor loop only when the module believes it is recording and BackgroundService.b is not active. It sets didPause and calls Llz7.l().
+- onHostResume(), **9944–9985**, calls Llz7.k() when didPause is true.
+- onHostDestroy(), **9752–9825**, stops the native location/sensor loop and ends a stored headless task if present. This method does not itself call setProximityLock(false).
+- stopRecordingBackground(), **13361–13468**, releases CPU lock, stops native acquisition, clears the foreground-service-active flag and calls stopService.
+
+In BackgroundService.smali:
+- onDestroy(), **111–141**, calls the native stop hook Llz7.l().
+- onTaskRemoved(), **869–968**, also calls Llz7.l(), stops its own service, and explicitly kills the application process. This is original-app task-removal behavior, not an Android requirement. Do not mistake the explicit process kill for a required foreground-service rule; choose interrupted-recording behavior separately.
+- onStartCommand returns START_NOT_STICKY. The service asks Android not to automatically recreate it after process loss.
+
+The native Llz7.k() method (**3409–3550**) initializes recording timestamp bases, resets native event buffers/state, marks acquisition active and registers the configured sensor set. Llz7.l() (**3685–4472**) removes location updates, unregisters the sensor listener, flushes pending event data where bridge state permits, removes scheduled callbacks and quits its HandlerThread.
+
+## 3. Start Recording on Boot — not established yet
+
+The Settings UI:
+- Persists recordOnBoot through setRecordOnBoot around HBC **1,186,639–1,186,645**.
+- When disabled, it unlinks a marker path under the app's DocumentDirectory with the suffix /boot.
+- The enabled branch calls a captured closure at HBC **1,186,709** after an original Study/subscription guard. That guard is a product restriction and is not to be reproduced.
+
+**Unresolved:** a file marker named boot is not evidence that Android will start the app after reboot. The original manifest/receiver declaration and the captured closure that creates or consumes the marker have not yet been recovered. Do not implement an Android boot receiver until its actual source requirement, exported/permission state and current Android background-start eligibility have been verified.
+
+## 4. Rebuild decisions
+
+| Concern | Treatment |
+|---|---|
+| Keep screen awake during capture | Implement as real Android display/keep-awake behavior. |
+| Dim/black after inactivity | Implement as separate display/brightness behavior if desired; do not merge with proximity lock. |
+| Proximity Lock | Implement only when Android reports the wake-lock level supported; acquire/release idempotently and guarantee cleanup. |
+| CPU wake lock during background acquisition | Use a partial wake lock only while the background acquisition service requires it; release on stop/failure/destroy. |
+| Foreground service | Use current Android service types, notification/channel and permission checks; distinguish location-only from microphone capture. |
+| Process death / task swipe | Do not copy the original explicit process-kill as an OS requirement. Decide interrupted-recording recovery independently. |
+| Start Recording on Boot | Leave unresolved until the actual receiver/manifest/helper path is proven. A /boot marker alone is insufficient. |
+| Paid/free or quota logic | Never implement. It is entirely outside this rebuild contract. |
+
+## 5. Static evidence references
+
+- [1.72 ReactNativeBackgroundSensorsModule Smali](original-apk-1.72/native-smali/acquisition/smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali)
+- [1.72 BackgroundService Smali](original-apk-1.72/native-smali/acquisition/smali/com/reactlibrary/BackgroundService.smali)
+- [1.72 native acquisition manager Smali](original-apk-1.72/native-smali/acquisition/smali/lz7.smali)
+- [1.72 local settings side-effect trace](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md)
+- [1.72 local settings control trace](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md)
+
+The Hermes positions above are reconstructed pseudo-source locations; the Smali line ranges refer to checked-in decompiler text files. No device runtime result is claimed.
