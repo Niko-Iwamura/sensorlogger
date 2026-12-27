@@ -16,6 +16,8 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 WINDOWS = [
     ("setupRecordOnBoot helper and marker writer", 1173550, 1173675,
      "Named helper; includes the marker writer and preference-clearing branch."),
+    ("Application deep-link URL handler", 689320, 690650,
+     "The application URL callback distinguishes sensorlogger://boot from study/start and other app links. Follow the boot-specific branch to its actual recording-start action."),
     ("Settings renderer closure environment", 1181634, 1181755,
      "Parent Settings renderer and captured closure values."),
     ("Start Recording on Boot toggle handler", 1186610, 1186735,
@@ -181,7 +183,7 @@ def main() -> None:
                 candidate_body = candidate.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            if descriptor in candidate_body.splitlines()[0:20]:
+            if any(descriptor in line for line in candidate_body.splitlines()[:20]):
                 receiver_path, receiver_body = candidate, candidate_body
                 break
         if receiver_path and receiver_body is not None:
