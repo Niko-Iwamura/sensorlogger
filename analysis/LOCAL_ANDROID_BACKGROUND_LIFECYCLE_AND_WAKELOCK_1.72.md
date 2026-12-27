@@ -121,10 +121,11 @@ The original 1.72 chain is now established across Settings/Hermes, the decoded m
 
 4. **JavaScript deep-link behavior**
    - The app URL handler at pseudo-source **689,360** recognizes the `sensorlogger://boot` prefix.
-   - That branch calls the injected action callback with the literal action `"toggle"`, then navigates to `TopLevelTabBar` / `Logger`.
-   - Sibling `sensorlogger://start` and `sensorlogger://stop` branches send `"start"` and `"stop"` through the same callback. The boot link therefore enters the normal Logger recording-action path rather than starting acquisition directly in the BroadcastReceiver.
+   - That branch calls the parent-scope function named `setAutoStart` with the literal action `"toggle"`, then navigates to `TopLevelTabBar` / `Logger`.
+   - Sibling `sensorlogger://start` and `sensorlogger://stop` branches call the same `setAutoStart` function with `"start"` and `"stop"` respectively.
+   - `setAutoStart` itself writes the supplied string to a shared object’s `action` field, then calls the object’s `internalClear` method with an updater that increments its value. It returns without directly calling `startRecording`, `stopRecording` or the native acquisition bridge. The object/effect consumer that turns the queued action into recording behavior remains to be traced.
 
-**Directory mapping is now statically confirmed:** the original 1.72 RNBlobUtil helper `Ll37.d(ReactApplicationContext)` calls `Context.getFilesDir()`, takes its absolute path and inserts it in the directory map under the key `DocumentDir` (retained in `native-smali/boot-support/l37.smali`; generated report section `ReactNativeBlobUtil directory/path constants helper (Ll37)`). Therefore the Settings writer's `DocumentDir/boot` and the receiver's `File(context.getFilesDir(), "boot")` refer to the same app-private file path. Remaining static uncertainty is the exact captured Settings callback binding and the injected recording-action callback implementation. Static source analysis does not prove runtime boot delivery, Activity-launch eligibility or successful recording start on a physical device.
+**Directory mapping is now statically confirmed:** original 1.72 RNBlobUtil helper `Ll37.d(ReactApplicationContext)` calls `Context.getFilesDir()`, takes its absolute path and inserts it in the directory map under `DocumentDir` (retained in `native-smali/boot-support/l37.smali`). Thus Settings `DocumentDir/boot` and receiver `File(context.getFilesDir(), "boot")` are the same app-private path. The injected callback is now named `setAutoStart`; its state write and `internalClear` trigger are statically recovered, but the consumer/effect that converts the queued action into recording start/stop remains unresolved. The exact Settings captured-helper binding also remains open. Static source analysis does not prove runtime boot delivery, Activity-launch eligibility or successful recording start on a physical device.
 
 **Rebuild scope:** do not reproduce the original Study/subscription gate. Any boot-start feature should be implemented as a local opt-in using current Android OS rules, permission/state restoration and failure-safe acquisition startup; do not copy the original receiver's exported state or launch behavior without a separate platform/security review.
 
@@ -138,7 +139,7 @@ The original 1.72 chain is now established across Settings/Hermes, the decoded m
 | CPU wake lock during background acquisition | Use a partial wake lock only while the background acquisition service requires it; release on stop/failure/destroy. |
 | Foreground service | Use current Android service types, notification/channel and permission checks; distinguish location-only from microphone capture. |
 | Process death / task swipe | Do not copy the original explicit process-kill as an OS requirement. Decide interrupted-recording recovery independently. |
-| Start Recording on Boot | Static path recovered: Settings marker writer → manifest-declared SenBootReceiver on BOOT_COMPLETED → read filesDir/boot → ACTION_VIEW deep-link launch → JS sensorlogger://boot dispatches toggle and opens Logger. The directory identity is confirmed by `Ll37.d()`; exact callback binding and device runtime result remain open. |
+| Start Recording on Boot | Static path recovered: Settings marker writer → manifest-declared SenBootReceiver on BOOT_COMPLETED → read filesDir/boot → ACTION_VIEW deep-link launch → JS sensorlogger://boot dispatches toggle and opens Logger. The directory identity is confirmed by `Ll37.d()`; downstream action-state consumer, exact Settings callback binding and device runtime result remain open. |
 | Paid/free or quota logic | Never implement. It is entirely outside this rebuild contract. |
 
 ## 5. Static evidence references
