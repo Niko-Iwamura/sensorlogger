@@ -212,9 +212,21 @@ def main() -> None:
     report += ["", "## 5. Recording-action dispatcher closure binding census", "",
                "Closure slot IDs are local to the function/environment. The following matches are restricted to the reconstructed parent scope around handleUrl, rather than joining same-numbered slots from unrelated modules.", ""]
     for idx, line in enumerate(lines):
-        if 680_000 <= idx + 1 <= 689_360 and "_closure0_slot53" in line:
+        if 680_000 <= idx + 1 <= 690_650 and "_closure0_slot53" in line:
             report += [f"### Enclosing-module reference at pseudo-source line {idx+1}", "",
                        "~~~text", *window(lines, max(1, idx-14), min(len(lines), idx+19)), "~~~", ""]
+
+    report += ["", "## 6. Auto-start state object and consumer census", "",
+               "The deep-link callback is named setAutoStart. It writes the incoming action string to the shared _closure0_slot52 object's action field and calls internalClear with an increment function. This census searches only the same reconstructed parent-module range so closure slot IDs from unrelated modules are not mixed.", ""]
+    for symbol in ["_closure0_slot52", "_closure0_slot53", "setAutoStart", "internalClear", "autoStart", "recordingAction", "action"]:
+        hits = [idx for idx in range(len(lines))
+                if 680_000 <= idx + 1 <= 690_650 and symbol in lines[idx]]
+        report += [f"### {symbol} — {len(hits)} parent-module hit(s)", ""]
+        for idx in hits[:80]:
+            report += [f"- Pseudo-source line {idx+1}; nearest markers: {markers(lines, idx, 500)}",
+                       "~~~text", *window(lines, max(1, idx-10), min(len(lines), idx+16)), "~~~", ""]
+        if len(hits) > 80:
+            report += [f"- Omitted {len(hits)-80} additional parent-module hits.", ""]
 
     # The receiver calls d23.n(File) to read the marker. Retain the reader and
     # resolve the obfuscated React Native Blob Util delegate by DEX descriptor.
@@ -276,7 +288,7 @@ def main() -> None:
         report += [f"### {candidate.relative_to(args.decoded_apk)}:{line_no}", "", "~~~smali",
                    *candidate_lines[max(0,line_no-7):min(len(candidate_lines),line_no+9)], "~~~", ""]
 
-    report += ["", "## 7. Static conclusion", ""]
+    report += ["", "## 8. Static conclusion", ""]
     if app_receiver and receiver_path:
         report.append("The original 1.72 base APK declares the app-owned com.reactlibrary.SenBootReceiver as enabled/exported and subscribes it to BOOT_COMPLETED. Its onReceive() checks the action, reads filesDir/boot using d23.n(File), parses the contents as a URI, then launches ACTION_VIEW with FLAG_ACTIVITY_NEW_TASK. It does not directly start a foreground service or register sensors.")
     elif boot_receivers:
@@ -289,7 +301,7 @@ def main() -> None:
         "",
         "The full Smali source for RNBlobUtil's Ll37.d(ReactApplicationContext) proves that DocumentDir is populated from Context.getFilesDir().getAbsolutePath(). Therefore DocumentDir/boot written by the Settings helper and filesDir/boot read by SenBootReceiver are the same app-private file path.",
         "",
-        "The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes its injected action callback with toggle before navigating to Logger. start and stop deep links invoke the same callback with start and stop respectively. The callback's exact implementation and the Settings captured-helper binding remain unresolved in reconstructed pseudo-source; no device runtime result is claimed.",
+        "The JavaScript handleUrl branch recognizes sensorlogger://boot and invokes setAutoStart(\"toggle\") before navigating to Logger; start and stop deep links invoke the same function with start and stop respectively. setAutoStart writes the supplied action string into the shared action object and calls its internalClear update trigger. The code that consumes this state and performs the recording action is not yet proven by this report; no device runtime result is claimed.",
         "",
         "**Rebuild scope:** do not reproduce the original Study/subscription gate. Any local boot-start implementation must be designed around current Android platform rules, explicit user opt-in, permission/state restoration and failure-safe acquisition startup.",
         "",
