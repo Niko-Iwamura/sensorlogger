@@ -15448,7 +15448,7 @@ Function markers near range start: get (line 1181392); RenderSectionInternal (li
 
 ## setupRecordOnBoot helper implementation and callback context
 
-Pseudo-source range: 1,173,550–1,173,675
+Pseudo-source range: 1,173,550–1,173,750
 
 The named 1.72 helper's full local branch and captured environment: it clears recordOnBoot or writes the sensorlogger://boot marker. Compare its capture environment with the Settings component's enabled-path closure call; do not equate synthetic closure-slot numbers across modules.
 
@@ -15581,6 +15581,81 @@ Function markers near range start: onChange (line 1173311); BaseBadge (line 1173
  1173673:                             var _closure2_slot1 = r8;
  1173674:                             r7 = _closure0_slot52;
  1173675:                             r7 = r7.bind(r8)();
+ 1173676:                             _closure1_slot3 = r5;
+ 1173677:                             r2 = r5;
+ 1173678:                             _closure1_slot4 = r5;
+ 1173679: case 260: // try_end2
+ 1173680:                             r5 = {'value': null, 'done': false};
+ 1173681:                             r5[0] = r7;
+ 1173682:                             return r5;
+ 1173683: case 272: // try_start_3
+ 1173684:                             r2 = r6;
+ 1173685:                             _closure1_slot4 = r6;
+ 1173686: case 279: // try_end3
+ 1173687:                             r5 = {'value': null, 'done': true};
+ 1173688:                             r5[0] = r0;
+ 1173689:                             return r5;
+ 1173690: case 291: // try_start_4
+ 1173691:                             r2 = r6;
+ 1173692:                             _closure1_slot4 = r6;
+ 1173693:                             throw r0;
+ 1173694: case 300: // try_end4 // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+ 1173695:                             CatchBlockStart(arg_register=5);
+ 1173696:                             r2 = r6;
+ 1173697:                             _closure1_slot4 = r6;
+ 1173698:                             throw r5;
+ 1173699: case 311:
+ 1173700:                             r5 = 1;
+ 1173701:                             if(!(r3 !== r5)) { _fun35280_ip = 342; continue _fun35280 }
+ 1173702: case 318:
+ 1173703:                             if(!(r3 !== r4)) { _fun35280_ip = 330; continue _fun35280 }
+ 1173704: case 322:
+ 1173705:                             r3 = {'value': undefined, 'done': true};
+ 1173706:                             return r3;
+ 1173707: case 330:
+ 1173708:                             r3 = {'value': null, 'done': true};
+ 1173709:                             r3[0] = r0;
+ 1173710:                             return r3;
+ 1173711: case 342:
+ 1173712:                             throw r0;
+ 1173713: case 344:
+ 1173714:                             r0 = 3;
+ 1173715:                             r2 = r0;
+ 1173716:                             _closure1_slot4 = r0;
+ 1173717:                             r13 = 'Generator functions may not be called on executing generators';
+ 1173718:                             r0 = throwTypeError(r14);
+ 1173719:                         }
+ 1173720:                     };
+ 1173721:                     return r1;
+ 1173722:                 };
+ 1173723:                 r1 = this;
+ 1173724:                 r2 = r3.bind(r0)(r2, r1, r4);
+ 1173725:                 return r2;
+ 1173726:             };
+ 1173727:             var _closure0_slot53 = r2;
+ 1173728:             r1 = undefined;
+ 1173729:             r2 = function() { // Original name: getValMap
+ 1173730:                 r0 = {'lossless': 'Lossless', 'lossy': 'Lossy', 'disable': 'Loudness Only'};
+ 1173731:                 return r0;
+ 1173732:             };
+ 1173733:             var _closure0_slot54 = r2;
+ 1173734:             r2 = function() { // Original name: getMicOptions
+ 1173735:                 r0 = ['Lossy', 'Lossless', 'Loudness Only'];
+ 1173736:                 return r0;
+ 1173737:             };
+ 1173738:             var _closure0_slot55 = r2;
+ 1173739:             r2 = function() { // Original name: getLocPrecisionOption, environment: r3
+ 1173740:                 r1 = _closure0_slot36;
+ 1173741:                 r3 = r1.i18n;
+ 1173742:                 r2 = r3.t;
+ 1173743:                 r0 = 'settings.location.coordinatesPrecise';
+ 1173744:                 r2 = r2.bind(r3)(r0);
+ 1173745:                 r0 = new Array(4);
+ 1173746:                 r0[0] = r2;
+ 1173747:                 r4 = r1.i18n;
+ 1173748:                 r3 = r4.t;
+ 1173749:                 r2 = 'settings.location.coordinatesTo0001';
+ 1173750:                 r2 = r3.bind(r4)(r2);
 ~~~
 
 ## Exact Keep Awake and boot-handler symbol/reference census
