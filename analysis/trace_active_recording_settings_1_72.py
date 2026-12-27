@@ -24,9 +24,9 @@ WINDOWS = [
     (1_440_000, 1_443_500, "Recording start/stop coordinator and capture-option construction"),
     (1_438_060, 1_438_300, "Sensor event normalization and timestamp path"),
     (1_447_800, 1_447_950, "LoggerScreen NTP refresh effect"),
-    (1_450_900, 1_451_700, "Sensor item enable handler, recording guard and active-recording props"),
+    (1_450_700, 1_451_700, "Sensor item parent render, recording-state capture and enable handler"),
+    (1_453_600, 1_454_500, "Sensor item render/consumer and disabled/recording control handling"),
     (1_470_430, 1_470_535, "Live sensor configuration-change dispatcher"),
-    (1_453_650, 1_454_200, "Sensor item render/consumer"),
 ]
 
 TOKENS = [
