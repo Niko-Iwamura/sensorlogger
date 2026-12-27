@@ -383,6 +383,7 @@ All supported local capture, processing, settings and export functions are to be
 5. Raw HBC/Smali cross-check any remaining ambiguous register/closure flow. Pseudo-source line labels are navigation locators, not byte offsets.
 
 **Evidence reports**
+- [ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md](ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md) — separates live per-sample reads, live provider operations, start-time/timer settings and unresolved active reconfiguration paths.
 - [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md)
 - [SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md)
 - [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md)
