@@ -97,6 +97,13 @@ TOKENS = [
     "setIntervalBg",
     "clearIntervalBg",
     "onFrame",
+    "frameProcessor",
+    "runAtTargetFps",
+    "takePhoto",
+    "capturePhoto",
+    "captureImage",
+    "firstFrameTimestampMs",
+    "recordingOptions",
 ]
 
 
@@ -189,15 +196,16 @@ def main() -> None:
     if HASM.is_file():
         try:
             raw_lines = read_source_assembly()
-            starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and "Function #21770" in line]
-            if not starts:
-                report += ["Compiled CameraMask function #21770 was not found in the raw assembly dump.", ""]
-            else:
+            for function_id, label in ((21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
+                starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
+                if not starts:
+                    report += [f"Compiled {label} function #{function_id} was not found in the raw assembly dump.", ""]
+                    continue
                 start = starts[0]
                 end = start + 1
                 while end < len(raw_lines) and not (raw_lines[end].startswith("=> [") and "Function #" in raw_lines[end]):
                     end += 1
-                report += ["~~~text", *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)], "~~~", ""]
+                report += [f"### {label} — function #{function_id}", "", "~~~text", *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)], "~~~", ""]
         except (OSError, EOFError, UnicodeError) as exc:
             report += [f"Raw CameraMask assembly unavailable: {type(exc).__name__}: {exc}", ""]
     else:
