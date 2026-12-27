@@ -5,6 +5,8 @@
 **Evidence:** 1.72 Hermes v99 decompiler output, checked-in as `analysis/original-apk-1.72/original-app-pseudo-1.72.js.gz`; extracted Actions artifact run [51321212670](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51321212670).  
 **Evidence class:** static component/navigation reconstruction. The pseudo-source is decompiler output, not original JS. No controlled device interaction or screenshot-geometry capture was performed in this pass.
 
+**Local rebuild scope:** Original `pro`, `proOnly`, `subscriptionNag`, subscription-tier, paywall, account/Study-plan and app-defined quota behavior is documented only. Do not implement those restrictions. All supported local features and export formats are available without paid-tier checks. Keep only real OS/permission, hardware/API, shell/process and filesystem constraints; retain correctness checks needed to create valid local data/output.
+
 This report establishes a usable screen map and local interaction inventory. It is not a claim that every nested setting or visual state has been reproduced.
 
 ## 1. Main navigation
@@ -261,10 +263,10 @@ Control behavior:
 
 | Section | Visible controls and choices | Persisted effect / notes |
 |---|---|---|
-| Bluetooth Configuration | Scanning duration; RSSI threshold: No Limit, greater than −70 dBm, greater than −60 dBm; GATT Device Info: Off, Scan, Always; Decode Values toggle; supported-device link. | Uses Bluetooth scanning-duration, RSSI-threshold, GATT-mode and decoding setters. RSSI threshold is subscription-gated in this component. Custom decoder management is a separate `customDecoders` subsection under the Device Settings group; its local file/state/parser/registry lifecycle is traced in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). |
+| Bluetooth Configuration | Scanning duration; RSSI threshold: No Limit, greater than −70 dBm, greater than −60 dBm; GATT Device Info: Off, Scan, Always; Decode Values toggle; supported-device link. | Uses Bluetooth scanning-duration, RSSI-threshold, GATT-mode and decoding setters. Reproduce the local threshold setting, not the original subscription gate. Custom decoder management is a separate `customDecoders` subsection under the Device Settings group; its local file/state/parser/registry lifecycle is traced in [CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md](CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md). |
 | GPS / Location Configuration | Coordinate cloaking: Precise, To 0.001°, To 0.1°, Drop; Prewarm Location toggle. | Cloaking changes the stored coordinate-cloaking mode and invokes the Sensor Zoo fusion-requirements check. Prewarm is shown only when the prewarm feature flag is unlocked. |
-| Microphone Configuration | Microphone quality: Lossless, Lossy, Loudness Only. | UI values map to lossless, lossy, and disable; the setter receives the exact Microphone source. The option is subscription-gated. This is separate from the Microphone dBFS sample-rate control and the physical media-recorder file. |
-| Camera Configuration | Camera: Front/Rear; Flash: On/Off/Auto; Image Quality: Lowest/Low/Medium/High; Mode: Images/Snapshot/Video; Max Video FPS: 15/30/60; Lens Order; Capture Depth: Image or Image+Depth. | Camera settings are independently persisted. Lens preference is reorderable. Several image/video options are marked Pro in the row props. Camera device/format availability is still hardware-dependent; see [media persistence](MEDIA_FILE_PERSISTENCE_1.72.md). |
+| Microphone Configuration | Microphone quality: Lossless, Lossy, Loudness Only. | UI values map to lossless, lossy, and disable; the setter receives the exact Microphone source. Ignore the original subscription gate. This is separate from the Microphone dBFS sample-rate control and the physical media-recorder file. |
+| Camera Configuration | Camera: Front/Rear; Flash: On/Off/Auto; Image Quality: Lowest/Low/Medium/High; Mode: Images/Snapshot/Video; Max Video FPS: 15/30/60; Lens Order; Capture Depth: Image or Image+Depth. | Camera settings are independently persisted. Lens preference is reorderable. Ignore Pro metadata in the row props. Camera device/format availability is still hardware-dependent; see [media persistence](MEDIA_FILE_PERSISTENCE_1.72.md). |
 | Additional Data | Uncalibrated values: Calibrated Only, Both, Uncalibrated Only; Additional Location Data toggle; Additional Orientation Data toggle. | The selection changes source descriptor/payload options; changing Location or Orientation extras runs the Sensor Zoo fusion-requirements check. UI also provides source-specific help links. |
 | Watch Sampling | High-rate motion toggle and help link. | This is a Watch capability setting, not a handset Android sensor-rate row. |
 
@@ -275,11 +277,11 @@ Control behavior:
 | Section | Controls | Behavior recovered |
 |---|---|---|
 | Recording Mechanism | Confirm Before Ending; Live Activity; Smart Name; Keep Awake (Off, On, On & Dim, On & Black); Proximity Lock. | Separate setters are used. Proximity Lock is its own toggle; it is not the same state as Keep Awake. Smart Name controls naming behavior described in [the Smart Name report](SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md). |
-| Device Settings | Inline Preview; Inline Preview History (50, 100, 200); Start Recording on Boot. | History choices are stored through a dedicated setter. Start-on-boot uses a permission/subscription-aware asynchronous path and creates/removes the boot-start marker; the component distinguishes free, Pro and Ultimate subscription tiers. |
+| Device Settings | Inline Preview; Inline Preview History (50, 100, 200); Start Recording on Boot. | History choices are stored through a dedicated setter. Start-on-boot uses an asynchronous OS boot/permission path and creates/removes the boot-start marker; ignore the adjacent subscription-tier branches. |
 | Recording Workflow | Classic or Integrated; Cache Names toggle. | Workflow changes are blocked while in a study. Cache Names is independently persisted; it is not the Smart Name toggle itself. |
-| Checkpoint | Enable checkpoint; interval in hours; mode Relative or Time of Day. | Interval/mode controls are marked Pro in the row props. The UI also renders a cloud-backup callout, but that is not part of local recording parity. |
+| Checkpoint | Enable checkpoint; interval in hours; mode Relative or Time of Day. | Interval/mode controls are local checkpoint settings; ignore the Pro row metadata. The UI also renders a cloud-backup callout, but that is not part of local recording parity. |
 | Audio Indicator | Start/Stop Tone toggle; Interval Tone toggle; interval selection in minutes/seconds/custom; numeric interval prompt; preview-start, preview-stop and preview buttons. | Custom interval validation shows an error rather than accepting invalid values. These are audible cues, not Microphone sensor data or MediaRecorder capture. |
-| Timestamps | Human-readable timestamp option, UTC/Local timestamp-format selector, and NTP subsection. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. NTP's disabled/default-server getter, Device Clock/NTP toggle, server editor, Fetch NTP test and subscription/study gates are traced in [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). |
+| Timestamps | Human-readable timestamp option, UTC/Local timestamp-format selector, and NTP subsection. | UTC and Local are explicit format values. The human-readable option includes an entitlement-aware branch. NTP's disabled/default-server getter, Device Clock/NTP toggle, server editor, Fetch NTP test are traced in [NTP synchronization and timestamp correction](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md). |
 | Sampling Reference | Contribute Anonymously toggle and View Sampling Reference link. | Contribution preference is stored locally; the reference action is informational. |
 | Standardisation | Standardisation title/subtitle control. | The toggle is tied to the persisted standardisation state and influences source processing; event transformation details are separately documented. |
 
@@ -289,14 +291,14 @@ Control behavior:
 
 - **Sensor Sections:** OrderSensors creates a drag list from the saved sensor-section order, uses a long-press gesture to start dragging, and persists the resulting key order through setSensorSectionOrder (HBC **1175833–6008**).
 - **Camera Lens Order:** OrderCameraLenses uses the same long-press drag pattern and persists the new lens sequence through the camera-lens-order setter (HBC **1176009–6206**).
-- **Annotation Presets:** OrderAnnotations supports drag reordering and delete-with-confirmation outside study mode (HBC **1176207–6427**). Add-preset UI validates empty and duplicate names, enforces a maximum length and preset count, and shows an upgrade path when the limit is reached (HBC **1182188–2478**). The visible prompt and validation are part of the local annotations feature.
+- **Annotation Presets:** OrderAnnotations supports drag reordering and delete-with-confirmation outside study mode (HBC **1176207–6427**). Add-preset UI validates empty and duplicate names, has original length/count/paywall branches (HBC **1182188–2478**). Do not reproduce product-imposed length/count quotas or upgrade prompts; only preserve input handling needed for valid annotation data.
 - **Export, Share & Restore:** the settings section includes explanatory export text, copy-deep-link and restore-from-clipboard actions, with explicit failure alerts and a cannot-export-in-study branch (HBC **1183318–3641**). The remote/share wording is not itself a requirement to implement remote services; preserve only the local settings/restore behaviors included in scope.
 - **Sensor Zoo:** category-specific filter/enabler/configuration behavior remains in [the Sensor Zoo catalogue report](SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md); it is not duplicated here.
 
 ### Cross-cutting gates
 
 - isInStudy is passed to the generic setting rows and individual editors. Several setters route to a study-specific alert or are disabled rather than mutating global settings.
-- Some rows carry explicit pro: true props, and the subscription helper can present a subscription prompt; treat those as UI gates, not as evidence that the underlying local data format is different.
+- Some rows carry explicit pro/proOnly props or call a subscription helper. Those are original product gates only and must be ignored in the local rebuild.
 - A section name in SettingsSections is only a navigation taxonomy. The real control semantics are in the individual section renderer and setter functions listed above.
 
 **Static conclusion:** the major local controls in the Sampling Frequencies, Bluetooth, Location, Microphone, Camera, Additional Data, Recording Mechanism, Device Settings, Workflow, Checkpoint, Audio Indicator, Timestamps, Sampling Reference, Standardisation, Sensor Sections, Annotation Presets, and Export/Restore groups are now inventoried with handlers and source anchors. **Not concluded:** every localized string/validation state, every control default on a clean install, iPad geometry, actual rendered screenshots, or interaction success on a physical device.
@@ -325,7 +327,7 @@ A before-remove listener handles a navigation RESET by committing the current ou
 
 The screen passes an `exporting` progress value to its progress component. When the value is a BigInt, it is displayed as a percentage with one decimal place (HBC component `MaybeProgress`, **1375326–1375383**). The screen also calculates the absolute total duration across the selected recordings and compares it with a configured threshold to decide whether to render a hint bar (HBC **1375000–1375032**).
 
-**Static boundary:** the Export screen shell, format/naming navigation, selected filename/format state, progress presentation and export dispatch are mapped. The underlying option controls live in the `fileFormat` and `fileNaming` Settings sections; exact per-format nested toggles, entitlement messages, destination-picker behavior and failure-dialog states still require a dedicated control-by-control pass. Native output compatibility is documented separately in [the export format matrix](EXPORT_FORMAT_MATRIX_1.71_1.72.md).
+**Static boundary:** the Export screen shell, format/naming navigation, selected filename/format state, progress presentation and export dispatch are mapped. The underlying option controls live in the `fileFormat` and `fileNaming` Settings sections; exact per-format nested settings, destination-picker behavior and failure-dialog states still require a dedicated control-by-control pass; paywall/entitlement messages are excluded. Native output compatibility is documented separately in [the export format matrix](EXPORT_FORMAT_MATRIX_1.71_1.72.md).
 
 ## 9A. Local Rule Engine
 
@@ -333,9 +335,9 @@ The Rules Editor and its child routes are not just a set of remote service scree
 
 ## 9B. Export format and transformation controls
 
-The ExportScreen format list is not just a format label. It exposes seven format choices, each with a separate entitlement gate and (for Combined CSV / Parquet) a dedicated settings screen.
+The ExportScreen format list exposes seven format choices and (for Combined CSV / Parquet) dedicated settings screens. The original entitlement flags are source metadata only; the rebuild must expose every supported format.
 
-### Available output formats and access gates
+### Available output formats (original access metadata ignored)
 
 The `getFormatOptions()` producer (HBC around **1067481–1067585**) constructs:
 
@@ -349,7 +351,7 @@ The `getFormatOptions()` producer (HBC around **1067481–1067585**) constructs:
 | KML | `.kml` | `proOnly: true` | Geographic KML export |
 | SQLite | `.sqlite` | `proOnly: true` | SQLite database export |
 
-The format list is rendered by the ExportScreen `fileFormat` section. `RenderFileFormat` displays the selected checkmark, title, description and Pro badge. Selecting a pro-only option routes through the subscription prompt before it is accepted (HBC **1374310–1374450** and the seven option producer around **1067481–1067585**).
+The format list is rendered by the ExportScreen `fileFormat` section. `RenderFileFormat` displays the selected checkmark, title, description and Pro badge. The rebuild ignores original Pro badges and accepts every supported format without a subscription prompt; the original gated selection behavior is historical evidence only (HBC **1374310–1374450** and the seven option producer around **1067481–1067585**).
 
 ### Naming-pattern compatibility and selection
 
@@ -358,7 +360,7 @@ The naming-pattern list is generated as 18 built-in sequences (also inventoried 
 - Any preset whose ID contains `AGGREGATION_OPTION` is compatible only with Combined CSV (`.csv`). Selecting such a name with another format shows the localized incompatible-naming-pattern alert.
 - Selecting a naming preset containing `AGGREGATION_OPTION` while the selected format is `.csv` does not use it as an ordinary token. It can select that preset; the combined export then includes the aggregation-option token in the output naming sequence.
 
-Custom filename selection is separately gated through the subscription prompt. The built-in pattern list and `AGGREGATION_OPTION` check are in HBC **1374140–1374460**. Format selection rejects advanced formats through the corresponding entitlement guard; the option list's `proOnly` flags are not merely decorative.
+Custom filename selection is separately gated in the original app, but the rebuild ignores that gate. The built-in pattern list and `AGGREGATION_OPTION` check are in HBC **1374140–1374460**. Format selection rejects advanced formats through the corresponding entitlement guard; the option list's `proOnly` flags are not merely decorative.
 
 ### Combined CSV — Aggregation Settings
 
@@ -415,7 +417,7 @@ The Parquet screen's footer warns that temporary files are created on-device and
 ### Local rebuild implications
 
 1. Preserve the format IDs separately from display labels; `.csv` is Combined CSV, not ordinary CSV-in-ZIP.
-2. Keep the two free formats (CSV ZIP and JSON) separate from the five pro-gated formats in UI state, while making the rebuild's entitlement policy an explicit product decision.
+2. Expose all seven supported formats without a paid/free distinction or entitlement state.
 3. Treat Combined CSV resampling as an export pipeline setting with seconds-based bin widths and typed numeric/categorical aggregators.
 4. Preserve Parquet's fixed precision exceptions and Zstandard compression-level mapping if byte/schema parity is required.
 5. Keep naming-token compatibility tied to the selected output format; especially do not silently allow `AGGREGATION_OPTION` on JSON/ZIP/Parquet/XLSX/KML/SQLite.
@@ -431,11 +433,11 @@ The same report traces the evaluator's 30-second Location-cache gate, Haversine 
 
 ## 10. Remaining UI-analysis work
 
-Static component/navigation reconnaissance is now sufficient to identify the major local screen families and their entry points. The following work is still open:
+Static component/navigation reconnaissance is now sufficient to identify the major local screen families and their entry points. The following work is still open (product paywalls, tiers and quotas are excluded):
 
 1. Capture the original 1.72 app's screen screenshots and layout geometry for every in-scope state; HBC style objects are not a substitute for rendered measurements.
 2. Enumerate every nested setting control and record its default, validation, cancel/save semantics and immediate side effect. The 13 section groups above are a map, not a full control-by-control inventory.
-3. Exercise empty, permission-denied, unavailable-hardware, active-recording, study-associated and selection states on a real device.
+3. Exercise empty, permission-denied, unavailable-hardware, active-recording and selection states on a real device; exclude account/Study-plan states.
 4. Verify platform-specific navigation/header/tab behavior, especially iPad layout.
 5. Produce a final interaction matrix and compare it with the native rebuild.
 
