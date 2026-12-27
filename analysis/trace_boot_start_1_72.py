@@ -210,8 +210,8 @@ def main() -> None:
     report += ["", "## 5. Recording-action dispatcher closure binding census", "",
                "Closure slot IDs are local to the function/environment. The following matches are restricted to the reconstructed parent scope around handleUrl, rather than joining same-numbered slots from unrelated modules.", ""]
     for idx, line in enumerate(lines):
-        if 688_500 <= idx + 1 <= 689_360 and "_closure0_slot53" in line:
-            report += [f"### Parent-scope reference at pseudo-source line {idx+1}", "",
+        if 680_000 <= idx + 1 <= 689_360 and "_closure0_slot53" in line:
+            report += [f"### Enclosing-module reference at pseudo-source line {idx+1}", "",
                        "~~~text", *window(lines, max(1, idx-14), min(len(lines), idx+19)), "~~~", ""]
 
     # The receiver calls d23.n(File) to read the marker. Retain the reader and
@@ -222,6 +222,7 @@ def main() -> None:
     support_descriptors = {
         "Lcom/ReactNativeBlobUtil/ReactNativeBlobUtil;": "ReactNativeBlobUtil.smali",
         "Ld23;": "d23.smali",
+        "Ll37;": "l37.smali",
         "Ls37;": "s37.smali",
     }
     for descriptor, output_name in support_descriptors.items():
@@ -230,15 +231,33 @@ def main() -> None:
                 candidate_body = candidate.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            if any(descriptor in source_line for source_line in candidate_body.splitlines()[:20]):
+            class_decl = next((line.strip() for line in candidate_body.splitlines()[:20]
+                               if line.strip().startswith(".class ")), "")
+            if class_decl.endswith(descriptor):
                 target = boot_support / output_name
                 target.write_text(candidate_body, encoding="utf-8")
-                if descriptor == "Ls37;":
+                if descriptor in {"Ll37;", "Ls37;"}:
                     support_lines = candidate_body.splitlines()
-                    report += ["", "## ReactNativeBlobUtil native delegate (Ls37) — DocumentDir mapping", "",
+                    label = "ReactNativeBlobUtil directory/path constants helper (Ll37)" if descriptor == "Ll37;" else "ReactNativeBlobUtil module delegate (Ls37)"
+                    report += ["", f"## {label}", "",
                                f"- DEX source: {candidate.relative_to(args.decoded_apk)} ({len(support_lines)} lines)",
                                "", "~~~smali", *support_lines, "~~~", ""]
                 break
+
+    document_dir_hits = []
+    for candidate in smali_files:
+        try:
+            candidate_lines = candidate.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for line_no, source_line in enumerate(candidate_lines, 1):
+            if "DocumentDir" in source_line:
+                document_dir_hits.append((candidate, line_no, candidate_lines))
+    report += ["", "## Full DEX DocumentDir token census", "",
+               f"- Matching source lines: {len(document_dir_hits)}", ""]
+    for candidate, line_no, candidate_lines in document_dir_hits:
+        report += [f"### {candidate.relative_to(args.decoded_apk)}:{line_no}", "", "~~~smali",
+                   *candidate_lines[max(0,line_no-7):min(len(candidate_lines),line_no+9)], "~~~", ""]
 
     files_dir_hits = []
     for candidate in smali_files:
