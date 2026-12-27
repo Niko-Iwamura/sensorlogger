@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path("analysis/original-apk-1.72")
 PSEUDO = ROOT / "original-app-pseudo-1.72.js.gz"
+HASM = ROOT / "original-app-1.72.hasm.gz"
 OUTPUT = Path("analysis/ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md")
 
 WINDOWS = [
@@ -94,6 +95,11 @@ def read_source() -> list[str]:
         return stream.readlines()
 
 
+def read_source_assembly() -> list[str]:
+    with gzip.open(HASM, "rt", encoding="utf-8", errors="replace") as stream:
+        return stream.readlines()
+
+
 def nearest_marker(lines: list[str], index: int, lookback: int = 450) -> str:
     for position in range(index, max(-1, index - lookback), -1):
         text = lines[position].strip()
@@ -165,7 +171,30 @@ def main() -> None:
         report.append("")
 
     report += [
-        "## 3. Classification rules for the follow-up effects matrix",
+        "## 3. Raw HBC CameraMask child",
+        "",
+        "CameraIcon passes a sampled interval and recording state to CameraMask. The raw compiled CameraMask body is reproduced here to establish whether it owns a capture timer and how it responds to changed props.",
+        "",
+    ]
+    if HASM.is_file():
+        try:
+            raw_lines = read_source_assembly()
+            starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and "Function #21770" in line]
+            if not starts:
+                report += ["Compiled CameraMask function #21770 was not found in the raw assembly dump.", ""]
+            else:
+                start = starts[0]
+                end = start + 1
+                while end < len(raw_lines) and not (raw_lines[end].startswith("=> [") and "Function #" in raw_lines[end]):
+                    end += 1
+                report += ["~~~text", *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)], "~~~", ""]
+        except (OSError, EOFError, UnicodeError) as exc:
+            report += [f"Raw CameraMask assembly unavailable: {type(exc).__name__}: {exc}", ""]
+    else:
+        report += ["Raw Hermes assembly dump is not checked in.", ""]
+
+    report += [
+        "## 4. Classification rules for the follow-up effects matrix",
         "",
         "- **Live reconfiguration:** a setting change reaches a callback that updates active bridge/manager state and causes active native providers or capture workers to be reconfigured.",
         "- **Next session / start snapshot:** the setting is read when runRecordingStart constructs descriptors or capture options, but no live update path is found.",
