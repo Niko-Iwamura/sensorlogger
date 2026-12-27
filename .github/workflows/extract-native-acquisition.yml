@@ -5,6 +5,7 @@ on:
       - inspect-original-apks
     paths:
       - ".github/workflows/extract-native-acquisition.yml"
+      - "analysis/trace_boot_start_1_72.py"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
 permissions:
@@ -52,6 +53,7 @@ jobs:
               smali/ss0.smali smali/x37.smali \
               smali/com/reactlibrary/ReactNativeBackgroundSensorsModule.smali \
               smali/com/reactlibrary/BackgroundService.smali \
+              smali_classes2/com/reactlibrary/SenBootReceiver.smali \
               smali_classes2/b41.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
