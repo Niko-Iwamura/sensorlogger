@@ -9,6 +9,9 @@ This file is the current work board, not a chronological research log. It separa
 
 ## 1. Scope and working rules
 
+**Implementation policy:** Ignore all app-imposed product restrictions in the original APK. Do not reproduce subscription/Pro/Ultimate gates, paywalls, recording or sensor quotas, count caps, premium-format restrictions or account/Study plan limits. Only real OS/permission, hardware/API capability, shell/process and filesystem constraints remain. Keep source evidence for context, but never turn those business rules into Kotlin requirements.
+
+
 - **Primary target: Sensor Logger Android 1.72.** Do not spend time on a full 1.71/1.72 APK comparison. The focused export-route comparison already exists; broader version work is deferred unless a concrete 1.72 question requires it.
 - **Local rebuild scope:** sensor capture, recording, metadata, files/media, checkpointing, recovery, local processing, annotations, Records UI, naming and local exports.
 - **Out of scope:** MQTT/cloud accounts, cloud sync/storage, remote sharing/publishing and cross-device features. MCP/remote integration investigation remains last, after local parity.
@@ -333,39 +336,56 @@ Minimum screen groups:
 
 Use CardNest only as an architecture/code-organization reference. Do not copy its UI.
 
-### ST-07 — Local feature entitlement gates (1.72 only)
+### ST-07 — App-imposed entitlement and quota restrictions
 
-**Status: STATIC LOCAL-GATE AUDIT DOCUMENTED / BILLING LIFECYCLE OUT OF SCOPE.** This is strictly based on original Sensor Logger Android 1.72. No 1.71 offsets, helper behavior or entitlement assumptions are used.
+**Status: SOURCE BEHAVIOR DOCUMENTED / IMPLEMENTATION EXPLICITLY OUT OF SCOPE.**
 
-**Confirmed local-feature behaviour**
-1. **Recording control:** the `allowToRecord` helper in the `CounterButton` module reads shared `subscription`, `recordings.length` and active Study type. It returns false at 10 existing recordings only when `subscription == null` and the Study is not Pro/Ultimate (no Study defaults to Free). This is not safely generalised as “all free users have a 10-recording cap”: an explicit `free` string is non-null and follows a different branch, while fresh/no-entitlement normalization remains unresolved.
-2. **Annotation Presets:** the add path compares preset count with `freeTierLimits.annotationPresets`; on a null subscription at/over that limit it opens the subscribe prompt rather than adding. The getter's fallback list is two default presets; a separate ceiling of 100 is visible. The configured free-tier count itself is not recovered.
-3. **Rule Engine:** the add/update path compares against `freeTierLimits.rules`; on a null subscription beyond the limit it calls the prompt helper and truncates the saved rule list. The configured numeric limit is not recovered.
-4. **Bluetooth sensor selection:** the settings handler counts enabled Bluetooth sensors; when attempting to enable another with more than four already enabled, it prompts and its callback turns that sensor back off. The “All Bluetooth Sensors” option also prompts and reverts. This proves a settings/UI selection limit, not a native Bluetooth engine restriction.
-5. **Export and local controls:** custom filename patterns and advanced export format selection call `subscriptionNag`. Prompt hooks also exist for microphone quality, camera settings, Bluetooth RSSI threshold, checkpoint interval/mode, audio cues, human-readable timestamps, workflow mode, Start Recording on Boot and Meshtastic. These are documented as UI prompt paths; the audit does not claim that the native writer, exporter or acquisition engine independently enforces them.
+The original 1.72 findings are preserved in [LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md](LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md), [LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md](LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md) and [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md). They are reference evidence only.
 
-**Study/account-only paths**
-- Study storage-region selection requires Pro or Ultimate in its screen handler. This is a Study data region, not the local recording-folder/persistence path.
-- Study logos, Study identifiers and custom reminders are also prompted. They are outside core local capture.
-- MQTT/cloud/participant workflows remain outside the local-only rewrite scope.
+**Do not implement any of the following original-app product restrictions:**
+- RevenueCat, subscription state, Pro/Ultimate tiers, purchase/restore, paywalls or premium-only control availability.
+- Recording-count caps or other app-imposed recording quotas.
+- Bluetooth sensor-count caps or “all Bluetooth sensors” premium gates.
+- Annotation-preset or Rule Engine rule-count quotas.
+- Premium-only export formats, custom filename restrictions or gated local settings.
+- Study/account plan restrictions and other business packaging.
 
-**Predicate caveat**
-- `isPaidSubscriber` uses non-null and not-equal-to-`free`; the shared `subscriptionNag` supports generic subscriber and stricter Ultimate-only modes.
-- Several local limits compare directly with null instead of using `isPaidSubscriber`. Null, undefined, missing and literal `free` must not be conflated.
-- Pseudo-source line labels are reconstructed Hermes positions, not raw HBC byte offsets. The source locator and decision note explicitly distinguish helper logic, prompt calls and proven state mutation.
+All supported local capture, processing, settings and export functions are to be available without synthetic entitlement checks. Genuine OS permissions, hardware/API capability, shell/process lifecycle and filesystem constraints remain mandatory.
 
-**Rebuild decision**
-- Do not implement RevenueCat, purchase/restore, billing state synchronization or a subscription service in the local-only Kotlin rewrite.
-- Keep recording, native sensor acquisition, persistence and export engines free of entitlement checks.
-- Reproduce a specific visible local cap/prompt only if exact original UI parity requires it; do not make the core recording/saving pipeline depend on a simulated subscriber tier.
-- Further startup entitlement normalization, setter census, purchase/restore transitions, expiration/offline billing paths and paid-tier runtime fixtures are intentionally not queued. Only revisit them if billing or account-backed Study functionality is brought back into scope.
+**Closure rule:** Do not spend further static-analysis time resolving subscription normalization, setter census, RevenueCat refresh ordering, purchase/restore transitions, entitlement expiration or paid-tier fixtures unless account-backed Study/billing functionality is deliberately brought back into scope.
 
-**Evidence**
-- [LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md](LOCAL_FEATURE_ENTITLEMENT_DECISION_1.72.md) — conclusions and implementation decision.
-- [LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md](LOCAL_FEATURE_ENTITLEMENT_GATE_AUDIT_1.72.md) — full-bundle local gate call-site index.
-- [SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md](SUBSCRIPTION_ENTITLEMENT_TRACE_1.72.md) — targeted 1.72 source windows and exact helper-reference census.
+**Scope note:** this supersedes earlier wording suggesting that a specific local quota or UI paywall might be reproduced for exact UI parity. Those source findings are not implementation requirements.
 
-**Scope note:** prior 1.71 export entitlement work is historical context only. It is not evidence for the 1.72 implementation and must not be used to mark any item complete.
+---
+
+### ST-08 — Complete control-level local settings semantics (1.72 only)
+
+**Status: STATIC PARTIAL / ACTIVE.** Continue from the existing 1.72 route inventory and getter-default report. Work only on settings that change local capture, processing, persistence, timekeeping or export. Do not spend effort mapping subscription prompts or product-tier restrictions.
+
+**Target outcome:** one source-backed contract per in-scope control, with exact input values, type conversion, state setter, persistence behavior, immediate side effect, and any relevant effect while recording is active.
+
+**Priority order**
+1. **Recording and persistence:** confirmation-before-ending, Live Activity/platform behavior, Smart Name vs Cache Names, Keep Awake, proximity lock, recording workflow, boot start (OS/permission path only), checkpoint enabled/interval/mode, audio indicators and timestamp format.
+2. **Capture/source configuration:** sampling frequency custom input (frequency/period conversion and validation), inertial fusion requirements, Location prewarm and coordinate cloaking, Additional Location/Orientation Data, microphone quality and Camera mode/options.
+3. **Export settings:** File Format, Naming Pattern, Combined CSV aggregation settings and Parquet settings. Trace local state draft → navigation return/RESET → persisted setter → worker arguments. Treat every supported format/name option as available; no premium flags or product gates.
+4. **Other local settings:** annotation presets and sensor/lens reordering only for persistence and data behavior; ignore app-imposed count/length limits and upgrade prompts.
+
+**Evidence requirements**
+- Use original 1.72 Hermes source and/or raw HBC/Smali. Pseudo-source line labels are navigation locators, not byte offsets.
+- Separate a UI prop such as `pro`, `proOnly` or `subscriptionNag` from the actual control callback and state setter.
+- Record malformed-input/data-integrity validation separately from arbitrary product quotas. Preserve the former only where it protects correct data or prevents invalid API use.
+- Trace each draft state and beforeRemove/back/RESET branch precisely; do not assume back, pop and RESET persist the same way.
+- For active-recording settings, identify whether the setter causes immediate re-registration/reconfiguration, applies only to future recording, or merely changes persisted state. Do not infer this from a setter name.
+- Cite exact HBC function/offset and Smali method/offset where available; identify unresolved dynamic/native behavior as runtime-open.
+
+**Existing starting evidence**
+- [ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md](ORIGINAL_UI_NAVIGATION_AND_SCREEN_INVENTORY_1.72.md), especially sections 8, 9 and 9B.
+- [SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md).
+- [NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md](NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md).
+- [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
+- [MEDIA_FILE_PERSISTENCE_1.72.md](MEDIA_FILE_PERSISTENCE_1.72.md).
+- [EXPORT_FORMAT_MATRIX_1.71_1.72.md](EXPORT_FORMAT_MATRIX_1.71_1.72.md) and focused format reports.
+
 
 ---
 
