@@ -376,7 +376,7 @@ Custom filename selection is separately gated in the original app, but the rebui
 
 The options have explanatory descriptions and a question-mark help affordance that opens a fuller Alert explanation. The top of the screen renders an illustration based on the current resampling interval and aggregators, followed by the editable options. The help text defines left-labelled, closed-left/open-right resampling bins (for example a label at 2 seconds represents [2 s, 3 s)).
 
-The screen's state is initialized using the settings getters, so the defaults above also apply when the corresponding preference is absent. Its `beforeRemove` listener only persists its draft values in the `RESET` action branch, deferring the store setter call by 1 ms. The exact navigation action used by every caller should be confirmed in a UI fixture rather than assumed to be equivalent to a normal back/pop.
+The screen's state is initialized using the settings getters, so the defaults above also apply when the corresponding preference is absent. Its `beforeRemove` listener checks `action.type`: when it is `RESET`, the handler returns without saving; for non-`RESET` removals, it schedules the store update after 1 ms. Thus the static branch is **save on non-RESET, skip save on RESET** (Aggregation Settings HBC pseudo-source **1054671–1054715**). Confirm which navigation actions the actual ExportScreen callers dispatch in a device/UI fixture; do not assume back/pop/reset are interchangeable.
 
 The export screen converts these labels into worker arguments in `getAggregationFromState` (HBC around **1055419–1055460**):
 
@@ -403,7 +403,7 @@ Help text explains:
 - **Full** stores decimal values without reducing precision. **Compact** stores numeric values as 32-bit floats (about seven significant digits). The app says time, `seconds_elapsed`, timestamp, latitude and longitude always retain full precision; it also notes that Android sensor values are already 32-bit, so the compact setting is expected to change Android export size very little.
 - Both compression choices use Zstandard. **Balanced** is faster to prepare; **Smallest** takes longer and makes the files a few percent smaller.
 
-The UI draft is initialized from `getParquetPrecision` and `getParquetCompression`, whose missing-value fallbacks are Full and Balanced. The screen's `beforeRemove` listener persists only on a `RESET` navigation action and defers the store update by 1 ms, like Aggregation Settings.
+The UI draft is initialized from `getParquetPrecision` and `getParquetCompression`, whose missing-value fallbacks are Full and Balanced. Its `beforeRemove` listener has the same branch direction as Aggregation Settings: `RESET` returns without saving; non-`RESET` removals persist the draft after 1 ms (Parquet Settings HBC pseudo-source **1057112–1057150**). Which action each caller emits still needs a navigation/UI fixture.
 
 The exporter maps the display values to native worker options via `getParquetOptionsFromState` (HBC around **1057242–1057260**):
 
@@ -421,9 +421,9 @@ The Parquet screen's footer warns that temporary files are created on-device and
 3. Treat Combined CSV resampling as an export pipeline setting with seconds-based bin widths and typed numeric/categorical aggregators.
 4. Preserve Parquet's fixed precision exceptions and Zstandard compression-level mapping if byte/schema parity is required.
 5. Keep naming-token compatibility tied to the selected output format; especially do not silently allow `AGGREGATION_OPTION` on JSON/ZIP/Parquet/XLSX/KML/SQLite.
-6. Verify how the nested settings routes return to ExportScreen and trigger the `RESET` save listeners. Static code shows that branch; physical navigation/dirty-state behavior remains untested.
+6. Verify which navigation actions the nested settings callers emit on return. Static code shows that Aggregation/Parquet `beforeRemove` saves on non-`RESET` and skips `RESET`; physical navigation/dirty-state behavior remains untested.
 
-**Static conclusion:** all seven format choices, their pro flags, the two advanced-settings screens, option values/defaults, worker argument mappings, naming-format compatibility check and the UI's save-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
+**Static conclusion:** all seven format choices, their pro flags, the two advanced-settings screens, option values/defaults, worker argument mappings, naming-format compatibility check and the UI's save-on-non-RESET/skip-on-RESET branch are now statically documented. Exact rendered selection states, entitlement account behavior, all route-return/save interactions and output fixtures remain runtime/UI validation.
 
 ### Map Selector and geofence evaluator
 
