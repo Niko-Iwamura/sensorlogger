@@ -6,7 +6,7 @@
 **Evidence:** raw Hermes bytecode (HBC) cross-checked against decompiler-generated pseudo-source  
 **Runtime validation:** not performed
 
-This report closes the previously open question about who invokes writeMetadata() and rewriteMetadata(). The initial writer is called from internalStartRecording. The rewrite helper is called only on the ordinary CSV-rotation completion path within checkpointRecording; the active-audio + enabled-Microphone checkpoint branch bypasses it. The direct stopRecording generator has no corresponding rewrite call.
+This report closes the previously open question about who invokes writeMetadata() and rewriteMetadata(). The initial writer is called from internalStartRecording. The rewrite helper is called on the common successful checkpoint completion path after the per-source CSV-rotation Promise.all; both the no-active-audio and active-audio + enabled-Microphone branches reach that path. The direct stopRecording generator has no corresponding rewrite call.
 
 Pseudo-source is a navigation aid, not original JavaScript. The call-site conclusions below are cross-checked against raw HBC instruction locations and closure-slot wiring.
 
@@ -168,9 +168,18 @@ The ordinary CSV-rotation branch is pseudo-source case 285:
 5. Construct/open the replacement stream beneath the newly selected curFileDir and reinstall the source writer entry.
 6. Join these per-source tasks using Promise.all.
 
-After that aggregate resolves, the generator reaches the metadata-rewrite leg. If the per-source Promise.all rejects, the normal post-aggregate completion path is not reached; the sibling tasks already started by Promise.all are not rolled back.
+After that aggregate resolves, the generator reaches the metadata-rewrite leg. If the per-source Promise.all rejects, the normal post-aggregate completion path is not reached; sibling tasks already started by Promise.all are not rolled back.
 
-The other major branch is active audio URI + enabled Microphone: the generator calls stopAudio({keepSessionActive:true}), then setupAudio(microphoneDescriptor), and completes through audio reinitialization. It does not enter case 285 and does not invoke rewriteMetadata on that branch. The report therefore describes rewriteMetadata as a checkpoint-side refresh only for the CSV-rotation branch, not every checkpoint.
+The active-audio URI + enabled-Microphone path is an audio prelude to this same completion path, not an alternate terminal branch:
+
+1. It calls stopAudio({keepSessionActive:true}), then setupAudio(microphoneDescriptor).
+2. The setupAudio Promise is yielded with checkpoint generator state 3.
+3. On normal Promise fulfillment, state-3 dispatch reaches 0x00ee–0x00f2. Ordinary .next() continuation falls through to 0x025a; it is not a terminal return.
+4. The generator then calls getRecordingMeta() and makeCurFileDir(new Date()) (0x025a–0x029e).
+5. The resumed state-2 path reaches the same per-source CSV Promise.all in case 285 (0x0115–0x0169).
+6. After that aggregate succeeds, the common metadata-rewrite leg invokes rewriteMetadata (case 94).
+
+Thus both successful checkpoint branches reach rewriteMetadata: the no-active-audio branch enters the common directory/CSV path directly; the active-Microphone branch first finalizes/restarts audio and then rejoins it. A rejected setupAudio or CSV operation remains a failure path and does not establish a successful rewrite. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md) for the raw-HBC state-dispatch proof.
 ## 6. Normal stop path — no direct Metadata.csv rewrite
 
 The direct stop generator is:
