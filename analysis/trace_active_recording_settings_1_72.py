@@ -36,6 +36,8 @@ WINDOWS = [
     (1_478_700, 1_479_050, "Secondary sensor sampling and timer update loop"),
     (1_470_430, 1_470_535, "Live sensor configuration-change dispatcher"),
     (1_478_330, 1_478_760, "Secondary sensor/camera configuration-change dispatchers"),
+    (941_860, 942_040, "Vision Camera startRecording wrapper and flash/torch options"),
+    (1_448_300, 1_448_850, "LoggerScreen camera video start/stop callbacks and capture options"),
 ]
 
 TOKENS = [
@@ -104,6 +106,15 @@ TOKENS = [
     "captureImage",
     "firstFrameTimestampMs",
     "recordingOptions",
+    "isRecordingWithFlash",
+    "getFlash",
+    "setFlash",
+    "flashMode",
+    "torch",
+    "Torch",
+    "setTorch",
+    "fileType",
+    "onRecordingError",
 ]
 
 
