@@ -229,6 +229,8 @@ The original-to-rebuild audit already defines the implementation risk order. Thi
 3. **P0-C — interrupted recovery and metadata lifecycle.** Recover orphan CSV directories without requiring Metadata.csv; preserve distinct initial-write and checkpoint-rewrite semantics with explicit, observable completion.
 4. **P0-D — deterministic failure/crash fixtures.** Test writer failures, stop/checkpoint races, queue/backpressure under resource pressure and process death. Do not copy arbitrary app-level buffer/quota limits or claim power-loss durability without measurement.
 
+**Latest P0-A source-to-rebuild audit (2026-12-29):** [P0-A writer cleanup and stop serialization audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md) pins the three unclosed-writer rejection paths (SensorManager registration, Location permission and root denial) and the poller shutdown gap: the stop path joins for 1.5 s while root checks/channel commands have 4 s timeouts. P0-A remains open; this is source analysis and a correction/test contract, not a Kotlin patch or runtime result.
+
 **Important source findings already established:** events arriving while the per-source writer entry is absent are discarded; checkpoint close/reopen has a gap; writer close failures can prevent microphone finalization; the end callback adds the catalogue entry before file finalization; post-stop cleanup is success-only; metadata helpers do not await their write Promise. These are documented source behaviors/risks, not proof that every failure occurs in routine use.
 
 ## 5. P1 — capture-source and algorithm validation
