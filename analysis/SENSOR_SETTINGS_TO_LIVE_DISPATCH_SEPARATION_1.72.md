@@ -1,12 +1,12 @@
 # Sensor Settings values vs active acquisition reconfiguration — Android 1.72
 
 **Target:** original Android Sensor Logger 1.72.  
-**Status:** Settings store action and UI call sites are traced; no direct Settings-setter-to-active-native-reconfiguration edge is present in the recovered HBC reference census. Two other dynamic `adjustFrequency` call paths exist but their upstream triggering state/event is not fully resolved.  
+**Status:** The live sampling reconfiguration source is identified: Rule Engine `then` Sensor actions invoke the active dispatcher. Ordinary Settings `setSensorSpeed` remains a separate store-only path with no direct recovered edge to that dispatcher. The other two dynamic callbacks are inside the separate `SandboxScreen` peer/session component and are deferred with remote Sandbox integration, not treated as local recording-settings paths.  
 **Runtime:** no original-device result is claimed.
 
 ## 1. Key distinction
 
-The 1.72 source contains a working live acquisition reconfiguration mechanism, but this must not be misrepresented as proof that the ordinary Settings frequency selector drives it.
+The 1.72 source contains a working live acquisition reconfiguration mechanism. Its local producer is the Rule Engine's configured `then` action list. This must not be misrepresented as proof that the ordinary Settings frequency selector drives it.
 
 ### 1.1 The ordinary Settings action
 
@@ -36,47 +36,45 @@ Sources: [recording-start descriptor inventory](ACTIVE_RECORDING_SETTINGS_SOURCE
 
 ## 2. Live reconfiguration paths are separate
 
-The HBC `adjustFrequency` reference census has six hits:
-- helper definition/property installation;
-- one call from active configuration dispatcher Function #36020;
-- one call inside secondary Function #30563;
-- one call inside async Function #38170.
+The `adjustFrequency` reference census contains a helper definition/property installation and three call sites. They do not have the same owner or scope:
 
-None of the recovered `setSensorSpeed` call sites is a direct caller of those functions. The Settings setter census and the `adjustFrequency` census are separate source inventories.
+- **Nested action handler #36020:** a local Rule Engine action consumer, called while `evaluateRules` walks a matched rule's `then` actions.
+- **Function #30563 and async Function #38170:** callbacks nested in the separate `SandboxScreen` component. Its surrounding environment carries `peerId`, `useSelfHosted`, `getCustomerId` and server-connection state. Treat these as Sandbox/peer-session reconciliation, deferred with remote integration work, not as the normal local LoggerScreen recording path.
+
+None of the recovered `setSensorSpeed` call sites is a direct caller of the Rule Engine action handler. The Settings setter census and the local Rule Engine action path are separate source paths.
 
 ### 2.1 Function #36020: explicit configuration-change payload
 
-Function #36020 consumes a configuration event containing a `sensor` group and `sampling` value. It maps the inertial family, Barometer or Location to descriptors carrying `sampleFrequencyMs`, then calls the active manager `adjustFrequency`. Its separate Microphone branch pauses/resumes the audio recorder.
+Function #36020 is not an independent Settings/configuration-event subscriber. Its caller is inside `evaluateRules`: after a rule's conditions pass, the evaluator iterates that rule's `then` action list with `forEach` and invokes the action callback with each action object (pseudo-source 1,470,093–1,470,096). The callback dispatches on `action.type`.
 
-This proves that **some active configuration-change feed** can cause live reconfiguration. The source window does not bind that event payload to the ordinary Settings setter.
+For `type: 'sensor'`, the action's `sensor` field selects one of three supported groups (inertial family, Barometer or Location); the action's `sampling` value is parsed and converted into `{name, sampleFrequencyMs}` descriptors, then sent to the active recording manager's `adjustFrequency` (pseudo-source 1,470,454–1,470,498). The Rule Engine report independently documents the default action shape `{type: 'sensor', sensor, sampling}` and the corresponding supported target groups (see [Rule Engine action contract](RULE_ENGINE_RUNTIME_AND_UI_1.72.md#L262-L297)).
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #36020](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13905).
+The same action callback has a separate Microphone branch: `sampling: 'pause'` invokes the current recording handle's `pause()`, and `sampling: 'resume'` invokes `record()` (pseudo-source 1,470,500–1,470,538). This is an audio-recorder action, not an Android SensorManager period update.
+
+**Static conclusion:** Rule Engine Sensor actions are a proven local producer of live sampling reconfiguration during recording. They are separate from generic Settings `setSensorSpeed`; no direct Settings-setter → Rule Engine action or dispatcher call edge is recovered. Do not claim that changing the Settings frequency selector automatically changes the current native subscription.
+
+Sources: [Rule Engine `evaluateRules` and `then` action dispatcher](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13438-L14945), [sensor/Microphone action handling](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14942-L15388), and [Rule Engine action schema and target values](RULE_ENGINE_RUNTIME_AND_UI_1.72.md#L262-L297).
 
 ### 2.2 Function #30563: reference/set reconciliation callback
 
-Function #30563 is a reconciliation callback over refs:
+Function #30563 is nested in `SandboxScreen` (the component begins at pseudo-source 1,477,653), not in the normal LoggerScreen recording coordinator. The parent component reads route `peerId` and `useSelfHosted` values and maintains `getCustomerId` and server-connection/checking state. Within that component, #30563 performs reference/set reconciliation:
 1. increments a generation ref;
 2. replaces its current name Set with an empty Set;
-3. invokes callbacks that clear/refresh the currently tracked source names and associated state;
-4. if the previous active-name list is non-empty and the captured sample period is present, maps those names to `{name, sampleFrequencyMs}` and calls `adjustFrequency`;
-5. otherwise calls the alternate callback with the empty list and current generation value.
+3. invokes callbacks that clear/refresh currently tracked source names and associated state;
+4. when the previous active-name list is non-empty and a captured sample period exists, maps those names to `{name, sampleFrequencyMs}` and calls `adjustFrequency`;
+5. otherwise invokes the alternate callback with the empty list and current generation value.
 
-This makes #30563 a source-set reconciliation path, not a direct Settings action. The trace does not identify the upstream owner that populates the refs or supplies the captured period.
+This is Sandbox/peer-session source-set reconciliation, not a Settings action or proof of the normal local LoggerScreen path. Its exact upstream provider ownership is not needed to close local Settings parity; defer deeper remote Sandbox tracing until remote integrations are in scope.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #30563](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14030-L14060).
+Source: [SandboxScreen parent and peer/session state](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L15508-L15815) and [nested #30563 callback](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L16218-L16275).
 
 ### 2.3 Function #38170: asynchronous set-difference callback
 
-Function #38170 consumes an asynchronous iterator/update stream. For each yielded update it:
-1. creates a Set from the incoming names;
-2. filters names against a supported-name Set captured by the hook;
-3. sorts the resulting current names and compares them with the previous sorted list;
-4. calls `adjustFrequency` when membership changes, passing descriptors for the current name list plus the associated configuration callback/value;
-5. updates the previous-set state and continues its async loop.
+Function #38170 is the async reconciliation callback in the same `SandboxScreen` component. It consumes an asynchronous iterator/update stream, normalizes each yielded source-name set, filters it against a supported-name Set, sorts it and compares membership with the prior set. When membership changes it calls `adjustFrequency` with descriptors for the current name list and the associated callback/configuration value. Its nested async loop then walks tracked source names and calls the captured provider object's `getUpdates(name)` method (pseudo-source 1,478,717–1,478,760).
 
-A nested async loop then iterates tracked source names, checks a Set of names already handled, and calls the captured provider object's `getUpdates(name)` method. This gives us a more specific description of the dynamic mechanism: it manages per-name update streams and reconciles the active registration set as provider membership changes. However, the retained source window ends at the `getUpdates(name)` call; it does not identify the concrete provider object, its creator, or a Settings-origin event. Do not equate this provider stream with `SamplingFrequencyView` or `setSensorSpeed`.
+The component context again carries peer/session identity and server state. This is not a recovered caller of the ordinary Settings slider or a normal LoggerScreen local recorder event. The exact concrete `getUpdates` provider remains unbound, but that is a deferred Sandbox/peer integration question rather than an open local acquisition-settings requirement.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #38170, name-set diff and getUpdates loop](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14120-L14445).
+Source: [SandboxScreen parent and refs](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L15508-L15815), [#38170 async diff callback](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L16295-L16590), and [per-name `getUpdates` loop](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L16612-L16630).
 
 ## 3. Native effect remains proven
 
@@ -113,12 +111,12 @@ Sources: [LoggerScreen list helper: duration getter and `getBluetoothSensors`](L
 - Treat BLE scan duration, discovery duration, BLE connection lifecycle and peripheral notification cadence as separate mechanisms until the source mapping is closed.
 - Do not implement subscription, Study, Bluetooth entitlement, quota or arbitrary count limits.
 
-### Remaining static targets
+### Remaining local-analysis and validation targets
 
-1. Bind the producer of Function #36020's `{sensor, sampling}` event payload.
-2. Identify the external owner/trigger of Function #30563's reference reconciliation.
-3. Identify the concrete provider object/creator whose `getUpdates(name)` stream is consumed by Function #38170, and identify the async update producer it wraps.
-4. Trace the Bluetooth manager `startScan` implementation to assign semantics to its seventh argument. The callsite value is now known to be the captured object later read through `FUSION_CATEGORIES`, not the direct discovery-duration number.
-5. On the original APK, change each sampling setting during recording and observe whether it emits the Function #36020 event, changes the live native registrations, or only affects the next start.
+1. The local Rule Engine producer of `#36020` is now statically closed. Verify at runtime that a configured Sensor `then` action changes the live Android/Location registration and that the separate Microphone pause/resume action operates on the recorder as predicted.
+2. The ordinary Settings `setSensorSpeed` → active-session update edge remains unproven. Test whether the Settings screen can be reached during recording and whether an edit has any current-session effect or only changes the next recording's descriptor values.
+3. The `#30563` and `#38170` callbacks are identified as SandboxScreen peer/session reconciliation. Defer their provider internals with remote Sandbox integrations; do not keep them in the local Settings/native-acquisition queue.
+4. Trace the Bluetooth manager `startScan` implementation and positional argument semantics. The new source windows now include the six-argument JS wrapper, `getBluetoothSensors`, `stopScan` and native bridge calls; inspect the generated trace before classifying timeout behavior.
+5. Check whether Off/Auto and still-photo/Snapshot Flash have a separate native capture path. The Video Flash-On route is handled in the Camera report.
 
 Static HBC reconstruction does not replace physical-device observation.
