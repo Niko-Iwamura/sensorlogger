@@ -21,6 +21,8 @@ WINDOWS = [
     (1_184_290, 1_185_000, "Camera capture settings"),
     (1_185_430, 1_185_795, "Audio indicator and interval tone settings"),
     (1_185_800, 1_186_020, "Checkpoint settings"),
+    (1_173_200, 1_174_050, "Settings context boot-marker helper and captured closure owner"),
+    (1_185_900, 1_187_360, "All Settings component parent environment and Record on Boot setValue/closure binding"),
     (1_186_170, 1_186_243, "Timestamp format and NTP settings"),
     (1_440_000, 1_443_500, "Recording start/stop coordinator and capture-option construction"),
     (1_443_500, 1_444_150, "Checkpoint scheduler and recording-state callback"),
