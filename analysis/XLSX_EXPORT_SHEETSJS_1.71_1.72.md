@@ -144,19 +144,18 @@ async function exportXlsx(sourceDirectory, destination) {
 
 This is behavioural pseudocode, not verbatim recovered source. The actual row collector runs inside the asynchronous chunk callback and returns a stop signal to the reader once the 10,000-row cap is reached.
 
-## 8. Parity implications
+## 8. Rebuild implications and deliberate corrections
 
-For strict parity, preserve:
-- exact lowercase `.csv` suffix filter;
+Retain the data/worker semantics that do not lose valid content:
+- exact lowercase `.csv` suffix filter unless the rebuild deliberately supports case-insensitive extensions;
 - no explicit sidecar exclusions;
-- 1.71 descending lexical order, or the 1.72 Result-first / Metadata-second / localeCompare order;
-- sheet names from filename stem;
+- the 1.72 Result-first / Metadata-second / `localeCompare` ascending order;
+- sheet names from filename stem, with deterministic collision/invalid-name handling;
 - first CSV line retained as the first worksheet row;
-- literal-comma splitting with no CSV quoting support;
-- string cell values as fed to SheetJS;
-- 10,000 total lines per sheet, including header;
-- SheetJS `aoa_to_sheet` and `book_append_sheet`;
-- base64 serialization then base64 file write.
+- string cell values as fed to SheetJS where that is the intended output model;
+- SheetJS worksheet/workbook construction and the required output encoding.
+
+**Do not copy two original data-loss behaviors:** replace literal-comma splitting with a quote-aware CSV parser, and do not stop after 10,000 lines. Export every valid row, using streaming/chunking or resource-aware conversion as needed. Honor genuine XLSX/SheetJS limits and report actual memory/storage/conversion failures; do not invent a lower application row cap.
 
 Do not reuse the Combined CSV aggregation path or JSON writer for XLSX; their filters, type handling and row shapes differ.
 
@@ -168,7 +167,7 @@ Static logic is recovered. Run original-app fixtures for:
 - Metadata.csv / Tags.csv / Annotation.csv presence and repeated export;
 - empty file, header-only file, blank lines, trailing newline, CRLF and carriage-return retention;
 - quoted commas, quotes and embedded newline content;
-- exactly 9,999, 10,000 and 10,001 lines to verify the cap precisely;
+- 10,001 lines and substantially larger sheets to verify the rebuild does not truncate at the original 10,000-line wrapper cap;
 - UTF-8 code points split across 256 KiB boundaries;
 - large multi-file recordings and memory pressure;
 - exact XLSX cell types, workbook metadata, sheet visibility/order, and byte-level output.
