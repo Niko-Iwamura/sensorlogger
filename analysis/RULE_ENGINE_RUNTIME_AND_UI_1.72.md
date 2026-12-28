@@ -322,7 +322,7 @@ The 13 bundled templates provide useful acceptance-test seeds:
 
 1. Implement a deterministic local evaluator with source/event cache, 30-second freshness, 60-second tick, rule ordering, AND/OR-by-separate-rule semantics and explicit On Change/Every Time transition state.
 2. Keep rules, enabled state, logging preference and rate-limit preference in durable settings. Preserve the observed missing-value defaults.
-3. Validate rule object shape before persistence and execution; preserve the 100-rule/50-condition/50-action UI limits, while applying the actual plan entitlement policy separately.
+3. Validate rule object shape and supported condition/action payloads before persistence and execution. Do not reproduce the 100-rule/50-condition/50-action UI ceilings or any plan/entitlement limit; allow larger valid rule collections subject to actual memory, storage and execution constraints.
 4. Implement the supported local condition families first: sensor, time, weekday, duration, geofence and decoded Bluetooth. MQTT remains excluded unless that feature is intentionally brought back.
 5. Implement the local actions: sampling, tag, annotation, end, pause/resume, notification and tone. Keep camera/microphone recorder state and sensor-manager state distinct.
 6. Ensure rule-triggered annotation/log records are excluded from recursive evaluation.
@@ -333,7 +333,7 @@ The 13 bundled templates provide useful acceptance-test seeds:
 
 ## 9. Validation matrix still open
 
-- [ ] New empty rule, one rule, multiple rules and max-count/condition/action limits.
+- [ ] New empty rule, one rule, multiple rules, more than 100 rules and rules with more than 50 conditions/actions; verify there is no copied UI count ceiling, while tracking actual resource behavior.
 - [ ] On Change false→true, remains true, true→false→true; compare with Every Time.
 - [ ] Two conditions across different sensors at event gaps under and over 30 seconds.
 - [ ] Sensor value and change-rate boundaries; missing/null/NaN, text and Boolean comparisons.
@@ -342,12 +342,12 @@ The 13 bundled templates provide useful acceptance-test seeds:
 - [ ] Pause/resume/end action races against manual start/stop and checkpoint.
 - [ ] Sampling changes for inertial, Barometer and all three Location providers.
 - [ ] Microphone pause/resume action vs whole-recording pause/resume semantics.
-- [ ] Tag reserved words, duplicate tags and maximum length.
+- [ ] Tag reserved/system namespace behavior, duplicate tags, long Unicode strings and CSV-safe serialization; no arbitrary maximum length.
 - [ ] Annotation templates, commas/newlines and rules.csv output.
-- [ ] Notification editing, default/unrestricted limits, sound throttling and OS notification permission.
+- [ ] Notification editing, actual Android notification permission/channel behavior and audio-focus/system restrictions; do not reproduce product-level Default/Unrestricted throttles.
 - [ ] Custom Bluetooth decoder fields and variable-format decoded input.
 - [ ] Confirm rule logs appear in Console even when persisted Rules Logging is disabled; confirm rules.csv only when enabled.
-- [ ] Study-prescribed rules and subscription-limit flows.
+- [ ] Malformed/unknown persisted rule objects and process-death recovery; Study/subscription-limit flows are excluded.
 - [ ] Process death/restart: the engine should not run outside recording; verify persisted rule config and per-session transient state reset.
 
 **Static conclusion:** the Rule Engine's state schema, settings, UI, condition/action type catalogues, sensor measurement model, evaluator scheduling/cache, ordered execution, logs, sampling updates and local actions are traced. **Not concluded:** runtime timing guarantees, all action side effects, study/subscription behavior on a live account, or crash/concurrency outcomes.
