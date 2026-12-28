@@ -112,11 +112,11 @@ This is a **last-occurrence confirmation**, not a generic confirmation every tim
 1. Store tags as part of the recording catalogue record, preserving path-keyed update semantics unless the rebuild deliberately replaces the catalogue model.
 2. Derive the tag picker vocabulary across the entire catalogue; derive bulk state only across the current selection.
 3. Preserve the visible none/partial/full states. A partial bulk tap should add to the entire selection; a full tap should remove from the entire selection.
-4. Keep reserved tags separate from user tags. At minimum reserve the `studyName:` prefix and the five exact names listed above.
+4. Keep implementation-owned metadata in a separate internal namespace. The original `studyName:`, `To Upload`, `Uploaded`, `Story`, `Stream` and `Result` names are source-observed Study/cloud/stream/status tags; do not block users from creating those strings solely because the original UI hides them. Reserve a name only when the local rebuild actually uses it for an internal semantic, and preserve imported values even when the related remote feature is out of scope.
 5. Trim/normalize tag identifiers according to a documented policy and reject empty values. Keep a reserved namespace only where a tag name has a real internal/system meaning in the local data model. Do not copy the broken original over-length guard: `MAX_TAG_LENGTH` resolves to the i18n module object, not a number. Do not infer a numeric maximum from the translated 20-character copy or invent a new product-level length cap. Accept long Unicode text and serialize it safely.
 6. Preserve duplicate suppression when adding a tag to a record.
 7. Consider the last-occurrence confirmation a UI behavior, not a persistence invariant: it prevents accidental loss of the final visible tag token but does not guard the bulk path.
-8. Keep study/cloud/story-specific semantics outside the local baseline where they require remote functionality, while ensuring system tags already present in imported recordings are not accidentally deleted or presented as user tags.
+8. Keep Study/cloud/story/remote-stream behavior outside the local baseline. Preserve unknown/imported tag values without silently deleting them; only hide or reserve a tag when the local rebuild has a real internal consumer for it.
 
 ## 8. Validation still open
 
