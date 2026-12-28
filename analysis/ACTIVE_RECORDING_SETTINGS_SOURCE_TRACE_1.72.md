@@ -14632,6 +14632,157 @@ The following windows are retained intact so that callers, guards, state setters
    942040: case 87: // try_end0
 ~~~
 
+### Vision Camera torch prop driven by isRecordingWithFlash — pseudo-source 943,590–943,735
+
+~~~text
+   943590:                     r3 = r5.frameProcessor;
+   943591:                     r3 = r6.bind(r4)(r3);
+   943592: case 87:
+   943593:                     r0 = r5 == r0;
+   943594:                     r3 = undefined;
+   943595:                     if(r0) { _fun16313_ip = 102; continue _fun16313 }
+   943596: case 96:
+   943597:                     r3 = r5.frameProcessor;
+   943598: case 102:
+   943599:                     r4['lastFrameProcessor'] = r3;
+   943600: case 108:
+   943601:                     return r1;
+   943602:                 }
+   943603:             };
+   943604:             r7[6] = r5;
+   943605:             r6 = 'render';
+   943606:             r5 = function() { // Original name: render, environment: r2
+   943607:                 _fun16314: for(var _fun16314_ip = 0; ; ) switch(_fun16314_ip) {
+   943608: case 0:
+   943609:                     r16 = this;
+   943610:                     r13 = r16.props;
+   943611:                     r23 = r13.device;
+   943612:                     r18 = r13.frameProcessor;
+   943613:                     r10 = r13.codeScanner;
+   943614:                     r11 = r13.enableFpsGraph;
+   943615:                     r9 = r13.fps;
+   943616:                     r8 = r13.videoBitRate;
+   943617:                     r27 = {};
+   943618:                     r3 = null;
+   943619:                     r25 = Object.assign(Object.create(r3), {'device': 0, 'frameProcessor': 0, 'codeScanner': 0, 'enableFpsGraph': 0, 'fps': 0, 'videoBitRate': 0});
+   943620:                     r26 = r13;
+   943621:                     r15 = copyDataProperties(r28, r27, r26);
+   943622:                     if(!(r23 != r3)) { _fun16314_ip = 751; continue _fun16314 }
+   943623: case 76:
+   943624:                     r7 = r15.video;
+   943625:                     r5 = true;
+   943626:                     r2 = r7 === r5;
+   943627:                     if(!r2) { _fun16314_ip = 95; continue _fun16314 }
+   943628: case 91:
+   943629:                     r2 = r18 == r3;
+   943630: case 95:
+   943631:                     r7 = r16.state;
+   943632:                     r7 = r7.isRecordingWithFlash;
+   943633:                     r22 = 'on';
+   943634:                     if(r7) { _fun16314_ip = 119; continue _fun16314 }
+   943635: case 113:
+   943636:                     r22 = r15.torch;
+   943637: case 119:
+   943638:                     r4 = r18 == r3;
+   943639:                     r1 = undefined;
+   943640:                     r14 = undefined;
+   943641:                     if(r4) { _fun16314_ip = 135; continue _fun16314 }
+   943642: case 130:
+   943643:                     r14 = r18.type;
+   943644: case 135:
+   943645:                     r21 = r23.position;
+   943646:                     r4 = r9 == r3;
+   943647:                     r20 = undefined;
+   943648:                     if(r4) { _fun16314_ip = 168; continue _fun16314 }
+   943649: case 150:
+   943650:                     r7 = r9;
+   943651:                     if(!(typeof r9 !== 'bigint')) { _fun16314_ip = 165; continue _fun16314 }
+   943652: case 161:
+   943653:                     r7 = r9[r0];
+   943654: case 165:
+   943655:                     r20 = r7;
+   943656: case 168:
+   943657:                     r4 = r9 == r3;
+   943658:                     r19 = undefined;
+   943659:                     if(r4) { _fun16314_ip = 195; continue _fun16314 }
+   943660: case 177:
+   943661:                     r7 = r9;
+   943662:                     if(!(typeof r7 !== 'bigint')) { _fun16314_ip = 192; continue _fun16314 }
+   943663: case 188:
+   943664:                     r7 = r9[r1];
+   943665: case 192:
+   943666:                     r19 = r7;
+   943667: case 195:
+   943668:                     r17 = undefined;
+   943669:                     r13 = r8;
+   943670:                     if(!(typeof r13 !== 'bigint')) { _fun16314_ip = 245; continue _fun16314 }
+   943671: case 208:
+   943672:                     r13 = undefined;
+   943673:                     r17 = undefined;
+   943674:                     if(!(typeof r8 === 'boolean')) { _fun16314_ip = 245; continue _fun16314 }
+   943675: case 220:
+   943676:                     r7 = 'normal';
+   943677:                     r13 = undefined;
+   943678:                     r17 = undefined;
+   943679:                     if(!(r8 !== r7)) { _fun16314_ip = 245; continue _fun16314 }
+   943680: case 232:
+   943681:                     r7 = r16.getBitRateMultiplier;
+   943682:                     r17 = r7.bind(r16)(r8);
+   943683:                     r13 = undefined;
+   943684: case 245:
+   943685:                     r12 = _closure0_slot10;
+   943686:                     r9 = r12.jsxs;
+   943687:                     r7 = _closure0_slot8;
+   943688:                     r8 = r7.NativeCameraView;
+   943689:                     r7 = {};
+   943690:                     r27 = r7;
+   943691:                     r26 = r15;
+   943692:                     r24 = copyDataProperties(r28, r27);
+   943693:                     r23 = r23.id;
+   943694:                     r7['cameraId'] = r23;
+   943695:                     r23 = r16.ref;
+   943696:                     r7['ref'] = r23;
+   943697:                     r7['torch'] = r22;
+   943698:                     r7['minFps'] = r20;
+   943699:                     r7['maxFps'] = r19;
+   943700:                     r19 = r15.isMirrored;
+   943701:                     if(!(r19 == r3)) { _fun16314_ip = 334; continue _fun16314 }
+   943702: case 326:
+   943703:                     r20 = 'front';
+   943704:                     r19 = r21 === r20;
+   943705: case 334:
+   943706:                     r7['isMirrored'] = r19;
+   943707:                     r19 = r16.onViewReady;
+   943708:                     r7['onViewReady'] = r19;
+   943709:                     r19 = undefined;
+   943710:                     if(!r11) { _fun16314_ip = 363; continue _fun16314 }
+   943711: case 357:
+   943712:                     r19 = r16.onAverageFpsChanged;
+   943713: case 363:
+   943714:                     r7['onAverageFpsChanged'] = r19;
+   943715:                     r19 = r16.onInitialized;
+   943716:                     r7['onInitialized'] = r19;
+   943717:                     r19 = r16.onCodeScanned;
+   943718:                     r7['onCodeScanned'] = r19;
+   943719:                     r19 = r16.onStarted;
+   943720:                     r7['onStarted'] = r19;
+   943721:                     r19 = r16.onStopped;
+   943722:                     r7['onStopped'] = r19;
+   943723:                     r19 = r16.onPreviewStarted;
+   943724:                     r7['onPreviewStarted'] = r19;
+   943725:                     r19 = r16.onPreviewStopped;
+   943726:                     r7['onPreviewStopped'] = r19;
+   943727:                     r19 = r16.onShutter;
+   943728:                     r7['onShutter'] = r19;
+   943729:                     r7['videoBitRateMultiplier'] = r17;
+   943730:                     r7['videoBitRateOverride'] = r13;
+   943731:                     r13 = r16.onOutputOrientationChanged;
+   943732:                     r7['onOutputOrientationChanged'] = r13;
+   943733:                     r13 = r16.onPreviewOrientationChanged;
+   943734:                     r7['onPreviewOrientationChanged'] = r13;
+   943735:                     r13 = r16.onError;
+~~~
+
 ### LoggerScreen camera video start/stop callbacks and capture options — pseudo-source 1,448,300–1,448,850
 
 ~~~text
