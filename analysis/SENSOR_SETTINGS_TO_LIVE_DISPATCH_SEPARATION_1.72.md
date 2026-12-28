@@ -86,21 +86,30 @@ Sources: [NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md](NATIVE_SENSOR
 
 ## 4. BLE recording scan vs discovery scan duration
 
-The local Settings getter `getBluetoothScanningDuration` is read in the LoggerScreen Bluetooth-list/render helper. The helper parses it and passes it to `getBluetoothSensors` while building the nearby/configured device list (see `LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md`, pseudo-source `1450130–1450150`).
+The LoggerScreen Bluetooth-list/render helper reads the settings independently:
 
-The active recording coordinator's retained HBC startup window is separate. It reads `getDecodingEnabled`, `getGattMode` and `checkZooParams` (`ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md`, pseudo-source `1441355–1441387`); it does not directly read `getBluetoothScanningDuration` or `getRssiThreshold` in that window. It builds the enabled Bluetooth inventory through `getBluetoothSensors` with the decoding-enabled value, then calls the Bluetooth manager's `startScan` from its recording-start callback. That call passes eight positional arguments. Its seventh argument is the captured `_env_r59_slot30` object; the same object is later read through its `FUSION_CATEGORIES` property in the same recording-start function. It is therefore not the direct numeric return value of `getBluetoothScanningDuration`. The exact manager-side role of this object argument and the actual recording scan time limit are not present in the retained caller window.
+1. `getRssiThreshold(state)` is read first.
+2. `getBluetoothScanningDuration(state)` is parsed with `parseInt` and retained in `_closure1_slot58`.
+3. `getDecodingEnabled(state)` is read separately.
+4. `getBluetoothSensors(rssiThresholdValue, decodingEnabledValue)` receives the RSSI threshold and decoding flag. It does **not** receive the saved duration. The first parameter is used in the peripheral RSSI filter.
 
-A previous BLE analysis note attributed `getBluetoothScanningDuration` and `getRssiThreshold` to recording startup; this attribution has been withdrawn because the referenced getter call is in the LoggerScreen list/render helper. See the correction in `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md`.
+The discovery button callback then passes `_closure1_slot58` as the **fifth positional argument** to the manager's `startScan` method. Its call vector is `(undefined, r17, r16, [], duration, null, 1000, gattFlag)`; a second discovery callback uses the same order (pseudo-source 1,451,496–1,451,511 and 1,451,671–1,451,686).
 
-A separate LoggerScreen discovery/scan control calls the same manager's `startScan` with a literal `1000` at that positional slot and a GATT-mode-dependent final flag. This is a separate UI discovery scan path. The two calls demonstrate that the seventh argument differs by context; they do not prove that recording scan duration is set to the discovery duration.
+The active recording coordinator is a different call site. It reads `getDecodingEnabled`, `getGattMode` and `checkZooParams`, builds its enabled-source inventory, then calls `startScan` with `(undefined, false, noop, bluetoothItems, 0, peripheralCallback, _env_r59_slot30, gattFlag)`. The fifth positional argument is the literal **0**, not the saved discovery duration. The seventh argument is the captured object later accessed via `FUSION_CATEGORIES`; it is not the duration.
 
-Static conclusion:
-- `getBluetoothScanningDuration` is proven to feed the discovery/device-selection helper.
-- The recording scan's seventh argument is a constants/config object later used for `FUSION_CATEGORIES`, not a direct numeric setting getter result.
-- The scan method signature/meaning of this argument remains open until the manager implementation is traced. Do not copy discovery duration into recording scan as an assumption.
+The shared BleManager wrapper is declared as `startScan(a0, a1, a2, a3, a4, a5)` and separately reads `arguments[6]` (pseudo-source 652,459–652,479). The fifth formal argument `a4` is captured and a non-null check occurs in the nested generator (652,584–652,604). The retained body does not show a direct `setTimeout` using this argument. The nearby `setTimeout` pseudo-source 649,624 belongs to the separate `connectPeripheral` flow. The native `bleScan` helper creates the Android scan options object and calls native `scan`; the object contains scan mode/match/callback/PHY/legacy fields but no duration field. The manager's `stopScan` method explicitly resets local state and calls native `stopScan` (652,959–653,014).
 
-Sources: [LoggerScreen list helper: duration getter and `getBluetoothSensors`](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4315-L4350), [recording coordinator configuration reads](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3355-L3390), [recording `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3930-L3955), [same captured object read as `FUSION_CATEGORIES`](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4758-L4764), and [LoggerScreen discovery scan button's literal 1000](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7770-L7815).
+**Static conclusion:**
+- Saved duration → fifth argument of the **discovery** `startScan` call: established.
+- `getBluetoothSensors` receives RSSI threshold + decode setting, not duration: established.
+- Fifth argument of the **recording** `startScan` call: literal `0`, established.
+- Exact units and timeout/deadline behavior of the manager's fifth argument: still open.
+- No Settings-to-current-recording-scan/GATT reconfiguration path is established.
 
+Do not infer the recording scan's duration from the discovery setting, and do not confuse the seventh positional argument with the fifth. See [BLE scan duration and recording/discovery argument trace](BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md).
+
+Sources: [settings reads and `getBluetoothSensors` args](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450133-L1450150), [discovery scan call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775), [recording scan call/fifth argument](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4177), [BleManager wrapper](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L21336), and [native scan/stop wrappers](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L219??).
+ 
 ## 5. Rebuild and validation contract
 
 - Persist and display the selected sampling preference.
@@ -116,7 +125,7 @@ Sources: [LoggerScreen list helper: duration getter and `getBluetoothSensors`](L
 1. The local Rule Engine producer of `#36020` is now statically closed. Verify at runtime that a configured Sensor `then` action changes the live Android/Location registration and that the separate Microphone pause/resume action operates on the recorder as predicted.
 2. The ordinary Settings `setSensorSpeed` → active-session update edge remains unproven. Test whether the Settings screen can be reached during recording and whether an edit has any current-session effect or only changes the next recording's descriptor values.
 3. The `#30563` and `#38170` callbacks are identified as SandboxScreen peer/session reconciliation. Defer their provider internals with remote Sandbox integrations; do not keep them in the local Settings/native-acquisition queue.
-4. Trace the Bluetooth manager `startScan` implementation and positional argument semantics. The new source windows now include the six-argument JS wrapper, `getBluetoothSensors`, `stopScan` and native bridge calls; inspect the generated trace before classifying timeout behavior.
-5. Check whether Off/Auto and still-photo/Snapshot Flash have a separate native capture path. The Video Flash-On route is handled in the Camera report.
+4. The BLE call-site argument split is now statically closed: discovery passes the saved duration as arg 5; recording passes `0`; `getBluetoothSensors` receives RSSI threshold and decode state. Only the manager's exact fifth-argument unit/timeout behavior remains open. See [BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md](BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md).
+5. Camera Flash caller mappings are documented in [CAMERA_ACTIVE_CONFIG_REBINDING_1.72.md](CAMERA_ACTIVE_CONFIG_REBINDING_1.72.md); only actual hardware effects remain runtime-open.
 
 Static HBC reconstruction does not replace physical-device observation.
