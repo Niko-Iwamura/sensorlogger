@@ -1,7 +1,7 @@
 # Sensor Logger 1.72 — interrupted-recording recovery and metadata lifecycle
 
 **Target:** original Android APK 1.72 only  
-**Date:** 2026-12-23  
+**Date:** 2026-12-29  
 **Evidence:** original 1.72 Hermes pseudo-source from Actions artifact `sensorlogger-1.72-export-analysis`, run [51320931877](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51320931877). Relevant pseudo-source anchors are listed below.
 
 This is static reverse engineering. No S21 runtime fixture or crash-injection test was run.
@@ -144,7 +144,7 @@ This is materially different from the rebuild's current synchronous `File.writeT
 The caller trace is now documented separately in [METADATA_WRITER_CALLGRAPH_1.72.md](METADATA_WRITER_CALLGRAPH_1.72.md), using both pseudo-source and raw HBC closure-slot references.
 
 - `writeMetadata(deviceId, enabledSensors, standardisation)` is called from the `internalStartRecording` inner generator (HBC #34606, pseudo-source case 623 around 934655). The enabled descriptors have already been normalized. The call occurs before the per-source CSV stream setup loop (case 731), and the helper does not await its `fs.writeFile` Promise.
-- `rewriteMetadata()` is called from the `checkpointRecording` inner generator (HBC #34603, pseudo-source case 94 around 933649) **only on the ordinary CSV-rotation branch**, after `makeCurFileDir(new Date())` and successful completion of the per-source close/reopen Promise.all workflow. The active-audio URI + enabled-Microphone branch calls `stopAudio({keepSessionActive:true})` followed by `setupAudio(microphoneDescriptor)` and bypasses both CSV rotation and metadata rewrite. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
+- `rewriteMetadata()` is called from the `checkpointRecording` inner generator (HBC #34603, pseudo-source case 94 around 933649) after the shared successful checkpoint continuation: `makeCurFileDir(new Date())`, per-source close/reopen Promise.all, then metadata rewrite. Both the no-active-audio route and the active-audio + enabled-Microphone route reach it. The active-Microphone route first runs `stopAudio({keepSessionActive:true})` and `setupAudio(microphoneDescriptor)`; on normal Promise fulfillment, generator state 3 resumes through `0x00ee–0x00f2 → 0x025a` and rejoins the common directory/CSV/metadata path. See [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
 - The direct `stopRecording` inner generator (HBC #34604) does not load the private rewrite helper from environment slot 39 and has no direct metadata rewrite call.
 - The helpers are private closures in the recording-manager factory (HBC #1994, environment slots 38 and 39); they are not methods on the returned recorder API.
 
@@ -152,14 +152,16 @@ This closes the **static call-site timeline**. It does not prove that the asynch
 
 ## 6. Recovery and metadata are independent concerns
 
-The recovery predicate does not require Metadata.csv. This means:
+The recovery predicate is “at least one immediate child filename ends with the literal `.csv`”. It does not specially require Metadata.csv, but **Metadata.csv itself also matches the suffix**. No separate Metadata.csv exclusion is present in the recovered predicate.
+
+Consequences:
 
 - a crash after a sensor CSV is created but before metadata write can still leave a directory eligible for catalogue reconstruction;
-- a directory with Metadata.csv but no other `.csv` child does not pass the recovery predicate;
+- a directory containing only Metadata.csv also satisfies the documented suffix predicate; do not claim otherwise unless a separate source guard is found;
 - a directory with one zero-byte sensor CSV and missing Metadata.csv can pass;
-- Metadata.csv presence is not the recovery gate and is not proof of data integrity.
+- Metadata.csv presence is not a data-integrity check and cannot certify that sensor rows are complete.
 
-This is consistent with the S21 observation: recovery makes the orphan directory visible as an old recording; it does not resume it.
+This is consistent with the S21 observation: recovery makes the orphan directory visible as a past recording; it does not resume it.
 
 ## 7. Native rebuild contract and safety decisions
 
@@ -180,7 +182,7 @@ This is consistent with the S21 observation: recovery makes the orphan directory
 |---|---|
 | Orphan with valid sensor CSV, no Metadata.csv | Catalogue entry reconstructed; no resume offered/attempted. |
 | Orphan with zero-byte sensor CSV | Entry may be reconstructed; flagged unverified/incomplete. |
-| Orphan with only Metadata.csv | Not recovered by the sensor CSV predicate. |
+| Orphan with only Metadata.csv | The recovered suffix predicate admits it because Metadata.csv ends in `.csv`; confirm any additional caller-side filtering separately. |
 | Orphan with only audio/video | Not recovered by this CSV path; audio helper tested separately. |
 | Existing catalogue path | Not duplicated. |
 | Multiple orphan dirs, one unreadable | Other recoveries continue; failing directory logged. |
