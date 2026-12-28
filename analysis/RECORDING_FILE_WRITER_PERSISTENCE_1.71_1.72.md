@@ -145,7 +145,7 @@ When appending the next row would make the pending source buffer reach/exceed th
 
 This is a cap on the pending in-memory JS buffer, **not** a maximum total CSV file size. Flushing does not clear the permanent drop flag. The other sensor writers can continue.
 
-**Kotlin parity:** model the cap and the permanent per-source drop state independently of the physical file size. Add tests for a row that crosses the boundary, exact boundary behaviour and whether other source streams continue normally.
+**Rebuild policy:** this 50 MiB threshold and permanent per-source drop flag are original-app behavior, not a rebuild requirement. Do not reproduce a fixed source quota or silently disable one sensor for the rest of the session. Use resource-aware bounded buffering, prompt persistence, backpressure or disk-backed staging; if actual memory/storage/throughput limits are exceeded, surface an explicit incomplete/failure state and preserve all data already accepted.
 
 ## 4. Metadata.csv: replacement write, not live stream
 
@@ -351,7 +351,7 @@ Other unproven failure cases:
 - Make append/truncate an explicit parameter in the persistence API; do not infer it from file existence.
 - Retain per-source writer handles and per-source pending buffers as separate state.
 - Preserve first-event header/row behaviour, column order, null/undefined handling, elapsed-seconds formatting and strict one-second threshold if exact parity is required.
-- Preserve the original 50 MiB pending-buffer safety cap and source-local permanent drop flag unless the rebuild intentionally changes this documented defect.
+- Do not reproduce the original fixed 50 MiB pending-buffer cap or permanent source-local drop flag. Implement resource-aware buffering/backpressure/spooling and explicit failure reporting instead.
 - On checkpoint, coordinate event ingestion with writer close/reopen so no event can be lost into a stale handle; runtime fixtures must test this.
 - On close failure, retain enough handle/state to retry or report an unrecoverable stream error. Do not copy the original remove-before-close ordering blindly.
 - Use explicit durability policy: buffered write, close, optional fsync, and atomic metadata/segment transition should be separate decisions.
@@ -365,7 +365,7 @@ Test against the original APK and rebuild:
 2. Header-only/empty recording and one-event recording.
 3. Different per-source key orders, missing values and embedded commas/newlines.
 4. Exact 1-second flush boundary and first-event immediate flush.
-5. Buffer growth around 50 MiB, source-local drop and other sources continuing.
+5. Sustained high-rate input and slow storage beyond the original 50 MiB threshold; verify backpressure/spooling or explicit incomplete failure without a permanent per-source silent drop.
 6. Stop with pending JS buffer, stop during event callback and repeated stop.
 7. Checkpoint with multiple source streams and segment rotation while events arrive.
 8. Metadata.csv rewrite and schema version.
@@ -377,7 +377,7 @@ For each test record APK hash, Android build, source settings, operation sequenc
 ## 10. Explicit limits
 
 - No live-device test in this report establishes fsync, persistence after sudden power loss or exact kernel page-cache timing.
-- The app's 50 MiB cap is reconstructed from Hermes pseudo-source; its decompiler output is navigational and should be checked against raw HBC before using it as a byte-exact contract.
+- The app's 50 MiB cap is reconstructed from Hermes pseudo-source as an original behavior observation only. It is not a Kotlin parity requirement; see [DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md).
 - The string-data branch of createFile has no explicit OutputStream.close in the retained Smali window; treat resource lifetime as a static concern to validate, not as a proven leak duration.
 - FileOutputStream append=false truncation applies to the ordinary local filesystem branch; SAF/content-URI streams use a different ContentResolver path.
 
