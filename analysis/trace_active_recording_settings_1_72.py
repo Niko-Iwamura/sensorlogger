@@ -37,6 +37,7 @@ WINDOWS = [
     (1_470_430, 1_470_535, "Live sensor configuration-change dispatcher"),
     (1_478_330, 1_478_760, "Secondary sensor/camera configuration-change dispatchers"),
     (941_860, 942_040, "Vision Camera startRecording wrapper and flash/torch options"),
+    (943_590, 943_735, "Vision Camera torch prop driven by isRecordingWithFlash"),
     (1_448_300, 1_448_850, "LoggerScreen camera video start/stop callbacks and capture options"),
 ]
 
