@@ -7,7 +7,7 @@
 
 This report records how splitRecording's segment updates reach the recordings catalogue, and how the reducer decides whether to add an entry. The reducer uses exact path-string identity only. It does not use segment number, title, timestamp or object identity.
 
-The source proves strict path-based deduplication and now proves same-object use within one successful split callback. More importantly, the checkpoint-return path is traced: ordinary CSV rotation snapshots the current curFileDir into a fresh object before advancing curFileDir, so successive ordinary split callbacks receive distinct paths. The active-audio + enabled-Microphone branch is an exception and remains a separate runtime case.
+The source proves strict path-based deduplication and same-object use within one successful split callback. The checkpoint-return path is traced for both successful branches: with no active audio it snapshots getRecordingMeta before makeCurFileDir advances the directory; with active audio and enabled Microphone it first runs stopAudio → setupAudio, then normal Promise fulfillment resumes through the same metadata/directory/CSV-rotation path. Runtime work remains for physical MP4/CSV output and failure edges, not for deciding whether the active-Microphone branch rejoins the common path.
 
 ## 1. addRecording reducer: exact identity rule
 
@@ -133,7 +133,7 @@ The raw wrapper bodies are now available in [CONTINUED_RECORDING_TRACE_1.72.md](
 
 **Interpretation limit:** absence of explicit stores in #30369 is an observed instruction fact. It does not prove that the values later read by #35910 are undefined, inherited in a particular way, or erroneous. The exact lexical-scope binding/provenance of #35910's depth-0 slots5/6/7 remains open pending scope metadata mapping or runtime observation. Do not equate these environment slots with slots5/6/7 in Function #3020's separate module-import environment.
 
-### 3.3 Cross-checkpoint path progression — ordinary CSV branch resolved
+### 3.3 Cross-checkpoint path progression — successful branches resolved
 
 The checkpoint manager's no-active-audio / no-Microphone fallback calls its captured getRecordingMeta function (manager closure slot 23). That helper constructs a fresh object with:
 
@@ -237,8 +237,9 @@ This is why the segment path list should be documented for completeness but does
 
 The checkpoint generator has two main branches; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md):
 
-- No active audio URI, or no enabled Microphone after the active-audio stop: makeCurFileDir(new Date()) runs before ordinary CSV writer rotation and changes the recording manager's curFileDir.
-- Active audio URI + enabled Microphone: stopAudio({keepSessionActive:true}) followed by setupAudio(Microphone); this branch does not advance curFileDir and does not rotate ordinary sensor CSV writers.
+- No active audio URI: getRecordingMeta() snapshots the current directory, then makeCurFileDir(new Date()) advances curFileDir before ordinary CSV writer rotation.
+- Active audio URI + enabled Microphone: stopAudio({keepSessionActive:true}) finalizes the current audio file under the old curFileDir; setupAudio(Microphone) is awaited as an intermediate step. On normal Promise fulfillment, generator state 3 resumes through 0x00ee–0x00f2 to 0x025a, calls getRecordingMeta() and makeCurFileDir(new Date()), and then reaches the shared CSV Promise.all / rewriteMetadata path.
+- Active audio URI without an enabled Microphone descriptor: falls through to the same getRecordingMeta() → makeCurFileDir() → CSV rotation path without reinitializing Microphone.
 
 The splitRecording function does not mutate recording.path itself. Instead, it obtains the catalogue object from the awaited checkpointRecording result. On the ordinary CSV-rotation branch, checkpointRecording calls getRecordingMeta() before makeCurFileDir(new Date()) advances curFileDir. That snapshot carries the old/current path (the directory just completed); the next checkpoint snapshots the new curFileDir. Thus the catalogue path is refreshed by object creation in checkpointRecording, not by splitRecording assigning the new manager directory.
 
