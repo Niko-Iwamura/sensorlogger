@@ -235,6 +235,8 @@ The original-to-rebuild audit already defines the implementation risk order. Thi
 
 **Latest P0-C recovery/metadata audit (2026-12-29):** [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md) identifies the rebuild's Metadata.csv-only discovery gate and stop-only metadata write, both of which hide CSV-only folders after abrupt process death. It also corrects the false claim that Metadata.csv-only folders fail the original suffix predicate, and updates the metadata call graph to include active-Microphone checkpoint rewrite. P0-C remains open.
 
+**Latest P0-D failure/crash fixture audit (2026-12-29):** [P0-D deterministic failure and crash fixture audit](P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md) maps stream-open/write/close, checkpoint, stop, media cleanup and recovery failure paths to their source evidence. It separates host JVM tests from Android instrumentation, original-APK device fixtures and controlled power-cut tests. The rebuild currently has no recording-specific test suite; all these cases remain unrun. P0-D remains open.
+
 **Important source findings already established:** events arriving while the per-source writer entry is absent are discarded; checkpoint close/reopen has a gap; writer close failures can prevent microphone finalization; the end callback adds the catalogue entry before file finalization; post-stop cleanup is success-only; metadata helpers do not await their write Promise. These are documented source behaviors/risks, not proof that every failure occurs in routine use.
 
 ## 5. P1 — capture-source and algorithm validation
