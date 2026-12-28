@@ -146,26 +146,26 @@ function addPoint(currentPoints, point) {
 
 This is a readable contract reconstruction. It omits secondary validation and state-copy details that are documented in the Sensor Zoo report.
 
-## 4. Native rebuild contract
+## 4. Rebuild decision — observed cap is not a requirement
 
-For strict parity:
-- expose a shared route limit of exactly 5,000 points;
-- count the flattened coordinate list when importing MultiLineString data;
-- reject 5,001 or more imported/setter points, while allowing exactly 5,000 through the cap predicate;
-- guard map/editor additions when the existing list has 5,000 points;
-- preserve the distinct user-facing error messages for GeoJSON import, shared route setter and map-editor overflow;
-- keep the 1,000,000 polyline coordinate scale separate from MAX_POINTS.
+The original application enforces the recovered 5,000-point ceiling at import, shared setter and map-editor add paths. This report preserves those exact source facts for forensic reference; the local native rebuild must **not** copy this application-imposed point-count cap.
 
-A native implementation may centralize the numeric constant to prevent inconsistent limits, but the three observable error/alert paths should remain distinct if exact UI parity is required.
+For the rebuild:
+- accept valid routes above 5,000 points when memory/storage/rendering resources permit;
+- flatten supported MultiLineString data before geometry validation, but do not use the flattened count as an arbitrary rejection threshold;
+- retain semantic geometry checks (supported geometry, finite/in-domain coordinates, paired-array consistency, and a usable line with at least two distinct points);
+- bound large imports through streaming/chunking, cancellation and actual resource checks rather than a fixed count;
+- keep the 1,000,000 polyline coordinate encoding scale separate from any collection-size/resource policy;
+- preserve route state when parsing, validation, storage or actual resource operations fail.
 
-## 5. Remaining fixtures
+The original 5,000-point value and three enforcement sites are evidence only. See [DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md).
 
-The static cap and enforcement sites are recovered. Runtime fixtures remain useful to verify:
-- exactly 5,000 versus 5,001 points in GeoJSON LineString;
-- MultiLineString whose individual segments are each below 5,000 but whose flattened total exceeds it;
-- exactly 5,000 versus 5,001 points passed to the shared setter;
-- map-editor additions at 4,999 and 5,000 current points;
-- imported Point features and mixed geometry collections;
-- route state persistence after each rejected input.
+## 5. Rebuild/runtime fixtures
 
-No original-app route-import/editor fixture was run during this static pass.
+- valid GeoJSON LineString and MultiLineString routes above 5,000 points, including a flattened total above 5,000;
+- a large route under normal memory conditions and a controlled memory/storage failure;
+- supported Point/Feature/FeatureCollection/GeometryCollection shapes and mixed geometry collections;
+- one-point, all-identical-coordinate, non-finite/out-of-domain coordinate and mismatched-paired-array cases;
+- verify route state is preserved after malformed input, cancellation or real resource failure.
+
+No original-app route-import/editor fixture was run during this static pass. The original 5,000-point cap does not need a rebuild boundary-parity test.
