@@ -9311,3 +9311,8 @@ Source line 685160
 - The absolute path produced by Java File(String) for a relative destination. Static code shows no base join, but not the process working directory on the original device.
 - Existing-final-file, failed ZIP/move cleanup and retry/overwrite behavior.
 
+
+ 
+## 2026-12-29 audit refinement
+
+See [ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md). The shared `.dir.tmp` working directory in #34916 is distinct from the per-record `.tmp` suffix in #39578. A separate #39851 `prepareZip` helper strips `file://` and calls `prepareExport` with literal `.zip`, but that does not prove that the captured value used by #39578 to form `.tmp` is that same `.zip` value. The final path and `fs.mv` branch are separately traced; the nested captured-cell identity and relative path base remain unresolved. Function #35690 is `uploadItem` and is not part of this local ZIP path.
