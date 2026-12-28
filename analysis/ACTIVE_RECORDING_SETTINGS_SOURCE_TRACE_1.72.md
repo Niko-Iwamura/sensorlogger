@@ -18371,7 +18371,7 @@ The following windows are retained intact so that callers, guards, state setters
   1479650:                                                 r2 = null;
 ~~~
 
-### BleManager.getBluetoothSensors and nearby-device discovery — pseudo-source 652,040–652,190
+### BleManager.getBluetoothSensors and nearby-device discovery — pseudo-source 652,040–652,400
 
 ~~~text
    652040:                 r5 = r2.bind(r3)(r1);
@@ -18525,9 +18525,219 @@ The following windows are retained intact so that callers, guards, state setters
    652188:                             r7 = r5.isConnectable;
    652189:                             if(r7) { _fun26075_ip = 254; continue _fun26075 }
    652190: case 227:
+   652191:                             r7 = r5.manufacturerData;
+   652192:                             if(r7) { _fun26075_ip = 254; continue _fun26075 }
+   652193: case 236:
+   652194:                             r7 = r5.serviceData;
+   652195:                             if(r7) { _fun26075_ip = 254; continue _fun26075 }
+   652196: case 245:
+   652197:                             r7 = r5.decoderName;
+   652198:                             if(!r7) { _fun26075_ip = 293; continue _fun26075 }
+   652199: case 254:
+   652200:                             r7 = _closure0_slot8;
+   652201:                             r7 = r7.findDecoderForPeripheral;
+   652202:                             r1 = undefined;
+   652203:                             r8 = r7.bind(r1)(r5, r8);
+   652204:                             r2 = r8 == r2;
+   652205:                             r7 = undefined;
+   652206:                             if(r2) { _fun26075_ip = 287; continue _fun26075 }
+   652207: case 281:
+   652208:                             r7 = r8.decoderName;
+   652209: case 287:
+   652210:                             r5['decoderName'] = r7;
+   652211: case 293:
+   652212:                             r6[r3] = r5;
+   652213:                             r6 = _closure0_slot18;
+   652214:                             r6 = r6[r3];
+   652215:                             r2 = undefined;
+   652216:                             if(!(r6 !== r2)) { _fun26075_ip = 319; continue _fun26075 }
+   652217: case 311:
+   652218:                             r4 = _closure0_slot18;
+   652219:                             r4[r3] = r5;
+   652220: case 319:
+   652221:                             return r3;
+   652222:                         }
+   652223:                     };
+   652224:                     r7 = r6.bind(r7)(r5);
+   652225:                     r6 = r7.sort;
+   652226:                     r5 = function(a0, a1) { // Environment: r2
+   652227:                         _fun26076: for(var _fun26076_ip = 0; ; ) switch(_fun26076_ip) {
+   652228: case 0:
+   652229:                             r6 = a0;
+   652230:                             r5 = a1;
+   652231:                             r4 = _closure1_slot3;
+   652232:                             r7 = r4[r5];
+   652233:                             r7 = r7.decoderName;
+   652234:                             r2 = !r7;
+   652235:                             r7 = r4[r6];
+   652236:                             r7 = r7.decoderName;
+   652237:                             r3 = !r7;
+   652238:                             r3 = !r3;
+   652239:                             r2 = !r2;
+   652240:                             if(!(r2 === r3)) { _fun26076_ip = 97; continue _fun26076 }
+   652241: case 49:
+   652242:                             r6 = r4[r6];
+   652243:                             r7 = r6.rssi;
+   652244:                             r2 = null;
+   652245:                             if(!(r7 == r2)) { _fun26076_ip = 71; continue _fun26076 }
+   652246: case 65:
+   652247:                             r7 = -999;
+   652248: case 71:
+   652249:                             r6 = r4[r5];
+   652250:                             r6 = r6.rssi;
+   652251:                             if(!(r6 == r2)) { _fun26076_ip = 91; continue _fun26076 }
+   652252: case 85:
+   652253:                             r6 = -999;
+   652254: case 91:
+   652255:                             r6 = r6 - r7;
+   652256:                             return r6;
+   652257: case 97:
+   652258:                             r4 = r4[r5];
+   652259:                             r4 = r4.decoderName;
+   652260:                             r0 = -1;
+   652261:                             if(!r4) { _fun26076_ip = 119; continue _fun26076 }
+   652262: case 116:
+   652263:                             r0 = 1;
+   652264: case 119:
+   652265:                             return r0;
+   652266:                         }
+   652267:                     };
+   652268:                     r6 = r6.bind(r7)(r5);
+   652269:                     r5 = r6.forEach;
+   652270:                     r2 = function(a0, a1) { // Environment: r2
+   652271:                         _fun26077: for(var _fun26077_ip = 0; ; ) switch(_fun26077_ip) {
+   652272: case 0:
+   652273:                             r9 = _closure1_slot3;
+   652274:                             r8 = a0;
+   652275:                             r11 = r9[r8];
+   652276:                             r8 = _closure1_slot1;
+   652277:                             r6 = undefined;
+   652278:                             r10 = undefined;
+   652279:                             if(!r8) { _fun26077_ip = 31; continue _fun26077 }
+   652280: case 25:
+   652281:                             r10 = r11.decoderName;
+   652282: case 31:
+   652283:                             r12 = r11.id;
+   652284:                             r9 = r12.replaceAll;
+   652285:                             r13 = '';
+   652286:                             r8 = '-';
+   652287:                             r12 = r9.bind(r12)(r8, r13);
+   652288:                             r9 = r12.replaceAll;
+   652289:                             r8 = ':';
+   652290:                             r9 = r9.bind(r12)(r8, r13);
+   652291:                             r8 = r9.substring;
+   652292:                             r0 = 12;
+   652293:                             r2 = 0;
+   652294:                             r12 = r8.bind(r9)(r2, r0);
+   652295:                             r9 = _closure1_slot2;
+   652296:                             r8 = r9.push;
+   652297:                             r13 = r11.id;
+   652298:                             r7 = 'bluetooth-';
+   652299:                             r20 = r7 + r13;
+   652300:                             r19 = r11.name;
+   652301:                             r5 = null;
+   652302:                             if(!(r10 == r5)) { _fun26077_ip = 147; continue _fun26077 }
+   652303: case 122:
+   652304:                             r14 = a1;
+   652305:                             r13 = _closure0_slot9;
+   652306:                             r7 = r13.length;
+   652307:                             r7 = r14 % r7;
+   652308:                             r18 = r13[r7];
+   652309:                             _fun26077_ip = 159; continue _fun26077;
+   652310: case 147:
+   652311:                             r7 = _closure0_slot7;
+   652312:                             r18 = r7.default;
+   652313: case 159:
+   652314:                             r7 = _closure0_slot3;
+   652315:                             r16 = r7.i18n;
+   652316:                             r15 = r16.t;
+   652317:                             r13 = r11.name;
+   652318:                             if(r13) { _fun26077_ip = 205; continue _fun26077 }
+   652319: case 184:
+   652320:                             r17 = r7.i18n;
+   652321:                             r14 = r17.t;
+   652322:                             r13 = 'sensors.bluetooth.thisDevice';
+   652323:                             r13 = r14.bind(r17)(r13);
+   652324:                             _fun26077_ip = 210; continue _fun26077;
+   652325: case 205:
+   652326:                             r13 = r11.name;
+   652327: case 210:
+   652328:                             r14 = {'name': null, 'connectableStatus': null, 'id': null};
+   652329:                             r14[0] = r13;
+   652330:                             r13 = r11.isConnectable;
+   652331:                             r4 = 1;
+   652332:                             if(!(r13 !== r4)) { _fun26077_ip = 254; continue _fun26077 }
+   652333: case 233:
+   652334:                             r21 = r7.i18n;
+   652335:                             r17 = r21.t;
+   652336:                             r13 = 'sensors.bluetooth.notConnectable';
+   652337:                             r13 = r17.bind(r21)(r13);
+   652338:                             _fun26077_ip = 273; continue _fun26077;
+   652339: case 254:
+   652340:                             r22 = r7.i18n;
+   652341:                             r21 = r22.t;
+   652342:                             r17 = 'sensors.bluetooth.connectable';
+   652343:                             r13 = r21.bind(r22)(r17);
+   652344: case 273:
+   652345:                             r14[1] = r13;
+   652346:                             r13 = r11.id;
+   652347:                             r14[2] = r13;
+   652348:                             r13 = 'sensors.bluetooth.deviceDescription';
+   652349:                             r17 = r15.bind(r16)(r13, r14);
+   652350:                             r15 = r7.i18n;
+   652351:                             r14 = r15.t;
+   652352:                             r13 = 'sensors.bluetooth.frequency';
+   652353:                             r16 = r14.bind(r15)(r13);
+   652354:                             r15 = r7.i18n;
+   652355:                             r14 = r15.t;
+   652356:                             r13 = 'sensors.bluetooth.units';
+   652357:                             r15 = r14.bind(r15)(r13);
+   652358:                             r21 = r7.i18n;
+   652359:                             r14 = r21.t;
+   652360:                             r13 = 'sensors.bluetooth.deviceWarning';
+   652361:                             r14 = r14.bind(r21)(r13);
+   652362:                             r13 = r11.name;
+   652363:                             if(!r13) { _fun26077_ip = 366; continue _fun26077 }
+   652364: case 361:
+   652365:                             r12 = r11.name;
+   652366: case 366:
+   652367:                             r13 = r11.rssi;
+   652368:                             r5 = r13 == r5;
+   652369:                             r1 = 3;
+   652370:                             r0 = r1;
+   652371:                             if(r5) { _fun26077_ip = 448; continue _fun26077 }
+   652372: case 385:
+   652373:                             r11 = global;
+   652374:                             r11 = r11.Number;
+   652375:                             r11 = r11.bind(r6)(r13);
+   652376:                             r3 = -65;
+   652377:                             r5 = r11 >= r3;
+   652378:                             r0 = r1;
+   652379:                             if(r5) { _fun26077_ip = 448; continue _fun26077 }
+   652380: case 414:
+   652381:                             r1 = -75;
+   652382:                             r5 = r11 >= r1;
+   652383:                             r0 = 2;
+   652384:                             if(r5) { _fun26077_ip = 448; continue _fun26077 }
+   652385: case 430:
+   652386:                             r1 = -95;
+   652387:                             r5 = r11 >= r1;
+   652388:                             r0 = 0;
+   652389:                             if(!r5) { _fun26077_ip = 448; continue _fun26077 }
+   652390: case 445:
+   652391:                             r0 = r4;
+   652392: case 448:
+   652393:                             r13 = ['rssi'];
+   652394:                             r11 = {'rssi': null, 'decoderName': null};
+   652395:                             r11[0] = r0;
+   652396:                             r11[1] = r10;
+   652397:                             r10 = {};
+   652398:                             r23 = r7.i18n;
+   652399:                             r22 = r23.t;
+   652400:                             r21 = 'sensors.bluetooth.configuration';
 ~~~
 
-### BleManager.startScan implementation — pseudo-source 652,400–652,540
+### BleManager.startScan, scan lifecycle and stopScan implementation — pseudo-source 652,400–653,050
 
 ~~~text
    652400:                             r21 = 'sensors.bluetooth.configuration';
@@ -18671,6 +18881,516 @@ The following windows are retained intact so that callers, guards, state setters
    652538: case 160:
    652539:                             r18 = _closure1_slot7;
    652540:                             _env_r18_slot7 = r0;
+   652541:                             r19 = _env_r18_slot7;
+   652542:                             if(r19) { _fun32813_ip = 207; continue _fun32813 }
+   652543: case 175:
+   652544:                             r19 = _env_r18_slot1;
+   652545:                             if(!(r19 != r11)) { _fun32813_ip = 188; continue _fun32813 }
+   652546: case 183:
+   652547:                             r19 = r19.bind(r16)(r15);
+   652548: case 188:
+   652549:                             _closure1_slot10 = r17;
+   652550:                             r2 = r7;
+   652551:                             _closure1_slot12 = r7;
+   652552: case 199: // try_end1
+   652553:                             r19 = {'value': undefined, 'done': true};
+   652554:                             return r19;
+   652555: case 207: // try_start_2
+   652556:                             r19 = _env_r18_slot0;
+   652557:                             if(r19) { _fun32813_ip = 400; continue _fun32813 }
+   652558: case 217:
+   652559:                             r18 = _env_r18_slot5;
+   652560:                             if(!(!(r18 < r8))) { _fun32813_ip = 243; continue _fun32813 }
+   652561: case 225:
+   652562:                             r19 = _closure1_slot7;
+   652563:                             r18 = _closure1_slot8;
+   652564:                             r19 = _env_r19_slot5;
+   652565:                             _env_r18_slot51 = r19;
+   652566:                             _fun32813_ip = 254; continue _fun32813;
+   652567: case 243:
+   652568:                             r19 = _closure1_slot8;
+   652569:                             _env_r19_slot51 = r8;
+   652570:                             r18 = r19;
+   652571: case 254:
+   652572:                             r18 = _env_r18_slot11;
+   652573:                             if(!(r18 != r11)) { _fun32813_ip = 291; continue _fun32813 }
+   652574: case 262:
+   652575:                             r19 = _closure1_slot7;
+   652576:                             r18 = _closure1_slot8;
+   652577:                             r20 = _env_r18_slot11;
+   652578:                             r19 = _env_r19_slot1;
+   652579:                             if(!(r20 !== r19)) { _fun32813_ip = 291; continue _fun32813 }
+   652580: case 282:
+   652581:                             r18 = _env_r18_slot11;
+   652582:                             r18 = r18.bind(r16)(r15);
+   652583: case 291:
+   652584:                             r18 = _closure1_slot7;
+   652585:                             r19 = _closure1_slot8;
+   652586:                             r20 = _env_r18_slot1;
+   652587:                             _env_r19_slot11 = r20;
+   652588:                             r20 = _env_r18_slot4;
+   652589:                             _env_r19_slot10 = r20;
+   652590:                             r20 = _env_r18_slot2;
+   652591:                             _env_r19_slot16 = r20;
+   652592:                             r20 = _env_r18_slot6;
+   652593:                             _env_r19_slot17 = r20;
+   652594:                             r20 = _env_r18_slot3;
+   652595:                             _env_r19_slot22 = r20;
+   652596:                             r20 = _env_r18_slot4;
+   652597:                             r20 = r20 != r11;
+   652598:                             _env_r19_slot20 = r20;
+   652599:                             _env_r19_slot21 = r10;
+   652600:                             r20 = _env_r18_slot1;
+   652601:                             r20 = r20.bind(r16)(r10);
+   652602:                             r19 = _env_r19_slot30;
+   652603:                             r18 = _env_r18_slot3;
+   652604:                             r19 = r19.bind(r17)(r18);
+   652605:                             _closure1_slot11 = r9;
+   652606:                             r2 = r5;
+   652607:                             _closure1_slot12 = r5;
+   652608: case 388: // try_end2
+   652609:                             r18 = {'value': null, 'done': false};
+   652610:                             r18[0] = r19;
+   652611:                             return r18;
+   652612: case 400: // try_start_3
+   652613:                             _closure1_slot10 = r17;
+   652614:                             _fun32813_ip = 499; continue _fun32813;
+   652615: case 406:
+   652616:                             _closure1_slot10 = r17;
+   652617:                             r2 = r7;
+   652618:                             _closure1_slot12 = r7;
+   652619: case 417: // try_end3
+   652620:                             r18 = {'value': null, 'done': true};
+   652621:                             r18[0] = r0;
+   652622:                             return r18;
+   652623: case 429: // try_start_4
+   652624:                             r2 = r7;
+   652625:                             _closure1_slot12 = r7;
+   652626:                             throw r0;
+   652627: case 438:
+   652628:                             r18 = _closure1_slot7;
+   652629:                             r19 = _closure1_slot8;
+   652630:                             r20 = _closure1_slot9;
+   652631:                             r6 = r20;
+   652632:                             _closure1_slot10 = r17;
+   652633:                             _env_r18_slot8 = r20;
+   652634:                             r22 = r13.console;
+   652635:                             r21 = r22.error;
+   652636:                             r20 = _env_r18_slot8;
+   652637:                             r20 = r21.bind(r22)(r12, r20);
+   652638:                             _env_r19_slot20 = r15;
+   652639:                             _env_r19_slot21 = r15;
+   652640:                             r18 = _env_r18_slot1;
+   652641:                             r18 = r18.bind(r16)(r15);
+   652642: case 499:
+   652643:                             r2 = r7;
+   652644:                             _closure1_slot12 = r7;
+   652645: case 506: // try_end4
+   652646:                             r18 = {'value': undefined, 'done': true};
+   652647:                             return r18;
+   652648: case 514: // try_start_5
+   652649:                             if(!(r3 !== r5)) { _fun32813_ip = 580; continue _fun32813 }
+   652650: case 518:
+   652651:                             if(!(r3 !== r4)) { _fun32813_ip = 561; continue _fun32813 }
+   652652: case 522:
+   652653:                             r18 = _closure1_slot8;
+   652654:                             _closure1_slot10 = r5;
+   652655:                             r18 = _env_r18_slot26;
+   652656:                             r19 = r18.bind(r16)();
+   652657:                             _closure1_slot11 = r7;
+   652658:                             r2 = r5;
+   652659:                             _closure1_slot12 = r5;
+   652660: case 549: // try_end5
+   652661:                             r18 = {'value': null, 'done': false};
+   652662:                             r18[0] = r19;
+   652663:                             return r18;
+   652664: case 561: // try_start_6
+   652665:                             r2 = r7;
+   652666:                             _closure1_slot12 = r7;
+   652667: case 568: // try_end6
+   652668:                             r18 = {'value': null, 'done': true};
+   652669:                             r18[0] = r0;
+   652670:                             return r18;
+   652671: case 580: // try_start_7
+   652672:                             r2 = r7;
+   652673:                             _closure1_slot12 = r7;
+   652674:                             throw r0;
+   652675: case 589:
+   652676:                             var _closure1_slot8 = r14;
+   652677:                             var _closure1_slot7 = r18;
+   652678:                             var _closure2_slot6 = r16;
+   652679:                             r19 = _closure1_slot0;
+   652680:                             var _closure2_slot0 = r19;
+   652681:                             r19 = _closure1_slot1;
+   652682:                             var _closure2_slot1 = r19;
+   652683:                             r19 = _closure1_slot2;
+   652684:                             var _closure2_slot2 = r19;
+   652685:                             r19 = _closure1_slot3;
+   652686:                             var _closure2_slot3 = r19;
+   652687:                             r19 = _closure1_slot4;
+   652688:                             var _closure2_slot4 = r19;
+   652689:                             r19 = _closure1_slot5;
+   652690:                             var _closure2_slot5 = r19;
+   652691:                             r19 = _closure1_slot6;
+   652692:                             if(!(r19 === r16)) { _fun32813_ip = 665; continue _fun32813 }
+   652693: case 663:
+   652694:                             r19 = false;
+   652695: case 665:
+   652696:                             _closure2_slot6 = r19;
+   652697:                             var _closure2_slot7 = r16;
+   652698:                             _closure1_slot11 = r5;
+   652699:                             r2 = r5;
+   652700:                             _closure1_slot12 = r5;
+   652701: case 684: // try_end7
+   652702:                             r18 = {'value': undefined, 'done': false};
+   652703:                             return r18;
+   652704: case 692: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4 // catch_target5 // catch_target6 // catch_target7
+   652705:                             CatchBlockStart(arg_register=18);
+   652706:                             r6 = r18;
+   652707:                             var _closure1_slot9 = r18;
+   652708:                             r18 = _closure1_slot10;
+   652709:                             if(!(r17 !== r18)) { _fun32813_ip = 718; continue _fun32813 }
+   652710: case 709:
+   652711:                             _closure1_slot11 = r4;
+   652712:                             _fun32813_ip = 67; continue _fun32813;
+   652713: case 718:
+   652714:                             r2 = r7;
+   652715:                             _closure1_slot12 = r7;
+   652716:                             throw r6;
+   652717: case 727:
+   652718:                             if(!(r3 !== r5)) { _fun32813_ip = 755; continue _fun32813 }
+   652719: case 731:
+   652720:                             if(!(r3 !== r4)) { _fun32813_ip = 743; continue _fun32813 }
+   652721: case 735:
+   652722:                             r3 = {'value': undefined, 'done': true};
+   652723:                             return r3;
+   652724: case 743:
+   652725:                             r3 = {'value': null, 'done': true};
+   652726:                             r3[0] = r0;
+   652727:                             return r3;
+   652728: case 755:
+   652729:                             throw r0;
+   652730: case 757:
+   652731:                             r0 = 3;
+   652732:                             r2 = r0;
+   652733:                             _closure1_slot12 = r0;
+   652734:                             r24 = 'Generator functions may not be called on executing generators';
+   652735:                             r0 = throwTypeError(r25);
+   652736:                         }
+   652737:                     };
+   652738:                     r2 = r1.next;
+   652739:                     r2 = r2.bind(r1)();
+   652740:                     return r1;
+   652741:                 };
+   652742:                 r1 = this;
+   652743:                 r1 = r3.bind(r0)(r2, r1, r4);
+   652744:                 return r1;
+   652745:             };
+   652746:             var _closure0_slot27 = r7;
+   652747:             r7 = async function() { // Original name: handleAndroidPermissions, environment: r6
+   652748:                 r0 = undefined;
+   652749:                 r2 = undefined;
+   652750:                 r2 = arguments;
+   652751:                 r4 = r2;
+   652752:                 r3 = makeAsyncIterator;
+   652753:                 r2 = function* () { // Original name: ?anon_0_handleAndroidPermissions, environment: r2
+   652754:                     r0 = 0;
+   652755:                     var _closure1_slot7 = r0;
+   652756:                     var _closure1_slot8 = r0;
+   652757:                     r1 = function* () { // Original name: ?anon_0_handleAndroidPermissions, environment: r1
+   652758:                         _fun32814: for(var _fun32814_ip = 0; ; ) switch(_fun32814_ip) {
+   652759: case 0:
+   652760:                             r0 = _closure1_slot8;
+   652761:                             r2 = r0;
+   652762:                             r4 = 2;
+   652763:                             if(!(r0 !== r4)) { _fun32814_ip = 592; continue _fun32814 }
+   652764: case 20:
+   652765:                             r0 = arguments[1];
+   652766:                             r3 = arguments[0];
+   652767:                             r5 = r2;
+   652768:                             r6 = 3;
+   652769:                             if(!(r5 !== r6)) { _fun32814_ip = 559; continue _fun32814 }
+   652770: case 39: // try_start_0
+   652771:                             r2 = r4;
+   652772:                             _closure1_slot8 = r4;
+   652773:                             r7 = _closure1_slot7;
+   652774:                             r9 = 0;
+   652775:                             if(!(r9 !== r7)) { _fun32814_ip = 442; continue _fun32814 }
+   652776: case 59:
+   652777:                             r5 = 1;
+   652778:                             if(!(r5 !== r7)) { _fun32814_ip = 117; continue _fun32814 }
+   652779: case 66:
+   652780:                             if(!(r3 !== r5)) { _fun32814_ip = 108; continue _fun32814 }
+   652781: case 70:
+   652782:                             if(!(r3 !== r4)) { _fun32814_ip = 89; continue _fun32814 }
+   652783: case 74:
+   652784:                             r2 = r6;
+   652785:                             _closure1_slot8 = r6;
+   652786: case 81: // try_end0
+   652787:                             r7 = {'value': true, 'done': true};
+   652788:                             return r7;
+   652789: case 89: // try_start_1
+   652790:                             r2 = r6;
+   652791:                             _closure1_slot8 = r6;
+   652792: case 96: // try_end1
+   652793:                             r7 = {'value': null, 'done': true};
+   652794:                             r7[0] = r0;
+   652795:                             return r7;
+   652796: case 108: // try_start_2
+   652797:                             r2 = r6;
+   652798:                             _closure1_slot8 = r6;
+   652799:                             throw r0;
+   652800: case 117:
+   652801:                             if(!(r3 !== r5)) { _fun32814_ip = 433; continue _fun32814 }
+   652802: case 124:
+   652803:                             if(!(r3 !== r4)) { _fun32814_ip = 414; continue _fun32814 }
+   652804: case 131:
+   652805:                             r7 = _closure1_slot5;
+   652806:                             _env_r7_slot0 = r0;
+   652807:                             r10 = _env_r7_slot0;
+   652808:                             var _closure1_slot1 = r10;
+   652809:                             r7 = _closure1_slot0;
+   652810:                             r8 = r10;
+   652811:                             r10 = _closure1_slot2;
+   652812:                             r11 = _closure1_slot3;
+   652813:                             ForInLoopInit(obj_props_register=7, obj_register=8, iter_index_register=10, iter_size_register=11);
+   652814:                             if(!(r7 !== undefined)) { _fun32814_ip = 352; continue _fun32814 }
+   652815: case 173:
+   652816:                             r12 = r11;
+   652817:                             var _closure1_slot3 = r12;
+   652818:                             r12 = r10;
+   652819:                             var _closure1_slot2 = r12;
+   652820:                             r12 = r8;
+   652821:                             _closure1_slot1 = r12;
+   652822:                             r12 = r7;
+   652823:                             var _closure1_slot0 = r12;
+   652824: case 201:
+   652825:                             r12 = _closure1_slot0;
+   652826:                             r13 = _closure1_slot1;
+   652827:                             r14 = _closure1_slot2;
+   652828:                             r15 = _closure1_slot3;
+   652829:                             r16 = _closure1_slot4;
+   652830:                             ForInLoopNextIter(next_value_register=16, obj_props_register=12, obj_register=13, iter_index_register=14, iter_size_register=15);
+   652831:                             if(!(r16 !== undefined)) { _fun32814_ip = 330; continue _fun32814 }
+   652832: case 230:
+   652833:                             r19 = r16;
+   652834:                             var _closure1_slot4 = r19;
+   652835:                             r17 = r15;
+   652836:                             _closure1_slot3 = r17;
+   652837:                             r17 = r14;
+   652838:                             _closure1_slot2 = r17;
+   652839:                             r17 = r13;
+   652840:                             _closure1_slot1 = r17;
+   652841:                             r17 = r12;
+   652842:                             _closure1_slot0 = r17;
+   652843:                             r18 = _closure1_slot5;
+   652844:                             r17 = _closure1_slot6;
+   652845:                             _env_r18_slot1 = r19;
+   652846:                             r19 = _env_r18_slot0;
+   652847:                             r18 = _env_r18_slot1;
+   652848:                             r18 = r19[r18];
+   652849:                             r17 = _env_r17_slot2;
+   652850:                             r17 = r17.PermissionsAndroid;
+   652851:                             r17 = r17.RESULTS;
+   652852:                             r17 = r17.GRANTED;
+   652853:                             if(r18 === r17) { _fun32814_ip = 201; continue _fun32814 }
+   652854: case 315:
+   652855:                             r2 = r6;
+   652856:                             _closure1_slot8 = r6;
+   652857: case 322: // try_end2
+   652858:                             r17 = {'value': false, 'done': true};
+   652859:                             return r17;
+   652860: case 330: // try_start_3
+   652861:                             _closure1_slot4 = r16;
+   652862:                             _closure1_slot3 = r15;
+   652863:                             _closure1_slot2 = r14;
+   652864:                             _closure1_slot1 = r13;
+   652865:                             _closure1_slot0 = r12;
+   652866:                             _fun32814_ip = 368; continue _fun32814;
+   652867: case 352:
+   652868:                             _closure1_slot3 = r11;
+   652869:                             _closure1_slot2 = r10;
+   652870:                             _closure1_slot1 = r8;
+   652871:                             _closure1_slot0 = r7;
+   652872: case 368:
+   652873:                             r7 = _closure1_slot6;
+   652874:                             r7 = _env_r7_slot5;
+   652875:                             r8 = r7.default;
+   652876:                             r7 = r8.enableBluetooth;
+   652877:                             r7 = r7.bind(r8)();
+   652878:                             _closure1_slot7 = r4;
+   652879:                             r2 = r5;
+   652880:                             _closure1_slot8 = r5;
+   652881: case 402: // try_end3
+   652882:                             r5 = {'value': null, 'done': false};
+   652883:                             r5[0] = r7;
+   652884:                             return r5;
+   652885: case 414: // try_start_4
+   652886:                             r2 = r6;
+   652887:                             _closure1_slot8 = r6;
+   652888: case 421: // try_end4
+   652889:                             r5 = {'value': null, 'done': true};
+   652890:                             r5[0] = r0;
+   652891:                             return r5;
+   652892: case 433: // try_start_5
+   652893:                             r2 = r6;
+   652894:                             _closure1_slot8 = r6;
+   652895:                             throw r0;
+   652896: case 442:
+   652897:                             var _closure1_slot6 = r5;
+   652898:                             var _closure1_slot5 = r8;
+   652899:                             r7 = undefined;
+   652900:                             var _closure2_slot0 = r7;
+   652901:                             var _closure2_slot1 = r7;
+   652902:                             r7 = _closure0_slot28;
+   652903:                             r8 = r7.bind(r9)();
+   652904:                             r7 = r8.length;
+   652905:                             if(!(r7 !== r9)) { _fun32814_ip = 533; continue _fun32814 }
+   652906: case 486:
+   652907:                             r5 = _closure0_slot2;
+   652908:                             r7 = r5.PermissionsAndroid;
+   652909:                             r5 = r7.requestMultiple;
+   652910:                             r7 = r5.bind(r7)(r8);
+   652911:                             r5 = 1;
+   652912:                             _closure1_slot7 = r5;
+   652913:                             r2 = r5;
+   652914:                             _closure1_slot8 = r5;
+   652915: case 521: // try_end5
+   652916:                             r5 = {'value': null, 'done': false};
+   652917:                             r5[0] = r7;
+   652918:                             return r5;
+   652919: case 533: // try_start_6
+   652920:                             r2 = r6;
+   652921:                             _closure1_slot8 = r6;
+   652922: case 540: // try_end6
+   652923:                             r5 = {'value': undefined, 'done': true};
+   652924:                             return r5;
+   652925: case 548: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4 // catch_target5 // catch_target6
+   652926:                             CatchBlockStart(arg_register=5);
+   652927:                             r2 = r6;
+   652928:                             _closure1_slot8 = r6;
+   652929:                             throw r5;
+   652930: case 559:
+   652931:                             r5 = 1;
+   652932:                             if(!(r3 !== r5)) { _fun32814_ip = 590; continue _fun32814 }
+   652933: case 566:
+   652934:                             if(!(r3 !== r4)) { _fun32814_ip = 578; continue _fun32814 }
+   652935: case 570:
+   652936:                             r3 = {'value': undefined, 'done': true};
+   652937:                             return r3;
+   652938: case 578:
+   652939:                             r3 = {'value': null, 'done': true};
+   652940:                             r3[0] = r0;
+   652941:                             return r3;
+   652942: case 590:
+   652943:                             throw r0;
+   652944: case 592:
+   652945:                             r0 = 3;
+   652946:                             r2 = r0;
+   652947:                             _closure1_slot8 = r0;
+   652948:                             r20 = 'Generator functions may not be called on executing generators';
+   652949:                             r0 = throwTypeError(r21);
+   652950:                         }
+   652951:                     };
+   652952:                     return r1;
+   652953:                 };
+   652954:                 r1 = this;
+   652955:                 r2 = r3.bind(r0)(r2, r1, r4);
+   652956:                 return r2;
+   652957:             };
+   652958:             var _closure0_slot29 = r7;
+   652959:             r7 = function(a0) { // Original name: bleScan, environment: r6
+   652960:                 r2 = _closure0_slot5;
+   652961:                 r5 = r2.default;
+   652962:                 r4 = r5.scan;
+   652963:                 r3 = {'matchMode': null, 'scanMode': null, 'callbackType': null, 'phy': null, 'legacy': false};
+   652964:                 r1 = _closure0_slot4;
+   652965:                 r2 = r1.BleScanMatchMode;
+   652966:                 r2 = r2.Sticky;
+   652967:                 r3[0] = r2;
+   652968:                 r2 = r1.BleScanMode;
+   652969:                 r2 = r2.Balanced;
+   652970:                 r3[1] = r2;
+   652971:                 r2 = r1.BleScanCallbackType;
+   652972:                 r2 = r2.AllMatches;
+   652973:                 r3[2] = r2;
+   652974:                 r1 = r1.BleScanPhyMode;
+   652975:                 r1 = r1.ALL_SUPPORTED;
+   652976:                 r3[3] = r1;
+   652977:                 r7 = true;
+   652978:                 r9 = new Array(0);
+   652979:                 r8 = a0;
+   652980:                 r10 = r5;
+   652981:                 r6 = r3;
+   652982:                 r1 = r11[r4](r10, r9, r8, r7, r6);
+   652983:                 return r1;
+   652984:             };
+   652985:             var _closure0_slot30 = r7;
+   652986:             r7 = function() { // Original name: isBluetoothSensorScanning, environment: r6
+   652987:                 r0 = _closure0_slot20;
+   652988:                 return r0;
+   652989:             };
+   652990:             var _closure0_slot31 = r7;
+   652991:             r7 = function() { // Original name: stopScan, environment: r6
+   652992:                 _fun15060: for(var _fun15060_ip = 0; ; ) switch(_fun15060_ip) {
+   652993: case 0:
+   652994:                     r1 = false;
+   652995:                     _closure0_slot20 = r1;
+   652996:                     _closure0_slot21 = r1;
+   652997:                     _closure0_slot17 = r1;
+   652998:                     r0 = undefined;
+   652999:                     r4 = function() { // Original name: onUpdateCallback
+   653000:                         r0 = undefined;
+   653001:                         return r0;
+   653002:                     };
+   653003:                     _closure0_slot10 = r4;
+   653004:                     r4 = _closure0_slot11;
+   653005:                     r2 = null;
+   653006:                     if(!(r4 != r2)) { _fun15060_ip = 43; continue _fun15060 }
+   653007: case 38:
+   653008:                     r4 = r4.bind(r0)(r1);
+   653009: case 43:
+   653010:                     r3 = _closure0_slot5;
+   653011:                     r4 = r3.default;
+   653012:                     r3 = r4.stopScan;
+   653013:                     r3 = r3.bind(r4)();
+   653014:                     return r3;
+   653015:                 }
+   653016:             };
+   653017:             var _closure0_slot32 = r7;
+   653018:             var _closure0_slot33 = r4;
+   653019:             r7 = async function() { // Original name: handleStopScan, environment: r6
+   653020:                 r0 = undefined;
+   653021:                 r1 = undefined;
+   653022:                 r1 = arguments;
+   653023:                 r4 = r1;
+   653024:                 r3 = makeAsyncIterator;
+   653025:                 r2 = function* () { // Original name: ?anon_0_handleStopScan, environment: r1
+   653026:                     r0 = 0;
+   653027:                     var _closure1_slot0 = r0;
+   653028:                     r1 = function* () { // Original name: ?anon_0_handleStopScan, environment: r1
+   653029:                         _fun32815: for(var _fun32815_ip = 0; ; ) switch(_fun32815_ip) {
+   653030: case 0:
+   653031:                             r0 = _closure1_slot0;
+   653032:                             r2 = r0;
+   653033:                             r4 = 2;
+   653034:                             if(!(r0 !== r4)) { _fun32815_ip = 258; continue _fun32815 }
+   653035: case 20:
+   653036:                             r0 = r2;
+   653037:                             r3 = 3;
+   653038:                             if(!(r0 !== r3)) { _fun32815_ip = 219; continue _fun32815 }
+   653039: case 33: // try_start_0
+   653040:                             r2 = r4;
+   653041:                             _closure1_slot0 = r4;
+   653042:                             r5 = _closure0_slot21;
+   653043:                             if(r5) { _fun32815_ip = 65; continue _fun32815 }
+   653044: case 50:
+   653045:                             r2 = r3;
+   653046:                             _closure1_slot0 = r3;
+   653047: case 57: // try_end0
+   653048:                             r5 = {'value': undefined, 'done': true};
+   653049:                             return r5;
+   653050: case 65: // try_start_1
 ~~~
 
 ### BleManager.stopScan implementation — pseudo-source 652,950–653,050
