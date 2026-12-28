@@ -54,19 +54,29 @@ Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #36020](ACT
 
 ### 2.2 Function #30563: reference/set reconciliation callback
 
-Function #30563 maintains versioned refs and sets of source names. When its current list is non-empty and a corresponding current value exists, it maps those names to `{name, sampleFrequencyMs}` and calls `adjustFrequency`. Otherwise it invokes a separate callback to update the references/state.
+Function #30563 is a reconciliation callback over refs:
+1. increments a generation ref;
+2. replaces its current name Set with an empty Set;
+3. invokes callbacks that clear/refresh the currently tracked source names and associated state;
+4. if the previous active-name list is non-empty and the captured sample period is present, maps those names to `{name, sampleFrequencyMs}` and calls `adjustFrequency`;
+5. otherwise calls the alternate callback with the empty list and current generation value.
 
-This is another active reconfiguration caller, but the retained callsite excerpt does not prove that the name list or sample-period input originates from `SamplingFrequencyView` or `setSensorSpeed`.
+This makes #30563 a source-set reconciliation path, not a direct Settings action. The trace does not identify the upstream owner that populates the refs or supplies the captured period.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #30563](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14049).
+Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #30563](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14030-L14060).
 
 ### 2.3 Function #38170: asynchronous set-difference callback
 
-Function #38170 consumes an asynchronous iterator/update sequence, derives and sorts a current name set, compares it with a previous set, and when the sets differ calls `adjustFrequency` with the current name list and associated period/configuration value. It then continues its asynchronous update loop.
+Function #38170 consumes an asynchronous iterator/update stream. For each yielded update it:
+1. creates a Set from the incoming names;
+2. filters names against a supported-name Set captured by the hook;
+3. sorts the resulting current names and compares them with the previous sorted list;
+4. calls `adjustFrequency` when membership changes, passing descriptors for the current name list plus the associated configuration callback/value;
+5. updates the previous-set state and continues its async loop.
 
-This suggests a dynamic source/configuration reconciliation mechanism, but the captured caller does not establish a direct edge from the Settings selector to the iterator input.
+A nested async loop then iterates tracked source names, checks a Set of names already handled, and calls the captured provider object's `getUpdates(name)` method. This gives us a more specific description of the dynamic mechanism: it manages per-name update streams and reconciles the active registration set as provider membership changes. However, the retained source window ends at the `getUpdates(name)` call; it does not identify the concrete provider object, its creator, or a Settings-origin event. Do not equate this provider stream with `SamplingFrequencyView` or `setSensorSpeed`.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #38170](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14126).
+Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #38170, name-set diff and getUpdates loop](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14120-L14445).
 
 ## 3. Native effect remains proven
 
@@ -80,16 +90,16 @@ Sources: [NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md](NATIVE_SENSOR
 
 The local Settings getter `getBluetoothScanningDuration` is read in the Bluetooth device discovery/selection helper. That helper parses the setting and passes it into `getBluetoothSensors` to build the discovered device list.
 
-The recording coordinator calls the Bluetooth manager's `startScan` from its own recording-start callback. The call passes eight positional arguments assembled from local closures/environments, including a callback for scan results and a parent-environment value at the seventh position. The recovered recording-start function does not directly call `getBluetoothScanningDuration`; the seventh argument's exact upstream binding remains unresolved.
+The recording coordinator calls the Bluetooth manager's `startScan` from its own recording-start callback. The call passes eight positional arguments. Its seventh argument is the captured `_env_r59_slot30` object; the same captured object is later read through its `FUSION_CATEGORIES` property in the same recording-start function. It is therefore not the direct numeric return value of `getBluetoothScanningDuration` (which is read and parsed in the separate discovery helper). The exact semantic role of this object argument in the manager's `startScan` implementation is not present in the retained HBC caller window.
 
-A separate LoggerScreen discovery/scan control calls the same manager's `startScan` with a literal `1000` argument and GATT-mode-dependent flag. That is a UI discovery scan path and must not be confused with the recording-start scan.
+A separate LoggerScreen discovery/scan control calls the same manager's `startScan` with a literal `1000` at that positional slot and a GATT-mode-dependent final flag. This is a separate UI discovery scan path. The two calls demonstrate that the seventh argument differs by context; they do not prove that recording scan duration is set to the discovery duration.
 
 Static conclusion:
-- `getBluetoothScanningDuration` is proven to affect the discovery/device-selection helper.
-- The recording scan is initiated separately during recording startup.
-- The exact relationship between its parent-environment argument and the saved duration setting is not proven. Do not copy discovery duration into the recording scan as an assumption.
+- `getBluetoothScanningDuration` is proven to feed the discovery/device-selection helper.
+- The recording scan's seventh argument is a constants/config object later used for `FUSION_CATEGORIES`, not a direct numeric setting getter result.
+- The scan method signature/meaning of this argument remains open until the manager implementation is traced. Do not copy discovery duration into recording scan as an assumption.
 
-Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4343), [recording-start scan call and scan-result/GATT callbacks](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3931 and #L4196), and [LoggerScreen discovery scan button](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1451500-L1451530).
+Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4343), [recording-start seventh argument](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3928-L3933), [same captured object read as FUSION_CATEGORIES](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4758-L4764), and [LoggerScreen discovery scan button's literal 1000](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7770-L7815).
 
 ## 5. Rebuild and validation contract
 
@@ -105,8 +115,8 @@ Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter
 
 1. Bind the producer of Function #36020's `{sensor, sampling}` event payload.
 2. Identify the external owner/trigger of Function #30563's reference reconciliation.
-3. Identify the async iterator/update producer consumed by Function #38170.
-4. Bind the recording `startScan` seventh argument to its environment producer; compare with the separately proven discovery duration getter.
+3. Identify the concrete provider object/creator whose `getUpdates(name)` stream is consumed by Function #38170, and identify the async update producer it wraps.
+4. Trace the Bluetooth manager `startScan` implementation to assign semantics to its seventh argument. The callsite value is now known to be the captured object later read through `FUSION_CATEGORIES`, not the direct discovery-duration number.
 5. On the original APK, change each sampling setting during recording and observe whether it emits the Function #36020 event, changes the live native registrations, or only affects the next start.
 
 Static HBC reconstruction does not replace physical-device observation.
