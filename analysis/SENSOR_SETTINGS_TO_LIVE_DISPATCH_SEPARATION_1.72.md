@@ -108,7 +108,7 @@ The shared BleManager wrapper is declared as `startScan(a0, a1, a2, a3, a4, a5)`
 
 Do not infer the recording scan's duration from the discovery setting, and do not confuse the seventh positional argument with the fifth. See [BLE scan duration and recording/discovery argument trace](BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md).
 
-Sources: [settings reads and `getBluetoothSensors` args](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450133-L1450150), [discovery scan call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775), [recording scan call/fifth argument](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4177), [BleManager wrapper](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L21336), and [native scan/stop wrappers](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L219??).
+Sources: [settings reads and `getBluetoothSensors` args](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450133-L1450150), [discovery scan call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775), [recording scan call/fifth argument](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4177), [BleManager wrapper](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L21336), and [native scan/stop wrappers](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L21836-L21900).
  
 ## 5. Rebuild and validation contract
 
