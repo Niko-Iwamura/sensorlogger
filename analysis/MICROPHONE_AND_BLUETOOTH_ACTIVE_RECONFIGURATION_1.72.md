@@ -141,6 +141,8 @@ Sources: [Bluetooth sampling-speed UI and callback](LOCAL_SETTINGS_CONTROL_TRACE
 - Keep OS-level Bluetooth permissions, adapter state, scan limits, GATT failures and background execution behavior in scope; exclude original subscription/count restrictions.
 - Keep the discovery and recording `startScan` calls separate: discovery passes the saved duration as argument five, while recording passes `0`. Do not pass the duration to `getBluetoothSensors` or infer exact timer units/termination from the setting label.
 
+Argument details and exact caller vectors are in [BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md](BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md). The discovery scan receives the saved duration as argument five; recording uses `0`. The manager's exact fifth-argument unit/timeout behavior remains open.
+
 ## 5. Runtime fixtures still required
 
 | Fixture | Action during active recording | Observe |
@@ -149,7 +151,7 @@ Sources: [Bluetooth sampling-speed UI and callback](LOCAL_SETTINGS_CONTROL_TRACE
 | Microphone enablement | Enable a disabled Microphone; disable an active one | Current audio recorder lifecycle, checkpoint continuation and next session |
 | BLE source enablement | Enable a previously disabled peripheral stream; disable an active one | Current scan results, GATT connections, stream events and next session |
 | BLE sampling speed | Change Bluetooth sampling-speed setting | Whether any GATT command/scan parameter changes and whether notification cadence changes |
-| BLE scan duration | Change scanning duration during recording | Whether active scan is restarted/updated or only device discovery UI changes |
+| BLE scan duration | Run the nearby-device discovery scan with different saved durations; separately begin recording (whose fifth `startScan` argument is `0`) | Elapsed discovery scan behavior, recording scan lifetime and whether either scan is explicitly stopped; do not assume the settings value controls the recording scan |
 | Stop/error | Stop with active BLE devices; inject a writer-close failure | stopScan and disconnectAll invocation/order, completion and any orphaned connections |
 
 Static Hermes/Smali findings do not substitute for these physical-device observations.
