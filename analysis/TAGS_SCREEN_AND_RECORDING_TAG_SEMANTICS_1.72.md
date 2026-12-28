@@ -113,7 +113,7 @@ This is a **last-occurrence confirmation**, not a generic confirmation every tim
 2. Derive the tag picker vocabulary across the entire catalogue; derive bulk state only across the current selection.
 3. Preserve the visible none/partial/full states. A partial bulk tap should add to the entire selection; a full tap should remove from the entire selection.
 4. Keep reserved tags separate from user tags. At minimum reserve the `studyName:` prefix and the five exact names listed above.
-5. Trim user input before validating. Reject empty and reserved tag names. Do not copy the broken original over-length guard: `MAX_TAG_LENGTH` resolves to the i18n module object, not a number. Choose and document an intentional numeric limit for the rebuild rather than assuming the translated 20-character copy is the original enforced value.
+5. Trim/normalize tag identifiers according to a documented policy and reject empty values. Keep a reserved namespace only where a tag name has a real internal/system meaning in the local data model. Do not copy the broken original over-length guard: `MAX_TAG_LENGTH` resolves to the i18n module object, not a number. Do not infer a numeric maximum from the translated 20-character copy or invent a new product-level length cap. Accept long Unicode text and serialize it safely.
 6. Preserve duplicate suppression when adding a tag to a record.
 7. Consider the last-occurrence confirmation a UI behavior, not a persistence invariant: it prevents accidental loss of the final visible tag token but does not guard the bulk path.
 8. Keep study/cloud/story-specific semantics outside the local baseline where they require remote functionality, while ensuring system tags already present in imported recordings are not accidentally deleted or presented as user tags.
@@ -124,7 +124,7 @@ This is a **last-occurrence confirmation**, not a generic confirmation every tim
 - [ ] Bulk selected paths length 0/1/2+, all three tri-state values, and add/remove normalization.
 - [ ] The same tag present on unselected recordings: verify it avoids the last-occurrence prompt.
 - [ ] Reserved exact names and `studyName:` prefix (including case sensitivity).
-- [ ] Whitespace-only, leading/trailing whitespace, Unicode and boundary-length strings.
+- [ ] Whitespace-only and leading/trailing whitespace; long Unicode strings, commas, quotes and line breaks; verify round-trip without an arbitrary length cap.
 - [ ] Record missing/null tags, duplicate pre-existing tags and catalogue update failure.
 - [ ] Verify list ordering and that global tag vocabulary updates after add/remove.
 - [ ] Verify Tags navigation from Details and bulk Recordings selection passes the expected `path`/`paths` route parameters.
