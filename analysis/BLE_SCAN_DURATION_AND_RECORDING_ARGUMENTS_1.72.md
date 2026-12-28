@@ -23,7 +23,7 @@ The LoggerScreen Bluetooth-list/render helper performs these operations in order
 
 The first argument to `getBluetoothSensors` is used in the helper's RSSI filter; the second controls decoding. The parsed scan-duration value is **not** either argument.
 
-**Evidence:** [LoggerScreen setting reads](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450133-L1450144) and [the `getBluetoothSensors` call](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450145-L1450150). The helper itself begins at pseudo-source 652,081 in [the retained BleManager trace](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20958).
+**Evidence:** [LoggerScreen setting reads](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4342-L4349) and [the `getBluetoothSensors` call](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450145-L1450150). The helper itself begins at pseudo-source 652,081 in [the retained BleManager trace](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20958).
 
 ## 3. Discovery/list-refresh `startScan` call
 
@@ -69,7 +69,7 @@ The fifth argument is the literal **0**. The seventh argument is the captured `_
 
 ## 5. What the retained `BleManager.startScan` body proves
 
-The manager exposes an async `startScan(a0, a1, a2, a3, a4, a5)` wrapper and reads `arguments[6]` separately (pseudo-source 652,459–652,479). The fifth formal argument `a4` is copied into its closure. In the retained nested generator, the corresponding value is copied into the nested environment and a non-null check is made before the helper invokes its captured callback (pseudo-source 652,584–652,604).
+The manager exposes an async `startScan(a0, a1, a2, a3, a4, a5)` wrapper and reads `arguments[6]` separately (pseudo-source 652,459–652,479). The fifth formal argument `a4` is copied into its closure. In the retained nested generator, the corresponding value is copied into the nested environment and a non-null branch is evaluated (pseudo-source 652,584–652,604). This proves the wrapper consumes the supplied value, but not how that value affects scan timing.
 
 The recovered `startScan` body does **not** show a direct `setTimeout`/timer call using that fifth argument. The nearby `setTimeout` at pseudo-source 649,624 belongs to the separate `connectPeripheral` flow; it must not be attributed to scan duration.
 
@@ -88,7 +88,7 @@ The separate `bleScan` helper builds Android scan options (`Sticky`, `Balanced`,
 
 ## 7. Source index
 
-- [Settings reads and `getBluetoothSensors` arguments](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450133-L1450150)
+- [Settings reads and `getBluetoothSensors` arguments](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4342-L4359)
 - [BleManager `getBluetoothSensors` and `startScan` implementation](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20958)
 - [Recording `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3935)
 - [Discovery button `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775)
