@@ -19,7 +19,7 @@ Settings caller references include:
 - the Microphone quality setting;
 - the local store action definition itself.
 
-Source: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — setSensorSpeed](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L6870-L6970), [SamplingFrequencyView](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L1176428-L1176525), and [Settings side-effect/caller census](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L14480-L14550).
+Source: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — setSensorSpeed](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L6876), [SamplingFrequencyView](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L22), and [Settings side-effect/caller census](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L14480-L14550).
 
 ### 1.2 What happens to the setting values
 
@@ -32,7 +32,7 @@ Thus, the static source establishes the Setting value as:
 
 The row's `samplingFrequency` prop is not itself a native subscription API call.
 
-Sources: [recording-start descriptor inventory](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1441470-L1441510), [Logger sensor item render path](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1450898-L1450950), and [ItemInternal samplingFrequency display](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1453659-L1453695).
+Sources: [recording-start descriptor inventory](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3393), [Logger sensor item render path](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7171), and [ItemInternal samplingFrequency display](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L8844).
 
 ## 2. Live reconfiguration paths are separate
 
@@ -50,7 +50,7 @@ Function #36020 consumes a configuration event containing a `sensor` group and `
 
 This proves that **some active configuration-change feed** can cause live reconfiguration. The source window does not bind that event payload to the ordinary Settings setter.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #36020](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13900-L13990).
+Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #36020](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13905).
 
 ### 2.2 Function #30563: reference/set reconciliation callback
 
@@ -58,7 +58,7 @@ Function #30563 maintains versioned refs and sets of source names. When its curr
 
 This is another active reconfiguration caller, but the retained callsite excerpt does not prove that the name list or sample-period input originates from `SamplingFrequencyView` or `setSensorSpeed`.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #30563](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14000-L14050).
+Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #30563](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14049).
 
 ### 2.3 Function #38170: asynchronous set-difference callback
 
@@ -66,7 +66,7 @@ Function #38170 consumes an asynchronous iterator/update sequence, derives and s
 
 This suggests a dynamic source/configuration reconciliation mechanism, but the captured caller does not establish a direct edge from the Settings selector to the iterator input.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #38170](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14050-L14445).
+Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Function #38170](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14126).
 
 ## 3. Native effect remains proven
 
@@ -89,7 +89,7 @@ Static conclusion:
 - The recording scan is initiated separately during recording startup.
 - The exact relationship between its parent-environment argument and the saved duration setting is not proven. Do not copy discovery duration into the recording scan as an assumption.
 
-Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L1450130-L1450150), [recording-start scan call and scan-result/GATT callbacks](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1442008-L1442035, [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1442140-L1442272]), and [LoggerScreen discovery scan button](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1451500-L1451530).
+Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4343), [recording-start scan call and scan-result/GATT callbacks](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3931 and #L4196), and [LoggerScreen discovery scan button](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L1451500-L1451530).
 
 ## 5. Rebuild and validation contract
 
