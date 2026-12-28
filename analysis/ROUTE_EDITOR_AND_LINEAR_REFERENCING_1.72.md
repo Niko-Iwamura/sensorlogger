@@ -323,17 +323,17 @@ The editor's Save handler catches setter errors and presents **Could Not Save th
 
 ## 9. Rebuild implications and validation
 
-1. Keep route geometry and labels as separate arrays/concerns. Route point cap is 5,000; text label cap is 32 UTF-16 code units.
-2. Keep the 1,000,000 polyline coordinate scale separate from MAX_POINTS.
+1. Keep route geometry and labels as separate data structures. Do not reproduce the original 5,000-point or 32-UTF-16-code-unit maxima.
+2. Keep the 1,000,000 polyline coordinate encoding scale separate from any collection-size or resource policy.
 3. Preserve [longitude, latitude] order at GeoJSON boundaries and named latitude/longitude fields in app models.
-4. Preserve route labels as numeric or categorical. If all labels are numeric, interpolate; if any is textual, return nearest categorical label.
-5. Apply the route-point limit after flattening MultiLineString input.
-6. Reject unsupported/invalid GeoJSON without replacing the current route.
-7. Treat the apparent GeoJSON file-size closure-slot collision as an original-app bug candidate. Do not copy it into the rebuild; use a real byte-size policy (or no arbitrary file cap) and test cancellation/error paths explicitly.
-8. Keep study mode read-only and preserve the route setter's requirement that the Location filter be enabled and not in System mode.
+4. Preserve route labels as numeric or categorical. If all labels are numeric, interpolate; if any is textual, return the nearest categorical label. Use a safe serializer rather than rejecting text because it contains delimiters or line breaks.
+5. Flatten supported MultiLineString inputs without imposing an arbitrary point-count cap. Bound memory by streaming/chunking or actual resource availability, not a copied fixed point quota.
+6. Reject unsupported/malformed GeoJSON without replacing the current route. Validate finite coordinates, coordinate domains, supported geometry types, paired-array consistency and the semantic minimum of two distinct points.
+7. Treat the apparent GeoJSON file-size closure-slot collision as an original-app bug candidate. Do not copy it into the rebuild and do not infer a maximum file size from it; use resource-aware reads and handle actual memory/storage/provider failures.
+8. Preserve real local processing semantics and Location filter requirements; do not add study/premium read-only gates.
 9. Preserve the 17 bundled sample routes and their label modes if the sample gallery is retained; they are embedded resources, not remotely downloaded content.
 10. Validate projection at route start/end, sharp corners, loops, repeated points, off-route positions, backwards timestamps, long gaps, high speeds, GPS jumps and antimeridian/high-latitude routes. Verify all-null, numeric-only, mixed and categorical labels.
-11. Verify GeoJSON LineString, MultiLineString flattening, Point-feature routes, Feature/FeatureCollection/GeometryCollection wrappers, properties.values mismatch, invalid coordinates, exactly 5,000 versus 5,001 points, one-point and same-coordinate setter failures.
+11. Test valid routes larger than 5,000 points and long Unicode labels. Also test malformed geometry, non-finite/out-of-domain coordinates, mismatched paired arrays, one-point and all-identical-coordinate routes; do not assert the original count/label ceilings.
 12. Confirm the importer state-slot defect candidate on the original app: (a) fresh editor + a non-empty GeoJSON whose picker asset has positive size, (b) an asset with missing/null size, and (c) import after selecting a label point. Compare picker metadata, “too large” alert, read/parse behavior and route state.
 13. Confirm Save, Undo, Clear, point deletion, list reorder, marker drag, sample replacement and back-discard interactions on the original app.
 
