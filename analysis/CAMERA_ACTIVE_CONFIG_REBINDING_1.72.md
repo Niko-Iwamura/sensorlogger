@@ -1,7 +1,7 @@
 # Camera settings and active CameraView reconfiguration — Android 1.72
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** Settings/store → LoggerScreen camera config → CameraIcon/native view properties is statically traced. The separate Video Flash-On route is also closed through the imperative Camera recording API to native `torch: on`. Still-photo/Auto flash semantics and device/session acceptance remain runtime-open.  
+**Status:** Settings/store → LoggerScreen camera config → CameraIcon/native view properties is statically traced. Images mode forwards explicit Flash `Off`/`On`/`Auto` values to the native `takePhoto` API; Video mode explicitly forces native torch for `On`; Snapshot uses `takeSnapshot({quality})` without a Flash option. Device-level capture/torch effect and camera-session acceptance remain runtime-open.  
 **Scope:** local camera preview and saved media capture. Subscription/Study/premium flags are excluded from the rebuild requirements.
 
 ## 1. Conclusion
@@ -14,7 +14,7 @@ Camera configuration is not merely stored UI state. The recovered path is:
 4. It resolves a compatible format using `getFormatFilters(quality, mode, fps)` and `useCameraFormat`.
 5. It renders the native Vision Camera view with the resolved device/format and explicit photo, video, audio, FPS, JPEG quality, depth and exposure props.
 6. The native CameraViewManager exposes setters for corresponding view properties. After React Native applies a prop transaction, `onAfterUpdateTransaction` calls the native view's `d()` update method.
-7. Video Flash-On uses a separate imperative path: LoggerScreen reads `getFlash()`, sends `flash: 'on'` in the options passed to `camera.current.startRecording()`, the Vision Camera wrapper stores `isRecordingWithFlash = true`, and its own render path forces the native view's `torch` prop to `'on'` until the recording callback clears that state.
+7. Flash is mode-specific. Images mode reads the stored Flash value and maps `Off`/`On`/`Auto` to `off`/`on`/`auto` in the options passed to `camera.current.takePhoto()`, then Vision Camera forwards the options to native `CameraModule.takePhoto`. Video mode is separate: only `On` explicitly sends `flash: 'on'` to `camera.current.startRecording()`; the Vision Camera wrapper sets `isRecordingWithFlash = true` and its render path forces native `torch: 'on'` until the recording callback clears that state. `Off` and `Auto` are not explicitly passed by the recovered Video-start callback. Snapshot mode calls `camera.current.takeSnapshot({quality})` and does not include a Flash option.
 
 This is a real JS→native-view configuration path. If the mounted LoggerScreen/CameraIcon rerenders after a store update, changed non-Flash settings can be delivered to the existing native view. Video Flash-On is statically proven through the separate recording-options/state/torch path. Neither path proves uninterrupted device/session changes or the observable result on a particular camera device.
 
@@ -90,6 +90,19 @@ The generated 1.72 source trace closes the path that was previously thought miss
 
 Evidence: [LoggerScreen Video recording callback](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14952), [Vision Camera recording wrapper](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14499), [native CameraView torch render path](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14654), and [CameraViewManager.setTorch](original-apk-1.72/native-smali/acquisition/smali/com/mrousavy/camera/react/CameraViewManager.smali#L3901).
 
+## 4.2 Images and Snapshot Flash options
+
+The still-image callback is distinct from Video recording:
+
+1. LoggerScreen reads and retains `getFlash()` in the Camera callback closure (pseudo-source 1,447,916–1,447,918).
+2. In the Images capture callback, LoggerScreen calls `camera.current.takePhoto()` with an options object containing `flash` and `quality`. The mapping is explicit: `Off → off`, `On → on`, `Auto → auto` (pseudo-source 1,448,235–1,448,245).
+3. Vision Camera's `takePhoto(options)` wrapper forwards the same options object together with its native view handle to `CameraModule.takePhoto(handle, options)` (pseudo-source 941,545–941,642). Android `CameraViewModule.takePhoto(viewId, options: ReadableMap, promise)` is the native-module endpoint and dispatches that map to its photo coroutine ([CameraViewModule.smali](original-apk-1.72/native-smali/acquisition/smali/com/mrousavy/camera/react/CameraViewModule.smali#L2841)).
+
+Snapshot is a separate path. LoggerScreen calls `camera.current.takeSnapshot({quality})` (pseudo-source 1,448,373–1,448,381); the recovered caller does not include a `flash` field. Do not silently assume Snapshot inherits the Images flash option.
+
+**Static conclusion:** Flash Off/On/Auto selection is forwarded to the native still-photo API in Images mode. Snapshot has no Flash option in the recovered call. This closes the JS caller/bridge option mapping, not the physical camera's observable flash response or hardware support. Video remains separate: the callback explicitly passes `flash: 'on'` only for the On setting; Off/Auto are not explicitly supplied there.
+
+Evidence: [LoggerScreen image capture options](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20555-L20572), [Vision Camera `takePhoto` native forwarding](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L19281-L19371), [LoggerScreen Snapshot call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20709-L20718), and [Android `CameraViewModule.takePhoto`](original-apk-1.72/native-smali/acquisition/smali/com/mrousavy/camera/react/CameraViewModule.smali#L2841).
 ## 5. Android native prop delivery
 
 The retained Android 1.72 `CameraViewManager.smali` declares React Native view properties and forwards them to the concrete native view (`Lms0;`). Examples:
@@ -131,7 +144,7 @@ The native `ms0.d()` implementation is not separately retained in the current ev
 | Camera mode | Determines photo/video flags and format filter type. | Switching Images/Video/Snapshot during an active recording may need a session transition; no uninterrupted transition is proven. |
 | FPS | Feeds format selection and is clamped against the selected format bounds before reaching CameraView. | Device support and actual delivered frame cadence require runtime verification. |
 | Exposure | CameraControls passes the slider value as an exposure prop; native manager exposes `setExposure`. | Whether a slider change while recording is accepted immediately by the current camera device is runtime-open. |
-| Flash | LoggerScreen reads `getFlash()` in its Video start callback. Exact `On` becomes `options.flash = 'on'` passed to `camera.current.startRecording`; the Vision Camera wrapper sets `isRecordingWithFlash`, and its render forces `torch: 'on'` on `NativeCameraView` until recording completion/error. Android `CameraViewModule.startRecording` accepts the options map and `CameraViewManager.setTorch` applies the prop. | **Video Flash-On → native torch is statically traced.** The CameraIcon preview props still do not directly carry Flash; the Video path uses a separate recording API/state transition. Off/Auto and still-photo/Snapshot Flash handling remain unproven. | Static Video-On caller/prop path closed; verify actual torch behavior, still-photo modes and device support at runtime. See the Video Flash path in this report. |
+| Flash | Images mode maps stored `Off`/`On`/`Auto` to `off`/`on`/`auto` and passes `{flash, quality}` to `camera.current.takePhoto()`, which forwards the options to native `CameraModule.takePhoto`. Video mode explicitly passes `flash: 'on'` only when stored Flash is `On`; Vision Camera holds `isRecordingWithFlash` and forces native `torch: 'on'` until finish/error. Snapshot calls `takeSnapshot({quality})` without a Flash field. | **Images Flash Off/On/Auto → native takePhoto options is statically traced. Video Flash-On → native torch is statically traced. Snapshot has no Flash option in the recovered caller; Video Off/Auto are not explicitly passed.** CameraIcon preview props still do not directly carry Flash. | Caller/API mapping is closed for Images and Video-On. Runtime-test actual photo flash effect, video torch effect, and Snapshot behavior on supported hardware. Keep Video Off/Auto's omitted option distinct. |
 | Audio | CameraView audio is enabled only when the camera audio option is true and microphone permission is granted. | Whether a Microphone enabled/disabled store change rerenders this prop during a running video capture is not proven. |
 
 ## 7. Rebuild implications
@@ -142,7 +155,7 @@ The native `ms0.d()` implementation is not separately retained in the current ev
 - Treat native view prop updates as the reconfiguration interface; do not model camera settings as CSV sensor-frequency changes.
 - Keep camera device/format support, permission state and runtime configuration failures in scope. Do not copy subscription/Study/premium UI locks.
 - Do not promise that camera type, mode, format or FPS can change without interrupting an active video capture until the original APK is tested on hardware.
-- Keep the two Flash mechanisms distinct: CameraIcon preview prop construction does not consume Flash, while Video Flash-On reaches `CameraViewModule.startRecording` and is rendered as `torch: 'on'` during recording. Do not infer Off/Auto or still-photo behavior from the Video-On path.
+- Keep Flash mode-specific: Images passes explicit Off/On/Auto values to `CameraModule.takePhoto`; Video-On reaches `CameraViewModule.startRecording` and is rendered as native `torch: 'on'`; Video Off/Auto are not explicitly passed; Snapshot sends only quality to `takeSnapshot`. Do not collapse these into one generic CameraView preview prop.
 
 ## 8. Runtime fixtures still required
 
@@ -154,7 +167,7 @@ The native `ms0.d()` implementation is not separately retained in the current ev
 | FPS | Change 15/30/60 | Selected format bounds and actual frame cadence |
 | Depth | Enable/disable on supported and unsupported devices | Format filtering, depth stream and fallback/error behavior |
 | Exposure | Move slider during a recording | Immediate exposure response and capture metadata |
-| Flash | On/Off/Auto and Video Torch | Exact prop, native torch state and photo/video effect |
+| Flash | Images: Off/On/Auto; Video: Off/On/Auto; Snapshot | Confirm still-photo flash effect, Video-On torch effect, behavior when Video setting is Off/Auto, and Snapshot's no-flash-option behavior |
 | Audio | Toggle Microphone while video is active | CameraView audio prop, recorder behavior and saved file audio track |
 
 Static Hermes and Smali evidence does not substitute for these physical-device observations.
