@@ -69,13 +69,17 @@ The fifth argument is the literal **0**. The seventh argument is the captured `_
 
 ## 5. What the retained `BleManager.startScan` body proves
 
-The manager exposes an async `startScan(a0, a1, a2, a3, a4, a5)` wrapper and reads `arguments[6]` separately (pseudo-source 652,459–652,479). The fifth formal argument `a4` is copied into its closure. In the retained nested generator, the corresponding value is copied into the nested environment and a non-null branch is evaluated (pseudo-source 652,584–652,604). This proves the wrapper consumes the supplied value, but not how that value affects scan timing.
+The manager exposes an async `startScan(a0, a1, a2, a3, a4, a5)` wrapper and reads `arguments[6]` separately (pseudo-source 652,459–652,479). The fifth formal argument `a4` is copied into closure slot 4; the nested generator also retains it in a nested closure and evaluates a non-null branch (pseudo-source 652,584–652,604 and 652,675–652,700). That establishes capture/presence handling, but not yet the final helper argument identity.
 
-The recovered `startScan` body does **not** show a direct `setTimeout`/timer call using that fifth argument. The nearby `setTimeout` at pseudo-source 649,624 belongs to the separate `connectPeripheral` flow; it must not be attributed to scan duration.
+The nested generator invokes its environment's slot-30 helper with `_env_r18_slot3` (pseudo-source 652,602–652,604). That helper resolves to the local `bleScan` function defined at pseudo-source 652,959–652,985. **The recovered pseudo-source does not expose a proven alias from the captured public `a4` value to `_env_r18_slot3`.** The value passed into `bleScan` is therefore known, but its identity relative to discovery argument five remains unresolved in the available decompilation. Do not infer the identity from matching closure-slot numbers.
 
-The separate `bleScan` helper builds Android scan options (`Sticky`, `Balanced`, `AllMatches`, `ALL_SUPPORTED`, `legacy:false`) and calls the native BLE `scan` API (pseudo-source 652,959–652,983). No duration field is included in that native options object. The manager's `stopScan` method explicitly resets local scan state and calls the native `stopScan` (pseudo-source 652,991–653,014).
+The separate `bleScan(a0)` helper builds Android scan options (`Sticky`, `Balanced`, `AllMatches`, `ALL_SUPPORTED`, `legacy:false`) and calls `BleManager.default.scan([], a0, true, options)` (pseudo-source 652,959–652,983). It does not place a duration field in the Android options object. Historical `react-native-ble-manager` wrappers expose the signature `scan(serviceUUIDs, seconds, allowDuplicates, scanningOptions)`; both the 6.2.4 and 6.6.5 wrapper sources forward the second positional argument as `seconds` to the native module ([6.2.4 BleManager.js](https://app.unpkg.com/react-native-ble-manager@6.2.4/files/BleManager.js), [6.6.5 BleManager.js](https://app.unpkg.com/react-native-ble-manager@6.6.5/files/BleManager.js)). This establishes the library-level meaning of `a0` **if** the APK bundles that wrapper contract; the exact package version is not independently identified in the checked-in evidence.
 
-**Static boundary:** the discovery preference reaches the discovery manager's fifth argument; recording supplies zero in the same position; the manager captures/checks the value but the exact time unit and stop-deadline behavior are not closed by the retained implementation window. Do not copy a presumed timeout into the rebuild until it is proven or measured.
+The current upstream API documentation describes `seconds` as scan duration and says zero/unset scans until `stopScan()` is called ([current methods reference](https://innoveit.github.io/react-native-ble-manager/methods/#scan-scanningoptions)). Treat this as corroborating library documentation, not direct proof of Sensor Logger 1.72 runtime behavior or of the unresolved `a4 → _env_r18_slot3` alias.
+
+The recovered `startScan` body does **not** show a direct `setTimeout`/timer call using the fifth argument. The nearby `setTimeout` at pseudo-source 649,624 belongs to the separate `connectPeripheral` flow; it must not be attributed to scan duration. The manager's separate `stopScan` method explicitly resets local scan state and calls the native `stopScan` (pseudo-source 652,991–653,014).
+
+**Static boundary:** discovery passes the saved setting as public argument five; recording passes literal zero in that same position. The local scan helper passes a value as the library's positional seconds parameter, but the retained pseudo-source does not prove that this value is the public fifth argument. Therefore the unit can be described at the library boundary, but the setting-to-native-duration alias and the APK's actual finite/indefinite timeout behavior remain partial. Do not implement a presumed deadline until raw HBC closure metadata or a runtime measurement closes it.
 
 ## 6. Rebuild and validation contract
 
@@ -83,6 +87,7 @@ The separate `bleScan` helper builds Android scan options (`Sticky`, `Balanced`,
 - Do not pass the stored discovery duration to `getBluetoothSensors`; its first arguments are RSSI threshold and decode enablement.
 - Do not silently substitute the discovery duration for the recording call's fifth argument, which is statically `0`.
 - Do not infer the meaning of the recording call's seventh object argument from the discovery duration.
+- Resolve the `a4 → _env_r18_slot3` closure alias from raw HBC environment metadata if available; otherwise keep it explicitly unresolved.
 - Runtime-test discovery scan timing, recording scan lifetime and stop behavior independently. Record device, Android version, configured value, observed elapsed time and explicit stop invocation.
 - Keep Android Bluetooth permissions, adapter state, OS scan restrictions and GATT failure handling in scope; do not reproduce product entitlement/count restrictions.
 
