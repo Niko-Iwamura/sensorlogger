@@ -28,7 +28,7 @@ The camera Settings controls call store setters that patch the relevant local st
 
 The camera type control calls the camera-setting action; the retrieved UI maps Front/Rear to the stored values. The control wrappers include original subscription/Study presentation logic, but that is a product gate and is not part of this rebuild.
 
-At render time, LoggerScreen constructs a camera configuration object carrying `flash`, `cameraType`, `isAudioEnabled`, `mode`, `quality`, `fps`, `depth` and `lensOrder`. For Video mode, Flash=On is represented as the `Torch` value in this object; other cases preserve the stored flash value.
+At render time, LoggerScreen constructs a camera configuration object carrying `flash`, `cameraType`, `isAudioEnabled`, `mode`, `quality`, `fps`, `depth` and `lensOrder`. It calls `getFlash()` and `getCameraMode()`; when mode is `Video` and Flash is `On`, it changes the config value to `Torch`. Otherwise it preserves the stored flash value. The object is passed as the `camera` prop into the sensor item/render path. This proves store-state translation and prop carriage to the CameraIcon subtree, but not a native torch update.
 
 Sources:
 - [Settings setters and Camera UI callbacks](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L7783-L8210).
@@ -71,7 +71,7 @@ CameraIcon creates the native Vision Camera element with these props:
 
 The native prop object is rebuilt from the current CameraIcon inputs. The component does not set `isActive` from the LoggerScreen recording state; it sets it to true.
 
-Source: [CameraIcon native CameraView prop object](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L10635-L10745). Quality maps and format-filter behavior are summarized in [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md#L337-L380).
+Source: [CameraIcon native CameraView prop object](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L10635-L10745). The native object explicitly contains `ref`, `format`, `style`, `device`, `onInitialized`, `photo`, `video`, `audio`, `isActive`, `fps`, `videoHdr`, `photoHdr`, `jpegQuality`, `enableDepthData`, `exposure` and `animatedProps`; it does not contain `torch`/`flash`. Quality maps and format-filter behavior are summarized in [NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md](NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md#L337-L380).
 
 ## 5. Android native prop delivery
 
@@ -114,7 +114,7 @@ The native `ms0.d()` implementation is not separately retained in the current ev
 | Camera mode | Determines photo/video flags and format filter type. | Switching Images/Video/Snapshot during an active recording may need a session transition; no uninterrupted transition is proven. |
 | FPS | Feeds format selection and is clamped against the selected format bounds before reaching CameraView. | Device support and actual delivered frame cadence require runtime verification. |
 | Exposure | CameraControls passes the slider value as an exposure prop; native manager exposes `setExposure`. | Whether a slider change while recording is accepted immediately by the current camera device is runtime-open. |
-| Flash | LoggerScreen includes the stored value in the camera config, and native CameraViewManager has a `setTorch` prop setter. The recovered CameraIcon body does not yet show the complete `flash` → `torch`/capture-prop binding. | Do not assume the stored setting has been proven to reach native torch control; trace the exact prop/animated-prop binding. |
+| Flash | LoggerScreen maps stored Flash=On + Video mode to `Torch` in the `camera` config passed to the sensor item/CameraIcon subtree. However, the recovered CameraIcon render body does not read `camera.flash`, and the native CameraView props contain no `torch`/`flash` prop or corresponding animated prop. The manager's `setTorch` setter exists but is not linked to this setting in the retained path. | **Settings state and mode-dependent `Torch` mapping are proven; delivery to an active CameraView/native torch is not.** There may be another capture-options consumer or an omitted path; do not claim Flash parity until it is found. |
 | Audio | CameraView audio is enabled only when the camera audio option is true and microphone permission is granted. | Whether a Microphone enabled/disabled store change rerenders this prop during a running video capture is not proven. |
 
 ## 7. Rebuild implications
@@ -125,7 +125,7 @@ The native `ms0.d()` implementation is not separately retained in the current ev
 - Treat native view prop updates as the reconfiguration interface; do not model camera settings as CSV sensor-frequency changes.
 - Keep camera device/format support, permission state and runtime configuration failures in scope. Do not copy subscription/Study/premium UI locks.
 - Do not promise that camera type, mode, format or FPS can change without interrupting an active video capture until the original APK is tested on hardware.
-- Trace the flash prop/animated-prop mapping separately before marking the Flash path closed.
+- Keep Flash state/mode translation separate from native torch control. Do not pass a presumed `torch` prop merely because CameraViewManager supports one; trace a real consumer first.
 
 ## 8. Runtime fixtures still required
 
