@@ -2,14 +2,14 @@
 
 **Target:** original Android Sensor Logger 1.72 only.  
 **Branch:** `inspect-original-apks`  
-**Status:** live sampling reconfiguration path statically traced; active enable/disable listener reconciliation not found. Runtime effects remain unverified.  
+**Status:** Rule Engine `then` Sensor action → live sampling reconfiguration path statically traced; ordinary Settings `setSensorSpeed` is not linked to it. Active enable/disable listener reconciliation not found. Runtime effects remain unverified.  
 **Scope:** local sensor acquisition only. Subscription/Study/Bluetooth entitlement branches, quotas, preset limits and other product restrictions are not rebuild requirements.
 
 ## 1. Conclusion
 
 The source contains two different mechanisms that must not be conflated:
 
-1. **Sampling-period changes during an active recording have a real live path.** HBC Function #36020 receives a sensor configuration-change object, builds descriptors carrying the selected `sampleFrequencyMs`, and calls the recording manager's `adjustFrequency`. The bridge updates the JavaScript event-forwarding threshold and, when a tracked threshold changes, calls native `adjustFrequency`. The native bridge delegates to `Llz7.e(List)`, which unregisters and re-registers each listed Android sensor or replaces the listed Location provider request.
+1. **A local Rule Engine Sensor `then` action has a real live sampling-period path during recording.** `evaluateRules` walks the matched rule's `then` actions and invokes nested action handler #36020. For `{type: 'sensor', sensor, sampling}`, that handler maps the inertial group, Barometer or Location into descriptors carrying `sampleFrequencyMs`, then calls the recording manager's `adjustFrequency`. The bridge updates the JS event-forwarding threshold and, when a tracked threshold changes, calls native `adjustFrequency`. The native bridge delegates to `Llz7.e(List)`, which unregisters and re-registers each listed Android sensor or replaces the listed Location provider request. The `setSensorSpeed` action used by ordinary Settings is separate; no direct setter-to-#36020 edge is recovered.
 2. **Changing the enabled-source selection is not shown to update an active native listener set.** The LoggerScreen row handler calls the local `setSensorEnabled` action. Its recovered path contains no call to `adjustFrequency`, no native enable/disable method, and no stop/start handoff. The native `Llz7.e(List)` operation adjusts registrations for entries supplied; it does not remove omitted sources. Therefore the source does not prove that toggling an ordinary sensor while recording starts/stops its native listener immediately.
 
 This report does not turn the second finding into a claim that the behavior is impossible. It records the limit of the recovered call path. The exact observable effect of a mid-recording enable/disable toggle remains a runtime question.
@@ -18,7 +18,7 @@ This report does not turn the second finding into a claim that the behavior is i
 
 ### 2.1 Recording-side dispatcher
 
-The 1.72 HBC trace identifies Function **#36020** at offset `0x008b1c7d` (1,622 bytes). Its sensor configuration-change branch reads `sensor` and `sampling` from the change object:
+The 1.72 trace shows nested action handler **#36020** inside `evaluateRules`. After a matched rule's conditions pass, the evaluator iterates its `then` action list and passes each action to that handler. The sensor branch reads `action.sensor` and `action.sampling`:
 
 | `sensor` value | Descriptor names sent to `adjustFrequency` |
 |---|---|
@@ -32,11 +32,11 @@ The dispatcher parses `sampling` with `parseInt`, maps each selected name to:
 { name, sampleFrequencyMs: parsedSampling }
 ```
 
-and calls the manager's `adjustFrequency(descriptors)`. The source also has a separate microphone pause/resume branch; that is not part of this sensor-period conclusion.
+and calls the manager's `adjustFrequency(descriptors)`. The same Rule Engine action handler has a separate Microphone branch: `sampling: 'pause'` invokes the current recording handle's `pause()`, while `sampling: 'resume'` invokes `record()`; this is recorder control, not Android SensorManager period adjustment.
 
-**Important boundary:** this proves the active-recording configuration dispatcher reaches the live frequency-update path for the groups above. It does not by itself prove that the ordinary Settings screen's `setSensorSpeed` preference action is the caller of this dispatcher.
+**Producer closed:** this is a Rule Engine action path, not a generic active-settings event feed. The action schema is `{type: 'sensor', sensor, sampling}`. The ordinary Settings `setSensorSpeed` store action has no direct recovered edge to `evaluateRules`, #36020 or manager `adjustFrequency`.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — live sensor configuration-change dispatcher](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13902) and [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md#L88).
+Sources: [Rule Engine `evaluateRules` and `then` action iteration](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13438-L14945), [nested #36020 sensor/Microphone action handling](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14942-L15388), and [Rule Engine action schema/targets](RULE_ENGINE_RUNTIME_AND_UI_1.72.md#L262-L297).
 
 ### 2.2 JavaScript bridge update
 
@@ -83,14 +83,14 @@ Source: [Llz7.i/k/l lifecycle](original-apk-1.72/native-smali/acquisition/smali/
 
 The Settings `SamplingFrequencyView` reads configured rates with `getSensorSpeed` and calls `setSensorSpeed` for groups including Accelerometer/Gravity/Gyroscope/Orientation/Magnetometer, Barometer and Location. The available control trace records these calls as local settings actions.
 
-The recovered source inventory does not establish a direct call from this ordinary `setSensorSpeed` action to the recording-side Function #36020 or to manager `adjustFrequency`. The Location report documents the distinct live Location configuration-change callback, but this should not be generalized into proof that every Settings screen edit automatically changes an already-running session.
+The recovered source inventory does not establish a direct call from this ordinary `setSensorSpeed` action to the Rule Engine's `evaluateRules` / #36020 action handler or to manager `adjustFrequency`. The live path proven above is triggered by a configured Rule Engine `then` Sensor action, not by the Settings preference setter. The Location report documents its own live provider re-registration details, but this should not be generalized into proof that every Settings screen edit automatically changes an already-running session.
 
 Implementation distinction:
 - persist the chosen sensor-rate preference as application state;
 - when the active-recording configuration-change path fires for an already tracked source, update the JS threshold and re-register its native/provider listener;
 - do not claim that a preference setter alone changes a running sensor subscription.
 
-Sources: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — SamplingFrequencyView](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L7356), [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — dispatcher](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L13902), [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md#L88).
+Sources: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — SamplingFrequencyView](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md#L7356), [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — Rule Engine `then` dispatcher](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L14942), [LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md#L88).
 
 ## 4. Enable/disable selection while recording
 
