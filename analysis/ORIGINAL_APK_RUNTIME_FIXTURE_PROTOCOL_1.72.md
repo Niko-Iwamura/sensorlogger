@@ -163,7 +163,7 @@ Create test-only recording folders through a supported local file route, using s
 
 Refresh/relaunch the original app's Recordings catalogue and record which folders appear, their reconstructed titles/dates/tags, any warnings and whether the app attempts to resume or repair them.
 
-**Static expectation:** original recovery indexes qualifying orphan folders based on CSV-child evidence; it reconstructs catalogue visibility but does not resume acquisition, reopen old writers or repair CSV rows. Recovery is not a file-integrity audit.
+**Static expectation:** original recovery indexes uncatalogued root folders with at least one immediate child filename ending in `.csv`; it reconstructs catalogue visibility but does not resume acquisition, reopen old writers or repair CSV rows. Metadata.csv itself ends in `.csv` and therefore satisfies the recovered suffix predicate unless an additional exclusion is proven. Recovery is not a file-integrity audit.
 
 ### RT-03B — Metadata.csv bytes and rewrite
 
@@ -173,7 +173,7 @@ Refresh/relaunch the original app's Recordings catalogue and record which folder
 4. Change device timezone between initial metadata write and checkpoint rewrite on a disposable device, then repeat.
 5. If possible, induce a metadata write failure on an emulator and record any UI/logcat indication.
 
-**Static expectation:** schema v3, replacement write (not append), initial write during recording initialization, ordinary checkpoint rewrite after successful writer rotation, no direct rewrite in normal stop, and no checkpoint rewrite on the active-audio + Microphone branch. The helper's write Promise is not awaited/returned by the JS helper.
+**Static expectation:** schema v3, replacement write (not append), initial write during recording initialization, checkpoint rewrite after the shared successful checkpoint continuation on both the no-active-audio and active-audio + enabled-Microphone routes, no direct rewrite in normal stop. The active-Microphone route first runs stopAudio → setupAudio and then resumes through getRecordingMeta → makeCurFileDir → CSV Promise.all → rewriteMetadata. The helper's write Promise is not awaited/returned by the JS helper.
 
 **Primary evidence:** INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md, METADATA_WRITER_CALLGRAPH_1.72.md.
 
