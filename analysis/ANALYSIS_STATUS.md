@@ -2,13 +2,15 @@
 
 **Status date:** 2026-12-29  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed analysis branch HEAD before this status update:** `ae48c7373ee6`  
+**Last reviewed analysis branch HEAD before this status update:** `b74ae6cb2e49`  
 **Reference application:** Sensor Logger Android 1.72 only  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
 ## Executive status
 
 The active analysis target is Sensor Logger Android 1.72 only. Existing 1.71/1.72 comparison reports remain historical context, not a requirement for further work. The analysis has moved beyond UI reconnaissance. It now contains source-derived contracts for the local recording workflow, including the low-level Android acquisition helper, sensor mapping and payloads, timestamp conversion, registration and teardown, background service lifecycle, battery telemetry, native Activity Recognition and Expo Brightness adapters, Network/NetInfo and interface inventory, microphone/camera media paths, live CSV stream semantics, metadata replacement, checkpoint/segment lifecycle, catalogue operations, naming, annotations, Bluetooth, Wi-Fi capture, export paths, the 1.72 navigation/screen inventory and nested local settings controls, local custom BLE decoder loading/execution, the local Rule Engine condition/action/evaluation contract, and the seven-format Export UI with Combined CSV and Parquet advanced settings.
+
+The rebuild-side P0-A source audit is now pinned in [P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md): three writer-removal paths omit close, and stop can proceed after a 1.5 s poller join while root operations allow 4 s. This remains an open rebuild work item, not an implementation or runtime-test result.
 
 It is **not yet a complete parity specification**. A new source-to-source audit now compares the original 1.72 recording/persistence contracts with the Kotlin implementation on `rebuild-v3.1-parity`. It identifies concrete gaps in writer resource cleanup, event/stop serialization, checkpoint and segment rotation, pending-buffer/backpressure behavior under load, metadata lifecycle, interrupted-recording discovery and the end callback's success-only/unawaited resource teardown. The rebuild should use resource-aware backpressure, not copy an arbitrary source-side quota. The immediate work order is recording integrity and persistence first, then deterministic failure/crash fixtures. Export polish follows; MCP is explicitly deferred to the very last stage. Static findings are not runtime validation.
 
