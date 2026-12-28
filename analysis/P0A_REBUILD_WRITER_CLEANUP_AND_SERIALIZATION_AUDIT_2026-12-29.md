@@ -191,7 +191,20 @@ This ordering intentionally improves on original-app failure behavior; the rebui
 
 No test above was run during this static pass.
 
-## 5. Priority decision
+## 5. Existing test-harness coverage inspected
+
+The `rebuild-v3.1-parity` tree currently contains only one JVM test source:
+
+- `app/src/test/java/com/zcode/sensorlogger/core/LocationCloakingTest.kt` — five coordinate-cloaking tests.
+- No `app/src/androidTest` tree or recording-specific test class is present.
+- `app/build.gradle.kts` declares JUnit 4.13.2, but no Robolectric or mocking framework dependency is declared.
+- `.github/workflows/android-build.yml` runs `./gradlew --no-daemon clean testDebugUnitTest assembleDebug`. The latest run on the inspected branch, [Android debug build #159](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/51327311140), succeeded on December 23, 2026.
+
+Thus CI proves that the then-current debug APK assembled and the existing JVM unit-test task passed. It does **not** validate writer lifecycle, Android registration failure, poller/stop races or persistence behavior; there are no tests for those paths in the inspected tree.
+
+**Minimal testability seam:** extract the lifecycle/ownership coordinator behind injectable source-registration, location-registration, poll-executor and writer-factory interfaces. Keep the core stop state machine and writer ownership JVM-testable; add Android instrumentation tests only for actual SensorManager/LocationManager integration. Avoid making the entire Android Service depend on Robolectric solely to test orchestration.
+
+## 6. Priority decision
 
 **P0-A remains OPEN.** This pass refines the source-to-rebuild audit with exact code-level evidence and a testable correction contract. It does not close the issue, because the Kotlin branch has not been changed and no instrumentation/build/test execution was performed.
 
@@ -202,7 +215,7 @@ Next work, in order:
 3. Only then proceed to P0-B checkpoint and segment persistence.
 4. Keep original APK runtime fixtures separate: the actual original `subscribe()` → `internalStartRecording()` ordering still requires a device/emulator trace and cannot be resolved by additional static searches alone.
 
-## 6. Source links
+## 7. Source links
 
 - [RecordingService.kt — writer creation, rejected sensor and Location paths](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L222-L305)
 - [RecordingService.kt — root-denial writer removal](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L445-L460)
