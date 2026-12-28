@@ -159,7 +159,7 @@ The exact navigation action emitted by the ExportScreen caller remains a runtime
 The [export format matrix](EXPORT_FORMAT_MATRIX_1.71_1.72.md) records the seven distinct serializers and their input filters/output layouts. The shared orchestration queues export work serially, performs a 1.5× free-space preflight estimate, writes temporary outputs, then moves results to final names. The preflight is a heuristic, not a reservation.
 
 Important format-specific boundaries:
-- ZIP: RNZipArchive wrapper/native worker; selected compression value 2 maps to the native FASTER level. Source folder and final `makePath` target are established, but the relative `.zip.tmp` absolute base and complete captured temp-path identity remain open.
+- ZIP: RNZipArchive wrapper/native worker; selected compression value 2 maps to the native FASTER level. Source folder and final `makePath` target are established. The ZIP-specific audit distinguishes the shared `.dir.tmp` working directory from the per-record captured-value `.tmp` path; the latter is not yet proven to be `.zip.tmp`, and its absolute base/captured-cell identity remain open. See [ZIP temp-path and final-move audit](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md).
 - JSON and Combined CSV: native export bridge; Combined CSV uses the settings mapping in §4.
 - Parquet: native ParquetExporter / ARM64 library followed by common ZIP packaging; mixed Parquet/CSV/media output.
 - XLSX and SQLite: JavaScript writers with their own ordering/schema/row behavior.
@@ -175,7 +175,7 @@ Do not turn the original's arbitrary list/length/format compatibility restrictio
 | Aggregation/Parquet non-RESET save | Static branch mapped | Capture actual child-route return action and persisted values |
 | Output destinations and sharing | Runtime open | Verify picker/provider behavior and final path on device |
 | Parquet null-on-native-error caller | Runtime open | Observe UI state/message when worker resolves null |
-| ZIP temporary destination | Narrow static gap + runtime open | Prove closure-cell identity and relative path base; test collision/failure cleanup |
+| ZIP temporary destination | Partial static trace + runtime open | Keep `.dir.tmp` separate from per-record `.tmp`; prove whether captured value is `.zip`, whether the ZIP destination equals the `fs.mv` source, and the relative path base; test collision/failure cleanup. See [ZIP temp-path audit](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md). |
 | ZIP/JSON/Combined CSV/XLSX/SQLite/KML bytes | Runtime/output fixtures open | Independent reader, malformed/empty CSV, sidecar and exact-byte/hash fixtures |
 | Parquet output schema/fallback list | Runtime/output fixtures open | Independent Parquet reader, schema/type/precision and `keptAsCsv` checks |
 
