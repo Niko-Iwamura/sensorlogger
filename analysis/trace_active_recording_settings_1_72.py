@@ -33,9 +33,8 @@ WINDOWS = [
     (1_436_200, 1_439_000, "CameraIcon capture component and Camera hook props"),
     (1_457_755, 1_458_450, "CaptureCountdown interval/timestamp consumer"),
     (1_468_905, 1_469_250, "CameraMask component source"),
-    (1_478_700, 1_479_050, "Secondary sensor sampling and timer update loop"),
-    (1_470_430, 1_470_535, "Live sensor configuration-change dispatcher"),
-    (1_478_330, 1_478_760, "Secondary sensor/camera configuration-change dispatchers"),
+    (1_468_700, 1_470_650, "Parent component and complete live sensor configuration-change dispatcher"),
+    (1_477_650, 1_479_650, "Parent component, sensor refs, secondary reconciliation and async provider loop"),
     (941_860, 942_040, "Vision Camera startRecording wrapper and flash/torch options"),
     (943_590, 943_735, "Vision Camera torch prop driven by isRecordingWithFlash"),
     (1_448_300, 1_448_850, "LoggerScreen camera video start/stop callbacks and capture options"),
@@ -116,6 +115,15 @@ TOKENS = [
     "setTorch",
     "fileType",
     "onRecordingError",
+    "startScan",
+    "stopScan",
+    "getBluetoothSensors",
+    "FUSION_CATEGORIES",
+    "BluetoothManager",
+    "BleManager",
+    "getUpdates",
+    "sensorConfigurationChanged",
+    "sampling",
 ]
 
 
