@@ -88,9 +88,11 @@ Sources: [NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md](NATIVE_SENSOR
 
 ## 4. BLE recording scan vs discovery scan duration
 
-The local Settings getter `getBluetoothScanningDuration` is read in the Bluetooth device discovery/selection helper. That helper parses the setting and passes it into `getBluetoothSensors` to build the discovered device list.
+The local Settings getter `getBluetoothScanningDuration` is read in the LoggerScreen Bluetooth-list/render helper. The helper parses it and passes it to `getBluetoothSensors` while building the nearby/configured device list (see `LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md`, pseudo-source `1450130–1450150`).
 
-The recording coordinator calls the Bluetooth manager's `startScan` from its own recording-start callback. The call passes eight positional arguments. Its seventh argument is the captured `_env_r59_slot30` object; the same captured object is later read through its `FUSION_CATEGORIES` property in the same recording-start function. It is therefore not the direct numeric return value of `getBluetoothScanningDuration` (which is read and parsed in the separate discovery helper). The exact semantic role of this object argument in the manager's `startScan` implementation is not present in the retained HBC caller window.
+The active recording coordinator's retained HBC startup window is separate. It reads `getDecodingEnabled`, `getGattMode` and `checkZooParams` (`ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md`, pseudo-source `1441355–1441387`); it does not directly read `getBluetoothScanningDuration` or `getRssiThreshold` in that window. It builds the enabled Bluetooth inventory through `getBluetoothSensors` with the decoding-enabled value, then calls the Bluetooth manager's `startScan` from its recording-start callback. That call passes eight positional arguments. Its seventh argument is the captured `_env_r59_slot30` object; the same object is later read through its `FUSION_CATEGORIES` property in the same recording-start function. It is therefore not the direct numeric return value of `getBluetoothScanningDuration`. The exact manager-side role of this object argument and the actual recording scan time limit are not present in the retained caller window.
+
+A previous BLE analysis note attributed `getBluetoothScanningDuration` and `getRssiThreshold` to recording startup; this attribution has been withdrawn because the referenced getter call is in the LoggerScreen list/render helper. See the correction in `CONTINUED_RECORDING_ANNOTATION_BLE_ANALYSIS.md`.
 
 A separate LoggerScreen discovery/scan control calls the same manager's `startScan` with a literal `1000` at that positional slot and a GATT-mode-dependent final flag. This is a separate UI discovery scan path. The two calls demonstrate that the seventh argument differs by context; they do not prove that recording scan duration is set to the discovery duration.
 
@@ -99,7 +101,7 @@ Static conclusion:
 - The recording scan's seventh argument is a constants/config object later used for `FUSION_CATEGORIES`, not a direct numeric setting getter result.
 - The scan method signature/meaning of this argument remains open until the manager implementation is traced. Do not copy discovery duration into recording scan as an assumption.
 
-Sources: [LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md — discovery duration getter](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4343), [recording-start seventh argument](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3928-L3933), [same captured object read as FUSION_CATEGORIES](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4758-L4764), and [LoggerScreen discovery scan button's literal 1000](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7770-L7815).
+Sources: [LoggerScreen list helper: duration getter and `getBluetoothSensors`](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4315-L4350), [recording coordinator configuration reads](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3355-L3390), [recording `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3930-L3955), [same captured object read as `FUSION_CATEGORIES`](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4758-L4764), and [LoggerScreen discovery scan button's literal 1000](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7770-L7815).
 
 ## 5. Rebuild and validation contract
 
