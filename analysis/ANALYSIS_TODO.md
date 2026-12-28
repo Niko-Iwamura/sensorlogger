@@ -201,7 +201,7 @@ These tests validate the highest-risk paths. They are separate from static sourc
 
 ### RT-03 — Interrupted recovery and Metadata.csv
 
-- [ ] Recovery fixtures: directory with ordinary CSV but no Metadata.csv; zero-byte CSV; Metadata.csv only; media-only folder; malformed folder date; unreadable sibling; timezone/DST boundaries.
+- [ ] Recovery fixtures: directory with ordinary CSV but no Metadata.csv; zero-byte CSV; Metadata.csv-only directory (the recovered literal `.csv` suffix predicate admits it unless a separate exclusion is proven); media-only folder; nested-only CSV; malformed folder date; unreadable sibling; timezone/DST boundaries.
 - [ ] Confirm the app indexes qualifying orphan folders but does not resume acquisition, reopen writers or repair incomplete CSV rows.
 - [ ] Capture byte-for-byte Metadata.csv v3 output, including header, column order, delimiters, units, blank values and final newline behavior.
 - [ ] Change timezone between initial metadata write and checkpoint rewrite.
@@ -232,6 +232,8 @@ The original-to-rebuild audit already defines the implementation risk order. Thi
 **Latest P0-A source-to-rebuild audit (2026-12-29):** [P0-A writer cleanup and stop serialization audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md) pins the three unclosed-writer rejection paths (SensorManager registration, Location permission and root denial) and the poller shutdown gap: the stop path joins for 1.5 s while root checks/channel commands have 4 s timeouts. P0-A remains open; this is source analysis and a correction/test contract, not a Kotlin patch or runtime result. The inspected rebuild branch currently has only the five LocationCloaking JVM tests and no recording-specific or Android instrumentation tests; see the test-harness section of the P0-A report.
 
 **Latest P0-B source-to-rebuild contract (2026-12-29):** [P0-B checkpoint and segment rebuild contract](P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md) documents the original Relative/Time-of-Day scheduler, common successful checkpoint path (including active Microphone), writer-only rotation, catalogue identity, and the absence of all these capabilities in the inspected Kotlin branch. Two stale reports that incorrectly described active Microphone as bypassing CSV rotation have been corrected. P0-B remains open pending P0-A and implementation work.
+
+**Latest P0-C recovery/metadata audit (2026-12-29):** [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md) identifies the rebuild's Metadata.csv-only discovery gate and stop-only metadata write, both of which hide CSV-only folders after abrupt process death. It also corrects the false claim that Metadata.csv-only folders fail the original suffix predicate, and updates the metadata call graph to include active-Microphone checkpoint rewrite. P0-C remains open.
 
 **Important source findings already established:** events arriving while the per-source writer entry is absent are discarded; checkpoint close/reopen has a gap; writer close failures can prevent microphone finalization; the end callback adds the catalogue entry before file finalization; post-stop cleanup is success-only; metadata helpers do not await their write Promise. These are documented source behaviors/risks, not proof that every failure occurs in routine use.
 
