@@ -57,6 +57,27 @@ RecordingService.stopRecording() begins at line 479. The current method calls th
 
 The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership.
 
+## Additional finding — in-flight root poll can cross the manifest and failure-scan boundary
+
+The current root poll path is statically linked as follows:
+
+- `pollRootChannels()` starts at line 445; its per-key sample call is line 464, the writer lookup/write is line 469, and the service-level `row(key)` count update is line 470.
+- `RootChannels.run` delegates each channel command to `Su.run(cmd, true, 4000)` at `RootChannels.kt#L64`. The timeout implementation starts a killer thread that sleeps for the configured timeout (line 43) and destroys the process at line 44; the caller still reads/waits for process termination before returning.
+- Stop calls `pt.join(1500)` at line 486. Between that timed join and the first writer flush at line 498, there is no second join or `isAlive` barrier (**barrier present: False**).
+- The stop finalization sequence is: flush 498, write manifest 502, close writers 507, scan `ioFailure` 509, then clear `writers` 521.
+
+A single root command has a configured four-second timeout, already longer than the 1.5-second join; a poll pass can execute multiple channel commands sequentially. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
+
+That permits several timing-dependent outcomes:
+
+1. If the poll result writes after the manifest snapshot but before close, the subsequent close may flush the late row into the CSV while the manifest still has the earlier row/byte count.
+2. If the poll result reaches a writer after that writer has been closed but before the active map is cleared, `RecordingWriter.writeRow` can retain an `IOException`; because the service-level failure scan may already have run, that late failure can miss the incomplete-recording decision.
+3. If the result returns only after `writers.clear()`, the writer lookup is null, but the caller still executes `row(key)`; this can update the in-memory service counter after finalization.
+
+These are possible interleavings implied by the source order, not claims that every stop produces one. Per-writer synchronization serializes individual `writeRow/flush/close` calls, but it does not make the entire poll→manifest→close→failure-scan operation atomic or establish producer quiescence.
+
+**Required correction/test:** do not publish a final manifest, close writers or scan the terminal failure set until the poller is actually terminated or its in-flight work is explicitly joined/drained. On shutdown deadline expiry, mark the recording incomplete and retain a diagnostic; do not silently continue as completed. Extend HD-05 with a blocked root sample released after the 1.5-second join and assert no late row/error escapes finalization. Add a manifest fixture that proves the manifest counts equal the final closed CSV bytes/rows.
+
 ## Additional finding — Location provider registration has no partial rollback
 
 The current Service registers GPS first (line 280) and Network second (line 283) in the same `try` block. A `SecurityException` from the second request enters the shared catch at line 286; the catch removes the Location writer at line 288, but a source-block check finds `removeUpdates(this)` in that catch: **False**. The eventual stop-time cleanup does call `removeUpdates(this)` at line 493.
