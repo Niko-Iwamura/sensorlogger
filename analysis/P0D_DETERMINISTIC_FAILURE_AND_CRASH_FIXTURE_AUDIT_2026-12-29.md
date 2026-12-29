@@ -119,7 +119,7 @@ The following suite can be implemented without Robolectric if service coordinati
 | HD-02 | Location registration throws SecurityException | Location writer is closed; partial updates are removed; other sources survive |
 | HD-03 | Root check is denied after root writers opened | Every rejected root writer is closed and its output/manifest state is explicit |
 | HD-04 | Poll operation is blocked while stop starts | State becomes STOPPING, new events are rejected, finalization waits for producer quiescence |
-| HD-05 | Poll operation exceeds old 1.5 s join window | No Metadata/Manifest/final close occurs while poller is active; no silent success timeout |
+| HD-05 | Root poll operation exceeds the 1.5 s join window and is released during/after stop finalization | Stop does not publish Metadata/Manifest, close writers or scan terminal failures until the poller is terminated/drained; final manifest matches closed CSV rows/bytes; any shutdown timeout produces an explicit incomplete result |
 | HD-06 | Two stop requests arrive together | Exactly one finalizer runs; both callers observe one terminal result |
 | HD-07 | One writer flush/close fails | All other writers and media finalizers are still attempted; failure is retained and recording is incomplete |
 | HD-08 | Checkpoint close/open fails for one source | No source silently vanishes; segment is marked partial; successful sibling operations remain represented |
