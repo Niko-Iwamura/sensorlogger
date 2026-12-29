@@ -8,6 +8,8 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) records audited HEAD `069f8ca97710d9f39dd528b2809175fcba5abd29`, which predates 55 commits now present on this branch. Its executive summary is a historical snapshot, not the current source of truth. This TODO and the later focused reports supersede older statements where they conflict; refreshing the audit against the current branch is explicitly tracked in P2.
+
 ---
 
 ## 1. Scope and working rules
@@ -56,7 +58,7 @@ A green GitHub Actions report, static assertion or ShellCheck run is not an Andr
 | Route Editor and linear referencing | **STATIC CLOSED / RUNTIME OPEN** | Import/editor interactions, GPS projection, malformed input and large-data fixtures. Original app caps/validation quirks are not rebuild requirements. |
 | Records, filters, tags and naming | **STATIC SUBSTANTIALLY CLOSED / RUNTIME OPEN** | Long-value/serialization fixtures, geocoder/locale behavior, complete dialogs and visual states. |
 | Export formats and worker handoff | **STATIC PATHS DOCUMENTED / RUNTIME OPEN** | Exact output bytes, destination-picker behavior, ZIP failure/collision behavior and Parquet interoperability. |
-| Local Settings control semantics | **STATIC PARTIAL — six named gap groups** | Clipboard config restore, GATT Device Info modes, uncalibrated source selection, Standardise scope, Location Prewarm/LocationNavigation and Annotation Presets reorder/delete. |
+| Local Settings and configuration semantics | **STATIC PARTIAL — ST-01 native codec boundary plus ST-02–ST-06 control gaps** | The Zstandard TurboModule bridge and argument/result conversion are now documented; JNI implementation and runtime round-trip remain. Five focused control groups remain: GATT Device Info, uncalibrated source selection, Standardise scope, Location Prewarm/LocationNavigation and Annotation Presets reorder/delete. |
 | Screen-by-screen parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Exhaustive non-paywall dialogs, destination/failure states, screenshot geometry and device interactions. |
 | Rebuild handoff | **REBUILD OPEN** | Canonical models, source-to-Kotlin ownership, compatibility decisions, failure policy and acceptance criteria. |
 
@@ -70,11 +72,12 @@ Use the focused [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29
 
 ### ST-01 — Configuration clipboard export/restore
 
-**Status: STATIC SUBSTANTIALLY CLOSED; Zstandard native module selection proven; native implementation details remain open.**
+**Status: JavaScript contract and Android TurboModule bridge STATIC CLOSED; JNI implementation / exact compressed-byte compatibility OPEN; RUNTIME OPEN.**
 
-Completed and recorded in [Configuration clipboard export/restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
+The complete JS-side import/export contract is recorded in [Configuration clipboard export/restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md). The native bridge classes have since been extracted and committed under [the 1.72 Zstandard Smali evidence](original-apk-1.72/native-smali/zstd/smali/com/reactlibrary/ZstdModule.smali) and [NativeZstdSpec](original-apk-1.72/native-smali/zstd/smali/com/reactlibrary/NativeZstdSpec.smali). The extraction is produced by the [native acquisition workflow](../.github/workflows/extract-native-acquisition.yml); its successful [Actions run #178](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52495088112) uploaded the selected Smali evidence and committed it to this branch.
 
 Proven:
+
 - Exact 60-key export allowlist, null omission and special Keep Awake / Parquet compatibility fields.
 - Compact JSON → app `compress(..., 10)` → Buffer/Base64 envelope with `sensorlogger://config/` prefix.
 - Decoder's prefix removal, Base64 decode, decompression, JSON parse and filename/file-format normalization.
@@ -82,16 +85,22 @@ Proven:
 - Settings clipboard and confirmed deep-link paths apply the returned merged state through a functional state updater.
 - Notification preflight checks local notification/rule needs and delegates permission handling to the OS.
 - Raw HBC establishes that Metro module `1316` wraps `TurboModuleRegistry.getEnforcing("BackgroundSensorsZstd")`; module `295` supplies React Native APIs and is not the compressor. The separate bundled Pako module is not used by this wrapper.
+- `NativeZstdSpec` declares synchronous TurboModule methods `compress(String, double): WritableArray` and `decompress(ReadableArray): String`.
+- `ZstdModule` loads `sensorlogger-parquet` with `System.loadLibrary`. Its Java/Kotlin bridge converts the input string to the app's selected charset, truncates the compression-level double to an integer, calls `nativeCompress(byte[], int)`, and returns each compressed byte as an unsigned integer in a React Native array.
+- Decompression converts each array integer back to a byte, calls `nativeDecompress(byte[])`, and constructs a string using the same charset. An empty input array returns an empty string. The inspected bridge methods contain no local catch/translation block around the native calls.
 
 Remaining:
-- Extract/inspect the concrete Android `BackgroundSensorsZstd` TurboModule implementation to establish method argument/result conversion, exact byte framing and native error mapping. The currently committed selected-Smali subset does not include that class.
-- Runtime capture of an original clipboard payload and round-trip validation; state updater wiring is static evidence, not proof of durable persistence.
+
+- Locate and retain the exact ABI-specific `libsensorlogger-parquet.so` loaded by the module. Inspect the base APK and any ABI split APKs by exact library filename, record its ABI and SHA-256, and make the extraction workflow copy it explicitly. Actions run #178 retained the Smali classes but its uploaded artifact contains no `.so`; that artifact omission does **not** establish that the APK or its splits lack the library. Do not rely only on searching library strings for the word Zstandard.
+- Inspect the JNI implementation/registration behind `nativeCompress([B, I)[B` and `nativeDecompress([B)[B`; establish the actual compression framing, parameter handling, native errors and exception behavior. The Java bridge contract is now known, but the native implementation is not.
+- Capture an original clipboard payload and perform a byte-preserving import/export round trip. Static state-updater wiring is not proof of durable persistence or exact payload compatibility.
 
 Rebuild policy:
+
 - Implement a local-only schema and validated merge; exclude remote/account/Study-only state.
 - Preserve real OS notification permission behavior.
 - Do not copy subscription filters, the original one-rule/three-preset caps, premium-format restrictions or other product gates.
-- Zstandard is the identified codec family, but do not claim original deep-link byte compatibility until the native method implementation is inspected and a captured original payload round-trips.
+- Zstandard is the proven codec family and the bridge conversion contract is documented. Do not claim original deep-link byte compatibility until the native library behavior is inspected and a captured original payload round-trips.
 
 ### ST-02 — Bluetooth GATT Device Info: Off / Scan / Always
 
@@ -189,21 +198,21 @@ Do not copy original name-length/count caps, quota gates or upgrade prompts. Sen
 
 - **Normal Logger callsite census:** recovered JS route inspected; unresolved native-start/provider handoff is a runtime trace task.
 - **Clean-install Location state:** base object, AsyncStorage overlay, detected-sensor separation and Location speed getter fallback are resolved. See [Location frequency/default report](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
-- **Native acquisition:** Llz7 registration/re-registration, sensor map, payloads, throttles, queue/thread, timestamps, Location routing and stop lifecycle are documented. See [native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
+- **Native acquisition:** Llz7 registration/re-registration, sensor map, payloads, throttles, queue/thread, timestamps, Location routing and stop lifecycle are documented. See [native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). The current [active-recording settings matrix](ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md) separately classifies persisted settings versus effects on an already-running session.
 - **StepWindow:** constructor capacity, ring overwrite and startup semantics are resolved. See [StepWindow report](STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md).
 - **Sensor Zoo and Rule Engine:** local filter/configuration and local rule/action/evaluation contracts are documented.
 - **Sensor rate Settings vs live Rule Engine dispatch:** ordinary setSensorSpeed persistence and Rule Engine adjustFrequency are statically separated. Their live effects are runtime questions. Sandbox callbacks #30563/#38170 are remote/session work and deferred.
 - **Sensor-section and Camera Lens order:** statically resolved.
 - **Checkpoint scheduler:** Relative and Time-of-Day capture/cleanup path is statically resolved.
-- **Interval Tone:** same slot-77 token-holder identity is statically closed. Cleanup occurs only after stopRecording() succeeds; rejection skips the later clear. Device timing remains runtime-open.
+- **Interval Tone:** same slot-77 token-holder identity is statically closed. Cleanup occurs only after stopRecording() succeeds; rejection skips the later clear. Device timing remains runtime-open. See [the Interval Tone raw-HBC cleanup proof](INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md) and [checkpoint/Interval Tone rebinding report](CHECKPOINT_AND_INTERVAL_TONE_ACTIVE_REBINDING_1.72.md).
 - **Microphone recorder creation/checkpoint restart and BLE recording inventory/teardown:** static paths documented.
-- **BLE discovery duration:** saved setting → public startScan(a3) → native scan argument 2, positive-second timeout and generation guard are closed. Recording passes zero and uses explicit teardown.
+- **BLE discovery duration:** saved setting → public startScan(a3) → native scan argument 2, positive-second timeout and generation guard are closed. Recording passes zero and uses explicit teardown. See [the public-argument/closure proof](BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md), [recording-vs-discovery argument trace](BLE_SCAN_DURATION_AND_RECORDING_ARGUMENTS_1.72.md) and [native timeout proof](BLE_NATIVE_SCAN_TIMEOUT_1.72.md).
 - **Keep Awake/Proximity Lock:** start/stop helper caller wiring is closed; hardware support/acquire/release remains runtime-open.
 - **Record-on-Boot:** Settings callback → helper closure → marker → receiver → deep-link/Logger consumer is statically closed; physical boot behavior remains runtime-open.
 - **Android Live Activity:** Android shim exports are no-ops; do not build a fake Live Activity. Keep the actual foreground-service notification separate.
 - **Camera settings/Flash caller mapping:** Images/Video/Snapshot call behavior is statically mapped; hardware/session effect remains runtime-open.
-- **Export preferences/worker routing, advanced-settings entry routes and per-record ZIP temp/final move path:** static contracts are documented. Only output/UI/failure fixtures remain.
-- **beforeRemove census:** eight app-level handlers and their source clusters are mapped; actual navigator actions remain runtime/platform behavior.
+- **Export preferences/worker routing, advanced-settings entry routes and per-record ZIP temp/final move path:** static contracts are documented. Only output/UI/failure fixtures remain. See [advanced-settings route callers](EXPORT_ADVANCED_SETTINGS_ROUTE_CALLERS_1.72.md), [export preferences/handoff](EXPORT_PREFERENCES_AND_HANDOFF_1.72.md) and [ZIP temp/final closure proof](ZIP_TEMP_PATH_RAW_HBC_CLOSURE_PROOF_1.72.md).
+- **beforeRemove census:** 18 source clusters and eight app-level handlers are mapped; actual navigator actions remain runtime/platform behavior. See [the beforeRemove listener census](BEFORE_REMOVE_LISTENER_CENSUS_1.72.md).
 - **Entitlement/subscription normalization, quota and paid-tier paths:** out of scope.
 
 ---
@@ -417,6 +426,9 @@ Already statically closed: major Records route/action inventory, Tags route cont
 - [ ] Verify source anchors in focused reports against checked-in trace output/APK evidence when touching those reports.
 - [ ] Add exact HBC/Smali offsets where a conclusion currently relies only on a broad summary.
 - [ ] Label source basis clearly: 1.72, 1.71 historical baseline or shared behavior.
+- [ ] Refresh [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) against the current branch HEAD; reconcile its older ST-01 description and any other statements superseded by later reports.
+- [ ] Reconcile the ST-01 native-bridge status in [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) with the extracted Smali evidence and this TODO.
+- [ ] Align the evidence index in [analysis README](README.md) with the later BLE, Interval Tone, export-route, beforeRemove and Zstandard bridge reports.
 - [ ] Fix stale indexes and broken cross-links when discovered.
 - [ ] Keep decompiler uncertainty visible; pseudo-source line labels are navigation locators, not byte offsets or original JavaScript.
 - [ ] Update [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) when a major work package changes state.
@@ -447,7 +459,7 @@ Complete after high-risk source questions and required validation are explicit.
 
 ## 11. Recommended execution order
 
-1. **Finish the six named static Settings gaps**, prioritizing clipboard config restore, GATT Device Info and uncalibrated source selection. Then close Standardise scope, Location Prewarm/LocationNavigation and Annotation Presets reorder/delete.
+1. **Finish the remaining focused static work:** ST-02 GATT Device Info, ST-03 uncalibrated source selection, ST-04 Standardise scope, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete. In parallel, finish ST-01's exact JNI-library extraction; do not repeat the already-closed JS/bridge analysis or claim runtime byte compatibility.
 2. **RT-01 — start/admission/stop:** obtain a device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate/immediate start, final batch, registration failure and stop cleanup.
 3. **P0-A — writer ownership/serialization:** fix rejected-source writer leaks, producer quiescence and serialized stop before adding checkpoint complexity.
 4. **RT-02 + P0-B — checkpoint/segment:** verify original output and implement writer-only rotation, catalogue identity and crash-safe segment transitions.
