@@ -252,7 +252,7 @@ def main() -> None:
     if HASM.is_file():
         try:
             raw_lines = read_source_assembly()
-            for function_id, label in ((21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
+            for function_id, label in ((1570, "Config helper module factory"), (13677, "getExportable"), (13678, "decodeConfig"), (13679, "restoreFromExported"), (15543, "handleUrl"), (18701, "Settings export/restore component"), (32923, "promptNotificationsForConfig"), (36695, "Deep-link config import callback"), (37883, "Clipboard config restore callback"), (21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
                 starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
                 if not starts:
                     report += [f"Compiled {label} function #{function_id} was not found in the raw assembly dump.", ""]
