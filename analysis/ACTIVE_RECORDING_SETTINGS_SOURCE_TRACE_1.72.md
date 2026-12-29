@@ -22805,6 +22805,72 @@ The following windows are retained intact so that callers, guards, state setters
   1171100:                                         r4 = r4.navigateToStudyResetNav;
 ~~~
 
+### Configuration compression/decompression helper wrappers — pseudo-source 531,145–531,205
+
+~~~text
+   531145:                 r0 = _closure0_slot9;
+   531146:                 r0 = r1.bind(r2)(r0);
+   531147:                 return r0;
+   531148:             };
+   531149:             r7['hasLocationPermission'] = r3;
+   531150:             r3 = function(a0) { // Original name: requestLocationPermission, environment: r4
+   531151:                 r3 = _closure0_slot1;
+   531152:                 r2 = r3.requestLocationPermission;
+   531153:                 r1 = a0;
+   531154:                 r2 = r2.bind(r3)(r1);
+   531155:                 r1 = r2.then;
+   531156:                 r0 = _closure0_slot9;
+   531157:                 r0 = r1.bind(r2)(r0);
+   531158:                 return r0;
+   531159:             };
+   531160:             r7['requestLocationPermission'] = r3;
+   531161:             r3 = function(a0, a1, a2) { // Original name: exportRecording, environment: r4
+   531162:                 r4 = _closure0_slot1;
+   531163:                 r3 = r4.exportRecording;
+   531164:                 r2 = a2;
+   531165:                 r1 = a1;
+   531166:                 r0 = a0;
+   531167:                 r0 = r3.bind(r4)(r0, r1, r2);
+   531168:                 return r0;
+   531169:             };
+   531170:             r7['exportRecording'] = r3;
+   531171:             r3 = function(a0) { // Original name: compress, environment: r4
+   531172:                 _fun13049: for(var _fun13049_ip = 0; ; ) switch(_fun13049_ip) {
+   531173: case 0:
+   531174:                     r5 = arguments[1];
+   531175:                     r1 = undefined;
+   531176:                     if(!(r5 === r1)) { _fun13049_ip = 12; continue _fun13049 }
+   531177: case 9:
+   531178:                     r5 = 3;
+   531179: case 12:
+   531180:                     r4 = a0;
+   531181:                     r2 = _closure0_slot0;
+   531182:                     r3 = r2.default;
+   531183:                     r2 = r3.compress;
+   531184:                     r2 = r2.bind(r3)(r4, r5);
+   531185:                     return r2;
+   531186:                 }
+   531187:             };
+   531188:             r7['compress'] = r3;
+   531189:             r3 = function(a0) { // Original name: decompress, environment: r4
+   531190:                 r0 = _closure0_slot0;
+   531191:                 r2 = r0.default;
+   531192:                 r1 = r2.decompress;
+   531193:                 r0 = a0;
+   531194:                 r0 = r1.bind(r2)(r0);
+   531195:                 return r0;
+   531196:             };
+   531197:             r7['decompress'] = r3;
+   531198:             r3 = function(a0) { // Original name: setProximityLock, environment: r4
+   531199:                 r2 = _closure0_slot1;
+   531200:                 r1 = r2.setProximityLock;
+   531201:                 r0 = a0;
+   531202:                 r0 = r1.bind(r2)(r0);
+   531203:                 return r0;
+   531204:             };
+   531205:             r7['setProximityLock'] = r3;
+~~~
+
 ### Configuration clipboard copy and restore Settings handlers — pseudo-source 1,183,000–1,183,650
 
 ~~~text
@@ -52778,8 +52844,6 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 1025771: 
 ~~~
 
-Compiled deep-link config import confirmation callback function #26245 was not found in the raw assembly dump.
-
 ### promptNotificationsForConfig — function #32923
 
 ~~~text
@@ -52881,7 +52945,7 @@ Compiled deep-link config import confirmation callback function #26245 was not f
 1367437: 
 ~~~
 
-### Settings clipboard restore callback — function #36695
+### Deep-link import async callback — function #36695
 
 ~~~text
 1543050: => [Function #36695 "?anon_0_onPress" of 263 bytes]: 1 params, frame size=20, strict=1, exc handler=1, debug info=0  @ offset 0x008c82f5
@@ -52966,7 +53030,7 @@ Compiled deep-link config import confirmation callback function #26245 was not f
 1543129: 
 ~~~
 
-### Study config restore callback — function #37883
+### Clipboard restore async callback — function #37883
 
 ~~~text
 1601560: => [Function #37883 "?anon_0_onPress" of 372 bytes]: 1 params, frame size=21, strict=1, exc handler=1, debug info=0  @ offset 0x008f6e3a
@@ -53076,6 +53140,63 @@ Compiled deep-link config import confirmation callback function #26245 was not f
 1601664: 
 1601665: ===============
 1601666: 
+~~~
+
+### Deep-link restore/persist callback — function #38385
+
+~~~text
+1623993: => [Function #38385 "" of 41 bytes]: 2 params, frame size=20, strict=1, exc handler=0, debug info=0  @ offset 0x0090853c
+1623994: 
+1623995: Bytecode listing:
+1623996: 
+1623997: ==> 00000000: <GetParentEnvironment>: <Reg8: 2, UInt8: 1>
+1623998: ==> 00000003: <LoadFromEnvironment>: <Reg8: 2, Reg8: 2, UInt8: 9>
+1623999: ==> 00000007: <GetById>: <Reg8: 5, Reg8: 2, UInt8: 0, string_id: 59710>  # String: 'restoreFromExported' (Identifier)
+1624000: ==> 0000000d: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+1624001: ==> 00000010: <LoadFromEnvironment>: <Reg8: 11, Reg8: 2, UInt8: 2>
+1624002: ==> 00000014: <LoadConstString>: <Reg8: 7, string_id: 11040>  # String: 'Failed to import configuration from link' (String)
+1624003: ==> 00000018: <LoadConstUndefined>: <Reg8: 12>
+1624004: ==> 0000001a: <LoadParam>: <Reg8: 10, UInt8: 1>
+1624005: ==> 0000001d: <LoadConstFalse>: <Reg8: 9>
+1624006: ==> 0000001f: <LoadConstFalse>: <Reg8: 8>
+1624007: ==> 00000021: <LoadConstFalse>: <Reg8: 6>
+1624008: ==> 00000023: <Call>: <Reg8: 2, Reg8: 5, UInt8: 7>
+1624009: ==> 00000027: <Ret>: <Reg8: 2>
+1624010: 
+1624011: 
+1624012: ===============
+1624013: 
+~~~
+
+### Clipboard restore/persist callback — function #39049
+
+~~~text
+1648773: => [Function #39049 "" of 63 bytes]: 2 params, frame size=21, strict=1, exc handler=0, debug info=0  @ offset 0x0091a31c
+1648774: 
+1648775: Bytecode listing:
+1648776: 
+1648777: ==> 00000000: <GetParentEnvironment>: <Reg8: 2, UInt8: 1>
+1648778: ==> 00000003: <LoadFromEnvironment>: <Reg8: 3, Reg8: 2, UInt8: 26>
+1648779: ==> 00000007: <GetById>: <Reg8: 5, Reg8: 3, UInt8: 0, string_id: 59710>  # String: 'restoreFromExported' (Identifier)
+1648780: ==> 0000000d: <GetParentEnvironment>: <Reg8: 3, UInt8: 0>
+1648781: ==> 00000010: <LoadFromEnvironment>: <Reg8: 4, Reg8: 3, UInt8: 0>
+1648782: ==> 00000014: <LoadFromEnvironment>: <Reg8: 2, Reg8: 2, UInt8: 36>
+1648783: ==> 00000018: <GetByIdShort>: <Reg8: 6, Reg8: 2, UInt8: 1, string_id: 166>  # String: 'i18n' (Identifier)
+1648784: ==> 0000001d: <GetByIdShort>: <Reg8: 3, Reg8: 6, UInt8: 2, string_id: 2>  # String: 't' (Identifier)
+1648785: ==> 00000022: <LoadConstString>: <Reg8: 2, string_id: 14913>  # String: 'settings.export.restoreFailedError' (String)
+1648786: ==> 00000026: <Call2>: <Reg8: 8, Reg8: 3, Reg8: 6, Reg8: 2>
+1648787: ==> 0000002b: <LoadConstUndefined>: <Reg8: 13>
+1648788: ==> 0000002d: <LoadParam>: <Reg8: 11, UInt8: 1>
+1648789: ==> 00000030: <Mov>: <Reg8: 12, Reg8: 4>
+1648790: ==> 00000033: <LoadConstFalse>: <Reg8: 10>
+1648791: ==> 00000035: <LoadConstFalse>: <Reg8: 9>
+1648792: ==> 00000037: <LoadConstFalse>: <Reg8: 7>
+1648793: ==> 00000039: <Call>: <Reg8: 2, Reg8: 5, UInt8: 7>
+1648794: ==> 0000003d: <Ret>: <Reg8: 2>
+1648795: 
+1648796: 
+1648797: ===============
+1648798: 
 ~~~
 
 ### CameraIcon — function #21591
