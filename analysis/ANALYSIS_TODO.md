@@ -70,23 +70,27 @@ Use the focused [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29
 
 ### ST-01 — Configuration clipboard export/restore
 
-**Status: STATIC PARTIAL.**
+**Status: STATIC SUBSTANTIALLY CLOSED; compression backend identity remains open.**
 
-Known:
-- Copy calls getExportable(settings, false) and writes sensorlogger://config/<payload> to the clipboard.
-- Restore reads clipboard text and calls restoreFromExported, with notification/config prompt handling.
-- A separate Study editor caller invokes the same restore helper with different Boolean arguments.
+Completed and recorded in [Configuration clipboard export/restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
 
-HBC anchors: **1183318–3578** (copy/restore UI); **1169972–9985** (Study caller).
+Proven:
+- Exact 60-key export allowlist, null omission and special Keep Awake / Parquet compatibility fields.
+- Compact JSON → app `compress(..., 10)` → Buffer/Base64 envelope with `sensorlogger://config/` prefix.
+- Decoder's prefix removal, Base64 decode, decompression, JSON parse and filename/file-format normalization.
+- Restore merge behavior, allowlist, local caller flags, sensor availability handling, Sensor Zoo validation and invalid-import rollback.
+- Settings clipboard and confirmed deep-link paths apply the returned merged state through a functional state updater.
+- Notification preflight checks local notification/rule needs and delegates permission handling to the OS.
 
-Still to resolve:
-- Exact exported schema and included/excluded state keys.
-- Payload encoding/decoding and parser/version behavior.
-- Merge versus replace semantics; validation and error rollback.
-- Exact state writes and the role of promptNotificationsForConfig.
-- Whether any account/remote fields are included. Keep those excluded from local parity.
+Remaining:
+- Identify the implementation behind imported Metro module ID `295`, which supplies `default.compress` / `default.decompress`. Pako exists elsewhere in the bundle, but is not yet proven to be this dependency.
+- Runtime capture of an original clipboard payload and round-trip validation; state updater wiring is static evidence, not proof of durable persistence.
 
-**Deliverable:** a local-only import/export contract with a clearly stated compatibility decision. Do not implement a guessed parser.
+Rebuild policy:
+- Implement a local-only schema and validated merge; exclude remote/account/Study-only state.
+- Preserve real OS notification permission behavior.
+- Do not copy subscription filters, the original one-rule/three-preset caps, premium-format restrictions or other product gates.
+- Do not claim original deep-link wire compatibility until module 295's codec is identified and tested.
 
 ### ST-02 — Bluetooth GATT Device Info: Off / Scan / Always
 
