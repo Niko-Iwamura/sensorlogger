@@ -31,6 +31,7 @@ WINDOWS = [
     (1_149_900, 1_150_450, "Additional configuration import/export action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
     (530_000, 531_205, "Compression utility module and configuration compression/decompression wrappers"),
+    (146_990, 147_085, "Potential module-295 assignment context; distinguish ordinary numeric constants from Metro registration"),
     (1_416_800, 1_418_350, "Pako/Deflate module wrapper and exports"),
     (1_426_200, 1_428_250, "Pako Deflate/Inflate API implementation"),
     (1_432_250, 1_433_050, "Pako inflate helper and public API export"),
@@ -244,7 +245,7 @@ def main() -> None:
     ]
     import re
     for module_id in (295, 1316):
-        pattern = re.compile(rf"\\br\\d+\\s*=\\s*{module_id};")
+        pattern = re.compile(rf"\br\d+\s*=\s*{module_id};")
         matches = [i for i, line in enumerate(lines) if pattern.search(line)]
         report += [f"### Direct assignments to module ID {module_id}: {len(matches)}", ""]
         for index in matches:
