@@ -93,6 +93,32 @@ jobs:
             done
             grep -R -n -E 'SensorManager;->|SensorEvent;->|SensorEventListener|registerListener|unregisterListener|onSensorChanged|TYPE_ACCELEROMETER|TYPE_MAGNETIC_FIELD' "$decoded"/smali* > "$dest/sensor-api-reference-index.txt" 2>/dev/null || true
 
+            # Trace the native Zstandard TurboModule used by configuration import/export.
+            # The JS wrapper requires BackgroundSensorsZstd through TurboModuleRegistry;
+            # retain every matching DEX class and native library candidate so the
+            # actual compress/decompress implementation and failure behavior can be
+            # inspected rather than inferred from the module name alone.
+            zstd_dest="output/native-zstd-smali/$version"
+            mkdir -p "$zstd_dest"
+            grep -R -l -I -E 'BackgroundSensorsZstd|Zstd|zstd' "$decoded"/smali* 2>/dev/null | while IFS= read -r file; do
+              rel="${file#"$decoded"/}"
+              mkdir -p "$zstd_dest/$(dirname "$rel")"
+              cp "$file" "$zstd_dest/$rel"
+            done
+            grep -R -n -I -E 'BackgroundSensorsZstd|Zstd|zstd|compress|decompress' "$decoded"/smali* > "$zstd_dest/zstd-api-reference-index.txt" 2>/dev/null || true
+            if [ -d "$decoded/lib" ]; then
+              find "$decoded/lib" -type f -name '*.so' -print0 | while IFS= read -r -d '' library; do
+                if strings "$library" 2>/dev/null | grep -qi -E 'ZSTD|Zstandard|Zstd'; then
+                  rel="${library#"$decoded"/}"
+                  mkdir -p "$zstd_dest/$(dirname "$rel")"
+                  cp "$library" "$zstd_dest/$rel"
+                fi
+              done
+            fi
+            if ! find "$zstd_dest" -type f -name '*.smali' -o -name '*.so' | grep -q .; then
+              echo "No Zstandard-named Smali class or matching shared library was found in the decoded $version base APK." > "$zstd_dest/NO_MATCH.txt"
+            fi
+
             # Retain the actual RNZipArchive native implementation and any
             # bridge/TurboModule registration classes for both APK versions.
             zip_dest="output/native-zip-smali/$version"
@@ -188,7 +214,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           evidence_dir="$RUNNER_TEMP/native-smali-172"
           mkdir -p "$evidence_dir"
-          cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"
+          cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"\n          cp -a output/native-zstd-smali/1.72 "$evidence_dir/zstd"
           python3 - "$evidence_dir/acquisition" "$evidence_dir/METHOD_INDEX.md" <<'PY'
           from pathlib import Path
           import re, sys
@@ -225,6 +251,9 @@ jobs:
           mkdir -p analysis/original-apk-1.72/native-smali
           cp -a "$evidence_dir/acquisition" analysis/original-apk-1.72/native-smali/
           cp "$evidence_dir/METHOD_INDEX.md" analysis/original-apk-1.72/native-smali/METHOD_INDEX.md
+          rm -rf analysis/original-apk-1.72/native-smali/zstd
+          mkdir -p analysis/original-apk-1.72/native-smali/zstd
+          cp -a "$evidence_dir/zstd/." analysis/original-apk-1.72/native-smali/zstd/
           python3 analysis/trace_ble_native_timeout_1_72.py
           git add analysis/original-apk-1.72/native-smali
           git add analysis/BLE_NATIVE_SCAN_TIMEOUT_1.72.md
