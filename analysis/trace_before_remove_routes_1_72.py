@@ -149,10 +149,45 @@ def main() -> None:
             f"### {screen_name} — source lines {screen_start + 1}–{min(len(lines), index + 230)}",
             "",
             "~~~text",
-            window(lines, screen_start, 8, index - screen_start + 230),
+            window(lines, screen_start, 520, index - screen_start + 230),
             "~~~",
             "",
         ])
+
+    # Focused caller inventory for the metadata questionnaire and Markdown
+    # editor. These callers supply callback props, so the screen component's
+    # beforeRemove listener alone does not establish durable persistence.
+    report.extend([
+        "## StudyMetadataView and InfoEditorScreen caller/prop census",
+        "",
+    ])
+    caller_terms = (
+        "StudyMetadataView",
+        "InfoEditorScreen",
+        "Info Editor",
+        "initialInfo",
+        "isEditing",
+    )
+    for term in caller_terms:
+        indices = [i for i, line in enumerate(lines) if term in line]
+        report.extend([
+            f"### {term}",
+            "",
+            f"Occurrences: {len(indices)}",
+            "",
+        ])
+        for index in indices[:100]:
+            report.extend([
+                f"#### Source line {index + 1} — {nearest_function(lines, index)}",
+                "",
+                "~~~text",
+                window(lines, index, 10, 18),
+                "~~~",
+                "",
+            ])
+        if len(indices) > 100:
+            report.append(f"First 100 shown; {len(indices) - 100} further hits omitted.")
+            report.append("")
 
     # A wider census of related route-leave methods can reveal custom back
     # paths even if they do not literally use the beforeRemove event.
