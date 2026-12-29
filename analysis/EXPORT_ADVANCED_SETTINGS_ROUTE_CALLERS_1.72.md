@@ -11325,6 +11325,128 @@ Function markers in the enclosing initializer:
  1376949:                         r1 = {'setLargeView': null, 'largeView': null, 'item': null, 'path': null, 'index': null};
 ~~~
 
+## Static advanced-settings route entry proof
+
+**Entry route is STATIC CLOSED.** ExportScreen passes a screen prop into its shared AggregationOptions component. That component captures navigation and screen; its onPress handler invokes navigation.navigate(screen). The exact route supplied is Aggregation Settings for Combined CSV and Parquet Settings for Parquet in Zip File.
+
+### Shared component — AggregationOptions, source line 1374464
+
+~~~text
+ 1374461:                 }
+ 1374462:             };
+ 1374463:             var _closure0_slot18 = r5;
+ 1374464:             r5 = function(a0) { // Original name: AggregationOptions, environment: r3
+ 1374465:                 r1 = a0;
+ 1374466:                 r16 = r1.aggregateOptions;
+ 1374467:                 var _closure1_slot0 = r16;
+ 1374468:                 r2 = r1.navigation;
+ 1374469:                 var _closure1_slot1 = r2;
+ 1374470:                 r1 = r1.screen;
+ 1374471:                 var _closure1_slot2 = r1;
+ 1374472:                 r11 = _closure0_slot15;
+ 1374473:                 r3 = r11.jsx;
+ 1374474:                 r8 = _closure0_slot4;
+ 1374475:                 r2 = r8.TouchableOpacity;
+ 1374476:                 r1 = {'style': null, 'onPress': null, 'children': null};
+ 1374477:                 r4 = {'marginTop': 5};
+ 1374478:                 r1[0] = r4;
+ 1374479:                 r4 = function() { // Original name: onPress, environment: r12
+ 1374480:                     r3 = _closure1_slot1;
+ 1374481:                     r2 = r3.navigate;
+ 1374482:                     r1 = _closure1_slot2;
+ 1374483:                     r1 = r2.bind(r3)(r1);
+ 1374484:                     r0 = undefined;
+ 1374485:                     return r0;
+ 1374486:                 };
+ 1374487:                 r1[1] = r4;
+ 1374488:                 r6 = r11.jsxs;
+ 1374489:                 r5 = r8.View;
+ 1374490:                 r4 = {'style': null, 'children': null};
+ 1374491:                 r7 = {'flexDirection': 'row', 'alignItems': 'center'};
+ 1374492:                 r4[0] = r7;
+ 1374493:                 r10 = r11.jsx;
+ 1374494:                 r9 = r8.View;
+ 1374495:                 r7 = {'style': null, 'children': null};
+ 1374496:                 r13 = {'flex': 1};
+ 1374497:                 r7[0] = r13;
+~~~
+
+### Shared component press handler — source line 1374479
+
+~~~text
+ 1374477:                 r4 = {'marginTop': 5};
+ 1374478:                 r1[0] = r4;
+ 1374479:                 r4 = function() { // Original name: onPress, environment: r12
+ 1374480:                     r3 = _closure1_slot1;
+ 1374481:                     r2 = r3.navigate;
+ 1374482:                     r1 = _closure1_slot2;
+ 1374483:                     r1 = r2.bind(r3)(r1);
+ 1374484:                     r0 = undefined;
+ 1374485:                     return r0;
+ 1374486:                 };
+ 1374487:                 r1[1] = r4;
+ 1374488:                 r6 = r11.jsxs;
+ 1374489:                 r5 = r8.View;
+ 1374490:                 r4 = {'style': null, 'children': null};
+ 1374491:                 r7 = {'flexDirection': 'row', 'alignItems': 'center'};
+ 1374492:                 r4[0] = r7;
+ 1374493:                 r10 = r11.jsx;
+~~~
+
+### ExportScreen supplies 'Aggregation Settings' for 'Combined CSV' — source line 1375791
+
+~~~text
+ 1375786:                     r9[1] = r14;
+ 1375787:                     r17 = r11.renderIf;
+ 1375788:                     r19 = r12.title;
+ 1375789:                     r18 = r10.jsx;
+ 1375790:                     r14 = _closure0_slot20;
+ 1375791:                     r13 = {'aggregateOptions': null, 'navigation': null, 'screen': 'Aggregation Settings'};
+ 1375792:                     r13[0] = r20;
+ 1375793:                     r13[1] = r15;
+ 1375794:                     r13 = r18.bind(r0)(r14, r13);
+ 1375795:                     r18 = 'Combined CSV';
+ 1375796:                     r1 = r19 === r18;
+ 1375797:                     r13 = r17.bind(r0)(r1, r13);
+ 1375798:                     r9[2] = r13;
+ 1375799:                     r11 = r11.renderIf;
+ 1375800:                     r13 = r12.title;
+ 1375801:                     r12 = r10.jsx;
+ 1375802:                     r10 = {'aggregateOptions': null, 'navigation': null, 'screen': 'Parquet Settings'};
+ 1375803:                     r10[0] = r16;
+ 1375804:                     r10[1] = r15;
+ 1375805:                     r10 = r12.bind(r0)(r14, r10);
+~~~
+
+### ExportScreen supplies 'Parquet Settings' for 'Parquet in Zip File' — source line 1375802
+
+~~~text
+ 1375797:                     r13 = r17.bind(r0)(r1, r13);
+ 1375798:                     r9[2] = r13;
+ 1375799:                     r11 = r11.renderIf;
+ 1375800:                     r13 = r12.title;
+ 1375801:                     r12 = r10.jsx;
+ 1375802:                     r10 = {'aggregateOptions': null, 'navigation': null, 'screen': 'Parquet Settings'};
+ 1375803:                     r10[0] = r16;
+ 1375804:                     r10[1] = r15;
+ 1375805:                     r10 = r12.bind(r0)(r14, r10);
+ 1375806:                     r12 = 'Parquet in Zip File';
+ 1375807:                     r1 = r13 === r12;
+ 1375808:                     r10 = r11.bind(r0)(r1, r10);
+ 1375809:                     r9[3] = r10;
+ 1375810:                     r6[1] = r9;
+ 1375811:                     r6 = r8.bind(r0)(r7, r6);
+ 1375812:                     r5[1] = r6;
+ 1375813:                     r2[1] = r5;
+ 1375814:                     r2 = r4.bind(r0)(r3, r2);
+ 1375815:                     return r2;
+ 1375816:                 }
+~~~
+
+### Return-action boundary
+
+The app-side entry call is now proven. The shared AggregationOptions handler only calls navigation.navigate(screen); it contains no back/return dispatch. The two child screens' beforeRemove handlers distinguish RESET from all non-RESET actions and schedule the latter's draft save after 1 ms. The precise action emitted by a header-back press, Android system back, or interactive gesture is produced by the navigation runtime/platform path and is not specified by this ExportScreen caller. Keep the exact return-action value and resulting save behavior RUNTIME OPEN; do not assume POP, GO_BACK, REMOVE or RESET from the existence of a back button.
+
 ## Global route and option-name census
 
 ### AggregationSettings
@@ -12727,8 +12849,7 @@ Found 7 matching source lines in the ExportScreen window.
 
 ## Interpretation boundary
 
-- A child component marker/export is not itself proof that ExportScreen navigates to it.
-- A format option naming an advanced screen is not proof of the route action emitted on selection.
-- A navigate/push call must be tied to the exact route string and action type before concluding the beforeRemove save branch.
-- If the ExportScreen call graph does not contain a route action, keep the exact child-return action runtime-open; do not infer POP merely because the UI has a back button.
+- The ExportScreen entry route is statically closed by the dedicated proof above: the shared AggregationOptions press handler calls navigation.navigate(screen), with exact screen props for both advanced routes.
+- The child-return action remains runtime/platform-open because the entry component does not implement a back dispatch; the beforeRemove action is supplied by the navigation runtime.
+- Do not infer POP, GO_BACK, REMOVE or RESET from the presence of a back button alone.
 
