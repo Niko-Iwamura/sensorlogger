@@ -28,7 +28,7 @@ def read_evidence(stem: str) -> str:
 
 def function_block(disassembly: str, function_id: int) -> str:
     header = re.search(
-        rf"(?im)^=> \\[(?:(?:Async|Generator)\\s+)?function\\s+#{function_id}\\b",
+        rf"(?im)^=> \[(?:(?:Async|Generator)\s+)?function\s+#{function_id}\b",
         disassembly,
     )
     if header is None:
