@@ -24016,6 +24016,312 @@ The following windows are retained intact so that callers, guards, state setters
    531205:             r7['setProximityLock'] = r3;
 ~~~
 
+### Metro module-1316 registration and dependency list for compress/decompress backend — pseudo-source 531,900–532,200
+
+~~~text
+   531900: case 60:
+   531901:                             r2 = r3;
+   531902:                             _closure1_slot1 = r3;
+   531903: case 67: // try_end0
+   531904:                             r0 = {'value': undefined, 'done': true};
+   531905:                             return r0;
+   531906: case 75: // catch_target0
+   531907:                             CatchBlockStart(arg_register=0);
+   531908:                             r2 = r3;
+   531909:                             _closure1_slot1 = r3;
+   531910:                             throw r0;
+   531911: case 86:
+   531912:                             r0 = arguments[1];
+   531913:                             r3 = a0;
+   531914:                             r5 = 1;
+   531915:                             if(!(r3 !== r5)) { _fun32547_ip = 123; continue _fun32547 }
+   531916: case 99:
+   531917:                             if(!(r3 !== r4)) { _fun32547_ip = 111; continue _fun32547 }
+   531918: case 103:
+   531919:                             r3 = {'value': undefined, 'done': true};
+   531920:                             return r3;
+   531921: case 111:
+   531922:                             r3 = {'value': null, 'done': true};
+   531923:                             r3[0] = r0;
+   531924:                             return r3;
+   531925: case 123:
+   531926:                             throw r0;
+   531927: case 125:
+   531928:                             r0 = 3;
+   531929:                             r2 = r0;
+   531930:                             _closure1_slot1 = r0;
+   531931:                             r7 = 'Generator functions may not be called on executing generators';
+   531932:                             r0 = throwTypeError(r8);
+   531933:                         }
+   531934:                     };
+   531935:                     return r1;
+   531936:                 };
+   531937:                 r1 = this;
+   531938:                 r1 = r3.bind(r0)(r2, r1, r4);
+   531939:                 return r1;
+   531940:             };
+   531941:             r3 = r6.bind(r7)(r5, r3);
+   531942:             r0 = 0;
+   531943:             var _closure0_slot7 = r0;
+   531944:             r3 = {};
+   531945:             var _closure0_slot8 = r3;
+   531946:             return r1;
+   531947:         }
+   531948:     };
+   531949:     r3 = r8.bind(r2)(r3, r7, r6);
+   531950:     r8 = r0.__d;
+   531951:     r7 = 1316;
+   531952:     r6 = [295];
+   531953:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+   531954:         r6 = a5;
+   531955:         r1 = global;
+   531956:         r7 = r1.Object;
+   531957:         r5 = r7.defineProperty;
+   531958:         r4 = '__esModule';
+   531959:         r3 = {'value': true};
+   531960:         r3 = r5.bind(r7)(r6, r4, r3);
+   531961:         r5 = r1.Object;
+   531962:         r4 = r5.defineProperty;
+   531963:         r3 = {'enumerable': true, 'get': null};
+   531964:         r1 = function() { // Original name: get, environment: r2
+   531965:             r0 = _closure0_slot0;
+   531966:             return r0;
+   531967:         };
+   531968:         r3[1] = r1;
+   531969:         r1 = 'default';
+   531970:         r1 = r4.bind(r5)(r6, r1, r3);
+   531971:         r1 = a6;
+   531972:         r3 = r1[r0];
+   531973:         r0 = undefined;
+   531974:         r1 = a1;
+   531975:         r1 = r1.bind(r0)(r3);
+   531976:         r4 = r1.TurboModuleRegistry;
+   531977:         r3 = r4.getEnforcing;
+   531978:         r1 = 'BackgroundSensorsZstd';
+   531979:         r1 = r3.bind(r4)(r1);
+   531980:         var _closure0_slot0 = r1;
+   531981:         return r0;
+   531982:     };
+   531983:     r3 = r8.bind(r2)(r3, r7, r6);
+   531984:     r8 = r0.__d;
+   531985:     r7 = 1317;
+   531986:     r6 = [295];
+   531987:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+   531988:         r6 = a5;
+   531989:         r1 = global;
+   531990:         r7 = r1.Object;
+   531991:         r5 = r7.defineProperty;
+   531992:         r4 = '__esModule';
+   531993:         r3 = {'value': true};
+   531994:         r3 = r5.bind(r7)(r6, r4, r3);
+   531995:         r7 = r1.Object;
+   531996:         r5 = r7.defineProperty;
+   531997:         r4 = {'enumerable': true, 'get': null};
+   531998:         r3 = function() { // Original name: get, environment: r2
+   531999:             r0 = _closure0_slot5;
+   532000:             return r0;
+   532001:         };
+   532002:         r4[1] = r3;
+   532003:         r3 = 'default';
+   532004:         r3 = r5.bind(r7)(r6, r3, r4);
+   532005:         r5 = r1.Object;
+   532006:         r4 = r5.defineProperty;
+   532007:         r3 = {'enumerable': true, 'get': null};
+   532008:         r1 = function() { // Original name: get, environment: r2
+   532009:             r0 = _closure0_slot4;
+   532010:             return r0;
+   532011:         };
+   532012:         r3[1] = r1;
+   532013:         r1 = 'ShareMenuReactView';
+   532014:         r1 = r4.bind(r5)(r6, r1, r3);
+   532015:         r1 = a6;
+   532016:         r3 = r1[r0];
+   532017:         r0 = undefined;
+   532018:         r1 = a1;
+   532019:         r1 = r1.bind(r0)(r3);
+   532020:         var _closure0_slot0 = r1;
+   532021:         r3 = r1.NativeModules;
+   532022:         r4 = r3.ShareMenu;
+   532023:         var _closure0_slot1 = r4;
+   532024:         r1 = r1.NativeEventEmitter;
+   532025:         r3 = Object.create(r1.prototype);
+   532026:         r11 = r3;
+   532027:         r10 = r4;
+   532028:         r1 = new r12[r1](r11, r10);
+   532029:         r1 = r1 instanceof Object ? r1 : r3;
+   532030:         var _closure0_slot2 = r1;
+   532031:         r1 = 'NewShareEvent';
+   532032:         var _closure0_slot3 = r1;
+   532033:         r1 = {'dismissExtension': null, 'openApp': null, 'continueInApp': null, 'data': null};
+   532034:         r3 = function() { // Original name: dismissExtension, environment: r2
+   532035:             _fun13067: for(var _fun13067_ip = 0; ; ) switch(_fun13067_ip) {
+   532036: case 0:
+   532037:                 r4 = arguments[0];
+   532038:                 r0 = undefined;
+   532039:                 if(!(r4 === r0)) { _fun13067_ip = 11; continue _fun13067 }
+   532040: case 9:
+   532041:                 r4 = null;
+   532042: case 11:
+   532043:                 r2 = _closure0_slot0;
+   532044:                 r2 = r2.NativeModules;
+   532045:                 r3 = r2.ShareMenuReactView;
+   532046:                 r2 = r3.dismissExtension;
+   532047:                 r2 = r2.bind(r3)(r4);
+   532048:                 return r0;
+   532049:             }
+   532050:         };
+   532051:         r1[0] = r3;
+   532052:         r3 = function() { // Original name: openApp, environment: r2
+   532053:             r1 = _closure0_slot0;
+   532054:             r1 = r1.NativeModules;
+   532055:             r2 = r1.ShareMenuReactView;
+   532056:             r1 = r2.openApp;
+   532057:             r1 = r1.bind(r2)();
+   532058:             r0 = undefined;
+   532059:             return r0;
+   532060:         };
+   532061:         r1[1] = r3;
+   532062:         r3 = function() { // Original name: continueInApp, environment: r2
+   532063:             _fun13069: for(var _fun13069_ip = 0; ; ) switch(_fun13069_ip) {
+   532064: case 0:
+   532065:                 r4 = arguments[0];
+   532066:                 r0 = undefined;
+   532067:                 if(!(r4 === r0)) { _fun13069_ip = 11; continue _fun13069 }
+   532068: case 9:
+   532069:                 r4 = null;
+   532070: case 11:
+   532071:                 r2 = _closure0_slot0;
+   532072:                 r2 = r2.NativeModules;
+   532073:                 r3 = r2.ShareMenuReactView;
+   532074:                 r2 = r3.continueInApp;
+   532075:                 r2 = r2.bind(r3)(r4);
+   532076:                 return r0;
+   532077:             }
+   532078:         };
+   532079:         r1[2] = r3;
+   532080:         r3 = function() { // Original name: data, environment: r2
+   532081:             r0 = _closure0_slot0;
+   532082:             r0 = r0.NativeModules;
+   532083:             r1 = r0.ShareMenuReactView;
+   532084:             r0 = r1.data;
+   532085:             r0 = r0.bind(r1)();
+   532086:             return r0;
+   532087:         };
+   532088:         r1[3] = r3;
+   532089:         var _closure0_slot4 = r1;
+   532090:         r1 = {'getSharedText': null, 'getInitialShare': null, 'addNewShareListener': null};
+   532091:         r3 = function(a0) { // Original name: getSharedText
+   532092:             r3 = this;
+   532093:             r2 = r3.getInitialShare;
+   532094:             r1 = a0;
+   532095:             r1 = r2.bind(r3)(r1);
+   532096:             r0 = undefined;
+   532097:             return r0;
+   532098:         };
+   532099:         r1[0] = r3;
+   532100:         r3 = function(a0) { // Original name: getInitialShare, environment: r2
+   532101:             r3 = _closure0_slot1;
+   532102:             r2 = r3.getSharedText;
+   532103:             r1 = a0;
+   532104:             r1 = r2.bind(r3)(r1);
+   532105:             r0 = undefined;
+   532106:             return r0;
+   532107:         };
+   532108:         r1[1] = r3;
+   532109:         r3 = function(a0) { // Original name: addNewShareListener, environment: r2
+   532110:             r3 = _closure0_slot2;
+   532111:             r2 = r3.addListener;
+   532112:             r1 = _closure0_slot3;
+   532113:             r0 = a0;
+   532114:             r0 = r2.bind(r3)(r1, r0);
+   532115:             return r0;
+   532116:         };
+   532117:         r1[2] = r3;
+   532118:         var _closure0_slot5 = r1;
+   532119:         return r0;
+   532120:     };
+   532121:     r3 = r8.bind(r2)(r3, r7, r6);
+   532122:     r8 = r0.__d;
+   532123:     r7 = 1318;
+   532124:     r6 = [53, 295, 615, 1319, 1563, 1814, 2440, 2441, 2403, 230];
+   532125:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+   532126:         _fun1325: for(var _fun1325_ip = 0; ; ) switch(_fun1325_ip) {
+   532127: case 0:
+   532128:             r3 = a1;
+   532129:             r8 = a5;
+   532130:             r1 = a6;
+   532131:             r4 = function(a0) { // Original name: AddStoryScreen, environment: r2
+   532132:                 _fun13074: for(var _fun13074_ip = 0; ; ) switch(_fun13074_ip) {
+   532133: case 0:
+   532134:                     r2 = a0;
+   532135:                     r2 = r2.navigation;
+   532136:                     var _closure1_slot0 = r2;
+   532137:                     r2 = _closure0_slot3;
+   532138:                     r3 = r2.useStore;
+   532139:                     r0 = undefined;
+   532140:                     r5 = r3.bind(r0)();
+   532141:                     r3 = r5;
+   532142:                     r4 = r3[Symbol.iterator];
+   532143:                     r3 = r4().next;
+   532144:                     r5 = r3().value;
+   532145:                     r3 = r4;
+   532146:                     r1 = r3 === r0;
+   532147:                     r3 = undefined;
+   532148:                     if(r1) { _fun13074_ip = 62; continue _fun13074 }
+   532149: case 59:
+   532150:                     r3 = r5;
+   532151: case 62:
+   532152:                     if(r1) { _fun13074_ip = 68; continue _fun13074 }
+   532153: case 65:
+   532154:                     r4.return();
+   532155: case 68:
+   532156:                     r2 = r2.getAccentColor;
+   532157:                     r12 = r2.bind(r0)(r3);
+   532158:                     r2 = _closure0_slot7;
+   532159:                     r2 = r2.useHorizontalSafePadding;
+   532160:                     r5 = r2.bind(r0)();
+   532161:                     r7 = _closure0_slot8;
+   532162:                     r4 = r7.jsxs;
+   532163:                     r2 = _closure0_slot0;
+   532164:                     r3 = r2.ScrollView;
+   532165:                     r2 = {'style': null, 'contentContainerStyle': null, 'children': null};
+   532166:                     r8 = {'backgroundColor': null};
+   532167:                     r9 = _closure0_slot1;
+   532168:                     r9 = r9.default;
+   532169:                     r9 = r9.white;
+   532170:                     r8[0] = r9;
+   532171:                     r2[0] = r8;
+   532172:                     r2[1] = r5;
+   532173:                     r11 = r7.jsx;
+   532174:                     r8 = _closure0_slot5;
+   532175:                     r10 = r8.Role;
+   532176:                     r5 = {'icon': 'book', 'title': null, 'subtitle': null, 'onPress': null, 'callToAction': null, 'accentColor': null};
+   532177:                     r9 = _closure0_slot2;
+   532178:                     r16 = r9.i18n;
+   532179:                     r15 = r16.t;
+   532180:                     r14 = 'addStory.templateTitle';
+   532181:                     r14 = r15.bind(r16)(r14);
+   532182:                     r5[1] = r14;
+   532183:                     r16 = r9.i18n;
+   532184:                     r15 = r16.t;
+   532185:                     r14 = 'addStory.templateSubtitle';
+   532186:                     r14 = r15.bind(r16)(r14);
+   532187:                     r5[2] = r14;
+   532188:                     r14 = function() { // Original name: onPress, environment: r13
+   532189:                         r3 = _closure1_slot0;
+   532190:                         r2 = r3.navigate;
+   532191:                         r1 = 'Story Template';
+   532192:                         r1 = r2.bind(r3)(r1);
+   532193:                         r0 = undefined;
+   532194:                         return r0;
+   532195:                     };
+   532196:                     r5[3] = r14;
+   532197:                     r16 = r9.i18n;
+   532198:                     r15 = r16.t;
+   532199:                     r14 = 'addStory.templateAction';
+   532200:                     r14 = r15.bind(r16)(r14);
+~~~
+
 ### Metro module-295 registration and full imported-module factory; identify its exports and default codec object — pseudo-source 146,990–147,900
 
 ~~~text
