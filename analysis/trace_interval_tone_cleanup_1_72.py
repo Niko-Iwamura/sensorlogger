@@ -68,11 +68,23 @@ def render_matches(text: str, terms: tuple[str, ...], radius: int = 12):
 
 def main() -> None:
     hbc = load_hbc()
-    relevant_ids = (35908, 35911, 38117, 39139, 39638)
+    matches, counts, function_terms = render_matches(
+        hbc, ("setIntervalBg", "clearIntervalBg", "Interval Tone", "playIntervalTone"), radius=10
+    )
+
+    # Reconstructed pseudo-source function indices are not assumed to be raw-HBC
+    # indices. Select actual raw-HBC functions by their literal call/property
+    # references, and optionally include nearby stop-chain functions only when
+    # those exact headers exist in this disassembly.
+    available_ids = {int(m.group(2)) for m in headers(hbc)}
+    preferred_ids = (35908, 35911, 38117, 39139, 39638)
+    selected_ids = sorted(function_terms)
+    selected_ids = sorted(set(selected_ids) | (set(preferred_ids) & available_ids))
+
     sections = []
-    for fid in relevant_ids:
+    for fid in selected_ids:
         sections += [
-            f"## Raw HBC function #{fid}",
+            f"## Raw HBC function #{fid} — {', '.join(sorted(function_terms.get(fid, set())))}",
             "",
             "~~~text",
             get_function(hbc, fid),
@@ -80,14 +92,11 @@ def main() -> None:
             "",
         ]
 
-    matches, counts, function_terms = render_matches(
-        hbc, ("setIntervalBg", "clearIntervalBg", "Interval Tone", "playIntervalTone"), radius=10
-    )
-
     functions_index = [
-        f"- Function #{fid}: {', '.join(sorted(terms))}"
+        f"- Raw-HBC function #{fid}: {', '.join(sorted(terms))}"
         for fid, terms in sorted(function_terms.items())
     ]
+    not_found = [fid for fid in preferred_ids if fid not in available_ids]
 
     report = [
         "# Interval Tone timer ownership and stop cleanup — raw HBC audit (Android 1.72)",
@@ -105,6 +114,10 @@ def main() -> None:
         "## String-reference inventory",
         "",
         *[f"- {term}: {count} raw-HBC line(s)" for term, count in counts.items()],
+        "",
+        "Pseudo-source function anchors not present as raw-HBC headers (kept distinct, not assumed equivalent):",
+        "",
+        *[f"- pseudo-source #{fid}: no matching raw-HBC header" for fid in not_found],
         "",
         "Functions containing the searched strings:",
         "",
