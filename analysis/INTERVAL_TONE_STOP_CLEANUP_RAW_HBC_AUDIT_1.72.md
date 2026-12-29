@@ -61,6 +61,18 @@ A string occurrence is not treated as a call by itself; inspect the surrounding 
 
 The following contexts are the actual raw-HBC CreateClosure/CreateGenerator sites for the start and stop lifecycle functions. They are included to trace shared environment ancestry; function IDs are not inferred from pseudo-source numbering.
 
+### Creator function #3020 creates #21612 at HBC line 256365
+
+~~~text
+  256347: ==> 000000b9: <CreateClosure>: <Reg8: 7, Reg8: 2, function_id: 21603>  # Function: [#21603 expandDecoded of 170 bytes]: 2 params @ offset 0x0063f00a\n  256348: ==> 000000be: <StoreToEnvironment>: <Reg8: 6, UInt8: 116, Reg8: 7>\n  256349: ==> 000000c2: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21604>  # Function: [#21604 usePushDropping of 125 bytes]: 1 params @ offset 0x006b8835\n  256350: ==> 000000c7: <StoreToEnvironment>: <Reg8: 6, UInt8: 124, Reg8: 7>\n  256351: ==> 000000cb: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21605>  # Function: [#21605 httpPushData of 274 bytes]: 5 params @ offset 0x006b88b2\n  256352: ==> 000000d0: <StoreToEnvironment>: <Reg8: 6, UInt8: 125, Reg8: 7>\n  256353: ==> 000000d4: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21606>  # Function: [#21606 mqttPushData of 461 bytes]: 5 params @ offset 0x006b89c4\n  256354: ==> 000000d9: <StoreToEnvironment>: <Reg8: 6, UInt8: 130, Reg8: 7>\n  256355: ==> 000000dd: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21607>  # Function: [#21607 disconnectMqtt of 42 bytes]: 1 params @ offset 0x006b8b91\n  256356: ==> 000000e2: <StoreToEnvironment>: <Reg8: 6, UInt8: 131, Reg8: 7>\n  256357: ==> 000000e6: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21608>  # Function: [#21608 keepAwakeOn of 32 bytes]: 3 params @ offset 0x006b8bbb\n  256358: ==> 000000eb: <StoreToEnvironment>: <Reg8: 6, UInt8: 144, Reg8: 7>\n  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb\n  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>\n  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48\n  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>\n  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68\n  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>\n  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88\n  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>\n  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8\n  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>\n  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3\n  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>\n  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51\n  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>\n  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71\n  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>\n  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91\n  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>\n  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67\n  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>\n  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87\n  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>\n  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7\n  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>\n  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf
+~~~
+
+### Creator function #3020 creates #21618 at HBC line 256377
+
+~~~text
+  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb\n  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>\n  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48\n  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>\n  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68\n  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>\n  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88\n  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>\n  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8\n  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>\n  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3\n  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>\n  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51\n  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>\n  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71\n  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>\n  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91\n  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>\n  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67\n  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>\n  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87\n  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>\n  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7\n  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>\n  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf\n  256384: ==> 00000160: <StoreToEnvironment>: <Reg8: 6, UInt8: 158, Reg8: 7>\n  256385: ==> 00000164: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21622>  # Function: [#21622 SecondaryButton of 227 bytes]: 2 params @ offset 0x006b9212\n  256386: ==> 00000169: <StoreToEnvironment>: <Reg8: 6, UInt8: 159, Reg8: 7>\n  256387: ==> 0000016d: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21623>  # Function: [#21623 useSensorPermissionsWrapper of 160 bytes]: 1 params @ offset 0x006b92f5\n  256388: ==> 00000172: <StoreToEnvironment>: <Reg8: 6, UInt8: 160, Reg8: 7>\n  256389: ==> 00000176: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21624>  # Function: [#21624 requestSensorPermissionWrapper of 159 bytes]: 2 params @ offset 0x006b9395\n  256390: ==> 0000017b: <StoreToEnvironment>: <Reg8: 6, UInt8: 161, Reg8: 7>\n  256391: ==> 0000017f: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21625>  # Function: [#21625 checkWatchFiles of 32 bytes]: 3 params @ offset 0x006b9434\n  256392: ==> 00000184: <StoreToEnvironment>: <Reg8: 6, UInt8: 163, Reg8: 7>\n  256393: ==> 00000188: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21626>  # Function: [#21626 AnnotationButton of 249 bytes]: 2 params @ offset 0x006b9454\n  256394: ==> 0000018d: <StoreToEnvironment>: <Reg8: 6, UInt8: 164, Reg8: 7>\n  256395: ==> 00000191: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21627>  # Function: [#21627 AnnotationPanel of 922 bytes]: 2 params @ offset 0x006b954d
+~~~
+
 ### Creator function #21612 creates #30366 at HBC line 875766
 
 ~~~text
@@ -514,6 +526,50 @@ Bytecode listing:
 ==> 00000043: <StoreNPToEnvironment>: <Reg8: 2, UInt8: 50, Reg8: 1>
 ==> 00000047: <LoadConstUndefined>: <Reg8: 1>
 ==> 00000049: <Ret>: <Reg8: 1>
+
+
+===============
+~~~
+
+## Raw HBC function #21612 — 
+
+~~~text
+=> [Async function #21612 "runRecordingStart" of 32 bytes]: 12 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c88
+
+Bytecode listing:
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 30366>  # Function: [#30366 ?anon_2_runRecordingStart of 101 bytes]: 12 params @ offset 0x007eb897
+==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+==> 0000001e: <Ret>: <Reg8: 1>
+
+
+===============
+~~~
+
+## Raw HBC function #21618 — 
+
+~~~text
+=> [Async function #21618 "toggleRecordingEnd" of 32 bytes]: 7 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f67
+
+Bytecode listing:
+
+==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+==> 00000002: <LoadConstUndefined>: <Reg8: 2>
+==> 00000004: <ReifyArgumentsStrict>: <Reg8: 2>
+==> 00000006: <Mov>: <Reg8: 4, Reg8: 2>
+==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30372>  # Function: [#30372 ?anon_2_toggleRecordingEnd of 58 bytes]: 7 params @ offset 0x007eb9f5
+==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+==> 0000001e: <Ret>: <Reg8: 2>
 
 
 ===============
