@@ -1,16 +1,16 @@
 # Bluetooth scan duration and recording/discovery call arguments — Android 1.72
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** the Settings value and both `startScan` call-site argument vectors are statically distinguished. Raw HBC proves that `bleScan` forwards its first argument as the native `scan` call's second positional parameter. The alias from public `startScan` argument five to that nested helper argument remains unresolved; the exact native timeout behavior is not claimed.  
+**Status:** STATIC CLOSED for the saved-setting → public call → native BLE timeout path. Raw HBC closes the argument/closure chain; retained 1.72 native Smali closes the unit and timeout implementation. Physical-device scan timing remains runtime-open.  
 **Runtime:** no physical-device timing result is claimed.
 
 ## 1. Conclusion
 
-The saved Bluetooth scanning-duration preference is **not** passed to `getBluetoothSensors`. It is passed as the **fifth positional argument** to the LoggerScreen discovery/list-refresh `startScan` call.
+The saved Bluetooth scanning-duration preference is **not** passed to `getBluetoothSensors`. It is passed to the discovery/list-refresh `startScan` call as the **fourth explicit JavaScript argument (`a3`)**.
 
-The normal recording-start coordinator makes a separate `startScan` call and passes **`0` as its fifth positional argument**. It does not read `getBluetoothScanningDuration` in the recovered startup function.
+The low-level decompiler rendering includes an initial `undefined` receiver before the seven explicit values. That receiver is not a public `startScan` parameter. Counting it as argument one caused the earlier “fifth argument” description; the public parameter is `a3`, the fourth explicit argument.
 
-This closes the original attribution error and keeps the two scan paths separate. It does **not** yet prove that the manager interprets the fifth argument as milliseconds, seconds, a deadline, or a particular timeout policy.
+The normal recording-start coordinator makes a separate `startScan` call and supplies **`0` in the same explicit `a3` position**. The native implementation treats positive values as seconds and schedules an automatic stop; zero skips the timeout thread and leaves the scan active until explicit teardown.
 
 ## 2. Settings read and `getBluetoothSensors` arguments
 
@@ -27,77 +27,87 @@ The first argument to `getBluetoothSensors` is used in the helper's RSSI filter;
 
 ## 3. Discovery/list-refresh `startScan` call
 
-The LoggerScreen discovery button callback reads `_closure1_slot58` and invokes the manager in this order:
+The LoggerScreen discovery callbacks #35949 and #35951 load the saved value into register `r14` and invoke the manager call in this order:
 
 ```text
 startScan(
-  undefined,                  // arg 1
-  r17,                        // arg 2
-  r16,                        // arg 3
-  [],                         // arg 4
-  _closure1_slot58,           // arg 5: parsed getBluetoothScanningDuration
-  null,                       // arg 6
-  1000,                       // arg 7 (arguments[6] in BleManager)
-  r11                         // arg 8 (not referenced in recovered startScan body)
+  undefined,                  // lowered receiver / this, not a formal argument
+  r17,                        // a0
+  r16,                        // a1
+  [],                         // a2
+  _closure1_slot58,           // a3: parsed getBluetoothScanningDuration
+  null,                       // a4
+  1000,                       // a5
+  r11                         // arguments[6]: seventh explicit value
 )
 ```
 
-The same positional pattern appears in the second discovery callback. Thus the user-selected duration reaches **argument five**, not argument seven.
+Thus the saved duration is the **fourth explicit argument, a3**. The same mapping appears in both discovery callbacks.
 
-**Evidence:** discovery callback #1, pseudo-source 1,451,496–1,451,511; discovery callback #2, pseudo-source 1,451,671–1,451,686. See [the retained source windows](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775) and [the second callback](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7950).
+**Evidence:** raw HBC callers #35949 and #35951 in [the generated raw-HBC alias audit](BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md); pseudo-source windows 1,451,496–1,451,511 and 1,451,671–1,451,686 in [the retained source trace](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775).
 
 ## 4. Recording-start `startScan` call
 
-The normal recording coordinator builds its BLE inventory and calls `startScan` separately:
+The normal recording coordinator builds its BLE inventory and calls `startScan` separately. Its low-level call has the same receiver-plus-seven-values shape:
 
 ```text
 startScan(
-  undefined,                  // arg 1
-  false,                      // arg 2
-  noop,                       // arg 3
-  bluetoothItems,              // arg 4
-  0,                           // arg 5
-  peripheralCallback,          // arg 6
-  _env_r59_slot30,             // arg 7 (arguments[6] in BleManager)
-  sameGattModeFlag             // arg 8
+  undefined,                  // lowered receiver / this
+  false,                      // a0
+  noop,                       // a1
+  bluetoothItems,              // a2
+  0,                           // a3
+  peripheralCallback,          // a4
+  _env_r59_slot30,             // a5
+  sameGattModeFlag             // arguments[6]
 )
 ```
 
-The fifth argument is the literal **0**. The seventh argument is the captured `_env_r59_slot30` object, which the recording coordinator later reads through its `FUSION_CATEGORIES` property. They are separate arguments and neither is the saved numeric scanning-duration getter.
+The recording call supplies literal **0 in a3**. The captured object and GATT-mode flag are separate later arguments; neither is the saved numeric scanning-duration getter.
 
-**Evidence:** recording coordinator pseudo-source 1,442,011–1,442,012 obtains the manager method; the invocation is at 1,442,262, with the values assigned immediately above it at 1,442,258–1,442,261. The later `FUSION_CATEGORIES` access is at 1,442,839–1,442,842. See [the recording call and argument setup](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3935) and [the captured-object use](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4760).
+**Evidence:** recording coordinator pseudo-source 1,442,011–1,442,012 obtains the manager method; the invocation is at 1,442,262, with values assigned immediately above it at 1,442,258–1,442,261. The later `FUSION_CATEGORIES` access is at 1,442,839–1,442,842. See [the recording call and argument setup](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3935) and [the captured-object use](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4760).
 
-## 5. What the retained `BleManager.startScan` body proves
+## 5. Raw-HBC closure proof
 
-The manager exposes an async `startScan(a0, a1, a2, a3, a4, a5)` wrapper and reads `arguments[6]` separately (pseudo-source 652,459–652,479). The fifth formal argument `a4` is copied into closure slot 4; the nested generator also retains it in a nested closure and evaluates a non-null branch (pseudo-source 652,584–652,604 and 652,675–652,700). That establishes capture/presence handling, but not yet the final helper argument identity.
+The checked-in HBC evidence closes the full identity chain:
 
-The nested generator invokes its environment's slot-30 helper with `_env_r18_slot3` (pseudo-source 652,602–652,604). That helper resolves to the local `bleScan` function defined at pseudo-source 652,959–652,985. **The recovered pseudo-source does not expose a proven alias from the captured public `a4` value to `_env_r18_slot3`.** The value passed into `bleScan` is therefore known, but its identity relative to discovery argument five remains unresolved in the available decompilation. Do not infer the identity from matching closure-slot numbers.
+1. Discovery callers #35949 and #35951 load the saved preference into `r14`, then invoke `startScan` with an undefined receiver plus seven explicit values. The saved value is `a3).
+2. Async wrapper #15056 reifies its arguments and passes the receiver separately into the async-iterator machinery.
+3. Generator factory #26078 copies explicit arguments `a0`–`a5` into environment slots 0–5, and carries the seventh explicit value from `arguments[6]` into slot 6.
+4. On first execution, generator #32813 creates a nested environment and copies parent slots 0–6 one-to-one. At offsets `0x016c`–`0x0174`, it loads the captured helper from environment slot 30 and supplies nested-environment slot 3 as the helper's first explicit argument.
+5. The copied slot 3 is the caller's `a3`, i.e. the saved duration. This closes the earlier apparent slot-3/slot-4 mismatch, which came from counting the lowered receiver as an explicit parameter.
+6. Helper #15058 (`bleScan`) loads its first explicit parameter and calls native `scan([], a0, true, options)`. The saved discovery duration therefore reaches native `scan` argument two.
 
-The separate `bleScan(a0)` helper builds Android scan options (`Sticky`, `Balanced`, `AllMatches`, `ALL_SUPPORTED`, `legacy:false`) and calls `BleManager.default.scan([], a0, true, options)` (pseudo-source 652,959–652,983). It does not place a duration field in the Android options object. Historical `react-native-ble-manager` wrappers expose the signature `scan(serviceUUIDs, seconds, allowDuplicates, scanningOptions)`; both the 6.2.4 and 6.6.5 wrapper sources forward the second positional argument as `seconds` to the native module ([6.2.4 BleManager.js](https://app.unpkg.com/react-native-ble-manager@6.2.4/files/BleManager.js), [6.6.5 BleManager.js](https://app.unpkg.com/react-native-ble-manager@6.6.5/files/BleManager.js)). This establishes the library-level meaning of `a0` **if** the APK bundles that wrapper contract; the exact package version is not independently identified in the checked-in evidence.
+**Static HBC conclusion: CLOSED.** See [BLE scan-duration raw-HBC alias audit](BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md) for the complete caller, wrapper, generator and helper bytecode windows.
 
-Raw-HBC confirmation from Actions artifact 17658805313: async `startScan` wrapper **#15056** is at `0x005f6cdd`; its generator factory **#26078** is at `0x00739a89`, and generator body **#32813** is at `0x008387ed`. The wrapper stores its public fifth argument (`a4`) in its own environment slot 4. In #32813, the eventual `bleScan` call loads the helper from module-environment slot 30 and supplies a value loaded from an intermediate nested environment's slot 3; the available captured-environment chain does not prove that intermediate slot 3 is the wrapper's slot 4. The helper **#15058** at `0x005f6d1d` loads the native `scan` function, reads its first explicit argument with `LoadParam position 1`, then calls `scan([], firstArgument, true, options)`. This settles the helper-to-native positional forwarding but not the public-argument-to-helper alias. Do not equate slot 3 and slot 4 by name or by coincidental slot numbering.
+## 6. Native 1.72 timeout implementation
 
-The current upstream API documentation describes `seconds` as scan duration and says zero/unset scans until `stopScan()` is called ([current methods reference](https://innoveit.github.io/react-native-ble-manager/methods/#scan-scanningoptions)). Treat this as corroborating library documentation, not direct proof of Sensor Logger 1.72 runtime behavior or of the unresolved `a4 → _env_r18_slot3` alias.
+The exact 1.72 base-APK Smali is retained in [the native BLE timeout report](BLE_NATIVE_SCAN_TIMEOUT_1.72.md):
 
-The recovered `startScan` body does **not** show a direct `setTimeout`/timer call using the fifth argument. The nearby `setTimeout` at pseudo-source 649,624 belongs to the separate `connectPeripheral` flow; it must not be attributed to scan duration. The manager's separate `stopScan` method explicitly resets local scan state and calls the native `stopScan` (pseudo-source 652,991–653,014).
+- `BleManager.scan` has the bridge signature `scan(ReadableArray, double, boolean, ReadableMap, Callback)`. Its second argument is the duration value.
+- The method converts the double to an integer using `double-to-int`. After starting Android's `BluetoothLeScanner.startScan(...)`, it creates a `dv1` timeout thread only when the converted integer is positive.
+- `dv1.run()` multiplies the integer by 1000 and passes the result to `Thread.sleep`. The duration is therefore interpreted as **whole seconds** by the native implementation; fractional input is truncated before the timer is started.
+- When the sleep ends, the thread dispatches the stop operation to the UI thread. The handler checks that its scan-generation token is still current and Bluetooth is ON; it then calls Android `BluetoothLeScanner.stopScan(callback)` when the scanner exists, updates scan state and emits `onStopScan` with status 10.
+- A zero or negative value does not create the timeout thread. The scan remains active until an explicit `stopScan` call. The normal recording path's `a3 = 0` therefore deliberately has no native auto-stop timer and relies on recording teardown.
+- An interrupted timeout thread still falls through to the UI-thread stop dispatch. A stale timeout is ignored when a newer scan has advanced the generation token.
 
-**Static boundary:** discovery passes the saved setting as public argument five; recording passes literal zero in that same position. The local scan helper passes a value as the library's positional seconds parameter, but the retained pseudo-source does not prove that this value is the public fifth argument. Therefore the unit can be described at the library boundary, but the setting-to-native-duration alias and the APK's actual finite/indefinite timeout behavior remain partial. Do not implement a presumed deadline until raw HBC closure metadata or a runtime measurement closes it.
+**Static native conclusion: CLOSED.** The APK itself establishes the unit and stop mechanism; no inference from a historical third-party package signature is needed.
 
-## 6. Rebuild and validation contract
+## 7. Rebuild and validation contract
 
-- Keep the discovery scan and recording BLE scan as separate operations.
-- Do not pass the stored discovery duration to `getBluetoothSensors`; its first arguments are RSSI threshold and decode enablement.
-- Do not silently substitute the discovery duration for the recording call's fifth argument, which is statically `0`.
-- Do not infer the meaning of the recording call's seventh object argument from the discovery duration.
-- Resolve the `a4 → _env_r18_slot3` closure alias from raw HBC environment metadata if available; otherwise keep it explicitly unresolved.
+- Keep discovery scan and recording BLE scan as separate operations.
+- Preserve the native semantic distinction: positive seconds request a bounded scan; zero leaves it running until explicit teardown.
+- Do not pass the stored discovery duration to `getBluetoothSensors`; its arguments remain RSSI threshold and decode enablement.
+- Do not copy the original app's input range as a product limit. Apply representability and real platform/resource constraints only.
+- Make timeout cancellation/generation handling explicit so an older timeout cannot stop a newer scan.
 - Runtime-test discovery scan timing, recording scan lifetime and stop behavior independently. Record device, Android version, configured value, observed elapsed time and explicit stop invocation.
 - Keep Android Bluetooth permissions, adapter state, OS scan restrictions and GATT failure handling in scope; do not reproduce product entitlement/count restrictions.
 
-## 7. Source index
+## 8. Source index
 
 - [Settings reads and `getBluetoothSensors` arguments](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md#L4342-L4359)
 - [BleManager `getBluetoothSensors` and `startScan` implementation](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L20958)
 - [Recording `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3935)
-- [Discovery button `startScan` call](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775)
-- [Second discovery callback](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7950)
-- [BleManager `bleScan` and `stopScan`](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L21840)
+- [Discovery button `startScan` calls](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L7775)
+- [Raw-HBC public-argument-to-helper proof](BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md)
+- [Native `BleManager.scan`, timer and guarded stop implementation](BLE_NATIVE_SCAN_TIMEOUT_1.72.md)
