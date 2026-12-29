@@ -7,16 +7,69 @@
 ## Findings
 
 1. The BLE discovery UI obtains getBluetoothScanningDuration, parses it as an integer, and stores the result in _closure1_slot58.
-2. The discovery callback calls the manager's public startScan with _closure1_slot58 in the fifth actual argument position. Later arguments are also supplied; argument position must not be inferred from the source function's shortened parameter list alone.
-3. Function #15056 is the manager's async startScan wrapper. It reifies the arguments object and passes it into the async-iterator machinery. Generator factory #26078 copies seven argument values into environment slots 0–6 before creating generator body #32813.
-4. In generator body #32813, the native-adapter call is made through a captured helper (_env_r19_slot30) with _env_r18_slot3 as its explicit first argument. The bytecode window is retained below.
-5. Function #15058 bleScan loads its first explicit parameter and calls the native scan method with an empty UUID array followed by that parameter, then true and the scan-options object. This proves the helper-argument → native scan timeout-position edge.
+2. Raw caller functions #35949 and #35951 load that value into r14 and invoke the manager's startScan with an initial undefined receiver followed by seven explicit arguments. The receiver is not a public startScan parameter: it is passed separately through the async wrapper. The saved duration is therefore explicit argument a3 (the fourth explicit argument), not a fifth formal argument.
+3. Wrapper #15056 reifies its arguments and passes its receiver separately into makeAsyncIterator. Generator factory #26078 copies explicit arguments a0–a5 into environment slots 0–5 and takes the seventh explicit argument from arguments[6] into slot 6.
+4. On the first generator execution, #32813 creates the nested environment and copies parent slots 0–6 one-to-one. The captured helper call at offsets 0x016c–0x0174 loads that nested environment's slot 3 and supplies it as the helper's first explicit argument. Because the caller's saved duration is a3 and factory slot 3 is a3, this closes the public-argument-to-helper alias.
+5. Function #15058 bleScan loads its first explicit parameter and calls the native scan method with an empty UUID array followed by that parameter, then true and the scan-options object. Thus the saved preference reaches the native scan method's second positional argument.
+6. The separate recording-start call supplies literal 0 in the same explicit a3 position; it does not read the discovery duration preference.
 
-**Unclosed edge:** the retained #32813 evidence does not, by itself, prove that _env_r18_slot3 is identical to public startScan argument five (the _closure1_slot4 / environment slot 4 value). The closure environment holding _env_r18_slot3 must be connected to the wrapper's parameter environment by an explicit parent-environment/slot chain. Until that is shown, saved preference → public manager argument is proven, and helper → native timeout position is proven, but saved preference → native timeout is still **PARTIAL**.
+**Static conclusion: CLOSED.** The captured-environment copy chain proves discovery getBluetoothScanningDuration → public startScan a3 → #32813 nested environment slot 3 → bleScan a0 → native scan argument 2. The earlier apparent slot-3/slot-4 mismatch counted the lowered this receiver as an explicit public argument. Do not retain that off-by-one conclusion.
 
-Do not replace the remaining identity question with equal slot numbers, pseudo-source variable names, or a remembered third-party library signature.
+**Runtime boundary remains open.** This HBC path proves the positional value reaches native scan argument 2; it does not by itself establish the exact bundled native wrapper version, time unit, effective scan duration, platform-specific timeout behavior, or whether the scan stops at the expected time. Validate those separately with an original-app device fixture. Do not infer the runtime result from a third-party library version alone.
 
 ## Exact raw HBC
+
+## Raw HBC function #35949 — Discovery-button startScan caller
+
+~~~text
+=> [Function #35949 "onPress" of 62 bytes]: 1 params, frame size=26, strict=1, exc handler=0, debug info=0  @ offset 0x008ad4fb
+
+Bytecode listing:
+
+==> 00000000: <GetParentEnvironment>: <Reg8: 4, UInt8: 0>
+==> 00000003: <LoadFromEnvironment>: <Reg8: 17, Reg8: 4, UInt8: 10>
+==> 00000007: <LoadFromEnvironment>: <Reg8: 16, Reg8: 4, UInt8: 11>
+==> 0000000b: <LoadFromEnvironment>: <Reg8: 14, Reg8: 4, UInt8: 58>
+==> 0000000f: <LoadFromEnvironment>: <Reg8: 10, Reg8: 4, UInt8: 59>
+==> 00000013: <GetParentEnvironment>: <Reg8: 4, UInt8: 1>
+==> 00000016: <LoadFromEnvironment>: <Reg8: 4, Reg8: 4, UInt8: 42>
+==> 0000001a: <GetById>: <Reg8: 5, Reg8: 4, UInt8: 0, string_id: 55562>  # String: 'startScan' (Identifier)
+==> 00000020: <LoadConstInt>: <Reg8: 12, Imm32: 1000>
+==> 00000026: <LoadConstNull>: <Reg8: 13>
+==> 00000028: <LoadConstUndefined>: <Reg8: 3>
+==> 0000002a: <NewArray>: <Reg8: 15, UInt16: 0>
+==> 0000002e: <LoadConstString>: <Reg8: 9, string_id: 41369>  # String: 'Off' (Identifier)
+==> 00000032: <StrictNeq>: <Reg8: 11, Reg8: 10, Reg8: 9>
+==> 00000036: <LoadConstUndefined>: <Reg8: 18>
+==> 00000038: <Call>: <Reg8: 4, Reg8: 5, UInt8: 8>
+==> 0000003c: <Ret>: <Reg8: 3>
+~~~
+
+## Raw HBC function #35951 — Second discovery-button startScan caller
+
+~~~text
+=> [Function #35951 "onPressIn" of 62 bytes]: 1 params, frame size=26, strict=1, exc handler=0, debug info=0  @ offset 0x008ad4fb
+
+Bytecode listing:
+
+==> 00000000: <GetParentEnvironment>: <Reg8: 4, UInt8: 0>
+==> 00000003: <LoadFromEnvironment>: <Reg8: 17, Reg8: 4, UInt8: 10>
+==> 00000007: <LoadFromEnvironment>: <Reg8: 16, Reg8: 4, UInt8: 11>
+==> 0000000b: <LoadFromEnvironment>: <Reg8: 14, Reg8: 4, UInt8: 58>
+==> 0000000f: <LoadFromEnvironment>: <Reg8: 10, Reg8: 4, UInt8: 59>
+==> 00000013: <GetParentEnvironment>: <Reg8: 4, UInt8: 1>
+==> 00000016: <LoadFromEnvironment>: <Reg8: 4, Reg8: 4, UInt8: 42>
+==> 0000001a: <GetById>: <Reg8: 5, Reg8: 4, UInt8: 0, string_id: 55562>  # String: 'startScan' (Identifier)
+==> 00000020: <LoadConstInt>: <Reg8: 12, Imm32: 1000>
+==> 00000026: <LoadConstNull>: <Reg8: 13>
+==> 00000028: <LoadConstUndefined>: <Reg8: 3>
+==> 0000002a: <NewArray>: <Reg8: 15, UInt16: 0>
+==> 0000002e: <LoadConstString>: <Reg8: 9, string_id: 41369>  # String: 'Off' (Identifier)
+==> 00000032: <StrictNeq>: <Reg8: 11, Reg8: 10, Reg8: 9>
+==> 00000036: <LoadConstUndefined>: <Reg8: 18>
+==> 00000038: <Call>: <Reg8: 4, Reg8: 5, UInt8: 8>
+==> 0000003c: <Ret>: <Reg8: 3>
+~~~
 
 ## Raw HBC function #15056 — Public manager wrapper: startScan
 
