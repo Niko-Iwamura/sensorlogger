@@ -148,6 +148,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [ZIP temporary path and final move audit — 1.72](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md)
 - [Data-integrity validation versus product limits — 1.72](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md)
 - [Record-on-Boot Settings closure chain — 1.72](RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md)
+- [Static coverage gap audit — remaining 1.72 static work](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md)
 - [P0-A writer cleanup and stop serialization audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md)
 - [P0-B checkpoint and segment rebuild contract](P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md)
 - [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md)
