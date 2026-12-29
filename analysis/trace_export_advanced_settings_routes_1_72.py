@@ -79,31 +79,54 @@ def main() -> None:
             "",
         ])
 
-    # Include the following dependency-module registrations. ExportScreen
-    # (module #2921) receives module #2922 as its reusable advanced-settings
-    # navigation row; this is the likely owner of the actual child-route action.
-    report.extend(["## ExportScreen dependency-module continuation", ""])
-    module_hits = [
-        i for i in range(export_hits[0], min(len(lines), export_hits[0] + 12000))
-        if re.search(r"r7 = 2922;|r7 = 2921;", lines[i])
+    # Locate ExportScreen's own module initializer and its imported component
+    # bindings. The registration of the next module is not its dependency table.
+    report.extend(["## ExportScreen enclosing module initializer", ""])
+    prelude_start = max(0, export_hits[0] - 6500)
+    prelude = lines[prelude_start:export_hits[0] + 60]
+    module_ids = [
+        (n + prelude_start, line.strip())
+        for n, line in enumerate(prelude)
+        if re.search(r"r7 = 2920;|r7 = 2921;|r7 = 2922;", line)
     ]
-    for index in module_hits[:12]:
-        report.extend([
-            f"### Module registration marker at source line {index + 1}",
-            "",
-            "~~~text",
-            window(lines, index, 18, 1800),
-            "~~~",
-            "",
-        ])
-        lo, hi = max(0, index - 20), min(len(lines), index + 1800)
-        markers = [
-            (n, line.strip()) for n, line in enumerate(lines[lo:hi], lo)
-            if "Original name:" in line
+    report.append(f"Scanned source lines {prelude_start + 1}–{export_hits[0] + 60}.")
+    report.append("Module registration ID candidates in this window:")
+    report.extend(f"- Line {n + 1}: {line}" for n, line in module_ids)
+    report.append("")
+    marker_lines = [
+        (n + prelude_start, line.strip())
+        for n, line in enumerate(prelude)
+        if "Original name:" in line
+    ]
+    report.append("Function markers in the enclosing initializer:")
+    report.extend(f"- Line {n + 1}: {line[:260]}" for n, line in marker_lines[-180:])
+    report.append("")
+    report.extend([
+        "### Complete prelude / dependency registration context",
+        "",
+        "~~~text",
+        window(lines, export_hits[0], 6500, 60),
+        "~~~",
+        "",
+    ])
+
+    # Include the nearby component module definitions to locate a helper
+    # consuming the screen/navigation props passed by ExportScreen.
+    report.extend(["## Nearby imported component module definitions", ""])
+    for module_id in (2920, 2921, 2922):
+        found = [
+            i for i, line in enumerate(lines)
+            if re.search(rf"r7 = {module_id};", line)
         ]
-        report.append("Function markers in this module window:")
-        report.extend(f"- Line {n + 1}: {marker[:240]}" for n, marker in markers[:120])
-        report.append("")
+        for n, index in enumerate(found[:6], 1):
+            report.extend([
+                f"### Module ID {module_id}, occurrence {n}, source line {index + 1}",
+                "",
+                "~~~text",
+                window(lines, index, 10, 800),
+                "~~~",
+                "",
+            ])
 
     # Route-name / option producer census with enclosing component markers.
     report.extend(["## Global route and option-name census", ""])
