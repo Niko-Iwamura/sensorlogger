@@ -179,6 +179,10 @@ def main() -> None:
     root_run_line = find_line(
         root_channel_lines, lambda s: "Su.run(cmd, true, 4000)" in s
     )
+    root_channel_count = sum(1 for line in root_channel_lines if "isRoot = true" in line)
+    if root_channel_count == 0:
+        raise AssertionError("No root channels found; timeout budget cannot be calculated.")
+    nominal_first_root_pass_timeout_ms = 4000 * (1 + root_channel_count)
     su_timeout_sleep = find_line(su_lines, lambda s: "Thread.sleep(timeoutMs)" in s)
     su_timeout_destroy = find_line(su_lines, lambda s: "p.destroy()" in s)
     if not join_line < flush_all < manifest_line < close_all < writer_failure_scan < writers_clear:
@@ -279,7 +283,7 @@ The current root poll path is statically linked as follows:
 - Stop calls `pt.join(1500)` at line {join_line}. Between that timed join and the first writer flush at line {flush_all}, there is no second join or `isAlive` barrier (**barrier present: {stop_barrier_present}**).
 - The stop finalization sequence is: flush {flush_all}, write manifest {manifest_line}, close writers {close_all}, scan `ioFailure` {writer_failure_scan}, then clear `writers` {writers_clear}.
 
-A single root command has a configured four-second timeout, already longer than the 1.5-second join; a poll pass can execute multiple channel commands sequentially. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
+A single root command has a configured four-second timeout, already longer than the 1.5-second join. The current source defines {root_channel_count} root channels; on the first successful root poll, the configured timeout windows can total {nominal_first_root_pass_timeout_ms // 1000} seconds (the 4-second root check plus one 4-second command window for each channel), because the commands are sampled sequentially. This is a sum of configured timeout windows, not a guaranteed wall-clock maximum; process destruction and output draining affect actual completion time. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
 
 That permits several timing-dependent outcomes:
 
@@ -325,6 +329,7 @@ The larger P0-A requirements remain: writer ownership across source rejection, p
     print(f"BufferedWriter probe: {probe_output}")
     print(f"Location partial rollback present: {location_cleanup}")
     print(f"Root command timeout line: {root_run_line} (4000 ms)")
+    print(f"Root channels: {root_channel_count}; first-pass configured timeout windows: {nominal_first_root_pass_timeout_ms} ms")
     print(f"Post-join stop barrier present: {stop_barrier_present}")
     print(f"Poller write/manifest/close/failure-scan order: {poll_write}/{manifest_line}/{close_all}/{writer_failure_scan}")
 
