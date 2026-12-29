@@ -24016,6 +24016,107 @@ The following windows are retained intact so that callers, guards, state setters
    531205:             r7['setProximityLock'] = r3;
 ~~~
 
+### Potential module-295 assignment context; distinguish ordinary numeric constants from Metro registration — pseudo-source 146,990–147,085
+
+~~~text
+   146990:                 r1 = '\n\nURL: ';
+   146991:                 r0 = a0;
+   146992:                 r1 = r3.bind(r1)(r0, r2, r4);
+   146993:                 r0 = "Cannot connect to Expo CLI.\n\nTry the following to fix the issue:\n- Ensure that Expo dev server is running and available on the same network\n- Ensure that your device/emulator is connected to your machine and has USB debugging enabled - run 'adb devices' to see a list of connected devices\n- If you're on a physical device connected to the same machine, run 'adb reverse tcp:8081 tcp:8081' to forward requests from your device";
+   146994:                 r0 = r0 + r1;
+   146995:                 return r0;
+   146996:             };
+   146997:             r5['getConnectionError'] = r4;
+   146998:             r4 = function(a0) { // Original name: handleCompileError, environment: r2
+   146999:                 _fun5335: for(var _fun5335_ip = 0; ; ) switch(_fun5335_ip) {
+   147000: case 0:
+   147001:                     r1 = a0;
+   147002:                     r0 = null;
+   147003:                     if(!(r1 !== r0)) { _fun5335_ip = 126; continue _fun5335 }
+   147004: case 9:
+   147005:                     r3 = _closure0_slot0;
+   147006:                     r2 = _closure0_slot1;
+   147007:                     r2 = r2[r4];
+   147008:                     r0 = undefined;
+   147009:                     r2 = r3.bind(r0)(r2);
+   147010:                     r3 = r2.NativeExceptionsManager;
+   147011:                     r2 = r3;
+   147012:                     if(!r2) { _fun5335_ip = 49; continue _fun5335 }
+   147013: case 43:
+   147014:                     r2 = r3.dismissRedbox;
+   147015: case 49:
+   147016:                     if(!r2) { _fun5335_ip = 62; continue _fun5335 }
+   147017: case 52:
+   147018:                     r2 = r3.dismissRedbox;
+   147019:                     r2 = r2.bind(r3)();
+   147020: case 62:
+   147021:                     r2 = _closure0_slot2;
+   147022:                     r3 = r2.LogBox;
+   147023:                     r2 = r3.addException;
+   147024:                     r4 = _closure0_slot4;
+   147025:                     r7 = r4.HMRMetroBuildError;
+   147026:                     r10 = r1.message;
+   147027:                     r9 = r1.type;
+   147028:                     r8 = r1.cause;
+   147029:                     r4 = Object.create(r7.prototype);
+   147030:                     r11 = r4;
+   147031:                     r1 = new r12[r7](r11, r10, r9, r8);
+   147032:                     r1 = r1 instanceof Object ? r1 : r4;
+   147033:                     r1 = r2.bind(r3)(r1);
+   147034:                     return r0;
+   147035: case 126:
+   147036:                     r0 = undefined;
+   147037:                     return r0;
+   147038:                 }
+   147039:             };
+   147040:             r5['handleCompileError'] = r4;
+   147041:             r4 = r1[r0];
+   147042:             r4 = r3.bind(r0)(r4);
+   147043:             var _closure0_slot2 = r4;
+   147044:             r4 = r1[r1];
+   147045:             r4 = r3.bind(r0)(r4);
+   147046:             r4 = r1[r2];
+   147047:             r6 = r3.bind(r0)(r4);
+   147048:             if(!r6) { _fun301_ip = 174; continue _fun301 }
+   147049: case 163:
+   147050:             r5 = r6.__esModule;
+   147051:             r4 = r6;
+   147052:             if(r5) { _fun301_ip = 187; continue _fun301 }
+   147053: case 174:
+   147054:             r5 = {'default': null};
+   147055:             r5[0] = r6;
+   147056:             r4 = r5;
+   147057: case 187:
+   147058:             var _closure0_slot3 = r4;
+   147059:             r1 = r1[r3];
+   147060:             r1 = r3.bind(r0)(r1);
+   147061:             var _closure0_slot4 = r1;
+   147062:             return r0;
+   147063:         }
+   147064:     };
+   147065:     r6 = r9.bind(r2)(r6, r8, r7);
+   147066:     r9 = r0.__d;
+   147067:     r8 = 295;
+   147068:     r7 = [32, 25, 296, 303, 415, 90, 363, 381, 423, 424, 429, 435, 437, 314, 127, 443, 297, 445, 425, 390, 412, 416, 450, 304, 229, 455, 456, 315, 316, 457, 228, 458, 459, 460, 465, 466, 467, 468, 470, 472, 469, 430, 474, 208, 317, 271, 221, 477, 85, 237, 481, 114, 300, 89, 484, 485, 487, 88, 490, 331, 41, 440, 402, 403, 491, 496, 215, 62, 185, 26, 184, 498, 500, 87, 50, 68, 503, 65, 58, 301, 506, 235, 507, 509, 232, 29, 512, 24, 100, 515, 516, 517, 518, 307, 426, 519, 520, 523];
+   147069:     r6 = function(a0, a1, a2, a3, a4, a5, a6) {
+   147070:         r4 = a1;
+   147071:         var _closure0_slot0 = r4;
+   147072:         r2 = a4;
+   147073:         r3 = a6;
+   147074:         var _closure0_slot1 = r3;
+   147075:         r5 = r3[r0];
+   147076:         r0 = undefined;
+   147077:         r5 = r4.bind(r0)(r5);
+   147078:         r5 = r5.default;
+   147079:         var _closure0_slot2 = r5;
+   147080:         r3 = r3[r1];
+   147081:         r3 = r4.bind(r0)(r3);
+   147082:         r3 = {};
+   147083:         r5 = 'ActivityIndicator';
+   147084:         r4 = function() { // Original name: get ActivityIndicator, environment: r1
+   147085:             r2 = _closure0_slot0;
+~~~
+
 ### Pako/Deflate module wrapper and exports — pseudo-source 1,416,800–1,418,350
 
 ~~~text
@@ -51174,11 +51275,13 @@ The following windows are retained intact so that callers, guards, state setters
 
 The native sensor wrapper imports module 295 as its first dependency and exposes compress/decompress wrappers. The following scan preserves every direct module-id assignment candidate so the imported module can be identified without guessing from bundle-wide package presence.
 
-### Direct assignments to module ID 295: 0
+### Direct assignments to module ID 295: 1
 
+- Source line 147,067: r8 = 295;
 
-### Direct assignments to module ID 1316: 0
+### Direct assignments to module ID 1316: 1
 
+- Source line 531,951: r7 = 1316;
 
 ## 2. Whole-bundle reference census
 
