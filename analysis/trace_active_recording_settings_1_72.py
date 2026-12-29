@@ -28,7 +28,7 @@ WINDOWS = [
     (568_900, 570_550, "Configuration decoder, export serializer and restore implementation"),
     (689_350, 689_430, "Deep-link config URL dispatch and prefix handling"),
     (689_700, 689_830, "Deep-link configuration restore caller and notification prompt"),
-    (695_920, 696_100, "Notification permission prompt helper"),
+    (694_500, 696_250, "Notification configuration helpers and their captured dependencies"),
     (1_149_900, 1_150_450, "Study configuration export/restore action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
     (1_183_000, 1_183_650, "Configuration clipboard copy and restore Settings handlers"),
