@@ -133,6 +133,47 @@ def main() -> None:
     not_found = [fid for fid in preferred_ids if fid not in available_ids]
     creator_windows = render_creator_windows(hbc, (3020, 21612, 21618, 30366, 30372, 35908, 35911, 38117, 39139, 39638))
 
+    # Assert the exact slot-77 holder chain, not merely matching slot numbers.
+    raw = {fid: get_function(hbc, fid) for fid in preferred_ids if fid in available_ids}
+    required = {
+        3020: (
+            r"<CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>",
+            r"<CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>",
+        ),
+        35908: (
+            r"<GetParentEnvironment>: <Reg8: 48, UInt8: 1>",
+            r"<StoreToEnvironment>: <Reg8: 1, UInt8: 20, Reg8: 48>",
+            r"<CreateEnvironment>: <Reg8: 66, Reg8: 48, UInt32: 77>",
+            r"<StoreToEnvironment>: <Reg8: 1, UInt8: 19, Reg8: 66>",
+            r"<StoreToEnvironment>: <Reg8: 59, UInt8: 77, Reg8: 58>",
+        ),
+        35911: (
+            r"<GetParentEnvironment>: <Reg8: 7, UInt8: 1>",
+            r"<CreateEnvironment>: <Reg8: 5, Reg8: 7, UInt32: 7>",
+            r"<CreateClosure>: <Reg8: 5, Reg8: 5, function_id: 38117>",
+        ),
+        38117: (
+            r"<GetParentEnvironment>: <Reg8: 1, UInt8: 0>",
+            r"<CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39139>",
+        ),
+        39139: (
+            r"<CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>",
+            r"<CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39638>",
+        ),
+        39638: (
+            r"<GetParentEnvironment>: <Reg8: 8, UInt8: 1>",
+            r"<GetEnvironment>: <Reg8: 7, Reg8: 8, UInt8: 1>",
+            r"<LoadFromEnvironment>: <Reg8: 9, Reg8: 7, UInt8: 77>",
+            r"<LoadFromEnvironment>: <Reg8: 9, Reg8: 7, UInt8: 14>",
+            r"<StoreNPToEnvironment>: <Reg8: 7, UInt8: 77, Reg8: 9>",
+        ),
+    }
+    for fid, patterns in required.items():
+        body = raw.get(fid, "")
+        missing = [pattern for pattern in patterns if not re.search(pattern, body)]
+        if missing:
+            raise RuntimeError(f"Interval Tone environment proof failed in function #{fid}: {missing}")
+
     report = [
         "# Interval Tone timer ownership and stop cleanup — raw HBC audit (Android 1.72)",
         "",
@@ -162,12 +203,14 @@ def main() -> None:
         "",
         "## Mapped findings and evidence boundary",
         "",
-        "1. Raw-HBC start generator #35908 replaces any previously held Interval Tone timer before installing a new one. At offsets 0x0968–0x0981 it checks the existing slot-77 value, loads the timer environment, obtains clearIntervalBg from slot 14, and calls it with the slot-77 token.",
-        "2. The same start generator then obtains setIntervalBg from slot 14 of the timer environment, creates the periodic callback, calls setIntervalBg, and stores the returned token to slot 77 of that environment (offsets 0x0986–0x09ab).",
-        "3. Raw-HBC stop generator #39638 contains a separate cleanup path. At offsets 0x035b–0x0397 it follows GetParentEnvironment/GetEnvironment, reads slot 77 from the resulting environment, obtains clearIntervalBg from slot 14, calls it with that token, and writes null back to slot 77. Therefore a stop-time clear path is present; the earlier conclusion that no stop-time clear exists is withdrawn.",
-        "4. Creator evidence shows outer function #3020 creates both wrapper closures #21612 (runRecordingStart) and #21618 (toggleRecordingEnd) using the same environment register r6. The start and stop chains then diverge: #21612 → #30366 → #35908, while #21618 → #30372 → #35911 → #38117 → #39139 → #39638.",
+        "1. Raw-HBC start generator #35908 snapshots Interval Tone seconds and type, then creates the periodic background timer. The returned timer token is stored at environment slot 77; the callback captures the nested recording-start environment, while the token is owned by the shared LoggerScreen component environment.",
+        "2. The timer replacement branch at offsets 0x0968–0x0981 reads the existing token from that same component-environment slot 77, obtains clearIntervalBg from component-environment slot 14 and calls it with the token. The new setIntervalBg call uses the same slot-14 timer API and stores its returned token back to component-environment slot 77 at 0x09ab.",
+        "3. Stop generator #39638 resolves the component environment through the explicit chain GetParentEnvironment(depth 1) → GetEnvironment(parent depth 1). At offsets 0x037b–0x0397 it reads component-environment slot 77, obtains clearIntervalBg from slot 14, calls it with that exact token and writes null back to slot 77.",
+        "4. Creator evidence shows #3020 creates both wrapper closures #21612 (runRecordingStart) and #21618 (toggleRecordingEnd) from the same component environment register r6. The complete start chain is #21612 → #30366 → #35908. The stop chain is #21618 → #30372 → #35911 → #38117 → #39139 → #39638.",
         "",
-        "**Remaining identity question: PARTIAL.** The start generator loads its timer-holder environment from its lexical-parent slot 20 and stores the new token in that environment's slot 77. The stop generator reaches its cleanup environment through a GetParentEnvironment/GetEnvironment chain and clears that environment's slot 77. The current creator and body windows prove a shared outer wrapper owner and a real stop-clear operation, but they do not prove that the start-side holder object is identical to the stop-side environment register r7. Do not claim either a confirmed missing cleanup or confirmed clearing of the same timer token. A device fixture should observe whether Interval Tone fires after stop and whether a subsequent start leaves more than one active timer.",
+        "**Shared timer-holder identity: STATIC CLOSED.** Start and stop target the same environment object, not merely equal slot numbers. In #35908, GetParentEnvironment r48,1 resolves the component environment; the generator stores that reference in its local frame slot 20 and creates a nested environment in slot 19 with the component environment as parent. The timer setup loads the component environment from slot 20, uses its slot 14 timer API and writes the returned token to its slot 77. In the stop chain, #35911 resolves that same component environment as the parent of its generator environment and creates the end-callback environment beneath it. #38117/#39139 preserve that ancestry; #39638 first resolves the end-callback environment, then walks one parent to the component environment. Its clear/null operations therefore act on the exact component-environment slot 77 written by #35908. Hermes GetParentEnvironment/GetEnvironment depth semantics are recorded against the bytecode reference at https://p1sec.github.io/hermes-dec/opcodes_table.html. This closes the static holder-identity question; it does not demonstrate device scheduling or cancellation timing.",
+        "",
+        "**Runtime boundary retained:** #39638 reaches the clear path only after the awaited recording-manager stop succeeds. If stopRecording rejects, its catch/rethrow bypasses this later cleanup section. Device validation should still check cue timing after a successful stop and the state after a failed stop; do not describe the successful-path identity proof as unconditional cleanup on every failure path.",
         "",
         "## Creator closure environments",
         "",
