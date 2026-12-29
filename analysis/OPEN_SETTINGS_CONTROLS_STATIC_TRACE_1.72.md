@@ -190,6 +190,87 @@
    572875:                     r0 = null;
 ~~~
 
+### Annotation Presets getter default and persisted-state setter — pseudo-source 572,950–573,025
+
+~~~text
+   572950:             r6['getAccentColor'] = r8;
+   572951:             r8 = function(a0, a1) { // Original name: setAccentColor
+   572952:                 r2 = {'accent': null};
+   572953:                 r1 = a1;
+   572954:                 r2[0] = r1;
+   572955:                 r0 = undefined;
+   572956:                 r1 = a0;
+   572957:                 r1 = r1.bind(r0)(r2);
+   572958:                 return r1;
+   572959:             };
+   572960:             r6['setAccentColor'] = r8;
+   572961:             r8 = function(a0) { // Original name: getSensorSectionOrder, environment: r3
+   572962:                 _fun13782: for(var _fun13782_ip = 0; ; ) switch(_fun13782_ip) {
+   572963: case 0:
+   572964:                     r3 = a0;
+   572965:                     r0 = null;
+   572966:                     r1 = r3 == r0;
+   572967:                     r2 = undefined;
+   572968:                     if(r1) { _fun13782_ip = 20; continue _fun13782 }
+   572969: case 14:
+   572970:                     r2 = r3.sensorSectionOrder;
+   572971: case 20:
+   572972:                     if(!(r2 == r0)) { _fun13782_ip = 31; continue _fun13782 }
+   572973: case 24:
+   572974:                     r2 = _closure0_slot46;
+   572975: case 31:
+   572976:                     return r2;
+   572977:                 }
+   572978:             };
+   572979:             r6['getSensorSectionOrder'] = r8;
+   572980:             r8 = function(a0, a1) { // Original name: setSensorSectionOrder
+   572981:                 r2 = {'sensorSectionOrder': null};
+   572982:                 r1 = a1;
+   572983:                 r2[0] = r1;
+   572984:                 r0 = undefined;
+   572985:                 r1 = a0;
+   572986:                 r1 = r1.bind(r0)(r2);
+   572987:                 return r1;
+   572988:             };
+   572989:             r6['setSensorSectionOrder'] = r8;
+   572990:             r8 = function(a0) { // Original name: getAnnotationPresets
+   572991:                 _fun13784: for(var _fun13784_ip = 0; ; ) switch(_fun13784_ip) {
+   572992: case 0:
+   572993:                     r3 = a0;
+   572994:                     r0 = null;
+   572995:                     r1 = r3 == r0;
+   572996:                     r2 = undefined;
+   572997:                     if(r1) { _fun13784_ip = 20; continue _fun13784 }
+   572998: case 14:
+   572999:                     r2 = r3.annotationPresets;
+   573000: case 20:
+   573001:                     if(!(r2 == r0)) { _fun13784_ip = 34; continue _fun13784 }
+   573002: case 24:
+   573003:                     r2 = ['My Annotation 1', 'My Annotation 2'];
+   573004: case 34:
+   573005:                     return r2;
+   573006:                 }
+   573007:             };
+   573008:             r6['getAnnotationPresets'] = r8;
+   573009:             r8 = function(a0, a1) { // Original name: setAnnotationPresets
+   573010:                 r2 = {'annotationPresets': null};
+   573011:                 r1 = a1;
+   573012:                 r2[0] = r1;
+   573013:                 r0 = undefined;
+   573014:                 r1 = a0;
+   573015:                 r1 = r1.bind(r0)(r2);
+   573016:                 return r1;
+   573017:             };
+   573018:             r6['setAnnotationPresets'] = r8;
+   573019:             r8 = function(a0) { // Original name: getCheckpoint
+   573020:                 _fun13786: for(var _fun13786_ip = 0; ; ) switch(_fun13786_ip) {
+   573021: case 0:
+   573022:                     r3 = a0;
+   573023:                     r0 = null;
+   573024:                     r1 = r3 == r0;
+   573025:                     r2 = undefined;
+~~~
+
 ### OrderAnnotations component, row handlers, drag completion, and adjacent sampling component — pseudo-source 1,176,100–1,176,470
 
 ~~~text
@@ -1541,7 +1622,26 @@
   1447580:                     r64 = r51;
 ~~~
 
-## 2. Whole-bundle identifier census
+## 2. Static source-to-effect conclusions
+
+### ST-05 — Location Prewarm and LocationNavigation
+
+- Location Prewarm defaults to false. Its Settings row is rendered only when the original app prewarm feature flag is unlocked; that product gate is not a rebuild requirement.
+- LoggerScreen effect dependencies include the Prewarm value, Location sensor enabled state, screen focus, and one additional captured guard. It starts only when Prewarm and Location are enabled, the screen is focused, and the guard permits it.
+- The async path calls getForegroundPermissionsAsync() and starts watchPositionAsync() only when permission status is granted. No permission-request API is called by this path.
+- The watcher uses High accuracy, timeInterval 1000 ms, and distanceInterval 0. Its callback reads reported accuracy and updates the displayed prewarming accuracy.
+- Cleanup marks the effect inactive and removes the captured location subscription. The watcher is separate from the native recording Location provider and does not establish a change to recording sample cadence.
+- getLocationNavigation defaults to false. The whole-bundle census below finds only its definition/registration, one Settings-component getter read whose result is overwritten immediately, and one Logger-start read whose result is overwritten before subsequent descriptor handling. setLocationNavigation has no recovered callsite beyond its definition/registration. No visible local Settings row or effective local consumer is recovered. Classify it as inert legacy/compatibility state, not an active Android feature.
+
+### ST-06 — Annotation Presets reorder/delete
+
+- OrderAnnotations reads persisted preset strings, maps them to draggable row objects, and enables dragging only outside Study mode.
+- onDragEnd maps the reordered rows back to strings and calls setAnnotationPresets(stateUpdater, strings). This is the exact persisted-state setter, not merely a local component-state change.
+- The delete icon opens a confirmation alert with Cancel and Delete actions. Cancel performs no state mutation. Confirm filters the selected name from the current list and calls the same setAnnotationPresets helper.
+- The getter returns the default two presets only when the stored value is null/missing. Deleting the final preset therefore stores and preserves an empty array; it does not restore defaults.
+- The Add flow is separate. Its duplicate/length checks and original three-preset product cap do not limit reorder/delete semantics and must not be copied into the rebuild.
+
+## 3. Whole-bundle identifier census
 
 The following counts include function declarations, property registration, and callsites. Use the source windows above to distinguish those roles; a getter/setter definition alone is not evidence of a UI control or a live consumer.
 
@@ -1556,13 +1656,13 @@ The following counts include function declarations, property registration, and c
 | OrderAnnotations | 1 | 1176207 |
 | onDragEnd | 23 | 1175906, 1175987, 1176046, 1176153, 1176221, 1176397, 1187491, 1188800, 1189272, 1189291, 1191230, 1395299, 1395320, 1395481, 1395517, 1474325, 1474336, 1527149, 1527153, 1544349, 1544375, 1545044, 1545086 |
 
-## 3. Interpretation guardrails
+## 4. Interpretation guardrails
 
 - Location Prewarm is a separate Settings preference and LoggerScreen focus effect. Do not equate its watcher with the recording Location provider or claim it changes recording cadence without a traced consumer.
 - LocationNavigation must be classified from the full getter/setter/consumer census, not from its preference name or the presence of a clean-install default.
 - Annotation Presets reorder/delete completion requires joining the OrderAnnotations callbacks to the exact persisted-state setter. The Add flow is separate and must not be used as evidence for reorder/delete.
 - Original subscription/quota/preset caps are product restrictions and are not rebuild requirements.
 
-## 4. Runtime boundary
+## 5. Runtime boundary
 
 Permission prompts, actual foreground watcher delivery, accuracy updates, effect timing during route transitions, drag gestures, delete confirmation behavior, and persisted-state behavior on device remain runtime questions unless a separate recorded fixture establishes them.
