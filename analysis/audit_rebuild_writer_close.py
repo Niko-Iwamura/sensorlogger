@@ -145,6 +145,15 @@ def main() -> None:
         if "writers.values.forEach { it.close() }" in service_lines[n - 1]
     )
 
+    location_start = find_line(service_lines, lambda s: s.strip() == "val locDef = locationDef")
+    gps_request = next(n for n in range(location_start, len(service_lines) + 1) if "LocationManager.GPS_PROVIDER" in service_lines[n - 1])
+    network_request = next(n for n in range(gps_request, len(service_lines) + 1) if "LocationManager.NETWORK_PROVIDER" in service_lines[n - 1])
+    location_catch = next(n for n in range(network_request, len(service_lines) + 1) if "} catch (_: SecurityException) {" in service_lines[n - 1])
+    location_writer_remove = next(n for n in range(location_catch, len(service_lines) + 1) if "writers.remove(locDef.key)" in service_lines[n - 1])
+    location_cleanup = any("locationManager.removeUpdates(this)" in service_lines[n - 1] for n in range(location_catch, location_writer_remove + 1))
+    stop_location_cleanup = next(n for n in range(stop_decl, len(service_lines) + 1) if "locationManager.removeUpdates(this)" in service_lines[n - 1])
+    callback_writer_guard = find_line(service_lines, lambda s: "val writer = writers[def.key] ?: return" in s)
+
     probe_output, java_version = probe_buffered_writer()
     q = chr(96)
     changed_text = "\n".join(f"- {q}{p}{q}" for p in changed_paths) if changed_paths else "- No changed paths."
@@ -216,7 +225,17 @@ RecordingService.stopRecording() begins at line {stop_decl}. The current method 
 
 {chr(10).join(f"- {q}{item}{q}" for item in stop_calls)}
 
-The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership. This supplement does not replace those findings.
+The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership.
+
+## Additional finding — Location provider registration has no partial rollback
+
+The current Service registers GPS first (line {gps_request}) and Network second (line {network_request}) in the same `try` block. A `SecurityException` from the second request enters the shared catch at line {location_catch}; the catch removes the Location writer at line {location_writer_remove}, but a source-block check finds `removeUpdates(this)` in that catch: **{location_cleanup}**. The eventual stop-time cleanup does call `removeUpdates(this)` at line {stop_location_cleanup}.
+
+Consequently, if GPS registration succeeds and the later Network request throws, the earlier GPS listener is not rolled back at the failure point. The writer is removed, and the Location callback's writer lookup at line {callback_writer_guard} returns early when it cannot find that key. The already-registered listener may therefore continue delivering callbacks until the recording is stopped, while no Location CSV receives them.
+
+**Impact boundary:** this is a source-level partial-initialization path, not proof that a particular Android device/provider will produce the exception sequence. The defect is the absence of rollback in the catch after sequential registrations.
+
+Required correction: track/undo registrations on partial failure (or call `removeUpdates(this)` in the failure branch), close/retain the rejected Location writer rather than discard it, and record the Location source failure. Add a deterministic fixture where GPS registration succeeds and the Network registration throws; assert the GPS listener is removed, the writer is closed and other sources remain active.
 
 ## Required correction and regression tests
 
@@ -240,6 +259,7 @@ The larger P0-A requirements remain: writer ownership across source rejection, p
     print(f"Changed paths since baseline: {len(changed_paths)}")
     print(f"Kotlin/app implementation changes: {len(implementation_changes)}")
     print(f"BufferedWriter probe: {probe_output}")
+    print(f"Location partial rollback present: {location_cleanup}")
 
 
 if __name__ == "__main__":
