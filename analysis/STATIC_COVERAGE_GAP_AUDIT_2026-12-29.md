@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-30 (refreshed; filename retained for link stability)  
 **Audited branch:** `inspect-original-apks`  
-**Audited HEAD:** `1a373b268f6c2dada6f8cb8ba9ece73c2eeaa002`  
+**Audited HEAD:** `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`  
 **Target:** Android Sensor Logger 1.72 only.
 
 ## Executive result
