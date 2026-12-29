@@ -1,6 +1,6 @@
 # Active-recording settings effect matrix — Android 1.72
 
-**Status: STATIC PARTIAL.** This report classifies whether local settings are consumed by an already-running recording path, merely read when that path starts, or remain unresolved. It does not claim device/runtime validation.
+**Status: STATIC CALLER CENSUS CLOSED / RUNTIME EFFECTS OPEN.** This report classifies whether local settings are consumed by an already-running recording path, merely read when that path starts, or have no recovered active-session edge. Every named local caller/consumer path in this matrix has been investigated; the unproven mid-session effects are device/runtime questions, not a remaining generic static-search backlog. This report does not claim device/runtime validation.
 
 **Scope:** original Android 1.72 only. This is a rebuild-semantics investigation, not a requirement to reproduce subscription gates, quotas, preset lists, fixed input bounds, format restrictions or other product-imposed limits.
 
