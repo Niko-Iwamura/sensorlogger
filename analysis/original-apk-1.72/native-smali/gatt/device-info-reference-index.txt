@@ -1,1 +1,260 @@
-/home/runner/work/_temp/apktool-1.72/smali_classes2/l.smali:520:        -0x18a2a246
+/home/runner/work/_temp/apktool-1.72/smali/ss0.smali:2475:    check-cast v4, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali/ss0.smali:2487:    invoke-virtual {v4, v5}, Landroid/bluetooth/BluetoothGattCharacteristic;->setValue([B)Z
+/home/runner/work/_temp/apktool-1.72/smali/ss0.smali:2492:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getWriteType()I
+/home/runner/work/_temp/apktool-1.72/smali/ss0.smali:2525:    iget-object v1, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ss0.smali:2529:    invoke-virtual {v1, v4}, Landroid/bluetooth/BluetoothGatt;->writeCharacteristic(Landroid/bluetooth/BluetoothGattCharacteristic;)Z
+/home/runner/work/_temp/apktool-1.72/smali/y4.smali:1496:    const-class v1, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2559:    iget-object v6, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2572:    invoke-virtual {v6, v4}, Landroid/bluetooth/BluetoothGatt;->getService(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2580:    invoke-static {v4, v5}, Lit/innove/h;->h(Landroid/bluetooth/BluetoothGattService;Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2650:    invoke-virtual {v4, p0}, Landroid/bluetooth/BluetoothGattCharacteristic;->getDescriptor(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2710:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattDescriptor;->getPermissions()I
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2787:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/gb1.smali:2791:    invoke-virtual {p0, v4}, Landroid/bluetooth/BluetoothGatt;->readDescriptor(Landroid/bluetooth/BluetoothGattDescriptor;)Z
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:505:    iget-object v4, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:518:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGatt;->disconnect()V
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:527:    iget-object v3, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:531:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothGatt;->close()V
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:536:    iput-object v2, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:540:    iget-object v2, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:544:    invoke-virtual {v0, v2, v1}, Lit/innove/h;->k(Landroid/bluetooth/BluetoothDevice;I)V
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:576:    iget-object v3, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/c63.smali:584:    invoke-virtual {v0, v3, v4}, Lit/innove/h;->k(Landroid/bluetooth/BluetoothDevice;I)V
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:426:    check-cast v3, Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:621:    invoke-virtual/range {v16 .. v16}, Landroid/bluetooth/BluetoothGatt;->getServices()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:658:    check-cast v18, Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:674:    invoke-virtual/range {v18 .. v18}, Landroid/bluetooth/BluetoothGattService;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:699:    invoke-virtual/range {v18 .. v18}, Landroid/bluetooth/BluetoothGattService;->getCharacteristics()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:736:    check-cast v20, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:760:    invoke-virtual/range {v18 .. v18}, Landroid/bluetooth/BluetoothGattService;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:789:    invoke-virtual/range {v20 .. v20}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:874:    invoke-virtual/range {v20 .. v20}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:999:    invoke-virtual/range {v20 .. v20}, Landroid/bluetooth/BluetoothGattCharacteristic;->getPermissions()I
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1019:    invoke-virtual/range {v20 .. v20}, Landroid/bluetooth/BluetoothGattCharacteristic;->getPermissions()I
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1201:    invoke-virtual/range {v20 .. v20}, Landroid/bluetooth/BluetoothGattCharacteristic;->getDescriptors()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1238:    check-cast v10, Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1250:    invoke-virtual {v10}, Landroid/bluetooth/BluetoothGattDescriptor;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1275:    invoke-virtual {v10}, Landroid/bluetooth/BluetoothGattDescriptor;->getValue()[B
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1287:    invoke-virtual {v10}, Landroid/bluetooth/BluetoothGattDescriptor;->getValue()[B
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1340:    invoke-virtual {v10}, Landroid/bluetooth/BluetoothGattDescriptor;->getPermissions()I
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1360:    invoke-virtual {v10}, Landroid/bluetooth/BluetoothGattDescriptor;->getPermissions()I
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1855:    check-cast v2, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1903:    invoke-virtual {v1, v2, v0, v5}, Lit/innove/h;->e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali/sj.smali:1981:    invoke-virtual {v2}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1723:    iget-object v9, v1, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1744:    const-string v5, " Is Or Greater than M $mBluetoothDevice"
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1810:    invoke-static {v9, v0, v1, v2}, Lxx4;->i(Landroid/bluetooth/BluetoothDevice;Landroid/content/Context;Landroid/bluetooth/BluetoothGattCallback;I)Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1818:    iput-object v0, v1, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1826:    invoke-virtual {v9, v0, v4, v1, v2}, Landroid/bluetooth/BluetoothDevice;->connectGatt(Landroid/content/Context;ZLandroid/bluetooth/BluetoothGattCallback;I)Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1834:    iput-object v0, v1, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1842:    iget-object v0, v1, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/ro0.smali:1863:    const-string v0, "BluetoothGatt is null"
+/home/runner/work/_temp/apktool-1.72/smali/g65.smali:7:.method public static bridge synthetic a(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali/g65.smali:11:    invoke-virtual {p0, p1, p2}, Landroid/bluetooth/BluetoothGatt;->writeDescriptor(Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali/g65.smali:792:.method public static bridge synthetic o(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali/g65.smali:796:    invoke-virtual {p0, p1, p2}, Landroid/bluetooth/BluetoothGatt;->writeDescriptor(Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:391:    check-cast v1, Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:403:    iput-object v1, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:415:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothGatt;->close()V
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:446:    iget-object p0, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:462:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:514:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:557:    iget-object v3, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:561:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:673:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:681:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGatt;->disconnect()V
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:686:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:690:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGatt;->close()V
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:699:    iput-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:703:    iget-object p0, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali/y76.smali:707:    invoke-virtual {v0, p0, v1}, Lit/innove/h;->k(Landroid/bluetooth/BluetoothDevice;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/xx4.smali:874:.method public static bridge synthetic i(Landroid/bluetooth/BluetoothDevice;Landroid/content/Context;Landroid/bluetooth/BluetoothGattCallback;I)Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/xx4.smali:896:    invoke-virtual/range {v0 .. v5}, Landroid/bluetooth/BluetoothDevice;->connectGatt(Landroid/content/Context;ZLandroid/bluetooth/BluetoothGattCallback;II)Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:186:    const-string v1, "BluetoothGatt is null"
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:211:    iget-object v1, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:239:    iget-object v2, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:413:    iget-object v2, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:452:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:456:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGatt;->discoverServices()Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:504:    iget-object v2, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:543:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/z76.smali:547:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGatt;->readRemoteRssi()Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/a86.smali:451:    iget-object v3, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/a86.smali:463:    invoke-virtual {v3, v2}, Landroid/bluetooth/BluetoothGatt;->getService(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/a86.smali:471:    invoke-static {v2, p0}, Lit/innove/h;->h(Landroid/bluetooth/BluetoothGattService;Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/a86.smali:549:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/a86.smali:553:    invoke-virtual {p0, v2}, Landroid/bluetooth/BluetoothGatt;->readCharacteristic(Landroid/bluetooth/BluetoothGattCharacteristic;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:211:    const-string v1, "BluetoothGatt is null"
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:269:    iget-object v4, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:308:    iget-object v1, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:312:    invoke-virtual {v1, p0}, Landroid/bluetooth/BluetoothGatt;->requestMtu(I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:414:    iget-object v4, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/x76.smali:422:    invoke-virtual {v4, v3}, Landroid/bluetooth/BluetoothGatt;->requestConnectionPriority(I)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1195:    iget-object v5, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1208:    invoke-virtual {v5, v2}, Landroid/bluetooth/BluetoothGatt;->getService(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1220:    invoke-virtual {v2, v3}, Landroid/bluetooth/BluetoothGattService;->getCharacteristic(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1298:    invoke-virtual {v2, v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getDescriptor(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1379:    iget-object v1, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1383:    invoke-static {v1, v2, p0}, Lg65;->o(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1409:    invoke-virtual {v2, p0}, Landroid/bluetooth/BluetoothGattDescriptor;->setValue([B)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1414:    iget-object p0, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1418:    invoke-virtual {p0, v2}, Landroid/bluetooth/BluetoothGatt;->writeDescriptor(Landroid/bluetooth/BluetoothGattDescriptor;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/fb2.smali:1481:    invoke-virtual {v2}, Landroid/bluetooth/BluetoothGattDescriptor;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/su1.smali:38:    iget-object v3, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/su1.smali:42:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothDevice;->getName()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/su1.smali:59:    iget-object v3, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/su1.smali:63:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:624:    iget-object v7, v0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:637:    invoke-virtual {v7, v2}, Landroid/bluetooth/BluetoothGatt;->getService(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:669:    invoke-virtual {v2}, Landroid/bluetooth/BluetoothGattService;->getCharacteristics()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:706:    check-cast v11, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:710:    invoke-virtual {v11}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:725:    invoke-virtual {v11}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:756:    invoke-virtual {v2, v3}, Landroid/bluetooth/BluetoothGattService;->getCharacteristic(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:866:    invoke-virtual {v11, v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->setWriteType(I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:893:    invoke-virtual {v0, v11, v5, v1}, Lit/innove/h;->e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:1081:    invoke-virtual {v0, v11, v8, v1}, Lit/innove/h;->e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:1120:    invoke-virtual {v0, v11, v8, v1}, Lit/innove/h;->e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/b86.smali:1209:    invoke-virtual {v0, v11, v4, v1}, Lit/innove/h;->e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:1506:    invoke-virtual {v2, p1}, Landroid/bluetooth/BluetoothAdapter;->getRemoteDevice(Ljava/lang/String;)Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:1526:    invoke-direct {v2, v0, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:1543:    invoke-direct {v2, v0, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:3836:    check-cast v2, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:3840:    invoke-virtual {v2}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:3938:    iget-object v0, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:3942:    invoke-virtual {v0}, Landroid/bluetooth/BluetoothDevice;->createBond()Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:4789:    check-cast v2, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:4805:    invoke-direct {v3, v2, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:4818:    invoke-direct {v3, v2, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:5097:    check-cast v1, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:5101:    invoke-virtual {p0, v1}, Lit/innove/BleManager;->savePeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:5795:.method public getPeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:5799:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:8106:    iget-object v0, v0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9249:.method public savePeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9253:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9297:    invoke-direct {v2, p1, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9317:    invoke-direct {v2, p1, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9327:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9481:    iget-object v1, p1, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/BleManager.smali:9484:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:14:.field public final synthetic c:Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:18:.method public synthetic constructor <init>(Lit/innove/h;ILandroid/bluetooth/BluetoothGattDescriptor;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:35:    iput-object p3, p0, Lit/innove/f;->c:Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:194:    iget-object p0, p0, Lit/innove/f;->c:Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:281:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGattDescriptor;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/f.smali:354:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGattDescriptor;->getValue()[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:151:    invoke-virtual {p1}, Landroid/bluetooth/le/ScanResult;->getDevice()Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:159:    invoke-virtual {v0}, Landroid/bluetooth/BluetoothDevice;->getName()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:219:    invoke-virtual {p1}, Landroid/bluetooth/le/ScanResult;->getDevice()Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:227:    invoke-virtual {v0, v1}, Lit/innove/BleManager;->getPeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:251:    invoke-virtual {p1}, Landroid/bluetooth/le/ScanResult;->getDevice()Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/e.smali:283:    invoke-direct {v0, v2, v3, v4, v1}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;I[BLit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:305:    check-cast p2, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:321:    check-cast p2, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:412:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:535:    invoke-direct {v0, p2, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:548:    invoke-direct {v0, p2, p0}, Lit/innove/h;-><init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:592:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:682:    check-cast p0, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:698:    check-cast p0, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:727:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:783:    invoke-virtual {p0, p1}, Landroid/bluetooth/BluetoothDevice;->setPin([B)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/b.smali:788:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothDevice;->createBond()Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/g.smali:14:.field public final synthetic c:Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/g.smali:20:.method public synthetic constructor <init>(Lit/innove/h;ILandroid/bluetooth/BluetoothGattCharacteristic;[B)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/g.smali:37:    iput-object p3, p0, Lit/innove/g;->c:Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/g.smali:483:    iget-object v7, p0, Lit/innove/g;->c:Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/g.smali:487:    invoke-virtual {v7}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/a.smali:180:    instance-of p2, p1, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/a.smali:188:    check-cast p1, Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/a.smali:192:    invoke-virtual {v0, p1}, Lit/innove/BleManager;->savePeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/a.smali:216:    invoke-virtual {p1}, Landroid/bluetooth/le/ScanResult;->getDevice()Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/a.smali:224:    invoke-virtual {v0, p1}, Lit/innove/BleManager;->savePeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2:.super Landroid/bluetooth/BluetoothGattCallback;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:7:.field public final a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:21:.field public h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:51:.method public constructor <init>(Landroid/bluetooth/BluetoothDevice;I[BLit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:55:    invoke-direct {p0}, Landroid/bluetooth/BluetoothGattCallback;-><init>()V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:247:    iput-object p1, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:507:.method public constructor <init>(Landroid/bluetooth/BluetoothDevice;Lit/innove/BleManager;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:511:    invoke-direct {p0}, Landroid/bluetooth/BluetoothGattCallback;-><init>()V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:618:    iput-object p1, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:792:.method public static h(Landroid/bluetooth/BluetoothGattService;Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:800:    invoke-virtual {p0}, Landroid/bluetooth/BluetoothGattService;->getCharacteristics()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:837:    check-cast v1, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:841:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:857:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:881:    invoke-virtual {p0, p1}, Landroid/bluetooth/BluetoothGattService;->getCharacteristic(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:940:    iget-object v3, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:944:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothDevice;->getName()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:961:    iget-object v3, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:965:    invoke-virtual {v3}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:991:    iget-object v2, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:995:    invoke-virtual {v2}, Landroid/bluetooth/BluetoothDevice;->getName()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:1163:.method public final e(Landroid/bluetooth/BluetoothGattCharacteristic;[BLcom/facebook/react/bridge/Callback;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2398:    iget-object v1, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2691:.method public final k(Landroid/bluetooth/BluetoothDevice;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2707:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2759:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2823:    iget-object v1, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2836:    invoke-virtual {v1, p1}, Landroid/bluetooth/BluetoothGatt;->getService(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2845:    invoke-virtual {p1}, Landroid/bluetooth/BluetoothGattService;->getCharacteristics()Ljava/util/List;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2882:    check-cast v4, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2886:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2902:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2965:    check-cast v4, Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2969:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:2985:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3009:    invoke-virtual {p1, p2}, Landroid/bluetooth/BluetoothGattService;->getCharacteristic(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattCharacteristic;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3119:    iget-object v1, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3131:    invoke-virtual {v1, v4, v3}, Landroid/bluetooth/BluetoothGatt;->setCharacteristicNotification(Landroid/bluetooth/BluetoothGattCharacteristic;Z)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3203:    invoke-virtual {v4, v1}, Landroid/bluetooth/BluetoothGattCharacteristic;->getDescriptor(Ljava/util/UUID;)Landroid/bluetooth/BluetoothGattDescriptor;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3263:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3327:    sget-object p1, Landroid/bluetooth/BluetoothGattDescriptor;->ENABLE_NOTIFICATION_VALUE:[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3335:    sget-object p1, Landroid/bluetooth/BluetoothGattDescriptor;->DISABLE_NOTIFICATION_VALUE:[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3343:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3407:    sget-object p1, Landroid/bluetooth/BluetoothGattDescriptor;->ENABLE_INDICATION_VALUE:[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3415:    sget-object p1, Landroid/bluetooth/BluetoothGattDescriptor;->DISABLE_NOTIFICATION_VALUE:[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3436:    sget-object p1, Landroid/bluetooth/BluetoothGattDescriptor;->DISABLE_NOTIFICATION_VALUE:[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3445:    iget-object v3, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3457:    invoke-virtual {v3, v4, p3}, Landroid/bluetooth/BluetoothGatt;->setCharacteristicNotification(Landroid/bluetooth/BluetoothGattCharacteristic;Z)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3489:    iget-object p4, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3493:    invoke-static {p4, v1, p1}, Lg65;->a(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;[B)I
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3527:    invoke-virtual {v1, p1}, Landroid/bluetooth/BluetoothGattDescriptor;->setValue([B)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3532:    iget-object p1, p0, Lit/innove/h;->h:Landroid/bluetooth/BluetoothGatt;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3536:    invoke-virtual {p1, v1}, Landroid/bluetooth/BluetoothGatt;->writeDescriptor(Landroid/bluetooth/BluetoothGattDescriptor;)Z
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3624:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothGattDescriptor;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:3989:.method public final onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4000:    invoke-super {p0, p1, p2}, Landroid/bluetooth/BluetoothGattCallback;->onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4003:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothGattCharacteristic;->getValue()[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4007:    invoke-virtual {p0, p1, p2, v0}, Lit/innove/h;->onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[B)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4013:.method public final onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[B)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4029:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[B)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4036:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothGattCharacteristic;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4052:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothGattCharacteristic;->getService()Landroid/bluetooth/BluetoothGattService;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4060:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothGattService;->getUuid()Ljava/util/UUID;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4248:    iget-object v4, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:4252:    invoke-virtual {v4}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5618:.method public final onCharacteristicRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5629:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onCharacteristicRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5632:    invoke-virtual {p2}, Landroid/bluetooth/BluetoothGattCharacteristic;->getValue()[B
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5636:    invoke-virtual {p0, p1, p2, v0, p3}, Lit/innove/h;->onCharacteristicRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[BI)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5642:.method public final onCharacteristicRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[BI)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5658:    invoke-super {p0, p1, p2, p3, p4}, Landroid/bluetooth/BluetoothGattCallback;->onCharacteristicRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;[BI)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:5668:    invoke-direct {p1, p0, p4, p2, p3}, Lit/innove/g;-><init>(Lit/innove/h;ILandroid/bluetooth/BluetoothGattCharacteristic;[B)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6011:.method public final onCharacteristicWrite(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6015:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onCharacteristicWrite(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6173:.method public final onConnectionStateChange(Landroid/bluetooth/BluetoothGatt;II)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6193:    iget-object v1, p0, Lit/innove/h;->a:Landroid/bluetooth/BluetoothDevice;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6197:    invoke-virtual {v1}, Landroid/bluetooth/BluetoothDevice;->getAddress()Ljava/lang/String;
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6371:.method public final onDescriptorRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6375:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onDescriptorRead(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6384:    invoke-direct {p1, p0, p3, p2}, Lit/innove/f;-><init>(Lit/innove/h;ILandroid/bluetooth/BluetoothGattDescriptor;)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6531:.method public final onDescriptorWrite(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6691:.method public final onMtuChanged(Landroid/bluetooth/BluetoothGatt;II)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6695:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onMtuChanged(Landroid/bluetooth/BluetoothGatt;II)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6853:.method public final onReadRemoteRssi(Landroid/bluetooth/BluetoothGatt;II)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:6857:    invoke-super {p0, p1, p2, p3}, Landroid/bluetooth/BluetoothGattCallback;->onReadRemoteRssi(Landroid/bluetooth/BluetoothGatt;II)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:7015:.method public final onServicesDiscovered(Landroid/bluetooth/BluetoothGatt;I)V
+/home/runner/work/_temp/apktool-1.72/smali_classes2/it/innove/h.smali:7019:    invoke-super {p0, p1, p2}, Landroid/bluetooth/BluetoothGattCallback;->onServicesDiscovered(Landroid/bluetooth/BluetoothGatt;I)V
