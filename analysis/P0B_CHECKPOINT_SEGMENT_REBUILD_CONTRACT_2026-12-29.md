@@ -157,7 +157,7 @@ The recursive Git tree and source census were refreshed against `rebuild-v3.1-pa
 - The tree has one JVM test source, `app/src/test/java/com/zcode/sensorlogger/core/LocationCloakingTest.kt`, and no `app/src/androidTest` tree. It has no recording-specific JVM test.
 - The three commits after the earlier rebuild baseline are README/design-document changes only; the `RecordingService.kt`, `RecordingWriter.kt` and `RecordingsRepository.kt` implementation blobs are unchanged.
 
-This is a repository-wide Kotlin source/path census, not a runtime test. It closes the question of whether an already-existing checkpoint implementation was overlooked; P0-B remains an implementation gap.
+This is a repository-wide Kotlin source/path census, not a runtime test. It closes the question of whether an already-existing checkpoint implementation was overlooked; P0-B remains an implementation gap. The reproducible [P0-B rebuild implementation inventory](P0B_REBUILD_IMPLEMENTATION_INVENTORY_2026-12-30.md) runs the same tree and source-shape checks in GitHub Actions.
 
 ## 3. Required P0-B rebuild contract
 
