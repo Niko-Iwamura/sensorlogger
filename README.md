@@ -1,8 +1,8 @@
 # Sensor Logger — v3.1 parity rebuild
 
-A Kotlin + Android Views rebuild of Sensor Logger 1.71's primary UI and local recording workflow. The app package is `com.zcode.sensorlogger`; it is not the original `com.kelvin.sensorapp` package and does not include every original cloud or sensor integration.
+A native Kotlin + Android Views rebuild. The current implementation began as a UI and local-recording baseline for Sensor Logger 1.71; the active behavior target is Sensor Logger 1.72, as defined in [the feature skeleton](docs/FEATURE_SKELETON.md). This branch is an incomplete rebuild, not full parity. The app package is `com.zcode.sensorlogger`, not the original `com.kelvin.sensorapp`.
 
-## UI structure
+## Feature blueprint\n\nSee [docs/FEATURE_SKELETON.md](docs/FEATURE_SKELETON.md) for the local-only feature inventory, status of the current code, proposed module boundaries, data flow, integrity invariants, priorities and release gates.\n\n## UI structure
 
 The five bottom tabs follow the reference app:
 
@@ -60,4 +60,4 @@ The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always rebu
 
 ## Reference material
 
-The repository's `UI_tree.txt` and `UI_LAYOUT_original.md` document the observed Sensor Logger 1.71 hierarchy and screen structure. This rebuild aims for UI-tree parity while keeping unavailable integrations visibly non-functional rather than fabricating backend behaviour.
+The repository's `UI_tree.txt` and `UI_LAYOUT_original.md` are earlier 1.71 UI snapshots. Use the v1.72 feature skeleton and the `inspect-original-apks` analysis reports for the active behavior target; do not assume an unverified 1.71 detail is unchanged in 1.72.
