@@ -79,6 +79,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md` and `audit_rebuild_writer_close.py` | Reproducible current-rebuild-branch source audit covering non-idempotent writer close, partial GPS/Network registration rollback, the late poller/manifest/failure-scan race, and a JDK `BufferedWriter` micro-probe; separates source proof from Android runtime testing. |
 | `REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md` and `audit_rebuild_first_flush_window.py` | Original-versus-rebuild first-event flush comparison, 64 KiB writer-buffer source trace and JDK abrupt-halt probe; process-death window only, not Android or fsync validation. |
 | `P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md` | Source-to-rebuild P0-B contract for checkpoint scheduling, per-source CSV rotation, segment catalogue identity and active-Microphone continuation. |
+| `P0B_REBUILD_IMPLEMENTATION_INVENTORY_2026-12-30.md` and `audit_p0b_rebuild_absence.py` | Reproducible tree/source census of all 25 app Kotlin files, one test source, no Android instrumentation tree, and no existing checkpoint/segment implementation. |
 | `P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md` | Source-to-rebuild P0-C audit of CSV-based orphan discovery, initial/checkpoint Metadata.csv lifecycle and incomplete-recovery semantics. |
 | `P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md` | P0-D source-based failure/crash fixture map, separating host JVM, Android instrumentation, original-APK runtime, fault injection and controlled power-cut tests. No fixtures claimed as run. |
 | `RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md` | Records delete confirmation and backup warning, derived export-variant cleanup, ReactNativeBlobUtil recursive File.delete traversal, partial-failure semantics and nested media removal. |
@@ -167,6 +168,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Rebuild writer close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md)
 - [Rebuild first-event flush-window audit](REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md)
 - [P0-B checkpoint and segment rebuild contract](P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md)
+- [P0-B current rebuild implementation inventory](P0B_REBUILD_IMPLEMENTATION_INVENTORY_2026-12-30.md)
 - [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md)
 - [P0-D deterministic failure and crash fixture audit](P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md)
 
