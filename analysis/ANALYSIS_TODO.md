@@ -8,7 +8,7 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
-**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-30 against source HEAD `1a373b268f6c2dada6f8cb8ba9ece73c2eeaa002`. It now records ST-01 through ST-06 as STATIC CLOSED and separates original-app runtime fixtures from unfinished static analysis. The audit filename is retained for link stability.
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-30 against source HEAD `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`. It records ST-01 through ST-06 as STATIC CLOSED and separates original-app runtime fixtures from unfinished static analysis. The audit filename is retained for link stability.
 
 ---
 
