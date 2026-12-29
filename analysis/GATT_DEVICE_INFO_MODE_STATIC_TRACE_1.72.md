@@ -35,7 +35,22 @@ The scan-result callback consumes the peripheral property `hasDeviceInfo`:
 
 Source anchors: scan callback **1442031–1442230**; metadata event construction **1442069–2107**; raw record cleanup **1442217–2230**. Existing [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md) describes the stream outputs.
 
-The callback's use of `hasDeviceInfo` is downstream evidence that some peripheral producer can populate it. The checked-in `BleManager.smali` exposes generic `connect`, `retrieveServices`, `read`, `disconnect` and scan methods, but the retained class does not itself contain a `hasDeviceInfo` literal or a named Device Information Service routine. Therefore it does not yet identify the producer or prove the Off/Scan/Always policy.
+The callback's use of `hasDeviceInfo` is downstream evidence that some peripheral producer can populate it. The 1.72 base APK's native BLE stack has now been retained and inspected from [the GATT Smali evidence tree](original-apk-1.72/native-smali/gatt/), produced by [Actions run #181](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52517253645). The extraction matched the Android BLE manager and peripheral/callback classes, including `it.innove.BleManager` and `it.innove.h` (the per-peripheral GATT object), plus runnable callback helpers.
+
+Native evidence establishes a **generic UUID-driven GATT API**, not the Device Information policy:
+- `BleManager.retrieveServices(deviceId, ..., callback)` resolves the connected peripheral and queues service retrieval. The `onServicesDiscovered` callback posts a handler task that enumerates every discovered service and characteristic and returns UUIDs, property flags, permissions and descriptors in generic maps.
+- `BleManager.read(deviceId, serviceUUID, characteristicUUID, callback)` routes to the peripheral's UUID-based read helper. That helper searches the requested service for a readable characteristic with the requested UUID (including readable/encrypted-readable properties), then starts the native characteristic read and reports missing-characteristic or read errors through the callback.
+- The native callback receives characteristic bytes and status, then posts a queued completion handler; it does not decode manufacturer/model names itself.
+- Disconnect/close handling is provided by the generic peripheral class. None of the retained native BLE classes contains `hasDeviceInfo`, the Device Information Service UUID, its standard characteristic UUIDs, or a Device-Info-specific manufacturer/model parser.
+
+The tightened complete-DEX index contains Android GATT API references but **zero semantic Device Information identifiers and zero full standard Device Information UUIDs**. This is not proof the feature is absent: the UUIDs and orchestration can be supplied dynamically by the Hermes caller. The Smali evidence identifies the likely bridge boundary, not the application-level producer or mode policy.
+
+Exact Smali anchors in the retained files:
+- `analysis/original-apk-1.72/native-smali/gatt/smali_classes2/it/innove/BleManager.smali`: `retrieveServices` at 9045, `read` at 6260, `connect` at 3579, `disconnect` at 4051.
+- `.../it/innove/h.smali`: UUID-driven peripheral read helper `l(UUID, UUID, Boolean, Callback)` at 2804; `onCharacteristicRead` overloads at 5618 and 5642; `onConnectionStateChange` at 6173; `onServicesDiscovered` at 7015.
+- `analysis/original-apk-1.72/native-smali/gatt/smali/sj.smali`: queued service-discovery completion branch begins at `:pswitch_4`; it enumerates all services/characteristics and their UUIDs/property/permission metadata. This class is shared with unrelated Runnable tasks, so classify by its branch and callsite, not its class name.
+- `device-info-reference-index.txt` contains 22 matched Smali files / 284 matching lines; all the semantic-name/full-UUID searches have no hit. Its matches are generic Android GATT API references.
+
 
 ## What is not proven
 
