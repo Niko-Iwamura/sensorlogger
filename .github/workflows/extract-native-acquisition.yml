@@ -8,6 +8,7 @@ on:
       - "analysis/trace_boot_start_1_72.py"
       - "analysis/trace_keep_awake_callers_1_72.py"
       - "analysis/trace_active_recording_settings_1_72.py"
+      - "analysis/trace_ble_native_timeout_1_72.py"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
 permissions:
@@ -64,7 +65,10 @@ jobs:
               smali_classes2/com/reactlibrary/SenBootReceiver.smali \
               smali_classes2/d23.smali \
               smali_classes2/s37.smali \
-              smali_classes2/b41.smali; do
+              smali_classes2/b41.smali \
+              smali_classes2/it/innove/BleManager.smali \
+              smali_classes2/dv1.smali \
+              smali/si7.smali; do
               if [ -f "$decoded/$rel" ]; then
                 mkdir -p "$dest/$(dirname "$rel")"
                 cp "$decoded/$rel" "$dest/$rel"
@@ -221,7 +225,9 @@ jobs:
           mkdir -p analysis/original-apk-1.72/native-smali
           cp -a "$evidence_dir/acquisition" analysis/original-apk-1.72/native-smali/
           cp "$evidence_dir/METHOD_INDEX.md" analysis/original-apk-1.72/native-smali/METHOD_INDEX.md
+          python3 analysis/trace_ble_native_timeout_1_72.py
           git add analysis/original-apk-1.72/native-smali
+          git add analysis/BLE_NATIVE_SCAN_TIMEOUT_1.72.md
           git add analysis/original-apk-1.72/apktool-text/AndroidManifest.xml analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md
           git add analysis/KEEP_AWAKE_PROXIMITY_CALLER_TRACE_1.72.md
           git add analysis/ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md
