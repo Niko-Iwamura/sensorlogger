@@ -8,7 +8,7 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
-**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) records audited HEAD `069f8ca97710d9f39dd528b2809175fcba5abd29`, which predates the current branch HEAD. Its executive summary is a historical snapshot, not the current source of truth. This TODO and the later focused reports supersede older statements where they conflict; refreshing the audit against the current branch is explicitly tracked in P2.
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-30 against source HEAD `1a373b268f6c2dada6f8cb8ba9ece73c2eeaa002`. It now records ST-01 through ST-06 as STATIC CLOSED and separates original-app runtime fixtures from unfinished static analysis. The audit filename is retained for link stability.
 
 ---
 
@@ -66,7 +66,7 @@ A green GitHub Actions report, static assertion or ShellCheck run is not an Andr
 
 ---
 
-## 3. Remaining static analysis — 1.72 only
+## 3. Focused static closure status — 1.72 only
 
 Use the focused [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) as the detailed evidence map. Do the following source-to-effect joins; do not broaden them into another generic Settings search.
 
@@ -429,12 +429,12 @@ Already statically closed: major Records route/action inventory, Tags route cont
 - [ ] Verify source anchors in focused reports against checked-in trace output/APK evidence when touching those reports.
 - [ ] Add exact HBC/Smali offsets where a conclusion currently relies only on a broad summary.
 - [ ] Label source basis clearly: 1.72, 1.71 historical baseline or shared behavior.
-- [ ] Refresh [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) against the current branch HEAD; reconcile its older ST-01 description and any other statements superseded by later reports.
-- [ ] Reconcile the ST-01 native-bridge status in [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) with the extracted Smali evidence and this TODO.
-- [ ] Align the evidence index in [analysis README](README.md) with the later BLE, Interval Tone, export-route, beforeRemove and Zstandard bridge reports.
+- [x] Refresh [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) against current evidence. Content refreshed 2026-12-30; filename retained for link stability.
+- [x] Reconcile the ST-01 native-bridge status in [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) with extracted Smali, the arm64 split library and the JNI disassembly. Runtime payload round-trip remains open.
+- [x] Align the evidence index in [analysis README](README.md) with the BLE, Interval Tone, export-route, beforeRemove, Settings-control and Zstandard JNI reports.
 - [ ] Fix stale indexes and broken cross-links when discovered.
 - [ ] Keep decompiler uncertainty visible; pseudo-source line labels are navigation locators, not byte offsets or original JavaScript.
-- [ ] Update [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) when a major work package changes state.
+- [x] Update [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) for the ST-01 native JNI closure and ST-02–ST-06 static closures; runtime work remains open.
 - [ ] Keep analysis commits separate from Kotlin rebuild implementation commits.
 - [ ] Do not generate reports/Actions runs that merely repeat an already closed proof without a new assertion or source question.
 
