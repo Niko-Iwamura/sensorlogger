@@ -58,7 +58,7 @@ A green GitHub Actions report, static assertion or ShellCheck run is not an Andr
 | Route Editor and linear referencing | **STATIC CLOSED / RUNTIME OPEN** | Import/editor interactions, GPS projection, malformed input and large-data fixtures. Original app caps/validation quirks are not rebuild requirements. |
 | Records, filters, tags and naming | **STATIC SUBSTANTIALLY CLOSED / RUNTIME OPEN** | Long-value/serialization fixtures, geocoder/locale behavior, complete dialogs and visual states. |
 | Export formats and worker handoff | **STATIC PATHS DOCUMENTED / RUNTIME OPEN** | Exact output bytes, destination-picker behavior, ZIP failure/collision behavior and Parquet interoperability. |
-| Local Settings and configuration semantics | **STATIC PARTIAL — ST-01 native codec boundary plus ST-02–ST-06 control gaps** | The Zstandard TurboModule bridge and argument/result conversion are now documented; JNI implementation and runtime round-trip remain. Five focused control groups remain: GATT Device Info, uncalibrated source selection, Standardise scope, Location Prewarm/LocationNavigation and Annotation Presets reorder/delete. |
+| Local Settings and configuration semantics | **STATIC PARTIAL (ST-01 native/JNI only) / RUNTIME OPEN** | JavaScript configuration semantics and the Java/Kotlin TurboModule bridge are statically closed. ST-02 GATT, ST-03 uncalibrated selection, ST-04 Standardise, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete are STATIC CLOSED; only their runtime/device checks remain. ST-01 exact ABI library/JNI implementation and original payload round-trip remain. |
 | Screen-by-screen parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Exhaustive non-paywall dialogs, destination/failure states, screenshot geometry and device interactions. |
 | Rebuild handoff | **REBUILD OPEN** | Canonical models, source-to-Kotlin ownership, compatibility decisions, failure policy and acceptance criteria. |
 
@@ -91,7 +91,7 @@ Proven:
 
 Remaining:
 
-- Locate and retain the exact ABI-specific `libsensorlogger-parquet.so` loaded by the module. Inspect the base APK and any ABI split APKs by exact library filename, record its ABI and SHA-256, and make the extraction workflow copy it explicitly. Actions run #178 retained the Smali classes but its uploaded artifact contains no `.so`; that artifact omission does **not** establish that the APK or its splits lack the library. Do not rely only on searching library strings for the word Zstandard.
+- The extraction workflow now scans every APK under output/payload172, including ABI split APKs, for the exact archive member lib/<ABI>/libsensorlogger-parquet.so; it writes an APK inventory, exact-library manifest, SHA-256 and ELF-magic check, and captures ELF headers/dynamic symbols when a candidate is found. See analysis/extract_zstd_native_library_1_72.py and [the native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Classify this gap only from the latest extraction run and committed manifest; the earlier base-APK-only artifact omission was not evidence of absence.
 - Inspect the JNI implementation/registration behind `nativeCompress([B, I)[B` and `nativeDecompress([B)[B`; establish the actual compression framing, parameter handling, native errors and exception behavior. The Java bridge contract is now known, but the native implementation is not.
 - Capture an original clipboard payload and perform a byte-preserving import/export round trip. Static state-updater wiring is not proof of durable persistence or exact payload compatibility.
 
@@ -155,56 +155,43 @@ Do not reproduce the original selector's arbitrary app-level restrictions.
 
 ### ST-04 — Standardise Units & Frames
 
-**Status: STATIC PARTIAL.**
+**Status: STATIC CLOSED / RUNTIME COMPARISON OPTIONAL.** See [Standardise Units & Frames static trace](STANDARDISE_UNITS_FRAMES_STATIC_TRACE_1.72.md).
 
-Known:
-- Settings persists the flag and recording startup captures it.
-- JavaScript standardiseData is an identity helper (HBC **1438987–8995**).
-- Sensor Zoo filters declare Standardise as a requirement and some enablers turn it on.
-- Native sensor adapters already perform source-specific payload conversions, but a general conversion controlled by this flag has not been established.
+The preference is persisted and forwarded at recording startup, but the local Android internalStartRecording callee only captures it and does not use it for sample conversion, descriptor selection or writer admission. The whole-bundle census finds no other local recording consumer. The JavaScript standardiseData helper is an identity function; its only recovered caller belongs to the remote Sandbox path. Native Android SensorEvent adapters perform their own unconditional source-specific decoding/derivations, without a Standardise argument.
 
-Still to resolve:
-- Search native/provider-side conversion paths that actually consume the flag.
-- Determine which source families can be affected: handset sensors, Watch, headphones, BLE decoded data or other adapters.
-- Trace any conversion before the JS event pipeline.
-- State clearly if a local Android source is already in native units and unaffected.
-
-Do not invent unit/frame transformations. External integrations may remain deferred when outside the local Android target.
+**Conclusion:** for the in-scope local Android recording pipeline, Standardise Units & Frames has no recovered effect on sensor values or coordinate frames. Preserve native source units and documented adapter derivations; do not invent a transform. A device comparison with the preference enabled/disabled remains an optional compatibility fixture, not an unresolved static question.
 
 ### ST-05 — Location Prewarm and LocationNavigation
 
-**Status: STATIC PARTIAL.**
+**Status: STATIC CLOSED / RUNTIME WATCHER CHECKS OPEN.** See [remaining Settings controls static trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md).
 
 Location Prewarm:
-- Setter and Settings callback are visible (HBC **572776–785**, **1184277–4304**).
-- Logger's focused effect calls Location.watchPositionAsync using High accuracy, 1,000 ms time interval and zero distance interval; it fetches foreground permission and removes the subscription in cleanup (around **1447265–7564**).
-
-Still to resolve:
-- Permission-result branch and retry behavior.
-- Watcher error handling and focus/re-enable transitions.
-- Whether cleanup is reached on every route/lifecycle transition.
+- Getter defaults false; the Settings row is behind the original prewarm feature flag. The unlock helper sets the flag and turns Prewarm on; that product gate is not a rebuild requirement.
+- LoggerScreen uses a focus-bound effect whose dependencies include Prewarm, Location enabled state and screen focus. The watcher is separate from the native recording Location provider.
+- The async path calls getForegroundPermissionsAsync() and starts watchPositionAsync() only when permission status is granted. It does not request permission itself.
+- The watcher uses High accuracy, timeInterval 1000 ms and distanceInterval 0; its callback reads position accuracy. Cleanup marks the effect inactive and removes the captured subscription.
+- No explicit error callback is supplied to watchPositionAsync; observed provider errors, permission changes while focused, and route/lifecycle cleanup remain device checks.
 
 LocationNavigation:
-- Clean-install default is false.
-- Recording startup reads getLocationNavigation when a Location descriptor exists (around **1441677–1680**).
-- No recovered visible Settings row or classified consumer is currently established.
-
-Find all reads/writes and classify whether this is an active local feature, compatibility field or unused legacy read. Do not invent a visible toggle.
+- Getter default is false. The whole-bundle census finds only the getter definition/registration and two reads: the Settings getter result is immediately overwritten by the next getter call; the Logger-start result is overwritten before subsequent descriptor handling.
+- The setter appears only as its definition/registration; no caller or visible local Settings row is recovered.
+- **Conclusion:** no effective local Android consumer is recovered. Treat this as inert legacy/compatibility state, not an active navigation feature or a control to invent in the rebuild. Retain the field only where needed for configuration-schema compatibility.
 
 ### ST-06 — Annotation Presets reorder/delete
 
-**Status: FOCUSED STATIC CLOSURE REMAINS.**
+**Status: STATIC CLOSED / RUNTIME UI-PERSISTENCE CHECKS OPEN.** See [remaining Settings controls static trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md).
 
-The OrderAnnotations drag/delete UI is mapped (HBC **1176207–6427**); getAnnotationPresets/setAnnotationPresets are present, and Add is traced through its setter.
+- OrderAnnotations reads the persisted preset strings, maps them to draggable rows and disables dragging in Study mode.
+- onDragEnd maps the new order back to strings and calls setAnnotationPresets with the parent state updater.
+- The delete icon opens a confirmation alert with Cancel and Delete actions. Cancel does not mutate state; confirmed deletion filters the selected name and calls the same persisted setter.
+- Deleting the final preset stores an empty array. The getter returns defaults only for null/missing state, so an empty array remains empty.
+- The Add flow is separate. Its original length/count restrictions and upgrade prompts are product gates and are not rebuild requirements.
 
-Still to resolve:
-- Join reorder and delete handlers to the exact persisted-state setter.
-- Capture cancel/confirm branches and behavior after deleting the last preset.
-
-Do not copy original name-length/count caps, quota gates or upgrade prompts. Sensor-section and Camera Lens ordering are already statically resolved; do not reopen them.
+Runtime drag behavior, dialog presentation and persistence across app restart remain untested. Do not reopen this static proof without contradictory evidence.
 
 ### Static paths explicitly closed — do not reopen without contradictory evidence
 
+- **ST-02 GATT Device Info, ST-03 uncalibrated selection, ST-04 Standardise, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete:** focused source-to-effect joins are STATIC CLOSED. Original-device behavior remains runtime-open where a meaningful local behavior exists. See [remaining Settings controls static trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md), [GATT trace](GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md), [uncalibrated selection trace](UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md) and [Standardise trace](STANDARDISE_UNITS_FRAMES_STATIC_TRACE_1.72.md).
 - **Normal Logger callsite census:** recovered JS route inspected; unresolved native-start/provider handoff is a runtime trace task.
 - **Clean-install Location state:** base object, AsyncStorage overlay, detected-sensor separation and Location speed getter fallback are resolved. See [Location frequency/default report](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
 - **Native acquisition:** Llz7 registration/re-registration, sensor map, payloads, throttles, queue/thread, timestamps, Location routing and stop lifecycle are documented. See [native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). The current [active-recording settings matrix](ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md) separately classifies persisted settings versus effects on an already-running session.
@@ -468,7 +455,7 @@ Complete after high-risk source questions and required validation are explicit.
 
 ## 11. Recommended execution order
 
-1. **Finish the remaining focused static work:** ST-02 GATT Device Info, ST-03 uncalibrated source selection, ST-04 Standardise scope, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete. In parallel, finish ST-01's exact JNI-library extraction; do not repeat the already-closed JS/bridge analysis or claim runtime byte compatibility.
+1. **Finish ST-01 native codec analysis:** inspect the exact 1.72 ABI library and JNI implementation, then capture an original clipboard payload for round-trip validation. ST-02 through ST-06 are now static-closed; do not repeat those source investigations. Their device/runtime checks remain in the relevant RT work.
 2. **RT-01 — start/admission/stop:** obtain a device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate/immediate start, final batch, registration failure and stop cleanup.
 3. **P0-A — writer ownership/serialization:** fix rejected-source writer leaks, producer quiescence and serialized stop before adding checkpoint complexity.
 4. **RT-02 + P0-B — checkpoint/segment:** verify original output and implement writer-only rotation, catalogue identity and crash-safe segment transitions.
