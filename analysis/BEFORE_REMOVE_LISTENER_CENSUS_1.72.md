@@ -11706,6 +11706,598 @@ Occurrences: 2
 ### Study Detail Info Editor onSave caller occurrence 1 — source line 1151668
 
 ~~~text
+ 1151068:                                                 r6 = copyDataProperties(r14, r13);
+ 1151069:                                                 r6 = _env_r6_slot0;
+ 1151070:                                                 r10['questionnaire'] = r6;
+ 1151071:                                                 r6 = new Array(1);
+ 1151072:                                                 r6[0] = r10;
+ 1151073:                                                 r12 = r9.participatingStudies;
+ 1151074:                                                 r11 = 1;
+ 1151075:                                                 r13 = r6;
+ 1151076:                                                 r0 = arraySpread(r14, r13, r12);
+ 1151077:                                                 r7 = r7.bind(r1)(r8, r6);
+ 1151078:                                                 r6 = r5.setNotificationsEnabledForStudy;
+ 1151079:                                                 r5 = _env_r5_slot19;
+ 1151080:                                                 r3 = _env_r3_slot1;
+ 1151081:                                                 r3 = r6.bind(r1)(r7, r5, r3);
+ 1151082:                                                 r2 = _env_r2_slot20;
+ 1151083:                                                 r2 = r2.activateStudy;
+ 1151084:                                                 r2 = r2.bind(r1)(r3, r4);
+ 1151085:                                                 return r2;
+ 1151086:                                             };
+ 1151087:                                             r9 = r11.bind(r10)(r9);
+ 1151088:                                             r9 = _closure2_slot4;
+ 1151089:                                             r8 = true;
+ 1151090:                                             r8 = r9.bind(r10)(r8);
+ 1151091:                                             r2 = r6;
+ 1151092:                                             _closure3_slot4 = r6;
+ 1151093: case 216: // try_end1
+ 1151094:                                             r8 = {'value': undefined, 'done': true};
+ 1151095:                                             return r8;
+ 1151096: case 224: // try_start_2
+ 1151097:                                             r5 = r5.promptNotificationsForStudy;
+ 1151098:                                             r7 = r5.bind(r7)();
+ 1151099:                                             r5 = 1;
+ 1151100:                                             _closure3_slot3 = r5;
+ 1151101:                                             r2 = r5;
+ 1151102:                                             _closure3_slot4 = r5;
+ 1151103: case 248: // try_end2
+ 1151104:                                             r5 = {'value': null, 'done': false};
+ 1151105:                                             r5[0] = r7;
+ 1151106:                                             return r5;
+ 1151107: case 260: // catch_target0 // catch_target1 // catch_target2
+ 1151108:                                             CatchBlockStart(arg_register=5);
+ 1151109:                                             r2 = r6;
+ 1151110:                                             _closure3_slot4 = r6;
+ 1151111:                                             throw r5;
+ 1151112: case 271:
+ 1151113:                                             r5 = 1;
+ 1151114:                                             if(!(r3 !== r5)) { _fun39591_ip = 302; continue _fun39591 }
+ 1151115: case 278:
+ 1151116:                                             if(!(r3 !== r4)) { _fun39591_ip = 290; continue _fun39591 }
+ 1151117: case 282:
+ 1151118:                                             r3 = {'value': undefined, 'done': true};
+ 1151119:                                             return r3;
+ 1151120: case 290:
+ 1151121:                                             r3 = {'value': null, 'done': true};
+ 1151122:                                             r3[0] = r0;
+ 1151123:                                             return r3;
+ 1151124: case 302:
+ 1151125:                                             throw r0;
+ 1151126: case 304:
+ 1151127:                                             r0 = 3;
+ 1151128:                                             r2 = r0;
+ 1151129:                                             _closure3_slot4 = r0;
+ 1151130:                                             r13 = 'Generator functions may not be called on executing generators';
+ 1151131:                                             r0 = throwTypeError(r14);
+ 1151132:                                         }
+ 1151133:                                     };
+ 1151134:                                     return r1;
+ 1151135:                                 };
+ 1151136:                                 r1 = this;
+ 1151137:                                 r1 = r3.bind(r0)(r2, r1, r4);
+ 1151138:                                 return r1;
+ 1151139:                             };
+ 1151140:                             r16 = undefined;
+ 1151141:                             r13 = r10;
+ 1151142:                             r12 = r9;
+ 1151143:                             r4 = r17[r7](r16, r15, r14, r13, r12, r11);
+ 1151144:                             _fun28631_ip = 173; continue _fun28631;
+ 1151145: case 115:
+ 1151146:                             r7 = function(a0) { // Original name: joinTheStudy, environment: r3
+ 1151147:                                 r7 = a0;
+ 1151148:                                 var _closure2_slot0 = r7;
+ 1151149:                                 r6 = _closure1_slot6;
+ 1151150:                                 r1 = true;
+ 1151151:                                 r0 = undefined;
+ 1151152:                                 r4 = r6.bind(r0)(r1);
+ 1151153:                                 r4 = _closure0_slot18;
+ 1151154:                                 r5 = r4.joinStudy;
+ 1151155:                                 r12 = _closure1_slot34;
+ 1151156:                                 r11 = _closure1_slot19;
+ 1151157:                                 r8 = /* fn#37829 already emitted */;
+ 1151158:                                 r13 = undefined;
+ 1151159:                                 r10 = r7;
+ 1151160:                                 r9 = r6;
+ 1151161:                                 r2 = r14[r5](r13, r12, r11, r10, r9, r8);
+ 1151162:                                 return r0;
+ 1151163:                             };
+ 1151164:                             r6 = _closure1_slot0;
+ 1151165:                             r5 = r6.navigate;
+ 1151166:                             r4 = {'fromScreen': 'Logger', 'type': 'Join Study', 'text': 'The study investigator has requested additional information when joining this study.', 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': false, 'action': null, 'cancelAction': null};
+ 1151167:                             r8 = r8.questionnaire;
+ 1151168:                             r4[3] = r8;
+ 1151169:                             r4[5] = r7;
+ 1151170:                             r3 = function() { // Original name: cancelAction, environment: r3
+ 1151171:                                 r3 = _closure0_slot20;
+ 1151172:                                 r4 = r3.navigateToStudyResetNav;
+ 1151173:                                 r8 = _closure1_slot0;
+ 1151174:                                 r7 = _closure1_slot1;
+ 1151175:                                 r1 = undefined;
+ 1151176:                                 r9 = undefined;
+ 1151177:                                 r6 = false;
+ 1151178:                                 r5 = false;
+ 1151179:                                 r2 = r10[r4](r9, r8, r7, r6, r5);
+ 1151180:                                 return r1;
+ 1151181:                             };
+ 1151182:                             r4[6] = r3;
+ 1151183:                             r3 = 'Questionnaire';
+ 1151184:                             r3 = r5.bind(r6)(r3, r4);
+ 1151185: case 173:
+ 1151186:                             return r1;
+ 1151187:                         }
+ 1151188:                     };
+ 1151189:                     r53[5] = r57;
+ 1151190:                     r53 = r56.bind(r3)(r55, r53);
+ 1151191:                     r7 = !r7;
+ 1151192:                     r53 = r54.bind(r3)(r7, r53);
+ 1151193:                     r52[1] = r53;
+ 1151194:                     r48[0] = r52;
+ 1151195:                     r48 = r51.bind(r3)(r50, r48);
+ 1151196:                     r48 = r49.bind(r3)(r6, r48);
+ 1151197:                     r44[1] = r48;
+ 1151198:                     r44 = r47.bind(r3)(r46, r44);
+ 1151199:                     r44 = r45.bind(r3)(r4, r44);
+ 1151200:                     r31[3] = r44;
+ 1151201:                     r46 = r21.renderIf;
+ 1151202:                     r45 = r39;
+ 1151203:                     if(!r45) { _fun18514_ip = 3261; continue _fun18514 }
+ 1151204: case 3258:
+ 1151205:                     r45 = r36;
+ 1151206: case 3261:
+ 1151207:                     r48 = r15.jsx;
+ 1151208:                     r47 = _closure0_slot43;
+ 1151209:                     r44 = {'userId': null, 'study': null, 'accentColor': null, 'state': null, 'setState': null, 'navigation': null};
+ 1151210:                     r44[0] = r27;
+ 1151211:                     r44[1] = r38;
+ 1151212:                     r44[2] = r29;
+ 1151213:                     r44[3] = r41;
+ 1151214:                     r44[4] = r37;
+ 1151215:                     r44[5] = r33;
+ 1151216:                     r44 = r48.bind(r3)(r47, r44);
+ 1151217:                     r44 = r46.bind(r3)(r45, r44);
+ 1151218:                     r31[4] = r44;
+ 1151219:                     r46 = r15.jsx;
+ 1151220:                     r44 = _closure0_slot21;
+ 1151221:                     r45 = r44.Divider;
+ 1151222:                     r44 = {'style': null};
+ 1151223:                     r47 = {'marginVertical': 0, 'marginTop': 12};
+ 1151224:                     r44[0] = r47;
+ 1151225:                     r44 = r46.bind(r3)(r45, r44);
+ 1151226:                     r31[5] = r44;
+ 1151227:                     r17[1] = r31;
+ 1151228:                     r17 = r24.bind(r3)(r18, r17);
+ 1151229:                     r13[1] = r17;
+ 1151230:                     r18 = r15.jsxs;
+ 1151231:                     r17 = r14.ScrollView;
+ 1151232:                     r14 = {'style': null, 'contentContainerStyle': null, 'keyboardShouldPersistTaps': 'always', 'children': null};
+ 1151233:                     r24 = {'backgroundColor': null};
+ 1151234:                     r25 = r25.default;
+ 1151235:                     r25 = r25.white;
+ 1151236:                     r24[0] = r25;
+ 1151237:                     r14[0] = r24;
+ 1151238:                     r14[1] = r19;
+ 1151239:                     r25 = r15.jsx;
+ 1151240:                     r19 = _closure0_slot3;
+ 1151241:                     r24 = r19.ScrollableSegmentedControl;
+ 1151242:                     r19 = {'accentColor': null, 'style': null, 'values': null, 'selectedIndex': null, 'onChange': null};
+ 1151243:                     r19[0] = r29;
+ 1151244:                     r31 = {'marginTop': 12, 'marginHorizontal': 10};
+ 1151245:                     r19[1] = r31;
+ 1151246:                     r19[2] = r30;
+ 1151247:                     r31 = r34.findIndex;
+ 1151248:                     r30 = function(a0) { // Environment: r22
+ 1151249:                         r1 = a0;
+ 1151250:                         r2 = r1.key;
+ 1151251:                         r1 = _closure1_slot8;
+ 1151252:                         r0 = r2 === r1;
+ 1151253:                         return r0;
+ 1151254:                     };
+ 1151255:                     r30 = r31.bind(r34)(r30);
+ 1151256:                     r19[3] = r30;
+ 1151257:                     r30 = function(a0) { // Original name: onChange, environment: r22
+ 1151258:                         r2 = _closure1_slot9;
+ 1151259:                         r3 = _closure1_slot39;
+ 1151260:                         r1 = a0;
+ 1151261:                         r1 = r3[r1];
+ 1151262:                         r1 = r1.key;
+ 1151263:                         r0 = undefined;
+ 1151264:                         r1 = r2.bind(r0)(r1);
+ 1151265:                         return r0;
+ 1151266:                     };
+ 1151267:                     r19[4] = r30;
+ 1151268:                     r24 = r25.bind(r3)(r24, r19);
+ 1151269:                     r19 = new Array(7);
+ 1151270:                     r19[0] = r24;
+ 1151271:                     r25 = r21.renderIf;
+ 1151272:                     r30 = r20.DETAILS;
+ 1151273:                     r34 = r15.jsx;
+ 1151274:                     r31 = _closure0_slot32;
+ 1151275:                     r24 = {'userId': null, 'study': null, 'decodedConfig': null, 'viewingAsInvestigator': null, 'accentColor': null, 'showActionSheetWithOptions': null, 'navigation': null, 'expired': null, 'state': null, 'setState': null};
+ 1151276:                     r24[0] = r27;
+ 1151277:                     r24[1] = r38;
+ 1151278:                     r24[2] = r43;
+ 1151279:                     r24[3] = r39;
+ 1151280:                     r24[4] = r29;
+ 1151281:                     r24[5] = r42;
+ 1151282:                     r24[6] = r33;
+ 1151283:                     r24[7] = r36;
+ 1151284:                     r24[8] = r41;
+ 1151285:                     r24[9] = r37;
+ 1151286:                     r24 = r34.bind(r3)(r31, r24);
+ 1151287:                     r4 = r23 === r30;
+ 1151288:                     r24 = r25.bind(r3)(r4, r24);
+ 1151289:                     r19[1] = r24;
+ 1151290:                     r25 = r21.renderIf;
+ 1151291:                     r30 = r20.INVITE;
+ 1151292:                     r34 = r15.jsx;
+ 1151293:                     r31 = _closure0_slot37;
+ 1151294:                     r24 = {'study': null, 'accentColor': null, 'viewingAsInvestigator': null, 'expired': null};
+ 1151295:                     r24[0] = r38;
+ 1151296:                     r24[1] = r29;
+ 1151297:                     r24[2] = r39;
+ 1151298:                     r24[3] = r36;
+ 1151299:                     r24 = r34.bind(r3)(r31, r24);
+ 1151300:                     r4 = r23 === r30;
+ 1151301:                     r24 = r25.bind(r3)(r4, r24);
+ 1151302:                     r19[2] = r24;
+ 1151303:                     r25 = r21.renderIf;
+ 1151304:                     r30 = r20.INFO;
+ 1151305:                     r34 = r15.jsx;
+ 1151306:                     r31 = _closure0_slot41;
+ 1151307:                     r24 = {'info': null, 'viewingAsInvestigator': null, 'accentColor': null, 'navigation': null, 'userId': null, 'study': null, 'setState': null, 'expired': null, 'connected': null};
+ 1151308:                     r24[0] = r40;
+ 1151309:                     r24[1] = r39;
+ 1151310:                     r24[2] = r29;
+ 1151311:                     r24[3] = r33;
+ 1151312:                     r24[4] = r27;
+ 1151313:                     r24[5] = r38;
+ 1151314:                     r24[6] = r37;
+ 1151315:                     r24[7] = r36;
+ 1151316:                     r24[8] = r35;
+ 1151317:                     r24 = r34.bind(r3)(r31, r24);
+ 1151318:                     r4 = r23 === r30;
+ 1151319:                     r24 = r25.bind(r3)(r4, r24);
+ 1151320:                     r19[3] = r24;
+ 1151321:                     r24 = r21.renderIfFn;
+ 1151322:                     r25 = r20.STATS;
+ 1151323:                     r22 = function() { // Environment: r22
+ 1151324:                         r2 = _closure0_slot26;
+ 1151325:                         r3 = r2.jsx;
+ 1151326:                         r2 = _closure0_slot40;
+ 1151327:                         r1 = {'stats': null, 'viewingAsInvestigator': null, 'state': null, 'daysRemaining': null, 'duration': null, 'deliveryMechanism': null};
+ 1151328:                         r5 = _closure1_slot40;
+ 1151329:                         r1[0] = r5;
+ 1151330:                         r5 = _closure1_slot2;
+ 1151331:                         r1[1] = r5;
+ 1151332:                         r5 = _closure1_slot10;
+ 1151333:                         r1[2] = r5;
+ 1151334:                         r5 = _closure1_slot42;
+ 1151335:                         r1[3] = r5;
+ 1151336:                         r5 = _closure1_slot25;
+ 1151337:                         r1[4] = r5;
+ 1151338:                         r4 = _closure1_slot14;
+ 1151339:                         r1[5] = r4;
+ 1151340:                         r0 = undefined;
+ 1151341:                         r1 = r3.bind(r0)(r2, r1);
+ 1151342:                         return r1;
+ 1151343:                     };
+ 1151344:                     r4 = r23 === r25;
+ 1151345:                     r22 = r24.bind(r3)(r4, r22);
+ 1151346:                     r19[4] = r22;
+ 1151347:                     r24 = r21.renderIf;
+ 1151348:                     r25 = r20.RECORDINGS;
+ 1151349:                     r31 = r15.jsx;
+ 1151350:                     r30 = _closure0_slot47;
+ 1151351:                     r22 = {'accentColor': null, 'navigation': null, 'studyId': null, 'deliveryMechanism': null, 'deleteAfterUpload': null};
+ 1151352:                     r22[0] = r29;
+ 1151353:                     r22[1] = r33;
+ 1151354:                     r22[2] = r28;
+ 1151355:                     r22[3] = r26;
+ 1151356:                     r22[4] = r32;
+ 1151357:                     r22 = r31.bind(r3)(r30, r22);
+ 1151358:                     r4 = r23 === r25;
+ 1151359:                     r22 = r24.bind(r3)(r4, r22);
+ 1151360:                     r19[5] = r22;
+ 1151361:                     r21 = r21.renderIf;
+ 1151362:                     r22 = r20.DATA;
+ 1151363:                     r25 = r15.jsx;
+ 1151364:                     r24 = _closure0_slot46;
+ 1151365:                     r20 = {'accentColor': null, 'studyId': null, 'userId': null, 'deliveryMechanism': null};
+ 1151366:                     r20[0] = r29;
+ 1151367:                     r20[1] = r28;
+ 1151368:                     r20[2] = r27;
+ 1151369:                     r20[3] = r26;
+ 1151370:                     r20 = r25.bind(r3)(r24, r20);
+ 1151371:                     r4 = r23 === r22;
+ 1151372:                     r20 = r21.bind(r3)(r4, r20);
+ 1151373:                     r19[6] = r20;
+ 1151374:                     r14[3] = r19;
+ 1151375:                     r14 = r18.bind(r3)(r17, r14);
+ 1151376:                     r13[2] = r14;
+ 1151377:                     r14 = null;
+ 1151378:                     if(!r16) { _fun18514_ip = 3949; continue _fun18514 }
+ 1151379: case 3919:
+ 1151380:                     r16 = r15.jsx;
+ 1151381:                     r10 = _closure0_slot10;
+ 1151382:                     r15 = r10.default;
+ 1151383:                     r10 = {'count': 50, 'explosionSpeed': 350, 'fallSpeed': 2000, 'fadeOut': true};
+ 1151384:                     r14 = r16.bind(r3)(r15, r10);
+ 1151385: case 3949:
+ 1151386:                     r10 = {'children': null};
+ 1151387:                     r13[3] = r14;
+ 1151388:                     r10[0] = r13;
+ 1151389:                     r10 = r12.bind(r3)(r11, r10);
+ 1151390:                     return r10;
+ 1151391:                 }
+ 1151392:             };
+ 1151393:             var _closure0_slot39 = r9;
+ 1151394:             r9 = function(a0) { // Original name: StudyStatistics, environment: r3
+ 1151395:                 _fun18515: for(var _fun18515_ip = 0; ; ) switch(_fun18515_ip) {
+ 1151396: case 0:
+ 1151397:                     r4 = a0;
+ 1151398:                     r12 = r4.stats;
+ 1151399:                     r3 = r4.viewingAsInvestigator;
+ 1151400:                     r5 = r4.state;
+ 1151401:                     r17 = r4.daysRemaining;
+ 1151402:                     r8 = r4.duration;
+ 1151403:                     r11 = r4.deliveryMechanism;
+ 1151404:                     r1 = undefined;
+ 1151405:                     var _closure1_slot0 = r1;
+ 1151406:                     r4 = _closure0_slot17;
+ 1151407:                     r4 = r4.getAccentColor;
+ 1151408:                     r9 = r4.bind(r1)(r5);
+ 1151409:                     _closure1_slot0 = r9;
+ 1151410:                     r2 = null;
+ 1151411:                     if(!(r12 != r2)) { _fun18515_ip = 639; continue _fun18515 }
+ 1151412: case 77:
+ 1151413:                     if(!r3) { _fun18515_ip = 84; continue _fun18515 }
+ 1151414: case 80:
+ 1151415:                     if(!(r12 == r2)) { _fun18515_ip = 86; continue _fun18515 }
+ 1151416: case 84:
+ 1151417:                     return r1;
+ 1151418: case 86:
+ 1151419:                     r3 = _closure0_slot26;
+ 1151420:                     r5 = r3.jsx;
+ 1151421:                     r3 = _closure0_slot9;
+ 1151422:                     r4 = r3.View;
+ 1151423:                     r3 = {'style': null, 'children': null};
+ 1151424:                     r7 = {'marginBottom': 45, 'marginHorizontal': 20};
+ 1151425:                     r3[0] = r7;
+ 1151426:                     r16 = r12.numParticipants;
+ 1151427:                     r7 = r12.numRecordings;
+ 1151428:                     r20 = r12.totalStorage;
+ 1151429:                     r19 = r12.studyStorage;
+ 1151430:                     r14 = r12.maxParticipants;
+ 1151431:                     r15 = r12.maxStorage;
+ 1151432:                     r13 = {'name': null, 'value': null, 'maximum': null, 'unit': null, 'explanations': null};
+ 1151433:                     r12 = _closure0_slot8;
+ 1151434:                     r22 = r12.i18n;
+ 1151435:                     r21 = r22.t;
+ 1151436:                     r18 = 'studyDetail.stats.daysRemaining';
+ 1151437:                     r18 = r21.bind(r22)(r18);
+ 1151438:                     r13[0] = r18;
+ 1151439:                     r13[1] = r17;
+ 1151440:                     r13[2] = r8;
+ 1151441:                     r18 = r12.i18n;
+ 1151442:                     r17 = r18.t;
+ 1151443:                     r8 = 'studyDetail.stats.days';
+ 1151444:                     r8 = r17.bind(r18)(r8);
+ 1151445:                     r13[3] = r8;
+ 1151446:                     r18 = r12.i18n;
+ 1151447:                     r17 = r18.t;
+ 1151448:                     r8 = 'studyDetail.stats.daysRemainingExplanation';
+ 1151449:                     r8 = r17.bind(r18)(r8);
+ 1151450:                     r13[4] = r8;
+ 1151451:                     r8 = new Array(2);
+ 1151452:                     r8[0] = r13;
+ 1151453:                     r13 = {'name': null, 'value': null, 'maximum': null, 'explanations': null};
+ 1151454:                     r21 = r12.i18n;
+ 1151455:                     r18 = r21.t;
+ 1151456:                     r17 = 'studyDetail.stats.participants';
+ 1151457:                     r17 = r18.bind(r21)(r17);
+ 1151458:                     r13[0] = r17;
+ 1151459:                     r13[1] = r16;
+ 1151460:                     r13[2] = r14;
+ 1151461:                     r18 = r12.i18n;
+ 1151462:                     r17 = r18.t;
+ 1151463:                     r16 = {'count': null};
+ 1151464:                     r16[0] = r14;
+ 1151465:                     r14 = 'studyDetail.stats.participantsExplanation';
+ 1151466:                     r14 = r17.bind(r18)(r14, r16);
+ 1151467:                     r13[3] = r14;
+ 1151468:                     r8[1] = r13;
+ 1151469:                     r13 = 'Sensor Logger Cloud';
+ 1151470:                     if(!(r11 === r13)) { _fun18515_ip = 542; continue _fun18515 }
+ 1151471: case 341:
+ 1151472:                     r14 = r8.push;
+ 1151473:                     r13 = {'name': null, 'value': null, 'explanations': null};
+ 1151474:                     r18 = r12.i18n;
+ 1151475:                     r17 = r18.t;
+ 1151476:                     r16 = 'studyDetail.stats.recordings';
+ 1151477:                     r16 = r17.bind(r18)(r16);
+ 1151478:                     r13[0] = r16;
+ 1151479:                     r13[1] = r7;
+ 1151480:                     r17 = r12.i18n;
+ 1151481:                     r16 = r17.t;
+ 1151482:                     r7 = 'studyDetail.stats.recordingsExplanation';
+ 1151483:                     r7 = r16.bind(r17)(r7);
+ 1151484:                     r13[2] = r7;
+ 1151485:                     r7 = {'name': null, 'value': null, 'subvalue': null, 'maximum': null, 'unit': 'GB', 'explanations': null};
+ 1151486:                     r18 = r12.i18n;
+ 1151487:                     r17 = r18.t;
+ 1151488:                     r16 = 'studyDetail.stats.storage';
+ 1151489:                     r16 = r17.bind(r18)(r16);
+ 1151490:                     r7[0] = r16;
+ 1151491:                     r16 = r20.toFixed;
+ 1151492:                     r0 = 1;
+ 1151493:                     r16 = r16.bind(r20)(r0);
+ 1151494:                     r7[1] = r16;
+ 1151495:                     r16 = r19.toFixed;
+ 1151496:                     r16 = r16.bind(r19)(r0);
+ 1151497:                     r7[2] = r16;
+ 1151498:                     r7[3] = r15;
+ 1151499:                     r18 = r12.i18n;
+ 1151500:                     r17 = r18.t;
+ 1151501:                     r16 = {'maxStorage': null, 'totalStorage': null, 'studyStorage': null};
+ 1151502:                     r16[0] = r15;
+ 1151503:                     r15 = r20.toFixed;
+ 1151504:                     r15 = r15.bind(r20)(r0);
+ 1151505:                     r16[1] = r15;
+ 1151506:                     r15 = r19.toFixed;
+ 1151507:                     r15 = r15.bind(r19)(r0);
+ 1151508:                     r16[2] = r15;
+ 1151509:                     r15 = 'studyDetail.stats.storageExplanation';
+ 1151510:                     r15 = r17.bind(r18)(r15, r16);
+ 1151511:                     r7[5] = r15;
+ 1151512:                     r7 = r14.bind(r8)(r13, r7);
+ 1151513: case 542:
+ 1151514:                     r7 = 'Bring Your Own Bucket';
+ 1151515:                     if(!(r11 === r7)) { _fun18515_ip = 612; continue _fun18515 }
+ 1151516: case 550:
+ 1151517:                     r11 = r8.push;
+ 1151518:                     r7 = {'name': null, 'explanations': null};
+ 1151519:                     r15 = r12.i18n;
+ 1151520:                     r14 = r15.t;
+ 1151521:                     r13 = 'studyDetail.stats.recordings';
+ 1151522:                     r13 = r14.bind(r15)(r13);
+ 1151523:                     r7[0] = r13;
+ 1151524:                     r14 = r12.i18n;
+ 1151525:                     r13 = r14.t;
+ 1151526:                     r12 = 'studyDetail.stats.byobRecordingsExplanation';
+ 1151527:                     r12 = r13.bind(r14)(r12);
+ 1151528:                     r7[1] = r12;
+ 1151529:                     r7 = r11.bind(r8)(r7);
+ 1151530: case 612:
+ 1151531:                     r7 = r8.map;
+ 1151532:                     r6 = function(a0) { // Environment: r6
+ 1151533:                         _fun28635: for(var _fun28635_ip = 0; ; ) switch(_fun28635_ip) {
+ 1151534: case 0:
+ 1151535:                             r2 = a0;
+ 1151536:                             r4 = _closure0_slot26;
+ 1151537:                             r5 = r4.jsx;
+ 1151538:                             r3 = _closure0_slot20;
+ 1151539:                             r4 = r3.StatsHeadUpDisplay;
+ 1151540:                             r3 = {};
+ 1151541:                             r10 = r3;
+ 1151542:                             r9 = r2;
+ 1151543:                             r6 = copyDataProperties(r11, r10);
+ 1151544:                             r6 = _closure1_slot0;
+ 1151545:                             r3['accentColor'] = r6;
+ 1151546:                             r7 = r2.name;
+ 1151547:                             r6 = 'Days Remaining';
+ 1151548:                             r0 = r7 === r6;
+ 1151549:                             if(r0) { _fun28635_ip = 79; continue _fun28635 }
+ 1151550: case 66:
+ 1151551:                             r7 = r2.name;
+ 1151552:                             r6 = 'Participants';
+ 1151553:                             r0 = r7 === r6;
+ 1151554: case 79:
+ 1151555:                             r3['discrete'] = r0;
+ 1151556:                             r2 = r2.name;
+ 1151557:                             r0 = undefined;
+ 1151558:                             r2 = r5.bind(r0)(r4, r3, r2);
+ 1151559:                             return r2;
+ 1151560:                         }
+ 1151561:                     };
+ 1151562:                     r6 = r7.bind(r8)(r6);
+ 1151563:                     r3[1] = r6;
+ 1151564:                     r3 = r5.bind(r1)(r4, r3);
+ 1151565:                     return r3;
+ 1151566: case 639:
+ 1151567:                     r6 = _closure0_slot26;
+ 1151568:                     r5 = r6.jsx;
+ 1151569:                     r3 = _closure0_slot9;
+ 1151570:                     r4 = r3.View;
+ 1151571:                     r3 = {'style': null, 'children': null};
+ 1151572:                     r7 = {'marginTop': 50};
+ 1151573:                     r3[0] = r7;
+ 1151574:                     r8 = r6.jsx;
+ 1151575:                     r6 = _closure0_slot20;
+ 1151576:                     r7 = r6.ZeroState;
+ 1151577:                     r6 = {'iconName': 'hourglass', 'title': null, 'accentColor': null, 'small': true};
+ 1151578:                     r10 = _closure0_slot8;
+ 1151579:                     r12 = r10.i18n;
+ 1151580:                     r11 = r12.t;
+ 1151581:                     r10 = 'studyDetail.stats.loadingStats';
+ 1151582:                     r10 = r11.bind(r12)(r10);
+ 1151583:                     r6[1] = r10;
+ 1151584:                     r6[2] = r9;
+ 1151585:                     r6 = r8.bind(r1)(r7, r6);
+ 1151586:                     r3[1] = r6;
+ 1151587:                     r3 = r5.bind(r1)(r4, r3);
+ 1151588:                     return r3;
+ 1151589:                 }
+ 1151590:             };
+ 1151591:             var _closure0_slot40 = r9;
+ 1151592:             r9 = function(a0) { // Original name: InfoSection, environment: r3
+ 1151593:                 _fun18516: for(var _fun18516_ip = 0; ; ) switch(_fun18516_ip) {
+ 1151594: case 0:
+ 1151595:                     r1 = a0;
+ 1151596:                     r14 = r1.info;
+ 1151597:                     var _closure1_slot0 = r14;
+ 1151598:                     r5 = r1.viewingAsInvestigator;
+ 1151599:                     r2 = r1.accentColor;
+ 1151600:                     var _closure1_slot1 = r2;
+ 1151601:                     r2 = r1.navigation;
+ 1151602:                     var _closure1_slot2 = r2;
+ 1151603:                     r2 = r1.userId;
+ 1151604:                     var _closure1_slot3 = r2;
+ 1151605:                     r2 = r1.study;
+ 1151606:                     var _closure1_slot4 = r2;
+ 1151607:                     r2 = r1.setState;
+ 1151608:                     var _closure1_slot5 = r2;
+ 1151609:                     r2 = r1.expired;
+ 1151610:                     r1 = r1.connected;
+ 1151611:                     if(!r5) { _fun18516_ip = 88; continue _fun18516 }
+ 1151612: case 85:
+ 1151613:                     r5 = !r2;
+ 1151614: case 88:
+ 1151615:                     if(!r5) { _fun18516_ip = 94; continue _fun18516 }
+ 1151616: case 91:
+ 1151617:                     r5 = r1;
+ 1151618: case 94:
+ 1151619:                     r6 = _closure0_slot26;
+ 1151620:                     r3 = r6.jsxs;
+ 1151621:                     r4 = _closure0_slot9;
+ 1151622:                     r2 = r4.View;
+ 1151623:                     r1 = {'style': null, 'children': null};
+ 1151624:                     r7 = {'flex': 1};
+ 1151625:                     r1[0] = r7;
+ 1151626:                     r8 = r6.jsx;
+ 1151627:                     r7 = r4.ScrollView;
+ 1151628:                     r4 = {'style': null, 'contentContainerStyle': null, 'children': null};
+ 1151629:                     r11 = {'paddingHorizontal': 15};
+ 1151630:                     r4[0] = r11;
+ 1151631:                     r11 = {'paddingTop': 15, 'paddingBottom': 80};
+ 1151632:                     r4[1] = r11;
+ 1151633:                     r13 = r6.jsx;
+ 1151634:                     r11 = _closure0_slot4;
+ 1151635:                     r12 = r11.MarkdownView;
+ 1151636:                     r11 = {'markdown': null};
+ 1151637:                     r11[0] = r14;
+ 1151638:                     r0 = undefined;
+ 1151639:                     r11 = r13.bind(r0)(r12, r11);
+ 1151640:                     r4[2] = r11;
+ 1151641:                     r7 = r8.bind(r0)(r7, r4);
+ 1151642:                     r4 = new Array(2);
+ 1151643:                     r4[0] = r7;
+ 1151644:                     if(!r5) { _fun18516_ip = 330; continue _fun18516 }
+ 1151645: case 230:
+ 1151646:                     r8 = r6.jsx;
+ 1151647:                     r6 = _closure0_slot20;
+ 1151648:                     r7 = r6.PillButton;
+ 1151649:                     r6 = {'icon': 'pencil-alt', 'text': null, 'backgroundColor': null, 'onPress': null, 'style': null};
+ 1151650:                     r11 = _closure0_slot8;
+ 1151651:                     r13 = r11.i18n;
+ 1151652:                     r12 = r13.t;
+ 1151653:                     r11 = 'studyDetail.edit';
+ 1151654:                     r11 = r12.bind(r13)(r11);
+ 1151655:                     r6[1] = r11;
+ 1151656:                     r10 = _closure0_slot14;
+ 1151657:                     r10 = r10.default;
+ 1151658:                     r10 = r10.grey5;
+ 1151659:                     r6[2] = r10;
  1151660:                     r9 = function() { // Original name: onPress, environment: r9
  1151661:                         r4 = _closure1_slot2;
  1151662:                         r3 = r4.navigate;
@@ -11814,11 +12406,1143 @@ Occurrences: 2
  1151765:                     r9 = r7.i18n;
  1151766:                     r8 = r9.t;
  1151767:                     r7 = 'studyDetail.pause';
+ 1151768:                     r7 = r8.bind(r9)(r7);
+ 1151769:                     r1[1] = r7;
+ 1151770:                     r6 = _closure0_slot14;
+ 1151771:                     r6 = r6.default;
+ 1151772:                     r6 = r6.red2;
+ 1151773:                     r1[2] = r6;
+ 1151774:                     r1[3] = r5;
+ 1151775:                     r4 = function() { // Original name: onPress, environment: r4
+ 1151776:                         r2 = _closure1_slot0;
+ 1151777:                         r0 = undefined;
+ 1151778:                         r1 = function(a0) { // Environment: r1
+ 1151779:                             r1 = _closure0_slot20;
+ 1151780:                             r2 = r1.pauseStudy;
+ 1151781:                             r0 = undefined;
+ 1151782:                             r1 = a0;
+ 1151783:                             r1 = r2.bind(r0)(r1);
+ 1151784:                             return r1;
+ 1151785:                         };
+ 1151786:                         r1 = r2.bind(r0)(r1);
+ 1151787:                         return r1;
+ 1151788:                     };
+ 1151789:                     r1[4] = r4;
+ 1151790:                     r0 = undefined;
+ 1151791:                     r1 = r3.bind(r0)(r2, r1);
+ 1151792:                     return r1;
+ 1151793:                 }
+ 1151794:             };
+ 1151795:             var _closure0_slot42 = r9;
+ 1151796:             r9 = function(a0) { // Original name: ReactivateStudyButton, environment: r3
+ 1151797:                 _fun18518: for(var _fun18518_ip = 0; ; ) switch(_fun18518_ip) {
+ 1151798: case 0:
+ 1151799:                     r3 = a0;
+ 1151800:                     r4 = r3.userId;
+ 1151801:                     var _closure1_slot0 = r4;
+ 1151802:                     r8 = r3.accentColor;
+ 1151803:                     r4 = r3.state;
+ 1151804:                     r5 = r3.setState;
+ 1151805:                     var _closure1_slot1 = r5;
+ 1151806:                     r5 = r3.study;
+ 1151807:                     var _closure1_slot2 = r5;
+ 1151808:                     r3 = r3.navigation;
+ 1151809:                     var _closure1_slot3 = r3;
+ 1151810:                     r1 = undefined;
+ 1151811:                     var _closure1_slot4 = r1;
+ 1151812:                     var _closure1_slot5 = r1;
+ 1151813:                     r3 = _closure0_slot17;
+ 1151814:                     r3 = r3.getSubscription;
+ 1151815:                     r3 = r3.bind(r1)(r4);
+ 1151816:                     _closure1_slot4 = r3;
+ 1151817:                     r3 = _closure0_slot7;
 ~~~
 
 ### Details screen Info Editor launch/save context — source line 1168792
 
 ~~~text
+ 1167692:                     r11[2] = r12;
+ 1167693:                     r8[1] = r11;
+ 1167694:                     r8 = r10.bind(r2)(r9, r8);
+ 1167695:                     return r8;
+ 1167696: case 3172:
+ 1167697:                     r34 = _closure0_slot6;
+ 1167698:                     r8 = r34.getStudyStorage;
+ 1167699:                     r50 = r8.bind(r2)(r33);
+ 1167700:                     r12 = _closure0_slot19;
+ 1167701:                     r10 = r12.jsxs;
+ 1167702:                     r39 = _closure0_slot4;
+ 1167703:                     r9 = r39.View;
+ 1167704:                     r8 = {'style': null, 'children': null};
+ 1167705:                     r11 = {'paddingBottom': 15, 'marginHorizontal': null};
+ 1167706:                     r3 = _closure0_slot21;
+ 1167707:                     r11[1] = r3;
+ 1167708:                     r8[0] = r11;
+ 1167709:                     r32 = r12.jsx;
+ 1167710:                     r15 = r39.Text;
+ 1167711:                     r11 = {'style': null, 'children': null};
+ 1167712:                     r51 = _closure0_slot54;
+ 1167713:                     r38 = r51.bodyText;
+ 1167714:                     r11[0] = r38;
+ 1167715:                     r38 = 'How should the participants share their data with you?';
+ 1167716:                     if(!r18) { _fun18629_ip = 3274; continue _fun18629 }
+ 1167717: case 3270:
+ 1167718:                     r38 = 'The data delivery method cannot be changed after the Study has been created.';
+ 1167719: case 3274:
+ 1167720:                     r42 = /* fn#35254 already emitted */;
+ 1167721:                     r11[1] = r38;
+ 1167722:                     r15 = r32.bind(r2)(r15, r11);
+ 1167723:                     r11 = new Array(7);
+ 1167724:                     r11[0] = r15;
+ 1167725:                     r41 = r12.jsx;
+ 1167726:                     r15 = _closure0_slot10;
+ 1167727:                     r38 = r15.MultiOptionSelector;
+ 1167728:                     r32 = {'options': null, 'selected': null, 'setSelected': null, 'accentColor': null, 'disabled': null};
+ 1167729:                     r52 = _closure0_slot29;
+ 1167730:                     r32[0] = r52;
+ 1167731:                     r32[1] = r40;
+ 1167732:                     r32[2] = r42;
+ 1167733:                     r32[3] = r24;
+ 1167734:                     r32[4] = r18;
+ 1167735:                     r32 = r41.bind(r2)(r38, r32);
+ 1167736:                     r11[1] = r32;
+ 1167737:                     r38 = r15.renderIf;
+ 1167738:                     r42 = r12.jsx;
+ 1167739:                     r41 = r39.View;
+ 1167740:                     r32 = {'style': null, 'children': null};
+ 1167741:                     r52 = {'marginBottom': 4294967281, 'marginHorizontal': 4294967276};
+ 1167742:                     r32[0] = r52;
+ 1167743:                     r54 = r12.jsx;
+ 1167744:                     r53 = r15.LinkItem;
+ 1167745:                     r55 = 'European Union';
+ 1167746:                     r52 = 'eu';
+ 1167747:                     if(!(r56 !== r52)) { _fun18629_ip = 3427; continue _fun18629 }
+ 1167748: case 3411:
+ 1167749:                     r55 = 'Automatic';
+ 1167750:                     r52 = 'us';
+ 1167751:                     if(!(r56 === r52)) { _fun18629_ip = 3427; continue _fun18629 }
+ 1167752: case 3423:
+ 1167753:                     r55 = 'United States';
+ 1167754: case 3427:
+ 1167755:                     r52 = 'Sensor Logger Cloud';
+ 1167756:                     r3 = r40 === r52;
+ 1167757:                     r52 = {'title': 'Storage Location', 'icon': 'globe', 'value': null, 'onPress': null};
+ 1167758:                     r52[2] = r55;
+ 1167759:                     r55 = function() { // Original name: onPress, environment: r23
+ 1167760:                         r4 = _closure1_slot0;
+ 1167761:                         r3 = r4.navigate;
+ 1167762:                         r2 = {'initialStorageRegion': null, 'isEditMode': null, 'onChange': null};
+ 1167763:                         r5 = _closure1_slot23;
+ 1167764:                         r2[0] = r5;
+ 1167765:                         r5 = _closure1_slot6;
+ 1167766:                         r2[1] = r5;
+ 1167767:                         r1 = function(a0) { // Original name: onChange, environment: r1
+ 1167768:                             r2 = a0;
+ 1167769:                             var _closure2_slot0 = r2;
+ 1167770:                             r2 = _closure1_slot2;
+ 1167771:                             r0 = undefined;
+ 1167772:                             r1 = function(a0) { // Environment: r1
+ 1167773:                                 r0 = {};
+ 1167774:                                 r2 = a0;
+ 1167775:                                 r3 = r0;
+ 1167776:                                 r1 = copyDataProperties(r4, r3);
+ 1167777:                                 r1 = _closure2_slot0;
+ 1167778:                                 r0['storageRegion'] = r1;
+ 1167779:                                 return r0;
+ 1167780:                             };
+ 1167781:                             r1 = r2.bind(r0)(r1);
+ 1167782:                             return r1;
+ 1167783:                         };
+ 1167784:                         r2[2] = r1;
+ 1167785:                         r1 = 'Storage Location';
+ 1167786:                         r1 = r3.bind(r4)(r1, r2);
+ 1167787:                         r0 = undefined;
+ 1167788:                         return r0;
+ 1167789:                     };
+ 1167790:                     r52[3] = r55;
+ 1167791:                     r52 = r54.bind(r2)(r53, r52);
+ 1167792:                     r32[1] = r52;
+ 1167793:                     r32 = r42.bind(r2)(r41, r32);
+ 1167794:                     r32 = r38.bind(r2)(r3, r32);
+ 1167795:                     r11[2] = r32;
+ 1167796:                     r38 = r15.renderIf;
+ 1167797:                     r42 = r12.jsx;
+ 1167798:                     r41 = r15.StatsHeadUpDisplay;
+ 1167799:                     r32 = {'accentColor': null, 'name': 'Cloud Storage', 'value': null, 'maximum': null, 'unit': 'GB', 'explanations': 'Storage used across all your Studies. Upgrade subscription to increase.'};
+ 1167800:                     r32[0] = r24;
+ 1167801:                     r53 = r50.used;
+ 1167802:                     r52 = r53.toFixed;
+ 1167803:                     r0 = 1;
+ 1167804:                     r52 = r52.bind(r53)(r0);
+ 1167805:                     r32[2] = r52;
+ 1167806:                     r50 = r50.limit;
+ 1167807:                     r32[3] = r50;
+ 1167808:                     r32 = r42.bind(r2)(r41, r32);
+ 1167809:                     r32 = r38.bind(r2)(r3, r32);
+ 1167810:                     r11[3] = r32;
+ 1167811:                     r38 = r15.renderIf;
+ 1167812:                     r41 = r12.jsx;
+ 1167813:                     r42 = _closure0_slot34;
+ 1167814:                     r32 = {'title': 'Upload Instructions', 'placeholder': 'Please upload your data to...', 'description': 'Let your participants what they need to do after each recording.', 'value': null, 'onChangeText': null, 'multiline': true, 'generatingFunc': null, 'accentColor': null};
+ 1167815:                     r32[3] = r44;
+ 1167816:                     r32[4] = r43;
+ 1167817:                     r43 = undefined;
+ 1167818:                     if(r18) { _fun18629_ip = 3604; continue _fun18629 }
+ 1167819: case 3599:
+ 1167820:                     r43 = function() { // Environment: r23
+ 1167821:                         _fun28763: for(var _fun28763_ip = 0; ; ) switch(_fun28763_ip) {
+ 1167822: case 0:
+ 1167823:                             r1 = _closure1_slot11;
+ 1167824:                             r2 = _closure0_slot8;
+ 1167825:                             r3 = r2.UploadInstructions;
+ 1167826:                             r6 = global;
+ 1167827:                             r5 = r6.Math;
+ 1167828:                             r4 = r5.floor;
+ 1167829:                             r7 = r6.Math;
+ 1167830:                             r6 = r7.random;
+ 1167831:                             r6 = r6.bind(r7)();
+ 1167832:                             r2 = r2.UploadInstructions;
+ 1167833:                             r2 = r2.length;
+ 1167834:                             r2 = r6 * r2;
+ 1167835:                             r2 = r4.bind(r5)(r2);
+ 1167836:                             r4 = r3[r2];
+ 1167837:                             if(!(typeof r1 !== 'object')) { _fun28763_ip = 89; continue _fun28763 }
+ 1167838: case 81:
+ 1167839:                             r9 = 'Trying to call a non-function';
+ 1167840:                             r2 = throwTypeError(r10);
+ 1167841: case 89:
+ 1167842:                             r2 = _closure0_slot2;
+ 1167843:                             r1 = {};
+ 1167844:                             r8 = _closure0_slot1;
+ 1167845:                             r9 = r1;
+ 1167846:                             r5 = copyDataProperties(r10, r9);
+ 1167847:                             r3 = _closure1_slot0;
+ 1167848:                             r1[3] = r4;
+ 1167849:                             r0 = undefined;
+ 1167850:                             r1 = r2.bind(r0)(r1);
+ 1167851:                             return r0;
+ 1167852:                         }
+ 1167853:                     };
+ 1167854: case 3604:
+ 1167855:                     r44 = 'Manual';
+ 1167856:                     r5 = r40 === r44;
+ 1167857:                     r32[6] = r43;
+ 1167858:                     r32[7] = r24;
+ 1167859:                     r32 = r41.bind(r2)(r42, r32);
+ 1167860:                     r32 = r38.bind(r2)(r5, r32);
+ 1167861:                     r11[4] = r32;
+ 1167862:                     r32 = r15.renderIf;
+ 1167863:                     r38 = 'Bring Your Own Bucket';
+ 1167864:                     r5 = r40 === r38;
+ 1167865:                     r6 = r5;
+ 1167866:                     if(!r5) { _fun18629_ip = 3659; continue _fun18629 }
+ 1167867: case 3656:
+ 1167868:                     r6 = !r18;
+ 1167869: case 3659:
+ 1167870:                     r50 = /* fn#35254 already emitted */;
+ 1167871:                     r44 = /* fn#35254 already emitted */;
+ 1167872:                     r43 = /* fn#35254 already emitted */;
+ 1167873:                     r37 = r12.jsxs;
+ 1167874:                     r36 = r12.Fragment;
+ 1167875:                     r17 = {'children': null};
+ 1167876:                     r41 = r12.jsx;
+ 1167877:                     r40 = r39.Text;
+ 1167878:                     r38 = {'style': null, 'children': 'For specific data storage requirements, provide a S3 compatible bucket. Participants still benefit from one-tap uploads, but data goes directly to the bucket and not through our servers. Only write permission is needed. Some Study management features may not be available.'};
+ 1167879:                     r51 = r51.bodyText;
+ 1167880:                     r38[0] = r51;
+ 1167881:                     r40 = r41.bind(r2)(r40, r38);
+ 1167882:                     r38 = new Array(6);
+ 1167883:                     r38[0] = r40;
+ 1167884:                     r51 = r12.jsx;
+ 1167885:                     r41 = r15.InfoLink;
+ 1167886:                     r40 = {'link': 'https://github.com/tszheichoi/awesome-sensor-logger/blob/main/STUDY_DATA_DELIVERY.md#bring-your-own-bucket', 'text': 'Guide to Buckets'};
+ 1167887:                     r40 = r51.bind(r2)(r41, r40);
+ 1167888:                     r38[1] = r40;
+ 1167889:                     r41 = r12.jsx;
+ 1167890:                     r40 = {'title': 'Bucket URL', 'placeholder': 'https://my-bucket.s3.amazonaws.com', 'value': null, 'onChangeText': null, 'multiline': false, 'accentColor': null};
+ 1167891:                     r40[2] = r49;
+ 1167892:                     r40[3] = r50;
+ 1167893:                     r40[5] = r24;
+ 1167894:                     r40 = r41.bind(r2)(r42, r40);
+ 1167895:                     r38[2] = r40;
+ 1167896:                     r41 = r12.jsx;
+ 1167897:                     r40 = {'title': 'Access Key ID', 'placeholder': 'Enter your access key', 'value': null, 'onChangeText': null, 'multiline': false, 'accentColor': null};
+ 1167898:                     r40[2] = r48;
+ 1167899:                     r40[3] = r44;
+ 1167900:                     r40[5] = r24;
+ 1167901:                     r40 = r41.bind(r2)(r42, r40);
+ 1167902:                     r38[3] = r40;
+ 1167903:                     r41 = r12.jsx;
+ 1167904:                     r40 = {'title': 'Secret Access Key', 'placeholder': 'Enter your secret access key', 'value': null, 'onChangeText': null, 'multiline': false, 'accentColor': null};
+ 1167905:                     r40[2] = r47;
+ 1167906:                     r40[3] = r43;
+ 1167907:                     r40[5] = r24;
+ 1167908:                     r40 = r41.bind(r2)(r42, r40);
+ 1167909:                     r38[4] = r40;
+ 1167910:                     r41 = r12.jsx;
+ 1167911:                     r40 = r39.View;
+ 1167912:                     r39 = {'style': null, 'children': null};
+ 1167913:                     r42 = {'marginLeft': 'auto', 'marginTop': 10};
+ 1167914:                     r39[0] = r42;
+ 1167915:                     r44 = r12.jsx;
+ 1167916:                     r43 = _closure0_slot53;
+ 1167917:                     r42 = {'userId': null, 'bucketUrl': null, 'accessKeyId': null, 'secretAccessKey': null, 'accentColor': null, 'byobTested': null, 'setByobTested': null};
+ 1167918:                     r50 = r34.getCustomerId;
+ 1167919:                     r50 = r50.bind(r2)(r33);
+ 1167920:                     r42[0] = r50;
+ 1167921:                     r42[1] = r49;
+ 1167922:                     r42[2] = r48;
+ 1167923:                     r42[3] = r47;
+ 1167924:                     r42[4] = r24;
+ 1167925:                     r42[5] = r46;
+ 1167926:                     r42[6] = r45;
+ 1167927:                     r42 = r44.bind(r2)(r43, r42);
+ 1167928:                     r39[1] = r42;
+ 1167929:                     r39 = r41.bind(r2)(r40, r39);
+ 1167930:                     r38[5] = r39;
+ 1167931:                     r17[0] = r38;
+ 1167932:                     r17 = r37.bind(r2)(r36, r17);
+ 1167933:                     r17 = r32.bind(r2)(r6, r17);
+ 1167934:                     r11[5] = r17;
+ 1167935:                     r15 = r15.renderIf;
+ 1167936:                     if(r3) { _fun18629_ip = 4013; continue _fun18629 }
+ 1167937: case 4010:
+ 1167938:                     r3 = r5;
+ 1167939: case 4013:
+ 1167940:                     r32 = r12.jsx;
+ 1167941:                     r12 = _closure0_slot12;
+ 1167942:                     r17 = r12.ToggleSetting;
+ 1167943:                     r12 = {'title': 'Delete After Upload', 'subtitle': 'Delete local copies of recordings from participants’ devices after successful upload.', 'value': null, 'setValue': null, 'accentColor': null, 'paddingHorizontal': 0, 'paddingTop': 10, 'isInStudy': null, 'additionalTextStyle': null, 'additionalSwitchStyle': null, 'additionalInfoTextStyle': null};
+ 1167944:                     r12[2] = r35;
+ 1167945:                     r35 = function(a0) { // Original name: setValue, environment: r23
+ 1167946:                         _fun28764: for(var _fun28764_ip = 0; ; ) switch(_fun28764_ip) {
+ 1167947: case 0:
+ 1167948:                             r1 = _closure1_slot17;
+ 1167949:                             if(!(typeof r1 !== 'object')) { _fun28764_ip = 23; continue _fun28764 }
+ 1167950: case 15:
+ 1167951:                             r7 = 'Trying to call a non-function';
+ 1167952:                             r2 = throwTypeError(r8);
+ 1167953: case 23:
+ 1167954:                             r4 = a0;
+ 1167955:                             r2 = _closure0_slot2;
+ 1167956:                             r1 = {};
+ 1167957:                             r6 = _closure0_slot1;
+ 1167958:                             r7 = r1;
+ 1167959:                             r5 = copyDataProperties(r8, r7);
+ 1167960:                             r3 = _closure1_slot0;
+ 1167961:                             r1[3] = r4;
+ 1167962:                             r0 = undefined;
+ 1167963:                             r1 = r2.bind(r0)(r1);
+ 1167964:                             return r0;
+ 1167965:                         }
+ 1167966:                     };
+ 1167967:                     r12[3] = r35;
+ 1167968:                     r12[4] = r24;
+ 1167969:                     r34 = r34.getActiveStudy;
+ 1167970:                     r34 = r34.bind(r2)(r33);
+ 1167971:                     r5 = r34 != r4;
+ 1167972:                     r12[7] = r5;
+ 1167973:                     r34 = {'paddingLeft': 0};
+ 1167974:                     r12[8] = r34;
+ 1167975:                     r34 = {'marginRight': 0};
+ 1167976:                     r12[9] = r34;
+ 1167977:                     r34 = {'paddingHorizontal': 0, 'paddingBottom': 10};
+ 1167978:                     r12[10] = r34;
+ 1167979:                     r12 = r32.bind(r2)(r17, r12);
+ 1167980:                     r12 = r15.bind(r2)(r3, r12);
+ 1167981:                     r11[6] = r12;
+ 1167982:                     r8[1] = r11;
+ 1167983:                     r8 = r10.bind(r2)(r9, r8);
+ 1167984:                     return r8;
+ 1167985: case 4132:
+ 1167986:                     r12 = _closure0_slot19;
+ 1167987:                     r10 = r12.jsxs;
+ 1167988:                     r11 = _closure0_slot4;
+ 1167989:                     r9 = r11.View;
+ 1167990:                     r8 = {'style': null, 'children': null};
+ 1167991:                     r15 = {'paddingBottom': 15};
+ 1167992:                     r8[0] = r15;
+ 1167993:                     r17 = r12.jsx;
+ 1167994:                     r15 = r11.Text;
+ 1167995:                     r11 = {'style': null, 'children': "Define how data is collected from each participant's device e.g. sampling frequencies, rules and export formats."};
+ 1167996:                     r32 = _closure0_slot54;
+ 1167997:                     r34 = r32.bodyText;
+ 1167998:                     r32 = new Array(2);
+ 1167999:                     r32[0] = r34;
+ 1168000:                     r34 = {'marginHorizontal': null, 'marginBottom': 10};
+ 1168001:                     r3 = _closure0_slot21;
+ 1168002:                     r34[0] = r3;
+ 1168003:                     r32[1] = r34;
+ 1168004:                     r11[0] = r32;
+ 1168005:                     r15 = r17.bind(r2)(r15, r11);
+ 1168006:                     r11 = new Array(4);
+ 1168007:                     r11[0] = r15;
+ 1168008:                     r34 = r12.jsx;
+ 1168009:                     r15 = _closure0_slot10;
+ 1168010:                     r32 = r15.LinkItem;
+ 1168011:                     r17 = {'title': 'Configure Sensors & Rules', 'icon': 'cogs', 'onPress': null};
+ 1168012:                     r35 = function() { // Original name: onPress, environment: r23
+ 1168013:                         r4 = _closure1_slot0;
+ 1168014:                         r3 = r4.navigate;
+ 1168015:                         r2 = {'fromScreen': 'Create Study', 'recordings': null, 'disabledSections': null, 'hintTitle': 'Prescribe Configuration', 'hintMessage': "Configure exactly how data should be collected. If you've access to paid features, your participants temporarily inherit the settings here for free.", 'calloutMessage': 'Free users can store up to 10 recordings locally but may upload unlimited recordings to a Study. If you have a Pro or Ultimate subscription, your participants get unlimited local recordings while in your Study.'};
+ 1168016:                         r1 = new Array(0);
+ 1168017:                         r2[1] = r1;
+ 1168018:                         r1 = ['saveExportAndRestore', 'orderSensors', 'deviceSettings', 'manageStreams'];
+ 1168019:                         r2[2] = r1;
+ 1168020:                         r1 = 'All Settings';
+ 1168021:                         r1 = r3.bind(r4)(r1, r2);
+ 1168022:                         r0 = undefined;
+ 1168023:                         return r0;
+ 1168024:                     };
+ 1168025:                     r17[2] = r35;
+ 1168026:                     r17 = r34.bind(r2)(r32, r17);
+ 1168027:                     r11[1] = r17;
+ 1168028:                     r32 = r12.jsx;
+ 1168029:                     r17 = r15.LinkItem;
+ 1168030:                     r15 = {'title': 'File Format & Naming', 'icon': 'copy', 'onPress': null};
+ 1168031:                     r34 = function() { // Original name: onPress, environment: r23
+ 1168032:                         r4 = _closure1_slot0;
+ 1168033:                         r3 = r4.navigate;
+ 1168034:                         r2 = {'fromScreen': 'Create Study', 'recordings': null, 'hintTitle': 'Prescribe Configuration', 'hintMessage': "Configure exactly how data should be collected. If you've access to paid features, your participants temporarily inherit the settings here for free."};
+ 1168035:                         r1 = new Array(0);
+ 1168036:                         r2[1] = r1;
+ 1168037:                         r1 = 'Export';
+ 1168038:                         r1 = r3.bind(r4)(r1, r2);
+ 1168039:                         r0 = undefined;
+ 1168040:                         return r0;
+ 1168041:                     };
+ 1168042:                     r15[2] = r34;
+ 1168043:                     r15 = r32.bind(r2)(r17, r15);
+ 1168044:                     r11[2] = r15;
+ 1168045:                     r17 = r12.jsx;
+ 1168046:                     r12 = _closure0_slot12;
+ 1168047:                     r15 = r12.ToggleSetting;
+ 1168048:                     r12 = {'title': 'Prompt to Rename', 'subtitle': 'Recordings are automatically named by the Naming settings. If enabled, on recording end, participants are additionally prompted to rename, or to accept the default.', 'value': null, 'setValue': null, 'paddingTop': 5, 'paddingHorizontal': 20, 'accentColor': null, 'isInStudy': null, 'additionalTextStyle': null, 'additionalSwitchStyle': null, 'additionalInfoTextStyle': null};
+ 1168049:                     r12[2] = r31;
+ 1168050:                     r31 = function(a0) { // Original name: setValue, environment: r23
+ 1168051:                         _fun28761: for(var _fun28761_ip = 0; ; ) switch(_fun28761_ip) {
+ 1168052: case 0:
+ 1168053:                             r1 = _closure1_slot19;
+ 1168054:                             if(!(typeof r1 !== 'object')) { _fun28761_ip = 23; continue _fun28761 }
+ 1168055: case 15:
+ 1168056:                             r7 = 'Trying to call a non-function';
+ 1168057:                             r2 = throwTypeError(r8);
+ 1168058: case 23:
+ 1168059:                             r4 = a0;
+ 1168060:                             r2 = _closure0_slot2;
+ 1168061:                             r1 = {};
+ 1168062:                             r6 = _closure0_slot1;
+ 1168063:                             r7 = r1;
+ 1168064:                             r5 = copyDataProperties(r8, r7);
+ 1168065:                             r3 = _closure1_slot0;
+ 1168066:                             r1[3] = r4;
+ 1168067:                             r0 = undefined;
+ 1168068:                             r1 = r2.bind(r0)(r1);
+ 1168069:                             return r0;
+ 1168070:                         }
+ 1168071:                     };
+ 1168072:                     r12[3] = r31;
+ 1168073:                     r12[6] = r24;
+ 1168074:                     r31 = _closure0_slot6;
+ 1168075:                     r31 = r31.getActiveStudy;
+ 1168076:                     r31 = r31.bind(r2)(r33);
+ 1168077:                     r3 = r31 != r4;
+ 1168078:                     r12[7] = r3;
+ 1168079:                     r31 = {'paddingLeft': 0};
+ 1168080:                     r12[8] = r31;
+ 1168081:                     r31 = {'marginRight': 0};
+ 1168082:                     r12[9] = r31;
+ 1168083:                     r31 = {'paddingTop': 5, 'paddingBottom': 0};
+ 1168084:                     r12[10] = r31;
+ 1168085:                     r12 = r17.bind(r2)(r15, r12);
+ 1168086:                     r11[3] = r12;
+ 1168087:                     r8[1] = r11;
+ 1168088:                     r8 = r10.bind(r2)(r9, r8);
+ 1168089:                     return r8;
+ 1168090: case 4453:
+ 1168091:                     r8 = _closure0_slot6;
+ 1168092:                     r8 = r8.getSubscription;
+ 1168093:                     r8 = r8.bind(r2)(r33);
+ 1168094:                     if(!(r8 == r4)) { _fun18629_ip = 4476; continue _fun18629 }
+ 1168095: case 4472:
+ 1168096:                     r8 = 'free';
+ 1168097: case 4476:
+ 1168098:                     _closure1_slot28 = r8;
+ 1168099:                     r12 = _closure0_slot19;
+ 1168100:                     r10 = r12.jsxs;
+ 1168101:                     r11 = _closure0_slot4;
+ 1168102:                     r9 = r11.View;
+ 1168103:                     r8 = {'style': null, 'children': null};
+ 1168104:                     r15 = {'paddingBottom': 10, 'marginHorizontal': null};
+ 1168105:                     r3 = _closure0_slot21;
+ 1168106:                     r15[1] = r3;
+ 1168107:                     r8[0] = r15;
+ 1168108:                     r17 = r12.jsx;
+ 1168109:                     r15 = r11.Text;
+ 1168110:                     r11 = {'style': null, 'children': 'Define the size of your Study. Contact us if you require larger Study sizes.'};
+ 1168111:                     r31 = _closure0_slot54;
+ 1168112:                     r31 = r31.bodyText;
+ 1168113:                     r11[0] = r31;
+ 1168114:                     r15 = r17.bind(r2)(r15, r11);
+ 1168115:                     r11 = new Array(2);
+ 1168116:                     r11[0] = r15;
+ 1168117:                     r17 = r12.jsx;
+ 1168118:                     r15 = _closure0_slot35;
+ 1168119:                     r12 = {'options': null, 'selected': null, 'setSelected': null, 'accentColor': null};
+ 1168120:                     r34 = _closure0_slot28;
+ 1168121:                     r32 = r34.map;
+ 1168122:                     r31 = function(a0) {
+ 1168123:                         r0 = a0;
+ 1168124:                         r0 = r0.label;
+ 1168125:                         return r0;
+ 1168126:                     };
+ 1168127:                     r31 = r32.bind(r34)(r31);
+ 1168128:                     r12[0] = r31;
+ 1168129:                     r12[1] = r20;
+ 1168130:                     r20 = function(a0) { // Original name: setSelected, environment: r23
+ 1168131:                         _fun28758: for(var _fun28758_ip = 0; ; ) switch(_fun28758_ip) {
+ 1168132: case 0:
+ 1168133:                             r7 = a0;
+ 1168134:                             var _closure2_slot0 = r7;
+ 1168135:                             r5 = _closure0_slot28;
+ 1168136:                             r4 = r5.find;
+ 1168137:                             r1 = function(a0) { // Environment: r6
+ 1168138:                                 r1 = a0;
+ 1168139:                                 r2 = r1.label;
+ 1168140:                                 r1 = _closure2_slot0;
+ 1168141:                                 r0 = r2 === r1;
+ 1168142:                                 return r0;
+ 1168143:                             };
+ 1168144:                             r1 = r4.bind(r5)(r1);
+ 1168145:                             r5 = _closure1_slot28;
+ 1168146:                             r4 = r1.tier;
+ 1168147:                             if(!(!(r5 < r4))) { _fun28758_ip = 111; continue _fun28758 }
+ 1168148: case 49:
+ 1168149:                             r3 = _closure1_slot10;
+ 1168150:                             if(!(typeof r3 !== 'object')) { _fun28758_ip = 69; continue _fun28758 }
+ 1168151: case 61:
+ 1168152:                             r11 = 'Trying to call a non-function';
+ 1168153:                             r4 = throwTypeError(r12);
+ 1168154: case 69:
+ 1168155:                             r4 = _closure0_slot2;
+ 1168156:                             r3 = {};
+ 1168157:                             r10 = _closure0_slot1;
+ 1168158:                             r11 = r3;
+ 1168159:                             r8 = copyDataProperties(r12, r11);
+ 1168160:                             r5 = _closure1_slot0;
+ 1168161:                             r3[5] = r7;
+ 1168162:                             r0 = undefined;
+ 1168163:                             r3 = r4.bind(r0)(r3);
+ 1168164:                             return r0;
+ 1168165: case 111:
+ 1168166:                             r2 = _closure0_slot4;
+ 1168167:                             r5 = r2.Alert;
+ 1168168:                             r4 = r5.alert;
+ 1168169:                             r7 = r1.tier;
+ 1168170:                             r1 = global;
+ 1168171:                             r1 = r1.HermesInternal;
+ 1168172:                             r3 = r1.concat;
+ 1168173:                             r2 = ' or higher to select this Study size.';
+ 1168174:                             r1 = 'You need a subscription to ';
+ 1168175:                             r3 = r3.bind(r1)(r7, r2);
+ 1168176:                             r2 = new Array(2);
+ 1168177:                             r1 = {'text': 'Cancel', 'style': 'cancel'};
+ 1168178:                             r2[0] = r1;
+ 1168179:                             r1 = {'text': 'Upgrade', 'onPress': null};
+ 1168180:                             r6 = function() { // Original name: onPress, environment: r6
+ 1168181:                                 r4 = _closure1_slot0;
+ 1168182:                                 r3 = r4.navigate;
+ 1168183:                                 r2 = {'logReason': null};
+ 1168184:                                 r6 = _closure2_slot0;
+ 1168185:                                 r1 = global;
+ 1168186:                                 r1 = r1.HermesInternal;
+ 1168187:                                 r5 = r1.concat;
+ 1168188:                                 r1 = 'Study size: ';
+ 1168189:                                 r1 = r5.bind(r1)(r6);
+ 1168190:                                 r2[0] = r1;
+ 1168191:                                 r1 = 'Subscribe';
+ 1168192:                                 r1 = r3.bind(r4)(r1, r2);
+ 1168193:                                 r0 = undefined;
+ 1168194:                                 return r0;
+ 1168195:                             };
+ 1168196:                             r1[1] = r6;
+ 1168197:                             r2[1] = r1;
+ 1168198:                             r1 = 'Subscription Required';
+ 1168199:                             r1 = r4.bind(r5)(r1, r3, r2);
+ 1168200:                             r0 = undefined;
+ 1168201:                             return r0;
+ 1168202:                         }
+ 1168203:                     };
+ 1168204:                     r12[2] = r20;
+ 1168205:                     r12[3] = r24;
+ 1168206:                     r12 = r17.bind(r2)(r15, r12);
+ 1168207:                     r11[1] = r12;
+ 1168208:                     r8[1] = r11;
+ 1168209:                     r8 = r10.bind(r2)(r9, r8);
+ 1168210:                     return r8;
+ 1168211: case 4647:
+ 1168212:                     r32 = _closure0_slot6;
+ 1168213:                     r9 = r32.getData;
+ 1168214:                     r8 = r33.sensors;
+ 1168215:                     r3 = true;
+ 1168216:                     r10 = r9.bind(r2)(r8, r3);
+ 1168217:                     r9 = r10.map;
+ 1168218:                     r8 = function(a0) {
+ 1168219:                         r0 = a0;
+ 1168220:                         r0 = r0.data;
+ 1168221:                         return r0;
+ 1168222:                     };
+ 1168223:                     r9 = r9.bind(r10)(r8);
+ 1168224:                     r8 = r9.flat;
+ 1168225:                     r10 = r8.bind(r9)();
+ 1168226:                     r9 = r10.map;
+ 1168227:                     r8 = function(a0) {
+ 1168228:                         r0 = a0;
+ 1168229:                         r0 = r0.title;
+ 1168230:                         return r0;
+ 1168231:                     };
+ 1168232:                     r8 = r9.bind(r10)(r8);
+ 1168233:                     _closure1_slot27 = r8;
+ 1168234:                     r8 = r32.getDATA;
+ 1168235:                     r10 = r8.bind(r2)();
+ 1168236:                     r9 = r10.map;
+ 1168237:                     r8 = function(a0) {
+ 1168238:                         r0 = a0;
+ 1168239:                         r0 = r0.data;
+ 1168240:                         return r0;
+ 1168241:                     };
+ 1168242:                     r10 = r9.bind(r10)(r8);
+ 1168243:                     r9 = r10.concat;
+ 1168244:                     r8 = _closure0_slot13;
+ 1168245:                     r8 = r8.bluetoothSensor;
+ 1168246:                     r8 = r8.bind(r2)();
+ 1168247:                     r9 = r9.bind(r10)(r8);
+ 1168248:                     r8 = r9.flat;
+ 1168249:                     r34 = r8.bind(r9)();
+ 1168250:                     r8 = global;
+ 1168251:                     r10 = r8.Object;
+ 1168252:                     r9 = r10.keys;
+ 1168253:                     r8 = r33.sensorState;
+ 1168254:                     r10 = r9.bind(r10)(r8);
+ 1168255:                     r9 = r10.filter;
+ 1168256:                     r8 = function(a0) { // Environment: r23
+ 1168257:                         _fun28753: for(var _fun28753_ip = 0; ; ) switch(_fun28753_ip) {
+ 1168258: case 0:
+ 1168259:                             r2 = _closure1_slot4;
+ 1168260:                             r3 = r2.sensorState;
+ 1168261:                             r2 = a0;
+ 1168262:                             r3 = r3[r2];
+ 1168263:                             r0 = null;
+ 1168264:                             r1 = r3 == r0;
+ 1168265:                             r2 = undefined;
+ 1168266:                             if(r1) { _fun28753_ip = 36; continue _fun28753 }
+ 1168267: case 31:
+ 1168268:                             r2 = r3.enabled;
+ 1168269: case 36:
+ 1168270:                             if(!(r2 == r0)) { _fun28753_ip = 42; continue _fun28753 }
+ 1168271: case 40:
+ 1168272:                             r2 = false;
+ 1168273: case 42:
+ 1168274:                             return r2;
+ 1168275:                         }
+ 1168276:                     };
+ 1168277:                     r10 = r9.bind(r10)(r8);
+ 1168278:                     r9 = r10.some;
+ 1168279:                     r8 = function(a0) {
+ 1168280:                         r2 = ['Accelerometer', 'Gravity', 'Gyroscope', 'Orientation'];
+ 1168281:                         r1 = r2.includes;
+ 1168282:                         r0 = a0;
+ 1168283:                         r0 = r1.bind(r2)(r0);
+ 1168284:                         return r0;
+ 1168285:                     };
+ 1168286:                     r17 = r9.bind(r10)(r8);
+ 1168287:                     r15 = _closure0_slot19;
+ 1168288:                     r10 = r15.jsxs;
+ 1168289:                     r12 = _closure0_slot4;
+ 1168290:                     r9 = r12.View;
+ 1168291:                     r8 = {'style': null, 'children': null};
+ 1168292:                     r11 = {'paddingBottom': 15, 'marginHorizontal': null};
+ 1168293:                     r3 = _closure0_slot21;
+ 1168294:                     r11[1] = r3;
+ 1168295:                     r8[0] = r11;
+ 1168296:                     r31 = r15.jsx;
+ 1168297:                     r20 = r12.Text;
+ 1168298:                     r11 = {'style': null, 'children': "Define the enabled sensors for this Study. If the participant's device does not support all, it will be a subset of what is being specified here."};
+ 1168299:                     r36 = {};
+ 1168300:                     r35 = _closure0_slot54;
+ 1168301:                     r67 = r35.bodyText;
+ 1168302:                     r68 = r36;
+ 1168303:                     r37 = copyDataProperties(r69, r68);
+ 1168304:                     r0 = 10;
+ 1168305:                     r36['marginBottom'] = r0;
+ 1168306:                     r11[0] = r36;
+ 1168307:                     r20 = r31.bind(r2)(r20, r11);
+ 1168308:                     r11 = new Array(4);
+ 1168309:                     r11[0] = r20;
+ 1168310:                     r31 = r34.map;
+ 1168311:                     r20 = function(a0) { // Environment: r23
+ 1168312:                         r1 = a0;
+ 1168313:                         var _closure2_slot0 = r1;
+ 1168314:                         r2 = _closure0_slot19;
+ 1168315:                         r4 = r2.jsx;
+ 1168316:                         r3 = _closure0_slot32;
+ 1168317:                         r2 = {'asterisk': null, 'item': null, 'isSensorEnabled': null, 'setSensorEnabled': null, 'accentColor': null};
+ 1168318:                         r10 = _closure1_slot27;
+ 1168319:                         r9 = r10.includes;
+ 1168320:                         r8 = r1.title;
+ 1168321:                         r8 = r9.bind(r10)(r8);
+ 1168322:                         r0 = !r8;
+ 1168323:                         r2[0] = r0;
+ 1168324:                         r2[1] = r1;
+ 1168325:                         r7 = _closure0_slot6;
+ 1168326:                         r9 = r7.getSensorEnabled;
+ 1168327:                         r8 = _closure1_slot4;
+ 1168328:                         r7 = r1.title;
+ 1168329:                         r0 = undefined;
+ 1168330:                         r7 = r9.bind(r0)(r8, r7);
+ 1168331:                         r2[2] = r7;
+ 1168332:                         r6 = function(a0) { // Original name: setSensorEnabled, environment: r6
+ 1168333:                             _fun35256: for(var _fun35256_ip = 0; ; ) switch(_fun35256_ip) {
+ 1168334: case 0:
+ 1168335:                                 r7 = a0;
+ 1168336:                                 var _closure3_slot0 = r7;
+ 1168337:                                 r6 = _closure0_slot6;
+ 1168338:                                 r10 = r6.isFusionGuardedSensor;
+ 1168339:                                 r5 = _closure1_slot4;
+ 1168340:                                 r2 = _closure2_slot0;
+ 1168341:                                 r9 = r2.title;
+ 1168342:                                 r0 = undefined;
+ 1168343:                                 r9 = r10.bind(r0)(r5, r9);
+ 1168344:                                 if(r9) { _fun35256_ip = 123; continue _fun35256 }
+ 1168345: case 53:
+ 1168346:                                 r10 = _closure1_slot5;
+ 1168347:                                 r9 = function(a0) { // Environment: r1
+ 1168348:                                     r1 = _closure0_slot6;
+ 1168349:                                     r4 = r1.setSensorEnabled;
+ 1168350:                                     r1 = _closure2_slot0;
+ 1168351:                                     r3 = r1.title;
+ 1168352:                                     r2 = _closure3_slot0;
+ 1168353:                                     r0 = undefined;
+ 1168354:                                     r1 = a0;
+ 1168355:                                     r1 = r4.bind(r0)(r1, r3, r2);
+ 1168356:                                     return r1;
+ 1168357:                                 };
+ 1168358:                                 r9 = r10.bind(r0)(r9);
+ 1168359:                                 if(!r7) { _fun35256_ip = 83; continue _fun35256 }
+ 1168360: case 70:
+ 1168361:                                 r10 = r2.title;
+ 1168362:                                 r9 = 'Bluetooth';
+ 1168363:                                 if(!(r10 !== r9)) { _fun35256_ip = 85; continue _fun35256 }
+ 1168364: case 83:
+ 1168365:                                 return r0;
+ 1168366: case 85:
+ 1168367:                                 r8 = _closure0_slot10;
+ 1168368:                                 r11 = r8.subscriptionNag;
+ 1168369:                                 r15 = _closure1_slot0;
+ 1168370:                                 r12 = 'Upgrade to unlock recording all Bluetooth sensors. Your Study participants will inherit this for free for recordings they perform for your Study.';
+ 1168371:                                 r13 = 'All Bluetooth Sensors';
+ 1168372:                                 r14 = function() { // Environment: r4
+ 1168373:                                     r2 = _closure1_slot5;
+ 1168374:                                     r0 = undefined;
+ 1168375:                                     r1 = function(a0) { // Environment: r1
+ 1168376:                                         r2 = _closure0_slot6;
+ 1168377:                                         r4 = r2.setSensorEnabled;
+ 1168378:                                         r2 = _closure2_slot0;
+ 1168379:                                         r3 = r2.title;
+ 1168380:                                         r0 = false;
+ 1168381:                                         r1 = undefined;
+ 1168382:                                         r2 = a0;
+ 1168383:                                         r2 = r4.bind(r1)(r2, r3, r0);
+ 1168384:                                         return r2;
+ 1168385:                                     };
+ 1168386:                                     r1 = r2.bind(r0)(r1);
+ 1168387:                                     return r1;
+ 1168388:                                 };
+ 1168389:                                 r17 = undefined;
+ 1168390:                                 r16 = r5;
+ 1168391:                                 r4 = r18[r11](r17, r16, r15, r14, r13, r12);
+ 1168392:                                 return r0;
+ 1168393: case 123:
+ 1168394:                                 r4 = r6.checkFusionRequirements;
+ 1168395:                                 r3 = _closure1_slot5;
+ 1168396:                                 r6 = r6.setSensorEnabled;
+ 1168397:                                 r2 = r2.title;
+ 1168398:                                 r14 = r6.bind(r0)(r5, r2, r7);
+ 1168399:                                 r13 = function() { // Environment: r1
+ 1168400:                                     r2 = _closure1_slot5;
+ 1168401:                                     r0 = undefined;
+ 1168402:                                     r1 = function(a0) { // Environment: r1
+ 1168403:                                         r1 = _closure0_slot6;
+ 1168404:                                         r4 = r1.setSensorEnabled;
+ 1168405:                                         r1 = _closure2_slot0;
+ 1168406:                                         r3 = r1.title;
+ 1168407:                                         r2 = _closure3_slot0;
+ 1168408:                                         r0 = undefined;
+ 1168409:                                         r1 = a0;
+ 1168410:                                         r1 = r4.bind(r0)(r1, r3, r2);
+ 1168411:                                         return r1;
+ 1168412:                                     };
+ 1168413:                                     r1 = r2.bind(r0)(r1);
+ 1168414:                                     return r1;
+ 1168415:                                 };
+ 1168416:                                 r17 = undefined;
+ 1168417:                                 r16 = r5;
+ 1168418:                                 r15 = r3;
+ 1168419:                                 r1 = r18[r4](r17, r16, r15, r14, r13);
+ 1168420:                                 return r0;
+ 1168421:                             }
+ 1168422:                         };
+ 1168423:                         r2[3] = r6;
+ 1168424:                         r5 = _closure1_slot3;
+ 1168425:                         r2[4] = r5;
+ 1168426:                         r1 = r1.title;
+ 1168427:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1168428:                         return r1;
+ 1168429:                     };
+ 1168430:                     r20 = r31.bind(r34)(r20);
+ 1168431:                     r11[1] = r20;
+ 1168432:                     r31 = r15.jsx;
+ 1168433:                     r20 = r12.Text;
+ 1168434:                     r12 = {'style': null, 'children': "*Unavailable on your phone, but could be available on your participants' devices."};
+ 1168435:                     r34 = {};
+ 1168436:                     r67 = r35.bodyText;
+ 1168437:                     r68 = r34;
+ 1168438:                     r35 = copyDataProperties(r69, r68);
+ 1168439:                     r34['marginVertical'] = r0;
+ 1168440:                     r0 = 12;
+ 1168441:                     r34['fontSize'] = r0;
+ 1168442:                     r12[0] = r34;
+ 1168443:                     r12 = r31.bind(r2)(r20, r12);
+ 1168444:                     r11[2] = r12;
+ 1168445:                     r12 = null;
+ 1168446:                     if(!r17) { _fun18629_ip = 5225; continue _fun18629 }
+ 1168447: case 5031:
+ 1168448:                     r20 = r15.jsxs;
+ 1168449:                     r17 = r15.Fragment;
+ 1168450:                     r35 = r15.jsx;
+ 1168451:                     r31 = _closure0_slot12;
+ 1168452:                     r34 = r31.ToggleSetting;
+ 1168453:                     r31 = {'title': 'Standardise Units & Frames', 'subtitle': 'Ensures units and coordinate frames consistency for sensors across platforms.', 'value': null, 'setValue': null, 'accentColor': null, 'paddingHorizontal': 0, 'isInStudy': null, 'additionalTextStyle': null, 'additionalSwitchStyle': null, 'additionalInfoTextStyle': null};
+ 1168454:                     r36 = r32.getStandardise;
+ 1168455:                     r36 = r36.bind(r2)(r33);
+ 1168456:                     r31[2] = r36;
+ 1168457:                     r36 = function(a0) { // Original name: setValue, environment: r23
+ 1168458:                         r6 = a0;
+ 1168459:                         var _closure2_slot0 = r6;
+ 1168460:                         r3 = _closure0_slot6;
+ 1168461:                         r5 = r3.checkFusionRequirements;
+ 1168462:                         r10 = _closure1_slot4;
+ 1168463:                         r9 = _closure1_slot5;
+ 1168464:                         r2 = {'standardise': null};
+ 1168465:                         r2[0] = r6;
+ 1168466:                         r0 = undefined;
+ 1168467:                         r7 = function() { // Environment: r1
+ 1168468:                             r1 = _closure0_slot6;
+ 1168469:                             r3 = r1.setStandardise;
+ 1168470:                             r2 = _closure1_slot5;
+ 1168471:                             r1 = _closure2_slot0;
+ 1168472:                             r0 = undefined;
+ 1168473:                             r1 = r3.bind(r0)(r2, r1);
+ 1168474:                             return r1;
+ 1168475:                         };
+ 1168476:                         r11 = undefined;
+ 1168477:                         r8 = r2;
+ 1168478:                         r1 = r12[r5](r11, r10, r9, r8, r7);
+ 1168479:                         return r0;
+ 1168480:                     };
+ 1168481:                     r31[3] = r36;
+ 1168482:                     r31[4] = r24;
+ 1168483:                     r36 = r32.getActiveStudy;
+ 1168484:                     r36 = r36.bind(r2)(r33);
+ 1168485:                     r3 = r36 != r4;
+ 1168486:                     r31[6] = r3;
+ 1168487:                     r36 = {'paddingLeft': 0};
+ 1168488:                     r31[7] = r36;
+ 1168489:                     r36 = {'marginRight': 0};
+ 1168490:                     r31[8] = r36;
+ 1168491:                     r36 = {'paddingHorizontal': 0, 'paddingBottom': 0};
+ 1168492:                     r31[9] = r36;
+ 1168493:                     r34 = r35.bind(r2)(r34, r31);
+ 1168494:                     r31 = new Array(2);
+ 1168495:                     r31[0] = r34;
+ 1168496:                     r32 = r32.getStandardise;
+ 1168497:                     r33 = r32.bind(r2)(r33);
+ 1168498:                     r32 = null;
+ 1168499:                     if(r33) { _fun18629_ip = 5205; continue _fun18629 }
+ 1168500: case 5174:
+ 1168501:                     r34 = r15.jsx;
+ 1168502:                     r15 = _closure0_slot10;
+ 1168503:                     r33 = r15.CalloutBox;
+ 1168504:                     r15 = {'link': 'https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md', 'icon': 'warning', 'text': 'Are you sure? Some sensors may report differently across platforms. Tap to learn.'};
+ 1168505:                     r32 = r34.bind(r2)(r33, r15);
+ 1168506: case 5205:
+ 1168507:                     r15 = {'children': null};
+ 1168508:                     r31[1] = r32;
+ 1168509:                     r15[0] = r31;
+ 1168510:                     r12 = r20.bind(r2)(r17, r15);
+ 1168511: case 5225:
+ 1168512:                     r11[3] = r12;
+ 1168513:                     r8[1] = r11;
+ 1168514:                     r8 = r10.bind(r2)(r9, r8);
+ 1168515:                     return r8;
+ 1168516: case 5241:
+ 1168517:                     r20 = _closure0_slot19;
+ 1168518:                     r10 = r20.jsxs;
+ 1168519:                     r17 = _closure0_slot4;
+ 1168520:                     r9 = r17.View;
+ 1168521:                     r8 = {'style': null, 'children': null};
+ 1168522:                     r11 = {'paddingBottom': 15, 'marginHorizontal': null};
+ 1168523:                     r3 = _closure0_slot21;
+ 1168524:                     r11[1] = r3;
+ 1168525:                     r8[0] = r11;
+ 1168526:                     r12 = r20.jsx;
+ 1168527:                     r15 = _closure0_slot34;
+ 1168528:                     r31 = undefined;
+ 1168529:                     if(r18) { _fun18629_ip = 5306; continue _fun18629 }
+ 1168530: case 5301:
+ 1168531:                     r31 = function() { // Environment: r23
+ 1168532:                         _fun28745: for(var _fun28745_ip = 0; ; ) switch(_fun28745_ip) {
+ 1168533: case 0:
+ 1168534:                             r1 = _closure1_slot7;
+ 1168535:                             r2 = _closure0_slot7;
+ 1168536:                             r3 = r2.StudyNames;
+ 1168537:                             r6 = global;
+ 1168538:                             r5 = r6.Math;
+ 1168539:                             r4 = r5.floor;
+ 1168540:                             r7 = r6.Math;
+ 1168541:                             r6 = r7.random;
+ 1168542:                             r6 = r6.bind(r7)();
+ 1168543:                             r2 = r2.StudyNames;
+ 1168544:                             r2 = r2.length;
+ 1168545:                             r2 = r6 * r2;
+ 1168546:                             r2 = r4.bind(r5)(r2);
+ 1168547:                             r4 = r3[r2];
+ 1168548:                             if(!(typeof r1 !== 'object')) { _fun28745_ip = 89; continue _fun28745 }
+ 1168549: case 81:
+ 1168550:                             r9 = 'Trying to call a non-function';
+ 1168551:                             r2 = throwTypeError(r10);
+ 1168552: case 89:
+ 1168553:                             r2 = _closure0_slot2;
+ 1168554:                             r1 = {};
+ 1168555:                             r8 = _closure0_slot1;
+ 1168556:                             r9 = r1;
+ 1168557:                             r5 = copyDataProperties(r10, r9);
+ 1168558:                             r3 = _closure1_slot0;
+ 1168559:                             r1[3] = r4;
+ 1168560:                             r0 = undefined;
+ 1168561:                             r1 = r2.bind(r0)(r1);
+ 1168562:                             return r0;
+ 1168563:                         }
+ 1168564:                     };
+ 1168565: case 5306:
+ 1168566:                     r11 = {'title': 'Study Name', 'placeholder': 'My Beautiful Study', 'description': 'Give your Study a descriptive title.', 'generatingFunc': null, 'value': null, 'onChangeText': null, 'multiline': false, 'accentColor': null};
+ 1168567:                     r11[3] = r31;
+ 1168568:                     r11[4] = r30;
+ 1168569:                     r11[5] = r13;
+ 1168570:                     r11[7] = r24;
+ 1168571:                     r12 = r12.bind(r2)(r15, r11);
+ 1168572:                     r11 = new Array(6);
+ 1168573:                     r11[0] = r12;
+ 1168574:                     r13 = r20.jsx;
+ 1168575:                     r12 = {'title': 'Investigator Name', 'placeholder': 'Lord Kelvin', 'description': 'Name the principle investigator.', 'value': null, 'onChangeText': null, 'generatingFunc': null, 'accentColor': null};
+ 1168576:                     r12[3] = r29;
+ 1168577:                     r12[4] = r28;
+ 1168578:                     r28 = undefined;
+ 1168579:                     if(r18) { _fun18629_ip = 5379; continue _fun18629 }
+ 1168580: case 5374:
+ 1168581:                     r28 = function() { // Environment: r23
+ 1168582:                         _fun28746: for(var _fun28746_ip = 0; ; ) switch(_fun28746_ip) {
+ 1168583: case 0:
+ 1168584:                             r1 = _closure1_slot12;
+ 1168585:                             r2 = _closure0_slot8;
+ 1168586:                             r3 = r2.InvestigatorNames;
+ 1168587:                             r6 = global;
+ 1168588:                             r5 = r6.Math;
+ 1168589:                             r4 = r5.floor;
+ 1168590:                             r7 = r6.Math;
+ 1168591:                             r6 = r7.random;
+ 1168592:                             r6 = r6.bind(r7)();
+ 1168593:                             r2 = r2.InvestigatorNames;
+ 1168594:                             r2 = r2.length;
+ 1168595:                             r2 = r6 * r2;
+ 1168596:                             r2 = r4.bind(r5)(r2);
+ 1168597:                             r4 = r3[r2];
+ 1168598:                             if(!(typeof r1 !== 'object')) { _fun28746_ip = 89; continue _fun28746 }
+ 1168599: case 81:
+ 1168600:                             r9 = 'Trying to call a non-function';
+ 1168601:                             r2 = throwTypeError(r10);
+ 1168602: case 89:
+ 1168603:                             r2 = _closure0_slot2;
+ 1168604:                             r1 = {};
+ 1168605:                             r8 = _closure0_slot1;
+ 1168606:                             r9 = r1;
+ 1168607:                             r5 = copyDataProperties(r10, r9);
+ 1168608:                             r3 = _closure1_slot0;
+ 1168609:                             r1[3] = r4;
+ 1168610:                             r0 = undefined;
+ 1168611:                             r1 = r2.bind(r0)(r1);
+ 1168612:                             return r0;
+ 1168613:                         }
+ 1168614:                     };
+ 1168615: case 5379:
+ 1168616:                     r26 = /* fn#35254 already emitted */;
+ 1168617:                     r12[5] = r28;
+ 1168618:                     r12[6] = r24;
+ 1168619:                     r12 = r13.bind(r2)(r15, r12);
+ 1168620:                     r11[1] = r12;
+ 1168621:                     r13 = r20.jsx;
+ 1168622:                     r12 = {'title': 'Contact Email', 'placeholder': 'myStudy@myStudy.com', 'description': 'Where participants can contact you.', 'value': null, 'onChangeText': null, 'isEmail': true, 'generatingFunc': undefined, 'accentColor': null};
+ 1168623:                     r12[3] = r27;
+ 1168624:                     r12[4] = r26;
+ 1168625:                     r12[7] = r24;
+ 1168626:                     r12 = r13.bind(r2)(r15, r12);
+ 1168627:                     r11[2] = r12;
+ 1168628:                     r13 = r20.jsx;
+ 1168629:                     r12 = {'title': 'Study Description', 'placeholder': 'This Study is about...', 'description': 'Describe your Study and its purpose.', 'value': null, 'onChangeText': null, 'multiline': true, 'generatingFunc': null, 'accentColor': null};
+ 1168630:                     r12[3] = r22;
+ 1168631:                     r12[4] = r21;
+ 1168632:                     r21 = undefined;
+ 1168633:                     if(r18) { _fun18629_ip = 5472; continue _fun18629 }
+ 1168634: case 5467:
+ 1168635:                     r21 = function() { // Environment: r23
+ 1168636:                         _fun28747: for(var _fun28747_ip = 0; ; ) switch(_fun28747_ip) {
+ 1168637: case 0:
+ 1168638:                             r1 = _closure1_slot8;
+ 1168639:                             r2 = _closure0_slot8;
+ 1168640:                             r3 = r2.StudyDescriptions;
+ 1168641:                             r6 = global;
+ 1168642:                             r5 = r6.Math;
+ 1168643:                             r4 = r5.floor;
+ 1168644:                             r7 = r6.Math;
+ 1168645:                             r6 = r7.random;
+ 1168646:                             r6 = r6.bind(r7)();
+ 1168647:                             r2 = r2.StudyDescriptions;
+ 1168648:                             r2 = r2.length;
+ 1168649:                             r2 = r6 * r2;
+ 1168650:                             r2 = r4.bind(r5)(r2);
+ 1168651:                             r4 = r3[r2];
+ 1168652:                             if(!(typeof r1 !== 'object')) { _fun28747_ip = 89; continue _fun28747 }
+ 1168653: case 81:
+ 1168654:                             r9 = 'Trying to call a non-function';
+ 1168655:                             r2 = throwTypeError(r10);
+ 1168656: case 89:
+ 1168657:                             r2 = _closure0_slot2;
+ 1168658:                             r1 = {};
+ 1168659:                             r8 = _closure0_slot1;
+ 1168660:                             r9 = r1;
+ 1168661:                             r5 = copyDataProperties(r10, r9);
+ 1168662:                             r3 = _closure1_slot0;
+ 1168663:                             r1[3] = r4;
+ 1168664:                             r0 = undefined;
+ 1168665:                             r1 = r2.bind(r0)(r1);
+ 1168666:                             return r0;
+ 1168667:                         }
+ 1168668:                     };
+ 1168669: case 5472:
+ 1168670:                     r12[6] = r21;
+ 1168671:                     r12[7] = r24;
+ 1168672:                     r12 = r13.bind(r2)(r15, r12);
+ 1168673:                     r11[3] = r12;
+ 1168674:                     r13 = r20.jsx;
+ 1168675:                     r12 = {'title': 'Privacy Statement', 'placeholder': 'We will not share your data with...', 'description': "How will you handle participant's data?", 'value': null, 'onChangeText': null, 'multiline': true, 'generatingFunc': null, 'accentColor': null};
+ 1168676:                     r12[3] = r19;
+ 1168677:                     r12[4] = r16;
+ 1168678:                     r16 = undefined;
+ 1168679:                     if(r18) { _fun18629_ip = 5523; continue _fun18629 }
+ 1168680: case 5518:
+ 1168681:                     r16 = function() { // Environment: r23
+ 1168682:                         _fun28748: for(var _fun28748_ip = 0; ; ) switch(_fun28748_ip) {
+ 1168683: case 0:
+ 1168684:                             r1 = _closure1_slot9;
+ 1168685:                             r2 = _closure0_slot8;
+ 1168686:                             r3 = r2.PrivacyStatements;
+ 1168687:                             r6 = global;
+ 1168688:                             r5 = r6.Math;
+ 1168689:                             r4 = r5.floor;
+ 1168690:                             r7 = r6.Math;
+ 1168691:                             r6 = r7.random;
+ 1168692:                             r6 = r6.bind(r7)();
+ 1168693:                             r2 = r2.PrivacyStatements;
+ 1168694:                             r2 = r2.length;
+ 1168695:                             r2 = r6 * r2;
+ 1168696:                             r2 = r4.bind(r5)(r2);
+ 1168697:                             r4 = r3[r2];
+ 1168698:                             if(!(typeof r1 !== 'object')) { _fun28748_ip = 89; continue _fun28748 }
+ 1168699: case 81:
+ 1168700:                             r9 = 'Trying to call a non-function';
+ 1168701:                             r2 = throwTypeError(r10);
+ 1168702: case 89:
+ 1168703:                             r2 = _closure0_slot2;
+ 1168704:                             r1 = {};
+ 1168705:                             r8 = _closure0_slot1;
+ 1168706:                             r9 = r1;
+ 1168707:                             r5 = copyDataProperties(r10, r9);
+ 1168708:                             r3 = _closure1_slot0;
+ 1168709:                             r1[3] = r4;
+ 1168710:                             r0 = undefined;
+ 1168711:                             r1 = r2.bind(r0)(r1);
+ 1168712:                             return r0;
+ 1168713:                         }
+ 1168714:                     };
+ 1168715: case 5523:
+ 1168716:                     r12[6] = r16;
+ 1168717:                     r12[7] = r24;
+ 1168718:                     r12 = r13.bind(r2)(r15, r12);
+ 1168719:                     r11[4] = r12;
+ 1168720:                     r15 = r20.jsxs;
+ 1168721:                     r13 = r17.View;
+ 1168722:                     r12 = {'style': null, 'children': null};
+ 1168723:                     r16 = {'paddingVertical': 8};
+ 1168724:                     r12[0] = r16;
+ 1168725:                     r19 = r20.jsx;
+ 1168726:                     r18 = r17.Text;
+ 1168727:                     r16 = {'style': null, 'children': 'Additional Info'};
+ 1168728:                     r21 = {};
+ 1168729:                     r26 = _closure0_slot54;
+ 1168730:                     r67 = r26.subtitle;
+ 1168731:                     r68 = r21;
+ 1168732:                     r22 = copyDataProperties(r69, r68);
+ 1168733:                     r0 = 2;
+ 1168734:                     r21['paddingBottom'] = r0;
+ 1168735:                     r21['color'] = r24;
+ 1168736:                     r16[0] = r21;
+ 1168737:                     r18 = r19.bind(r2)(r18, r16);
+ 1168738:                     r16 = new Array(3);
+ 1168739:                     r16[0] = r18;
+ 1168740:                     r21 = r20.jsxs;
+ 1168741:                     r19 = r17.Text;
+ 1168742:                     r18 = {'style': null, 'children': null};
+ 1168743:                     r22 = {};
+ 1168744:                     r67 = r26.bodyText;
+ 1168745:                     r68 = r22;
+ 1168746:                     r26 = copyDataProperties(r69, r68);
+ 1168747:                     r26 = _closure0_slot5;
+ 1168748:                     r26 = r26.default;
+ 1168749:                     r26 = r26.grey3;
+ 1168750:                     r22['color'] = r26;
+ 1168751:                     r0 = 4;
+ 1168752:                     r22['marginTop'] = r0;
+ 1168753:                     r18[0] = r22;
+ 1168754:                     r22 = r25;
+ 1168755:                     if(!(r22 == r4)) { _fun18629_ip = 5713; continue _fun18629 }
+ 1168756: case 5709:
+ 1168757:                     r22 = '';
+ 1168758: case 5713:
+ 1168759:                     r26 = r22.length;
+ 1168760:                     r22 = ['Provide additional information, background & instructions for participants. ('];
+ 1168761:                     r22[1] = r26;
+ 1168762:                     r26 = '/5000 characters)';
+ 1168763:                     r22[2] = r26;
+ 1168764:                     r18[1] = r22;
+ 1168765:                     r18 = r21.bind(r2)(r19, r18);
+ 1168766:                     r16[1] = r18;
+ 1168767:                     r19 = r20.jsx;
+ 1168768:                     r18 = r17.View;
+ 1168769:                     r17 = {'style': null, 'children': null};
+ 1168770:                     r21 = {'marginLeft': 'auto', 'marginTop': 10};
+ 1168771:                     r17[0] = r21;
+ 1168772:                     r22 = r20.jsx;
+ 1168773:                     r20 = _closure0_slot10;
  1168774:                     r21 = r20.PillButton;
  1168775:                     r26 = 'plus';
  1168776:                     if(!r25) { _fun18629_ip = 5810; continue _fun18629 }
@@ -12017,6 +13741,1324 @@ Occurrences: 2
  1168969: case 188:
  1168970:                             r0 = r0.selections;
  1168971:                             r2 = r0;
+ 1168972:                             r1 = r2[Symbol.iterator];
+ 1168973:                             r2 = r1().next;
+ 1168974:                             r0 = undefined;
+ 1168975: case 202:
+ 1168976:                             r4 = r2;
+ 1168977:                             r4 = r4().value;
+ 1168978:                             r5 = r1;
+ 1168979:                             if(!(r5 !== r0)) { _fun28777_ip = 274; continue _fun28777 }
+ 1168980: case 216: // try_start_0
+ 1168981:                             if(!(r4 !== r3)) { _fun28777_ip = 222; continue _fun28777 }
+ 1168982: case 220:
+ 1168983:                             _fun28777_ip = 202; continue _fun28777;
+ 1168984: case 222:
+ 1168985:                             r0 = _closure0_slot4;
+ 1168986:                             r4 = r0.Alert;
+ 1168987:                             r3 = r4.alert;
+ 1168988:                             r2 = 'All select options must have a value.';
+ 1168989:                             r0 = 'Missing Option';
+ 1168990:                             r0 = r3.bind(r4)(r0, r2);
+ 1168991: case 253: // try_end0
+ 1168992:                             r0 = {'v': false};
+ 1168993:                             r2 = r1;
+ 1168994:                             r2.return();
+ 1168995:                             return r0;
+ 1168996: case 267: // catch_target0
+ 1168997:                             CatchBlockStart(arg_register=0);
+ 1168998:                             r1.return();
+ 1168999:                             throw r0;
+ 1169000: case 274:
+ 1169001:                             r0 = undefined;
+ 1169002:                             return r0;
+ 1169003: case 278:
+ 1169004:                             r0 = _closure0_slot4;
+ 1169005:                             r3 = r0.Alert;
+ 1169006:                             r2 = r3.alert;
+ 1169007:                             r1 = 'Select questions must have at most 20 options.';
+ 1169008:                             r0 = 'Too Many Options';
+ 1169009:                             r0 = r2.bind(r3)(r0, r1);
+ 1169010:                             r0 = {'v': false};
+ 1169011:                             return r0;
+~~~
+
+## StudyMetadata.json export/helper reference census
+
+### persistMetadata
+
+Occurrences: 3
+
+#### Source line 1384775 — persistMetadata (source line 1384775)
+
+~~~text
+ 1384765:             r14 = r15.defineProperty;
+ 1384766:             r13 = {'enumerable': true, 'get': null};
+ 1384767:             r12 = function() { // Original name: get, environment: r4
+ 1384768:                 r0 = _closure0_slot58;
+ 1384769:                 return r0;
+ 1384770:             };
+ 1384771:             r13[1] = r12;
+ 1384772:             r12 = 'default';
+ 1384773:             r12 = r14.bind(r15)(r5, r12, r13);
+ 1384774:             r5['StudyMetadataView'] = r11;
+ 1384775:             r11 = function(a0, a1) { // Original name: persistMetadata, environment: r4
+ 1384776:                 _fun21008: for(var _fun21008_ip = 0; ; ) switch(_fun21008_ip) {
+ 1384777: case 0:
+ 1384778:                     r7 = a1;
+ 1384779:                     r1 = null;
+ 1384780:                     if(!(r7 != r1)) { _fun21008_ip = 109; continue _fun21008 }
+ 1384781: case 9:
+ 1384782:                     r2 = r7.length;
+ 1384783:                     r0 = 0;
+ 1384784:                     if(!(r2 !== r0)) { _fun21008_ip = 109; continue _fun21008 }
+ 1384785: case 20:
+ 1384786:                     r13 = a0;
+ 1384787:                     r3 = _closure0_slot12;
+ 1384788:                     r3 = r3.default;
+ 1384789:                     r6 = r3.fs;
+ 1384790:                     r5 = r6.writeFile;
+ 1384791:                     r15 = _closure0_slot40;
+ 1384792:                     r2 = global;
+ 1384793:                     r3 = r2.HermesInternal;
+ 1384794:                     r9 = r3.concat;
+~~~
+
+#### Source line 1384810 — persistMetadata (source line 1384775)
+
+~~~text
+ 1384800:                     r2 = r3.stringify;
+ 1384801:                     r3 = r2.bind(r3)(r7);
+ 1384802:                     r2 = 'utf8';
+ 1384803:                     r2 = r5.bind(r6)(r4, r3, r2);
+ 1384804:                     return r2;
+ 1384805: case 109:
+ 1384806:                     r1 = undefined;
+ 1384807:                     return r1;
+ 1384808:                 }
+ 1384809:             };
+ 1384810:             r5['persistMetadata'] = r11;
+ 1384811:             r11 = function(a0) { // Original name: camelCaseToTitleCase
+ 1384812:                 _fun21010: for(var _fun21010_ip = 0; ; ) switch(_fun21010_ip) {
+ 1384813: case 0:
+ 1384814:                     r1 = a0;
+ 1384815:                     r2 = 'dBFS';
+ 1384816:                     if(!(r1 !== r2)) { _fun21010_ip = 74; continue _fun21010 }
+ 1384817: case 11:
+ 1384818:                     r4 = r1.replace;
+ 1384819:                     r3 = ' $1';
+ 1384820:                     r2 = /([A-Z])/g;
+ 1384821:                     r5 = r4.bind(r1)(r2, r3);
+ 1384822:                     r4 = r5.replace;
+ 1384823:                     r0 = undefined;
+ 1384824:                     r3 = /* fn#30043 already emitted */;
+ 1384825:                     r2 = /^./;
+ 1384826:                     r2 = r4.bind(r5)(r2, r3);
+ 1384827:                     return r2;
+ 1384828: case 74:
+ 1384829:                     return r1;
+~~~
+
+#### Source line 1450536 — ?anon_0_next (source line 1450451)
+
+~~~text
+ 1450526:                                                     r5[0] = r0;
+ 1450527:                                                     return r5;
+ 1450528: case 234: // try_start_4
+ 1450529:                                                     r2 = r6;
+ 1450530:                                                     _closure3_slot3 = r6;
+ 1450531:                                                     throw r0;
+ 1450532: case 243:
+ 1450533:                                                     var _closure3_slot1 = r5;
+ 1450534:                                                     r9 = _closure3_slot0;
+ 1450535:                                                     r7 = _closure1_slot58;
+ 1450536:                                                     r8 = r7.persistMetadata;
+ 1450537:                                                     r5 = _closure2_slot6;
+ 1450538:                                                     r7 = r5.path;
+ 1450539:                                                     r5 = undefined;
+ 1450540:                                                     r7 = r8.bind(r5)(r7, r9);
+ 1450541:                                                     r5 = 1;
+ 1450542:                                                     _closure3_slot2 = r5;
+ 1450543:                                                     r2 = r5;
+ 1450544:                                                     _closure3_slot3 = r5;
+ 1450545: case 303: // try_end4
+ 1450546:                                                     r5 = {'value': null, 'done': false};
+ 1450547:                                                     r5[0] = r7;
+ 1450548:                                                     return r5;
+ 1450549: case 315: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+ 1450550:                                                     CatchBlockStart(arg_register=5);
+ 1450551:                                                     r2 = r6;
+ 1450552:                                                     _closure3_slot3 = r6;
+ 1450553:                                                     throw r5;
+ 1450554: case 326:
+ 1450555:                                                     r5 = 1;
+~~~
+
+### StudyMetadata.json
+
+Occurrences: 8
+
+#### Source line 1062822 — ?anon_2_exportRecordingToServer (source line 1062473)
+
+~~~text
+ 1062812:                             r7 = _closure1_slot7;
+ 1062813:                             r8 = _closure1_slot8;
+ 1062814:                             r9 = {};
+ 1062815:                             _env_r7_slot8 = r9;
+ 1062816:                             r24 = _env_r8_slot33;
+ 1062817:                             r9 = _env_r7_slot0;
+ 1062818:                             r22 = r9.path;
+ 1062819:                             r9 = global;
+ 1062820:                             r9 = r9.HermesInternal;
+ 1062821:                             r12 = r9.concat;
+ 1062822:                             r21 = '/StudyMetadata.json';
+ 1062823:                             r23 = '/';
+ 1062824:                             r25 = '';
+ 1062825:                             r9 = r26[r12](r25, r24, r23, r22, r21);
+ 1062826:                             _env_r7_slot9 = r9;
+ 1062827:                             r8 = _env_r8_slot12;
+ 1062828:                             r8 = r8.default;
+ 1062829:                             r9 = r8.fs;
+ 1062830:                             r8 = r9.exists;
+ 1062831:                             r7 = _env_r7_slot9;
+ 1062832:                             r7 = r8.bind(r9)(r7);
+ 1062833:                             _closure1_slot9 = r4;
+ 1062834:                             r2 = r5;
+ 1062835:                             _closure1_slot10 = r5;
+ 1062836: case 826: // try_end6
+ 1062837:                             r5 = {'value': null, 'done': false};
+ 1062838:                             r5[0] = r7;
+ 1062839:                             return r5;
+ 1062840: case 838: // try_start_7
+ 1062841:                             r5 = _closure1_slot7;
+~~~
+
+#### Source line 1063857 — ?anon_2_sqlite (source line 1063548)
+
+~~~text
+ 1063847:                                 r1 = r2.endsWith;
+ 1063848:                                 r0 = '.csv';
+ 1063849:                                 r0 = r1.bind(r2)(r0);
+ 1063850:                                 return r0;
+ 1063851:                             };
+ 1063852:                             r30 = r31.bind(r32)(r30);
+ 1063853:                             _env_r29_slot6 = r30;
+ 1063854:                             r32 = _env_r29_slot5;
+ 1063855:                             r31 = r32.find;
+ 1063856:                             r30 = function(a0) {
+ 1063857:                                 r2 = 'StudyMetadata.json';
+ 1063858:                                 r1 = a0;
+ 1063859:                                 r0 = r1 === r2;
+ 1063860:                                 return r0;
+ 1063861:                             };
+ 1063862:                             r30 = r31.bind(r32)(r30);
+ 1063863:                             _env_r29_slot7 = r30;
+ 1063864:                             r30 = async function() { // Original name: _loop, environment: r29
+ 1063865:                                 r0 = undefined;
+ 1063866:                                 r2 = undefined;
+ 1063867:                                 r2 = arguments;
+ 1063868:                                 r4 = r2;
+ 1063869:                                 r3 = makeAsyncIterator;
+ 1063870:                                 r2 = function* () { // Original name: ?anon_2__loop, environment: r2
+ 1063871:                                     r0 = 0;
+ 1063872:                                     var _closure0_slot1 = r0;
+ 1063873:                                     var _closure0_slot2 = r0;
+ 1063874:                                     r1 = function* () { // Original name: ?anon_2__loop, environment: r1
+ 1063875:                                         _fun39580: for(var _fun39580_ip = 0; ; ) switch(_fun39580_ip) {
+ 1063876: case 0:
+~~~
+
+#### Source line 1378957 — PlotsScreen (source line 1378859)
+
+~~~text
+ 1378947:                             r4 = _closure1_slot0;
+ 1378948:                             r3 = _closure1_slot1;
+ 1378949:                             r1 = _closure1_slot2;
+ 1378950:                             r2 = r4.params;
+ 1378951:                             r5 = r2.name;
+ 1378952:                             r2 = 'Camera';
+ 1378953:                             if(!(r5 !== r2)) { _fun30031_ip = 277; continue _fun30031 }
+ 1378954: case 36:
+ 1378955:                             r2 = r4.params;
+ 1378956:                             r6 = r2.name;
+ 1378957:                             r2 = 'StudyMetadata.json';
+ 1378958:                             if(!(r6 !== r2)) { _fun30031_ip = 211; continue _fun30031 }
+ 1378959: case 60:
+ 1378960:                             r15 = _closure0_slot40;
+ 1378961:                             r2 = r4.params;
+ 1378962:                             r13 = r2.path;
+ 1378963:                             r2 = r4.params;
+ 1378964:                             r11 = r2.name;
+ 1378965:                             r2 = global;
+ 1378966:                             r2 = r2.HermesInternal;
+ 1378967:                             r7 = r2.concat;
+ 1378968:                             r6 = '/';
+ 1378969:                             r16 = 'file://';
+ 1378970:                             r14 = r6;
+ 1378971:                             r12 = r6;
+ 1378972:                             r2 = r17[r7](r16, r15, r14, r13, r12, r11);
+ 1378973:                             var _closure1_slot0 = r4;
+ 1378974:                             var _closure1_slot1 = r2;
+ 1378975:                             var _closure1_slot2 = r1;
+ 1378976:                             r2 = r3.setOptions;
+~~~
+
+#### Source line 1379139 — PlotsScreen (source line 1378859)
+
+~~~text
+ 1379129:                     if(!(r10 !== r3)) { _fun21005_ip = 2733; continue _fun21005 }
+ 1379130: case 584:
+ 1379131:                     r13 = r11.indexOf;
+ 1379132:                     r10 = 'Result';
+ 1379133:                     r10 = r13.bind(r11)(r10);
+ 1379134:                     if(!(r10 === r3)) { _fun21005_ip = 2657; continue _fun21005 }
+ 1379135: case 605:
+ 1379136:                     r10 = 'Camera';
+ 1379137:                     if(!(r11 !== r10)) { _fun21005_ip = 2614; continue _fun21005 }
+ 1379138: case 616:
+ 1379139:                     r10 = 'StudyMetadata.json';
+ 1379140:                     if(!(r11 !== r10)) { _fun21005_ip = 2571; continue _fun21005 }
+ 1379141: case 627:
+ 1379142:                     r13 = r11.indexOf;
+ 1379143:                     r10 = 'Annotation';
+ 1379144:                     r13 = r13.bind(r11)(r10);
+ 1379145:                     r19 = r11.indexOf;
+ 1379146:                     r10 = 'Rules';
+ 1379147:                     r10 = r19.bind(r11)(r10);
+ 1379148:                     r20 = r22.useEffect;
+ 1379149:                     r19 = new Array(1);
+ 1379150:                     r19[0] = r9;
+ 1379151:                     r9 = function() { // Environment: r26
+ 1379152:                         r1 = false;
+ 1379153:                         var _closure2_slot0 = r1;
+ 1379154:                         r3 = _closure1_slot4;
+ 1379155:                         r0 = 0;
+ 1379156:                         r1 = undefined;
+ 1379157:                         r3 = r3.bind(r1)(r0);
+ 1379158:                         r3 = async function() { // Original name: inner, environment: r2
+~~~
+
+#### Source line 1380841 — StudyMetadata (source line 1380778)
+
+~~~text
+ 1380831:                     r5 = function() { // Environment: r5
+ 1380832:                         r3 = _closure0_slot12;
+ 1380833:                         r3 = r3.default;
+ 1380834:                         r5 = r3.fs;
+ 1380835:                         r4 = r5.readFile;
+ 1380836:                         r13 = _closure0_slot40;
+ 1380837:                         r11 = _closure1_slot0;
+ 1380838:                         r2 = global;
+ 1380839:                         r2 = r2.HermesInternal;
+ 1380840:                         r7 = r2.concat;
+ 1380841:                         r10 = '/StudyMetadata.json';
+ 1380842:                         r12 = '/';
+ 1380843:                         r14 = '';
+ 1380844:                         r3 = r15[r7](r14, r13, r12, r11, r10);
+ 1380845:                         r2 = 'utf8';
+ 1380846:                         r3 = r4.bind(r5)(r3, r2);
+ 1380847:                         r2 = r3.then;
+ 1380848:                         r1 = function(a0) { // Environment: r1
+ 1380849:                             r2 = _closure1_slot1;
+ 1380850:                             r1 = global;
+ 1380851:                             r4 = r1.JSON;
+ 1380852:                             r3 = r4.parse;
+ 1380853:                             r1 = a0;
+ 1380854:                             r1 = r3.bind(r4)(r1);
+ 1380855:                             r0 = undefined;
+ 1380856:                             r1 = r2.bind(r0)(r1);
+ 1380857:                             return r0;
+ 1380858:                         };
+ 1380859:                         r1 = r2.bind(r3)(r1);
+ 1380860:                         r0 = undefined;
+~~~
+
+#### Source line 1380921 — action (source line 1380898)
+
+~~~text
+ 1380911:                             if(!(r4 !== r0)) { _fun30041_ip = 121; continue _fun30041 }
+ 1380912: case 34:
+ 1380913:                             r5 = _closure0_slot12;
+ 1380914:                             r5 = r5.default;
+ 1380915:                             r8 = r5.fs;
+ 1380916:                             r7 = r8.writeFile;
+ 1380917:                             r17 = _closure0_slot40;
+ 1380918:                             r4 = global;
+ 1380919:                             r5 = r4.HermesInternal;
+ 1380920:                             r11 = r5.concat;
+ 1380921:                             r14 = '/StudyMetadata.json';
+ 1380922:                             r16 = '/';
+ 1380923:                             r18 = '';
+ 1380924:                             r15 = r13;
+ 1380925:                             r6 = r19[r11](r18, r17, r16, r15, r14);
+ 1380926:                             r5 = r4.JSON;
+ 1380927:                             r4 = r5.stringify;
+ 1380928:                             r5 = r4.bind(r5)(r9);
+ 1380929:                             r4 = 'utf8';
+ 1380930:                             r3 = r7.bind(r8)(r6, r5, r4);
+ 1380931: case 121:
+ 1380932:                             return r3;
+ 1380933:                         }
+ 1380934:                     };
+ 1380935:                     r7[5] = r10;
+ 1380936:                     r7 = r9.bind(r2)(r8, r7);
+ 1380937:                     r4[1] = r7;
+ 1380938:                     r4 = r6.bind(r2)(r5, r4);
+ 1380939:                     return r4;
+ 1380940: case 349:
+~~~
+
+#### Source line 1384795 — persistMetadata (source line 1384775)
+
+~~~text
+ 1384785: case 20:
+ 1384786:                     r13 = a0;
+ 1384787:                     r3 = _closure0_slot12;
+ 1384788:                     r3 = r3.default;
+ 1384789:                     r6 = r3.fs;
+ 1384790:                     r5 = r6.writeFile;
+ 1384791:                     r15 = _closure0_slot40;
+ 1384792:                     r2 = global;
+ 1384793:                     r3 = r2.HermesInternal;
+ 1384794:                     r9 = r3.concat;
+ 1384795:                     r12 = '/StudyMetadata.json';
+ 1384796:                     r14 = '/';
+ 1384797:                     r16 = '';
+ 1384798:                     r4 = r17[r9](r16, r15, r14, r13, r12);
+ 1384799:                     r3 = r2.JSON;
+ 1384800:                     r2 = r3.stringify;
+ 1384801:                     r3 = r2.bind(r3)(r7);
+ 1384802:                     r2 = 'utf8';
+ 1384803:                     r2 = r5.bind(r6)(r4, r3, r2);
+ 1384804:                     return r2;
+ 1384805: case 109:
+ 1384806:                     r1 = undefined;
+ 1384807:                     return r1;
+ 1384808:                 }
+ 1384809:             };
+ 1384810:             r5['persistMetadata'] = r11;
+ 1384811:             r11 = function(a0) { // Original name: camelCaseToTitleCase
+ 1384812:                 _fun21010: for(var _fun21010_ip = 0; ; ) switch(_fun21010_ip) {
+ 1384813: case 0:
+ 1384814:                     r1 = a0;
+~~~
+
+#### Source line 1441146 — ?anon_0_ (source line 1440734)
+
+~~~text
+ 1441136:                             if(r60) { _fun35908_ip = 1297; continue _fun35908 }
+ 1441137: case 1292:
+ 1441138:                             r58 = r59.length;
+ 1441139: case 1297:
+ 1441140:                             if(!(r58 > r56)) { _fun35908_ip = 1363; continue _fun35908 }
+ 1441141: case 1301:
+ 1441142:                             r61 = _closure1_slot19;
+ 1441143:                             r58 = _closure1_slot20;
+ 1441144:                             r60 = _env_r58_slot141;
+ 1441145:                             r59 = r60.push;
+ 1441146:                             r58 = {'name': 'StudyMetadata.json', 'content': null};
+ 1441147:                             r63 = r42.JSON;
+ 1441148:                             r62 = r63.stringify;
+ 1441149:                             r61 = _env_r61_slot17;
+ 1441150:                             r61 = r61.questionnaire;
+ 1441151:                             r61 = r62.bind(r63)(r61);
+ 1441152:                             r58[1] = r61;
+ 1441153:                             r58 = r59.bind(r60)(r58);
+ 1441154: case 1363:
+ 1441155:                             r58 = _closure1_slot20;
+ 1441156:                             r58 = _env_r58_slot150;
+ 1441157:                             r59 = r58.bind(r56)();
+ 1441158:                             _closure1_slot23 = r16;
+ 1441159:                             r2 = r5;
+ 1441160:                             _closure1_slot24 = r5;
+ 1441161: case 1386: // try_end6
+ 1441162:                             r58 = {'value': null, 'done': false};
+ 1441163:                             r58[0] = r59;
+ 1441164:                             return r58;
+ 1441165: case 1398: // try_start_7
+~~~
+
+### QuestionnaireScreen
+
+Occurrences: 1
+
+#### Source line 1523392 — QuestionnaireScreen (source line 1523392)
+
+~~~text
+ 1523382:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1523383:     r8 = r0.__d;
+ 1523384:     r7 = 3118;
+ 1523385:     r6 = [53, 2922, 295, 1563, 615, 2403, 230];
+ 1523386:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1523387:         _fun3125: for(var _fun3125_ip = 0; ; ) switch(_fun3125_ip) {
+ 1523388: case 0:
+ 1523389:             r3 = a1;
+ 1523390:             r8 = a5;
+ 1523391:             r1 = a6;
+ 1523392:             r4 = function(a0) { // Original name: QuestionnaireScreen, environment: r2
+ 1523393:                 _fun22606: for(var _fun22606_ip = 0; ; ) switch(_fun22606_ip) {
+ 1523394: case 0:
+ 1523395:                     r4 = a0;
+ 1523396:                     r3 = r4.route;
+ 1523397:                     r12 = r4.navigation;
+ 1523398:                     var _closure1_slot0 = r12;
+ 1523399:                     r0 = undefined;
+ 1523400:                     var _closure1_slot1 = r0;
+ 1523401:                     var _closure1_slot2 = r0;
+ 1523402:                     r3 = r3.params;
+ 1523403:                     r13 = r3.text;
+ 1523404:                     r10 = r3.initialMetadata;
+ 1523405:                     r8 = r3.action;
+ 1523406:                     r11 = r3.type;
+ 1523407:                     r9 = r3.showReadOnlyStudyQuestionnaire;
+ 1523408:                     r7 = r3.cancelAction;
+ 1523409:                     _closure1_slot1 = r7;
+ 1523410:                     r3 = _closure0_slot3;
+ 1523411:                     r4 = r3.useStore;
+~~~
+
+### Questionnaire
+
+Occurrences: 24
+
+#### Source line 221735 — options (source line 221720)
+
+~~~text
+  221725:                         r1 = 'screenTitle.settingsPreview';
+  221726:                         r1 = r2.bind(r3)(r1);
+  221727:                         r0[0] = r1;
+  221728:                         return r0;
+  221729:                     };
+  221730:                     r17[2] = r21;
+  221731:                     r17 = r20.bind(r0)(r19, r17);
+  221732:                     r14[4] = r17;
+  221733:                     r20 = r16.jsx;
+  221734:                     r19 = r15.Screen;
+  221735:                     r17 = {'name': 'Questionnaire', 'component': null, 'options': null};
+  221736:                     r21 = _closure0_slot41;
+  221737:                     r21 = r21.default;
+  221738:                     r17[1] = r21;
+  221739:                     r21 = function() { // Original name: options, environment: r18
+  221740:                         r1 = {'title': null, 'headerLeft': null, 'gestureEnabled': false};
+  221741:                         r2 = _closure0_slot75;
+  221742:                         r4 = r2.i18n;
+  221743:                         r3 = r4.t;
+  221744:                         r2 = 'screenTitle.questionnaire';
+  221745:                         r2 = r3.bind(r4)(r2);
+  221746:                         r1[0] = r2;
+  221747:                         r0 = undefined;
+  221748:                         r2 = function() { // Original name: headerLeft
+  221749:                             r0 = null;
+  221750:                             return r0;
+  221751:                         };
+  221752:                         r1[1] = r2;
+  221753:                         return r1;
+  221754:                     };
+~~~
+
+#### Source line 565292 — get (source line 565207)
+
+~~~text
+  565282:         var _closure0_slot1 = r2;
+  565283:         r1 = undefined;
+  565284:         return r1;
+  565285:     };
+  565286:     r3 = r8.bind(r2)(r3, r7, r6);
+  565287:     r8 = r0.__d;
+  565288:     r7 = 1550;
+  565289:     r6 = new Array(0);
+  565290:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  565291:         r2 = {'screenTitle': null, 'quickActions': null, 'common': null, 'license': null, 'validation': null, 'api': null, 'stories': null, 'addStory': null, 'storyTemplate': null, 'storyWizard': null, 'createStory': null, 'cloudUpload': null, 'appIconScreen': null, 'storyDetails': null, 'recordings': null, 'about': null, 'sensorSettings': null, 'plotsScreen': null, 'logger': null, 'settings': null, 'settingsSections': null, 'exportFormats': null, 'detailsScreen': null, 'addStudy': null, 'joinStudy': null, 'sandbox': null, 'citations': null, 'studyDetail': null, 'exportScreen': null, 'tagsScreen': null, 'studiesScreen': null, 'sensors': null, 'stateAlerts': null, 'deepLinks': null, 'cloudScreen': null, 'backupsScreen': null, 'healthCheck': null, 'skills': null, 'fileServer': null, 'liveActivity': null, 'stream': null, 'emojiPicker': null};
+  565292:         r1 = {'logger': 'Logger', 'recordings': 'Recordings', 'studies': 'Studies', 'stories': 'Stories', 'about': 'About', 'settings': 'Settings', 'viewSensor': 'View Sensor', 'details': 'Details', 'settingsPreview': 'Settings Preview', 'questionnaire': 'Questionnaire', 'whatsNew': "What's New", 'healthCheck': 'Health Check', 'plot': 'Plot', 'tags': 'Tags', 'subscribe': 'Subscribe', 'appIcon': 'App Icon', 'export': 'Export', 'addStudy': 'Add Study', 'studyDetail': 'Study Detail', 'aggregationSettings': 'Aggregation Settings', 'parquetSettings': 'Parquet Settings', 'joinStudy': 'Join Study', 'allSettings': 'All Settings', 'mapSelector': 'Map Selector', 'console': 'Console', 'cloud': 'Cloud', 'cloudRecording': 'Cloud Recording', 'cloudRecordingUpload': 'Cloud Recording Upload', 'storyDetails': 'Story Details', 'addStory': 'Add Story', 'createStory': 'Create Story', 'storyTemplate': 'Story Template', 'storyTemplateDetails': 'Story Template Details', 'storyWizard': 'Story Wizard', 'infoEditor': 'Info Editor', 'update': 'Update', 'createStudy': 'Create Study', 'rulesEditor': 'Rules Editor', 'rulesGallery': 'Rules Gallery', 'rulesHelp': 'Rules Help', 'rulesSettings': 'Rules Settings', 'ruleTrigger': 'Rule Trigger', 'notificationEditor': 'Notification Editor', 'fileServer': 'File Server', 'skills': 'AI & MCP', 'citations': 'Citations'};
+  565293:         r2[0] = r1;
+  565294:         r1 = {'toggleRecording': 'Toggle Recording', 'toggleRecordingSubtitle': 'Start or End Recording', 'joinStudy': 'Join Study', 'joinStudySubtitle': 'With Code or QR Code', 'dontDeleteMe': "Wait! Don't Delete Me!", 'problemsHelp': 'Problems? We Can Help!', 'hereToHelp': "We're Here to Help"};
+  565295:         r2[1] = r1;
+  565296:         r1 = {'saveAsImage': 'Save as Image', 'cancel': 'Cancel', 'ok': 'OK', 'delete': 'Delete', 'done': 'Done', 'tags': 'Tags', 'export': 'Export', 'select': 'Select', 'selectAll': 'All', 'add': 'Add', 'later': 'Later', 'continue': 'Continue', 'continueToApp': 'Continue to App', 'openSettings': 'Open Settings', 'upgrade': 'Upgrade', 'error': 'Error', 'success': 'Success', 'discard': 'Discard', 'upload': 'Upload'};
+  565297:         r2[2] = r1;
+  565298:         r1 = {'activated': 'License Activated', 'activatedMessage': 'Your license has been activated'};
+  565299:         r2[3] = r1;
+  565300:         r1 = {'requiredField': 'This field is required and cannot be empty.'};
+  565301:         r2[4] = r1;
+  565302:         r1 = {'noInternet': 'You are not connected to the internet.', 'genericError': 'There was an error. Please try again later.', 'uploadError': 'There was an error during upload: %{error}'};
+  565303:         r2[5] = r1;
+  565304:         r1 = {'storiesTab': 'Stories', 'recordingsTab': 'Recordings', 'create': 'Create', 'upload': 'Upload', 'connectToInternet': 'Connect to the Internet', 'noConnectionSubtitle': 'Unable to load stories and recordings without a connection.', 'whatAreStories': 'What are Stories?', 'whatBullet1': 'Dashboard visualisations of recordings', 'whatBullet2': 'Hosted on the web for easy sharing', 'whatBullet3': 'Data processing with minimal coding', 'tellStoriesWithData': 'Tell Stories with Data', 'tellStoriesSubtitle': 'Create data-driven stories with your recordings and share them on the web.', 'foundStories': 'Found %{count} %{noun} you own. Create more from scratch, duplicate an existing Story or start from a template.', 'storyNounSingular': 'Story', 'storyNounPlural': 'Stories', 'learnTo': 'Learn to:', 'uploadRecordings': 'Upload Recordings', 'uploadRecordingsSubtitle': 'Upload recordings to Sensor Logger Cloud to be used in Stories.', 'uploaded': 'Uploaded %{date}', 'recorded': 'Recorded %{date}'};
+  565305:         r2[6] = r1;
+  565306:         r1 = {'templateTitle': 'Start from a Template', 'templateSubtitle': 'Start with a pre-made template and customize it to fit the story you want to tell with your data.', 'templateAction': 'View Gallery', 'scratchTitle': 'Start from Scratch', 'scratchSubtitle': "I know what I am doing and I'm familiar with the basics of SQLite.", 'scratchAction': 'Create', 'duplicateTitle': 'Duplicate an Existing Story', 'duplicateSubtitle': 'I want to build on top of an existing Story and make it my own.', 'duplicateAction': 'Make a Copy', 'footnote': 'Anyone with the link can view and make copies of your story. Do not put sensitive information.'};
+  565307:         r2[7] = r1;
+  565308:         r1 = {'instruction': 'Start from a template and create your own data story.', 'footnote': 'You can also create Stories based on Stories others have made.', 'previewWithRealData': 'Preview with Real Data', 'whatIsItAbout': 'What is It About?', 'whatSensors': 'What Sensors are Used?', 'whatWillILearn': 'What Will I Learn?', 'category': 'Category', 'previewFootnote': 'You can also preview this template using your own recordings. Just visit the link and swap out the data in the Sources.', 'useTemplate': 'Use Template', 'copiedToClipboard': 'Copied to Clipboard', 'visitLink': 'Visit %{link} in any web browser, preferably on a larger screen or computer.'};
+  565309:         r2[8] = r1;
+  565310:         r1 = {'steps': 'Steps', 'creatingStory': 'Creating Story...', 'uploading': 'Uploading %{progress}%', 'uploadAndContinue': 'Upload Recording & Continue', 'openAndDone': 'Open Story & Done', 'whatIsStory': 'What is a Story?', 'whatIsStoryDescription': 'Story is a dashboard tool. It is designed to let you build custom visualisations using recordings made with Sensor Logger.', 'howDoesItWork': 'How Does it Work?', 'howDoesItWorkDescription': 'Upload this recording to Sensor Logger Cloud. Once uploaded, you will have a link to view and build the Story on the web. Only you will have access to any uploaded recording and created Story, unless you share the link with others.', 'viewExamples': 'View Examples', 'viewExamplesDescription': 'Tap to view a gallery of example Stories for inspiration.', 'freeFootnote': 'Story is free to use. Every user gets a small amount of free Sensor Logger Cloud storage. If you wish to upload more, consider upgrading to one of the paid tiers.', 'whatsNext': "What's Next?", 'whatsNextDescription': 'A new Story has been created with this recording attached. Visit this link on any browser to continue. You can edit and build your Story there.', 'viewStory': 'View Story', 'storiesTabFootnote': 'You can always find this link, and all other Stories you own, under the Stories tab in the app.'};
+  565311:         r2[9] = r1;
+~~~
+
+#### Source line 565466 — get (source line 565207)
+
+~~~text
+  565456:         r1 = {'instruction': 'Ask your Study investigator for an eight-digit or QR code to join a Study.', 'byCode': 'By Code', 'byQrCode': 'By QR Code', 'cameraPermissionsAlert': null, 'enterCode': 'Enter Code', 'scanAnotherQrCode': 'Scan Another QR Code', 'invalidQrCode': 'Invalid QR code detected.', 'invalidCodeAlert': null, 'viewStudy': 'View Study'};
+  565457:         r3 = {'title': 'Camera Permissions', 'message': 'You need to grant camera permissions in settings to scan QR codes.'};
+  565458:         r1[3] = r3;
+  565459:         r3 = {'title': 'Invalid Code', 'message': 'The Study code provided by the Study investigator should be between 6 and 8 characters.'};
+  565460:         r1[7] = r3;
+  565461:         r2[24] = r1;
+  565462:         r1 = {'description': 'Play mini-games and physics experiments with real-time sensor data. Open the link below on another device, phone or computer, and scan the QR code here.', 'openInBrowser': 'Open in Browser', 'scanQrCode': 'Scan QR Code', 'scanQrCodeSubtext': 'Scan a Sandbox QR code to join a session', 'makeYourOwn': 'Make Your Own Sandbox', 'makeYourOwnSubtext': 'Documentation and sample code', 'unavailable': 'Unavailable', 'cameraPermissionRequired': 'Camera permission is required to scan QR codes.', 'noCameraAvailable': 'No camera available on this device.'};
+  565463:         r2[25] = r1;
+  565464:         r1 = {'description': 'Sensor Logger is used in research around the world. If it helped your work, please cite it.', 'howToCite': 'How to Cite', 'howToCiteSubtext': 'Citation file for your references', 'usedInResearch': 'Used in Research', 'usedInResearchSubtext': 'Papers and projects that use Sensor Logger'};
+  565465:         r2[26] = r1;
+  565466:         r1 = {'stats': null, 'alerts': null, 'copiedTitle': 'Copied %{title}', 'modifyDescription': 'Modify Description', 'modifyContact': 'Modify Study Investigator Contact Details', 'modifyInvestigatorName': 'Modify Investigator Name', 'enabledSensors': 'Enabled Sensors', 'enabledSensorsInfo': 'The sensors that will be enabled for this Study. Some sensors may be disabled if they are not available on your device.', 'fileFormat': 'File Format', 'fileFormatInfo': 'Your data will be stored in this format before being sent to the investigator.', 'streamTitle': 'Stream', 'streamOn': 'Recordings are streamed live to Sensor Logger Cloud while recording.', 'streamOff': 'Off', 'streamInfo': "When on, each recording is streamed live to Sensor Logger Cloud as it's recorded. The investigator can watch and download it, and so can anyone given its link. It counts towards the Study's cloud storage.", 'studySize': 'Study Size', 'sharingMethod': 'Sharing Method', 'sharingMethodInfo': 'This is the method by which your data will be sent to the investigator.', 'storageLocation': 'Storage Location', 'storageLocationInfo': 'The geographical location where Study recordings are stored.', 'storageRegionUs': 'United States', 'storageRegionEu': 'European Union', 'uploadInstructions': 'Upload Instructions', 'privacyStatement': 'Privacy Statement', 'modifyPrivacyStatement': 'Modify Privacy Statement', 'privacyStatementInfo': 'This is the privacy statement provided by the investigator, outlining how your data will be used and protected.', 'questionnaire': 'Questionnaire', 'questionnaireInfo': 'The investigator may use a questionnaire to collect additional information. Questions can be asked when joining the Study and at the end of each recording.', 'numberOfRules': 'Number of Rules', 'rulesInfo': 'Rules are automation designed by the investigator to collect data based on certain conditions.', 'webhookInfo': 'Webhooks allow the investigator to receive real-time notifications when a participant uploads a recording, and optionally provide an analysis report in PDF or markdown format.', 'notificationsAndReminders': 'Notifications & Reminders', 'notificationsInfo': 'The investigator may use notifications to remind you to record or upload data. The investigator configures how frequently and when these notifications are sent. You can opt out of these notifications at any time, without affecting your participation in the Study.', 'createdAt': 'Created at', 'endingAt': 'Ending at', 'studyDuration': 'Study Duration', 'recordingsLimit': 'Recordings Limit', 'recordingsLimitUnlimited': 'Participants can make an unlimited number of recordings, and store an unlimited number of recordings on their device, whilst in this Study.', 'recordingsLimitCapped': 'Participants can make an unlimited number of recordings, but the limit on how many can be stored on the device at any one time still applies. They can delete recordings as they upload them to make room.', 'recordingsLimitUpgrade': 'Upgrade to Pro or Ultimate to give your participants unlimited stored recordings whilst in your Study. If you have already upgraded, edit this Study once, for example by extending its duration, to apply the change.', 'disclaimer': 'The content of this Study is provided by the Study owner. The Study and the data collected are not endorsed by Sensor Logger. Please understand the purpose of the Study before you contribute.', 'noNotifications': 'This Study has no notifications.', 'uploadReminder': "You'll be reminded once if you have not uploaded your recording.", 'noUploadReminder': 'No upload reminder configured.', 'recordingReminders': ' You will also receive start recording reminders: ', 'notificationAt': ' notification at ', 'on': ' on ', 'notificationsToggleInfo': 'You will only receive reminders when this Study is active. Opt-out by silencing notifications.', 'notificationsLabel': 'Notifications ', 'notificationsPromptTitle': 'Notifications', 'notificationsPromptMessage': 'This Study would like to send you notifications, would you like to enable them for this Study?', 'notificationsPromptMessageExtra': ' If you choose yes, you will then be asked to enable notifications for Sensor Logger.', 'yes': 'Yes', 'no': 'No', 'extendOneDay': 'Extend by 1 Day', 'extendFiveDays': 'Extend by 5 Days', 'extendOneWeek': 'Extend by 1 Week', 'extendOneMonth': 'Extend by 1 Month', 'extendStudyDuration': 'Extend Study Duration', 'extendStudyMessage': 'You can repeatedly extend the duration of a Study.', 'sizeS': 'to S (Up to 3 Participants)', 'sizeM': 'to M (Up to 10 Participants)', 'sizeL': 'to L (Up to 100 Participants)', 'sizeXL': 'to XL (Up to 2K Participants)', 'changeStudySize': 'Change Study Size', 'changeStudySizeMessage': 'Change the size of your Study to allow more or less participants to join. If you reduce the size to less than the number of participants currently in the Study, no new participants will be able to join.', 'shareLink': 'Share Using a Link', 'shareQr': 'Share Using a QR Code', 'shareCode': 'Share Using a Code', 'shareLinkInstruction1': 'Share the link ', 'shareLinkInstruction2': ' with participants. They will be asked to install the app if they do not already have it installed.', 'downloadSensorLogger': 'Download Sensor Logger: www.tszheichoi.com/sensorlogger', 'scanQrInstruction': 'Open the camera app, scan the QR code below and follow the instructions.', 'openStudiesTabInstruction': "Open Sensor Logger to the Studies tab and tap on the 'Create / Join' button. Then tap 'Join a Study'.", 'enterCodeInstruction': 'Enter the code below.', 'investigatorJoinTip': 'As an investigator, you can also join the Study yourself to contribute your own recordings to the Study.', 'leaveStudyTip': 'You can leave a Study at any time.', 'copied': 'Copied!', 'ownerMessage': 'You are the owner of this Study.', 'activateMessage': 'Activate to start contributing to this Study.', 'recordingMessage': "Recordings made while this Study is active will conform to the Study's configuration.", 'joinMessage': 'Join to start contributing to this Study.', 'editStudy': 'Edit Study', 'duplicateStudy': 'Duplicate Study', 'manageStudy': 'Manage Study', 'manageStudyMessage': 'Delete this Study, or create a new one based on it, inheriting all its descriptions, settings, contacts, questionnaire and more, but not its participants or recordings. During duplication, all local configurations will be overridden by those of this Study.', 'deactivateAndContinue': 'Deactivate & Continue', 'manage': 'Manage', 'by': 'By ', 'pause': 'Pause', 'activate': 'Activate', 'reactivate': 'Reactivate', 'edit': 'Edit', 'details': 'Details', 'invite': 'Invite', 'statsTab': 'Stats', 'dataTab': 'Data', 'recordingsTab': 'Recordings', 'noRecordingsYet': 'No recordings yet. Start the Study and start recording to see them here.', 'infoTab': 'Info', 'description': 'Description', 'pointOfContact': 'Point of Contact', 'investigator': 'Investigator', 'leave': 'Leave', 'leaveButton': 'Leave Study', 'leaveConfirmation': 'Are you sure you want to leave this Study?', 'hintBar': null, 'descriptionInfo': 'What is the purpose of the Study, as described by the investigator.', 'contactInfo': "The investigator's contact information. Should you want to learn more about the Study, understand how your data is used or request to have your data deleted, you can contact the investigator using this information.", 'investigatorInfo': 'The investigator who is running the Study.'};
+  565467:         r3 = {'daysRemaining': 'Days Remaining', 'days': 'Days', 'daysRemainingExplanation': 'Once ended, you will no longer be able to collect data from your participants. You may extend the Study duration in the Details tab.', 'participants': 'Participants', 'participantsExplanation': 'Number of participants who have joined your Study. You can have up to %{count} participants.', 'recordings': 'Recordings', 'recordingsExplanation': 'Total number of recordings your participants have successfully uploaded to the cloud.', 'byobRecordingsExplanation': 'Since you have configured your own data bucket, Sensor Logger cannot track the number of recordings uploaded. Please check your bucket to see how many recordings have been uploaded.', 'storage': 'Storage', 'storageExplanation': 'You have used %{studyStorage} GB for this Study out of %{totalStorage} GB total storage across all Studies. Maximum is %{maxStorage} GB.', 'loadingStats': 'Loading Study statistics, internet connection required.'};
+  565468:         r1[0] = r3;
+  565469:         r3 = {'deleteStudyTitle': 'Delete Study', 'deleteStudyMessage': 'Are you sure you want to delete this Study? This action cannot be undone and all data collected will be deleted.', 'studyActive': 'Study Active', 'activeStudyDuplicateMessage': 'You currently have an active Study. You must first deactivate it before duplicating a Study.', 'activeStudyEditMessage': 'You currently have an active Study. You must first deactivate it before editing a Study.', 'studyEnded': 'Study Ended', 'studyEndedEditMessage': 'This Study has ended and can no longer be edited. You can reactivate it to make changes.', 'studyTooOld': 'Study Too Old', 'studyTooOldMessage': "This Study has been inactive for more than 90 days. In accordance with Sensor Logger's data privacy and retention policy, data associated with this Study has already been purged. You will need to create a new Study.", 'subscriptionRequired': 'Subscription Required', 'reactivateSubscriptionMessage': "You need to be subscribed to any one of the paid tiers to reactivate a Study. Otherwise, you can duplicate this Study under 'Manage'.", 'joinedStudy': 'Joined Study'};
+  565470:         r1[1] = r3;
+  565471:         r3 = {'studyEnded': 'Study Ended', 'studyEndedMessage1': 'Participants can no longer join or contribute. This Study and uploaded recordings will be deleted 90 days after it ended.', 'studyEndedMessage2': 'Contact the investigator or leave the Study.', 'studyEndedMessage3': 'Contact the investigator for more information.', 'studyEndedMessage4': 'It cannot be joined. Contact the Study investigator.', 'studyEndedMessage5': 'Participants can no longer contribute. You may extend the Study duration or delete the Study.', 'viewingAsInvestigator': 'Viewing as Investigator', 'viewingAsInvestigatorMessage': 'You can view the Study as a participant from the Studies screen.', 'viewingAsParticipant': 'Viewing as Participant', 'viewingAsParticipantMessage': 'You own this Study. View it as an investigator from the Studies screen.'};
+  565472:         r1[105] = r3;
+  565473:         r2[27] = r1;
+  565474:         r1 = {'fileFormat': 'File Format', 'namingPattern': 'Naming Pattern', 'resample': 'Resample', 'downsample': 'Downsample', 'upsample': 'Upsample', 'precision': 'Precision', 'compression': 'Compression', 'namingPatternReset': 'Naming Pattern Reset', 'namingPatternResetMessage': 'Because you have selected a file format that does not perform any aggregation, the naming pattern has been reset to the default.', 'advancedExportFormats': 'Advanced Export Formats', 'advancedExportFormatsMessage': 'Exporting Combined CSV, Excel, KML, SQLite or Parquet is only available to paying subscribers.', 'incompatibleNamingPattern': 'Incompatible Naming Pattern', 'incompatibleNamingPatternMessage': 'Because you have selected a file format that does not perform any aggregation, you cannot select a naming pattern that includes aggregators.', 'customFileNames': 'Custom File Names', 'customFileNamesMessage': 'Custom file name is only available to paying subscribers.', 'help': 'Help', 'footerNote': 'Local times are determined at the time of export, not at the time of recording. Exports are cached. Reduce the storage usage by periodically using the "Clear Export Cache" button on the Recordings screen, without any risk of data loss.', 'exportRecording': 'Export Recording', 'exportRecordings': 'Export %{count} Recordings', 'fileServerTip': 'Large Export? Try Local File Server.', 'tokens': null};
+  565475:         r3 = {'name': 'Name', 'local': 'Local', 'utc': 'UTC', 'device': 'Device', 'platform': 'Platform', 'epoch': 'Epoch', 'aggregators': 'Aggregators'};
+  565476:         r1[20] = r3;
+  565477:         r2[28] = r1;
+  565478:         r1 = {'bulkModeInstruction': 'Adding tags to %{count} recordings. Create new tags or tap to assign/unassign tags across all selected recordings.', 'singleModeInstruction': 'Add tags to recordings to help you better organise and filter them. Create new tags, tap to assign and unassign tags.', 'enterNewTag': 'Enter a New Tag', 'addTag': 'Add Tag', 'tagTooLong': 'Tag Too Long', 'tagTooLongMessage': 'Tags must be less than 20 characters long.', 'invalidTag': 'Invalid Tag', 'invalidTagMessage': 'This tag is reserved for internal use. Please choose another tag.', 'deleteTag': 'Delete Tag?', 'deleteTagMessage': 'This tag is not associated with any other recordings. Would you like to delete it?', 'keepTag': 'Keep Tag', 'deleteTagButton': 'Delete Tag', 'noTags': 'No Tags', 'noTagsSubtitle': 'Add a tag to a recording to help you better organise and filter them.', 'bulkModeTip': 'Tags with a checkmark are applied to all selected recordings. Tags with a dashed border are partially applied. Tap any tag to toggle across all selected recordings.', 'singleModeTip': 'Once a tag has been disassociated from all recordings, it will be deleted.'};
+  565479:         r2[29] = r1;
+  565480:         r1 = {'asParticipant': 'As Participant', 'asInvestigator': 'As Investigator', 'by': 'By %{investigatorName}', 'createJoin': 'Create / Join', 'joinStudy': 'Join a Study', 'joinStudySubtitle': 'Contribute your recordings to other researchers easily and securely.', 'createStudy': 'Create Study', 'createStudySubtitle': 'Request data from other Sensor Logger users seamlessly.', 'whatAreStudies': 'What are Studies?', 'bullet1': 'Collect data for research in a group', 'bullet2': 'Gather recordings from friends for hobbies', 'bullet3': 'Record consistently across devices', 'foundStudies': 'Found %{count} Studies.%{activeText}', 'activeText': ' One Study active.', 'cloudStorageExplanation': 'Cloud storage across all your Studies, Stories, Backups & Streams. Upgrade subscription to increase.'};
+  565481:         r2[30] = r1;
+  565482:         r1 = {'batteryWarning': 'High sampling frequency may drain battery quickly.', 'changeSamplingFrequency': 'Change Sampling Frequency', 'logAdditionalData': 'Log Additional Data', 'gpsConfiguration': 'GPS Configuration', 'cameraConfiguration': 'Camera Configuration', 'microphoneConfiguration': 'Microphone Configuration', 'accelerometer': null, 'gravity': null, 'gyroscope': null, 'orientation': null, 'magnetometer': null, 'compass': null, 'barometer': null, 'bluetooth': null, 'location': null, 'camera': null, 'heartRate': null, 'wristMotion': null, 'watchLocation': null, 'watchBarometer': null, 'watchMagnetometer': null, 'watchCompass': null, 'watchMicrophone': null, 'microphone': null, 'light': null, 'hinge': null, 'pedometer': null, 'headphone': null, 'battery': null, 'batteryTemp': null, 'brightness': null, 'network': null, 'wifi': null, 'activity': null};
+  565483:         r3 = {'subtitle': 'Linear Acceleration', 'description': "Measures the acceleration in the device's coordinate system. The influence of the gravity has been removed. This post-processing is performed by the operating system, not by this app. When available, an additional file named TotalAcceleration is recorded, containing the sum of the linear acceleration and the gravitational acceleration vector.", 'units': "Reports in m/s². Always in the device's coordinate system (x, y, z). Assumes g to be 9.80665m/s²."};
+  565484:         r1[6] = r3;
+  565485:         r3 = {'subtitle': 'Gravity Vector', 'description': 'Measures the acceleration due to gravity. This is the contribution of the gravitational acceleration vector to the total acceleration vector.', 'units': "Reports in m/s². Always in the device's coordinate system (x, y, z). Assumes g to be 9.80665m/s²."};
+~~~
+
+#### Source line 566990 — no nearby Original name marker
+
+~~~text
+  566980:         r1['exports'] = r2;
+  566981:         r0 = undefined;
+  566982:         return r0;
+  566983:     };
+  566984:     r3 = r8.bind(r2)(r3, r7, r6);
+  566985:     r8 = r0.__d;
+  566986:     r7 = 1556;
+  566987:     r6 = new Array(0);
+  566988:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  566989:         r2 = {'screenTitle': null, 'quickActions': null, 'common': null, 'license': null, 'validation': null, 'api': null, 'stories': null, 'addStory': null, 'storyTemplate': null, 'storyWizard': null, 'createStory': null, 'cloudUpload': null, 'appIconScreen': null, 'storyDetails': null, 'recordings': null, 'about': null, 'sensorSettings': null, 'logger': null, 'settings': null, 'settingsSections': null, 'exportFormats': null, 'detailsScreen': null, 'addStudy': null, 'joinStudy': null, 'sandbox': null, 'citations': null, 'studyDetail': null, 'exportScreen': null, 'tagsScreen': null, 'studiesScreen': null, 'sensors': null, 'stateAlerts': null, 'plotsScreen': null, 'deepLinks': null, 'cloudScreen': null, 'backupsScreen': null, 'healthCheck': null, 'skills': null, 'fileServer': null, 'liveActivity': null, 'stream': null, 'emojiPicker': null};
+  566990:         r1 = {'logger': 'Enregistreur', 'recordings': 'Captures', 'studies': 'Études', 'stories': 'Histoires', 'about': 'À propos', 'settings': 'Paramètres', 'viewSensor': 'Voir le capteur', 'details': 'Détails', 'settingsPreview': 'Aperçu des paramètres', 'questionnaire': 'Questionnaire', 'whatsNew': 'Nouveautés', 'plot': 'Graphique', 'tags': 'Tags', 'subscribe': "S'abonner", 'appIcon': "Icône de l'application", 'export': 'Exporter', 'addStudy': 'Ajouter une étude', 'studyDetail': "Détails de l'étude", 'aggregationSettings': "Paramètres d'agrégation", 'parquetSettings': 'Paramètres Parquet', 'joinStudy': 'Rejoindre une étude', 'allSettings': 'Tous les paramètres', 'mapSelector': 'Sélecteur de carte', 'console': 'Console', 'cloud': 'Cloud', 'cloudRecording': 'Enregistrement Cloud', 'cloudRecordingUpload': "Téléchargement d'enregistrement Cloud", 'storyDetails': "Détails de l'histoire", 'addStory': 'Ajouter une histoire', 'createStory': 'Créer une histoire', 'storyTemplate': "Modèle d'histoire", 'storyTemplateDetails': "Détails du modèle d'histoire", 'storyWizard': "Assistant d'histoire", 'infoEditor': "Éditeur d'infos", 'update': 'Mettre à jour', 'createStudy': 'Créer une étude', 'rulesEditor': 'Éditeur de règles', 'rulesGallery': 'Galerie de règles', 'rulesHelp': 'Aide aux règles', 'rulesSettings': 'Paramètres des règles', 'ruleTrigger': 'Déclencheur de règle', 'notificationEditor': 'Éditeur de notification', 'healthCheck': 'Bilan de santé', 'fileServer': 'Serveur de fichiers', 'skills': 'IA et MCP', 'citations': 'Citations'};
+  566991:         r2[0] = r1;
+  566992:         r1 = {'toggleRecording': "Basculer l'enregistrement", 'toggleRecordingSubtitle': "Démarrer ou arrêter l'enregistrement", 'joinStudy': 'Rejoindre une étude', 'joinStudySubtitle': 'Avec un code ou un QR code', 'dontDeleteMe': 'Attendez ! Ne me supprimez pas !', 'problemsHelp': 'Des problèmes ? Nous pouvons aider !', 'hereToHelp': 'Nous sommes là pour vous aider'};
+  566993:         r2[1] = r1;
+  566994:         r1 = {'saveAsImage': 'Enregistrer en image', 'cancel': 'Annuler', 'ok': 'OK', 'delete': 'Supprimer', 'done': 'Terminé', 'tags': 'Tags', 'export': 'Exporter', 'select': 'Sélectionner', 'selectAll': 'Tout', 'add': 'Ajouter', 'later': 'Plus tard', 'continue': 'Continuer', 'continueToApp': "Continuer vers l'app", 'openSettings': 'Ouvrir les paramètres', 'upgrade': 'Mettre à niveau', 'error': 'Erreur', 'discard': 'Abandonner', 'upload': 'Télécharger', 'success': 'Succès'};
+  566995:         r2[2] = r1;
+  566996:         r1 = {'activated': 'Licence activée', 'activatedMessage': 'Votre licence a été activée'};
+  566997:         r2[3] = r1;
+  566998:         r1 = {'requiredField': 'Ce champ est obligatoire et ne peut pas être vide.'};
+  566999:         r2[4] = r1;
+  567000:         r1 = {'noInternet': "Vous n'êtes pas connecté à Internet.", 'genericError': "Une erreur s'est produite. Veuillez réessayer plus tard.", 'uploadError': "Une erreur s'est produite lors du téléchargement : %{error}"};
+  567001:         r2[5] = r1;
+  567002:         r1 = {'storiesTab': 'Histoires', 'recordingsTab': 'Captures', 'create': 'Créer', 'upload': 'Envoyer', 'connectToInternet': 'Se connecter à Internet', 'noConnectionSubtitle': 'Impossible de charger les histoires et enregistrements sans connexion.', 'whatAreStories': 'Que sont les Histoires ?', 'whatBullet1': 'Visualisez vos enregistrements sous forme de graphiques', 'whatBullet2': 'Partagez facilement via le web', 'whatBullet3': 'Traitez vos données avec un minimum de code', 'tellStoriesWithData': 'Racontez des Histoires avec des Données', 'tellStoriesSubtitle': 'Créez des histoires basées sur les données avec vos enregistrements et partagez-les sur le web.', 'foundStories': "%{count} %{noun} trouvée(s) que vous possédez. Créez-en d'autres, dupliquez une existante ou commencez avec un modèle.", 'storyNounSingular': 'Histoire', 'storyNounPlural': 'Histoires', 'learnTo': 'Apprenez à :', 'uploadRecordings': 'Télécharger des Enregistrements', 'uploadRecordingsSubtitle': 'Téléchargez des enregistrements vers Sensor Logger Cloud pour les utiliser dans les Histoires.', 'uploaded': 'Téléchargé %{date}', 'recorded': 'Enregistré %{date}'};
+  567003:         r2[6] = r1;
+  567004:         r1 = {'templateTitle': "Commencer à partir d'un modèle", 'templateSubtitle': "Commencez avec un modèle prédéfini et personnalisez-le pour raconter l'histoire que vous souhaitez avec vos données.", 'templateAction': 'Voir la galerie', 'scratchTitle': 'Commencer de zéro', 'scratchSubtitle': 'Je sais ce que je fais et je connais les bases de SQLite.', 'scratchAction': 'Créer', 'duplicateTitle': 'Dupliquer une histoire existante', 'duplicateSubtitle': "Je veux m'appuyer sur une histoire existante et la personnaliser.", 'duplicateAction': 'Faire une copie', 'footnote': "Toute personne disposant du lien peut voir et copier votre histoire. Ne mettez pas d'informations sensibles."};
+  567005:         r2[7] = r1;
+  567006:         r1 = {'instruction': 'Commencez avec un modèle et créez votre propre histoire de données.', 'footnote': "Vous pouvez aussi créer des histoires à partir d'histoires créées par d'autres.", 'previewWithRealData': 'Aperçu avec des données réelles', 'whatIsItAbout': "De quoi s'agit-il ?", 'whatSensors': 'Quels capteurs sont utilisés ?', 'whatWillILearn': "Qu'est-ce que j'apprendrai ?", 'category': 'Catégorie', 'previewFootnote': 'Vous pouvez aussi prévisualiser ce modèle avec vos propres enregistrements. Visitez le lien et remplacez les données dans les Sources.', 'useTemplate': 'Utiliser le modèle', 'copiedToClipboard': 'Copié dans le presse-papiers', 'visitLink': "Visitez %{link} dans n'importe quel navigateur web, de préférence sur un écran plus grand ou un ordinateur."};
+  567007:         r2[8] = r1;
+  567008:         r1 = {'steps': 'Étapes', 'creatingStory': "Création de l'histoire...", 'uploading': 'Téléchargement %{progress}%', 'uploadAndContinue': "Télécharger l'enregistrement et continuer", 'openAndDone': "Ouvrir l'histoire et terminer", 'whatIsStory': "Qu'est-ce qu'une Histoire ?", 'whatIsStoryDescription': "Histoire est un outil de tableau de bord. Il est conçu pour vous permettre de créer des visualisations personnalisées à partir d'enregistrements réalisés avec Sensor Logger.", 'howDoesItWork': 'Comment ça fonctionne ?', 'howDoesItWorkDescription': "Téléchargez cet enregistrement vers Sensor Logger Cloud. Une fois téléchargé, vous aurez un lien pour afficher et construire l'histoire sur le web. Vous seul aurez accès aux enregistrements téléchargés et aux histoires créées, sauf si vous partagez le lien avec d'autres.", 'viewExamples': 'Voir les exemples', 'viewExamplesDescription': "Appuyez pour voir une galerie d'exemples d'histoires pour vous inspirer.", 'freeFootnote': "Histoire est gratuit. Chaque utilisateur dispose d’une petite quantité de stockage gratuit sur Sensor Logger Cloud. Si vous souhaitez télécharger davantage, envisagez de passer à l'un des forfaits payants.", 'whatsNext': 'Et ensuite ?', 'whatsNextDescription': "Une nouvelle histoire a été créée avec cet enregistrement joint. Visitez ce lien dans n'importe quel navigateur pour continuer. Vous pouvez y modifier et construire votre histoire.", 'viewStory': "Voir l'histoire", 'storiesTabFootnote': "Vous pouvez toujours retrouver ce lien, ainsi que toutes les autres histoires que vous possédez, dans l'onglet Histoires de l'application."};
+  567009:         r2[9] = r1;
+~~~
+
+#### Source line 567162 — no nearby Original name marker
+
+~~~text
+  567152:         r1 = {'instruction': "Demandez à l'investigateur de votre étude un code à huit chiffres ou un QR code pour rejoindre une étude.", 'byCode': 'Par code', 'byQrCode': 'Par QR code', 'cameraPermissionsAlert': null, 'enterCode': 'Entrer le code', 'scanAnotherQrCode': 'Scanner un autre QR code', 'invalidQrCode': 'QR code invalide détecté.', 'invalidCodeAlert': null, 'viewStudy': "Voir l'étude"};
+  567153:         r3 = {'title': 'Autorisations de la caméra', 'message': 'Vous devez accorder les autorisations de la caméra dans les paramètres pour scanner les QR codes.'};
+  567154:         r1[3] = r3;
+  567155:         r3 = {'title': 'Code invalide', 'message': "Le code d'étude fourni par l'investigateur de l'étude doit comporter entre 6 et 8 caractères."};
+  567156:         r1[7] = r3;
+  567157:         r2[23] = r1;
+  567158:         r1 = {'description': 'Jouez à des mini-jeux et réalisez des expériences de physique avec des données de capteurs en temps réel. Ouvrez le lien ci-dessous sur un autre appareil, téléphone ou ordinateur, et scannez le code QR ici.', 'openInBrowser': 'Ouvrir dans le navigateur', 'scanQrCode': 'Scanner le code QR', 'scanQrCodeSubtext': 'Scannez un code QR Sandbox pour rejoindre une session', 'makeYourOwn': 'Créer votre propre Sandbox', 'makeYourOwnSubtext': 'Documentation et exemples de code', 'unavailable': 'Indisponible', 'cameraPermissionRequired': "L'autorisation de la caméra est requise pour scanner les codes QR.", 'noCameraAvailable': 'Aucune caméra disponible sur cet appareil.'};
+  567159:         r2[24] = r1;
+  567160:         r1 = {'description': "Sensor Logger est utilisé dans la recherche partout dans le monde. S'il a aidé vos travaux, merci de le citer.", 'howToCite': 'Comment citer', 'howToCiteSubtext': 'Fichier de citation pour vos références', 'usedInResearch': 'Utilisé en recherche', 'usedInResearchSubtext': 'Articles et projets utilisant Sensor Logger'};
+  567161:         r2[25] = r1;
+  567162:         r1 = {'stats': null, 'alerts': null, 'copiedTitle': '%{title} copié', 'modifyDescription': 'Modifier la description', 'modifyContact': "Modifier les coordonnées de l'investigateur de l'étude", 'modifyInvestigatorName': "Modifier le nom de l'investigateur", 'enabledSensors': 'Capteurs activés', 'enabledSensorsInfo': "Les capteurs qui seront activés pour cette étude. Certains capteurs peuvent être désactivés s'ils ne sont pas disponibles sur votre appareil.", 'fileFormat': 'Format de fichier', 'fileFormatInfo': "Vos données seront stockées dans ce format avant d'être envoyées à l'investigateur.", 'streamTitle': 'Sensor Logger Stream', 'streamOn': "Les enregistrements sont diffusés en direct vers Sensor Logger Cloud pendant l'enregistrement.", 'streamOff': 'Désactivé', 'streamInfo': "Lorsque cette option est activée, chaque enregistrement est diffusé en direct vers Sensor Logger Cloud au fur et à mesure. L'investigateur peut le consulter et le télécharger, tout comme toute personne disposant de son lien. Il est comptabilisé dans le stockage cloud de l'étude.", 'studySize': "Taille de l'étude", 'sharingMethod': 'Méthode de partage', 'sharingMethodInfo': "C'est la méthode par laquelle vos données seront envoyées à l'investigateur.", 'storageLocation': 'Emplacement de stockage', 'storageLocationInfo': "L'emplacement géographique où les enregistrements de l'étude sont stockés.", 'storageRegionUs': 'États-Unis', 'storageRegionEu': 'Union européenne', 'uploadInstructions': 'Instructions de téléchargement', 'privacyStatement': 'Déclaration de confidentialité', 'modifyPrivacyStatement': 'Modifier la déclaration de confidentialité', 'privacyStatementInfo': "Ceci est la déclaration de confidentialité fournie par l'investigateur, décrivant comment vos données seront utilisées et protégées.", 'questionnaire': 'Questionnaire', 'questionnaireInfo': "L'investigateur peut utiliser un questionnaire pour collecter des informations supplémentaires. Des questions peuvent être posées lors de l'adhésion à l'étude et à la fin de chaque enregistrement.", 'numberOfRules': 'Nombre de règles', 'rulesInfo': "Les règles sont des automatisations conçues par l'investigateur pour collecter des données en fonction de certaines conditions.", 'webhookInfo': "Les webhooks permettent à l'investigateur de recevoir des notifications en temps réel lorsqu'un participant télécharge un enregistrement, et éventuellement de fournir un rapport d'analyse au format PDF ou markdown.", 'notificationsAndReminders': 'Notifications et rappels', 'notificationsInfo': "L'investigateur peut utiliser des notifications pour vous rappeler d'enregistrer ou de télécharger des données. L'investigateur configure la fréquence et le moment où ces notifications sont envoyées. Vous pouvez vous désinscrire de ces notifications à tout moment, sans affecter votre participation à l'étude.", 'createdAt': 'Créé le', 'endingAt': 'Se termine le', 'studyDuration': "Durée de l'étude", 'recordingsLimit': "Limite d'enregistrements", 'recordingsLimitUnlimited': "Les participants peuvent réaliser un nombre illimité d'enregistrements et stocker un nombre illimité d'enregistrements sur leur appareil pendant qu'ils participent à cette étude.", 'recordingsLimitCapped': "Les participants peuvent réaliser un nombre illimité d'enregistrements, mais la limite du nombre d'enregistrements pouvant être stockés sur l'appareil s'applique toujours.", 'recordingsLimitUpgrade': "Passez à Pro ou Ultimate pour offrir à vos participants un stockage illimité d'enregistrements pendant votre étude. Si vous avez déjà effectué la mise à niveau, modifiez cette étude une fois, par exemple en prolongeant sa durée, pour appliquer le changement.", 'disclaimer': "Le contenu de cette étude est fourni par le propriétaire de l'étude. L'étude et les données collectées ne sont pas approuvées par Sensor Logger. Veuillez comprendre le but de l'étude avant de contribuer.", 'noNotifications': "Cette étude n'a pas de notifications.", 'uploadReminder': "Vous recevrez un rappel si vous n'avez pas téléchargé votre enregistrement.", 'noUploadReminder': 'Aucun rappel de téléchargement configuré.', 'recordingReminders': " Vous recevrez également des rappels de début d'enregistrement : ", 'notificationAt': ' notification à ', 'on': ' le ', 'notificationsToggleInfo': 'Vous ne recevrez des rappels que lorsque cette étude sera active. Désactivez-les en mettant les notifications en sourdine.', 'notificationsLabel': 'Notifications ', 'notificationsPromptTitle': 'Notifications', 'notificationsPromptMessage': 'Cette étude souhaite vous envoyer des notifications. Voulez-vous les activer pour cette étude ?', 'notificationsPromptMessageExtra': ' Si vous choisissez oui, vous serez invité à activer les notifications pour Sensor Logger.', 'yes': 'Oui', 'no': 'Non', 'extendOneDay': 'Prolonger de 1 jour', 'extendFiveDays': 'Prolonger de 5 jours', 'extendOneWeek': 'Prolonger de 1 semaine', 'extendOneMonth': 'Prolonger de 1 mois', 'extendStudyDuration': "Prolonger la durée de l'étude", 'extendStudyMessage': "Vous pouvez prolonger la durée d'une étude à plusieurs reprises.", 'sizeS': "vers S (Jusqu'à 3 participants)", 'sizeM': "vers M (Jusqu'à 10 participants)", 'sizeL': "vers L (Jusqu'à 100 participants)", 'sizeXL': "vers XL (Jusqu'à 2K participants)", 'changeStudySize': "Changer la taille de l'étude", 'changeStudySizeMessage': "Modifiez la taille de votre étude pour permettre à plus ou moins de participants de se joindre. Si vous réduisez la taille à moins du nombre de participants actuellement dans l'étude, aucun nouveau participant ne pourra se joindre.", 'shareLink': 'Partager le lien', 'shareQr': 'Partager le code QR', 'shareCode': 'Partager le code', 'shareLinkInstruction1': 'Partagez le lien ', 'shareLinkInstruction2': " avec les participants. Il leur sera demandé d'installer l'application s'ils ne l'ont pas déjà fait.", 'downloadSensorLogger': 'Télécharger Sensor Logger : www.tszheichoi.com/sensorlogger', 'scanQrInstruction': "Ouvrez l'application appareil photo, scannez le code QR ci-dessous et suivez les instructions.", 'openStudiesTabInstruction': "Ouvrez Sensor Logger dans l'onglet Études et appuyez sur le bouton 'Créer / Rejoindre'. Appuyez ensuite sur 'Rejoindre une étude'.", 'enterCodeInstruction': 'Entrez le code ci-dessous.', 'investigatorJoinTip': "En tant qu'investigateur, vous pouvez également rejoindre l'étude vous-même pour contribuer vos propres enregistrements à l'étude.", 'leaveStudyTip': 'Vous pouvez quitter une étude à tout moment.', 'copied': 'Copié !', 'ownerMessage': 'Vous êtes le propriétaire de cette étude.', 'activateMessage': 'Activer pour commencer à contribuer à cette étude.', 'recordingMessage': "Les enregistrements effectués pendant que cette étude est active seront conformes à la configuration de l'étude.", 'joinMessage': 'Rejoindre pour commencer à contribuer à cette étude.', 'editStudy': "Modifier l'étude", 'duplicateStudy': "Dupliquer l'étude", 'manageStudy': "Gérer l'étude", 'manageStudyMessage': 'Supprimez cette étude ou créez-en une nouvelle basée sur celle-ci, en héritant de toutes ses descriptions, paramètres, contacts, questionnaire et plus encore, mais pas de ses participants ou enregistrements. Lors de la duplication, toutes les configurations locales seront remplacées par celles de cette étude.', 'deactivateAndContinue': 'Désactiver et continuer', 'manage': 'Gérer', 'by': 'Par ', 'pause': 'Pause', 'activate': 'Activer', 'reactivate': 'Réactiver', 'edit': 'Modifier', 'details': 'Détails', 'invite': 'Inviter', 'statsTab': 'Stats', 'dataTab': 'Données', 'recordingsTab': 'Captures', 'infoTab': 'Infos', 'description': 'Description', 'pointOfContact': 'Point de contact', 'investigator': 'Investigateur', 'leave': 'Quitter', 'leaveButton': "Quitter l'étude", 'leaveConfirmation': 'Êtes-vous sûr de vouloir quitter cette étude ?', 'hintBar': null, 'descriptionInfo': "Quel est le but de l'étude, tel que décrit par l'investigateur.", 'contactInfo': "Les coordonnées de l'investigateur. Si vous souhaitez en savoir plus sur l'étude, comprendre comment vos données sont utilisées ou demander la suppression de vos données, vous pouvez contacter l'investigateur en utilisant ces informations.", 'investigatorInfo': "L'investigateur qui mène l'étude.", 'noRecordingsYet': "Pas encore d'enregistrements. Démarrez l'étude et commencez à enregistrer pour les voir ici."};
+  567163:         r3 = {'daysRemaining': 'Jours restants', 'days': 'Jours', 'daysRemainingExplanation': "Une fois terminée, vous ne pourrez plus collecter de données auprès de vos participants. Vous pouvez prolonger la durée de l'étude dans l'onglet Détails.", 'participants': 'Participants', 'participantsExplanation': "Nombre de participants ayant rejoint votre étude. Vous pouvez avoir jusqu'à %{count} participants.", 'recordings': 'Captures', 'recordingsExplanation': "Nombre total d'enregistrements que vos participants ont téléchargés avec succès sur le cloud.", 'byobRecordingsExplanation': "Étant donné que vous avez configuré votre propre compartiment de données, Sensor Logger ne peut pas suivre le nombre d'enregistrements téléchargés. Veuillez vérifier votre compartiment pour voir combien d'enregistrements ont été téléchargés.", 'storage': 'Stockage', 'storageExplanation': 'Vous avez utilisé %{studyStorage} Go pour cette étude sur %{totalStorage} Go de stockage total pour toutes les études. Le maximum est de %{maxStorage} Go.', 'loadingStats': "Chargement des statistiques de l'étude, connexion Internet requise."};
+  567164:         r1[0] = r3;
+  567165:         r3 = {'deleteStudyTitle': "Supprimer l'étude", 'deleteStudyMessage': 'Êtes-vous sûr de vouloir supprimer cette étude ? Cette action ne peut pas être annulée et toutes les données collectées seront supprimées.', 'studyActive': 'Étude active', 'activeStudyEditMessage': "Vous avez actuellement une étude active. Vous devez d'abord la désactiver avant de modifier une étude.", 'studyEnded': 'Étude Terminée', 'studyEndedEditMessage': 'Cette étude est terminée et ne peut plus être modifiée. Vous pouvez la réactiver pour apporter des modifications.', 'activeStudyDuplicateMessage': "Vous avez actuellement une étude active. Vous devez d'abord la désactiver avant de dupliquer une étude.", 'studyTooOld': 'Étude trop ancienne', 'studyTooOldMessage': 'Cette étude est inactive depuis plus de 90 jours. Conformément à la politique de confidentialité et de conservation des données de Sensor Logger, les données associées à cette étude ont déjà été purgées. Vous devrez créer une nouvelle étude.', 'subscriptionRequired': 'Abonnement requis', 'reactivateSubscriptionMessage': "Vous devez être abonné à l'un des niveaux payants pour réactiver une étude. Sinon, vous pouvez dupliquer cette étude sous 'Gérer'.", 'joinedStudy': 'Étude rejointe'};
+  567166:         r1[1] = r3;
+  567167:         r3 = {'studyEnded': 'Étude terminée', 'studyEndedMessage1': 'Les participants ne peuvent plus rejoindre ou contribuer. Cette étude et les enregistrements téléchargés seront supprimés 90 jours après sa fin.', 'studyEndedMessage2': "Contactez l'investigateur ou quittez l'étude.", 'studyEndedMessage3': "Contactez l'investigateur pour plus d'informations.", 'studyEndedMessage4': "Elle ne peut pas être rejointe. Contactez l'investigateur de l'étude.", 'studyEndedMessage5': "Les participants ne peuvent plus contribuer. Vous pouvez prolonger la durée de l'étude ou supprimer l'étude.", 'viewingAsInvestigator': "Affichage en tant qu'investigateur", 'viewingAsInvestigatorMessage': "Vous pouvez voir l'étude en tant que participant depuis l'écran Études.", 'viewingAsParticipant': 'Affichage en tant que participant', 'viewingAsParticipantMessage': "Vous possédez cette étude. Visualisez-la en tant qu'investigateur depuis l'écran Études."};
+  567168:         r1[104] = r3;
+  567169:         r2[26] = r1;
+  567170:         r1 = {'fileFormat': 'Format de fichier', 'namingPattern': 'Modèle de dénomination', 'resample': 'Rééchantillonner', 'downsample': 'Sous-échantillonner', 'upsample': 'Sur-échantillonner', 'precision': 'Précision', 'compression': 'Compression', 'namingPatternReset': 'Réinitialisation du modèle de dénomination', 'namingPatternResetMessage': "Parce que vous avez sélectionné un format de fichier qui n'effectue aucune agrégation, le modèle de dénomination a été réinitialisé à la valeur par défaut.", 'advancedExportFormats': "Formats d'exportation avancés", 'advancedExportFormatsMessage': "L'exportation CSV combiné, Excel, KML, SQLite ou Parquet n'est disponible que pour les abonnés payants.", 'incompatibleNamingPattern': 'Modèle de dénomination incompatible', 'incompatibleNamingPatternMessage': "Parce que vous avez sélectionné un format de fichier qui n'effectue aucune agrégation, vous ne pouvez pas sélectionner un modèle de dénomination qui inclut des agrégateurs.", 'customFileNames': 'Noms de fichiers personnalisés', 'customFileNamesMessage': "Le nom de fichier personnalisé n'est disponible que pour les abonnés payants.", 'help': 'Aide', 'footerNote': 'Les heures locales sont déterminées au moment de l\'exportation, pas au moment de l\'enregistrement. Les exportations sont mises en cache. Réduisez l\'utilisation du stockage en utilisant périodiquement le bouton "Vider le cache d\'exportation" sur l\'écran Enregistrements, sans risque de perte de données.', 'exportRecording': "Exporter l'enregistrement", 'exportRecordings': 'Exporter %{count} enregistrements', 'fileServerTip': 'Export volumineux ? Essayez le serveur de fichiers local.', 'tokens': null};
+  567171:         r3 = {'name': 'Nom', 'local': 'Locale', 'utc': 'UTC', 'device': 'Appareil', 'platform': 'Plateforme', 'epoch': 'Époque', 'aggregators': 'Agrégateurs'};
+  567172:         r1[20] = r3;
+  567173:         r2[27] = r1;
+  567174:         r1 = {'bulkModeInstruction': 'Ajout de tags à %{count} enregistrements. Créez de nouveaux tags ou appuyez pour attribuer/désattribuer des tags sur tous les enregistrements sélectionnés.', 'singleModeInstruction': 'Ajoutez des tags aux enregistrements pour mieux les organiser et les filtrer. Créez de nouveaux tags, appuyez pour attribuer et désattribuer des tags.', 'enterNewTag': 'Entrer un nouveau tag', 'addTag': 'Ajouter un tag', 'tagTooLong': 'Tag trop long', 'tagTooLongMessage': 'Les tags doivent comporter moins de 20 caractères.', 'invalidTag': 'Tag invalide', 'invalidTagMessage': 'Ce tag est réservé à un usage interne. Veuillez choisir un autre tag.', 'deleteTag': 'Supprimer le tag ?', 'deleteTagMessage': "Ce tag n'est associé à aucun autre enregistrement. Souhaitez-vous le supprimer ?", 'keepTag': 'Conserver le tag', 'deleteTagButton': 'Supprimer le tag', 'noTags': 'Aucun tag', 'noTagsSubtitle': 'Ajoutez un tag à un enregistrement pour mieux les organiser et les filtrer.', 'bulkModeTip': "Les tags avec une coche sont appliqués à tous les enregistrements sélectionnés. Les tags avec une bordure en pointillés sont partiellement appliqués. Appuyez sur n'importe quel tag pour basculer sur tous les enregistrements sélectionnés.", 'singleModeTip': "Une fois qu'un tag a été dissocié de tous les enregistrements, il sera supprimé."};
+  567175:         r2[28] = r1;
+  567176:         r1 = {'asParticipant': 'Participant', 'asInvestigator': 'Investigateur', 'by': 'Par %{investigatorName}', 'createJoin': 'Créer / Rejoindre', 'joinStudy': 'Rejoindre une étude', 'joinStudySubtitle': "Contribuez vos enregistrements à d'autres chercheurs facilement et en toute sécurité.", 'createStudy': 'Créer une étude', 'createStudySubtitle': "Demandez des données à d'autres utilisateurs de Sensor Logger de manière transparente.", 'whatAreStudies': 'Que sont les études ?', 'bullet1': 'Collectez des données pour la recherche en groupe', 'bullet2': "Rassemblez des enregistrements d'amis pour des loisirs", 'bullet3': 'Enregistrez de manière cohérente sur plusieurs appareils', 'foundStudies': '%{count} études trouvées.%{activeText}', 'activeText': ' Une étude active.', 'cloudStorageExplanation': "Stockage cloud pour toutes vos études, histoires, sauvegardes et Streams. Mettez à niveau l'abonnement pour augmenter."};
+  567177:         r2[29] = r1;
+  567178:         r1 = {'batteryWarning': "Une fréquence d'échantillonnage élevée peut vider rapidement la batterie.", 'changeSamplingFrequency': "Modifier la fréquence d'échantillonnage", 'logAdditionalData': 'Enregistrer des données supplémentaires', 'gpsConfiguration': 'Configuration GPS', 'cameraConfiguration': 'Configuration de la caméra', 'microphoneConfiguration': 'Configuration du microphone', 'accelerometer': null, 'gravity': null, 'gyroscope': null, 'orientation': null, 'magnetometer': null, 'compass': null, 'barometer': null, 'location': null, 'camera': null, 'heartRate': null, 'wristMotion': null, 'watchLocation': null, 'watchBarometer': null, 'watchMagnetometer': null, 'watchCompass': null, 'watchMicrophone': null, 'microphone': null, 'light': null, 'hinge': null, 'pedometer': null, 'headphone': null, 'battery': null, 'batteryTemp': null, 'brightness': null, 'network': null, 'wifi': null, 'activity': null, 'bluetooth': null};
+  567179:         r3 = {'subtitle': 'Accélération linéaire', 'description': "Mesure l'accélération dans le système de coordonnées de l'appareil. L'influence de la gravité a été supprimée. Ce post-traitement est effectué par le système d'exploitation, pas par cette application. Lorsque disponible, un fichier supplémentaire nommé TotalAcceleration est enregistré, contenant la somme de l'accélération linéaire et du vecteur d'accélération gravitationnelle.", 'units': "Rapporté en m/s². Toujours dans le système de coordonnées de l'appareil (x, y, z). Suppose que g est de 9,80665 m/s²."};
+  567180:         r1[6] = r3;
+  567181:         r3 = {'subtitle': 'Vecteur de gravité', 'description': "Mesure l'accélération due à la gravité. C'est la contribution du vecteur d'accélération gravitationnelle au vecteur d'accélération totale.", 'units': "Rapporté en m/s². Toujours dans le système de coordonnées de l'appareil (x, y, z). Suppose que g est de 9,80665 m/s²."};
+~~~
+
+#### Source line 1151166 — joinTheStudy (source line 1151146)
+
+~~~text
+ 1151156:                                 r11 = _closure1_slot19;
+ 1151157:                                 r8 = /* fn#37829 already emitted */;
+ 1151158:                                 r13 = undefined;
+ 1151159:                                 r10 = r7;
+ 1151160:                                 r9 = r6;
+ 1151161:                                 r2 = r14[r5](r13, r12, r11, r10, r9, r8);
+ 1151162:                                 return r0;
+ 1151163:                             };
+ 1151164:                             r6 = _closure1_slot0;
+ 1151165:                             r5 = r6.navigate;
+ 1151166:                             r4 = {'fromScreen': 'Logger', 'type': 'Join Study', 'text': 'The study investigator has requested additional information when joining this study.', 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': false, 'action': null, 'cancelAction': null};
+ 1151167:                             r8 = r8.questionnaire;
+ 1151168:                             r4[3] = r8;
+ 1151169:                             r4[5] = r7;
+ 1151170:                             r3 = function() { // Original name: cancelAction, environment: r3
+ 1151171:                                 r3 = _closure0_slot20;
+ 1151172:                                 r4 = r3.navigateToStudyResetNav;
+ 1151173:                                 r8 = _closure1_slot0;
+ 1151174:                                 r7 = _closure1_slot1;
+ 1151175:                                 r1 = undefined;
+ 1151176:                                 r9 = undefined;
+ 1151177:                                 r6 = false;
+ 1151178:                                 r5 = false;
+ 1151179:                                 r2 = r10[r4](r9, r8, r7, r6, r5);
+ 1151180:                                 return r1;
+ 1151181:                             };
+ 1151182:                             r4[6] = r3;
+ 1151183:                             r3 = 'Questionnaire';
+ 1151184:                             r3 = r5.bind(r6)(r3, r4);
+ 1151185: case 173:
+~~~
+
+#### Source line 1151183 — cancelAction (source line 1151170)
+
+~~~text
+ 1151173:                                 r8 = _closure1_slot0;
+ 1151174:                                 r7 = _closure1_slot1;
+ 1151175:                                 r1 = undefined;
+ 1151176:                                 r9 = undefined;
+ 1151177:                                 r6 = false;
+ 1151178:                                 r5 = false;
+ 1151179:                                 r2 = r10[r4](r9, r8, r7, r6, r5);
+ 1151180:                                 return r1;
+ 1151181:                             };
+ 1151182:                             r4[6] = r3;
+ 1151183:                             r3 = 'Questionnaire';
+ 1151184:                             r3 = r5.bind(r6)(r3, r4);
+ 1151185: case 173:
+ 1151186:                             return r1;
+ 1151187:                         }
+ 1151188:                     };
+ 1151189:                     r53[5] = r57;
+ 1151190:                     r53 = r56.bind(r3)(r55, r53);
+ 1151191:                     r7 = !r7;
+ 1151192:                     r53 = r54.bind(r3)(r7, r53);
+ 1151193:                     r52[1] = r53;
+ 1151194:                     r48[0] = r52;
+ 1151195:                     r48 = r51.bind(r3)(r50, r48);
+ 1151196:                     r48 = r49.bind(r3)(r6, r48);
+ 1151197:                     r44[1] = r48;
+ 1151198:                     r44 = r47.bind(r3)(r46, r44);
+ 1151199:                     r44 = r45.bind(r3)(r4, r44);
+ 1151200:                     r31[3] = r44;
+ 1151201:                     r46 = r21.renderIf;
+ 1151202:                     r45 = r39;
+~~~
+
+#### Source line 1166762 — RenderSection (source line 1166548)
+
+~~~text
+ 1166752: case 910:
+ 1166753:                     r10 = 'configuration';
+ 1166754:                     if(!(r9 !== r10)) { _fun18629_ip = 4132; continue _fun18629 }
+ 1166755: case 921:
+ 1166756:                     r10 = 'dataDeliveryMechanism';
+ 1166757:                     if(!(r9 !== r10)) { _fun18629_ip = 3172; continue _fun18629 }
+ 1166758: case 932:
+ 1166759:                     r10 = 'webhook';
+ 1166760:                     if(!(r9 !== r10)) { _fun18629_ip = 2714; continue _fun18629 }
+ 1166761: case 943:
+ 1166762:                     r10 = 'participantQuestionnaire';
+ 1166763:                     if(!(r9 !== r10)) { _fun18629_ip = 2443; continue _fun18629 }
+ 1166764: case 954:
+ 1166765:                     if(!(r9 !== r8)) { _fun18629_ip = 2189; continue _fun18629 }
+ 1166766: case 961:
+ 1166767:                     r8 = 'customId';
+ 1166768:                     if(!(r9 !== r8)) { _fun18629_ip = 1328; continue _fun18629 }
+ 1166769: case 972:
+ 1166770:                     r8 = 'notifications';
+ 1166771:                     if(!(r9 !== r8)) { _fun18629_ip = 982; continue _fun18629 }
+ 1166772: case 980:
+ 1166773:                     return r4;
+ 1166774: case 982:
+ 1166775:                     r32 = _closure0_slot19;
+ 1166776:                     r10 = r32.jsxs;
+ 1166777:                     r15 = _closure0_slot4;
+ 1166778:                     r9 = r15.View;
+ 1166779:                     r8 = {'style': null, 'children': null};
+ 1166780:                     r11 = {'paddingBottom': 15, 'marginHorizontal': null};
+ 1166781:                     r3 = _closure0_slot21;
+~~~
+
+#### Source line 1167512 — onChange (source line 1167455)
+
+~~~text
+ 1167502:                     r52 = copyDataProperties(r69, r68);
+ 1167503:                     r0 = 0;
+ 1167504:                     r34['marginBottom'] = r0;
+ 1167505:                     r11[0] = r34;
+ 1167506:                     r15 = r32.bind(r2)(r15, r11);
+ 1167507:                     r11 = new Array(4);
+ 1167508:                     r11[0] = r15;
+ 1167509:                     r52 = r50.jsx;
+ 1167510:                     r34 = _closure0_slot10;
+ 1167511:                     r32 = r34.InfoLink;
+ 1167512:                     r15 = {'style': null, 'link': 'https://github.com/tszheichoi/awesome-sensor-logger/blob/main/QUESTIONNAIRE.md', 'text': 'Learn About Questionnaires'};
+ 1167513:                     r53 = {'marginBottom': 15};
+ 1167514:                     r15[0] = r53;
+ 1167515:                     r15 = r52.bind(r2)(r32, r15);
+ 1167516:                     r11[1] = r15;
+ 1167517:                     r32 = r51.map;
+ 1167518:                     r15 = function(a0, a1) { // Environment: r23
+ 1167519:                         r5 = a1;
+ 1167520:                         r3 = _closure0_slot19;
+ 1167521:                         r4 = r3.jsx;
+ 1167522:                         r3 = _closure0_slot46;
+ 1167523:                         r2 = {'index': null, 'questionnaire': null, 'setQuestionnaire': null, 'accentColor': null};
+ 1167524:                         r2[0] = r5;
+ 1167525:                         r6 = _closure1_slot24;
+ 1167526:                         r2[1] = r6;
+ 1167527:                         r6 = _closure1_slot14;
+ 1167528:                         r2[2] = r6;
+ 1167529:                         r1 = _closure1_slot3;
+ 1167530:                         r2[3] = r1;
+ 1167531:                         r1 = r5.toString;
+~~~
+
+#### Source line 1167523 — onChange (source line 1167455)
+
+~~~text
+ 1167513:                     r53 = {'marginBottom': 15};
+ 1167514:                     r15[0] = r53;
+ 1167515:                     r15 = r52.bind(r2)(r32, r15);
+ 1167516:                     r11[1] = r15;
+ 1167517:                     r32 = r51.map;
+ 1167518:                     r15 = function(a0, a1) { // Environment: r23
+ 1167519:                         r5 = a1;
+ 1167520:                         r3 = _closure0_slot19;
+ 1167521:                         r4 = r3.jsx;
+ 1167522:                         r3 = _closure0_slot46;
+ 1167523:                         r2 = {'index': null, 'questionnaire': null, 'setQuestionnaire': null, 'accentColor': null};
+ 1167524:                         r2[0] = r5;
+ 1167525:                         r6 = _closure1_slot24;
+ 1167526:                         r2[1] = r6;
+ 1167527:                         r6 = _closure1_slot14;
+ 1167528:                         r2[2] = r6;
+ 1167529:                         r1 = _closure1_slot3;
+ 1167530:                         r2[3] = r1;
+ 1167531:                         r1 = r5.toString;
+ 1167532:                         r1 = r1.bind(r5)();
+ 1167533:                         r0 = undefined;
+ 1167534:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1167535:                         return r1;
+ 1167536:                     };
+ 1167537:                     r15 = r32.bind(r51)(r15);
+ 1167538:                     r11[2] = r15;
+ 1167539:                     r32 = r50.jsx;
+ 1167540:                     r15 = r12.View;
+ 1167541:                     r12 = {'style': null, 'children': null};
+ 1167542:                     r51 = {'marginLeft': 'auto', 'marginBottom': 5};
+~~~
+
+#### Source line 1168863 — questionnaireNag (source line 1168858)
+
+~~~text
+ 1168853:                     r8 = r10.bind(r2)(r9, r8);
+ 1168854:                     return r8;
+ 1168855:                 }
+ 1168856:             };
+ 1168857:             var _closure0_slot43 = r7;
+ 1168858:             r7 = function(a0, a1) { // Original name: questionnaireNag, environment: r3
+ 1168859:                 r2 = _closure0_slot10;
+ 1168860:                 r7 = r2.subscriptionNag;
+ 1168861:                 r8 = true;
+ 1168862:                 r9 = 'You need to be subscribed to set up a questionnaire with more than one question. Different paid tiers have different limits. Tap Upgrade to learn more.';
+ 1168863:                 r10 = 'Custom Questionnaire';
+ 1168864:                 r0 = undefined;
+ 1168865:                 r11 = function() {
+ 1168866:                     r0 = undefined;
+ 1168867:                     return r0;
+ 1168868:                 };
+ 1168869:                 r12 = a1;
+ 1168870:                 r13 = a0;
+ 1168871:                 r14 = undefined;
+ 1168872:                 r2 = r15[r7](r14, r13, r12, r11, r10, r9, r8);
+ 1168873:                 return r0;
+ 1168874:             };
+ 1168875:             var _closure0_slot44 = r7;
+ 1168876:             r7 = function(a0, a1, a2) { // Original name: validateQuestionnaire, environment: r3
+ 1168877:                 _fun18631: for(var _fun18631_ip = 0; ; ) switch(_fun18631_ip) {
+ 1168878: case 0:
+ 1168879:                     r5 = a0;
+ 1168880:                     var _closure1_slot0 = r5;
+ 1168881:                     r4 = a1;
+ 1168882:                     r0 = undefined;
+~~~
+
+#### Source line 1168876 — validateQuestionnaire (source line 1168876)
+
+~~~text
+ 1168866:                     r0 = undefined;
+ 1168867:                     return r0;
+ 1168868:                 };
+ 1168869:                 r12 = a1;
+ 1168870:                 r13 = a0;
+ 1168871:                 r14 = undefined;
+ 1168872:                 r2 = r15[r7](r14, r13, r12, r11, r10, r9, r8);
+ 1168873:                 return r0;
+ 1168874:             };
+ 1168875:             var _closure0_slot44 = r7;
+ 1168876:             r7 = function(a0, a1, a2) { // Original name: validateQuestionnaire, environment: r3
+ 1168877:                 _fun18631: for(var _fun18631_ip = 0; ; ) switch(_fun18631_ip) {
+ 1168878: case 0:
+ 1168879:                     r5 = a0;
+ 1168880:                     var _closure1_slot0 = r5;
+ 1168881:                     r4 = a1;
+ 1168882:                     r0 = undefined;
+ 1168883:                     r2 = undefined;
+ 1168884:                     r6 = _closure0_slot6;
+ 1168885:                     r6 = r6.getSubscription;
+ 1168886:                     r7 = r6.bind(r0)(r4);
+ 1168887:                     r6 = null;
+ 1168888:                     if(!(r7 == r6)) { _fun18631_ip = 56; continue _fun18631 }
+ 1168889: case 41:
+ 1168890:                     r8 = r5.length;
+ 1168891:                     r6 = 1;
+ 1168892:                     if(!(!(r8 > r6))) { _fun18631_ip = 224; continue _fun18631 }
+ 1168893: case 56:
+ 1168894:                     r6 = 'plus';
+ 1168895:                     if(!(r7 !== r6)) { _fun18631_ip = 72; continue _fun18631 }
+~~~
+
+#### Source line 1169123 — QuestionnaireInput (source line 1169123)
+
+~~~text
+ 1169113:                     return r2;
+ 1169114: case 224:
+ 1169115:                     r3 = a2;
+ 1169116:                     r2 = _closure0_slot44;
+ 1169117:                     r1 = 0;
+ 1169118:                     r1 = r2.bind(r1)(r4, r3);
+ 1169119:                     return r0;
+ 1169120:                 }
+ 1169121:             };
+ 1169122:             var _closure0_slot45 = r7;
+ 1169123:             r7 = function(a0) { // Original name: QuestionnaireInput, environment: r3
+ 1169124:                 _fun18632: for(var _fun18632_ip = 0; ; ) switch(_fun18632_ip) {
+ 1169125: case 0:
+ 1169126:                     r6 = a0;
+ 1169127:                     r26 = r6.index;
+ 1169128:                     var _closure1_slot0 = r26;
+ 1169129:                     r25 = r6.questionnaire;
+ 1169130:                     var _closure1_slot1 = r25;
+ 1169131:                     r7 = r6.setQuestionnaire;
+ 1169132:                     var _closure1_slot2 = r7;
+ 1169133:                     r29 = r6.accentColor;
+ 1169134:                     r23 = {'accentColor': null, 'style': null};
+ 1169135:                     r23[0] = r29;
+ 1169136:                     r6 = {'marginBottom': 5};
+ 1169137:                     r23[1] = r6;
+ 1169138:                     r22 = _closure0_slot19;
+ 1169139:                     r8 = r22.jsxs;
+ 1169140:                     r21 = _closure0_slot4;
+ 1169141:                     r7 = r21.View;
+ 1169142:                     r6 = {'style': null, 'children': null};
+~~~
+
+#### Source line 1169131 — QuestionnaireInput (source line 1169123)
+
+~~~text
+ 1169121:             };
+ 1169122:             var _closure0_slot45 = r7;
+ 1169123:             r7 = function(a0) { // Original name: QuestionnaireInput, environment: r3
+ 1169124:                 _fun18632: for(var _fun18632_ip = 0; ; ) switch(_fun18632_ip) {
+ 1169125: case 0:
+ 1169126:                     r6 = a0;
+ 1169127:                     r26 = r6.index;
+ 1169128:                     var _closure1_slot0 = r26;
+ 1169129:                     r25 = r6.questionnaire;
+ 1169130:                     var _closure1_slot1 = r25;
+ 1169131:                     r7 = r6.setQuestionnaire;
+ 1169132:                     var _closure1_slot2 = r7;
+ 1169133:                     r29 = r6.accentColor;
+ 1169134:                     r23 = {'accentColor': null, 'style': null};
+ 1169135:                     r23[0] = r29;
+ 1169136:                     r6 = {'marginBottom': 5};
+ 1169137:                     r23[1] = r6;
+ 1169138:                     r22 = _closure0_slot19;
+ 1169139:                     r8 = r22.jsxs;
+ 1169140:                     r21 = _closure0_slot4;
+ 1169141:                     r7 = r21.View;
+ 1169142:                     r6 = {'style': null, 'children': null};
+ 1169143:                     r9 = {'borderWidth': 1, 'borderColor': null, 'borderRadius': 5, 'marginBottom': 10};
+ 1169144:                     r28 = _closure0_slot5;
+ 1169145:                     r10 = r28.default;
+ 1169146:                     r10 = r10.grey3;
+ 1169147:                     r9[1] = r10;
+ 1169148:                     r6[0] = r9;
+ 1169149:                     r11 = r22.jsxs;
+ 1169150:                     r10 = r21.View;
+~~~
+
+#### Source line 1172353 — get (source line 1172175)
+
+~~~text
+ 1172343:             r5[2] = r6;
+ 1172344:             r4[4] = r5;
+ 1172345:             r5 = {'title': 'Study Participants', 'icon': 'people', 'data': null};
+ 1172346:             r6 = ['studyParticipants'];
+ 1172347:             r5[2] = r6;
+ 1172348:             r4[5] = r5;
+ 1172349:             r5 = {'title': 'Duration', 'icon': 'time', 'data': null};
+ 1172350:             r6 = ['duration'];
+ 1172351:             r5[2] = r6;
+ 1172352:             r4[6] = r5;
+ 1172353:             r5 = {'title': 'Questionnaire', 'icon': 'folder', 'data': null, 'collapsible': true, 'badge': null};
+ 1172354:             r6 = ['participantQuestionnaire'];
+ 1172355:             r5[2] = r6;
+ 1172356:             r6 = function(a0) { // Original name: badge
+ 1172357:                 _fun18648: for(var _fun18648_ip = 0; ; ) switch(_fun18648_ip) {
+ 1172358: case 0:
+ 1172359:                     r1 = a0;
+ 1172360:                     r2 = r1.questionnaire;
+ 1172361:                     r0 = null;
+ 1172362:                     r0 = r2 == r0;
+ 1172363:                     r1 = undefined;
+ 1172364:                     if(r0) { _fun18648_ip = 25; continue _fun18648 }
+ 1172365: case 20:
+ 1172366:                     r1 = r2.length;
+ 1172367: case 25:
+ 1172368:                     return r1;
+ 1172369:                 }
+ 1172370:             };
+ 1172371:             r5[4] = r6;
+ 1172372:             r4[7] = r5;
+~~~
+
+#### Source line 1172354 — get (source line 1172175)
+
+~~~text
+ 1172344:             r4[4] = r5;
+ 1172345:             r5 = {'title': 'Study Participants', 'icon': 'people', 'data': null};
+ 1172346:             r6 = ['studyParticipants'];
+ 1172347:             r5[2] = r6;
+ 1172348:             r4[5] = r5;
+ 1172349:             r5 = {'title': 'Duration', 'icon': 'time', 'data': null};
+ 1172350:             r6 = ['duration'];
+ 1172351:             r5[2] = r6;
+ 1172352:             r4[6] = r5;
+ 1172353:             r5 = {'title': 'Questionnaire', 'icon': 'folder', 'data': null, 'collapsible': true, 'badge': null};
+ 1172354:             r6 = ['participantQuestionnaire'];
+ 1172355:             r5[2] = r6;
+ 1172356:             r6 = function(a0) { // Original name: badge
+ 1172357:                 _fun18648: for(var _fun18648_ip = 0; ; ) switch(_fun18648_ip) {
+ 1172358: case 0:
+ 1172359:                     r1 = a0;
+ 1172360:                     r2 = r1.questionnaire;
+ 1172361:                     r0 = null;
+ 1172362:                     r0 = r2 == r0;
+ 1172363:                     r1 = undefined;
+ 1172364:                     if(r0) { _fun18648_ip = 25; continue _fun18648 }
+ 1172365: case 20:
+ 1172366:                     r1 = r2.length;
+ 1172367: case 25:
+ 1172368:                     return r1;
+ 1172369:                 }
+ 1172370:             };
+ 1172371:             r5[4] = r6;
+ 1172372:             r4[7] = r5;
+ 1172373:             r5 = {'title': 'Webhooks', 'icon': 'paper-plane', 'data': null, 'collapsible': true, 'badge': null};
+~~~
+
+#### Source line 1377449 — StudyMetadataView (source line 1377429)
+
+~~~text
+ 1377439:                     var _closure1_slot2 = r6;
+ 1377440:                     r6 = r5.askedType;
+ 1377441:                     var _closure1_slot3 = r6;
+ 1377442:                     r17 = r5.initialMetadata;
+ 1377443:                     r10 = r5.showContinueButton;
+ 1377444:                     r2 = undefined;
+ 1377445:                     if(!(r10 === r2)) { _fun21002_ip = 70; continue _fun21002 }
+ 1377446: case 68:
+ 1377447:                     r10 = true;
+ 1377448: case 70:
+ 1377449:                     r9 = r5.showReadOnlyStudyQuestionnaire;
+ 1377450:                     if(!(r9 === r2)) { _fun21002_ip = 82; continue _fun21002 }
+ 1377451: case 80:
+ 1377452:                     r9 = true;
+ 1377453: case 82:
+ 1377454:                     var _closure1_slot4 = r2;
+ 1377455:                     var _closure1_slot5 = r2;
+ 1377456:                     var _closure1_slot6 = r2;
+ 1377457:                     var _closure1_slot7 = r2;
+ 1377458:                     r5 = _closure0_slot29;
+ 1377459:                     r6 = r5.useStore;
+ 1377460:                     r6 = r6.bind(r2)();
+ 1377461:                     r11 = r6;
+ 1377462:                     r7 = r11[Symbol.iterator];
+ 1377463:                     r11 = r7().next;
+ 1377464:                     r6 = r11;
+ 1377465:                     r12 = r6().value;
+ 1377466:                     r6 = r7;
+ 1377467:                     r1 = r6 === r2;
+ 1377468:                     r6 = undefined;
+~~~
+
+#### Source line 1433781 — get (source line 1433511)
+
+~~~text
+ 1433771:             r5 = {'title': 'New Languages', 'description': 'Sensor Logger is now available in Vietnamese, Turkish and Indonesian.', 'icon': 'language'};
+ 1433772:             r3[2] = r5;
+ 1433773:             r1[3] = r3;
+ 1433774:             r4[17] = r1;
+ 1433775:             r1 = {'version': '1.54', 'date': 'February 2026', 'description': 'A third February update! Improvements to Studies, reliability improvements to Bluetooth, and image streaming.', 'data': null};
+ 1433776:             r3 = new Array(4);
+ 1433777:             r5 = {'title': 'Image Streaming', 'description': 'Both MQTT and HTTP Push now support streaming encoded images in real-time', 'icon': 'cloud-upload'};
+ 1433778:             r3[0] = r5;
+ 1433779:             r5 = {'title': 'Cloud Dashboard', 'description': 'Refreshed Sensor Logger Cloud dashboard for Studies with UX enhancements, including tracking downloaded recordings.', 'icon': 'cloud'};
+ 1433780:             r3[1] = r5;
+ 1433781:             r5 = {'title': 'Study Improvements', 'description': "Investigators can now edit an existing Study's settings directly from the Manage menu. Questionnaires also support a new multi-select question type.", 'icon': 'pencil'};
+ 1433782:             r3[2] = r5;
+ 1433783:             r5 = {'title': 'Bluetooth Reliability', 'description': 'BLE scanning now recovers when interrupted, and connected devices will reconnect if they drop.', 'icon': 'bluetooth'};
+ 1433784:             r3[3] = r5;
+ 1433785:             r1[3] = r3;
+ 1433786:             r4[18] = r1;
+ 1433787:             r1 = {'version': '1.53', 'date': 'February 2026', 'description': 'Hello. Hola. Bonjour. Hallo. Ciao. Olá. こんにちは. 你好. 안녕하세요.', 'data': null};
+ 1433788:             r3 = new Array(4);
+ 1433789:             r5 = {'title': 'Translations', 'description': 'Now available in multiple languages! Change language under About. Volunteer translators welcome!', 'icon': 'language'};
+ 1433790:             r3[0] = r5;
+ 1433791:             r5 = {'title': 'Camera Enhancements', 'description': 'Precise video timestamps for aligning video with other sensors. Set Wide, Ultra Wide & Telephoto preferences.', 'icon': 'camera'};
+ 1433792:             r3[1] = r5;
+ 1433793:             r5 = {'title': 'Improved Visualisations', 'description': 'Plots now show more data, and you can customize inline previews.', 'icon': 'eye'};
+ 1433794:             r3[2] = r5;
+ 1433795:             r5 = {'title': 'Export Improvements', 'description': 'Tags are now included in all export formats. Metadata now includes platform version.', 'icon': 'documents'};
+ 1433796:             r3[3] = r5;
+ 1433797:             r1[3] = r3;
+ 1433798:             r4[19] = r1;
+ 1433799:             r1 = {'version': '1.52', 'date': 'February 2026', 'description': 'Smarter studies, snappier snaps, and watch transfers information.', 'data': null};
+ 1433800:             r3 = new Array(3);
+~~~
+
+#### Source line 1450610 — ?anon_0_next (source line 1450451)
+
+~~~text
+ 1450600:                                     _closure2_slot2 = r7;
+ 1450601:                                     r2 = r7;
+ 1450602:                                     _closure2_slot1 = r7;
+ 1450603: case 370: // try_end3
+ 1450604:                                     r7 = {'value': null, 'done': false};
+ 1450605:                                     r7[0] = r8;
+ 1450606:                                     return r7;
+ 1450607: case 382: // try_start_4
+ 1450608:                                     r9 = _closure1_slot0;
+ 1450609:                                     r8 = r9.navigate;
+ 1450610:                                     r7 = {'fromScreen': null, 'type': 'Recording End', 'text': 'The study investigator has requested additional optional information. You may leave these blank.', 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': false, 'action': null};
+ 1450611:                                     r11 = _closure1_slot29;
+ 1450612:                                     r13 = r11.i18n;
+ 1450613:                                     r12 = r13.t;
+ 1450614:                                     r11 = 'screenTitle.logger';
+ 1450615:                                     r11 = r12.bind(r13)(r11);
+ 1450616:                                     r7[0] = r11;
+ 1450617:                                     r10 = r10.questionnaire;
+ 1450618:                                     r7[3] = r10;
+ 1450619:                                     r7[5] = r5;
+ 1450620:                                     r5 = 'Questionnaire';
+ 1450621:                                     r5 = r8.bind(r9)(r5, r7);
+ 1450622:                                     r2 = r6;
+ 1450623:                                     _closure2_slot1 = r6;
+ 1450624: case 464: // try_end4
+ 1450625:                                     r5 = {'value': undefined, 'done': true};
+ 1450626:                                     return r5;
+ 1450627: case 472: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+ 1450628:                                     CatchBlockStart(arg_register=5);
+ 1450629:                                     r2 = r6;
+~~~
+
+#### Source line 1450620 — ?anon_0_next (source line 1450451)
+
+~~~text
+ 1450610:                                     r7 = {'fromScreen': null, 'type': 'Recording End', 'text': 'The study investigator has requested additional optional information. You may leave these blank.', 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': false, 'action': null};
+ 1450611:                                     r11 = _closure1_slot29;
+ 1450612:                                     r13 = r11.i18n;
+ 1450613:                                     r12 = r13.t;
+ 1450614:                                     r11 = 'screenTitle.logger';
+ 1450615:                                     r11 = r12.bind(r13)(r11);
+ 1450616:                                     r7[0] = r11;
+ 1450617:                                     r10 = r10.questionnaire;
+ 1450618:                                     r7[3] = r10;
+ 1450619:                                     r7[5] = r5;
+ 1450620:                                     r5 = 'Questionnaire';
+ 1450621:                                     r5 = r8.bind(r9)(r5, r7);
+ 1450622:                                     r2 = r6;
+ 1450623:                                     _closure2_slot1 = r6;
+ 1450624: case 464: // try_end4
+ 1450625:                                     r5 = {'value': undefined, 'done': true};
+ 1450626:                                     return r5;
+ 1450627: case 472: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+ 1450628:                                     CatchBlockStart(arg_register=5);
+ 1450629:                                     r2 = r6;
+ 1450630:                                     _closure2_slot1 = r6;
+ 1450631:                                     throw r5;
+ 1450632: case 483:
+ 1450633:                                     r5 = 1;
+ 1450634:                                     if(!(r3 !== r5)) { _fun38134_ip = 514; continue _fun38134 }
+ 1450635: case 490:
+ 1450636:                                     if(!(r3 !== r4)) { _fun38134_ip = 502; continue _fun38134 }
+ 1450637: case 494:
+ 1450638:                                     r3 = {'value': undefined, 'done': true};
+ 1450639:                                     return r3;
+~~~
+
+#### Source line 1476984 — get (source line 1476599)
+
+~~~text
+ 1476974:             r11 = r11.bind(r8)(r1, r10);
+ 1476975:             r9[1] = r11;
+ 1476976:             r11 = r7.HermesInternal;
+ 1476977:             r11 = r11.concat;
+ 1476978:             r11 = r11.bind(r8)(r2, r10);
+ 1476979:             r9[2] = r11;
+ 1476980:             r7 = r7.HermesInternal;
+ 1476981:             r7 = r7.concat;
+ 1476982:             r10 = r7.bind(r8)(r3, r10);
+ 1476983:             r7 = {'section': 'Studies & Stories', 'icon': 'cloud', 'features': null};
+ 1476984:             r8 = {'Cloud Storage': null, 'Number of Studies': null, 'Study Size': null, 'Study Extension': null, 'Questionnaire': null, 'Study Identifier': null, 'Custom Logo': null, 'Uploads per Participant': null, 'Max Participant Local Recordings': null, 'Notifications': null, 'Delete Individual Uploaded Recording': null, 'Participant Data Delivery Mechanism': null, 'Data Storage Location': null, 'Participant Can Change Device Settings': null, 'Webhooks': null};
+ 1476985:             r9[3] = r10;
+ 1476986:             r8[0] = r9;
+ 1476987:             r9 = {'free': 2, 'plus': 5, 'pro': 10, 'ultimate': 50};
+ 1476988:             r8[1] = r9;
+ 1476989:             r9 = {'free': '3 Participants', 'plus': '10 Participants', 'pro': '100 Participants', 'ultimate': '2K Participants'};
+ 1476990:             r8[2] = r9;
+ 1476991:             r9 = {'free': '1 month at a time', 'plus': '2 months at a time', 'pro': '3 months at a time', 'ultimate': '4 months at a time'};
+ 1476992:             r8[3] = r9;
+ 1476993:             r9 = {'free': '1 Question', 'plus': '3 Questions', 'pro': '3 Questions', 'ultimate': '100 Questions'};
+ 1476994:             r8[4] = r9;
+ 1476995:             r9 = {'free': 'Random', 'plus': 'Random', 'pro': 'Random', 'ultimate': 'Custom'};
+ 1476996:             r8[5] = r9;
+ 1476997:             r9 = {'free': false, 'plus': false, 'pro': false, 'ultimate': true};
+ 1476998:             r8[6] = r9;
+ 1476999:             r9 = {'free': 'Unlimited', 'plus': 'Unlimited', 'pro': 'Unlimited', 'ultimate': 'Unlimited'};
+ 1477000:             r8[7] = r9;
+ 1477001:             r9 = {'free': '10, Unless Paid Participant', 'plus': '10, Unless Paid Participant', 'pro': 'Always Unlimited', 'ultimate': 'Always Unlimited'};
+ 1477002:             r8[8] = r9;
+ 1477003:             r9 = {'free': false, 'plus': false, 'pro': true, 'ultimate': true};
+~~~
+
+#### Source line 1523392 — QuestionnaireScreen (source line 1523392)
+
+~~~text
+ 1523382:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1523383:     r8 = r0.__d;
+ 1523384:     r7 = 3118;
+ 1523385:     r6 = [53, 2922, 295, 1563, 615, 2403, 230];
+ 1523386:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1523387:         _fun3125: for(var _fun3125_ip = 0; ; ) switch(_fun3125_ip) {
+ 1523388: case 0:
+ 1523389:             r3 = a1;
+ 1523390:             r8 = a5;
+ 1523391:             r1 = a6;
+ 1523392:             r4 = function(a0) { // Original name: QuestionnaireScreen, environment: r2
+ 1523393:                 _fun22606: for(var _fun22606_ip = 0; ; ) switch(_fun22606_ip) {
+ 1523394: case 0:
+ 1523395:                     r4 = a0;
+ 1523396:                     r3 = r4.route;
+ 1523397:                     r12 = r4.navigation;
+ 1523398:                     var _closure1_slot0 = r12;
+ 1523399:                     r0 = undefined;
+ 1523400:                     var _closure1_slot1 = r0;
+ 1523401:                     var _closure1_slot2 = r0;
+ 1523402:                     r3 = r3.params;
+ 1523403:                     r13 = r3.text;
+ 1523404:                     r10 = r3.initialMetadata;
+ 1523405:                     r8 = r3.action;
+ 1523406:                     r11 = r3.type;
+ 1523407:                     r9 = r3.showReadOnlyStudyQuestionnaire;
+ 1523408:                     r7 = r3.cancelAction;
+ 1523409:                     _closure1_slot1 = r7;
+ 1523410:                     r3 = _closure0_slot3;
+ 1523411:                     r4 = r3.useStore;
+~~~
+
+#### Source line 1523407 — QuestionnaireScreen (source line 1523392)
+
+~~~text
+ 1523397:                     r12 = r4.navigation;
+ 1523398:                     var _closure1_slot0 = r12;
+ 1523399:                     r0 = undefined;
+ 1523400:                     var _closure1_slot1 = r0;
+ 1523401:                     var _closure1_slot2 = r0;
+ 1523402:                     r3 = r3.params;
+ 1523403:                     r13 = r3.text;
+ 1523404:                     r10 = r3.initialMetadata;
+ 1523405:                     r8 = r3.action;
+ 1523406:                     r11 = r3.type;
+ 1523407:                     r9 = r3.showReadOnlyStudyQuestionnaire;
+ 1523408:                     r7 = r3.cancelAction;
+ 1523409:                     _closure1_slot1 = r7;
+ 1523410:                     r3 = _closure0_slot3;
+ 1523411:                     r4 = r3.useStore;
+ 1523412:                     r14 = r4.bind(r0)();
+ 1523413:                     r4 = r14;
+ 1523414:                     r6 = r4[Symbol.iterator];
+ 1523415:                     r4 = r6().next;
+ 1523416:                     r14 = r4().value;
+ 1523417:                     r4 = r6;
+ 1523418:                     r1 = r4 === r0;
+ 1523419:                     r4 = undefined;
+ 1523420:                     if(r1) { _fun22606_ip = 116; continue _fun22606 }
+ 1523421: case 113:
+ 1523422:                     r4 = r14;
+ 1523423: case 116:
+ 1523424:                     if(r1) { _fun22606_ip = 122; continue _fun22606 }
+ 1523425: case 119:
+ 1523426:                     r6.return();
+~~~
+
+#### Source line 1523504 — QuestionnaireScreen (source line 1523392)
+
+~~~text
+ 1523494:                     r15 = r15.default;
+ 1523495:                     r15 = r15.white;
+ 1523496:                     r7[1] = r15;
+ 1523497:                     r17 = r7;
+ 1523498:                     r16 = r14;
+ 1523499:                     r14 = copyDataProperties(r18, r17);
+ 1523500:                     r2[0] = r7;
+ 1523501:                     r7 = r6.jsx;
+ 1523502:                     r5 = _closure0_slot1;
+ 1523503:                     r6 = r5.StudyMetadataView;
+ 1523504:                     r5 = {'text': null, 'navigation': null, 'askedType': null, 'isEditable': true, 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': null, 'action': null};
+ 1523505:                     r5[0] = r13;
+ 1523506:                     r5[1] = r12;
+ 1523507:                     r5[2] = r11;
+ 1523508:                     r5[4] = r10;
+ 1523509:                     r5[5] = r9;
+ 1523510:                     r5[6] = r8;
+ 1523511:                     r5 = r7.bind(r0)(r6, r5);
+ 1523512:                     r2[1] = r5;
+ 1523513:                     r2 = r4.bind(r0)(r3, r2);
+ 1523514:                     return r2;
+ 1523515:                 }
+ 1523516:             };
+ 1523517:             var _closure0_slot7 = r4;
+ 1523518:             r4 = global;
+ 1523519:             r9 = r4.Object;
+ 1523520:             r7 = r9.defineProperty;
+ 1523521:             r6 = '__esModule';
+ 1523522:             r5 = {'value': true};
+ 1523523:             r5 = r7.bind(r9)(r8, r6, r5);
 ~~~
 
 ## Related navigation exit API census
