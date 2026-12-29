@@ -1,5 +1,6 @@
 name: Trace active-recording settings effects (1.72)
 on:
+  workflow_dispatch:
   push:
     branches:
       - inspect-original-apks
