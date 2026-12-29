@@ -46358,6 +46358,185 @@ These counts locate references throughout the bundle. Each row includes the near
 | 569,727 | line 569720: r13 = function() { // Original name: get, environment: r3 | r6['handleUrlOrScheme'] = r12; |
 | 689,371 | line 689360: r9 = function(a0, a1, a2, a3, a4) { // Original name: handleUrl, environment: r4 | r5 = r3.handleUrlOrScheme; |
 
+### compress — 61 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 420,096 | line 420060: r1 = function(a0) { // Original name: _loadWorker, environment: r2 | r3 = 'Using compression worker'; |
+| 420,120 | line 420060: r1 = function(a0) { // Original name: _loadWorker, environment: r2 | r1 = 'Failed to create compression worker'; |
+| 431,474 | line 431253: r3 = function(a0) { // Original name: setConfig, environment: r2 | r6 = 'var t=Uint8Array,n=Uint16Array,r=Int32Array,e=new t([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),i=new t([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new t([16,17,18,0,8,7,9,6,10,5 |
+| 431,789 | line 431718: r5 = function() { // Original name: ensureReady, environment: r2 | r1 = 'Failed to load Replay compression worker'; |
+| 431,809 | line 431718: r5 = function() { // Original name: ensureReady, environment: r2 | r1 = 'Failed to load Replay compression worker: '; |
+| 431,844 | line 431836: r5 = function() { // Original name: destroy, environment: r2 | r1 = 'Destroying compression worker'; |
+| 432,299 | line 432294: r5 = function() { // Original name: destroy | r2 = r1._compression; |
+| 432,486 | line 432472: r1 = function* () { // Original name: ?anon_0__ensureWorkerIsLoaded, environment: r1 | r8 = 'Failed to load the compression worker, falling back to simple buffer'; |
+| 432,576 | line 432472: r1 = function* () { // Original name: ?anon_0__ensureWorkerIsLoaded, environment: r1 | r12 = r11._compression; |
+| 432,771 | line 432652: r1 = function* () { // Original name: ?anon_0__switchToCompressionWorker, environment: r1 | r19 = r14._compression; |
+| 432,778 | line 432652: r1 = function* () { // Original name: ?anon_0__switchToCompressionWorker, environment: r1 | r13 = r14._compression; |
+| 432,780 | line 432652: r1 = function* () { // Original name: ?anon_0__switchToCompressionWorker, environment: r1 | r13 = r14._compression; |
+| 432,782 | line 432652: r1 = function* () { // Original name: ?anon_0__switchToCompressionWorker, environment: r1 | r13 = r14._compression; |
+| 531,171 | line 531171: r3 = function(a0) { // Original name: compress, environment: r4 | r3 = function(a0) { // Original name: compress, environment: r4 |
+| 531,183 | line 531171: r3 = function(a0) { // Original name: compress, environment: r4 | r2 = r3.compress; |
+| 531,188 | line 531171: r3 = function(a0) { // Original name: compress, environment: r4 | r7['compress'] = r3; |
+| 531,189 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r3 = function(a0) { // Original name: decompress, environment: r4 |
+| 531,192 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r1 = r2.decompress; |
+| 531,197 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r7['decompress'] = r3; |
+| 565,423 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'description': 'Export each sensor to a compressed Parquet file, packaged into a zip file.'}; |
+| 565,474 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'File Format', 'namingPattern': 'Naming Pattern', 'resample': 'Resample', 'downsample': 'Downsample', 'upsample': 'Upsample', 'precision': 'Precision', 'compression': 'Compression', 'namingPatternReset': 'Naming Pattern  |
+| 565,517 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'subtitle': 'Audio & Level', 'description': 'Returns an audio recording that is timestamp synchronized against other measurements. Also returns loudness measure in dBFS (Decibels relative to full scale), where the level of 0 dBFS is t |
+| 565,755 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Formato de archivo', 'namingPattern': 'Patrón de nomenclatura', 'resample': 'Remuestrear', 'downsample': 'Submuestrear', 'upsample': 'Sobremuestrear', 'precision': 'Precisión', 'compression': 'Compresión', 'namingPatter |
+| 566,040 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'resample': '重采样', 'downsample': '下采样', 'upsample': '上采样', 'precision': '精度', 'compression': '压缩', 'namingPatternReset': '命名模式已重置', 'namingPatternResetMessage': '由于您选择的文件格式不执行任何聚合，命名模式已重置为预设值。', 'advancedExportFormats': '高级导出格式', 'adv |
+| 566,323 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'resample': '重新採樣', 'downsample': '下採樣', 'upsample': '上採樣', 'precision': '精度', 'compression': '壓縮', 'namingPatternReset': '命名模式已重置', 'namingPatternResetMessage': '由於您選擇的檔案格式不執行任何聚合，命名模式已重置為預設值。', 'advancedExportFormats': '進階匯出格式', 'ad |
+| 566,606 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'resample': '再サンプリング', 'downsample': 'ダウンサンプリング', 'upsample': 'アップサンプリング', 'precision': '精度', 'compression': '圧縮', 'namingPatternReset': '名前付けパターンがリセットされました', 'namingPatternResetMessage': '集約を実行しないファイル形式を選択したため、名前付けパターンがデフォルトにリセットされまし |
+| 566,887 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Dateiformat', 'namingPattern': 'Benennungsmuster', 'resample': 'Resampling', 'downsample': 'Downsampling', 'upsample': 'Upsampling', 'precision': 'Genauigkeit', 'compression': 'Komprimierung', 'namingPatternReset': 'Ben |
+| 567,119 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'description': 'Exporte chaque capteur dans un fichier Parquet compressé, regroupés dans un fichier zip.'}; |
+| 567,170 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Format de fichier', 'namingPattern': 'Modèle de dénomination', 'resample': 'Rééchantillonner', 'downsample': 'Sous-échantillonner', 'upsample': 'Sur-échantillonner', 'precision': 'Précision', 'compression': 'Compression |
+| 567,211 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'subtitle': 'Audio et niveau', 'description': "Renvoie un enregistrement audio synchronisé avec les autres mesures. Renvoie également la mesure de volume en dBFS (Décibels par rapport à l'échelle complète), où le niveau de 0 dBFS est  |
+| 567,453 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Formato de Arquivo', 'namingPattern': 'Padrão de Nomenclatura', 'resample': 'Reamostrar', 'downsample': 'Subamostragem', 'upsample': 'Superamostragem', 'precision': 'Precisão', 'compression': 'Compactação', 'namingPatte |
+| 567,494 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'subtitle': 'Áudio e Nível', 'description': 'Retorna uma gravação de áudio que é sincronizada por timestamp com outras medições. Também retorna medida de volume em dBFS (Decibéis relativos à escala completa), onde o nível de 0 dBFS é  |
+| 567,738 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'resample': '재샘플링', 'downsample': '다운샘플링', 'upsample': '업샘플링', 'precision': '정밀도', 'compression': '압축', 'namingPatternReset': '이름 지정 패턴 재설정', 'namingPatternResetMessage': '집계를 수행하지 않는 파일 형식을 선택했기 때문에 이름 지정 패턴이 기본값으로 재설정되었습니다.', 'advan |
+| 568,021 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'resample': 'पुनः नमूना (Resample)', 'downsample': 'डाउनसैंपल', 'upsample': 'अपसैंपल', 'precision': 'परिशुद्धता', 'compression': 'संपीड़न', 'namingPatternReset': 'नामकरण पैटर्न रीसेट', 'namingPatternResetMessage': 'चूंकि आपने एक ऐसा फ |
+| 568,304 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Định dạng tệp', 'namingPattern': 'Mẫu đặt tên', 'resample': 'Lấy mẫu lại', 'downsample': 'Giảm tần số', 'upsample': 'Tăng tần số', 'precision': 'Độ chính xác', 'compression': 'Nén', 'namingPatternReset': 'Đặt lại mẫu đặ |
+| 568,587 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Dosya Formatı', 'namingPattern': 'Adlandırma Deseni', 'resample': 'Yeniden Örnekle', 'downsample': 'Alt Örnekle', 'upsample': 'Üst Örnekle', 'precision': 'Hassasiyet', 'compression': 'Sıkıştırma', 'namingPatternReset':  |
+| 568,870 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'fileFormat': 'Format File', 'namingPattern': 'Pola Penamaan', 'resample': 'Sampling Ulang', 'downsample': 'Downsample', 'upsample': 'Upsample', 'precision': 'Presisi', 'compression': 'Kompresi', 'namingPatternReset': 'Pola Penamaan D |
+| 569,007 | line 568985: r11 = function(a0, a1) { // Original name: decodeConfig, environment: r3 | r6 = r6.decompress; |
+| 569,860 | line 569775: r12 = function(a0, a1) { // Original name: getExportable, environment: r3 | r8 = r2.compress; |
+| 691,275 | line 691186: r3 = function(a0, a1) { // Original name: getImageSourceSync, environment: r2 | r2 = {'ad': 63041, 'address-book': 62137, 'address-card': 62139, 'adjust': 61506, 'air-freshener': 62928, 'align-center': 61495, 'align-justify': 61497, 'align-left': 61494, 'align-right': 61496, 'allergies': 62561, 'ambulance': 61689, 'ame |
+| 691,291 | line 691186: r3 = function(a0, a1) { // Original name: getImageSourceSync, environment: r2 | r1 = ['ad', 'address-book', 'address-card', 'adjust', 'air-freshener', 'align-center', 'align-justify', 'align-left', 'align-right', 'allergies', 'ambulance', 'american-sign-language-interpreting', 'anchor', 'angle-double-down', 'angle-doub |
+| 1,057,057 | line 1057053: r6 = function() { // Original name: onPress, environment: r4 | r2 = "Parquet stores sensor data in compressed, typed tables that pandas, Polars and DuckDB can read. Convertible CSV files are saved as .parquet; empty CSVs and files whose rows don't match their header stay as CSV. Audio, images and other |
+| 1,057,337 | line 1057240: r4 = function(a0) { // Original name: getParquetOptionsFromState, environment: r2 | r3 = {'options': null, 'description': 'Should exports be quicker to prepare, or a little smaller?', 'title': 'Compression', 'help': 'Both use zstd compression. Smallest makes files a few percent smaller but takes a little longer to prepare. |
+| 1,077,570 | line 1077565: r3 = function() { // Original name: get, environment: r4 | r3 = 'getUncompressedSize'; |
+| 1,078,219 | line 1078219: r3 = function(a0) { // Original name: getUncompressedSize, environment: r4 | r3 = function(a0) { // Original name: getUncompressedSize, environment: r4 |
+| 1,078,264 | line 1078219: r3 = function(a0) { // Original name: getUncompressedSize, environment: r4 | r3 = r4.getUncompressedSize; |
+| 1,108,608 | line 1108291: r2 = function(a0, a1) { // Original name: Ro, environment: r1 | r35 = ['compression', false]; |
+| 1,112,998 | line 1112980: r2 = function(a0, a1) { // Original name: Ko, environment: r1 | r9 = r11.compression; |
+| 1,113,002 | line 1112980: r2 = function(a0, a1) { // Original name: Ko, environment: r1 | r7['compression'] = r9; |
+| 1,113,076 | line 1112980: r2 = function(a0, a1) { // Original name: Ko, environment: r1 | r7 = {'fileType': 'zip', 'type': null, 'compression': null}; |
+| 1,113,078 | line 1112980: r2 = function(a0, a1) { // Original name: Ko, environment: r1 | r13 = r11.compression; |
+| 1,113,968 | line 1113556: r13 = function(a0, a1) { // Original name: ac, environment: r1 | r30 = ['compression', false]; |
+| 1,124,118 | line 1123146: r16 = function(a0, a1) { // Original name: M, environment: r33 | r32 = r32.compression; |
+| 1,127,018 | line 1126919: r16 = function(a0, a1) { // Original name: Oe, environment: r33 | r33 = 'Bad uncompressed size: '; |
+| 1,127,020 | line 1126919: r16 = function(a0, a1) { // Original name: Oe, environment: r33 | r31 = 'Bad compressed size: '; |
+| 1,316,241 | line 1316136: r3 = function(a0, a1) { // Original name: decodeName, environment: r2 | r33 = 'DNS compression pointer loop'; |
+| 1,316,250 | line 1316136: r3 = function(a0, a1) { // Original name: decodeName, environment: r2 | r33 = 'Truncated DNS compression pointer'; |
+| 1,374,134 | line 1374060: r5 = function(a0) { // Original name: RenderSection, environment: r3 | r3 = 'exportScreen.compression'; |
+| 1,418,613 | line 1418613: r3 = function(a0, a1, a2) { // Original name: compress_block, environment: r2 | r3 = function(a0, a1, a2) { // Original name: compress_block, environment: r2 |
+| 1,428,235 | line 1428146: r13 = function(a0, a1) { // Original name: inflate$2, environment: r2 | r102 = 'unknown compression method'; |
+| 1,437,355 | line 1437335: r15 = function() { // Original name: onPress, environment: r9 | r12 = {'name': 'compress-arrows-alt', 'onPress': null}; |
+
+### decompress — 4 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 531,189 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r3 = function(a0) { // Original name: decompress, environment: r4 |
+| 531,192 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r1 = r2.decompress; |
+| 531,197 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r7['decompress'] = r3; |
+| 569,007 | line 568985: r11 = function(a0, a1) { // Original name: decodeConfig, environment: r3 | r6 = r6.decompress; |
+
+### deflate — 28 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 431,474 | line 431253: r3 = function(a0) { // Original name: setConfig, environment: r2 | r6 = 'var t=Uint8Array,n=Uint16Array,r=Int32Array,e=new t([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),i=new t([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new t([16,17,18,0,8,7,9,6,10,5 |
+| 1,124,306 | line 1123146: r16 = function(a0, a1) { // Original name: M, environment: r33 | r51 = r54.deflateRawSync; |
+| 1,128,607 | line 1128589: r23 = function(a0) { // Original name: Xe, environment: r33 | r17 = {'cfb_new': null, 'cfb_add': null, 'cfb_del': null, 'cfb_mov': null, 'cfb_gc': null, 'ReadShift': null, 'CheckField': null, 'prep_blob': null, 'bconcat': null, 'use_zlib': null, '_deflateRaw': null, '_inflateRaw': null, 'consts': null |
+| 1,417,767 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r14 = r10.deflateInit2; |
+| 1,417,783 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r11 = r10.deflateSetHeader; |
+| 1,417,824 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r8 = r10.deflateSetDictionary; |
+| 1,418,170 | line 1418165: r3 = function() { // Original name: get, environment: r2 | r3 = 'deflate'; |
+| 1,418,180 | line 1418175: r3 = function() { // Original name: get, environment: r2 | r3 = 'deflateRaw'; |
+| 1,421,438 | line 1421438: r5 = function(a0, a1) { // Original name: deflate_stored, environment: r2 | r5 = function(a0, a1) { // Original name: deflate_stored, environment: r2 |
+| 1,422,000 | line 1422000: r23 = function(a0, a1) { // Original name: deflate_fast, environment: r2 | r23 = function(a0, a1) { // Original name: deflate_fast, environment: r2 |
+| 1,422,187 | line 1422187: r9 = function(a0, a1) { // Original name: deflate_slow, environment: r2 | r9 = function(a0, a1) { // Original name: deflate_slow, environment: r2 |
+| 1,422,408 | line 1422408: r7 = function(a0, a1) { // Original name: deflate_rle, environment: r2 | r7 = function(a0, a1) { // Original name: deflate_rle, environment: r2 |
+| 1,422,411 | line 1422411: r7 = function(a0, a1) { // Original name: deflate_huff, environment: r2 | r7 = function(a0, a1) { // Original name: deflate_huff, environment: r2 |
+| 1,422,513 | line 1422513: r5 = function(a0) { // Original name: deflateStateCheck, environment: r2 | r5 = function(a0) { // Original name: deflateStateCheck, environment: r2 |
+| 1,422,516 | line 1422516: r7 = function(a0) { // Original name: deflateResetKeep, environment: r2 | r7 = function(a0) { // Original name: deflateResetKeep, environment: r2 |
+| 1,422,997 | line 1422997: r8 = function(a0) { // Original name: deflateReset, environment: r2 | r8 = function(a0) { // Original name: deflateReset, environment: r2 |
+| 1,423,064 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 |
+| 1,423,252 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r5 = {'deflateInit': null, 'deflateInit2': null, 'deflateReset': null, 'deflateResetKeep': null, 'deflateSetHeader': null, 'deflate': null, 'deflateEnd': null, 'deflateSetDictionary': null, 'deflateInfo': 'pako deflate (from Nodeca project) |
+| 1,423,253 | line 1423253: r11 = function(a0, a1) { // Original name: deflateInit, environment: r2 | r11 = function(a0, a1) { // Original name: deflateInit, environment: r2 |
+| 1,423,269 | line 1423269: r7 = function(a0, a1) { // Original name: deflateSetHeader, environment: r2 | r7 = function(a0, a1) { // Original name: deflateSetHeader, environment: r2 |
+| 1,423,344 | line 1423344: r7 = function(a0, a1) { // Original name: deflate$2, environment: r2 | r7 = function(a0, a1) { // Original name: deflate$2, environment: r2 |
+| 1,425,736 | line 1425736: r7 = function(a0) { // Original name: deflateEnd, environment: r2 | r7 = function(a0) { // Original name: deflateEnd, environment: r2 |
+| 1,425,824 | line 1425824: r7 = function(a0, a1) { // Original name: deflateSetDictionary, environment: r2 | r7 = function(a0, a1) { // Original name: deflateSetDictionary, environment: r2 |
+| 1,426,276 | line 1426276: r9 = function(a0, a1) { // Original name: deflate$1, environment: r2 | r9 = function(a0, a1) { // Original name: deflate$1, environment: r2 |
+| 1,426,304 | line 1426304: r8 = function(a0, a1) { // Original name: deflateRaw$1, environment: r2 | r8 = function(a0, a1) { // Original name: deflateRaw$1, environment: r2 |
+| 1,427,036 | line 1426860: r16 = function(a0, a1) { // Original name: utf8border, environment: r2 | r9 = r11.deflate; |
+| 1,427,079 | line 1426860: r16 = function(a0, a1) { // Original name: utf8border, environment: r2 | r10 = r11.deflateEnd; |
+| 1,432,882 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r1 = {'Deflate': null, 'deflate': null, 'deflateRaw': null, 'gzip': null, 'Inflate': null, 'inflate': null, 'inflateRaw': null, 'ungzip': null, 'constants': null}; |
+
+### inflate — 29 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,128,607 | line 1128589: r23 = function(a0) { // Original name: Xe, environment: r33 | r17 = {'cfb_new': null, 'cfb_add': null, 'cfb_del': null, 'cfb_mov': null, 'cfb_gc': null, 'ReadShift': null, 'CheckField': null, 'prep_blob': null, 'bconcat': null, 'use_zlib': null, '_deflateRaw': null, '_inflateRaw': null, 'consts': null |
+| 1,418,018 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r10 = r11.inflateInit2; |
+| 1,418,043 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r13 = r11.inflateGetHeader; |
+| 1,418,085 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r10 = r11.inflateSetDictionary; |
+| 1,418,200 | line 1418195: r3 = function() { // Original name: get, environment: r2 | r3 = 'inflate'; |
+| 1,418,210 | line 1418205: r3 = function() { // Original name: get, environment: r2 | r3 = 'inflateRaw'; |
+| 1,426,389 | line 1426389: r4 = function(a0, a1) { // Original name: inflate$1, environment: r2 | r4 = function(a0, a1) { // Original name: inflate$1, environment: r2 |
+| 1,426,417 | line 1426417: r5 = function(a0, a1) { // Original name: inflateRaw$1, environment: r2 | r5 = function(a0, a1) { // Original name: inflateRaw$1, environment: r2 |
+| 1,427,145 | line 1427145: r14 = function(a0, a1) { // Original name: inflate_fast, environment: r2 | r14 = function(a0, a1) { // Original name: inflate_fast, environment: r2 |
+| 1,427,184 | line 1427184: r21 = function(a0, a1, a2, a3, a4, a5, a6, a7) { // Original name: inflate_table, environment: r2 | r21 = function(a0, a1, a2, a3, a4, a5, a6, a7) { // Original name: inflate_table, environment: r2 |
+| 1,427,661 | line 1427661: r13 = function(a0) { // Original name: inflateStateCheck, environment: r2 | r13 = function(a0) { // Original name: inflateStateCheck, environment: r2 |
+| 1,427,664 | line 1427664: r14 = function(a0) { // Original name: inflateResetKeep, environment: r2 | r14 = function(a0) { // Original name: inflateResetKeep, environment: r2 |
+| 1,427,755 | line 1427755: r16 = function(a0) { // Original name: inflateReset, environment: r2 | r16 = function(a0) { // Original name: inflateReset, environment: r2 |
+| 1,427,808 | line 1427808: r15 = function(a0, a1) { // Original name: inflateReset2, environment: r2 | r15 = function(a0, a1) { // Original name: inflateReset2, environment: r2 |
+| 1,427,946 | line 1427946: r13 = function(a0, a1) { // Original name: inflateInit2, environment: r2 | r13 = function(a0, a1) { // Original name: inflateInit2, environment: r2 |
+| 1,428,132 | line 1428032: r12 = function(a0, a1, a2, a3) { // Original name: updatewindow | r12 = {'inflateReset': null, 'inflateReset2': null, 'inflateResetKeep': null, 'inflateInit': null, 'inflateInit2': null, 'inflate': null, 'inflateEnd': null, 'inflateGetHeader': null, 'inflateSetDictionary': null, 'inflateInfo': 'pako infla |
+| 1,428,136 | line 1428136: r14 = function(a0) { // Original name: inflateInit, environment: r2 | r14 = function(a0) { // Original name: inflateInit, environment: r2 |
+| 1,428,146 | line 1428146: r13 = function(a0, a1) { // Original name: inflate$2, environment: r2 | r13 = function(a0, a1) { // Original name: inflate$2, environment: r2 |
+| 1,432,259 | line 1432259: r13 = function(a0) { // Original name: inflateEnd, environment: r2 | r13 = function(a0) { // Original name: inflateEnd, environment: r2 |
+| 1,432,314 | line 1432314: r13 = function(a0, a1) { // Original name: inflateGetHeader, environment: r2 | r13 = function(a0, a1) { // Original name: inflateGetHeader, environment: r2 |
+| 1,432,374 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 |
+| 1,432,607 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,616 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r6 = r10.inflateSetDictionary; |
+| 1,432,628 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,662 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflateReset; |
+| 1,432,664 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,789 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r7 = r8.inflateEnd; |
+| 1,432,803 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r7 = r8.inflateEnd; |
+| 1,432,882 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r1 = {'Deflate': null, 'deflate': null, 'deflateRaw': null, 'gzip': null, 'Inflate': null, 'inflate': null, 'inflateRaw': null, 'ungzip': null, 'constants': null}; |
+
+### gzip — 9 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,417,237 | line 1417141: r5 = function(a0) { // Original name: buildWkbrewUrl, environment: r2 | r9 = r10.gzip; |
+| 1,417,315 | line 1417141: r5 = function(a0) { // Original name: buildWkbrewUrl, environment: r2 | r20 = r22.gzip; |
+| 1,417,368 | line 1417141: r5 = function(a0) { // Original name: buildWkbrewUrl, environment: r2 | r10 = r11.gzip; |
+| 1,417,714 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r4 = r6.gzip; |
+| 1,418,190 | line 1418185: r3 = function() { // Original name: get, environment: r2 | r3 = 'gzip'; |
+| 1,418,220 | line 1418215: r3 = function() { // Original name: get, environment: r2 | r3 = 'ungzip'; |
+| 1,426,337 | line 1426337: r7 = function(a0, a1) { // Original name: gzip$1, environment: r2 | r7 = function(a0, a1) { // Original name: gzip$1, environment: r2 |
+| 1,426,347 | line 1426337: r7 = function(a0, a1) { // Original name: gzip$1, environment: r2 | r6['gzip'] = r0; |
+| 1,432,882 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r1 = {'Deflate': null, 'deflate': null, 'deflateRaw': null, 'gzip': null, 'Inflate': null, 'inflate': null, 'inflateRaw': null, 'ungzip': null, 'constants': null}; |
+
+### fflate — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### pako — 2 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,423,252 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r5 = {'deflateInit': null, 'deflateInit2': null, 'deflateReset': null, 'deflateResetKeep': null, 'deflateSetHeader': null, 'deflate': null, 'deflateEnd': null, 'deflateSetDictionary': null, 'deflateInfo': 'pako deflate (from Nodeca project) |
+| 1,428,132 | line 1428032: r12 = function(a0, a1, a2, a3) { // Original name: updatewindow | r12 = {'inflateReset': null, 'inflateReset2': null, 'inflateResetKeep': null, 'inflateInit': null, 'inflateInit2': null, 'inflate': null, 'inflateEnd': null, 'inflateGetHeader': null, 'inflateSetDictionary': null, 'inflateInfo': 'pako infla |
+
+### fileFormatParquet — 1 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 575,813 | line 574917: r2 = function() { // Original name: getDATA, environment: r3 | r2 = 'fileFormatParquet'; |
+
+### keepAwakeBlack — 1 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 575,811 | line 574917: r2 = function() { // Original name: getDATA, environment: r3 | r2 = 'keepAwakeBlack'; |
+
 ### decodeConfig — 5 exact line hit(s)
 
 | Source line | Nearest function marker | Exact line |
@@ -48864,6 +49043,25 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 142506: 
 ~~~
 
+### handleUrlOrScheme — function #13674
+
+~~~text
+580529: => [Function #13674 "handleUrlOrScheme" of 34 bytes]: 2 params, frame size=14, strict=1, exc handler=0, debug info=0  @ offset 0x005dc833
+580530: 
+580531: Bytecode listing:
+580532: 
+580533: ==> 00000000: <LoadParam>: <Reg8: 3, UInt8: 1>
+580534: ==> 00000003: <GetByIdShort>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 149>  # String: 'replace' (Identifier)
+580535: ==> 00000008: <LoadConstString>: <Reg8: 1, string_id: 6993>  # String: 'sensorlogger://' (String)
+580536: ==> 0000000c: <CreateRegExp>: <Reg8: 0, string_id: 6444, string_id: 40566, UInt32: 319>  # String: 'https:\\/\\/.*\\/(app|link)\\/' (String)  # String: '' (Identifier)
+580537: ==> 0000001a: <Call3>: <Reg8: 0, Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 1>
+580538: ==> 00000020: <Ret>: <Reg8: 0>
+580539: 
+580540: 
+580541: ===============
+580542: 
+~~~
+
 ### getExportable — function #13677
 
 ~~~text
@@ -49207,6 +49405,50 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 580920: 
 580921: ===============
 580922: 
+~~~
+
+### getFileFormat — function #13818
+
+~~~text
+584338: => [Function #13818 "getFileFormat" of 30 bytes]: 2 params, frame size=4, strict=1, exc handler=0, debug info=0  @ offset 0x005def58
+584339: 
+584340: Bytecode listing:
+584341: 
+584342: ==> 00000000: <LoadParam>: <Reg8: 3, UInt8: 1>
+584343: ==> 00000003: <LoadConstNull>: <Reg8: 0>
+584344: ==> 00000005: <Eq>: <Reg8: 1, Reg8: 3, Reg8: 0>
+584345: ==> 00000009: <LoadConstUndefined>: <Reg8: 2>
+584346: ==> 0000000b: <JmpTrue>: <Addr8: 9, Reg8: 1>  # Address: 00000014
+584347: ==> 0000000e: <GetById>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 52675>  # String: 'fileFormat' (Identifier)
+584348: ==> 00000014: <JNotEqual>: <Addr8: 8, Reg8: 2, Reg8: 0>  # Address: 0000001c
+584349: ==> 00000018: <LoadConstString>: <Reg8: 2, string_id: 44636>  # String: '.zip' (Identifier)
+584350: ==> 0000001c: <Ret>: <Reg8: 2>
+584351: 
+584352: 
+584353: ===============
+584354: 
+~~~
+
+### getFileName — function #13820
+
+~~~text
+584370: => [Function #13820 "getFileName" of 30 bytes]: 2 params, frame size=4, strict=1, exc handler=0, debug info=0  @ offset 0x005def8d
+584371: 
+584372: Bytecode listing:
+584373: 
+584374: ==> 00000000: <LoadParam>: <Reg8: 3, UInt8: 1>
+584375: ==> 00000003: <LoadConstNull>: <Reg8: 0>
+584376: ==> 00000005: <Eq>: <Reg8: 1, Reg8: 3, Reg8: 0>
+584377: ==> 00000009: <LoadConstUndefined>: <Reg8: 2>
+584378: ==> 0000000b: <JmpTrue>: <Addr8: 9, Reg8: 1>  # Address: 00000014
+584379: ==> 0000000e: <GetById>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 62995>  # String: 'fileName' (Identifier)
+584380: ==> 00000014: <JNotEqual>: <Addr8: 8, Reg8: 2, Reg8: 0>  # Address: 0000001c
+584381: ==> 00000018: <LoadConstString>: <Reg8: 2, string_id: 17945>  # String: 'RECORDING_NAME-DATETIME_UTC_FORMATTED' (String)
+584382: ==> 0000001c: <Ret>: <Reg8: 2>
+584383: 
+584384: 
+584385: ===============
+584386: 
 ~~~
 
 ### handleUrl — function #15543
@@ -52367,6 +52609,177 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 739821: 
 ~~~
 
+### getExportable reducer — function #25676
+
+~~~text
+1025628: => [Function #25676 "" of 99 bytes]: 3 params, frame size=17, strict=1, exc handler=0, debug info=0  @ offset 0x0072d4e8
+1025629: 
+1025630: Bytecode listing:
+1025631: 
+1025632: ==> 00000000: <GetParentEnvironment>: <Reg8: 4, UInt8: 0>
+1025633: ==> 00000003: <CreateFunctionEnvironment>: <Reg8: 2, UInt8: 1>
+1025634: ==> 00000006: <LoadParam>: <Reg8: 1, UInt8: 1>
+1025635: ==> 00000009: <LoadParam>: <Reg8: 3, UInt8: 2>
+1025636: ==> 0000000c: <StoreToEnvironment>: <Reg8: 2, UInt8: 0, Reg8: 3>
+1025637: ==> 00000010: <LoadConstString>: <Reg8: 5, string_id: 50910>  # String: 'sensorState' (Identifier)
+1025638: ==> 00000014: <JStrictEqual>: <Addr8: 28, Reg8: 3, Reg8: 5>  # Address: 00000030
+1025639: ==> 00000018: <LoadFromEnvironment>: <Reg8: 5, Reg8: 4, UInt8: 0>
+1025640: ==> 0000001c: <GetByVal>: <Reg8: 6, Reg8: 5, Reg8: 3>
+1025641: ==> 00000020: <LoadConstNull>: <Reg8: 0>
+1025642: ==> 00000022: <JEqual>: <Addr8: 63, Reg8: 6, Reg8: 0>  # Address: 00000061
+1025643: ==> 00000026: <GetByVal>: <Reg8: 5, Reg8: 5, Reg8: 3>
+1025644: ==> 0000002a: <PutByValStrict>: <Reg8: 1, Reg8: 3, Reg8: 5>
+1025645: ==> 0000002e: <Jmp>: <Addr8: 51>  # Address: 00000061
+1025646: ==> 00000030: <GetGlobalObject>: <Reg8: 5>
+1025647: ==> 00000032: <TryGetById>: <Reg8: 6, Reg8: 5, UInt8: 0, string_id: 41>  # String: 'Object' (Identifier)
+1025648: ==> 00000038: <GetByIdShort>: <Reg8: 5, Reg8: 6, UInt8: 1, string_id: 171>  # String: 'keys' (Identifier)
+1025649: ==> 0000003d: <LoadFromEnvironment>: <Reg8: 4, Reg8: 4, UInt8: 0>
+1025650: ==> 00000041: <GetByVal>: <Reg8: 4, Reg8: 4, Reg8: 3>
+1025651: ==> 00000045: <Call2>: <Reg8: 6, Reg8: 5, Reg8: 6, Reg8: 4>
+1025652: ==> 0000004a: <GetById>: <Reg8: 5, Reg8: 6, UInt8: 2, string_id: 41086>  # String: 'reduce' (Identifier)
+1025653: ==> 00000050: <NewObject>: <Reg8: 4>
+1025654: ==> 00000052: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 32607>  # Function: [#32607  of 51 bytes]: 3 params @ offset 0x00829b6c
+1025655: ==> 00000057: <Call3>: <Reg8: 2, Reg8: 5, Reg8: 6, Reg8: 2, Reg8: 4>
+1025656: ==> 0000005d: <PutByValStrict>: <Reg8: 1, Reg8: 3, Reg8: 2>
+1025657: ==> 00000061: <Ret>: <Reg8: 1>
+1025658: 
+1025659: 
+1025660: ===============
+1025661: 
+~~~
+
+### restore allowlist reducer — function #25677
+
+~~~text
+1025662: => [Function #25677 "" of 116 bytes]: 2 params, frame size=14, strict=1, exc handler=0, debug info=0  @ offset 0x0072d54b
+1025663: 
+1025664: Bytecode listing:
+1025665: 
+1025666: ==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+1025667: ==> 00000003: <LoadParam>: <Reg8: 3, UInt8: 1>
+1025668: ==> 00000006: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 4>
+1025669: ==> 0000000a: <JmpTrue>: <Addr8: 55, Reg8: 2>  # Address: 00000041
+1025670: ==> 0000000d: <GetParentEnvironment>: <Reg8: 2, UInt8: 1>
+1025671: ==> 00000010: <LoadFromEnvironment>: <Reg8: 4, Reg8: 2, UInt8: 48>
+1025672: ==> 00000014: <GetByIdShort>: <Reg8: 2, Reg8: 4, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)
+1025673: ==> 00000019: <Call2>: <Reg8: 2, Reg8: 2, Reg8: 4, Reg8: 3>
+1025674: ==> 0000001e: <JmpFalse>: <Addr8: 35, Reg8: 2>  # Address: 00000041
+1025675: ==> 00000021: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 1>
+1025676: ==> 00000025: <GetByVal>: <Reg8: 2, Reg8: 2, Reg8: 3>
+1025677: ==> 00000029: <LoadConstNull>: <Reg8: 0>
+1025678: ==> 0000002b: <JEqual>: <Addr8: 22, Reg8: 2, Reg8: 0>  # Address: 00000041
+1025679: ==> 0000002f: <LoadConstTrue>: <Reg8: 0>
+1025680: ==> 00000031: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+1025681: ==> 00000035: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 2>
+1025682: ==> 00000039: <LoadConstUndefined>: <Reg8: 0>
+1025683: ==> 0000003b: <PutByValStrict>: <Reg8: 2, Reg8: 3, Reg8: 0>
+1025684: ==> 0000003f: <Ret>: <Reg8: 0>
+1025685: ==> 00000041: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 0>
+1025686: ==> 00000045: <JmpTrue>: <Addr8: 27, Reg8: 2>  # Address: 00000060
+1025687: ==> 00000048: <GetParentEnvironment>: <Reg8: 2, UInt8: 1>
+1025688: ==> 0000004b: <LoadFromEnvironment>: <Reg8: 4, Reg8: 2, UInt8: 50>
+1025689: ==> 0000004f: <GetByIdShort>: <Reg8: 2, Reg8: 4, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)
+1025690: ==> 00000054: <Call2>: <Reg8: 2, Reg8: 2, Reg8: 4, Reg8: 3>
+1025691: ==> 00000059: <JmpFalse>: <Addr8: 7, Reg8: 2>  # Address: 00000060
+1025692: ==> 0000005c: <LoadConstUndefined>: <Reg8: 0>
+1025693: ==> 0000005e: <Ret>: <Reg8: 0>
+1025694: ==> 00000060: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 2>
+1025695: ==> 00000064: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 1>
+1025696: ==> 00000068: <GetByVal>: <Reg8: 1, Reg8: 1, Reg8: 3>
+1025697: ==> 0000006c: <PutByValStrict>: <Reg8: 2, Reg8: 3, Reg8: 1>
+1025698: ==> 00000070: <LoadConstUndefined>: <Reg8: 0>
+1025699: ==> 00000072: <Ret>: <Reg8: 0>
+1025700: 
+1025701: 
+1025702: ===============
+1025703: 
+~~~
+
+### restore array cap reducer — function #25678
+
+~~~text
+1025704: => [Function #25678 "" of 86 bytes]: 2 params, frame size=19, strict=1, exc handler=0, debug info=0  @ offset 0x0072d5bf
+1025705: 
+1025706: Bytecode listing:
+1025707: 
+1025708: ==> 00000000: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+1025709: ==> 00000003: <LoadParam>: <Reg8: 5, UInt8: 1>
+1025710: ==> 00000006: <LoadFromEnvironment>: <Reg8: 4, Reg8: 2, UInt8: 2>
+1025711: ==> 0000000a: <GetByVal>: <Reg8: 7, Reg8: 4, Reg8: 5>
+1025712: ==> 0000000e: <GetGlobalObject>: <Reg8: 3>
+1025713: ==> 00000010: <TryGetById>: <Reg8: 6, Reg8: 3, UInt8: 0, string_id: 8>  # String: 'Array' (Identifier)
+1025714: ==> 00000016: <GetByIdShort>: <Reg8: 3, Reg8: 6, UInt8: 1, string_id: 71>  # String: 'isArray' (Identifier)
+1025715: ==> 0000001b: <Call2>: <Reg8: 3, Reg8: 3, Reg8: 6, Reg8: 7>
+1025716: ==> 00000020: <JmpFalse>: <Addr8: 50, Reg8: 3>  # Address: 00000052
+1025717: ==> 00000023: <GetByIdShort>: <Reg8: 8, Reg8: 7, UInt8: 2, string_id: 51>  # String: 'length' (Identifier)
+1025718: ==> 00000028: <GetParentEnvironment>: <Reg8: 3, UInt8: 1>
+1025719: ==> 0000002b: <LoadFromEnvironment>: <Reg8: 3, Reg8: 3, UInt8: 49>
+1025720: ==> 0000002f: <GetByVal>: <Reg8: 6, Reg8: 3, Reg8: 5>
+1025721: ==> 00000033: <JNotGreater>: <Addr8: 31, Reg8: 8, Reg8: 6>  # Address: 00000052
+1025722: ==> 00000037: <GetByIdShort>: <Reg8: 6, Reg8: 7, UInt8: 3, string_id: 225>  # String: 'slice' (Identifier)
+1025723: ==> 0000003c: <GetByVal>: <Reg8: 3, Reg8: 3, Reg8: 5>
+1025724: ==> 00000040: <LoadConstZero>: <Reg8: 0>
+1025725: ==> 00000042: <Call3>: <Reg8: 3, Reg8: 6, Reg8: 7, Reg8: 0, Reg8: 3>
+1025726: ==> 00000048: <PutByValStrict>: <Reg8: 4, Reg8: 5, Reg8: 3>
+1025727: ==> 0000004c: <LoadConstTrue>: <Reg8: 1>
+1025728: ==> 0000004e: <StoreNPToEnvironment>: <Reg8: 2, UInt8: 3, Reg8: 1>
+1025729: ==> 00000052: <LoadConstUndefined>: <Reg8: 1>
+1025730: ==> 00000054: <Ret>: <Reg8: 1>
+1025731: 
+1025732: 
+1025733: ===============
+1025734: 
+~~~
+
+### sensorState availability filter — function #25679
+
+~~~text
+1025735: => [Function #25679 "" of 54 bytes]: 2 params, frame size=15, strict=1, exc handler=0, debug info=0  @ offset 0x0072d615
+1025736: 
+1025737: Bytecode listing:
+1025738: 
+1025739: ==> 00000000: <LoadParam>: <Reg8: 4, UInt8: 1>
+1025740: ==> 00000003: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+1025741: ==> 00000006: <LoadFromEnvironment>: <Reg8: 5, Reg8: 2, UInt8: 5>
+1025742: ==> 0000000a: <GetByIdShort>: <Reg8: 3, Reg8: 5, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)
+1025743: ==> 0000000f: <GetByIdShort>: <Reg8: 2, Reg8: 4, UInt8: 1, string_id: 209>  # String: 'toLowerCase' (Identifier)
+1025744: ==> 00000014: <Call1>: <Reg8: 2, Reg8: 2, Reg8: 4>
+1025745: ==> 00000018: <Call2>: <Reg8: 2, Reg8: 3, Reg8: 5, Reg8: 2>
+1025746: ==> 0000001d: <Not>: <Reg8: 0, Reg8: 2>
+1025747: ==> 00000020: <JmpTrue>: <Addr8: 20, Reg8: 2>  # Address: 00000034
+1025748: ==> 00000023: <GetByIdShort>: <Reg8: 3, Reg8: 4, UInt8: 2, string_id: 229>  # String: 'startsWith' (Identifier)
+1025749: ==> 00000028: <LoadConstString>: <Reg8: 2, string_id: 47281>  # String: 'bluetooth' (Identifier)
+1025750: ==> 0000002c: <Call2>: <Reg8: 2, Reg8: 3, Reg8: 4, Reg8: 2>
+1025751: ==> 00000031: <Not>: <Reg8: 0, Reg8: 2>
+1025752: ==> 00000034: <Ret>: <Reg8: 0>
+1025753: 
+1025754: 
+1025755: ===============
+1025756: 
+~~~
+
+### sensorState unavailable-key remover — function #25680
+
+~~~text
+1025757: => [Function #25680 "" of 25 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0072d64b
+1025758: 
+1025759: Bytecode listing:
+1025760: 
+1025761: ==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+1025762: ==> 00000003: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 2>
+1025763: ==> 00000007: <GetById>: <Reg8: 2, Reg8: 1, UInt8: 0, string_id: 50910>  # String: 'sensorState' (Identifier)
+1025764: ==> 0000000d: <LoadParam>: <Reg8: 1, UInt8: 1>
+1025765: ==> 00000010: <DelByVal>: <Reg8: 0, Reg8: 2, Reg8: 1, UInt8: 1>
+1025766: ==> 00000015: <LoadConstUndefined>: <Reg8: 0>
+1025767: ==> 00000017: <Ret>: <Reg8: 0>
+1025768: 
+1025769: 
+1025770: ===============
+1025771: 
+~~~
+
+Compiled deep-link config import confirmation callback function #26245 was not found in the raw assembly dump.
+
 ### promptNotificationsForConfig — function #32923
 
 ~~~text
@@ -52468,7 +52881,7 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 1367437: 
 ~~~
 
-### Deep-link config import callback — function #36695
+### Settings clipboard restore callback — function #36695
 
 ~~~text
 1543050: => [Function #36695 "?anon_0_onPress" of 263 bytes]: 1 params, frame size=20, strict=1, exc handler=1, debug info=0  @ offset 0x008c82f5
@@ -52553,7 +52966,7 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 1543129: 
 ~~~
 
-### Clipboard config restore callback — function #37883
+### Study config restore callback — function #37883
 
 ~~~text
 1601560: => [Function #37883 "?anon_0_onPress" of 372 bytes]: 1 params, frame size=21, strict=1, exc handler=1, debug info=0  @ offset 0x008f6e3a
