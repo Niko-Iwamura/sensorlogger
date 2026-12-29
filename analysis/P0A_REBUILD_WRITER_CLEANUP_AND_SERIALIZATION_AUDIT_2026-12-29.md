@@ -1,8 +1,8 @@
 # P0-A — rebuild writer cleanup and recording-stop serialization audit
 
-**Date:** 2026-12-29  
+**Date:** 2026-12-30  
 **Original contract:** Sensor Logger Android 1.72, documented on `inspect-original-apks`  
-**Implementation inspected:** `rebuild-v3.1-parity` at `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`  
+**Implementation inspected:** current `rebuild-v3.1-parity` head `6d2154ee39f67e37ae20701d7e043df747308a6b`. Compared with the previously inspected `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`, the three intervening commits change only `README.md` and add `docs/FEATURE_SKELETON.md`; no Kotlin implementation source changed.  
 **Scope:** writer ownership, source rejection, poller lifetime, stop/finalization ordering  
 **Result:** static audit only; no Kotlin implementation changes and no device/runtime validation.
 
@@ -139,6 +139,23 @@ If a late write reaches an already-closed writer, the writer records an `IOExcep
 
 This means the service must not discard a writer before close has been attempted and its retained failure has been collected. It also means `close()` should become explicitly idempotent before multiple cleanup paths can safely call it.
 
+### 2.1 Exact non-idempotent close behavior
+
+The current `RecordingWriter.kt` implementation is unchanged at the current rebuild branch head (blob `9121dcbecd25c55e1152e27ed99c6346369157eb`):
+
+- `close()` is `@Synchronized`, but has no closed-state flag or early-return guard (`RecordingWriter.kt#L77-L85`).
+- Every invocation calls the wrapper's `flush()` first (`L79`), then calls the underlying `BufferedWriter.close()` (`L81`).
+- After a first successful close, a second wrapper call again invokes `flush()`. A flush on the already-closed `BufferedWriter` throws `IOException("Stream closed")`; the wrapper catches it in `flush()` and stores it in `ioFailure` (`L68-L75`). The second underlying `close()` is then attempted as well.
+- Therefore, a second close after a successful first close can turn an otherwise successful writer into a writer with a recorded I/O failure. `@Synchronized` prevents overlapping wrapper method bodies; it does not make sequential repeated close calls idempotent.
+
+A standalone JDK 21 probe of `BufferedWriter.close(); BufferedWriter.flush()` reproduced `java.io.IOException: Stream closed`. This is a Java-library micro-probe, not an Android instrumentation test and not proof that the current Service necessarily invokes the same writer's close twice.
+
+**Required correction:** add an explicit closed state checked under the same monitor before flushing; set it after the first close attempt, while retaining the first genuine write/flush/close failure. Repeated close must return without manufacturing a new failure. Define a deterministic post-close write result rather than relying on an exception from the underlying writer.
+
+Add a dedicated writer fixture: close once successfully and assert `ioFailure == null`; close again and assert it remains null and the file is unchanged. Also test close after an earlier write/flush failure, post-close writes and a concurrent write-versus-close boundary.
+
+This sharpens, rather than replaces, the existing P0-A idempotence requirement. See [the reproducible close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
+
 ## 3. P0-A correction contract
 
 This is a design/acceptance contract for the rebuild branch; it is not an implementation patch.
@@ -188,6 +205,7 @@ This ordering intentionally improves on original-app failure behavior; the rebui
 | Stop vs poll/write | Pause poller between command completion and writer lookup, then stop | A deterministic barrier prevents any post-finalization write |
 | Repeated stop | Issue user stop, storage-failure stop and service-destroy stop close together | Exactly one finalization; all callers observe the same terminal result |
 | Close failure on rejected writer | Inject close failure during a source rejection | Failure remains visible after removal from active map and recording is not falsely marked complete |
+| Repeated writer close | Close one writer successfully, then invoke its wrapper `close()` again | The second call is a no-op; `ioFailure` remains null; file length/content do not change |
 
 No test above was run during this static pass.
 
@@ -221,7 +239,8 @@ Next work, in order:
 - [RecordingService.kt — root-denial writer removal](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L445-L460)
 - [RecordingService.kt — stop/join/finalization sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
 - [RecordingService.kt — Manifest.csv writer enumeration](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L615-L621)
-- [RecordingWriter.kt — synchronized row/flush/close and retained I/O errors](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L52-L88)
+- [RecordingWriter.kt — synchronized row/flush/close and retained I/O errors](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L52-L88)
+- [RecordingWriter.kt — non-idempotent close sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L68-L85)
 - [Su.kt — process timeout implementation](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/Su.kt#L29-L67)
 - [RootChannels.kt — root command timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt#L86-L103)
 - [Original-to-rebuild recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md)
