@@ -1,7 +1,7 @@
 # Checkpoint and Interval Tone — active-recording reconfiguration (Android 1.72)
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** static setter-to-timer path closed; checkpoint stop cleanup proven; Interval Tone stop cleanup is **PARTIAL**. Raw HBC shows a stop-time `clearIntervalBg` call and slot reset, but the start and stop paths have not yet been proven to target the same timer-holder environment. No runtime result is claimed.  
+**Status:** static setter-to-timer path closed; checkpoint stop cleanup proven; Interval Tone start/replacement/stop token ownership is **STATIC CLOSED**. Raw HBC proves that start and stop address the same component-environment slot 77. Successful-stop cleanup is source-proven; stop-rejection behavior and physical cue timing remain runtime-open. No runtime result is claimed.  
 **Scope:** local recording scheduler/audio cue behavior. Product gates on the original Settings UI are excluded from rebuild requirements.
 
 ## 1. Conclusions
@@ -82,13 +82,31 @@ Sources: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — interval-tone store setters](
 
 Static conclusion: changing Interval Tone on/off, seconds or type is not shown to affect the already-running timer. The currently installed closure retains its start-time period and tone type. A subsequent recording-start setup reads the new settings.
 
-### 3.3 Stop cleanup: clear path found; timer-holder identity partial
+### 3.3 Stop cleanup: same timer-holder identity statically closed
 
-The earlier conclusion that no stop-time clear operation exists is withdrawn. Raw-HBC start function #35908 calls `setIntervalBg` and stores its returned token in a slot-77 environment cell. Raw-HBC stop generator #39638 independently reaches an environment through `GetParentEnvironment` / `GetEnvironment`, checks its slot 77, calls `clearIntervalBg` with that value, then stores null back into that slot. This is a real stop-path clear operation, not merely a string reference.
+The earlier conclusion that no stop-time clear operation exists is withdrawn. More importantly, raw HBC now proves that start/replacement and stop use the same component-environment timer holder.
 
-The creator trace also establishes that #3020 creates both lifecycle wrappers #21612 (`runRecordingStart`) and #21618 (`toggleRecordingEnd`) from the same environment register `r6`. The start and stop generators nevertheless reach the timer-holder cell through different nested/parent environment paths. In #35908 the set timer result is stored through environment register `r59` at slot 77; in #39638 the clear path reads/writes slot 77 through environment register `r7`. The shared wrapper owner is proven, but the identity `r59 === r7` is not established by the current bytecode chain.
+**Start-side environment resolution**
 
-Static conclusion: **stop-time clearing is present, but clearing of the exact token created by the start path remains PARTIAL.** Withdraw the old “no stop cleanup exists” and “confirmed leak until next start” interpretations. Do not claim the same-token cancellation is proven, either. A physical-device fixture should still check whether an Interval Tone cue fires after stop and whether a later recording start creates only one active timer.
+1. LoggerScreen component function #3020 creates both wrapper closures #21612 (\`runRecordingStart\`) and #21618 (\`toggleRecordingEnd\`) from the same component environment register \`r6\`.
+2. Wrapper #21612 creates #30366, whose function environment is the start-generator frame; #30366 creates generator #35908.
+3. In #35908, \`GetParentEnvironment r48, 1\` resolves the component environment (the parent of the #30366 frame). It is retained in #35908 frame slot 20. A nested environment is created with that same component environment as its parent and retained in frame slot 19.
+4. The Interval Tone code reloads the component environment from frame slot 20. It reads an existing token from component-environment slot 77, obtains \`clearIntervalBg\` from component-environment slot 14 and clears the previous token (0x0968–0x0981). It then obtains \`setIntervalBg\` from the same slot 14, creates the callback using the nested environment, and stores the returned token to **component-environment slot 77** (0x0986–0x09ab).
+
+The callback's nested lexical environment and the token's owner are different objects. That distinction was the source of the earlier ambiguity.
+
+**Stop-side environment resolution**
+
+1. Wrapper #21618 creates #30372, whose function environment is the end-generator frame; #30372 creates #35911.
+2. #35911 uses \`GetParentEnvironment r7, 1\` to resolve the same component environment, then creates the end-callback environment as a child of it.
+3. #38117 creates #39139 from that end-callback environment. #39139 creates the final generator #39638 with a frame environment whose parent is the end-callback environment.
+4. In #39638, \`GetParentEnvironment r8, 1\` resolves the end-callback environment; \`GetEnvironment r7, r8, 1\` then walks one parent to the component environment. The cleanup reads component-environment slot 77, obtains \`clearIntervalBg\` from slot 14, calls it with that token and writes null back to slot 77 (0x035b–0x0397).
+
+Therefore the stop path clears the exact slot written by #35908. This is a bytecode-level identity proof, not an inference from matching slot numbers. The GetParentEnvironment and GetEnvironment depth semantics used here are defined in the [Hermes bytecode opcode reference](https://p1sec.github.io/hermes-dec/opcodes_table.html).
+
+**Static conclusion: STATIC CLOSED — start/replacement/stop target the same timer token cell.** Do not retain the earlier same-token identity PARTIAL status. A runtime test is still useful for actual background-timer cancellation timing and post-stop audible behavior.
+
+**Failure boundary:** the #39638 clear occurs after its awaited recording-manager \`stopRecording()\` succeeds. If that Promise rejects, the end generator's catch/rethrow path bypasses this later cleanup section. Thus same-token cleanup is proven for the successful stop path, not unconditional for every failure path.
 
 Source: [raw-HBC Interval Tone cleanup and creator audit](INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md), [active-recording source trace — interval timer creation](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3345-L3385), [checkpoint callbacks registered in the recording cleanup array](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4475-L4620), and [clearIntervalBg call-site census](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L15460-L15475).
 
@@ -99,7 +117,7 @@ Source: [raw-HBC Interval Tone cleanup and creator audit](INTERVAL_TONE_STOP_CLE
 - Do not let a Settings store update masquerade as an active timer reconfiguration.
 - Checkpoint Relative and Time-of-Day schedulers both require deterministic cancellation at stop.
 - Preserve the Time-of-Day local-wall-clock calculation separately from Relative elapsed-time scheduling.
-- For the native rebuild, give Interval Tone an owned timer handle and cancel it deterministically on stop. The original APK contains a stop-path clear operation, but exact same-token identity remains unresolved; do not label cancellation as either confirmed original parity or a proven original defect until the environment alias is closed.
+- For the native rebuild, give Interval Tone an owned timer handle and cancel it deterministically on stop. The original APK's successful-stop path clears the exact component-environment slot 77 populated by the start path. That static identity is closed; runtime cue timing and stop-rejection cleanup remain open.
 - Keep product-only premium switches/limits out of the rebuilt UI and logic. The actual interval/tone scheduler remains part of the local recording experience.
 
 ## 5. Runtime fixtures still required
