@@ -85,6 +85,16 @@ The corrected predicate includes Metadata.csv itself because that filename ends 
 
 **Primary evidence:** [P0-C audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md), [INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md](INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
 
+### 2.5 Rebuild first-event flush is deferred behind a one-second timer
+
+Original 1.72 selects an immediate source flush path when the first event creates that source's header and first row. Later flushes use the source's event timestamp and a strict one-second threshold. The rebuild's `RecordingWriter.create()` writes the header into a 64 KiB `BufferedWriter`; `writeRow()` appends the first row but does not flush. `RecordingService` schedules its first all-writer flush for 1,000 ms after startup. A process death before that first callback can therefore discard the entire buffered header/first row even though the `RecordingWriter.rows` counter has incremented in memory.
+
+The reproducible [first-event flush-window audit](REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md) pins the rebuild source lines and compares the original 1.72 writer report. Its JDK 21 probe writes the same small header/row through a 65,536-character `BufferedWriter`: file length is 0 before flush, positive after flush, and remains 0 after an abrupt `Runtime.halt()` before flush.
+
+**Impact boundary:** the JDK probe demonstrates the writer-buffer mechanism and abrupt JVM process exit. It is not an Android device observation, a real Android process-kill test or a power-cut/fsync test. Normal stop explicitly flushes, so the finding is the startup interval before the first timer or another explicit flush.
+
+**Required correction/test:** issue an explicit first-row persistence flush per source, or otherwise guarantee a bounded initial persistence barrier before reporting recording as actively recording. Keep that I/O off sensor callbacks where necessary by using a serialized writer executor. Add an abrupt child-process test plus a service scheduler fixture proving the first accepted event is flushed without waiting solely for the periodic timer.
+
 ## 3. Fixture execution tiers
 
 Not all failures should be provoked on a retail handset.
@@ -119,6 +129,7 @@ The following suite can be implemented without Robolectric if service coordinati
 | HD-12 | Metadata replacement fails | Previous snapshot remains readable or the recording is visibly incomplete; failure is surfaced |
 | HD-13 | CSV cell includes comma, quote, CR/LF and Unicode | Serializer emits parseable CSV and preserves the documented column contract |
 | HD-14 | Close is called repeatedly or after a prior close failure | Close is idempotent; original failure is not lost or overwritten |
+| HD-15 | Process halts after a source's first accepted row but before the first 1 s service flush | First header/row are already persisted by the required initial flush; no accepted row exists only in the Java writer buffer |
 
 The P0-A report defines writer ownership and stop barriers; P0-B defines checkpoint/session transitions; P0-C defines recovery and metadata semantics. Implement those ownership/state seams before adding tests around a monolithic Android Service.
 
@@ -147,6 +158,7 @@ The P0-A report defines writer ownership and stop barriers; P0-B defines checkpo
 ### RT-04 — failure and durability
 
 - Inject disk-full, partial write, missing native UUID, OutputStream.close failure and checkpoint/stop process death.
+- Kill the rebuild immediately after a source's first accepted event but before the first 1 s flusher callback; compare pre-kill CSV bytes and recovered incomplete-recording visibility against the original first-event flush path.
 - Compare exact file sizes, hashes, row tails, catalogue state and all cleanup resources.
 - Mark sudden power-loss durability UNTESTED unless a controlled power-cut environment is used.
 
