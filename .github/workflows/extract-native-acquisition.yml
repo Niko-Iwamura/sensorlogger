@@ -204,6 +204,7 @@ jobs:
           path: |
             output/native-acquisition-smali/
             output/native-zip-smali/
+            output/native-zstd-smali/
           if-no-files-found: error
           retention-days: 30
 
@@ -214,7 +215,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           evidence_dir="$RUNNER_TEMP/native-smali-172"
           mkdir -p "$evidence_dir"
-          cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"\n          cp -a output/native-zstd-smali/1.72 "$evidence_dir/zstd"
+          cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"
+          cp -a output/native-zstd-smali/1.72 "$evidence_dir/zstd"
           python3 - "$evidence_dir/acquisition" "$evidence_dir/METHOD_INDEX.md" <<'PY'
           from pathlib import Path
           import re, sys
