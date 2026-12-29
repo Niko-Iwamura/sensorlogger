@@ -2,7 +2,7 @@
 
 **Status date:** 2026-12-29  
 **Working branch:** `inspect-original-apks`  
-**Last reviewed analysis branch HEAD before this status update:** `93f21a3ba216f2daf2babd7758892f883bff0d9f`  
+**Last reviewed analysis branch HEAD before this status update:** `bb7a234be5997afee194ab2072e3a43f77b0e3aa`  
 **Reference application:** Sensor Logger Android 1.72 only  
 **Purpose:** Track the completeness of reverse engineering for the local-only native Kotlin rebuild.
 
@@ -14,7 +14,7 @@ The rebuild-side P0-A source audit is now pinned in [P0A_REBUILD_WRITER_CLEANUP_
 
 The validation policy is now explicit in [DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md): preserve structural/data integrity and actual OS/API/filesystem/resource constraints; discard arbitrary count, length, preset, range and truncation caps. Older rebuild recommendations that copied source limits have been corrected.
 
-The RT-01 start/event-admission/stop work now has a focused [runtime validation matrix](RT01_START_EVENT_STOP_VALIDATION_1.72.md) and a guided [ADB capture helper](scripts/capture_rt01_matrix.sh). The helper covers normal first-row capture, immediate stop, rapid duplicate start, stop under load and background/resume; registration-result injection, writer-close rejection and listener-removal interleaving are explicitly separated as instrumented-only cases. The new [RT-01 Actions validation](../.github/workflows/validate-rt01-capture.yml) passed Bash syntax validation and ShellCheck in [run 1](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52452005211). No original-device fixture was executed; RT-01 remains runtime-open until CSV/media artifacts and observations are reviewed.
+The RT-01 start/event-admission/stop work now has a focused [runtime validation matrix](RT01_START_EVENT_STOP_VALIDATION_1.72.md) and a guided [ADB capture helper](scripts/capture_rt01_matrix.sh). The helper covers normal first-row capture, immediate stop, rapid duplicate start, stop under load and background/resume; registration-result injection, writer-close rejection and listener-removal interleaving are explicitly separated as instrumented-only cases. The new [RT-01 Actions validation](../.github/workflows/validate-rt01-capture.yml) passed Bash syntax validation and ShellCheck in [run 1](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52452005211) and final-revision [run 3](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52452175640). The existing active-settings trace also passed as [run 38](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52451968350). No original-device fixture was executed; RT-01 remains runtime-open until CSV/media artifacts and observations are reviewed.
 
 It is **not yet a complete parity specification**. A new source-to-source audit now compares the original 1.72 recording/persistence contracts with the Kotlin implementation on `rebuild-v3.1-parity`. It identifies concrete gaps in writer resource cleanup, event/stop serialization, checkpoint and segment rotation, pending-buffer/backpressure behavior under load, metadata lifecycle, interrupted-recording discovery and the end callback's success-only/unawaited resource teardown. The rebuild should use resource-aware backpressure, not copy an arbitrary source-side quota. The immediate work order is recording integrity and persistence first, then deterministic failure/crash fixtures. Export polish follows; MCP is explicitly deferred to the very last stage. Static findings are not runtime validation.
 
