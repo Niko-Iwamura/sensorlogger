@@ -81,9 +81,15 @@ def main() -> None:
 
     writer = show(args.source_ref, writer_path)
     service = show(args.source_ref, service_path)
+    root_channels_path = "app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt"
+    su_path = "app/src/main/java/com/zcode/sensorlogger/core/Su.kt"
+    root_channels = show(args.source_ref, root_channels_path)
+    su = show(args.source_ref, su_path)
     blueprint = show(args.source_ref, blueprint_path)
     writer_lines = writer.splitlines()
     service_lines = service.splitlines()
+    root_channel_lines = root_channels.splitlines()
+    su_lines = su.splitlines()
 
     writer_blob = blob_sha(args.source_ref, writer_path)
     service_blob = blob_sha(args.source_ref, service_path)
@@ -144,6 +150,43 @@ def main() -> None:
         n for n in range(stop_decl, len(service_lines) + 1)
         if "writers.values.forEach { it.close() }" in service_lines[n - 1]
     )
+    writer_failure_scan = next(
+        n for n in range(close_all, len(service_lines) + 1)
+        if "writers.values.firstNotNullOfOrNull { it.ioFailure }" in service_lines[n - 1]
+    )
+    writers_clear = next(
+        n for n in range(writer_failure_scan, len(service_lines) + 1)
+        if service_lines[n - 1].strip() == "writers.clear()"
+    )
+    stop_barrier_present = any(
+        "isAlive" in service_lines[n - 1] or "join(" in service_lines[n - 1]
+        for n in range(join_line + 1, flush_all)
+    )
+
+    poll_root_start = find_line(service_lines, lambda s: s.strip() == "private fun pollRootChannels() {")
+    poll_sample = next(
+        n for n in range(poll_root_start, len(service_lines) + 1)
+        if "RootChannels.sample(key)" in service_lines[n - 1]
+    )
+    poll_write = next(
+        n for n in range(poll_sample, len(service_lines) + 1)
+        if "writers[key]?.writeRow(values)" in service_lines[n - 1]
+    )
+    poll_row = next(
+        n for n in range(poll_write, len(service_lines) + 1)
+        if "row(key)" in service_lines[n - 1]
+    )
+    root_run_line = find_line(
+        root_channel_lines, lambda s: "Su.run(cmd, true, 4000)" in s
+    )
+    su_timeout_sleep = find_line(su_lines, lambda s: "Thread.sleep(timeoutMs)" in s)
+    su_timeout_destroy = find_line(su_lines, lambda s: "p.destroy()" in s)
+    if not join_line < flush_all < manifest_line < close_all < writer_failure_scan < writers_clear:
+        raise AssertionError("Stop finalization order changed; revise the poller-race audit.")
+    if not poll_root_start < poll_sample < poll_write < poll_row:
+        raise AssertionError("Root poll sample/write/row sequence changed.")
+    if stop_barrier_present:
+        raise AssertionError("A post-join producer-termination barrier is now present; revisit this finding.")
 
     location_start = find_line(service_lines, lambda s: s.strip() == "val locDef = locationDef")
     gps_request = next(n for n in range(location_start, len(service_lines) + 1) if "LocationManager.GPS_PROVIDER" in service_lines[n - 1])
@@ -227,6 +270,27 @@ RecordingService.stopRecording() begins at line {stop_decl}. The current method 
 
 The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership.
 
+## Additional finding — in-flight root poll can cross the manifest and failure-scan boundary
+
+The current root poll path is statically linked as follows:
+
+- `pollRootChannels()` starts at line {poll_root_start}; its per-key sample call is line {poll_sample}, the writer lookup/write is line {poll_write}, and the service-level `row(key)` count update is line {poll_row}.
+- `RootChannels.run` delegates each channel command to `Su.run(cmd, true, 4000)` at `RootChannels.kt#L{root_run_line}`. The timeout implementation starts a killer thread that sleeps for the configured timeout (line {su_timeout_sleep}) and destroys the process at line {su_timeout_destroy}; the caller still reads/waits for process termination before returning.
+- Stop calls `pt.join(1500)` at line {join_line}. Between that timed join and the first writer flush at line {flush_all}, there is no second join or `isAlive` barrier (**barrier present: {stop_barrier_present}**).
+- The stop finalization sequence is: flush {flush_all}, write manifest {manifest_line}, close writers {close_all}, scan `ioFailure` {writer_failure_scan}, then clear `writers` {writers_clear}.
+
+A single root command has a configured four-second timeout, already longer than the 1.5-second join; a poll pass can execute multiple channel commands sequentially. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
+
+That permits several timing-dependent outcomes:
+
+1. If the poll result writes after the manifest snapshot but before close, the subsequent close may flush the late row into the CSV while the manifest still has the earlier row/byte count.
+2. If the poll result reaches a writer after that writer has been closed but before the active map is cleared, `RecordingWriter.writeRow` can retain an `IOException`; because the service-level failure scan may already have run, that late failure can miss the incomplete-recording decision.
+3. If the result returns only after `writers.clear()`, the writer lookup is null, but the caller still executes `row(key)`; this can update the in-memory service counter after finalization.
+
+These are possible interleavings implied by the source order, not claims that every stop produces one. Per-writer synchronization serializes individual `writeRow/flush/close` calls, but it does not make the entire poll→manifest→close→failure-scan operation atomic or establish producer quiescence.
+
+**Required correction/test:** do not publish a final manifest, close writers or scan the terminal failure set until the poller is actually terminated or its in-flight work is explicitly joined/drained. On shutdown deadline expiry, mark the recording incomplete and retain a diagnostic; do not silently continue as completed. Extend HD-05 with a blocked root sample released after the 1.5-second join and assert no late row/error escapes finalization. Add a manifest fixture that proves the manifest counts equal the final closed CSV bytes/rows.
+
 ## Additional finding — Location provider registration has no partial rollback
 
 The current Service registers GPS first (line {gps_request}) and Network second (line {network_request}) in the same `try` block. A `SecurityException` from the second request enters the shared catch at line {location_catch}; the catch removes the Location writer at line {location_writer_remove}, but a source-block check finds `removeUpdates(this)` in that catch: **{location_cleanup}**. The eventual stop-time cleanup does call `removeUpdates(this)` at line {stop_location_cleanup}.
@@ -260,6 +324,9 @@ The larger P0-A requirements remain: writer ownership across source rejection, p
     print(f"Kotlin/app implementation changes: {len(implementation_changes)}")
     print(f"BufferedWriter probe: {probe_output}")
     print(f"Location partial rollback present: {location_cleanup}")
+    print(f"Root command timeout line: {root_run_line} (4000 ms)")
+    print(f"Post-join stop barrier present: {stop_barrier_present}")
+    print(f"Poller write/manifest/close/failure-scan order: {poll_write}/{manifest_line}/{close_all}/{writer_failure_scan}")
 
 
 if __name__ == "__main__":
