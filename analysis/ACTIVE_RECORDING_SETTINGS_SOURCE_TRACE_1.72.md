@@ -24016,7 +24016,7 @@ The following windows are retained intact so that callers, guards, state setters
    531205:             r7['setProximityLock'] = r3;
 ~~~
 
-### Potential module-295 assignment context; distinguish ordinary numeric constants from Metro registration — pseudo-source 146,990–147,085
+### Metro module-295 registration and full imported-module factory; identify its exports and default codec object — pseudo-source 146,990–147,900
 
 ~~~text
    146990:                 r1 = '\n\nURL: ';
@@ -24115,6 +24115,821 @@ The following windows are retained intact so that callers, guards, state setters
    147083:         r5 = 'ActivityIndicator';
    147084:         r4 = function() { // Original name: get ActivityIndicator, environment: r1
    147085:             r2 = _closure0_slot0;
+   147086:             r1 = _closure0_slot1;
+   147087:             r1 = r1[r2];
+   147088:             r0 = undefined;
+   147089:             r1 = r2.bind(r0)(r1);
+   147090:             r1 = r1.default;
+   147091:             return r1;
+   147092:         };
+   147093:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147094:         r5 = 'Button';
+   147095:         r4 = function() { // Original name: get Button, environment: r1
+   147096:             r2 = _closure0_slot0;
+   147097:             r1 = _closure0_slot1;
+   147098:             r1 = r1[r3];
+   147099:             r0 = undefined;
+   147100:             r1 = r2.bind(r0)(r1);
+   147101:             r1 = r1.default;
+   147102:             return r1;
+   147103:         };
+   147104:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147105:         r5 = 'DrawerLayoutAndroid';
+   147106:         r4 = function() { // Original name: get DrawerLayoutAndroid, environment: r1
+   147107:             r4 = _closure0_slot2;
+   147108:             r3 = "DrawerLayoutAndroid is deprecated and will be removed in a future release. Use 'react-native-drawer-layout' instead. See https://reactnavigation.org/docs/drawer-layout/";
+   147109:             r2 = 'drawer-layout-android-deprecated';
+   147110:             r0 = undefined;
+   147111:             r2 = r4.bind(r0)(r2, r3);
+   147112:             r2 = _closure0_slot0;
+   147113:             r1 = _closure0_slot1;
+   147114:             r1 = r1[r4];
+   147115:             r1 = r2.bind(r0)(r1);
+   147116:             r1 = r1.default;
+   147117:             return r1;
+   147118:         };
+   147119:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147120:         r5 = 'EventEmitter';
+   147121:         r4 = function() { // Original name: get EventEmitter, environment: r1
+   147122:             r2 = _closure0_slot0;
+   147123:             r1 = _closure0_slot1;
+   147124:             r1 = r1[r5];
+   147125:             r0 = undefined;
+   147126:             r1 = r2.bind(r0)(r1);
+   147127:             r1 = r1.default;
+   147128:             return r1;
+   147129:         };
+   147130:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147131:         r5 = 'FlatList';
+   147132:         r4 = function() { // Original name: get FlatList, environment: r1
+   147133:             r2 = _closure0_slot0;
+   147134:             r1 = _closure0_slot1;
+   147135:             r1 = r1[r6];
+   147136:             r0 = undefined;
+   147137:             r1 = r2.bind(r0)(r1);
+   147138:             r1 = r1.default;
+   147139:             return r1;
+   147140:         };
+   147141:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147142:         r5 = 'Image';
+   147143:         r4 = function() { // Original name: get Image, environment: r1
+   147144:             r2 = _closure0_slot0;
+   147145:             r1 = _closure0_slot1;
+   147146:             r1 = r1[r7];
+   147147:             r0 = undefined;
+   147148:             r1 = r2.bind(r0)(r1);
+   147149:             r1 = r1.default;
+   147150:             return r1;
+   147151:         };
+   147152:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147153:         r5 = 'ImageBackground';
+   147154:         r4 = function() { // Original name: get ImageBackground, environment: r1
+   147155:             r4 = _closure0_slot2;
+   147156:             r3 = 'ImageBackground is deprecated and will be removed in a future release. Use a View with an absolutely positioned Image instead. See https://reactnative.dev/docs/imagebackground';
+   147157:             r2 = 'image-background-deprecated';
+   147158:             r0 = undefined;
+   147159:             r2 = r4.bind(r0)(r2, r3);
+   147160:             r2 = _closure0_slot0;
+   147161:             r1 = _closure0_slot1;
+   147162:             r1 = r1[r8];
+   147163:             r1 = r2.bind(r0)(r1);
+   147164:             r1 = r1.default;
+   147165:             return r1;
+   147166:         };
+   147167:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147168:         r5 = 'InputAccessoryView';
+   147169:         r4 = function() { // Original name: get InputAccessoryView, environment: r1
+   147170:             r4 = _closure0_slot2;
+   147171:             r3 = 'InputAccessoryView is deprecated and will be removed in a future release.';
+   147172:             r2 = 'input-accessory-view-deprecated';
+   147173:             r0 = undefined;
+   147174:             r2 = r4.bind(r0)(r2, r3);
+   147175:             r2 = _closure0_slot0;
+   147176:             r1 = _closure0_slot1;
+   147177:             r1 = r1[r9];
+   147178:             r1 = r2.bind(r0)(r1);
+   147179:             r1 = r1.default;
+   147180:             return r1;
+   147181:         };
+   147182:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147183:         r5 = 'KeyboardAvoidingView';
+   147184:         r4 = function() { // Original name: get KeyboardAvoidingView, environment: r1
+   147185:             r2 = _closure0_slot0;
+   147186:             r1 = _closure0_slot1;
+   147187:             r1 = r1[r10];
+   147188:             r0 = undefined;
+   147189:             r1 = r2.bind(r0)(r1);
+   147190:             r1 = r1.default;
+   147191:             return r1;
+   147192:         };
+   147193:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147194:         r5 = 'experimental_LayoutConformance';
+   147195:         r4 = function() { // Original name: get experimental_LayoutConformance, environment: r1
+   147196:             r2 = _closure0_slot0;
+   147197:             r1 = _closure0_slot1;
+   147198:             r1 = r1[r11];
+   147199:             r0 = undefined;
+   147200:             r1 = r2.bind(r0)(r1);
+   147201:             r1 = r1.default;
+   147202:             return r1;
+   147203:         };
+   147204:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147205:         r5 = 'Modal';
+   147206:         r4 = function() { // Original name: get Modal, environment: r1
+   147207:             r2 = _closure0_slot0;
+   147208:             r1 = _closure0_slot1;
+   147209:             r1 = r1[r12];
+   147210:             r0 = undefined;
+   147211:             r1 = r2.bind(r0)(r1);
+   147212:             r1 = r1.default;
+   147213:             return r1;
+   147214:         };
+   147215:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147216:         r5 = 'unstable_NativeText';
+   147217:         r4 = function() { // Original name: get unstable_NativeText, environment: r1
+   147218:             r2 = _closure0_slot0;
+   147219:             r1 = _closure0_slot1;
+   147220:             r1 = r1[r13];
+   147221:             r0 = undefined;
+   147222:             r1 = r2.bind(r0)(r1);
+   147223:             r1 = r1.NativeText;
+   147224:             return r1;
+   147225:         };
+   147226:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147227:         r5 = 'unstable_NativeView';
+   147228:         r4 = function() { // Original name: get unstable_NativeView, environment: r1
+   147229:             r2 = _closure0_slot0;
+   147230:             r1 = _closure0_slot1;
+   147231:             r1 = r1[r14];
+   147232:             r0 = undefined;
+   147233:             r1 = r2.bind(r0)(r1);
+   147234:             r1 = r1.default;
+   147235:             return r1;
+   147236:         };
+   147237:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147238:         r5 = 'Pressable';
+   147239:         r4 = function() { // Original name: get Pressable, environment: r1
+   147240:             r2 = _closure0_slot0;
+   147241:             r1 = _closure0_slot1;
+   147242:             r1 = r1[r15];
+   147243:             r0 = undefined;
+   147244:             r1 = r2.bind(r0)(r1);
+   147245:             r1 = r1.default;
+   147246:             return r1;
+   147247:         };
+   147248:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147249:         r5 = 'ProgressBarAndroid';
+   147250:         r4 = function() { // Original name: get ProgressBarAndroid, environment: r1
+   147251:             r4 = _closure0_slot2;
+   147252:             r3 = "ProgressBarAndroid has been extracted from react-native core and will be removed in a future release. It can now be installed and imported from '@react-native-community/progress-bar-android' instead of 'react-native'. See https://github.com/react-native-progress-view/progress-bar-android";
+   147253:             r2 = 'progress-bar-android-moved';
+   147254:             r0 = undefined;
+   147255:             r2 = r4.bind(r0)(r2, r3);
+   147256:             r2 = _closure0_slot0;
+   147257:             r1 = _closure0_slot1;
+   147258:             r1 = r1[r16];
+   147259:             r1 = r2.bind(r0)(r1);
+   147260:             r1 = r1.default;
+   147261:             return r1;
+   147262:         };
+   147263:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147264:         r5 = 'RefreshControl';
+   147265:         r4 = function() { // Original name: get RefreshControl, environment: r1
+   147266:             r2 = _closure0_slot0;
+   147267:             r1 = _closure0_slot1;
+   147268:             r1 = r1[r17];
+   147269:             r0 = undefined;
+   147270:             r1 = r2.bind(r0)(r1);
+   147271:             r1 = r1.default;
+   147272:             return r1;
+   147273:         };
+   147274:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147275:         r5 = 'SafeAreaView';
+   147276:         r4 = function() { // Original name: get SafeAreaView, environment: r1
+   147277:             r4 = _closure0_slot2;
+   147278:             r3 = "SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context";
+   147279:             r2 = 'safe-area-view-deprecated';
+   147280:             r0 = undefined;
+   147281:             r2 = r4.bind(r0)(r2, r3);
+   147282:             r2 = _closure0_slot0;
+   147283:             r1 = _closure0_slot1;
+   147284:             r1 = r1[r18];
+   147285:             r1 = r2.bind(r0)(r1);
+   147286:             r1 = r1.default;
+   147287:             return r1;
+   147288:         };
+   147289:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147290:         r5 = 'ScrollView';
+   147291:         r4 = function() { // Original name: get ScrollView, environment: r1
+   147292:             r2 = _closure0_slot0;
+   147293:             r1 = _closure0_slot1;
+   147294:             r1 = r1[r19];
+   147295:             r0 = undefined;
+   147296:             r1 = r2.bind(r0)(r1);
+   147297:             r1 = r1.default;
+   147298:             return r1;
+   147299:         };
+   147300:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147301:         r5 = 'SectionList';
+   147302:         r4 = function() { // Original name: get SectionList, environment: r1
+   147303:             r2 = _closure0_slot0;
+   147304:             r1 = _closure0_slot1;
+   147305:             r1 = r1[r20];
+   147306:             r0 = undefined;
+   147307:             r1 = r2.bind(r0)(r1);
+   147308:             r1 = r1.default;
+   147309:             return r1;
+   147310:         };
+   147311:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147312:         r5 = 'StatusBar';
+   147313:         r4 = function() { // Original name: get StatusBar, environment: r1
+   147314:             r2 = _closure0_slot0;
+   147315:             r1 = _closure0_slot1;
+   147316:             r1 = r1[r21];
+   147317:             r0 = undefined;
+   147318:             r1 = r2.bind(r0)(r1);
+   147319:             r1 = r1.default;
+   147320:             return r1;
+   147321:         };
+   147322:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147323:         r5 = 'Switch';
+   147324:         r4 = function() { // Original name: get Switch, environment: r1
+   147325:             r2 = _closure0_slot0;
+   147326:             r1 = _closure0_slot1;
+   147327:             r1 = r1[r22];
+   147328:             r0 = undefined;
+   147329:             r1 = r2.bind(r0)(r1);
+   147330:             r1 = r1.default;
+   147331:             return r1;
+   147332:         };
+   147333:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147334:         r5 = 'Text';
+   147335:         r4 = function() { // Original name: get Text, environment: r1
+   147336:             r2 = _closure0_slot0;
+   147337:             r1 = _closure0_slot1;
+   147338:             r1 = r1[r23];
+   147339:             r0 = undefined;
+   147340:             r1 = r2.bind(r0)(r1);
+   147341:             r1 = r1.default;
+   147342:             return r1;
+   147343:         };
+   147344:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147345:         r5 = 'unstable_TextAncestorContext';
+   147346:         r4 = function() { // Original name: get unstable_TextAncestorContext, environment: r1
+   147347:             r2 = _closure0_slot0;
+   147348:             r1 = _closure0_slot1;
+   147349:             r1 = r1[r24];
+   147350:             r0 = undefined;
+   147351:             r1 = r2.bind(r0)(r1);
+   147352:             r1 = r1.default;
+   147353:             return r1;
+   147354:         };
+   147355:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147356:         r5 = 'TextInput';
+   147357:         r4 = function() { // Original name: get TextInput, environment: r1
+   147358:             r2 = _closure0_slot0;
+   147359:             r1 = _closure0_slot1;
+   147360:             r1 = r1[r25];
+   147361:             r0 = undefined;
+   147362:             r1 = r2.bind(r0)(r1);
+   147363:             r1 = r1.default;
+   147364:             return r1;
+   147365:         };
+   147366:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147367:         r5 = 'TouchableHighlight';
+   147368:         r4 = function() { // Original name: get TouchableHighlight, environment: r1
+   147369:             r2 = _closure0_slot0;
+   147370:             r1 = _closure0_slot1;
+   147371:             r1 = r1[r26];
+   147372:             r0 = undefined;
+   147373:             r1 = r2.bind(r0)(r1);
+   147374:             r1 = r1.default;
+   147375:             return r1;
+   147376:         };
+   147377:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147378:         r5 = 'TouchableNativeFeedback';
+   147379:         r4 = function() { // Original name: get TouchableNativeFeedback, environment: r1
+   147380:             r2 = _closure0_slot0;
+   147381:             r1 = _closure0_slot1;
+   147382:             r1 = r1[r27];
+   147383:             r0 = undefined;
+   147384:             r1 = r2.bind(r0)(r1);
+   147385:             r1 = r1.default;
+   147386:             return r1;
+   147387:         };
+   147388:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147389:         r5 = 'TouchableOpacity';
+   147390:         r4 = function() { // Original name: get TouchableOpacity, environment: r1
+   147391:             r2 = _closure0_slot0;
+   147392:             r1 = _closure0_slot1;
+   147393:             r1 = r1[r28];
+   147394:             r0 = undefined;
+   147395:             r1 = r2.bind(r0)(r1);
+   147396:             r1 = r1.default;
+   147397:             return r1;
+   147398:         };
+   147399:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147400:         r5 = 'TouchableWithoutFeedback';
+   147401:         r4 = function() { // Original name: get TouchableWithoutFeedback, environment: r1
+   147402:             r2 = _closure0_slot0;
+   147403:             r1 = _closure0_slot1;
+   147404:             r1 = r1[r29];
+   147405:             r0 = undefined;
+   147406:             r1 = r2.bind(r0)(r1);
+   147407:             r1 = r1.default;
+   147408:             return r1;
+   147409:         };
+   147410:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147411:         r5 = 'View';
+   147412:         r4 = function() { // Original name: get View, environment: r1
+   147413:             r2 = _closure0_slot0;
+   147414:             r1 = _closure0_slot1;
+   147415:             r1 = r1[r30];
+   147416:             r0 = undefined;
+   147417:             r1 = r2.bind(r0)(r1);
+   147418:             r1 = r1.default;
+   147419:             return r1;
+   147420:         };
+   147421:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147422:         r5 = 'VirtualizedList';
+   147423:         r4 = function() { // Original name: get VirtualizedList, environment: r1
+   147424:             r2 = _closure0_slot0;
+   147425:             r1 = _closure0_slot1;
+   147426:             r1 = r1[r31];
+   147427:             r0 = undefined;
+   147428:             r1 = r2.bind(r0)(r1);
+   147429:             r1 = r1.default;
+   147430:             return r1;
+   147431:         };
+   147432:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147433:         r5 = 'VirtualizedSectionList';
+   147434:         r4 = function() { // Original name: get VirtualizedSectionList, environment: r1
+   147435:             r2 = _closure0_slot0;
+   147436:             r1 = _closure0_slot1;
+   147437:             r1 = r1[r32];
+   147438:             r0 = undefined;
+   147439:             r1 = r2.bind(r0)(r1);
+   147440:             r1 = r1.default;
+   147441:             return r1;
+   147442:         };
+   147443:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147444:         r5 = 'unstable_VirtualView';
+   147445:         r4 = function() { // Original name: get unstable_VirtualView, environment: r1
+   147446:             r2 = _closure0_slot0;
+   147447:             r1 = _closure0_slot1;
+   147448:             r1 = r1[r33];
+   147449:             r0 = undefined;
+   147450:             r1 = r2.bind(r0)(r1);
+   147451:             r1 = r1.default;
+   147452:             return r1;
+   147453:         };
+   147454:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147455:         r5 = 'unstable_VirtualArray';
+   147456:         r4 = function() { // Original name: get unstable_VirtualArray, environment: r1
+   147457:             r2 = _closure0_slot0;
+   147458:             r1 = _closure0_slot1;
+   147459:             r1 = r1[r34];
+   147460:             r0 = undefined;
+   147461:             r1 = r2.bind(r0)(r1);
+   147462:             r1 = r1.VirtualArray;
+   147463:             return r1;
+   147464:         };
+   147465:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147466:         r5 = 'unstable_createVirtualCollectionView';
+   147467:         r4 = function() { // Original name: get unstable_createVirtualCollectionView, environment: r1
+   147468:             r2 = _closure0_slot0;
+   147469:             r1 = _closure0_slot1;
+   147470:             r1 = r1[r35];
+   147471:             r0 = undefined;
+   147472:             r1 = r2.bind(r0)(r1);
+   147473:             r1 = r1.createVirtualCollectionView;
+   147474:             return r1;
+   147475:         };
+   147476:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147477:         r5 = 'unstable_VirtualColumn';
+   147478:         r4 = function() { // Original name: get unstable_VirtualColumn, environment: r1
+   147479:             r2 = _closure0_slot0;
+   147480:             r1 = _closure0_slot1;
+   147481:             r1 = r1[r36];
+   147482:             r0 = undefined;
+   147483:             r1 = r2.bind(r0)(r1);
+   147484:             r1 = r1.default;
+   147485:             return r1;
+   147486:         };
+   147487:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147488:         r5 = 'unstable_VirtualColumnGenerator';
+   147489:         r4 = function() { // Original name: get unstable_VirtualColumnGenerator, environment: r1
+   147490:             r2 = _closure0_slot0;
+   147491:             r1 = _closure0_slot1;
+   147492:             r1 = r1[r37];
+   147493:             r0 = undefined;
+   147494:             r1 = r2.bind(r0)(r1);
+   147495:             r1 = r1.default;
+   147496:             return r1;
+   147497:         };
+   147498:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147499:         r5 = 'unstable_VirtualRow';
+   147500:         r4 = function() { // Original name: get unstable_VirtualRow, environment: r1
+   147501:             r2 = _closure0_slot0;
+   147502:             r1 = _closure0_slot1;
+   147503:             r1 = r1[r38];
+   147504:             r0 = undefined;
+   147505:             r1 = r2.bind(r0)(r1);
+   147506:             r1 = r1.default;
+   147507:             return r1;
+   147508:         };
+   147509:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147510:         r5 = 'unstable_getScrollParent';
+   147511:         r4 = function() { // Original name: get unstable_getScrollParent, environment: r1
+   147512:             r2 = _closure0_slot0;
+   147513:             r1 = _closure0_slot1;
+   147514:             r1 = r1[r39];
+   147515:             r0 = undefined;
+   147516:             r1 = r2.bind(r0)(r1);
+   147517:             r1 = r1.default;
+   147518:             return r1;
+   147519:         };
+   147520:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147521:         r5 = 'unstable_DEFAULT_INITIAL_NUM_TO_RENDER';
+   147522:         r4 = function() { // Original name: get unstable_DEFAULT_INITIAL_NUM_TO_RENDER, environment: r1
+   147523:             r2 = _closure0_slot0;
+   147524:             r1 = _closure0_slot1;
+   147525:             r1 = r1[r40];
+   147526:             r0 = undefined;
+   147527:             r1 = r2.bind(r0)(r1);
+   147528:             r1 = r1.DEFAULT_INITIAL_NUM_TO_RENDER;
+   147529:             return r1;
+   147530:         };
+   147531:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147532:         r5 = 'AccessibilityInfo';
+   147533:         r4 = function() { // Original name: get AccessibilityInfo, environment: r1
+   147534:             r2 = _closure0_slot0;
+   147535:             r1 = _closure0_slot1;
+   147536:             r1 = r1[r41];
+   147537:             r0 = undefined;
+   147538:             r1 = r2.bind(r0)(r1);
+   147539:             r1 = r1.default;
+   147540:             return r1;
+   147541:         };
+   147542:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147543:         r5 = 'ActionSheetIOS';
+   147544:         r4 = function() { // Original name: get ActionSheetIOS, environment: r1
+   147545:             r2 = _closure0_slot0;
+   147546:             r1 = _closure0_slot1;
+   147547:             r1 = r1[r42];
+   147548:             r0 = undefined;
+   147549:             r1 = r2.bind(r0)(r1);
+   147550:             r1 = r1.default;
+   147551:             return r1;
+   147552:         };
+   147553:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147554:         r5 = 'Alert';
+   147555:         r4 = function() { // Original name: get Alert, environment: r1
+   147556:             r2 = _closure0_slot0;
+   147557:             r1 = _closure0_slot1;
+   147558:             r1 = r1[r43];
+   147559:             r0 = undefined;
+   147560:             r1 = r2.bind(r0)(r1);
+   147561:             r1 = r1.default;
+   147562:             return r1;
+   147563:         };
+   147564:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147565:         r5 = 'Animated';
+   147566:         r4 = function() { // Original name: get Animated, environment: r1
+   147567:             r2 = _closure0_slot0;
+   147568:             r1 = _closure0_slot1;
+   147569:             r1 = r1[r44];
+   147570:             r0 = undefined;
+   147571:             r1 = r2.bind(r0)(r1);
+   147572:             r1 = r1.default;
+   147573:             return r1;
+   147574:         };
+   147575:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147576:         r5 = 'Appearance';
+   147577:         r4 = function() { // Original name: get Appearance, environment: r1
+   147578:             r2 = _closure0_slot0;
+   147579:             r1 = _closure0_slot1;
+   147580:             r1 = r1[r45];
+   147581:             r0 = undefined;
+   147582:             r1 = r2.bind(r0)(r1);
+   147583:             return r1;
+   147584:         };
+   147585:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147586:         r5 = 'AppRegistry';
+   147587:         r4 = function() { // Original name: get AppRegistry, environment: r1
+   147588:             r2 = _closure0_slot0;
+   147589:             r1 = _closure0_slot1;
+   147590:             r1 = r1[r46];
+   147591:             r0 = undefined;
+   147592:             r1 = r2.bind(r0)(r1);
+   147593:             r1 = r1.AppRegistry;
+   147594:             return r1;
+   147595:         };
+   147596:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147597:         r5 = 'AppState';
+   147598:         r4 = function() { // Original name: get AppState, environment: r1
+   147599:             r2 = _closure0_slot0;
+   147600:             r1 = _closure0_slot1;
+   147601:             r1 = r1[r47];
+   147602:             r0 = undefined;
+   147603:             r1 = r2.bind(r0)(r1);
+   147604:             r1 = r1.default;
+   147605:             return r1;
+   147606:         };
+   147607:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147608:         r5 = 'AssetRegistry';
+   147609:         r4 = function() { // Original name: get AssetRegistry, environment: r1
+   147610:             r2 = _closure0_slot0;
+   147611:             r1 = _closure0_slot1;
+   147612:             r1 = r1[r48];
+   147613:             r0 = undefined;
+   147614:             r1 = r2.bind(r0)(r1);
+   147615:             r1 = r1.AssetRegistry;
+   147616:             return r1;
+   147617:         };
+   147618:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147619:         r5 = 'BackHandler';
+   147620:         r4 = function() { // Original name: get BackHandler, environment: r1
+   147621:             r2 = _closure0_slot0;
+   147622:             r1 = _closure0_slot1;
+   147623:             r1 = r1[r49];
+   147624:             r0 = undefined;
+   147625:             r1 = r2.bind(r0)(r1);
+   147626:             r1 = r1.default;
+   147627:             return r1;
+   147628:         };
+   147629:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147630:         r5 = 'Clipboard';
+   147631:         r4 = function() { // Original name: get Clipboard, environment: r1
+   147632:             r4 = _closure0_slot2;
+   147633:             r3 = "Clipboard has been extracted from react-native core and will be removed in a future release. It can now be installed and imported from '@react-native-clipboard/clipboard' instead of 'react-native'. See https://github.com/react-native-clipboard/clipboard";
+   147634:             r2 = 'clipboard-moved';
+   147635:             r0 = undefined;
+   147636:             r2 = r4.bind(r0)(r2, r3);
+   147637:             r2 = _closure0_slot0;
+   147638:             r1 = _closure0_slot1;
+   147639:             r1 = r1[r50];
+   147640:             r1 = r2.bind(r0)(r1);
+   147641:             r1 = r1.default;
+   147642:             return r1;
+   147643:         };
+   147644:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147645:         r5 = 'codegenNativeCommands';
+   147646:         r4 = function() { // Original name: get codegenNativeCommands, environment: r1
+   147647:             r2 = _closure0_slot0;
+   147648:             r1 = _closure0_slot1;
+   147649:             r1 = r1[r51];
+   147650:             r0 = undefined;
+   147651:             r1 = r2.bind(r0)(r1);
+   147652:             r1 = r1.default;
+   147653:             return r1;
+   147654:         };
+   147655:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147656:         r5 = 'codegenNativeComponent';
+   147657:         r4 = function() { // Original name: get codegenNativeComponent, environment: r1
+   147658:             r2 = _closure0_slot0;
+   147659:             r1 = _closure0_slot1;
+   147660:             r1 = r1[r52];
+   147661:             r0 = undefined;
+   147662:             r1 = r2.bind(r0)(r1);
+   147663:             r1 = r1.default;
+   147664:             return r1;
+   147665:         };
+   147666:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147667:         r5 = 'DeviceEventEmitter';
+   147668:         r4 = function() { // Original name: get DeviceEventEmitter, environment: r1
+   147669:             r2 = _closure0_slot0;
+   147670:             r1 = _closure0_slot1;
+   147671:             r1 = r1[r53];
+   147672:             r0 = undefined;
+   147673:             r1 = r2.bind(r0)(r1);
+   147674:             r1 = r1.default;
+   147675:             return r1;
+   147676:         };
+   147677:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147678:         r5 = 'DeviceInfo';
+   147679:         r4 = function() { // Original name: get DeviceInfo, environment: r1
+   147680:             r2 = _closure0_slot0;
+   147681:             r1 = _closure0_slot1;
+   147682:             r1 = r1[r54];
+   147683:             r0 = undefined;
+   147684:             r1 = r2.bind(r0)(r1);
+   147685:             r1 = r1.default;
+   147686:             return r1;
+   147687:         };
+   147688:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147689:         r5 = 'DevMenu';
+   147690:         r4 = function() { // Original name: get DevMenu, environment: r1
+   147691:             r2 = _closure0_slot0;
+   147692:             r1 = _closure0_slot1;
+   147693:             r1 = r1[r55];
+   147694:             r0 = undefined;
+   147695:             r1 = r2.bind(r0)(r1);
+   147696:             r1 = r1.default;
+   147697:             return r1;
+   147698:         };
+   147699:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147700:         r5 = 'DevSettings';
+   147701:         r4 = function() { // Original name: get DevSettings, environment: r1
+   147702:             r2 = _closure0_slot0;
+   147703:             r1 = _closure0_slot1;
+   147704:             r1 = r1[r56];
+   147705:             r0 = undefined;
+   147706:             r1 = r2.bind(r0)(r1);
+   147707:             r1 = r1.default;
+   147708:             return r1;
+   147709:         };
+   147710:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147711:         r5 = 'Dimensions';
+   147712:         r4 = function() { // Original name: get Dimensions, environment: r1
+   147713:             r2 = _closure0_slot0;
+   147714:             r1 = _closure0_slot1;
+   147715:             r1 = r1[r57];
+   147716:             r0 = undefined;
+   147717:             r1 = r2.bind(r0)(r1);
+   147718:             r1 = r1.default;
+   147719:             return r1;
+   147720:         };
+   147721:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147722:         r5 = 'DynamicColorIOS';
+   147723:         r4 = function() { // Original name: get DynamicColorIOS, environment: r1
+   147724:             r2 = _closure0_slot0;
+   147725:             r1 = _closure0_slot1;
+   147726:             r1 = r1[r58];
+   147727:             r0 = undefined;
+   147728:             r1 = r2.bind(r0)(r1);
+   147729:             r1 = r1.DynamicColorIOS;
+   147730:             return r1;
+   147731:         };
+   147732:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147733:         r5 = 'Easing';
+   147734:         r4 = function() { // Original name: get Easing, environment: r1
+   147735:             r2 = _closure0_slot0;
+   147736:             r1 = _closure0_slot1;
+   147737:             r1 = r1[r59];
+   147738:             r0 = undefined;
+   147739:             r1 = r2.bind(r0)(r1);
+   147740:             r1 = r1.default;
+   147741:             return r1;
+   147742:         };
+   147743:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147744:         r5 = 'findNodeHandle';
+   147745:         r4 = function() { // Original name: get findNodeHandle, environment: r1
+   147746:             r2 = _closure0_slot0;
+   147747:             r1 = _closure0_slot1;
+   147748:             r1 = r1[r60];
+   147749:             r0 = undefined;
+   147750:             r1 = r2.bind(r0)(r1);
+   147751:             r1 = r1.findNodeHandle;
+   147752:             return r1;
+   147753:         };
+   147754:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147755:         r5 = 'I18nManager';
+   147756:         r4 = function() { // Original name: get I18nManager, environment: r1
+   147757:             r2 = _closure0_slot0;
+   147758:             r1 = _closure0_slot1;
+   147759:             r1 = r1[r61];
+   147760:             r0 = undefined;
+   147761:             r1 = r2.bind(r0)(r1);
+   147762:             r1 = r1.default;
+   147763:             return r1;
+   147764:         };
+   147765:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147766:         r5 = 'Keyboard';
+   147767:         r4 = function() { // Original name: get Keyboard, environment: r1
+   147768:             r2 = _closure0_slot0;
+   147769:             r1 = _closure0_slot1;
+   147770:             r1 = r1[r62];
+   147771:             r0 = undefined;
+   147772:             r1 = r2.bind(r0)(r1);
+   147773:             r1 = r1.default;
+   147774:             return r1;
+   147775:         };
+   147776:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147777:         r5 = 'LayoutAnimation';
+   147778:         r4 = function() { // Original name: get LayoutAnimation, environment: r1
+   147779:             r2 = _closure0_slot0;
+   147780:             r1 = _closure0_slot1;
+   147781:             r1 = r1[r63];
+   147782:             r0 = undefined;
+   147783:             r1 = r2.bind(r0)(r1);
+   147784:             r1 = r1.default;
+   147785:             return r1;
+   147786:         };
+   147787:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147788:         r5 = 'Linking';
+   147789:         r4 = function() { // Original name: get Linking, environment: r1
+   147790:             r2 = _closure0_slot0;
+   147791:             r1 = _closure0_slot1;
+   147792:             r1 = r1[r64];
+   147793:             r0 = undefined;
+   147794:             r1 = r2.bind(r0)(r1);
+   147795:             r1 = r1.default;
+   147796:             return r1;
+   147797:         };
+   147798:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147799:         r5 = 'LogBox';
+   147800:         r4 = function() { // Original name: get LogBox, environment: r1
+   147801:             r2 = _closure0_slot0;
+   147802:             r1 = _closure0_slot1;
+   147803:             r1 = r1[r65];
+   147804:             r0 = undefined;
+   147805:             r1 = r2.bind(r0)(r1);
+   147806:             r1 = r1.default;
+   147807:             return r1;
+   147808:         };
+   147809:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147810:         r5 = 'NativeAppEventEmitter';
+   147811:         r4 = function() { // Original name: get NativeAppEventEmitter, environment: r1
+   147812:             r2 = _closure0_slot0;
+   147813:             r1 = _closure0_slot1;
+   147814:             r1 = r1[r66];
+   147815:             r0 = undefined;
+   147816:             r1 = r2.bind(r0)(r1);
+   147817:             r1 = r1.default;
+   147818:             return r1;
+   147819:         };
+   147820:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147821:         r5 = 'NativeComponentRegistry';
+   147822:         r4 = function() { // Original name: get NativeComponentRegistry, environment: r1
+   147823:             r2 = _closure0_slot0;
+   147824:             r1 = _closure0_slot1;
+   147825:             r1 = r1[r67];
+   147826:             r0 = undefined;
+   147827:             r1 = r2.bind(r0)(r1);
+   147828:             return r1;
+   147829:         };
+   147830:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147831:         r5 = 'NativeEventEmitter';
+   147832:         r4 = function() { // Original name: get NativeEventEmitter, environment: r1
+   147833:             r2 = _closure0_slot0;
+   147834:             r1 = _closure0_slot1;
+   147835:             r1 = r1[r68];
+   147836:             r0 = undefined;
+   147837:             r1 = r2.bind(r0)(r1);
+   147838:             r1 = r1.default;
+   147839:             return r1;
+   147840:         };
+   147841:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147842:         r5 = 'NativeModules';
+   147843:         r4 = function() { // Original name: get NativeModules, environment: r1
+   147844:             r2 = _closure0_slot0;
+   147845:             r1 = _closure0_slot1;
+   147846:             r1 = r1[r69];
+   147847:             r0 = undefined;
+   147848:             r1 = r2.bind(r0)(r1);
+   147849:             r1 = r1.default;
+   147850:             return r1;
+   147851:         };
+   147852:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147853:         r5 = 'Networking';
+   147854:         r4 = function() { // Original name: get Networking, environment: r1
+   147855:             r2 = _closure0_slot0;
+   147856:             r1 = _closure0_slot1;
+   147857:             r1 = r1[r70];
+   147858:             r0 = undefined;
+   147859:             r1 = r2.bind(r0)(r1);
+   147860:             r1 = r1.default;
+   147861:             return r1;
+   147862:         };
+   147863:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147864:         r5 = 'PanResponder';
+   147865:         r4 = function() { // Original name: get PanResponder, environment: r1
+   147866:             r2 = _closure0_slot0;
+   147867:             r1 = _closure0_slot1;
+   147868:             r1 = r1[r71];
+   147869:             r0 = undefined;
+   147870:             r1 = r2.bind(r0)(r1);
+   147871:             r1 = r1.default;
+   147872:             return r1;
+   147873:         };
+   147874:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147875:         r5 = 'PermissionsAndroid';
+   147876:         r4 = function() { // Original name: get PermissionsAndroid, environment: r1
+   147877:             r2 = _closure0_slot0;
+   147878:             r1 = _closure0_slot1;
+   147879:             r1 = r1[r72];
+   147880:             r0 = undefined;
+   147881:             r1 = r2.bind(r0)(r1);
+   147882:             r1 = r1.default;
+   147883:             return r1;
+   147884:         };
+   147885:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147886:         r5 = 'PixelRatio';
+   147887:         r4 = function() { // Original name: get PixelRatio, environment: r1
+   147888:             r2 = _closure0_slot0;
+   147889:             r1 = _closure0_slot1;
+   147890:             r1 = r1[r73];
+   147891:             r0 = undefined;
+   147892:             r1 = r2.bind(r0)(r1);
+   147893:             r1 = r1.default;
+   147894:             return r1;
+   147895:         };
+   147896:         Object.defineProperty(r3, r5, {get: r4, set: r0, enumerable: true});
+   147897:         r5 = 'Platform';
+   147898:         r4 = function() { // Original name: get Platform, environment: r1
+   147899:             r2 = _closure0_slot0;
+   147900:             r1 = _closure0_slot1;
 ~~~
 
 ### Pako/Deflate module wrapper and exports — pseudo-source 1,416,800–1,418,350
