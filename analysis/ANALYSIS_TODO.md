@@ -282,7 +282,7 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 - [ ] Make `RecordingWriter.close()` genuinely idempotent: the current wrapper unconditionally calls `flush()` before every underlying close, so a second call after success records `IOException("Stream closed")` as `ioFailure`. Add a regression test that closes twice and confirms the second call does not manufacture a failure. See [the close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
 - [ ] Serialize producer events, flush, checkpoint and stop operations; define explicit writer ownership and idempotent close.
 - [ ] Quiesce/cancel producers and join pollers before finalizing writers; do not generate Manifest.csv or scan terminal writer failures until no poll result can still write.
-- [ ] Resolve the observed 1.5-second stop join versus 4-second root-command/check timeout mismatch. A late root result can write after the manifest snapshot or report a writer error after the stop-path failure scan; add the blocked-sample HD-05 fixture.
+- [ ] Resolve the observed 1.5-second stop join versus the full first-root-poll configured timeout budget: one 4-second root check plus up to four sequential 4-second channel commands (20 seconds of timeout windows, not a guaranteed wall-clock maximum). A late root result can write after the manifest snapshot or report a writer error after the stop-path failure scan; add the blocked-sample HD-05 fixture.
 - [ ] Add recording-specific JVM tests and Android instrumentation tests for success, failure and concurrent start/stop.
 
 ### P0-B — Checkpoint scheduler and segment persistence
