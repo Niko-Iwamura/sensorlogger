@@ -55,7 +55,17 @@ RecordingService.stopRecording() begins at line 479. The current method calls th
 - `626: stopRecording()`
 - `631: if (dir != null || RecordingState.running) stopRecording()`
 
-The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership. This supplement does not replace those findings.
+The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership.
+
+## Additional finding — Location provider registration has no partial rollback
+
+The current Service registers GPS first (line 280) and Network second (line 283) in the same `try` block. A `SecurityException` from the second request enters the shared catch at line 286; the catch removes the Location writer at line 288, but a source-block check finds `removeUpdates(this)` in that catch: **False**. The eventual stop-time cleanup does call `removeUpdates(this)` at line 493.
+
+Consequently, if GPS registration succeeds and the later Network request throws, the earlier GPS listener is not rolled back at the failure point. The writer is removed, and the Location callback's writer lookup at line 663 returns early when it cannot find that key. The already-registered listener may therefore continue delivering callbacks until the recording is stopped, while no Location CSV receives them.
+
+**Impact boundary:** this is a source-level partial-initialization path, not proof that a particular Android device/provider will produce the exception sequence. The defect is the absence of rollback in the catch after sequential registrations.
+
+Required correction: track/undo registrations on partial failure (or call `removeUpdates(this)` in the failure branch), close/retain the rejected Location writer rather than discard it, and record the Location source failure. Add a deterministic fixture where GPS registration succeeds and the Network registration throws; assert the GPS listener is removed, the writer is closed and other sources remain active.
 
 ## Required correction and regression tests
 
