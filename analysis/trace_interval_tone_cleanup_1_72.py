@@ -10,7 +10,7 @@ ROOT = Path("analysis/original-apk-1.72")
 SOURCE = ROOT / "original-app-1.72.hasm.gz"
 OUTPUT = Path("analysis/INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md")
 
-FUNCTION_HEADER = re.compile(r"(?m)^=> \[([^\n]*)function #(\d+)\b[^\n]*\]")
+FUNCTION_HEADER = re.compile(r"(?im)^=> \[([^\n]*)function #(\d+)\b[^\n]*\]")
 
 
 def load_hbc() -> str:
