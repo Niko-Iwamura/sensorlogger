@@ -95,23 +95,23 @@ Rebuild policy:
 
 ### ST-02 — Bluetooth GATT Device Info: Off / Scan / Always
 
-**Status: STATIC PARTIAL.**
+**Status: STATIC PARTIAL; UI/store and metadata consumer are traced, but the mode-to-GATT-operation edge is not recovered.**
 
-Known:
-- Settings renders Off / Scan / Always and calls setGattMode.
-- Clean-install default is Off.
-- Recording startup reads getGattMode, but its consumer is not yet joined to the GATT device-info path.
+See [GATT Device Info mode static trace](GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md).
 
-HBC anchors: Settings **1184072–4125**; recording startup **1441374–1382**.
+Established:
+- Settings exposes Off / Scan / Always; the subtitle says it briefly connects to nearby devices to read manufacturer/model, is not required for decoding, and may interrupt some devices' data.
+- The row maps selections to literal stored values and calls setGattMode; clean-install default is Off.
+- The Logger start coordinator reads getGattMode. The raw HBC caller's result is held only in a temporary register and overwritten by the next getter call; no proven use in the subsequent BLE inventory or scan call is recovered.
+- The scan-result callback consumes hasDeviceInfo, tracks per-device metadata state, emits BluetoothMetadata with manufacturer/model fields and removes metadata-only fields before writing raw peripheral records.
+- The retained BleManager native class has generic connect/retrieveServices/read/disconnect methods, but no hasDeviceInfo literal or named Device Information Service routine.
 
 Still to resolve:
-- All consumers of the captured GATT mode.
-- Lookup/connect/read path for Device Info, separately from decoder-start GATT connections.
-- What each mode changes; do not infer behavior from its label.
-- How hasDeviceInfo, manufacturer/model fields and BluetoothMetadata relate.
-- Disconnect/error cleanup and whether the effect is discovery-only or also active-recording behavior.
+- Identify the native or JS producer that sets hasDeviceInfo and populates manufacturer/model.
+- Tie Off / Scan / Always to actual connection timing/frequency and discovery vs recording behavior.
+- Trace the matching connect/read/disconnect/error path; keep it separate from decoder GATT connections.
 
-Do not reopen the independently closed discovery scan-duration/timeout path.
+A new Actions extraction step now searches the complete decoded 1.72 DEX Smali for Device Information strings and standard service/characteristic UUIDs, retaining matching classes and an index. See [native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Do not reopen the independently closed discovery scan-duration/timeout path.
 
 ### ST-03 — Additional Data and uncalibrated source selection
 
