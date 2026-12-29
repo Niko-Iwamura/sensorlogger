@@ -70,7 +70,7 @@ At `RecordingService.kt#L276-L290`, a `SecurityException` during provider regist
 
 Again, the returned writer is discarded without being closed. The outer stop path later calls `removeUpdates(this)`, but that does not close the removed file writer.
 
-The two provider registrations are sequential inside the same `try`: GPS is requested first, then Network (`RecordingService.kt#L280-L285`). If GPS registration succeeds and the Network request subsequently throws `SecurityException`, the shared catch only removes the writer. It does not call `locationManager.removeUpdates(this)` or otherwise roll back the already registered GPS listener. `onLocationChanged` subsequently returns early when it cannot find the removed writer (`RecordingService.kt#L650-L652` in the inspected source layout). The listener can therefore remain subscribed, producing callbacks that are discarded, until the eventual stop-time `removeUpdates(this)`.
+The two provider registrations are sequential inside the same `try`: GPS is requested first, then Network (`RecordingService.kt#L280-L285`). If GPS registration succeeds and the Network request subsequently throws `SecurityException`, the shared catch only removes the writer. It does not call `locationManager.removeUpdates(this)` or otherwise roll back the already registered GPS listener. `onLocationChanged` subsequently returns early when it cannot find the removed writer (`RecordingService.kt#L661-L663` in the inspected source layout). The listener can therefore remain subscribed, producing callbacks that are discarded, until the eventual stop-time `removeUpdates(this)`.
 
 **Correction/test requirement:** on any partial Location setup failure, roll back already registered providers, close/retain the rejected writer and surface the source failure. Add a fixture where GPS registration succeeds and Network registration throws; assert the GPS registration is removed, its writer is closed and other sources remain active. This is a source-level missing rollback path, not proof that a particular Android device will reproduce that exception sequence.
 
@@ -241,7 +241,7 @@ Next work, in order:
 
 ## 7. Source links
 
-- [RecordingService.kt — writer creation, rejected sensor and Location paths](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L222-L305)
+- [RecordingService.kt — writer creation, rejected sensor and Location paths](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L222-L305)
 - [RecordingService.kt — root-denial writer removal](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L445-L460)
 - [RecordingService.kt — stop/join/finalization sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
 - [RecordingService.kt — Manifest.csv writer enumeration](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L615-L621)
