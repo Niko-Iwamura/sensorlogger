@@ -66,6 +66,40 @@ def render_matches(text: str, terms: tuple[str, ...], radius: int = 12):
     return rendered, counts, function_terms
 
 
+def render_creator_windows(text: str, target_ids: tuple[int, ...], radius: int = 18) -> list[str]:
+    """Show the exact closure/generator creation sites for lifecycle functions."""
+    lines = text.splitlines()
+    current_id = None
+    ids_by_line = []
+    for line in lines:
+        match = FUNCTION_HEADER.match(line)
+        if match:
+            current_id = int(match.group(2))
+        ids_by_line.append(current_id)
+
+    windows = []
+    for index, line in enumerate(lines):
+        if not re.search(r"<CreateClosure>|<CreateGenerator>", line):
+            continue
+        targets = [
+            target for target in target_ids
+            if re.search(rf"function_id: {target}\\b", line)
+        ]
+        if not targets:
+            continue
+        lo, hi = max(0, index - radius), min(len(lines), index + radius + 1)
+        parent_id = ids_by_line[index]
+        windows.extend([
+            f"### Creator function #{parent_id} creates {', '.join(f'#{x}' for x in targets)} at HBC line {index + 1}",
+            "",
+            "~~~text",
+            "\\n".join(f"{n + 1:>8}: {lines[n]}" for n in range(lo, hi)),
+            "~~~",
+            "",
+        ])
+    return windows
+
+
 def main() -> None:
     hbc = load_hbc()
     matches, counts, function_terms = render_matches(
@@ -97,6 +131,7 @@ def main() -> None:
         for fid, terms in sorted(function_terms.items())
     ]
     not_found = [fid for fid in preferred_ids if fid not in available_ids]
+    creator_windows = render_creator_windows(hbc, (35908, 35911, 38117, 39139, 39638))
 
     report = [
         "# Interval Tone timer ownership and stop cleanup — raw HBC audit (Android 1.72)",
@@ -125,6 +160,11 @@ def main() -> None:
         "",
         "A string occurrence is not treated as a call by itself; inspect the surrounding loads, closure creation, environment copies and call opcode.",
         "",
+        "## Creator closure environments",
+        "",
+        "The following contexts are the actual raw-HBC CreateClosure/CreateGenerator sites for the start and stop lifecycle functions. They are included to trace shared environment ancestry; function IDs are not inferred from pseudo-source numbering.",
+        "",
+        *creator_windows,
         "## Full recording lifecycle functions",
         "",
         *sections,
