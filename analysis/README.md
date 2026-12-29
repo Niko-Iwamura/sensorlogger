@@ -58,6 +58,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and original 50 MiB permanent-drop behavior (forensic observation only, not a rebuild quota), Metadata.csv replacement, createFile string-versus-URI branch semantics, checkpoint partial failure and durability limits. |
 | `EXPORT_PREFERENCES_AND_HANDOFF_1.72.md` | Consolidated 1.72 export preferences and worker arguments: seven formats, 18 naming sequences, Combined CSV and Parquet defaults, conversion into worker options, and root/child navigation persistence branches. Product gates and format/name rejection are excluded. |
 | `ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md` | Separates shared `.dir.tmp`, per-record `.tmp`, `prepareZip`, ZIP wrapper and final `fs.mv`. Records proven source/final path facts and the unresolved captured-cell identity/relative-path base without asserting `.zip.tmp` as proven. |
+| `RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md` | Raw HBC proof linking the Start Recording on Boot Settings callback through the captured parent environment to `setupRecordOnBoot`; separates original paywall gating from local rebuild scope and leaves physical boot validation open. |
 | `DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md` | Separates structural/schema correctness and real Android/filesystem/resource constraints from original app-imposed count, length, range, quota and export truncation limits. |
 | `P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md` | Source-to-rebuild P0-A audit of three unclosed writer-rejection paths, poller/stop barrier timing, correction contract and deterministic tests. No Kotlin changes or runtime tests claimed. |
 | `P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md` | Source-to-rebuild P0-B contract for checkpoint scheduling, per-source CSV rotation, segment catalogue identity and active-Microphone continuation. |
@@ -131,6 +132,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Export preferences and worker handoff — 1.72](EXPORT_PREFERENCES_AND_HANDOFF_1.72.md)
 - [ZIP temporary path and final move audit — 1.72](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md)
 - [Data-integrity validation versus product limits — 1.72](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md)
+- [Record-on-Boot Settings closure chain — 1.72](RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md)
 - [P0-A writer cleanup and stop serialization audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md)
 - [P0-B checkpoint and segment rebuild contract](P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md)
 - [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md)
