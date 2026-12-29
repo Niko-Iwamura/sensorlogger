@@ -14,6 +14,7 @@ The earlier source-to-rebuild gap audit correctly identified unclosed writers an
 - Location setup registers GPS and Network sequentially, but its shared `SecurityException` catch does not undo an earlier successful provider registration. The discarded writer leaves the earlier listener alive (callbacks return early without a writer) until ordinary stop cleanup.
 - The stop path waits at most 1,500 ms for the poller, then proceeds without checking whether the thread has terminated.
 - The root permission check and each root-channel command are configured with a 4,000 ms timeout. A currently executing poll operation can therefore outlive the 1,500 ms join and overlap finalization.
+- The stop sequence writes `Manifest.csv`, closes writers, and only then scans retained `ioFailure` values. A still-running root poll can therefore write after the manifest snapshot or report a close/write failure after the service's failure scan.
 - The writer's per-instance synchronized methods serialize operations on one file, but they do not establish a recording-wide barrier across producers, all writers, manifest generation and final close.
 
 This is a P0-A correctness issue, not a feature-parity detail. The analysis does not prove that every stop produces corrupt data; it proves that the current ordering allows a writer to be abandoned or a producer to remain active during finalization.
@@ -121,17 +122,22 @@ A poller already inside one of these operations can therefore still be running a
 
 ### Consequence for finalization
 
-The current stop path can reach the following sequence while a poll operation has not yet returned:
+The current stop path can reach the following sequence while a root poll operation has not yet returned:
 
-1. Flush the current map of writers.
-2. Write Metadata.csv and Manifest.csv.
-3. Close the current map of writers.
-4. Inspect the current map for writer failures.
-5. Clear the active map and reset recording state.
+1. The 1.5-second join times out without proving thread termination.
+2. Flush the current map of writers.
+3. Write Metadata.csv and snapshot Manifest.csv.
+4. Close the current map of writers.
+5. Inspect the current map for retained writer failures.
+6. Clear the active map and reset recording state.
 
-The poller may still hold an in-flight call and later look up/write to a writer, or finish a row after the manifest snapshot. `RecordingWriter.writeRow/flush/close` are individually synchronized (`RecordingWriter.kt#L52-L88`), which protects one writer against simultaneous method bodies. It does not guarantee that all producers have stopped before the service snapshots all files and finalizes the recording.
+The running poller may still be inside a 4-second (or sequential series of 4-second) root command. When that call returns, it continues through the old `rootDefKeys` iteration and then performs a fresh `writers[key]` lookup. Depending on the interleaving:
 
-If a late write reaches an already-closed writer, the writer records an `IOException`; that does not establish that the service will observe it if it arrives after the stop path's failure scan and state reset.
+- A row written after Manifest.csv was generated can be flushed by the later writer close, so the final CSV contains it while the manifest's earlier row/byte count does not.
+- A write attempted after close but before `writers.clear()` can store `IOException` in the writer after the service's failure scan, so the incomplete marker decision can miss it.
+- A poll result arriving after `writers.clear()` finds no writer, but the service still calls `row(key)` after the null-safe write, incrementing the in-memory service counter after finalization.
+
+`RecordingWriter.writeRow/flush/close` are individually synchronized (`RecordingWriter.kt#L52-L88`), which serializes operations on one writer. It does not make the entire poll→manifest→close→failure-scan sequence atomic or prove producer quiescence. These are possible source-derived interleavings, not claims that every stop produces corrupt data.
 
 ## 2. Writer API behavior relevant to the fix
 
@@ -207,7 +213,7 @@ This ordering intentionally improves on original-app failure behavior; the rebui
 | Partial Location registration | GPS registration succeeds; Network registration then throws `SecurityException` | GPS update registration is rolled back; the Location writer is closed/retained for diagnostics; other sources remain valid |
 | Root denied | Make `Su.checkRoot` return denied after root CSV writers are opened | All rejected root writers are closed; files/manifest and row counts tell the same story |
 | Slow root check | Hold `Su.checkRoot` longer than 1.5 seconds, up to its configured timeout | Stop does not proceed to manifest/close while the poller is still active; shutdown either waits for completion or explicitly marks incomplete |
-| Slow root sample | Hold `RootChannels.sample` while a stop request arrives | No row is written after the final manifest/close barrier; no late error escapes recording-level diagnostics |
+| Slow root sample | Hold `RootChannels.sample` beyond the 1.5 s join, then release it once stop has reached manifest/close | Stop must wait/drain before manifest; final manifest matches closed CSV rows/bytes; any late write/close error is included in the terminal incomplete result |
 | Stop vs poll/write | Pause poller between command completion and writer lookup, then stop | A deterministic barrier prevents any post-finalization write |
 | Repeated stop | Issue user stop, storage-failure stop and service-destroy stop close together | Exactly one finalization; all callers observe the same terminal result |
 | Close failure on rejected writer | Inject close failure during a source rejection | Failure remains visible after removal from active map and recording is not falsely marked complete |
@@ -242,11 +248,11 @@ Next work, in order:
 ## 7. Source links
 
 - [RecordingService.kt — writer creation, rejected sensor and Location paths](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L222-L305)
-- [RecordingService.kt — root-denial writer removal](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L445-L460)
-- [RecordingService.kt — stop/join/finalization sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
-- [RecordingService.kt — Manifest.csv writer enumeration](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L615-L621)
+- [RecordingService.kt — root-denial writer removal](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L445-L460)
+- [RecordingService.kt — stop/join/finalization sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
+- [RecordingService.kt — Manifest.csv writer enumeration](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L615-L621)
 - [RecordingWriter.kt — synchronized row/flush/close and retained I/O errors](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L52-L88)
 - [RecordingWriter.kt — non-idempotent close sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L68-L85)
-- [Su.kt — process timeout implementation](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/Su.kt#L29-L67)
-- [RootChannels.kt — root command timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt#L86-L103)
+- [Su.kt — process timeout implementation](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/Su.kt#L29-L67)
+- [RootChannels.kt — root command timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt#L86-L103)
 - [Original-to-rebuild recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md)
