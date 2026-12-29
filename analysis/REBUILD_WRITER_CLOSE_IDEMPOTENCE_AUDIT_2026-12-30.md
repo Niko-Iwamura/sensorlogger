@@ -30,7 +30,7 @@ Source anchors in the current branch:
 - Closed-state guard present: **False**. No closed-state property/guard was found in the writer source. Each wrapper close therefore re-enters flush before underlying close.
 - The writer's @Synchronized modifier serializes calls; it does not short-circuit a later sequential call.
 
-The micro-probe executed on the Actions JDK () produced:
+The micro-probe executed on the Actions JDK (openjdk version "21.0.13.1" 2026-11-17 LTS) produced:
 
     java.io.IOException: Stream closed
 
@@ -46,7 +46,7 @@ The mechanism is therefore:
 
 ## Current stop-path ordering
 
-RecordingService.stopRecording() begins at line 479. The current method calls the poller join at line 486, then flushes writers at line 101, writes Metadata/Manifest at lines 501/502, and closes writers at line 507. Stop call sites found in the Service:
+RecordingService.stopRecording() begins at line 479. The current method calls the poller join at line 486, then flushes writers at line 498, writes Metadata/Manifest at lines 501/502, and closes writers at line 507. Stop call sites found in the Service:
 
 - `110: stopRecording()`
 - `138: stopRecording()`
