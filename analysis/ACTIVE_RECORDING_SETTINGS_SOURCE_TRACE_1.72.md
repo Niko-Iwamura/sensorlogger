@@ -15045,6 +15045,848 @@ The following windows are retained intact so that callers, guards, state setters
   1186243: case 11204:
 ~~~
 
+### Configuration clipboard copy and restore Settings handlers — pseudo-source 1,183,000–1,183,650
+
+~~~text
+  1183000:                             r10[1] = r11;
+  1183001:                             r3[0] = r10;
+  1183002:                             r7 = r9.bind(r1)(r8, r3);
+  1183003: case 360:
+  1183004:                             r3 = {'children': null};
+  1183005:                             r6[1] = r7;
+  1183006:                             r3[0] = r6;
+  1183007:                             r2 = r2.label;
+  1183008:                             r2 = r5.bind(r1)(r4, r3, r2);
+  1183009:                             return r2;
+  1183010:                         }
+  1183011:                     };
+  1183012:                     r75 = r76.bind(r77)(r75);
+  1183013:                     r69[1] = r75;
+  1183014:                     r62 = r73.bind(r3)(r70, r69);
+  1183015: case 3122:
+  1183016:                     r40[2] = r62;
+  1183017:                     r62 = r4;
+  1183018:                     if(!r4) { _fun18701_ip = 3175; continue _fun18701 }
+  1183019: case 3132:
+  1183020:                     r73 = r72.jsx;
+  1183021:                     r69 = _closure0_slot33;
+  1183022:                     r70 = r69.FilterFlowDiagram;
+  1183023:                     r69 = {'categoryKey': null, 'filterKey': null, 'accentColor': null, 'standardise': null};
+  1183024:                     r69[0] = r68;
+  1183025:                     r69[1] = r74;
+  1183026:                     r69[2] = r11;
+  1183027:                     r69[3] = r66;
+  1183028:                     r62 = r73.bind(r3)(r70, r69);
+  1183029: case 3175:
+  1183030:                     r40[3] = r62;
+  1183031:                     r62 = r4;
+  1183032:                     if(!r4) { _fun18701_ip = 3220; continue _fun18701 }
+  1183033: case 3185:
+  1183034:                     r70 = r64.params;
+  1183035:                     r69 = r70.filter;
+  1183036:                     r64 = function(a0) {
+  1183037:                         r1 = a0;
+  1183038:                         r2 = r1.type;
+  1183039:                         r1 = 'route';
+  1183040:                         r0 = r2 !== r1;
+  1183041:                         return r0;
+  1183042:                     };
+  1183043:                     r70 = r69.bind(r70)(r64);
+  1183044:                     r69 = r70.map;
+  1183045:                     r64 = function(a0) { // Environment: r12
+  1183046:                         _fun28891: for(var _fun28891_ip = 0; ; ) switch(_fun28891_ip) {
+  1183047: case 0:
+  1183048:                             r3 = a0;
+  1183049:                             var _closure2_slot0 = r3;
+  1183050:                             r4 = _closure1_slot18;
+  1183051:                             r5 = r4.key;
+  1183052:                             var _closure2_slot1 = r5;
+  1183053:                             r4 = _closure1_slot4;
+  1183054:                             r1 = null;
+  1183055:                             r2 = r4 == r1;
+  1183056:                             r0 = undefined;
+  1183057:                             r9 = undefined;
+  1183058:                             if(r2) { _fun28891_ip = 66; continue _fun28891 }
+  1183059: case 43:
+  1183060:                             r5 = r4[r5];
+  1183061:                             r2 = r5 == r1;
+  1183062:                             r9 = undefined;
+  1183063:                             if(r2) { _fun28891_ip = 66; continue _fun28891 }
+  1183064: case 56:
+  1183065:                             r4 = r3.stateKey;
+  1183066:                             r9 = r5[r4];
+  1183067: case 66:
+  1183068:                             if(!(r9 == r1)) { _fun28891_ip = 76; continue _fun28891 }
+  1183069: case 70:
+  1183070:                             r9 = r3.defaultValue;
+  1183071: case 76:
+  1183072:                             r5 = _closure0_slot42;
+  1183073:                             r6 = r5.jsx;
+  1183074:                             r4 = _closure0_slot28;
+  1183075:                             r5 = r4.ParamSlider;
+  1183076:                             r4 = {'label': null, 'value': null, 'defaultValue': null, 'min': null, 'max': null, 'step': null, 'decimals': null, 'description': null, 'disabled': null, 'onValueChange': null, 'accentColor': null, 'style': null};
+  1183077:                             r10 = r3.label;
+  1183078:                             r4[0] = r10;
+  1183079:                             r4[1] = r9;
+  1183080:                             r9 = r3.defaultValue;
+  1183081:                             r4[2] = r9;
+  1183082:                             r9 = r3.min;
+  1183083:                             r4[3] = r9;
+  1183084:                             r9 = r3.max;
+  1183085:                             r4[4] = r9;
+  1183086:                             r9 = r3.step;
+  1183087:                             r4[5] = r9;
+  1183088:                             r9 = r3.decimals;
+  1183089:                             r4[6] = r9;
+  1183090:                             r9 = r3.description;
+  1183091:                             r4[7] = r9;
+  1183092:                             r9 = _closure1_slot1;
+  1183093:                             r4[8] = r9;
+  1183094:                             r8 = function(a0) { // Original name: onValueChange, environment: r8
+  1183095:                                 _fun35314: for(var _fun35314_ip = 0; ; ) switch(_fun35314_ip) {
+  1183096: case 0:
+  1183097:                                     r2 = a0;
+  1183098:                                     var _closure3_slot0 = r2;
+  1183099:                                     r3 = _closure1_slot1;
+  1183100:                                     if(r3) { _fun35314_ip = 38; continue _fun35314 }
+  1183101: case 20:
+  1183102:                                     r2 = _closure1_slot5;
+  1183103:                                     r0 = undefined;
+  1183104:                                     r1 = function(a0) { // Environment: r1
+  1183105:                                         _fun37884: for(var _fun37884_ip = 0; ; ) switch(_fun37884_ip) {
+  1183106: case 0:
+  1183107:                                             r1 = a0;
+  1183108:                                             r3 = _closure2_slot1;
+  1183109:                                             r0 = null;
+  1183110:                                             r0 = r1 == r0;
+  1183111:                                             r6 = undefined;
+  1183112:                                             if(r0) { _fun37884_ip = 25; continue _fun37884 }
+  1183113: case 21:
+  1183114:                                             r6 = r1[r3];
+  1183115: case 25:
+  1183116:                                             r1 = {};
+  1183117:                                             r2 = {};
+  1183118:                                             r8 = r2;
+  1183119:                                             r7 = r6;
+  1183120:                                             r6 = copyDataProperties(r9, r8);
+  1183121:                                             r5 = _closure2_slot0;
+  1183122:                                             r5 = r5.stateKey;
+  1183123:                                             r4 = _closure3_slot0;
+  1183124:                                             r2[5] = r4;
+  1183125:                                             r1[3] = r2;
+  1183126:                                             return r1;
+  1183127:                                         }
+  1183128:                                     };
+  1183129:                                     r1 = r2.bind(r0)(r1);
+  1183130:                                     return r0;
+  1183131: case 38:
+  1183132:                                     r1 = _closure0_slot28;
+  1183133:                                     r1 = r1.alertInStudy;
+  1183134:                                     r0 = undefined;
+  1183135:                                     r1 = r1.bind(r0)();
+  1183136:                                     return r0;
+  1183137:                                 }
+  1183138:                             };
+  1183139:                             r4[9] = r8;
+  1183140:                             r7 = _closure1_slot6;
+  1183141:                             r4[10] = r7;
+  1183142:                             r7 = {'marginHorizontal': 20, 'marginTop': 10, 'marginBottom': 15};
+  1183143:                             r4[11] = r7;
+  1183144:                             r3 = r3.key;
+  1183145:                             r3 = r6.bind(r0)(r5, r4, r3);
+  1183146:                             return r3;
+  1183147:                         }
+  1183148:                     };
+  1183149:                     r62 = r69.bind(r70)(r64);
+  1183150: case 3220:
+  1183151:                     r40[4] = r62;
+  1183152:                     r62 = r4;
+  1183153:                     if(!r4) { _fun18701_ip = 3238; continue _fun18701 }
+  1183154: case 3230:
+  1183155:                     r64 = 'location';
+  1183156:                     r62 = r68 === r64;
+  1183157: case 3238:
+  1183158:                     if(!r62) { _fun18701_ip = 3323; continue _fun18701 }
+  1183159: case 3241:
+  1183160:                     r69 = r72.jsx;
+  1183161:                     r64 = _closure0_slot34;
+  1183162:                     r68 = r64.RouteSetting;
+  1183163:                     r64 = {'navigation': null, 'accentColor': null, 'isInStudy': null, 'route': null};
+  1183164:                     r64[0] = r10;
+  1183165:                     r64[1] = r11;
+  1183166:                     r64[2] = r8;
+  1183167:                     r73 = r15 == r6;
+  1183168:                     r70 = undefined;
+  1183169:                     if(r73) { _fun18701_ip = 3307; continue _fun18701 }
+  1183170: case 3283:
+  1183171:                     r73 = r53.key;
+  1183172:                     r73 = r15[r73];
+  1183173:                     r74 = r73 == r6;
+  1183174:                     r70 = undefined;
+  1183175:                     if(r74) { _fun18701_ip = 3307; continue _fun18701 }
+  1183176: case 3301:
+  1183177:                     r70 = r73.Route;
+  1183178: case 3307:
+  1183179:                     if(!(r70 == r6)) { _fun18701_ip = 3313; continue _fun18701 }
+  1183180: case 3311:
+  1183181:                     r70 = null;
+  1183182: case 3313:
+  1183183:                     r64[3] = r70;
+  1183184:                     r62 = r69.bind(r3)(r68, r64);
+  1183185: case 3323:
+  1183186:                     r40[5] = r62;
+  1183187:                     r53 = r53.previewScreen;
+  1183188:                     if(!r53) { _fun18701_ip = 3339; continue _fun18701 }
+  1183189: case 3336:
+  1183190:                     r53 = r4;
+  1183191: case 3339:
+  1183192:                     if(!r53) { _fun18701_ip = 3533; continue _fun18701 }
+  1183193: case 3345:
+  1183194:                     r64 = r72.jsx;
+  1183195:                     r62 = r71.View;
+  1183196:                     r4 = {'style': null, 'children': null};
+  1183197:                     r68 = {'marginHorizontal': 20, 'marginTop': 5, 'marginBottom': 15};
+  1183198:                     r4[0] = r68;
+  1183199:                     r70 = r72.jsx;
+  1183200:                     r69 = r71.TouchableOpacity;
+  1183201:                     r68 = {'style': null, 'onPress': null, 'children': null};
+  1183202:                     r73 = {'backgroundColor': null, 'borderRadius': 8, 'paddingVertical': 12, 'alignItems': 'center'};
+  1183203:                     r73[0] = r11;
+  1183204:                     r68[0] = r73;
+  1183205:                     r73 = function() { // Original name: onPress, environment: r12
+  1183206:                         r3 = _closure1_slot0;
+  1183207:                         r2 = r3.navigate;
+  1183208:                         r0 = _closure1_slot18;
+  1183209:                         r1 = r0.previewScreen;
+  1183210:                         r0 = {'isInStudy': null, 'hintTitle': null, 'hintMessage': null};
+  1183211:                         r5 = _closure1_slot1;
+  1183212:                         r0[0] = r5;
+  1183213:                         r5 = _closure1_slot2;
+  1183214:                         r0[1] = r5;
+  1183215:                         r4 = _closure1_slot3;
+  1183216:                         r0[2] = r4;
+  1183217:                         r0 = r2.bind(r3)(r1, r0);
+  1183218:                         return r0;
+  1183219:                     };
+  1183220:                     r68[1] = r73;
+  1183221:                     r73 = r72.jsx;
+  1183222:                     r72 = r71.Text;
+  1183223:                     r71 = {'numberOfLines': 1, 'style': null, 'children': null};
+  1183224:                     r74 = {'color': null, 'fontFamily': null, 'fontSize': 16};
+  1183225:                     r75 = _closure0_slot19;
+  1183226:                     r76 = r75.default;
+  1183227:                     r76 = r76.white;
+  1183228:                     r74[0] = r76;
+  1183229:                     r75 = r75.default;
+  1183230:                     r75 = r75.boldFont;
+  1183231:                     r74[1] = r75;
+  1183232:                     r71[1] = r74;
+  1183233:                     r74 = _closure0_slot36;
+  1183234:                     r76 = r74.i18n;
+  1183235:                     r75 = r76.t;
+  1183236:                     r74 = 'settings.sensorFusion.viewComparison';
+  1183237:                     r74 = r75.bind(r76)(r74);
+  1183238:                     r71[2] = r74;
+  1183239:                     r71 = r73.bind(r3)(r72, r71);
+  1183240:                     r68[2] = r71;
+  1183241:                     r68 = r70.bind(r3)(r69, r68);
+  1183242:                     r4[1] = r68;
+  1183243:                     r53 = r64.bind(r3)(r62, r4);
+  1183244: case 3533:
+  1183245:                     r4 = {'children': null};
+  1183246:                     r40[6] = r53;
+  1183247:                     r4[0] = r40;
+  1183248:                     r4 = r25.bind(r3)(r23, r4);
+  1183249:                     return r4;
+  1183250: case 3555:
+  1183251:                     r53 = _closure0_slot42;
+  1183252:                     r25 = r53.jsxs;
+  1183253:                     r23 = r53.Fragment;
+  1183254:                     r4 = {'children': null};
+  1183255:                     r64 = r53.jsx;
+  1183256:                     r40 = _closure0_slot6;
+  1183257:                     r62 = r40.View;
+  1183258:                     r40 = {'style': null, 'children': null};
+  1183259:                     r68 = {'paddingHorizontal': 16, 'paddingTop': 0, 'paddingBottom': 12};
+  1183260:                     r40[0] = r68;
+  1183261:                     r70 = r53.jsx;
+  1183262:                     r68 = _closure0_slot32;
+  1183263:                     r69 = r68.default;
+  1183264:                     r68 = {'accentColor': null, 'title': 'Standardisation', 'icon': 'globe', 'description': 'Align sensor data across devices and platforms for consistent, comparable results.', 'linkIcon': 'logo-github', 'linkText': 'Learn More', 'linkUrl': 'https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md'};
+  1183265:                     r68[0] = r11;
+  1183266:                     r68 = r70.bind(r3)(r69, r68);
+  1183267:                     r40[1] = r68;
+  1183268:                     r62 = r64.bind(r3)(r62, r40);
+  1183269:                     r40 = new Array(2);
+  1183270:                     r40[0] = r62;
+  1183271:                     r64 = r53.jsx;
+  1183272:                     r62 = _closure0_slot46;
+  1183273:                     r53 = {'title': null, 'subtitle': null, 'value': null, 'setValue': null, 'paddingTop': 0, 'accentColor': null, 'isInStudy': null};
+  1183274:                     r68 = _closure0_slot36;
+  1183275:                     r71 = r68.i18n;
+  1183276:                     r70 = r71.t;
+  1183277:                     r69 = 'settings.standardisation.title';
+  1183278:                     r69 = r70.bind(r71)(r69);
+  1183279:                     r53[0] = r69;
+  1183280:                     r70 = r68.i18n;
+  1183281:                     r69 = r70.t;
+  1183282:                     r68 = 'settings.standardisation.subtitle';
+  1183283:                     r68 = r69.bind(r70)(r68);
+  1183284:                     r53[1] = r68;
+  1183285:                     r53[2] = r66;
+  1183286:                     r66 = function(a0) { // Original name: setValue, environment: r12
+  1183287:                         r6 = a0;
+  1183288:                         var _closure2_slot0 = r6;
+  1183289:                         r3 = _closure0_slot26;
+  1183290:                         r5 = r3.checkFusionRequirements;
+  1183291:                         r10 = _closure1_slot4;
+  1183292:                         r9 = _closure1_slot5;
+  1183293:                         r2 = {'standardise': null};
+  1183294:                         r2[0] = r6;
+  1183295:                         r0 = undefined;
+  1183296:                         r7 = function() { // Environment: r1
+  1183297:                             r1 = _closure0_slot26;
+  1183298:                             r3 = r1.setStandardise;
+  1183299:                             r2 = _closure1_slot5;
+  1183300:                             r1 = _closure2_slot0;
+  1183301:                             r0 = undefined;
+  1183302:                             r1 = r3.bind(r0)(r2, r1);
+  1183303:                             return r1;
+  1183304:                         };
+  1183305:                         r11 = undefined;
+  1183306:                         r8 = r2;
+  1183307:                         r1 = r12[r5](r11, r10, r9, r8, r7);
+  1183308:                         return r0;
+  1183309:                     };
+  1183310:                     r53[3] = r66;
+  1183311:                     r53[5] = r11;
+  1183312:                     r53[6] = r8;
+  1183313:                     r53 = r64.bind(r3)(r62, r53);
+  1183314:                     r40[1] = r53;
+  1183315:                     r4[0] = r40;
+  1183316:                     r4 = r25.bind(r3)(r23, r4);
+  1183317:                     return r4;
+  1183318: case 3770:
+  1183319:                     if(r8) { _fun18701_ip = 4410; continue _fun18701 }
+  1183320: case 3776:
+  1183321:                     r53 = _closure0_slot26;
+  1183322:                     r4 = r53.getExportable;
+  1183323:                     r62 = r4.bind(r3)(r15, r17);
+  1183324:                     r4 = _closure0_slot42;
+  1183325:                     r25 = r4.jsxs;
+  1183326:                     r23 = r4.Fragment;
+  1183327:                     r68 = r4.jsx;
+  1183328:                     r70 = _closure0_slot6;
+  1183329:                     r64 = r70.Text;
+  1183330:                     r40 = {'style': null, 'children': null};
+  1183331:                     r66 = {};
+  1183332:                     r80 = _closure0_slot44;
+  1183333:                     r81 = r66;
+  1183334:                     r69 = copyDataProperties(r82, r81);
+  1183335:                     r69 = 15;
+  1183336:                     r66['marginBottom'] = r69;
+  1183337:                     r40[0] = r66;
+  1183338:                     r66 = _closure0_slot36;
+  1183339:                     r72 = r66.i18n;
+  1183340:                     r71 = r72.t;
+  1183341:                     r69 = 'settings.export.explanatoryText';
+  1183342:                     r69 = r71.bind(r72)(r69);
+  1183343:                     r40[1] = r69;
+  1183344:                     r64 = r68.bind(r3)(r64, r40);
+  1183345:                     r40 = new Array(5);
+  1183346:                     r40[0] = r64;
+  1183347:                     r72 = r4.jsx;
+  1183348:                     r64 = _closure0_slot18;
+  1183349:                     r69 = r64.Button;
+  1183350:                     r68 = {'fill': true, 'containerStyle': null, 'title': null, 'onPress': null, 'icon': null, 'buttonStyle': null, 'titleStyle': null};
+  1183351:                     r71 = {'marginHorizontal': 20, 'marginVertical': 5};
+  1183352:                     r68[1] = r71;
+  1183353:                     r74 = r66.i18n;
+  1183354:                     r73 = r74.t;
+  1183355:                     r71 = 'settings.export.copyDeepLink';
+  1183356:                     r71 = r73.bind(r74)(r71);
+  1183357:                     r68[2] = r71;
+  1183358:                     r71 = function() { // Original name: onPress, environment: r12
+  1183359:                         r4 = _closure0_slot2;
+  1183360:                         r3 = r4.setStringAsync;
+  1183361:                         r2 = _closure0_slot26;
+  1183362:                         r5 = r2.getExportable;
+  1183363:                         r2 = _closure1_slot4;
+  1183364:                         r0 = false;
+  1183365:                         r1 = undefined;
+  1183366:                         r6 = r5.bind(r1)(r2, r0);
+  1183367:                         r2 = global;
+  1183368:                         r2 = r2.HermesInternal;
+  1183369:                         r5 = r2.concat;
+  1183370:                         r2 = 'sensorlogger://config/';
+  1183371:                         r2 = r5.bind(r2)(r6);
+  1183372:                         r2 = r3.bind(r4)(r2);
+  1183373:                         return r1;
+  1183374:                     };
+  1183375:                     r68[3] = r71;
+  1183376:                     r75 = r4.jsx;
+  1183377:                     r73 = r70.View;
+  1183378:                     r71 = {'style': null, 'children': null};
+  1183379:                     r74 = {'paddingHorizontal': 8};
+  1183380:                     r71[0] = r74;
+  1183381:                     r78 = r4.jsx;
+  1183382:                     r74 = _closure0_slot0;
+  1183383:                     r77 = r74.default;
+  1183384:                     r76 = {'name': 'link', 'size': 14, 'color': 'white'};
+  1183385:                     r76 = r78.bind(r3)(r77, r76);
+  1183386:                     r71[1] = r76;
+  1183387:                     r71 = r75.bind(r3)(r73, r71);
+  1183388:                     r68[4] = r71;
+  1183389:                     r71 = {'backgroundColor': null};
+  1183390:                     r71[0] = r11;
+  1183391:                     r68[5] = r71;
+  1183392:                     r73 = {'fontFamily': null};
+  1183393:                     r71 = _closure0_slot19;
+  1183394:                     r75 = r71.default;
+  1183395:                     r75 = r75.regularFont;
+  1183396:                     r73[0] = r75;
+  1183397:                     r68[6] = r73;
+  1183398:                     r68 = r72.bind(r3)(r69, r68);
+  1183399:                     r40[1] = r68;
+  1183400:                     r69 = r4.jsx;
+  1183401:                     r68 = r64.Button;
+  1183402:                     r64 = {'fill': true, 'containerStyle': null, 'title': null, 'icon': null, 'onPress': null, 'buttonStyle': null, 'titleStyle': null};
+  1183403:                     r72 = {'marginHorizontal': 20, 'marginVertical': 5};
+  1183404:                     r64[1] = r72;
+  1183405:                     r75 = r66.i18n;
+  1183406:                     r73 = r75.t;
+  1183407:                     r72 = 'settings.export.restoreFromClipboard';
+  1183408:                     r72 = r73.bind(r75)(r72);
+  1183409:                     r64[2] = r72;
+  1183410:                     r73 = r4.jsx;
+  1183411:                     r72 = r70.View;
+  1183412:                     r70 = {'style': null, 'children': null};
+  1183413:                     r75 = {'paddingHorizontal': 8};
+  1183414:                     r70[0] = r75;
+  1183415:                     r76 = r4.jsx;
+  1183416:                     r75 = r74.default;
+  1183417:                     r74 = {'name': 'paste', 'size': 14, 'color': 'white'};
+  1183418:                     r74 = r76.bind(r3)(r75, r74);
+  1183419:                     r70[1] = r74;
+  1183420:                     r70 = r73.bind(r3)(r72, r70);
+  1183421:                     r64[3] = r70;
+  1183422:                     r70 = async function() { // Original name: onPress, environment: r12
+  1183423:                         r0 = undefined;
+  1183424:                         r1 = undefined;
+  1183425:                         r1 = arguments;
+  1183426:                         r4 = r1;
+  1183427:                         r3 = makeAsyncIterator;
+  1183428:                         r2 = function* () { // Original name: ?anon_0_onPress, environment: r1
+  1183429:                             r0 = 0;
+  1183430:                             var _closure2_slot2 = r0;
+  1183431:                             var _closure2_slot3 = r0;
+  1183432:                             r1 = function* () { // Original name: ?anon_0_onPress, environment: r1
+  1183433:                                 _fun37883: for(var _fun37883_ip = 0; ; ) switch(_fun37883_ip) {
+  1183434: case 0:
+  1183435:                                     r0 = _closure2_slot3;
+  1183436:                                     r2 = r0;
+  1183437:                                     r4 = 2;
+  1183438:                                     if(!(r0 !== r4)) { _fun37883_ip = 354; continue _fun37883 }
+  1183439: case 20:
+  1183440:                                     r0 = arguments[1];
+  1183441:                                     r3 = arguments[0];
+  1183442:                                     r5 = r2;
+  1183443:                                     r6 = 3;
+  1183444:                                     if(!(r5 !== r6)) { _fun37883_ip = 321; continue _fun37883 }
+  1183445: case 39: // try_start_0
+  1183446:                                     r2 = r4;
+  1183447:                                     _closure2_slot3 = r4;
+  1183448:                                     r7 = _closure2_slot2;
+  1183449:                                     r5 = 0;
+  1183450:                                     if(!(r5 !== r7)) { _fun37883_ip = 242; continue _fun37883 }
+  1183451: case 59:
+  1183452:                                     r5 = 1;
+  1183453:                                     if(!(r5 !== r7)) { _fun37883_ip = 141; continue _fun37883 }
+  1183454: case 66:
+  1183455:                                     if(!(r3 !== r5)) { _fun37883_ip = 132; continue _fun37883 }
+  1183456: case 70:
+  1183457:                                     if(!(r3 !== r4)) { _fun37883_ip = 113; continue _fun37883 }
+  1183458: case 74:
+  1183459:                                     r7 = _closure2_slot0;
+  1183460:                                     r8 = _closure2_slot1;
+  1183461:                                     r9 = _env_r8_slot5;
+  1183462:                                     r8 = undefined;
+  1183463:                                     r7 = function(a0) {
+  1183464:                                         r3 = _env_r2_slot26;
+  1183465:                                         r5 = r3.restoreFromExported;
+  1183466:                                         r4 = _env_r3_slot0;
+  1183467:                                         r2 = _env_r2_slot36;
+  1183468:                                         r6 = r2.i18n;
+  1183469:                                         r3 = r6.t;
+  1183470:                                         r2 = 'settings.export.restoreFailedError';
+  1183471:                                         r8 = r3.bind(r6)(r2);
+  1183472:                                         r13 = undefined;
+  1183473:                                         r11 = a0;
+  1183474:                                         r12 = r4;
+  1183475:                                         r10 = false;
+  1183476:                                         r9 = false;
+  1183477:                                         r7 = false;
+  1183478:                                         r2 = r14[r5](r13, r12, r11, r10, r9, r8, r7);
+  1183479:                                         return r2;
+  1183480:                                     };
+  1183481:                                     r7 = r9.bind(r8)(r7);
+  1183482:                                     r2 = r6;
+  1183483:                                     _closure2_slot3 = r6;
+  1183484: case 105: // try_end0
+  1183485:                                     r7 = {'value': undefined, 'done': true};
+  1183486:                                     return r7;
+  1183487: case 113: // try_start_1
+  1183488:                                     r2 = r6;
+  1183489:                                     _closure2_slot3 = r6;
+  1183490: case 120: // try_end1
+  1183491:                                     r7 = {'value': null, 'done': true};
+  1183492:                                     r7[0] = r0;
+  1183493:                                     return r7;
+  1183494: case 132: // try_start_2
+  1183495:                                     r2 = r6;
+  1183496:                                     _closure2_slot3 = r6;
+  1183497:                                     throw r0;
+  1183498: case 141:
+  1183499:                                     if(!(r3 !== r5)) { _fun37883_ip = 233; continue _fun37883 }
+  1183500: case 145:
+  1183501:                                     if(!(r3 !== r4)) { _fun37883_ip = 214; continue _fun37883 }
+  1183502: case 149:
+  1183503:                                     r8 = _closure2_slot0;
+  1183504:                                     r7 = _closure2_slot1;
+  1183505:                                     _env_r8_slot0 = r0;
+  1183506:                                     r9 = _closure1_slot22;
+  1183507:                                     r10 = r9.promptNotificationsForConfig;
+  1183508:                                     r9 = _env_r8_slot0;
+  1183509:                                     r8 = _env_r7_slot4;
+  1183510:                                     r7 = undefined;
+  1183511:                                     r7 = r10.bind(r7)(r9, r8);
+  1183512:                                     _closure2_slot2 = r4;
+  1183513:                                     r2 = r5;
+  1183514:                                     _closure2_slot3 = r5;
+  1183515: case 202: // try_end2
+  1183516:                                     r5 = {'value': null, 'done': false};
+  1183517:                                     r5[0] = r7;
+  1183518:                                     return r5;
+  1183519: case 214: // try_start_3
+  1183520:                                     r2 = r6;
+  1183521:                                     _closure2_slot3 = r6;
+  1183522: case 221: // try_end3
+  1183523:                                     r5 = {'value': null, 'done': true};
+  1183524:                                     r5[0] = r0;
+  1183525:                                     return r5;
+  1183526: case 233: // try_start_4
+  1183527:                                     r2 = r6;
+  1183528:                                     _closure2_slot3 = r6;
+  1183529:                                     throw r0;
+  1183530: case 242:
+  1183531:                                     var _closure2_slot1 = r5;
+  1183532:                                     var _closure2_slot0 = r8;
+  1183533:                                     r7 = undefined;
+  1183534:                                     var _closure2_slot0 = r7;
+  1183535:                                     r7 = _closure1_slot2;
+  1183536:                                     r5 = r7.getStringAsync;
+  1183537:                                     r7 = r5.bind(r7)();
+  1183538:                                     r5 = 1;
+  1183539:                                     _closure2_slot2 = r5;
+  1183540:                                     r2 = r5;
+  1183541:                                     _closure2_slot3 = r5;
+  1183542: case 298: // try_end4
+  1183543:                                     r5 = {'value': null, 'done': false};
+  1183544:                                     r5[0] = r7;
+  1183545:                                     return r5;
+  1183546: case 310: // catch_target0 // catch_target1 // catch_target2 // catch_target3 // catch_target4
+  1183547:                                     CatchBlockStart(arg_register=5);
+  1183548:                                     r2 = r6;
+  1183549:                                     _closure2_slot3 = r6;
+  1183550:                                     throw r5;
+  1183551: case 321:
+  1183552:                                     r5 = 1;
+  1183553:                                     if(!(r3 !== r5)) { _fun37883_ip = 352; continue _fun37883 }
+  1183554: case 328:
+  1183555:                                     if(!(r3 !== r4)) { _fun37883_ip = 340; continue _fun37883 }
+  1183556: case 332:
+  1183557:                                     r3 = {'value': undefined, 'done': true};
+  1183558:                                     return r3;
+  1183559: case 340:
+  1183560:                                     r3 = {'value': null, 'done': true};
+  1183561:                                     r3[0] = r0;
+  1183562:                                     return r3;
+  1183563: case 352:
+  1183564:                                     throw r0;
+  1183565: case 354:
+  1183566:                                     r0 = 3;
+  1183567:                                     r2 = r0;
+  1183568:                                     _closure2_slot3 = r0;
+  1183569:                                     r12 = 'Generator functions may not be called on executing generators';
+  1183570:                                     r0 = throwTypeError(r13);
+  1183571:                                 }
+  1183572:                             };
+  1183573:                             return r1;
+  1183574:                         };
+  1183575:                         r1 = this;
+  1183576:                         r1 = r3.bind(r0)(r2, r1, r4);
+  1183577:                         return r1;
+  1183578:                     };
+  1183579:                     r64[4] = r70;
+  1183580:                     r70 = {'backgroundColor': null};
+  1183581:                     r70[0] = r11;
+  1183582:                     r64[5] = r70;
+  1183583:                     r70 = {'fontFamily': null};
+  1183584:                     r71 = r71.default;
+  1183585:                     r71 = r71.regularFont;
+  1183586:                     r70[0] = r71;
+  1183587:                     r64[6] = r70;
+  1183588:                     r64 = r69.bind(r3)(r68, r64);
+  1183589:                     r40[2] = r64;
+  1183590:                     r69 = r4.jsx;
+  1183591:                     r64 = _closure0_slot35;
+  1183592:                     r68 = r64.ShareableQRCode;
+  1183593:                     r64 = {'link': null, 'accentColor': null};
+  1183594:                     r64[0] = r62;
+  1183595:                     r64[1] = r11;
+  1183596:                     r64 = r69.bind(r3)(r68, r64);
+  1183597:                     r40[3] = r64;
+  1183598:                     r53 = r53.canEncodeAsQr;
+  1183599:                     r62 = r53.bind(r3)(r62);
+  1183600:                     r53 = !r62;
+  1183601:                     if(r62) { _fun18701_ip = 4388; continue _fun18701 }
+  1183602: case 4324:
+  1183603:                     r64 = r4.jsx;
+  1183604:                     r4 = _closure0_slot28;
+  1183605:                     r62 = r4.CalloutBox;
+  1183606:                     r4 = {'icon': 'warning', 'text': null, 'style': null};
+  1183607:                     r69 = r66.i18n;
+  1183608:                     r68 = r69.t;
+  1183609:                     r66 = 'settings.export.qrCodeTooLarge';
+  1183610:                     r66 = r68.bind(r69)(r66);
+  1183611:                     r4[1] = r66;
+  1183612:                     r66 = {'marginHorizontal': 20};
+  1183613:                     r4[2] = r66;
+  1183614:                     r53 = r64.bind(r3)(r62, r4);
+  1183615: case 4388:
+  1183616:                     r4 = {'children': null};
+  1183617:                     r40[4] = r53;
+  1183618:                     r4[0] = r40;
+  1183619:                     r4 = r25.bind(r3)(r23, r4);
+  1183620:                     return r4;
+  1183621: case 4410:
+  1183622:                     r4 = _closure0_slot42;
+  1183623:                     r25 = r4.jsx;
+  1183624:                     r4 = _closure0_slot6;
+  1183625:                     r23 = r4.Text;
+  1183626:                     r4 = {'style': null, 'children': null};
+  1183627:                     r40 = {};
+  1183628:                     r80 = _closure0_slot44;
+  1183629:                     r81 = r40;
+  1183630:                     r53 = copyDataProperties(r82, r81);
+  1183631:                     r53 = 15;
+  1183632:                     r40['marginBottom'] = r53;
+  1183633:                     r4[0] = r40;
+  1183634:                     r40 = _closure0_slot36;
+  1183635:                     r62 = r40.i18n;
+  1183636:                     r53 = r62.t;
+  1183637:                     r40 = 'settings.export.cannotExportInStudy';
+  1183638:                     r40 = r53.bind(r62)(r40);
+  1183639:                     r4[1] = r40;
+  1183640:                     r4 = r25.bind(r3)(r23, r4);
+  1183641:                     return r4;
+  1183642: case 4495:
+  1183643:                     r53 = _closure0_slot42;
+  1183644:                     r25 = r53.jsxs;
+  1183645:                     r40 = _closure0_slot6;
+  1183646:                     r23 = r40.View;
+  1183647:                     r4 = {'style': null, 'children': null};
+  1183648:                     r62 = {'paddingHorizontal': 20};
+  1183649:                     r4[0] = r62;
+  1183650:                     r64 = r53.jsx;
+~~~
+
+### Study editor configuration restore caller — pseudo-source 1,169,900–1,170,080
+
+~~~text
+  1169900:                     r12 = undefined;
+  1169901:                     if(r0) { _fun18634_ip = 437; continue _fun18634 }
+  1169902: case 412:
+  1169903:                     r15 = r15().value;
+  1169904:                     r16 = r11;
+  1169905:                     r2 = r16 === r1;
+  1169906:                     r12 = undefined;
+  1169907:                     r0 = r2;
+  1169908:                     if(r2) { _fun18634_ip = 437; continue _fun18634 }
+  1169909: case 431:
+  1169910:                     r12 = r15;
+  1169911:                     r0 = r2;
+  1169912: case 437:
+  1169913:                     _closure1_slot8 = r12;
+  1169914:                     if(r0) { _fun18634_ip = 447; continue _fun18634 }
+  1169915: case 444:
+  1169916:                     r11.return();
+  1169917: case 447:
+  1169918:                     r5 = r5.getAccentColor;
+  1169919:                     r5 = r5.bind(r1)(r10);
+  1169920:                     _closure1_slot9 = r5;
+  1169921:                     r10 = _closure0_slot18;
+  1169922:                     r10 = r10.useHorizontalSafePadding;
+  1169923:                     r11 = r10.bind(r1)();
+  1169924:                     r12 = r14.params;
+  1169925:                     r2 = null;
+  1169926:                     r0 = r12 == r2;
+  1169927:                     r10 = undefined;
+  1169928:                     if(r0) { _fun18634_ip = 513; continue _fun18634 }
+  1169929: case 492:
+  1169930:                     r12 = r12.initialStudyState;
+  1169931:                     r0 = r12 == r2;
+  1169932:                     r10 = undefined;
+  1169933:                     if(r0) { _fun18634_ip = 513; continue _fun18634 }
+  1169934: case 507:
+  1169935:                     r10 = r12.studyId;
+  1169936: case 513:
+  1169937:                     r0 = r10 != r2;
+  1169938:                     _closure1_slot10 = r0;
+  1169939:                     r12 = r6.default;
+  1169940:                     r10 = r12.useRef;
+  1169941:                     r10 = r10.bind(r12)(r3);
+  1169942:                     _closure1_slot11 = r10;
+  1169943:                     r10 = r14.params;
+  1169944:                     r3 = r10 == r2;
+  1169945:                     r16 = undefined;
+  1169946:                     if(r3) { _fun18634_ip = 560; continue _fun18634 }
+  1169947: case 554:
+  1169948:                     r16 = r10.restoreConfig;
+  1169949: case 560:
+  1169950:                     _closure1_slot12 = r16;
+  1169951:                     r15 = r6.default;
+  1169952:                     r12 = r15.useEffect;
+  1169953:                     r10 = new Array(2);
+  1169954:                     r10[0] = r16;
+  1169955:                     r10[1] = r7;
+  1169956:                     r7 = function() { // Environment: r8
+  1169957:                         _fun28786: for(var _fun28786_ip = 0; ; ) switch(_fun28786_ip) {
+  1169958: case 0:
+  1169959:                             r2 = _closure1_slot12;
+  1169960:                             r0 = null;
+  1169961:                             if(!(r2 != r0)) { _fun28786_ip = 20; continue _fun28786 }
+  1169962: case 13:
+  1169963:                             r1 = function() { // Environment: r1
+  1169964:                                 _fun35267: for(var _fun35267_ip = 0; ; ) switch(_fun35267_ip) {
+  1169965: case 0:
+  1169966:                                     r2 = _closure1_slot11;
+  1169967:                                     r2 = r2.current;
+  1169968:                                     r0 = undefined;
+  1169969:                                     if(r2) { _fun35267_ip = 33; continue _fun35267 }
+  1169970: case 17:
+  1169971:                                     r2 = _closure1_slot4;
+  1169972:                                     r1 = function(a0) { // Environment: r1
+  1169973:                                         r3 = _closure0_slot6;
+  1169974:                                         r5 = r3.restoreFromExported;
+  1169975:                                         r11 = _closure1_slot12;
+  1169976:                                         r7 = null;
+  1169977:                                         r12 = undefined;
+  1169978:                                         r10 = a0;
+  1169979:                                         r9 = true;
+  1169980:                                         r8 = true;
+  1169981:                                         r6 = true;
+  1169982:                                         r3 = r13[r5](r12, r11, r10, r9, r8, r7, r6);
+  1169983:                                         return r3;
+  1169984:                                     };
+  1169985:                                     r1 = r2.bind(r0)(r1);
+  1169986:                                     return r0;
+  1169987: case 33:
+  1169988:                                     return r0;
+  1169989:                                 }
+  1169990:                             };
+  1169991:                             return r1;
+  1169992: case 20:
+  1169993:                             r0 = undefined;
+  1169994:                             return r0;
+  1169995:                         }
+  1169996:                     };
+  1169997:                     r7 = r12.bind(r15)(r7, r10);
+  1169998:                     r12 = r6.default;
+  1169999:                     r10 = r12.useLayoutEffect;
+  1170000:                     r7 = new Array(3);
+  1170001:                     r7[0] = r0;
+  1170002:                     r7[1] = r13;
+  1170003:                     r7[2] = r5;
+  1170004:                     r5 = function() { // Environment: r8
+  1170005:                         _fun28787: for(var _fun28787_ip = 0; ; ) switch(_fun28787_ip) {
+  1170006: case 0:
+  1170007:                             r0 = _closure1_slot10;
+  1170008:                             if(!r0) { _fun28787_ip = 44; continue _fun28787 }
+  1170009: case 10:
+  1170010:                             r3 = _closure1_slot0;
+  1170011:                             r2 = r3.setOptions;
+  1170012:                             r1 = {'title': 'Edit Study', 'headerRight': null};
+  1170013:                             r4 = function() { // Original name: headerRight, environment: r4
+  1170014:                                 r5 = _closure0_slot19;
+  1170015:                                 r3 = r5.jsx;
+  1170016:                                 r4 = _closure0_slot4;
+  1170017:                                 r2 = r4.TouchableOpacity;
+  1170018:                                 r1 = {'style': null, 'onPress': null, 'children': null};
+  1170019:                                 r6 = {'minWidth': 32, 'minHeight': 32, 'paddingHorizontal': 10, 'justifyContent': 'center', 'alignItems': 'center'};
+  1170020:                                 r1[0] = r6;
+  1170021:                                 r6 = function() { // Original name: onPress, environment: r9
+  1170022:                                     r1 = _closure1_slot0;
+  1170023:                                     r0 = r1.goBack;
+  1170024:                                     r0 = r0.bind(r1)();
+  1170025:                                     return r0;
+  1170026:                                 };
+  1170027:                                 r1[1] = r6;
+  1170028:                                 r6 = r5.jsx;
+  1170029:                                 r5 = r4.Text;
+  1170030:                                 r4 = {'style': null, 'children': 'Discard'};
+  1170031:                                 r7 = {'fontSize': 16, 'color': null, 'fontFamily': null};
+  1170032:                                 r9 = _closure1_slot9;
+  1170033:                                 r7[1] = r9;
+  1170034:                                 r8 = _closure0_slot5;
+  1170035:                                 r8 = r8.default;
+  1170036:                                 r8 = r8.regularFont;
+  1170037:                                 r7[2] = r8;
+  1170038:                                 r4[0] = r7;
+  1170039:                                 r0 = undefined;
+  1170040:                                 r4 = r6.bind(r0)(r5, r4);
+  1170041:                                 r1[2] = r4;
+  1170042:                                 r1 = r3.bind(r0)(r2, r1);
+  1170043:                                 return r1;
+  1170044:                             };
+  1170045:                             r1[1] = r4;
+  1170046:                             r1 = r2.bind(r3)(r1);
+  1170047: case 44:
+  1170048:                             r0 = undefined;
+  1170049:                             return r0;
+  1170050:                         }
+  1170051:                     };
+  1170052:                     r5 = r10.bind(r12)(r5, r7);
+  1170053:                     r12 = r6.default;
+  1170054:                     r10 = r12.useState;
+  1170055:                     r7 = _closure0_slot20;
+  1170056:                     r15 = r7.filter;
+  1170057:                     r5 = function(a0) {
+  1170058:                         r0 = a0;
+  1170059:                         r0 = r0.collapsible;
+  1170060:                         return r0;
+  1170061:                     };
+  1170062:                     r17 = r15.bind(r7)(r5);
+  1170063:                     r16 = r17.reduce;
+  1170064:                     r15 = {};
+  1170065:                     r5 = function(a0, a1) {
+  1170066:                         r1 = a0;
+  1170067:                         r2 = a1;
+  1170068:                         r2 = r2.title;
+  1170069:                         r0 = true;
+  1170070:                         r1[r2] = r0;
+  1170071:                         return r1;
+  1170072:                     };
+  1170073:                     r5 = r16.bind(r17)(r5, r15);
+  1170074:                     r10 = r10.bind(r12)(r5);
+  1170075:                     r12 = r10;
+  1170076:                     r5 = r12[Symbol.iterator];
+  1170077:                     r12 = r5().next;
+  1170078:                     r10 = r12;
+  1170079:                     r15 = r10().value;
+  1170080:                     r10 = r5;
+~~~
+
 ### Recording start/stop coordinator and capture-option construction — pseudo-source 1,440,000–1,443,500
 
 ~~~text
@@ -36942,6 +37784,55 @@ The following windows are retained intact so that callers, guards, state setters
 ## 2. Whole-bundle reference census
 
 These counts locate references throughout the bundle. Each row includes the nearest reconstructed function marker and the exact source line. Definitions, prop names, and call sites are all counted; inspect the full windows above before classifying a setting.
+
+### getExportable — 8 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 569,775 | line 569775: r12 = function(a0, a1) { // Original name: getExportable, environment: r3 | r12 = function(a0, a1) { // Original name: getExportable, environment: r3 |
+| 569,888 | line 569775: r12 = function(a0, a1) { // Original name: getExportable, environment: r3 | r6['getExportable'] = r12; |
+| 686,352 | line 686340: r13 = function(a0, a1) { // Original name: activateStudy, environment: r4 | r4 = r5.getExportable; |
+| 1,150,214 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r4 = r4.getExportable; |
+| 1,150,372 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r4 = r4.getExportable; |
+| 1,170,732 | line 1170620: r10 = function() { // Original name: onPress, environment: r18 | r8 = r5.getExportable; |
+| 1,183,322 | line 1183286: r66 = function(a0) { // Original name: setValue, environment: r12 | r4 = r53.getExportable; |
+| 1,183,362 | line 1183358: r71 = function() { // Original name: onPress, environment: r12 | r5 = r2.getExportable; |
+
+### restoreFromExported — 12 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 569,890 | line 569890: r11 = function(a0, a1, a2, a3, a4, a5) { // Original name: restoreFromExported, environment: r3 | r11 = function(a0, a1, a2, a3, a4, a5) { // Original name: restoreFromExported, environment: r3 |
+| 570,219 | line 569890: r11 = function(a0, a1, a2, a3, a4, a5) { // Original name: restoreFromExported, environment: r3 | r6['restoreFromExported'] = r11; |
+| 686,359 | line 686340: r13 = function(a0, a1) { // Original name: activateStudy, environment: r4 | r8 = r5.restoreFromExported; |
+| 687,438 | line 687424: r11 = function(a0) { // Original name: pauseStudy, environment: r4 | r6 = r4.restoreFromExported; |
+| 689,753 | line 689722: r1 = function* () { // Original name: ?anon_0_onPress, environment: r1 | r5 = r2.restoreFromExported; |
+| 1,150,204 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r6 = r4.restoreFromExported; |
+| 1,150,220 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r5 = r3.restoreFromExported; |
+| 1,150,362 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r6 = r4.restoreFromExported; |
+| 1,150,378 | line 1150092: r7 = function() { // Original name: onPress, environment: r7 | r5 = r3.restoreFromExported; |
+| 1,169,974 | line 1169755: r7 = function(a0) { // Original name: CreateStudyScreen, environment: r3 | r5 = r3.restoreFromExported; |
+| 1,171,007 | line 1170620: r10 = function() { // Original name: onPress, environment: r18 | r8 = r8.restoreFromExported; |
+| 1,183,465 | line 1183432: r1 = function* () { // Original name: ?anon_0_onPress, environment: r1 | r5 = r3.restoreFromExported; |
+
+### promptNotificationsForConfig — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 689,785 | line 689722: r1 = function* () { // Original name: ?anon_0_onPress, environment: r1 | r9 = r7.promptNotificationsForConfig; |
+| 695,939 | line 695939: r5 = async function(a0, a1) { // Original name: promptNotificationsForConfig, environment: r2 | r5 = async function(a0, a1) { // Original name: promptNotificationsForConfig, environment: r2 |
+| 695,945 | line 695945: r2 = function* (a0, a1) { // Original name: ?anon_0_promptNotificationsForConfig, environment: r1 | r2 = function* (a0, a1) { // Original name: ?anon_0_promptNotificationsForConfig, environment: r1 |
+| 695,953 | line 695953: r1 = function* (a0, a1) { // Original name: ?anon_0_promptNotificationsForConfig, environment: r1 | r1 = function* (a0, a1) { // Original name: ?anon_0_promptNotificationsForConfig, environment: r1 |
+| 696,075 | line 695953: r1 = function* (a0, a1) { // Original name: ?anon_0_promptNotificationsForConfig, environment: r1 | r6['promptNotificationsForConfig'] = r5; |
+| 1,183,507 | line 1183432: r1 = function* () { // Original name: ?anon_0_onPress, environment: r1 | r10 = r9.promptNotificationsForConfig; |
+
+### sensorlogger://config/ — 3 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 568,999 | line 568985: r11 = function(a0, a1) { // Original name: decodeConfig, environment: r3 | r2 = 'sensorlogger://config/'; |
+| 689,381 | line 689360: r9 = function(a0, a1, a2, a3, a4) { // Original name: handleUrl, environment: r4 | r5 = 'sensorlogger://config/'; |
+| 1,183,370 | line 1183358: r71 = function() { // Original name: onPress, environment: r12 | r2 = 'sensorlogger://config/'; |
 
 ### adjustFrequency — 6 exact line hit(s)
 
