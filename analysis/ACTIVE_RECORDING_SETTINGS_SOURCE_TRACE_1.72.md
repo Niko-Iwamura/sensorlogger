@@ -47644,6 +47644,104 @@ These counts locate references throughout the bundle. Each row includes the near
 | 531,197 | line 531189: r3 = function(a0) { // Original name: decompress, environment: r4 | r7['decompress'] = r3; |
 | 569,007 | line 568985: r11 = function(a0, a1) { // Original name: decodeConfig, environment: r3 | r6 = r6.decompress; |
 
+### pako — 2 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,423,252 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r5 = {'deflateInit': null, 'deflateInit2': null, 'deflateReset': null, 'deflateResetKeep': null, 'deflateSetHeader': null, 'deflate': null, 'deflateEnd': null, 'deflateSetDictionary': null, 'deflateInfo': 'pako deflate (from Nodeca project) |
+| 1,428,132 | line 1428032: r12 = function(a0, a1, a2, a3) { // Original name: updatewindow | r12 = {'inflateReset': null, 'inflateReset2': null, 'inflateResetKeep': null, 'inflateInit': null, 'inflateInit2': null, 'inflate': null, 'inflateEnd': null, 'inflateGetHeader': null, 'inflateSetDictionary': null, 'inflateInfo': 'pako infla |
+
+### deflate — 28 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 431,474 | line 431253: r3 = function(a0) { // Original name: setConfig, environment: r2 | r6 = 'var t=Uint8Array,n=Uint16Array,r=Int32Array,e=new t([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),i=new t([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new t([16,17,18,0,8,7,9,6,10,5 |
+| 1,124,306 | line 1123146: r16 = function(a0, a1) { // Original name: M, environment: r33 | r51 = r54.deflateRawSync; |
+| 1,128,607 | line 1128589: r23 = function(a0) { // Original name: Xe, environment: r33 | r17 = {'cfb_new': null, 'cfb_add': null, 'cfb_del': null, 'cfb_mov': null, 'cfb_gc': null, 'ReadShift': null, 'CheckField': null, 'prep_blob': null, 'bconcat': null, 'use_zlib': null, '_deflateRaw': null, '_inflateRaw': null, 'consts': null |
+| 1,417,767 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r14 = r10.deflateInit2; |
+| 1,417,783 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r11 = r10.deflateSetHeader; |
+| 1,417,824 | line 1417691: r10 = function(a0) { // Original name: Deflate$1, environment: r2 | r8 = r10.deflateSetDictionary; |
+| 1,418,170 | line 1418165: r3 = function() { // Original name: get, environment: r2 | r3 = 'deflate'; |
+| 1,418,180 | line 1418175: r3 = function() { // Original name: get, environment: r2 | r3 = 'deflateRaw'; |
+| 1,421,438 | line 1421438: r5 = function(a0, a1) { // Original name: deflate_stored, environment: r2 | r5 = function(a0, a1) { // Original name: deflate_stored, environment: r2 |
+| 1,422,000 | line 1422000: r23 = function(a0, a1) { // Original name: deflate_fast, environment: r2 | r23 = function(a0, a1) { // Original name: deflate_fast, environment: r2 |
+| 1,422,187 | line 1422187: r9 = function(a0, a1) { // Original name: deflate_slow, environment: r2 | r9 = function(a0, a1) { // Original name: deflate_slow, environment: r2 |
+| 1,422,408 | line 1422408: r7 = function(a0, a1) { // Original name: deflate_rle, environment: r2 | r7 = function(a0, a1) { // Original name: deflate_rle, environment: r2 |
+| 1,422,411 | line 1422411: r7 = function(a0, a1) { // Original name: deflate_huff, environment: r2 | r7 = function(a0, a1) { // Original name: deflate_huff, environment: r2 |
+| 1,422,513 | line 1422513: r5 = function(a0) { // Original name: deflateStateCheck, environment: r2 | r5 = function(a0) { // Original name: deflateStateCheck, environment: r2 |
+| 1,422,516 | line 1422516: r7 = function(a0) { // Original name: deflateResetKeep, environment: r2 | r7 = function(a0) { // Original name: deflateResetKeep, environment: r2 |
+| 1,422,997 | line 1422997: r8 = function(a0) { // Original name: deflateReset, environment: r2 | r8 = function(a0) { // Original name: deflateReset, environment: r2 |
+| 1,423,064 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 |
+| 1,423,252 | line 1423064: r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Original name: deflateInit2, environment: r2 | r5 = {'deflateInit': null, 'deflateInit2': null, 'deflateReset': null, 'deflateResetKeep': null, 'deflateSetHeader': null, 'deflate': null, 'deflateEnd': null, 'deflateSetDictionary': null, 'deflateInfo': 'pako deflate (from Nodeca project) |
+| 1,423,253 | line 1423253: r11 = function(a0, a1) { // Original name: deflateInit, environment: r2 | r11 = function(a0, a1) { // Original name: deflateInit, environment: r2 |
+| 1,423,269 | line 1423269: r7 = function(a0, a1) { // Original name: deflateSetHeader, environment: r2 | r7 = function(a0, a1) { // Original name: deflateSetHeader, environment: r2 |
+| 1,423,344 | line 1423344: r7 = function(a0, a1) { // Original name: deflate$2, environment: r2 | r7 = function(a0, a1) { // Original name: deflate$2, environment: r2 |
+| 1,425,736 | line 1425736: r7 = function(a0) { // Original name: deflateEnd, environment: r2 | r7 = function(a0) { // Original name: deflateEnd, environment: r2 |
+| 1,425,824 | line 1425824: r7 = function(a0, a1) { // Original name: deflateSetDictionary, environment: r2 | r7 = function(a0, a1) { // Original name: deflateSetDictionary, environment: r2 |
+| 1,426,276 | line 1426276: r9 = function(a0, a1) { // Original name: deflate$1, environment: r2 | r9 = function(a0, a1) { // Original name: deflate$1, environment: r2 |
+| 1,426,304 | line 1426304: r8 = function(a0, a1) { // Original name: deflateRaw$1, environment: r2 | r8 = function(a0, a1) { // Original name: deflateRaw$1, environment: r2 |
+| 1,427,036 | line 1426860: r16 = function(a0, a1) { // Original name: utf8border, environment: r2 | r9 = r11.deflate; |
+| 1,427,079 | line 1426860: r16 = function(a0, a1) { // Original name: utf8border, environment: r2 | r10 = r11.deflateEnd; |
+| 1,432,882 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r1 = {'Deflate': null, 'deflate': null, 'deflateRaw': null, 'gzip': null, 'Inflate': null, 'inflate': null, 'inflateRaw': null, 'ungzip': null, 'constants': null}; |
+
+### inflate — 29 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,128,607 | line 1128589: r23 = function(a0) { // Original name: Xe, environment: r33 | r17 = {'cfb_new': null, 'cfb_add': null, 'cfb_del': null, 'cfb_mov': null, 'cfb_gc': null, 'ReadShift': null, 'CheckField': null, 'prep_blob': null, 'bconcat': null, 'use_zlib': null, '_deflateRaw': null, '_inflateRaw': null, 'consts': null |
+| 1,418,018 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r10 = r11.inflateInit2; |
+| 1,418,043 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r13 = r11.inflateGetHeader; |
+| 1,418,085 | line 1417915: r6 = function(a0) { // Original name: Inflate$1, environment: r2 | r10 = r11.inflateSetDictionary; |
+| 1,418,200 | line 1418195: r3 = function() { // Original name: get, environment: r2 | r3 = 'inflate'; |
+| 1,418,210 | line 1418205: r3 = function() { // Original name: get, environment: r2 | r3 = 'inflateRaw'; |
+| 1,426,389 | line 1426389: r4 = function(a0, a1) { // Original name: inflate$1, environment: r2 | r4 = function(a0, a1) { // Original name: inflate$1, environment: r2 |
+| 1,426,417 | line 1426417: r5 = function(a0, a1) { // Original name: inflateRaw$1, environment: r2 | r5 = function(a0, a1) { // Original name: inflateRaw$1, environment: r2 |
+| 1,427,145 | line 1427145: r14 = function(a0, a1) { // Original name: inflate_fast, environment: r2 | r14 = function(a0, a1) { // Original name: inflate_fast, environment: r2 |
+| 1,427,184 | line 1427184: r21 = function(a0, a1, a2, a3, a4, a5, a6, a7) { // Original name: inflate_table, environment: r2 | r21 = function(a0, a1, a2, a3, a4, a5, a6, a7) { // Original name: inflate_table, environment: r2 |
+| 1,427,661 | line 1427661: r13 = function(a0) { // Original name: inflateStateCheck, environment: r2 | r13 = function(a0) { // Original name: inflateStateCheck, environment: r2 |
+| 1,427,664 | line 1427664: r14 = function(a0) { // Original name: inflateResetKeep, environment: r2 | r14 = function(a0) { // Original name: inflateResetKeep, environment: r2 |
+| 1,427,755 | line 1427755: r16 = function(a0) { // Original name: inflateReset, environment: r2 | r16 = function(a0) { // Original name: inflateReset, environment: r2 |
+| 1,427,808 | line 1427808: r15 = function(a0, a1) { // Original name: inflateReset2, environment: r2 | r15 = function(a0, a1) { // Original name: inflateReset2, environment: r2 |
+| 1,427,946 | line 1427946: r13 = function(a0, a1) { // Original name: inflateInit2, environment: r2 | r13 = function(a0, a1) { // Original name: inflateInit2, environment: r2 |
+| 1,428,132 | line 1428032: r12 = function(a0, a1, a2, a3) { // Original name: updatewindow | r12 = {'inflateReset': null, 'inflateReset2': null, 'inflateResetKeep': null, 'inflateInit': null, 'inflateInit2': null, 'inflate': null, 'inflateEnd': null, 'inflateGetHeader': null, 'inflateSetDictionary': null, 'inflateInfo': 'pako infla |
+| 1,428,136 | line 1428136: r14 = function(a0) { // Original name: inflateInit, environment: r2 | r14 = function(a0) { // Original name: inflateInit, environment: r2 |
+| 1,428,146 | line 1428146: r13 = function(a0, a1) { // Original name: inflate$2, environment: r2 | r13 = function(a0, a1) { // Original name: inflate$2, environment: r2 |
+| 1,432,259 | line 1432259: r13 = function(a0) { // Original name: inflateEnd, environment: r2 | r13 = function(a0) { // Original name: inflateEnd, environment: r2 |
+| 1,432,314 | line 1432314: r13 = function(a0, a1) { // Original name: inflateGetHeader, environment: r2 | r13 = function(a0, a1) { // Original name: inflateGetHeader, environment: r2 |
+| 1,432,374 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 |
+| 1,432,607 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,616 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r6 = r10.inflateSetDictionary; |
+| 1,432,628 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,662 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflateReset; |
+| 1,432,664 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r5 = r10.inflate; |
+| 1,432,789 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r7 = r8.inflateEnd; |
+| 1,432,803 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r7 = r8.inflateEnd; |
+| 1,432,882 | line 1432374: r13 = function(a0, a1) { // Original name: inflateSetDictionary, environment: r2 | r1 = {'Deflate': null, 'deflate': null, 'deflateRaw': null, 'gzip': null, 'Inflate': null, 'inflate': null, 'inflateRaw': null, 'ungzip': null, 'constants': null}; |
+
+### Z_DEFAULT_COMPRESSION — 3 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,419,843 | line 1419838: r3 = function(a0, a1, a2, a3) { // Original name: crc32, environment: r2 | r3 = {'Z_NO_FLUSH': 0, 'Z_PARTIAL_FLUSH': 1, 'Z_SYNC_FLUSH': 2, 'Z_FULL_FLUSH': 3, 'Z_FINISH': 4, 'Z_BLOCK': 5, 'Z_TREES': 6, 'Z_OK': 0, 'Z_STREAM_END': 1, 'Z_NEED_DICT': 2, 'Z_ERRNO': 4294967295, 'Z_STREAM_ERROR': 4294967294, 'Z_DATA_ERROR |
+| 1,419,965 | line 1419942: r5 = function(a0) { // Original name: _tr_align$1, environment: r2 | r5 = r3.Z_DEFAULT_COMPRESSION; |
+| 1,426,937 | line 1426860: r16 = function(a0, a1) { // Original name: utf8border, environment: r2 | r17 = r3.Z_DEFAULT_COMPRESSION; |
+
+### r7 = 295; — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### r7 = 1316; — 1 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 531,951 | line 531879: r1 = function* (a0) { // Original name: ?anon_0_, environment: r1 | r7 = 1316; |
+
+### 295, 1316 — 1 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 530,535 | line 530514: r1 = function() { // Original name: get, environment: r2 | r6 = [295, 1316]; |
+
 ### deflate — 28 exact line hit(s)
 
 | Source line | Nearest function marker | Exact line |
