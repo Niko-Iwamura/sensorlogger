@@ -277,9 +277,9 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 
 **Status: REBUILD OPEN.** See [P0-A audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md).
 
-- Close writers on SensorManager registration failure, Location permission exception and root-access denial.
-- Make `RecordingWriter.close()` genuinely idempotent: the current wrapper unconditionally calls `flush()` before every underlying close, so a second call after success records `IOException("Stream closed")` as `ioFailure`. Add a regression test that closes twice and confirms the second call does not manufacture a failure. See [the close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
-- Serialize producer events, flush, checkpoint and stop operations; define explicit writer ownership and idempotent close.
+- [ ] Close writers on SensorManager registration failure, Location permission exception and root-access denial.
+- [ ] Make `RecordingWriter.close()` genuinely idempotent: the current wrapper unconditionally calls `flush()` before every underlying close, so a second call after success records `IOException("Stream closed")` as `ioFailure`. Add a regression test that closes twice and confirms the second call does not manufacture a failure. See [the close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
+- [ ] Serialize producer events, flush, checkpoint and stop operations; define explicit writer ownership and idempotent close.
 - [ ] Quiesce/cancel producers and join pollers before finalizing writers.
 - [ ] Resolve the observed 1.5-second stop join versus 4-second root-command/check timeout mismatch.
 - [ ] Add recording-specific JVM tests and Android instrumentation tests for success, failure and concurrent start/stop.
