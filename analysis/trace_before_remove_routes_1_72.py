@@ -189,6 +189,50 @@ def main() -> None:
             report.append(f"First 100 shown; {len(indices) - 100} further hits omitted.")
             report.append("")
 
+    # Expand callback owners that explain what a screen's generic action/onSave
+    # prop actually does. These windows are intentionally separate from the
+    # beforeRemove listener itself.
+    report.extend([
+        "## Study metadata persistence helper and Info Editor save callers",
+        "",
+    ])
+    focused_specs = (
+        ("Study metadata persistence helper", "Original name: persistMetadata", 12, 180),
+        ("QuestionnaireScreen consumer", "Original name: QuestionnaireScreen", 8, 180),
+        ("Study Detail Info Editor onSave caller", "Original name: onSave", 8, 100),
+    )
+    for title, needle, before, after in focused_specs:
+        found = [i for i, line in enumerate(lines) if needle in line]
+        if title == "Study Detail Info Editor onSave caller":
+            # The first Info Editor route caller is the Study Detail edit action.
+            found = [i for i in found if 1150000 <= i <= 1153000]
+        if not found:
+            report.extend([f"### {title}", "", "No matching marker found.", ""])
+            continue
+        for n, index in enumerate(found[:8], 1):
+            report.extend([
+                f"### {title} occurrence {n} — source line {index + 1}",
+                "",
+                "~~~text",
+                window(lines, index, before, after),
+                "~~~",
+                "",
+            ])
+
+    # Include the separate second Info Editor caller, whose onSave callback
+    # is created inside a larger Details screen function without a stable
+    # Original name marker of its own.
+    for index in [i for i, line in enumerate(lines) if "initialInfo" in line and 1160000 <= i <= 1172000]:
+        report.extend([
+            f"### Details screen Info Editor launch/save context — source line {index + 1}",
+            "",
+            "~~~text",
+            window(lines, index, 18, 180),
+            "~~~",
+            "",
+        ])
+        break
+
     # A wider census of related route-leave methods can reveal custom back
     # paths even if they do not literally use the beforeRemove event.
     related = {
