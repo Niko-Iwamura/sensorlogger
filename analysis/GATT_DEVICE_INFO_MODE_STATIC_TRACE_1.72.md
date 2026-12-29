@@ -49,7 +49,7 @@ Exact Smali anchors in the retained files:
 - `analysis/original-apk-1.72/native-smali/gatt/smali_classes2/it/innove/BleManager.smali`: `retrieveServices` at 9045, `read` at 6260, `connect` at 3579, `disconnect` at 4051.
 - `.../it/innove/h.smali`: UUID-driven peripheral read helper `l(UUID, UUID, Boolean, Callback)` at 2804; `onCharacteristicRead` overloads at 5618 and 5642; `onConnectionStateChange` at 6173; `onServicesDiscovered` at 7015.
 - `analysis/original-apk-1.72/native-smali/gatt/smali/sj.smali`: queued service-discovery completion branch begins at `:pswitch_4`; it enumerates all services/characteristics and their UUIDs/property/permission metadata. This class is shared with unrelated Runnable tasks, so classify by its branch and callsite, not its class name.
-- `device-info-reference-index.txt` contains 22 matched Smali files / 284 matching lines; all the semantic-name/full-UUID searches have no hit. Its matches are generic Android GATT API references.
+- `device-info-reference-index.txt` contains 22 matched Smali files / 260 matching lines; the semantic-name/full-UUID searches have zero hits. Its matches are generic Android GATT API references.
 
 
 ## What is not proven
