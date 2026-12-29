@@ -1,0 +1,56 @@
+name: Audit rebuild writer close idempotence
+
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'analysis/audit_rebuild_writer_close.py'
+      - 'analysis/P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md'
+      - 'analysis/ANALYSIS_TODO.md'
+      - '.github/workflows/audit-rebuild-writer-close.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up JDK for BufferedWriter contract probe
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Fetch current rebuild branch
+        run: git fetch --no-tags origin refs/heads/rebuild-v3.1-parity:refs/remotes/origin/rebuild-v3.1-parity
+
+      - name: Generate source audit and JDK micro-probe
+        run: |
+          python analysis/audit_rebuild_writer_close.py \
+            --source-ref refs/remotes/origin/rebuild-v3.1-parity \
+            --baseline d28b7652ba46206b1055bdd71fa0a075ecd77a9b \
+            --output analysis/REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md
+
+      - name: Commit generated evidence report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md
+          if git diff --cached --quiet; then
+            echo "Generated report is unchanged."
+          else
+            git commit -m "analysis: add reproducible writer close idempotence audit"
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
