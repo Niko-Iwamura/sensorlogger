@@ -63,7 +63,8 @@ def probe_buffered_writer() -> tuple[str, str]:
         output = run("java", "-cp", tmp, "BufferedWriterCloseProbe")
     if output != "java.io.IOException: Stream closed":
         raise AssertionError(f"Unexpected BufferedWriter probe result: {output}")
-    version = run("java", "-version")
+    version_result = subprocess.run(["java", "-version"], check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    version = (version_result.stderr or version_result.stdout).strip().splitlines()[0]
     return output, version
 
 
@@ -133,10 +134,16 @@ def main() -> None:
         for n, line in enumerate(service_lines, 1)
         if "stopRecording()" in line and "private fun stopRecording()" not in line
     ]
-    flush_all = find_line(service_lines, lambda s: "writers.values.forEach { it.flush() }" in s)
-    metadata_line = find_line(service_lines, lambda s: "writeMetadata(d)" in s)
-    manifest_line = find_line(service_lines, lambda s: "writeManifest(d)" in s)
-    close_all = find_line(service_lines, lambda s: "writers.values.forEach { it.close() }" in s)
+    flush_all = next(
+        n for n in range(stop_decl, len(service_lines) + 1)
+        if "writers.values.forEach { it.flush() }" in service_lines[n - 1]
+    )
+    metadata_line = next(n for n in range(stop_decl, len(service_lines) + 1) if "writeMetadata(d)" in service_lines[n - 1])
+    manifest_line = next(n for n in range(stop_decl, len(service_lines) + 1) if "writeManifest(d)" in service_lines[n - 1])
+    close_all = next(
+        n for n in range(stop_decl, len(service_lines) + 1)
+        if "writers.values.forEach { it.close() }" in service_lines[n - 1]
+    )
 
     probe_output, java_version = probe_buffered_writer()
     q = chr(96)
