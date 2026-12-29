@@ -13,10 +13,10 @@
 set -Eeuo pipefail
 umask 077
 
-PACKAGE="\${PACKAGE:-}"
-OUTPUT_DIR="\${1:-}"
-ADB_SERIAL="\${2:-\${ADB_SERIAL:-}}"
-CAPTURE_SCREENSHOTS="\${CAPTURE_SCREENSHOTS:-0}"
+PACKAGE="${PACKAGE:-}"
+OUTPUT_DIR="${1:-}"
+ADB_SERIAL="${2:-${ADB_SERIAL:-}}"
+CAPTURE_SCREENSHOTS="${CAPTURE_SCREENSHOTS:-0}"
 
 usage() {
   cat >&2 <<'EOF'
@@ -48,16 +48,16 @@ if [[ -n "$ADB_SERIAL" ]]; then
   ADB+=(-s "$ADB_SERIAL")
 else
   mapfile -t ONLINE_DEVICES < <(adb devices | awk 'NR > 1 && $2 == "device" {print $1}')
-  if [[ \${#ONLINE_DEVICES[@]} -ne 1 ]]; then
-    echo "ERROR: expected exactly one online adb device; found \${#ONLINE_DEVICES[@]}." >&2
+  if [[ ${#ONLINE_DEVICES[@]} -ne 1 ]]; then
+    echo "ERROR: expected exactly one online adb device; found ${#ONLINE_DEVICES[@]}." >&2
     echo "Set ADB_SERIAL or pass the device serial as the second argument." >&2
     adb devices -l >&2
     exit 2
   fi
-  ADB+=(-s "\${ONLINE_DEVICES[0]}")
+  ADB+=(-s "${ONLINE_DEVICES[0]}")
 fi
 
-"\${ADB[@]}" get-state >/dev/null
+"${ADB[@]}" get-state >/dev/null
 mkdir -p "$OUTPUT_DIR/snapshots" "$OUTPUT_DIR/apks" "$OUTPUT_DIR/markers"
 OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 LOGCAT_FILE="$OUTPUT_DIR/logcat-threadtime.txt"
@@ -87,7 +87,7 @@ trap 'exit 143' TERM
 capture_file() {
   local remote_path="$1"
   local local_path="$2"
-  "\${ADB[@]}" pull "$remote_path" "$local_path" >/dev/null
+  "${ADB[@]}" pull "$remote_path" "$local_path" >/dev/null
 }
 
 mark() {
@@ -95,9 +95,9 @@ mark() {
   local note="$2"
   local host_time device_time device_uptime marker_name
   host_time="$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
-  device_time="$("\${ADB[@]}" shell date -Iseconds 2>/dev/null | tr -d '\r' || true)"
-  device_uptime="$("\${ADB[@]}" shell cat /proc/uptime 2>/dev/null | tr -d '\r' || true)"
-  marker_name="\${label//\//_}"
+  device_time="$("${ADB[@]}" shell date -Iseconds 2>/dev/null | tr -d '\r' || true)"
+  device_uptime="$("${ADB[@]}" shell cat /proc/uptime 2>/dev/null | tr -d '\r' || true)"
+  marker_name="${label//\//_}"
 
   printf '%s\t%s\t%s\t%s\n' "$host_time" "$device_time" "$device_uptime" "$label" \
     >> "$TIMELINE_FILE"
@@ -106,7 +106,7 @@ mark() {
     > "$OUTPUT_DIR/markers/$marker_name.txt"
 
   # Device log markers give the operator's action timeline a logcat anchor.
-  "\${ADB[@]}" shell log -t RT01_MARK "$label :: $note" >/dev/null 2>&1 || true
+  "${ADB[@]}" shell log -t RT01_MARK "$label :: $note" >/dev/null 2>&1 || true
   printf 'Marked: %s\n' "$label"
 }
 
@@ -121,27 +121,27 @@ snapshot() {
     date -u '+%Y-%m-%dT%H:%M:%S.%NZ'
     printf 'package=%s\n' "$PACKAGE"
     printf 'device_model='
-    "\${ADB[@]}" shell getprop ro.product.model | tr -d '\r'
+    "${ADB[@]}" shell getprop ro.product.model | tr -d '\r'
     printf 'android_release='
-    "\${ADB[@]}" shell getprop ro.build.version.release | tr -d '\r'
+    "${ADB[@]}" shell getprop ro.build.version.release | tr -d '\r'
     printf 'build_fingerprint='
-    "\${ADB[@]}" shell getprop ro.build.fingerprint | tr -d '\r'
+    "${ADB[@]}" shell getprop ro.build.fingerprint | tr -d '\r'
     printf 'security_patch='
-    "\${ADB[@]}" shell getprop ro.build.version.security_patch | tr -d '\r'
+    "${ADB[@]}" shell getprop ro.build.version.security_patch | tr -d '\r'
     printf 'device_time='
-    "\${ADB[@]}" shell date -Iseconds | tr -d '\r'
+    "${ADB[@]}" shell date -Iseconds | tr -d '\r'
     printf 'device_uptime='
-    "\${ADB[@]}" shell cat /proc/uptime | tr -d '\r'
+    "${ADB[@]}" shell cat /proc/uptime | tr -d '\r'
   } > "$target/environment.txt"
 
-  "\${ADB[@]}" shell dumpsys sensorservice > "$target/sensorservice.txt" 2>&1
-  "\${ADB[@]}" shell dumpsys activity services > "$target/activity-services.txt" 2>&1
-  "\${ADB[@]}" shell dumpsys package "$PACKAGE" > "$target/package-state.txt" 2>&1
-  "\${ADB[@]}" shell dumpsys battery > "$target/battery.txt" 2>&1
-  "\${ADB[@]}" shell df -h /data > "$target/data-filesystem.txt" 2>&1
+  "${ADB[@]}" shell dumpsys sensorservice > "$target/sensorservice.txt" 2>&1
+  "${ADB[@]}" shell dumpsys activity services > "$target/activity-services.txt" 2>&1
+  "${ADB[@]}" shell dumpsys package "$PACKAGE" > "$target/package-state.txt" 2>&1
+  "${ADB[@]}" shell dumpsys battery > "$target/battery.txt" 2>&1
+  "${ADB[@]}" shell df -h /data > "$target/data-filesystem.txt" 2>&1
 
   if [[ "$CAPTURE_SCREENSHOTS" == "1" ]]; then
-    "\${ADB[@]}" exec-out screencap -p > "$target/screen.png" 2>"$target/screencap.stderr" ||
+    "${ADB[@]}" exec-out screencap -p > "$target/screen.png" 2>"$target/screencap.stderr" ||
       rm -f "$target/screen.png"
   fi
 
@@ -166,7 +166,7 @@ prompt_note() {
 
 echo "Target package: $PACKAGE"
 echo "Output directory: $OUTPUT_DIR"
-echo "Device: $(" \${ADB[@]}" shell getprop ro.product.model | tr -d '\r')"
+echo "Device: $("${ADB[@]}" shell getprop ro.product.model | tr -d '\r')"
 echo
 echo "The helper does not tap controls, modify app settings, or clear logcat."
 echo "Follow the prompts and perform actions in the original Sensor Logger app."
@@ -176,18 +176,18 @@ echo "Logcat, screenshots and sensor recordings may contain private information.
 echo
 
 mapfile -t APK_PATHS < <(
-  "\${ADB[@]}" shell pm path "$PACKAGE" 2>/dev/null |
+  "${ADB[@]}" shell pm path "$PACKAGE" 2>/dev/null |
     tr -d '\r' |
     sed -n 's/^package://p'
 )
-if [[ \${#APK_PATHS[@]} -eq 0 ]]; then
+if [[ ${#APK_PATHS[@]} -eq 0 ]]; then
   echo "ERROR: package '$PACKAGE' is not installed or pm path returned no APK paths." >&2
   exit 1
 fi
 
 : > "$OUTPUT_DIR/installed-apks.txt"
 : > "$OUTPUT_DIR/installed-apk-sha256.txt"
-for remote in "\${APK_PATHS[@]}"; do
+for remote in "${APK_PATHS[@]}"; do
   name="$(basename "$remote")"
   local_file="$OUTPUT_DIR/apks/$name"
   printf '%s\n' "$remote" >> "$OUTPUT_DIR/installed-apks.txt"
@@ -197,13 +197,13 @@ done
 
 {
   printf 'package=%s\n' "$PACKAGE"
-  "\${ADB[@]}" shell dumpsys package "$PACKAGE"
+  "${ADB[@]}" shell dumpsys package "$PACKAGE"
 } > "$OUTPUT_DIR/package-before.txt" 2>&1
 
 printf 'host_time_utc\tdevice_time\tdevice_uptime\tlabel\n' > "$TIMELINE_FILE"
 
 # Preserve the current log buffer; marker entries delimit this capture session.
-"\${ADB[@]}" logcat -b all -v threadtime > "$LOGCAT_FILE" 2>&1 &
+"${ADB[@]}" logcat -b all -v threadtime > "$LOGCAT_FILE" 2>&1 &
 LOGCAT_PID=$!
 sleep 1
 if ! kill -0 "$LOGCAT_PID" 2>/dev/null; then
