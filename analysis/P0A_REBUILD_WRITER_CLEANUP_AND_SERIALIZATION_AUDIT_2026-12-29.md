@@ -28,7 +28,7 @@ The following source links are pinned to the inspected `rebuild-v3.1-parity` bra
 | `RecordingService.kt` | `a49f7ec1f279efb883b00ea5c01a2e61c4d5a941` | 224–305, 445–541, 479–540 |
 | `RecordingWriter.kt` | `9121dcbecd25c55e1152e27ed99c6346369157eb` | 52–88, 98–125 |
 | `Su.kt` | `b7baacdd0553f26a9b73d66697d603202fe3a44e` | 29–67, 94–109 |
-| `RootChannels.kt` | `1a81ebd8a4d0de7ab323b6cfbdf31e8e9e7cf55b` | 86–103 |
+| `RootChannels.kt` | `1a81ebd8a4d0de7ab323b6cfbdf31e8e9e7cf55b` | 64–103 |
 
 ### 1.1 Writers are opened before source registration
 
@@ -116,7 +116,7 @@ The duration mismatch is concrete:
 
 - `Su.checkRoot(4000)` is called by `RecordingService.kt#L447-L450`.
 - `Su.exec` starts a timeout-killer thread and waits for process output/termination in `Su.kt#L29-L67`.
-- `RootChannels.run` calls `Su.run(cmd, true, 4000)` at `RootChannels.kt#L86-L88`; the channel samplers call that helper for their shell commands.
+- `RootChannels.run` calls `Su.run(cmd, true, 4000)` at `RootChannels.kt#L64`; the channel samplers call that helper for their shell commands.
 - `RootChannels.defs()` currently declares four root channels, and `pollRootChannels()` samples them sequentially. A first successful poll can therefore consume up to five configured four-second windows: one root check and four channel commands (20 seconds in total). This is a sum of configured timeout windows rather than a guaranteed wall-clock maximum, because process destruction and output draining affect observed completion.
 
 A poller already inside one of these operations can therefore still be running after the 1.5-second join returns. `quitSafely()` prevents future queued work from being processed after shutdown; it is not a cancellation barrier for a currently executing shell read.
@@ -255,5 +255,5 @@ Next work, in order:
 - [RecordingWriter.kt — synchronized row/flush/close and retained I/O errors](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L52-L88)
 - [RecordingWriter.kt — non-idempotent close sequence](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L68-L85)
 - [Su.kt — process timeout implementation](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/Su.kt#L29-L67)
-- [RootChannels.kt — root command timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt#L86-L103)
+- [RootChannels.kt — root command timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RootChannels.kt#L64-L103)
 - [Original-to-rebuild recording/persistence gap audit](RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md)
