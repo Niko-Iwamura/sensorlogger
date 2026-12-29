@@ -13,7 +13,7 @@ The earlier source-to-rebuild gap audit correctly identified unclosed writers an
 - Three source-rejection paths remove a `RecordingWriter` from the active map without calling `close()`: failed SensorManager registration, Location permission failure, and root-access denial.
 - Location setup registers GPS and Network sequentially, but its shared `SecurityException` catch does not undo an earlier successful provider registration. The discarded writer leaves the earlier listener alive (callbacks return early without a writer) until ordinary stop cleanup.
 - The stop path waits at most 1,500 ms for the poller, then proceeds without checking whether the thread has terminated.
-- The root permission check and each root-channel command are configured with a 4,000 ms timeout. A currently executing poll operation can therefore outlive the 1,500 ms join and overlap finalization.
+- The root permission check and each root-channel command are configured with a 4,000 ms timeout. `RootChannels.defs()` exposes four root channels sampled sequentially, so the first successful root poll has up to 20 seconds of configured timeout windows (4 seconds for the root check plus four 4-second sample commands) against the 1.5-second join. This is a sum of configured timeout windows, not a guaranteed wall-clock maximum.
 - The stop sequence writes `Manifest.csv`, closes writers, and only then scans retained `ioFailure` values. A still-running root poll can therefore write after the manifest snapshot or report a close/write failure after the service's failure scan.
 - The writer's per-instance synchronized methods serialize operations on one file, but they do not establish a recording-wide barrier across producers, all writers, manifest generation and final close.
 
@@ -117,6 +117,7 @@ The duration mismatch is concrete:
 - `Su.checkRoot(4000)` is called by `RecordingService.kt#L447-L450`.
 - `Su.exec` starts a timeout-killer thread and waits for process output/termination in `Su.kt#L29-L67`.
 - `RootChannels.run` calls `Su.run(cmd, true, 4000)` at `RootChannels.kt#L86-L88`; the channel samplers call that helper for their shell commands.
+- `RootChannels.defs()` currently declares four root channels, and `pollRootChannels()` samples them sequentially. A first successful poll can therefore consume up to five configured four-second windows: one root check and four channel commands (20 seconds in total). This is a sum of configured timeout windows rather than a guaranteed wall-clock maximum, because process destruction and output draining affect observed completion.
 
 A poller already inside one of these operations can therefore still be running after the 1.5-second join returns. `quitSafely()` prevents future queued work from being processed after shutdown; it is not a cancellation barrier for a currently executing shell read.
 
@@ -131,7 +132,7 @@ The current stop path can reach the following sequence while a root poll operati
 5. Inspect the current map for retained writer failures.
 6. Clear the active map and reset recording state.
 
-The running poller may still be inside a 4-second (or sequential series of 4-second) root command. When that call returns, it continues through the old `rootDefKeys` iteration and then performs a fresh `writers[key]` lookup. Depending on the interleaving:
+The running poller may still be inside the first root check or the sequential root-channel commands (up to 20 seconds of configured timeout windows for a full first pass). When those calls return, it continues through the old `rootDefKeys` iteration and then performs a fresh `writers[key]` lookup. Depending on the interleaving:
 
 - A row written after Manifest.csv was generated can be flushed by the later writer close, so the final CSV contains it while the manifest's earlier row/byte count does not.
 - A write attempted after close but before `writers.clear()` can store `IOException` in the writer after the service's failure scan, so the incomplete marker decision can miss it.
