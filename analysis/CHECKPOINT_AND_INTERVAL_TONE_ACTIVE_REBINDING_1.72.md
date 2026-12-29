@@ -1,7 +1,7 @@
 # Checkpoint and Interval Tone — active-recording reconfiguration (Android 1.72)
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** static setter-to-timer path closed; checkpoint stop cleanup proven; Interval Tone stop cleanup remains an unresolved defect candidate. No runtime result is claimed.  
+**Status:** static setter-to-timer path closed; checkpoint stop cleanup proven; Interval Tone stop cleanup is **PARTIAL**. Raw HBC shows a stop-time `clearIntervalBg` call and slot reset, but the start and stop paths have not yet been proven to target the same timer-holder environment. No runtime result is claimed.  
 **Scope:** local recording scheduler/audio cue behavior. Product gates on the original Settings UI are excluded from rebuild requirements.
 
 ## 1. Conclusions
@@ -9,7 +9,7 @@
 | Control | What the original does when recording starts | Does a Settings change reconfigure the running timer? | Stop cleanup |
 |---|---|---|---|
 | Checkpoint enabled | Reads enabled flag, interval hours and scheduling mode; creates either a relative interval or a local-time self-rearming schedule. | No setter-to-active-scheduler rebind path is present in the recovered 1.72 caller trace. Treat edits as persisted state for a later start unless runtime proves otherwise. | Both scheduling branches register explicit cleanup callbacks. |
-| Interval Tone enabled | Reads enabled flag, period seconds and tone type; creates a background interval whose closure captures the period and tone type. | No setter-to-active-timer rebind path is present. The callback keeps using the captured values. | The token is cleared at the next recording-start setup if a previous token exists; no corresponding cleanup callback for this token is registered in the shown recording-start cleanup list. Stop-time clearing remains unproven and is a possible original-app bug. |
+| Interval Tone enabled | Reads enabled flag, period seconds and tone type; creates a background interval whose closure captures the period and tone type. | No setter-to-active-timer rebind path is present. The callback keeps using the captured values. | Raw HBC shows a stop-generator path that reads environment slot 77, calls `clearIntervalBg`, and writes null back. The start and stop paths reach their slot-77 holders through different environment walks; exact token-holder identity remains partial. Do not call this a confirmed missing-cleanup bug or confirmed cancellation of the same token. |
 
 These are stronger than a generic “start-time setting” classification: the exact captured values, timer creation and cleanup difference are visible in the reconstructed source.
 
@@ -82,15 +82,15 @@ Sources: [LOCAL_SETTINGS_CONTROL_TRACE_1.72.md — interval-tone store setters](
 
 Static conclusion: changing Interval Tone on/off, seconds or type is not shown to affect the already-running timer. The currently installed closure retains its start-time period and tone type. A subsequent recording-start setup reads the new settings.
 
-### 3.3 Stop cleanup: unresolved defect candidate
+### 3.3 Stop cleanup: clear path found; timer-holder identity partial
 
-The recording-start path explicitly adds checkpoint timer cleanup closures to the cleanup array. The Interval Tone setup instead stores its returned token in the enclosing environment and does not add a cleanup closure alongside those checkpoint callbacks.
+The earlier conclusion that no stop-time clear operation exists is withdrawn. Raw-HBC start function #35908 calls `setIntervalBg` and stores its returned token in a slot-77 environment cell. Raw-HBC stop generator #39638 independently reaches an environment through `GetParentEnvironment` / `GetEnvironment`, checks its slot 77, calls `clearIntervalBg` with that value, then stores null back into that slot. This is a real stop-path clear operation, not merely a string reference.
 
-The recovered clearIntervalBg call-site census shows the Interval Tone token being cleared at a later recording-start setup before a replacement token is installed. It does not show a stop-time clear of that token. The tone callback itself calls playIntervalTone and has no captured recording-state guard.
+The creator trace also establishes that #3020 creates both lifecycle wrappers #21612 (`runRecordingStart`) and #21618 (`toggleRecordingEnd`) from the same environment register `r6`. The start and stop generators nevertheless reach the timer-holder cell through different nested/parent environment paths. In #35908 the set timer result is stored through environment register `r59` at slot 77; in #39638 the clear path reads/writes slot 77 through environment register `r7`. The shared wrapper owner is proven, but the identity `r59 === r7` is not established by the current bytecode chain.
 
-Static conclusion: **the recovered path does not prove that the Interval Tone timer is cancelled when recording stops.** It may continue firing until another start replaces it, or there may be an untraced external timer lifecycle. Treat it as a defect candidate, not an established runtime fact.
+Static conclusion: **stop-time clearing is present, but clearing of the exact token created by the start path remains PARTIAL.** Withdraw the old “no stop cleanup exists” and “confirmed leak until next start” interpretations. Do not claim the same-token cancellation is proven, either. A physical-device fixture should still check whether an Interval Tone cue fires after stop and whether a later recording start creates only one active timer.
 
-Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — interval timer creation](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3345-L3385), [checkpoint callbacks registered in the recording cleanup array](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4475-L4620), and [clearIntervalBg call-site census](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L15460-L15475).
+Source: [raw-HBC Interval Tone cleanup and creator audit](INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md), [active-recording source trace — interval timer creation](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L3345-L3385), [checkpoint callbacks registered in the recording cleanup array](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L4475-L4620), and [clearIntervalBg call-site census](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md#L15460-L15475).
 
 ## 4. Rebuild implications
 
@@ -99,7 +99,7 @@ Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — interval timer creat
 - Do not let a Settings store update masquerade as an active timer reconfiguration.
 - Checkpoint Relative and Time-of-Day schedulers both require deterministic cancellation at stop.
 - Preserve the Time-of-Day local-wall-clock calculation separately from Relative elapsed-time scheduling.
-- For a robust native rebuild, cancel Interval Tone on stop even though the recovered original start path does not show that cleanup. Label this as a deliberate lifecycle correction rather than original behavior parity.
+- For the native rebuild, give Interval Tone an owned timer handle and cancel it deterministically on stop. The original APK contains a stop-path clear operation, but exact same-token identity remains unresolved; do not label cancellation as either confirmed original parity or a proven original defect until the environment alias is closed.
 - Keep product-only premium switches/limits out of the rebuilt UI and logic. The actual interval/tone scheduler remains part of the local recording experience.
 
 ## 5. Runtime fixtures still required
@@ -109,7 +109,7 @@ Source: [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md — interval timer creat
 | Checkpoint Relative | Change enabled flag, hours and mode | Does the current timer keep its original deadline, restart, or stop? |
 | Checkpoint Time of Day | Change hours/mode after first schedule | Does current target remain based on captured hours; when is the next boundary recomputed? |
 | Interval Tone | Change enabled flag, seconds and type | Does callback cadence/type change immediately or remain captured? |
-| Interval Tone stop | Stop recording before next cue | Does a cue still fire after stop? Record timer lifetime until next start/app process exit. |
+| Interval Tone stop | Stop recording before next cue | Does the stop-path clear target the start-created token? Does a cue still fire after stop? Record timer lifetime and whether one or multiple callbacks remain active. |
 | New recording start | Start a new recording after changing Interval Tone | Is old token cleared exactly once and only one new callback active? |
 | Checkpoint stop | Stop while either checkpoint scheduler is pending | Confirm both timer cancellation and Time-of-Day cancellation-flag behavior. |
 
