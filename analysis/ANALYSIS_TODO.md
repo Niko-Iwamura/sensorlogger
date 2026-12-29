@@ -120,7 +120,15 @@ Still to resolve:
 - Tie Off / Scan / Always to actual connection timing/frequency and discovery vs recording behavior.
 - Trace the matching connect/read/disconnect/error path; keep it separate from decoder GATT connections.
 
-The native extraction workflow searches the complete decoded 1.72 DEX Smali and now uploads and commits `native-gatt-smali` under `analysis/original-apk-1.72/native-smali/gatt/`. Run #180 verified the artifact and repository-retention path, but its initial loose UUID-substring matcher selected only obfuscated class `Ll;`, an AES lookup-table implementation matched by the incidental integer literal `-0x18a2a246`. That is a false positive, not GATT evidence. The matcher has been tightened to Android BluetoothGatt API references, Device Information identifiers and full standard 128-bit UUID strings; the follow-up extraction must be inspected before any producer/mode conclusion is made. See [native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Do not reopen the independently closed discovery scan-duration/timeout path.
+The native extraction workflow now uploads and commits the complete matched 1.72 GATT Smali snapshot under `analysis/original-apk-1.72/native-smali/gatt/`. Run #180 verified retention but exposed a false positive from an unbounded short UUID substring matching an AES lookup-table constant. The matcher was tightened; [Actions run #181](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52517253645) completed successfully and retained 22 Smali classes / 260 reference-index lines.
+
+Native result from the retained evidence:
+- `it.innove.BleManager` exposes generic `connect`, `retrieveServices`, `read`, `disconnect` and scan operations.
+- Service discovery enumerates all services/characteristics and returns UUIDs/properties/permissions as generic maps.
+- The UUID-driven read API accepts the service and characteristic UUIDs from its caller; characteristic-read callbacks deliver raw bytes/status and generic errors. Generic peripheral disconnect/close is available.
+- The entire matched index contains zero `hasDeviceInfo`/Device Information identifiers and zero full standard Device Information UUIDs. The native BLE implementation is generic plumbing, not the policy/producer. Do not equate that DEX result with feature absence: UUIDs and orchestration may be supplied by Hermes JS.
+
+A whole-bundle Hermes reference census has now been added to `trace_active_recording_settings_1_72.py` for `getGattMode`, `setGattMode`, `hasDeviceInfo`, `BluetoothMetadata`, service UUIDs, manufacturer/model fields, and generic service/read APIs. Actions runs #84 and #182 are regenerating the source trace/evidence; inspect the completed report before closing or narrowing ST-02. The mode-to-operation edge and exact Off / Scan / Always behavior remain open. See [GATT Device Info static trace](GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md), [retained GATT Smali index](original-apk-1.72/native-smali/gatt/device-info-reference-index.txt) and [native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Do not reopen the independently closed discovery scan-duration/timeout path.
 
 ### ST-03 — Additional Data and uncalibrated source selection
 
