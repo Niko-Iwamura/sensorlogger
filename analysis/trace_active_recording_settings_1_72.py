@@ -54,6 +54,7 @@ WINDOWS = [
     (1_468_700, 1_470_650, "Rule Engine condition evaluation and then-action dispatcher, including active sensor sampling action"),
     (1_476_800, 1_477_660, "SandboxScreen parent environment and peer/session wiring"),
     (1_477_650, 1_479_650, "SandboxScreen sensor refs, source reconciliation and async provider loop"),
+    (646_000, 654_200, "Complete Bluetooth manager module factory: closure initialization, scanning, peripheral callbacks, GATT bridge and exports"),
     (649_250, 651_050, "Bluetooth getDeviceInformation, connectPeripheral and UUID-driven native GATT caller chain"),
     (652_400, 653_200, "Bluetooth startScan helper: parameter flow, settings mode handling and discovery lifecycle"),
     (653_200, 653_930, "Bluetooth Device Information UUID-to-field mapping and peripheral merge helpers"),
