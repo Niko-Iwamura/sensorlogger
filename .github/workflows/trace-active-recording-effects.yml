@@ -5,6 +5,7 @@ on:
       - inspect-original-apks
     paths:
       - "analysis/trace_active_recording_settings_1_72.py"
+      - "analysis/trace_ble_scan_arguments_1_72.py"
       - ".github/workflows/trace-active-recording-effects.yml"
 permissions:
   contents: write
@@ -22,14 +23,20 @@ jobs:
           ref: ${{ github.ref_name }}
       - name: Generate full 1.72 settings source trace
         run: python3 analysis/trace_active_recording_settings_1_72.py
-      - name: Commit generated evidence report
+      - name: Generate BLE scan argument raw-HBC audit
+        run: |
+          set -euo pipefail
+          python3 -m py_compile analysis/trace_ble_scan_arguments_1_72.py
+          python3 analysis/trace_ble_scan_arguments_1_72.py
+      - name: Commit generated evidence reports
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis/ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md
+          git add analysis/BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md
           if ! git diff --cached --quiet; then
-            git commit -m "Add 1.72 active-recording settings source trace"
+            git commit -m "Add raw HBC BLE scan argument identity audit"
             git fetch origin "$GITHUB_REF_NAME"
             git rebase "origin/$GITHUB_REF_NAME"
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
