@@ -11,6 +11,7 @@
 The earlier source-to-rebuild gap audit correctly identified unclosed writers and a non-serialized stop path. This focused pass pins those issues to the current Kotlin source and establishes an additional timing fact:
 
 - Three source-rejection paths remove a `RecordingWriter` from the active map without calling `close()`: failed SensorManager registration, Location permission failure, and root-access denial.
+- Location setup registers GPS and Network sequentially, but its shared `SecurityException` catch does not undo an earlier successful provider registration. The discarded writer leaves the earlier listener alive (callbacks return early without a writer) until ordinary stop cleanup.
 - The stop path waits at most 1,500 ms for the poller, then proceeds without checking whether the thread has terminated.
 - The root permission check and each root-channel command are configured with a 4,000 ms timeout. A currently executing poll operation can therefore outlive the 1,500 ms join and overlap finalization.
 - The writer's per-instance synchronized methods serialize operations on one file, but they do not establish a recording-wide barrier across producers, all writers, manifest generation and final close.
@@ -68,6 +69,10 @@ At `RecordingService.kt#L276-L290`, a `SecurityException` during provider regist
 ```
 
 Again, the returned writer is discarded without being closed. The outer stop path later calls `removeUpdates(this)`, but that does not close the removed file writer.
+
+The two provider registrations are sequential inside the same `try`: GPS is requested first, then Network (`RecordingService.kt#L280-L285`). If GPS registration succeeds and the Network request subsequently throws `SecurityException`, the shared catch only removes the writer. It does not call `locationManager.removeUpdates(this)` or otherwise roll back the already registered GPS listener. `onLocationChanged` subsequently returns early when it cannot find the removed writer (`RecordingService.kt#L650-L652` in the inspected source layout). The listener can therefore remain subscribed, producing callbacks that are discarded, until the eventual stop-time `removeUpdates(this)`.
+
+**Correction/test requirement:** on any partial Location setup failure, roll back already registered providers, close/retain the rejected writer and surface the source failure. Add a fixture where GPS registration succeeds and Network registration throws; assert the GPS registration is removed, its writer is closed and other sources remain active. This is a source-level missing rollback path, not proof that a particular Android device will reproduce that exception sequence.
 
 ### 1.4 Root denial also removes writers without closing them
 
@@ -199,6 +204,7 @@ This ordering intentionally improves on original-app failure behavior; the rebui
 | Sensor registration rejection | Fake SensorManager returns false for one selected physical source | Rejected writer is closed; other sources continue; rejected file is either deliberately retained and represented or safely removed; no open descriptor remains |
 | Registration exception | Fake SensorManager throws `SecurityException` | Same cleanup as a false return; the permission/capability failure is surfaced without leaking the writer |
 | Location permission failure | Revoke/deny Location permission between writer creation and provider registration | Location writer is closed; partial provider registration is removed; other sources remain valid |
+| Partial Location registration | GPS registration succeeds; Network registration then throws `SecurityException` | GPS update registration is rolled back; the Location writer is closed/retained for diagnostics; other sources remain valid |
 | Root denied | Make `Su.checkRoot` return denied after root CSV writers are opened | All rejected root writers are closed; files/manifest and row counts tell the same story |
 | Slow root check | Hold `Su.checkRoot` longer than 1.5 seconds, up to its configured timeout | Stop does not proceed to manifest/close while the poller is still active; shutdown either waits for completion or explicitly marks incomplete |
 | Slow root sample | Hold `RootChannels.sample` while a stop request arrives | No row is written after the final manifest/close barrier; no late error escapes recording-level diagnostics |
