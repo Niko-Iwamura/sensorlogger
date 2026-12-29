@@ -30,6 +30,7 @@ WINDOWS = [
     (694_500, 696_250, "Notification configuration helpers and their captured dependencies"),
     (1_149_900, 1_150_450, "Additional configuration import/export action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
+    (531_145, 531_205, "Configuration compression/decompression helper wrappers"),
     (1_183_000, 1_183_650, "Configuration clipboard copy and restore Settings handlers"),
     (1_169_900, 1_170_080, "Study editor configuration restore caller"),
     (1_440_000, 1_443_500, "Recording start/stop coordinator and capture-option construction"),
@@ -261,7 +262,7 @@ def main() -> None:
     if HASM.is_file():
         try:
             raw_lines = read_source_assembly()
-            for function_id, label in ((1570, "Config helper module factory"), (13674, "handleUrlOrScheme"), (13677, "getExportable"), (13678, "decodeConfig"), (13679, "restoreFromExported"), (13818, "getFileFormat"), (13820, "getFileName"), (15543, "handleUrl"), (18701, "Settings export/restore component"), (25676, "getExportable reducer"), (25677, "restore allowlist reducer"), (25678, "restore array cap reducer"), (25679, "sensorState availability filter"), (25680, "sensorState unavailable-key remover"), (26245, "deep-link config import confirmation callback"), (32923, "promptNotificationsForConfig"), (36695, "Settings clipboard restore callback"), (37883, "Study config restore callback"), (21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
+            for function_id, label in ((1570, "Config helper module factory"), (13674, "handleUrlOrScheme"), (13677, "getExportable"), (13678, "decodeConfig"), (13679, "restoreFromExported"), (13818, "getFileFormat"), (13820, "getFileName"), (15543, "handleUrl"), (18701, "Settings export/restore component"), (25676, "getExportable reducer"), (25677, "restore allowlist reducer"), (25678, "restore array cap reducer"), (25679, "sensorState availability filter"), (25680, "sensorState unavailable-key remover"), (32923, "promptNotificationsForConfig"), (36695, "Deep-link import async callback"), (37883, "Clipboard restore async callback"), (38385, "Deep-link restore/persist callback"), (39049, "Clipboard restore/persist callback"), (21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
                 starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
                 if not starts:
                     report += [f"Compiled {label} function #{function_id} was not found in the raw assembly dump.", ""]
