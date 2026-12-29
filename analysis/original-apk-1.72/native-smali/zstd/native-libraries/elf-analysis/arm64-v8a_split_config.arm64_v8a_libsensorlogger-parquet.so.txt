@@ -258,3 +258,24 @@ Could not allocate ZSTD output
 ZSTD input array is null
 ZSTD output size mismatch
 zstd-%d
+
+## Zstd JNI nativeCompress disassembly
+
+output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so:     file format elf64-little
+
+objdump: can't disassemble for architecture UNKNOWN!
+
+
+## Zstd JNI nativeDecompress disassembly
+
+output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so:     file format elf64-little
+
+objdump: can't disassemble for architecture UNKNOWN!
+
+
+## Parquet JNI nativeExport disassembly
+
+output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so:     file format elf64-little
+
+objdump: can't disassemble for architecture UNKNOWN!
+
