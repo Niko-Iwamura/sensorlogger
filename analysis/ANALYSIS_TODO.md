@@ -311,6 +311,7 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 **Status: REBUILD OPEN.** See [P0-D audit](P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md).
 
 - [ ] Cover stream open/write/flush/close, checkpoint, stop, media cleanup and recovery failure paths.
+- [ ] Resolve the initial persistence window: original 1.72 flushes the first source event immediately; rebuild waits for its first 1 s flush timer while the 64 KiB writer buffer can still hold the header/first row. Add the early-process-death fixture from [the first-event flush audit](REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md).
 - [ ] Test queue/backpressure under resource pressure without inventing arbitrary product-side caps.
 - [ ] Separate host JVM tests, Android instrumentation tests, original-APK device fixtures and controlled power-cut tests.
 - [ ] Record which failures are recoverable, which artifacts remain and how the UI reports them.
