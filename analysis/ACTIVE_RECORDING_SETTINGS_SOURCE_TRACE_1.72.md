@@ -1,7 +1,7 @@
 # Sensor Logger Android 1.72 — active-recording settings source trace
 
 **Target:** original Android Sensor Logger 1.72 only.
-**Evidence:** complete reconstructed Hermes pseudo-source plus raw Hermes bytecode/disassembly from the original base APK. Raw-HBC Record-on-Boot closure proof: [RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md](RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md).
+**Evidence:** complete reconstructed Hermes pseudo-source from the original base APK.
 **Purpose:** support the active-recording effects matrix. A setter or UI callback is not, by itself, evidence that the acquisition pipeline reconfigures live.
 **Caution:** source line labels are navigational locators, not HBC byte offsets. Closure names are local to their compiled environment.
 
@@ -39655,10 +39655,3 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 Do not classify a setting as live merely because it writes to a shared state object. Conversely, do not classify it as next-session-only where an explicit adjustFrequency, camera reconfiguration, timer update, or active event-pipeline consumer is present.
 
 Product restrictions and app-imposed limits are outside the rebuild contract. Retain only real OS, permission, hardware/API, filesystem, process and data-integrity constraints.
-
-
-## Record-on-Boot Settings callback — raw HBC closure proof
-
-The previously open Settings callback alias is now statically closed. Function #2516 stores the setupRecordOnBoot closure **#18668** into parent-environment slot 53 (0x004d105e, local instructions 0x39–0x3e). The same function creates RenderSectionInternal **#18701** from that environment (0x694). In #18701, the “Start Recording on Boot” row creates its setValue callback **#28839** (0x2fdd), which creates generator factory #35287; its generator body is #37880. #37880 traverses its ancestor environment and loads slot 53 at local HBC offset 0x139, then calls the loaded helper at 0x13d. The helper's marker writer is inner generator #35280 (sensorlogger://boot, UTF-8 write) under #18668. Full closure/environment chain, raw-HBC anchors, original-app subscription-gate exclusion and remaining device tests: [RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md](RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md).
-
-**Status:** Settings callback → helper binding STATIC CLOSED. The Android receiver/Activity/LoggerScreen route remains separately source-traced; physical boot delivery and recording start are RUNTIME OPEN. The source subscription/Study branch is excluded from rebuild requirements.
