@@ -27,13 +27,14 @@ def read_evidence(stem: str) -> str:
 
 
 def function_block(disassembly: str, function_id: int) -> str:
-    marker = f"#{function_id} "
-    at = disassembly.find(marker)
-    if at < 0:
-        raise ValueError(f"Function #{function_id} not found in raw HBC")
-    start = disassembly.rfind("=> [", 0, at)
-    if start < 0:
-        raise ValueError(f"Function #{function_id} header not found")
+    header = re.search(
+        rf"(?im)^=> \\[(?:(?:Async|Generator)\\s+)?function\\s+#{function_id}\\b",
+        disassembly,
+    )
+    if header is None:
+        raise ValueError(f"Function #{function_id} header not found in raw HBC")
+    start = header.start()
+    at = header.end()
     end = disassembly.find("\n\n===============", at)
     if end < 0:
         end = len(disassembly)
