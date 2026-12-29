@@ -66,7 +66,7 @@ The current root poll path is statically linked as follows:
 - Stop calls `pt.join(1500)` at line 486. Between that timed join and the first writer flush at line 498, there is no second join or `isAlive` barrier (**barrier present: False**).
 - The stop finalization sequence is: flush 498, write manifest 502, close writers 507, scan `ioFailure` 509, then clear `writers` 521.
 
-A single root command has a configured four-second timeout, already longer than the 1.5-second join; a poll pass can execute multiple channel commands sequentially. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
+A single root command has a configured four-second timeout, already longer than the 1.5-second join. The current source defines 4 root channels; on the first successful root poll, the configured timeout windows can total 20 seconds (the 4-second root check plus one 4-second command window for each channel), because the commands are sampled sequentially. This is a sum of configured timeout windows, not a guaranteed wall-clock maximum; process destruction and output draining affect actual completion time. `quitSafely()` prevents future queued callbacks from starting after the Looper shuts down, but does not interrupt the currently executing poll callback. If it is still inside `RootChannels.sample` after the join returns, the service can run the manifest/close/failure-scan sequence concurrently with that in-flight producer.
 
 That permits several timing-dependent outcomes:
 
