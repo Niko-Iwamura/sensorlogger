@@ -217,8 +217,8 @@ mark "matrix/begin" "RT-01 guided capture started"
 # 01-A: normal start, first row, stable recording, normal stop.
 prompt_stage "01-A-normal" "start-tap" \
   "From idle, tap Start once. Press Enter immediately after the tap."
-prompt_stage "01-A-normal" "first-row" \
-  "Wait until the first source row is visible/exportable, then mark it."
+prompt_stage "01-A-normal" "first-live-sample" \
+  "Wait until the first live sample is displayed by LoggerScreen, then mark it. The persisted CSV row is identified after export."
 prompt_note "Leave the recording running for about five more seconds."
 mark "01-A-normal/stable-five-seconds" "Recording remained active for an additional five seconds"
 snapshot "01-A-normal" "stable-five-seconds"
@@ -238,8 +238,8 @@ prompt_stage "01-B-immediate-stop" "finalized" \
 prompt_note "Return to idle. The next case tests a rapid duplicate start action."
 prompt_stage "01-C-duplicate-start" "repeated-start" \
   "Tap Start, then quickly repeat the start action while the first transition is still in progress. Mark after the second action."
-prompt_stage "01-C-duplicate-start" "first-row" \
-  "When the resulting recording has its first visible/exportable row, mark it."
+prompt_stage "01-C-duplicate-start" "first-live-sample" \
+  "When the resulting recording displays its first live sample, mark it. The persisted CSV row is identified after export."
 prompt_stage "01-C-duplicate-start" "stop-tap" \
   "Tap Stop once and mark immediately after the tap."
 prompt_stage "01-C-duplicate-start" "finalized" \
