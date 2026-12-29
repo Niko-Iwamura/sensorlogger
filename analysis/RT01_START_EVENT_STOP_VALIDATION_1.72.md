@@ -56,7 +56,7 @@ Run each ordinary scenario from an idle state with a disposable recording config
 Use [\`capture_rt01_matrix.sh\`](scripts/capture_rt01_matrix.sh) from a host with ADB installed:
 
 \`\`\`sh
-PACKAGE=<installed.package.id> ./analysis/scripts/capture_rt01_matrix.sh ./fixture-RT01
+PACKAGE=<installed.package.id> bash ./analysis/scripts/capture_rt01_matrix.sh ./fixture-RT01
 \`\`\`
 
 For multiple connected devices, pass the serial as the second argument or set \`ADB_SERIAL\`. Set \`CAPTURE_SCREENSHOTS=1\` to opt into screenshots; screenshots are off by default. The helper does not tap controls, change app settings, clear logcat or export the private app recording directory. The operator performs the actions at each prompt and exports the resulting recording folder separately.
