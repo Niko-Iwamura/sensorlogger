@@ -120,7 +120,7 @@ Still to resolve:
 - Tie Off / Scan / Always to actual connection timing/frequency and discovery vs recording behavior.
 - Trace the matching connect/read/disconnect/error path; keep it separate from decoder GATT connections.
 
-A new Actions extraction step now searches the complete decoded 1.72 DEX Smali for Device Information strings and standard service/characteristic UUIDs, retaining matching classes and an index. See [native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Do not reopen the independently closed discovery scan-duration/timeout path.
+The native extraction workflow now searches the complete decoded 1.72 DEX Smali for Device Information strings and standard service/characteristic UUIDs. **Retention is not yet verified:** Actions run #179 completed, but its artifact upload path omitted `native-gatt-smali`, and its commit step copied only acquisition and Zstandard directories. The workflow has now been corrected to upload the GATT output and replace `analysis/original-apk-1.72/native-smali/gatt/`; this item remains open until a follow-up run succeeds and the committed index/classes are inspected. See [native extraction workflow](../.github/workflows/extract-native-acquisition.yml). Do not reopen the independently closed discovery scan-duration/timeout path.
 
 ### ST-03 — Additional Data and uncalibrated source selection
 
