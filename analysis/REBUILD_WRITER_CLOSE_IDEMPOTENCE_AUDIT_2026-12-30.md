@@ -1,0 +1,72 @@
+# Rebuild writer close/idempotence audit
+
+**Date:** 2026-12-30  
+**Original contract:** Sensor Logger Android 1.72  
+**Rebuild branch:** `rebuild-v3.1-parity`  
+**Rebuild HEAD:** `6d2154ee39f67e37ae20701d7e043df747308a6b` (2026-12-29T14:17:09+07:00)  
+**Previous P0-A baseline:** `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`  
+**Audit type:** source-shape assertions plus a JDK BufferedWriter micro-probe; no Kotlin patch, Gradle test, Android instrumentation or original-app runtime fixture.
+
+## Rebuild branch freshness
+
+The branch has 3 commit(s) after the earlier P0-A baseline. Changed paths:
+
+- `README.md`
+- `docs/FEATURE_SKELETON.md`
+
+No app Kotlin implementation files changed since the P0-A audit baseline.
+
+`RecordingWriter.kt` blob: `9121dcbecd25c55e1152e27ed99c6346369157eb`  
+`RecordingService.kt` blob: `a49f7ec1f279efb883b00ea5c01a2e61c4d5a941`
+
+The current feature skeleton explicitly requires one session owner, idempotent close (line 150) and stop-time admission shutdown. These design requirements are consistent with the P0-A contract.
+
+## Finding — wrapper close is not idempotent
+
+Source anchors in the current branch:
+
+- RecordingWriter.close() is synchronized, calls flush() at line 79, then writer.close() at line 81.
+- RecordingWriter.flush() calls the underlying writer.flush() at line 71; its IOException handler stores the error via rememberFailure at line 73.
+- Closed-state guard present: **False**. No closed-state property/guard was found in the writer source. Each wrapper close therefore re-enters flush before underlying close.
+- The writer's @Synchronized modifier serializes calls; it does not short-circuit a later sequential call.
+
+The micro-probe executed on the Actions JDK () produced:
+
+    java.io.IOException: Stream closed
+
+The mechanism is therefore:
+
+1. First RecordingWriter.close() flushes and closes the underlying BufferedWriter.
+2. A second wrapper close() again calls the wrapper flush().
+3. The underlying closed writer throws IOException("Stream closed").
+4. The wrapper catches and retains that exception as ioFailure.
+5. The wrapper then attempts the underlying close() again.
+
+**Impact boundary:** this proves the wrapper's repeated-close behavior. It does not prove that the current Service necessarily closes a particular writer twice during ordinary use. It becomes a false failure when a future or alternate cleanup path calls close() more than once; it is especially relevant to the feature skeleton's explicit idempotent-cleanup requirement.
+
+## Current stop-path ordering
+
+RecordingService.stopRecording() begins at line 479. The current method calls the poller join at line 486, then flushes writers at line 101, writes Metadata/Manifest at lines 501/502, and closes writers at line 507. Stop call sites found in the Service:
+
+- `110: stopRecording()`
+- `138: stopRecording()`
+- `154: stopRecording()`
+- `160: try { stopRecording() } catch (_: Exception) {}`
+- `626: stopRecording()`
+- `631: if (dir != null || RecordingState.running) stopRecording()`
+
+The prior P0-A findings remain current: the bounded join is not followed by a confirmed thread-termination barrier, and source-rejection paths remove writers from the active map without preserving/closing ownership. This supplement does not replace those findings.
+
+## Required correction and regression tests
+
+1. Add a closed state guarded by the same synchronization boundary as write/flush/close.
+2. On the first close, attempt flush and underlying close, retain the first genuine failure, and mark the wrapper terminal even when close fails.
+3. Repeated close must return the same terminal result without touching the already-closed BufferedWriter or manufacturing Stream closed.
+4. Post-close writes must be rejected deterministically and must not increment rows.
+5. Add host JVM tests for first close, repeated close, post-close write, close after a genuine failure, and write-versus-close ordering.
+
+## Result
+
+**P0-A remains OPEN.** This report tightens the close/idempotence contract and makes the JDK exception mechanism reproducible. It does not change Kotlin code or validate Android framework/device behavior.
+
+The larger P0-A requirements remain: writer ownership across source rejection, producer quiescence, a real stop barrier, all-resource finalization and a single terminal session result.
