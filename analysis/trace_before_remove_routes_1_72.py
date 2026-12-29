@@ -85,6 +85,37 @@ def main() -> None:
         report.extend(f"- {i + 1}: {line[:360]}" for i, line in nearby[:160])
         report.append("")
 
+    # Expand app-owned screen handlers beyond the short census windows.
+    # The framework's own beforeRemove/usePreventRemove implementation is
+    # excluded from this section; only app-bundle screens are shown.
+    screen_hits = [i for i in hits if i >= 1_000_000]
+    report.extend([
+        "## Full app-screen beforeRemove handler windows",
+        "",
+        f"App-level beforeRemove call sites: {len(screen_hits)}",
+        "",
+    ])
+    for index in screen_hits:
+        report.extend([
+            f"### App handler — source line {index + 1}",
+            "",
+            f"Nearest function marker: {nearest_function(lines, index)}",
+            "",
+            "~~~text",
+            window(lines, index, 18, 175),
+            "~~~",
+            "",
+        ])
+        nearby_markers = [
+            (n, marker.group(1).strip())
+            for n in range(max(0, index - 900), index + 1)
+            if (marker := MARKER.search(lines[n]))
+            and re.search(r"Screen|View|Editor|Settings", marker.group(1), re.I)
+        ]
+        report.append("Nearby screen/component markers (lookback 900 lines):")
+        report.extend(f"- Line {n + 1}: {name}" for n, name in nearby_markers[-18:])
+        report.append("")
+
     # A wider census of related route-leave methods can reveal custom back
     # paths even if they do not literally use the beforeRemove event.
     related = {
