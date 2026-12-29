@@ -314,7 +314,7 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 - [ ] Separate host JVM tests, Android instrumentation tests, original-APK device fixtures and controlled power-cut tests.
 - [ ] Record which failures are recoverable, which artifacts remain and how the UI reports them.
 
-**Existing rebuild baseline at the 2026-12-29 review:** the inspected branch had five LocationCloaking JVM tests, but no recording-specific JVM or Android instrumentation suite. Recheck the rebuild branch before treating this as current implementation evidence.
+**Current rebuild baseline checked 2026-12-30:** `rebuild-v3.1-parity` is at `6d2154ee39f67e37ae20701d7e043df747308a6b`. The three commits after the earlier P0-A baseline change only `README.md` and add `docs/FEATURE_SKELETON.md`; no Kotlin implementation source changed. The inspected tree still has five LocationCloaking JVM tests, no recording-specific JVM suite and no `app/src/androidTest` suite. The writer close/idempotence issue is detailed in [the reproducible supplement](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
 
 ---
 
@@ -427,6 +427,7 @@ Already statically closed: major Records route/action inventory, Tags route cont
 
 ## 9. P2 — evidence quality and research maintenance
 
+- [x] Recheck the current `rebuild-v3.1-parity` head against the earlier P0-A source baseline; confirm whether Kotlin implementation files changed and reconcile the writer-close finding. See [the reproducible close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
 - [ ] Verify source anchors in focused reports against checked-in trace output/APK evidence when touching those reports.
 - [ ] Add exact HBC/Smali offsets where a conclusion currently relies only on a broad summary.
 - [ ] Label source basis clearly: 1.72, 1.71 historical baseline or shared behavior.
