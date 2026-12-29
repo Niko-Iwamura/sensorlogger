@@ -77,7 +77,7 @@ def main() -> None:
     repository = show(args.source_ref, repository_path)
 
     service_single_dir = "private var dir: File? = null" in service
-    service_single_directory_factory = "File(base, stamp)" in service and "dir = recDir" in service
+    service_single_directory_factory = "File(root, stamp)" in service and "dir = recordingDir" in service
     writer_single_file_factory = "FileOutputStream(file)" in writer and "fun create(" in writer
     writer_rotation_api = bool(re.search(r"\b(?:rotate|openNextSegment|switchSegment)\s*\(", writer, re.I))
     repository_single_dir_model = bool(re.search(r"data class Recording\s*\(\s*val dir: File", repository))
