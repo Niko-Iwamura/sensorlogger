@@ -1,0 +1,61 @@
+name: Audit P0-B rebuild checkpoint and segment absence
+
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'analysis/audit_p0b_rebuild_absence.py'
+      - 'analysis/P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md'
+      - 'analysis/ANALYSIS_TODO.md'
+      - '.github/workflows/audit-p0b-rebuild-absence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: p0b-absence-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to latest analysis branch tip
+        run: |
+          git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+          git checkout -B inspect-original-apks refs/remotes/origin/inspect-original-apks
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Fetch current rebuild branch
+        run: git fetch --no-tags origin refs/heads/rebuild-v3.1-parity:refs/remotes/origin/rebuild-v3.1-parity
+
+      - name: Generate current P0-B tree and source inventory
+        run: |
+          python analysis/audit_p0b_rebuild_absence.py \
+            --source-ref refs/remotes/origin/rebuild-v3.1-parity \
+            --baseline d28b7652ba46206b1055bdd71fa0a075ecd77a9b \
+            --output analysis/P0B_REBUILD_IMPLEMENTATION_INVENTORY_2026-12-30.md
+
+      - name: Commit generated evidence report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/P0B_REBUILD_IMPLEMENTATION_INVENTORY_2026-12-30.md
+          if git diff --cached --quiet; then
+            echo "Generated report is unchanged."
+          else
+            git commit -m "analysis: add current P0-B rebuild implementation inventory"
+            git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+            git rebase refs/remotes/origin/inspect-original-apks
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
