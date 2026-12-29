@@ -25,9 +25,8 @@ WINDOWS = [
     (1_180_000, 1_186_600, "All Settings parent component definition, closure captures and Record on Boot binding"),
     (1_185_900, 1_187_360, "All Settings component render and Record on Boot setValue callback"),
     (1_186_170, 1_186_243, "Timestamp format and NTP settings"),
-    (568_900, 570_550, "Configuration decoder, export serializer and restore implementation"),
-    (689_350, 689_430, "Deep-link config URL dispatch and prefix handling"),
-    (689_700, 689_830, "Deep-link configuration restore caller and notification prompt"),
+    (567_000, 570_550, "Configuration helper module and closure bindings, serializer and restore implementation"),
+    (689_350, 689_830, "Deep-link config URL dispatch, import confirmation and restore caller"),
     (694_500, 696_250, "Notification configuration helpers and their captured dependencies"),
     (1_149_900, 1_150_450, "Additional configuration import/export action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
@@ -64,6 +63,20 @@ TOKENS = [
     "restoreFromExported",
     "promptNotificationsForConfig",
     "sensorlogger://config/",
+    "_closure0_slot47",
+    "_closure0_slot48",
+    "_closure0_slot49",
+    "_closure0_slot50",
+    "_closure0_slot54",
+    "_closure0_slot55",
+    "_closure0_slot69",
+    "APP_URL",
+    "configNeedsNotifications",
+    "handleUrlOrScheme",
+    "decodeConfig",
+    "getExportable",
+    "restoreFromExported",
+    "promptNotificationsForConfig",
     "adjustFrequency",
     "setSensorEnabled",
     "getSensorEnabled",
@@ -160,7 +173,7 @@ def read_source_assembly() -> list[str]:
         return stream.readlines()
 
 
-def nearest_marker(lines: list[str], index: int, lookback: int = 450) -> str:
+def nearest_marker(lines: list[str], index: int, lookback: int = 5000) -> str:
     for position in range(index, max(-1, index - lookback), -1):
         text = lines[position].strip()
         if "Original name:" in text:
