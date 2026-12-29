@@ -393,6 +393,14 @@ The files are retained for source verification; the human-readable contracts rem
 - methods:
   - `static constructor <clinit>()V`
 
+## smali/si7.smali
+- .class public final Lsi7;
+- methods:
+  - `public synthetic constructor <init>()V`
+  - `public synthetic constructor <init>(ILjava/lang/Object;)V`
+  - `public a()Lf28;`
+  - `public final run()V`
+
 ## smali/ss0.smali
 - .class public final Lss0;
 - methods:
@@ -505,6 +513,12 @@ The files are retained for source verification; the human-readable contracts rem
   - `public static final p(Ljava/io/File;Ljava/io/File;)Ljava/lang/String;`
   - `public static q(Ljava/io/File;Ljava/lang/String;)V`
   - `public static final r(Ljava/io/FileOutputStream;Ljava/lang/String;Ljava/nio/charset/Charset;)V`
+
+## smali_classes2/dv1.smali
+- .class public final Ldv1;
+- methods:
+  - `public constructor <init>(Lit/innove/e;I)V`
+  - `public final run()V`
 
 ## smali_classes2/expo/modules/audio/AndroidAudioEncoder.smali
 - .class public final enum Lexpo/modules/audio/AndroidAudioEncoder;
@@ -1159,3 +1173,70 @@ The files are retained for source verification; the human-readable contracts rem
 - .class public final Lexpo/modules/motionactivitytracker/R;
 - methods:
   - `private constructor <init>()V`
+
+## smali_classes2/it/innove/BleManager.smali
+- .class Lit/innove/BleManager;
+- methods:
+  - `static constructor <clinit>()V`
+  - `public constructor <init>(Lcom/facebook/react/bridge/ReactApplicationContext;)V`
+  - `public static bridge synthetic a(Lit/innove/BleManager;)Lj90;`
+  - `public static bridge synthetic b(Lit/innove/BleManager;)Lcom/facebook/react/bridge/Callback;`
+  - `public static bytesToHex([B)Ljava/lang/String;`
+  - `public static bytesToWritableArray([B)Lcom/facebook/react/bridge/WritableArray;`
+  - `public static bridge synthetic c(Lit/innove/BleManager;)Z`
+  - `private clearPeripherals()V`
+  - `public static bridge synthetic d(Lit/innove/BleManager;)Lj90;`
+  - `private disconnectPeripherals()V`
+  - `public static bridge synthetic e(Lit/innove/BleManager;)V`
+  - `public static bridge synthetic f(Lit/innove/BleManager;)V`
+  - `public static bridge synthetic g(Lit/innove/BleManager;)V`
+  - `private getBluetoothAdapter()Landroid/bluetooth/BluetoothAdapter;`
+  - `private getBluetoothManager()Landroid/bluetooth/BluetoothManager;`
+  - `public static bridge synthetic h(Lit/innove/BleManager;)V`
+  - `public static bridge synthetic i(Lit/innove/BleManager;)V`
+  - `private static synthetic lambda$invalidate$0([Ljava/lang/Object;)V`
+  - `private retrieveOrCreatePeripheral(Ljava/lang/String;)Lit/innove/h;`
+  - `public addListener(Ljava/lang/String;)V`
+  - `public checkState(Lcom/facebook/react/bridge/Callback;)V`
+  - `public companionScan(Lcom/facebook/react/bridge/ReadableArray;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Callback;)V`
+  - `public connect(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Callback;)V`
+  - `public createBond(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public disconnect(Ljava/lang/String;ZLcom/facebook/react/bridge/Callback;)V`
+  - `public enableBluetooth(Lcom/facebook/react/bridge/Callback;)V`
+  - `public getAssociatedPeripherals(Lcom/facebook/react/bridge/Callback;)V`
+  - `public getBondedPeripherals(Lcom/facebook/react/bridge/Callback;)V`
+  - `public getCompanionDeviceManager()Ljava/lang/Object;`
+  - `public getConnectedPeripherals(Lcom/facebook/react/bridge/ReadableArray;Lcom/facebook/react/bridge/Callback;)V`
+  - `public getDiscoveredPeripherals(Lcom/facebook/react/bridge/Callback;)V`
+  - `public getMaximumWriteValueLengthForWithResponse(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public getMaximumWriteValueLengthForWithoutResponse(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public getName()Ljava/lang/String;`
+  - `public getPeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;`
+  - `public getReactContext()Lcom/facebook/react/bridge/ReactApplicationContext;`
+  - `public invalidate()V`
+  - `public isPeripheralConnected(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public isScanning(Lcom/facebook/react/bridge/Callback;)V`
+  - `public read(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public readDescriptor(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public readRSSI(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public refreshCache(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public removeAssociatedPeripheral(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public removeBond(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public removeListeners(D)V`
+  - `public removePeripheral(Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public requestConnectionPriority(Ljava/lang/String;DLcom/facebook/react/bridge/Callback;)V`
+  - `public requestMTU(Ljava/lang/String;DLcom/facebook/react/bridge/Callback;)V`
+  - `public retrieveServices(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableArray;Lcom/facebook/react/bridge/Callback;)V`
+  - `public savePeripheral(Landroid/bluetooth/BluetoothDevice;)Lit/innove/h;`
+  - `public savePeripheral(Lit/innove/h;)Lit/innove/h;`
+  - `public scan(Lcom/facebook/react/bridge/ReadableArray;DZLcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Callback;)V`
+  - `public setName(Ljava/lang/String;)V`
+  - `public start(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Callback;)V`
+  - `public startNotification(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public startNotificationWithBuffer(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Callback;)V`
+  - `public stopNotification(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Callback;)V`
+  - `public stopScan(Lcom/facebook/react/bridge/Callback;)V`
+  - `public supportsCompanion(Lcom/facebook/react/bridge/Callback;)V`
+  - `public write(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/ReadableArray;DLcom/facebook/react/bridge/Callback;)V`
+  - `public writeDescriptor(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/ReadableArray;Lcom/facebook/react/bridge/Callback;)V`
+  - `public writeWithoutResponse(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/ReadableArray;DDLcom/facebook/react/bridge/Callback;)V`
