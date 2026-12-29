@@ -34,7 +34,7 @@ The priority is based on whether a result can still change the local rebuild's a
 
 ### S1 — Configuration clipboard export/restore contract
 
-**Status: STATIC SUBSTANTIALLY CLOSED; compression backend identity remains open.**
+**Status: STATIC SUBSTANTIALLY CLOSED; Zstandard native module selection proven; native implementation details remain open.**
 
 See the focused [Configuration clipboard export/restore report](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
 
@@ -45,13 +45,11 @@ Statically established:
 - Restore uses a validated merge into the existing state, not wholesale replacement. Missing keys remain unchanged.
 - The SensorState object is validated, unavailable sensor IDs are filtered (with a dedicated alert), and invalid Sensor Zoo parameters reject the candidate state.
 - Clipboard and confirmed deep-link import both run notification permission preflight and apply the result through a functional Settings state updater.
-- The local notification preflight is required OS behavior; the original subscription filter is not.
+- The codec selection is now identified: native sensor wrapper #1322 depends on `[295, 1316]`; raw HBC proves #295 supplies React Native APIs/NativeModules, while module #1316's default export is the native TurboModule returned by `TurboModuleRegistry.getEnforcing("BackgroundSensorsZstd")`. This is Zstandard, not the separate Pako bundle module.
 
-**One static codec question remains:** the `compress`/`decompress` wrapper delegates to the default export of imported Metro module ID `295`. Pako exists as a separate module elsewhere in the bundle, but the recovered import chain does not prove Pako is module 295. Do not claim exact codec interoperability until this dependency is identified.
+**Remaining native-boundary work:** the concrete Android `BackgroundSensorsZstd` TurboModule implementation is not present in the currently committed selected-Smali subset. Extract its class/method bodies to establish argument/result conversion, exact byte framing and native error mapping. Runtime capture/round-trip and durable-persistence tests also remain open.
 
 **Not rebuild requirements:** the original 19-key subscription filter, one-rule/three-preset caps, premium-format restrictions and the remote `http`/`mqtt` merge-only branch. These are product/remote workflows, not local data-integrity requirements.
-
-**Runtime boundary:** actual original clipboard payload capture, codec round-trip testing and durable persistence after app restart remain runtime fixtures. The functional state-updater chain is statically proven; it is not proof of durable storage.
 
 ### S2 — Bluetooth GATT Device Info mode
 
