@@ -119,6 +119,24 @@ jobs:
               echo "No Zstandard-named Smali class or matching shared library was found in the decoded $version base APK." > "$zstd_dest/NO_MATCH.txt"
             fi
 
+            # Retain DEX classes and callsite indexes related to BLE Device
+            # Information metadata. This is separate from the already-closed
+            # advertisement scan timeout and decoder connection path.
+            if [ "$version" = "1.72" ]; then
+              gatt_dest="output/native-gatt-smali/1.72"
+              mkdir -p "$gatt_dest"
+              pattern='hasDeviceInfo|deviceInformation|Device Information|Manufacturer Name String|Model Number String|Serial Number String|Hardware Revision String|Firmware Revision String|Software Revision String|180a|2a29|2a24|2a25|2a26|2a27|2a28'
+              grep -R -l -I -i -E "$pattern" "$decoded"/smali* 2>/dev/null | while IFS= read -r file; do
+                rel="${file#"$decoded"/}"
+                mkdir -p "$gatt_dest/$(dirname "$rel")"
+                cp "$file" "$gatt_dest/$rel"
+              done
+              grep -R -n -I -i -E "$pattern" "$decoded"/smali* > "$gatt_dest/device-info-reference-index.txt" 2>/dev/null || true
+              if ! find "$gatt_dest" -type f -name '*.smali' | grep -q .; then
+                echo "No matching Device Information strings or UUIDs were found in decoded 1.72 DEX Smali." > "$gatt_dest/NO_MATCH.txt"
+              fi
+            fi
+
             # Retain the actual RNZipArchive native implementation and any
             # bridge/TurboModule registration classes for both APK versions.
             zip_dest="output/native-zip-smali/$version"
