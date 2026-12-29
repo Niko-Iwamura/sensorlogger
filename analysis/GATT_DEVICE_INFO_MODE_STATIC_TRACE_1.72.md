@@ -1,84 +1,128 @@
-# Bluetooth GATT Device Info mode — static investigation (Sensor Logger 1.72)
+# Bluetooth GATT Device Info mode — static trace (Android 1.72)
 
-**Status:** partial. The UI/store and recording-start read are confirmed; the mode-to-GATT-operation edge is not recovered. Do not infer the three mode behaviors from labels alone.
+**Status: STATIC CLOSED / RUNTIME OPEN.** The setting, Hermes producer, native GATT bridge, mode-to-scan flag and metadata consumer are now joined. The remaining questions concern actual handset connection timing, device compatibility and whether the two non-Off labels have any practical distinction outside the recovered call paths.
 
-## Confirmed Settings behavior
+**Target:** original Android Sensor Logger 1.72 only.
 
-- Settings exposes three values: `Off`, `Scan`, `Always`.
-- The subtitle describes the feature as briefly connecting to nearby devices to read manufacturer and model, says it is not required for decoding, and warns that it may interrupt data from some devices.
-- The row callback maps the selected option to the literal stored values and calls `setGattMode`.
-- The setting is part of the configuration export allowlist, so it is serialized with local settings.
-- Clean-install default is `Off` (see the existing settings/store trace).
+## Settings and stored values
 
-Source anchors: Settings option builders **1173927–3968**; row and setter **1184072–4125**; recording start read **1441374–1386**.
+Settings exposes `Off`, `Scan` and `Always`. Its subtitle says the feature briefly connects to nearby devices to read manufacturer/model, is not required for decoding and may interrupt data from some devices.
 
-## Recording-start read
+The Settings row maps the selection to those literal values and calls `setGattMode`. The setting is in the configuration export allowlist; clean-install default is `Off`.
 
-The Logger start coordinator invokes `getGattMode` alongside `getDecodingEnabled` and stores the result in a local environment slot (pseudo-source **1441374–1382**).
+Source anchors: option builders **1173927–3968**; row/setter **1184072–4125**; getter definition **573963**; setting getter read **1181752**; `setGattMode` call **1184092**.
 
-However, the whole-bundle source census finds only two JavaScript getter call sites:
-- Settings component read: **1181752**.
-- Logger start coordinator read: **1441379**.
+## Application-side Device Information producer
 
-The raw HBC caller for the Logger start action shows the `getGattMode` call result returned in a temporary register and then overwritten by the next getter call; there is no corresponding `StoreToEnvironment` instruction at that call site. The reconstructed pseudo-source names an environment assignment, but the raw HBC is the stronger evidence for whether the value is retained. No proven use of that result in the subsequent BLE inventory or scan call has been recovered.
+The producer is in the Hermes Bluetooth manager, not in a dedicated native Device Information implementation.
 
-This is a strong indication of an unused/vestigial read in that caller, not proof that all GATT Device Info behavior is absent.
+### Service discovery and characteristic reads
 
-## Bluetooth metadata path
+The helper reconstructed as `getDeviceInformation` is pseudo-source **649301** and raw Hermes function **#32809**. It:
 
-The scan-result callback consumes the peripheral property `hasDeviceInfo`:
-- It tracks a per-device state in a map.
-- A device whose `hasDeviceInfo` flag is true advances to the completed state.
+1. Receives the peripheral/device identifier and obtains its discovered GATT services/characteristics through the native bridge.
+2. Selects Device Information Service UUID `180a`.
+3. Iterates the discovered characteristics and recognizes these characteristic UUIDs:
+
+| Characteristic UUID | Result property |
+|---|---|
+| `2a29` | `manufacturer` |
+| `2a24` | `model` |
+| `2a25` | `serialNumber` |
+| `2a27` | `hardwareRevision` |
+| `2a26` | `firmwareRevision` |
+| `2a28` | `softwareRevision` |
+
+4. Reads the matching characteristic through the UUID-driven native read bridge. The returned bytes are converted through `Buffer.from(...).toString()`; commas are replaced before the values are stored in the metadata object.
+5. Builds the `serviceUUIDs` field from discovered services and creates the metadata object with `hasDeviceInfo: true`.
+
+The complete UUID-to-field map is visible at **653271**; the Device Information service/characteristic loop is in **649412–649490**. Raw HBC function #32809 contains the literal `180a`, the `hasDeviceInfo: true` object creation, the byte-to-string conversion, the characteristic map lookups and the service UUID assembly.
+
+### Native bridge boundary
+
+The retained [1.72 GATT Smali evidence](original-apk-1.72/native-smali/gatt/) shows generic UUID-driven operations, not a Device Information-specific parser:
+
+- `BleManager.retrieveServices(deviceId, callback)` resolves the peripheral and queues service retrieval. The native `onServicesDiscovered` path enumerates all services/characteristics and returns UUIDs, properties, permissions and descriptors in generic maps.
+- `BleManager.read(deviceId, serviceUUID, characteristicUUID, callback)` accepts the service and characteristic UUIDs from the JavaScript caller. The peripheral helper searches for a readable matching characteristic, starts the read, and reports raw bytes/status or generic errors.
+- Characteristic-read completion is posted through the native handler/queue. Device Information names and value decoding are performed in Hermes.
+- Generic connect/disconnect/close operations are available on the same manager/peripheral abstraction.
+
+Exact Smali anchors:
+- `analysis/original-apk-1.72/native-smali/gatt/smali_classes2/it/innove/BleManager.smali`: `connect` at 3579, `disconnect` at 4051, `read` at 6260, `retrieveServices` at 9045.
+- `.../it/innove/h.smali`: UUID-driven peripheral read helper `l(UUID, UUID, Boolean, Callback)` at 2804; `onCharacteristicRead` overloads at 5618 and 5642; `onConnectionStateChange` at 6173; `onServicesDiscovered` at 7015.
+- `analysis/original-apk-1.72/native-smali/gatt/smali/sj.smali`: queued service-discovery completion branch `:pswitch_4` enumerates discovered service/characteristic metadata.
+- `device-info-reference-index.txt`: 22 matched Smali files / 260 matching lines. The complete DEX scan has no `hasDeviceInfo` or Device Information semantic identifier and no full standard Device Information UUID. The initial short-substring matcher false-positive was an AES table match; the corrected matcher uses Android GATT API names, semantic identifiers and full canonical UUIDs.
+
+## Exact mode-to-callback dataflow
+
+The key distinction is between the stored three-valued setting and the boolean consumed by the discovery scan callback.
+
+### Interactive discovery and SensorSettings paths
+
+There are two recovered UI consumers of `getGattMode`:
+
+- Bluetooth discovery/list screen reads it at **1450142**, captures the value, and in its rescan handlers computes `mode !== 'Off'` before calling `startScan` (for example **1451496–1511**).
+- SensorSettings reads it at **1530113** and computes the same `mode !== 'Off'` boolean before its scan call at **1530692–1703**.
+
+Therefore both `Scan` and `Always` pass `true`; `Off` passes `false`. In these recovered local call paths, the two non-Off labels are treated identically.
+
+### Raw-Hermes proof that the boolean gates Device Info
+
+The public `startScan` helper is raw function **#32813** (seven parameters). Its final parameter is carried into the helper's environment, then written into the Bluetooth manager's parent/module environment cell **17**. The critical raw-HBC relationships are:
+
+- #32813 obtains the parent environment at instruction offset **0x29** (`GetParentEnvironment`, depth 1).
+- It retains that environment pointer in its environment slot **8** at **0x24d**.
+- Its generator environment slot **6** carries the final scan argument. During the resumed body, the code loads that value and executes `StoreToEnvironment` to **slot 17** of the retained parent environment (pseudo-source **1360929–1360938**).
+- The sibling `handleDiscoverPeripheral` callback is raw function **#15062**. It obtains its parent environment at offset **0x00**, reads **slot 17** at offset **0xc4**, and immediately branches around the Device Info path when that value is false at **0xc8**.
+- When the flag is true, the callback checks the peripheral's connectability and per-device state, then invokes the retained Device Information helper for that peripheral.
+- `stopScan` raw function **#15060** clears slot 17 along with its scan-state cells before calling native `stopScan`.
+
+This ties the boolean passed by the UI to the actual callback gate using shared Hermes environment identity; it does not rely on decompiler variable names alone.
+
+### Normal Logger recording path
+
+The Logger-start coordinator also reads `getGattMode` at **1441379**, but raw HBC shows that result is left in a temporary register and overwritten by the next getter call; there is no corresponding environment store or recovered downstream use.
+
+More importantly, the normal recording-start scan call explicitly supplies `false` as the final `startScan` argument (**1443275–1443279**). Thus the regular Logger recording scan does not enable this Device Information callback path, including when the stored selection is `Always`.
+
+### Static behavior matrix
+
+| Entry path | `Off` | `Scan` | `Always` |
+|---|---:|---:|---:|
+| Bluetooth discovery/list rescan | Device Info flag false | true | true |
+| SensorSettings scan | false | true | true |
+| Normal Logger recording scan | false (explicit argument) | false | false |
+
+**Interpretation:** static evidence proves the Off-versus-non-Off gate for the two interactive scan entry points. It does **not** show a distinct Scan-versus-Always operation in those callers. The `Always` label has no recovered effect on the normal recording scan; the Logger coordinator's getter read appears vestigial. Do not invent a separate Always policy. Record this as an original-app ambiguity/possible inert option pending runtime observation.
+
+## Metadata recording consumer
+
+The recording scan-result callback at **1442031–1442230** consumes `hasDeviceInfo`:
+
+- It tracks per-device metadata state.
 - It emits a `BluetoothMetadata` record with `id`, `name`, `localName`, `isConnectable`, `serviceUUIDs`, `manufacturer` and `model`.
 - Manufacturer/model strings are sanitized before recording.
 - Metadata-only properties, including `hasDeviceInfo`, are removed from the raw peripheral record before the raw Bluetooth stream is written.
 
-Source anchors: scan callback **1442031–1442230**; metadata event construction **1442069–2107**; raw record cleanup **1442217–2230**. Existing [Bluetooth recording pipeline](BLUETOOTH_RECORDING_PIPELINE_1.72.md) describes the stream outputs.
+This consumer is distinct from the discovery UI callbacks and is the persistence side of the Bluetooth recording pipeline.
 
-The callback's use of `hasDeviceInfo` is downstream evidence that some peripheral producer can populate it. The 1.72 base APK's native BLE stack has now been retained and inspected from [the GATT Smali evidence tree](original-apk-1.72/native-smali/gatt/), produced by [Actions run #181](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52517253645). The extraction matched the Android BLE manager and peripheral/callback classes, including `it.innove.BleManager` and `it.innove.h` (the per-peripheral GATT object), plus runnable callback helpers.
+## Runtime validation still required
 
-Native evidence establishes a **generic UUID-driven GATT API**, not the Device Information policy:
-- `BleManager.retrieveServices(deviceId, ..., callback)` resolves the connected peripheral and queues service retrieval. The `onServicesDiscovered` callback posts a handler task that enumerates every discovered service and characteristic and returns UUIDs, property flags, permissions and descriptors in generic maps.
-- `BleManager.read(deviceId, serviceUUID, characteristicUUID, callback)` routes to the peripheral's UUID-based read helper. That helper searches the requested service for a readable characteristic with the requested UUID (including readable/encrypted-readable properties), then starts the native characteristic read and reports missing-characteristic or read errors through the callback.
-- The native callback receives characteristic bytes and status, then posts a queued completion handler; it does not decode manufacturer/model names itself.
-- Disconnect/close handling is provided by the generic peripheral class. None of the retained native BLE classes contains `hasDeviceInfo`, the Device Information Service UUID, its standard characteristic UUIDs, or a Device-Info-specific manufacturer/model parser.
+Static analysis is closed for the source contract. Device/runtime work remains:
 
-The tightened complete-DEX index contains Android GATT API references but **zero semantic Device Information identifiers and zero full standard Device Information UUIDs**. This is not proof the feature is absent: the UUIDs and orchestration can be supplied dynamically by the Hermes caller. The Smali evidence identifies the likely bridge boundary, not the application-level producer or mode policy.
+- Verify actual connection/discovery/read timing for Off versus non-Off on real peripherals.
+- Test devices that reject or delay service discovery, lack service 180a, omit individual characteristics, disconnect during reads, or expose unreadable characteristics.
+- Verify repeated scans do not create concurrent reads for the same peripheral and that scan stop/cancel/error paths release connections.
+- Observe whether `Scan` and `Always` differ on-device despite their identical recovered non-Off boolean in the local UI scan callers.
+- Verify whether the Settings warning about interrupting BLE data corresponds to actual peripheral/decoder interruptions.
 
-Exact Smali anchors in the retained files:
-- `analysis/original-apk-1.72/native-smali/gatt/smali_classes2/it/innove/BleManager.smali`: `retrieveServices` at 9045, `read` at 6260, `connect` at 3579, `disconnect` at 4051.
-- `.../it/innove/h.smali`: UUID-driven peripheral read helper `l(UUID, UUID, Boolean, Callback)` at 2804; `onCharacteristicRead` overloads at 5618 and 5642; `onConnectionStateChange` at 6173; `onServicesDiscovered` at 7015.
-- `analysis/original-apk-1.72/native-smali/gatt/smali/sj.smali`: queued service-discovery completion branch begins at `:pswitch_4`; it enumerates all services/characteristics and their UUIDs/property/permission metadata. This class is shared with unrelated Runnable tasks, so classify by its branch and callsite, not its class name.
-- `device-info-reference-index.txt` contains 22 matched Smali files / 260 matching lines; the semantic-name/full-UUID searches have zero hits. Its matches are generic Android GATT API references.
+Actions evidence:
+- [Run #181](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52517253645): corrected DEX GATT API candidate extraction and retention.
+- [Run #186](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52520013754): refreshed GATT native Smali snapshot.
+- [Run #91](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52520772004): generated the expanded source report with raw Hermes function bodies.
 
-
-## What is not proven
-
-- Which code initiates the Device Information Service connection/read.
-- Whether `Off`, `Scan` and `Always` select different connection timing or frequency.
-- Whether the setting affects discovery scans, recording scans, or both.
-- Whether GATT metadata reads are performed by the custom BLE native manager, a wrapper/helper, or another dependency.
-- Disconnect/error handling specific to the metadata lookup.
-
-Do not conflate this with decoder GATT connections. The recording pipeline independently connects peripherals whose selected decoder exposes a `start` method and registers `disconnectAll` for recording teardown. That is a separate, already-documented path.
-
-## Native Smali candidate extraction
-
-The complete 1.72 base APK is decoded by [the native acquisition workflow](../.github/workflows/extract-native-acquisition.yml). The workflow now writes a separate `output/native-gatt-smali/1.72` tree, uploads it as part of the Actions artifact and replaces the committed snapshot at `analysis/original-apk-1.72/native-smali/gatt/`. This is deliberately separate from the already-closed discovery scan-duration implementation.
-
-The first retained run exposed a matcher defect rather than an implementation:
-- Actions run #180 uploaded and committed the GATT output successfully.
-- The only matched class was obfuscated `Ll;`, whose 256-byte AES substitution table includes the unrelated integer literal `-0x18a2a246`.
-- The search expression matched the substring `18a` inside that integer because it searched short UUID fragments without UUID boundaries.
-- The class is an AES lookup-table implementation, not a Bluetooth/GATT class. Its appearance is a confirmed false positive.
-
-The matcher has therefore been tightened to search for:
-- `hasDeviceInfo` and Device Information Service/characteristic names;
-- Android API/type references such as `BluetoothGatt`, `BluetoothDevice`, `connectGatt`, `discoverServices`, `readCharacteristic` and characteristic callbacks;
-- full canonical 128-bit Device Information Service/characteristic UUID strings, rather than unbounded short hexadecimal fragments.
-
-The follow-up run must be inspected to establish whether DEX contains the producer or only generic GATT plumbing. A string/API match is a candidate locator, not proof that Off / Scan / Always selects a particular operation. If the tightened DEX search does not locate the producer, the next boundary is the Hermes JS/native bridge and any relevant native-library code; absence of a match in this specific Smali search alone does not establish that the feature is absent.
+A green Actions run only verifies the extraction/report generation, not physical BLE behavior.
 
 ## Rebuild policy
 
-Implement only the actual local capability once its contract is established. Do not add a setting that has no proven effect, and do not introduce product restrictions. The original warning about interrupting BLE data is relevant to the eventual connection scheduling and test plan, not proof of a specific mode algorithm.
+Implement the proven local Device Information capability only if it is required by the agreed local parity target. Keep discovery-time metadata collection separate from decoder connections and from normal recording scan setup. Treat actual Android Bluetooth permission/API capability and peripheral failures as runtime constraints. Do not reproduce product-tier or arbitrary device-count restrictions.
