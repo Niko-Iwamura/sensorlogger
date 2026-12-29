@@ -15,6 +15,7 @@ OUTPUT = ROOT / "OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md"
 
 WINDOWS = [
     (572700, 572875, "LocationNavigation and LocationPrewarm getter/setter definitions"),
+    (572950, 573025, "Annotation Presets getter default and persisted-state setter"),
     (1176100, 1176470, "OrderAnnotations component, row handlers, drag completion, and adjacent sampling component"),
     (1181670, 1181765, "Settings component getter reads and captured local-setting values"),
     (1182160, 1182435, "Annotation Presets screen, Add dialog, persistence setter, and app-level add gate"),
@@ -72,7 +73,26 @@ def main() -> None:
         report += ["~~~", ""]
 
     report += [
-        "## 2. Whole-bundle identifier census",
+        "## 2. Static source-to-effect conclusions",
+        "",
+        "### ST-05 — Location Prewarm and LocationNavigation",
+        "",
+        "- Location Prewarm defaults to false. Its Settings row is rendered only when the original app prewarm feature flag is unlocked; that product gate is not a rebuild requirement.",
+        "- LoggerScreen effect dependencies include the Prewarm value, Location sensor enabled state, screen focus, and one additional captured guard. It starts only when Prewarm and Location are enabled, the screen is focused, and the guard permits it.",
+        "- The async path calls getForegroundPermissionsAsync() and starts watchPositionAsync() only when permission status is granted. No permission-request API is called by this path.",
+        "- The watcher uses High accuracy, timeInterval 1000 ms, and distanceInterval 0. Its callback reads reported accuracy and updates the displayed prewarming accuracy.",
+        "- Cleanup marks the effect inactive and removes the captured location subscription. The watcher is separate from the native recording Location provider and does not establish a change to recording sample cadence.",
+        "- getLocationNavigation defaults to false. The whole-bundle census below finds only its definition/registration, one Settings-component getter read whose result is overwritten immediately, and one Logger-start read whose result is overwritten before subsequent descriptor handling. setLocationNavigation has no recovered callsite beyond its definition/registration. No visible local Settings row or effective local consumer is recovered. Classify it as inert legacy/compatibility state, not an active Android feature.",
+        "",
+        "### ST-06 — Annotation Presets reorder/delete",
+        "",
+        "- OrderAnnotations reads persisted preset strings, maps them to draggable row objects, and enables dragging only outside Study mode.",
+        "- onDragEnd maps the reordered rows back to strings and calls setAnnotationPresets(stateUpdater, strings). This is the exact persisted-state setter, not merely a local component-state change.",
+        "- The delete icon opens a confirmation alert with Cancel and Delete actions. Cancel performs no state mutation. Confirm filters the selected name from the current list and calls the same setAnnotationPresets helper.",
+        "- The getter returns the default two presets only when the stored value is null/missing. Deleting the final preset therefore stores and preserves an empty array; it does not restore defaults.",
+        "- The Add flow is separate. Its duplicate/length checks and original three-preset product cap do not limit reorder/delete semantics and must not be copied into the rebuild.",
+        "",
+        "## 3. Whole-bundle identifier census",
         "",
         "The following counts include function declarations, property registration, and callsites. Use the source windows above to distinguish those roles; a getter/setter definition alone is not evidence of a UI control or a live consumer.",
         "",
@@ -89,14 +109,14 @@ def main() -> None:
 
     report += [
         "",
-        "## 3. Interpretation guardrails",
+        "## 4. Interpretation guardrails",
         "",
         "- Location Prewarm is a separate Settings preference and LoggerScreen focus effect. Do not equate its watcher with the recording Location provider or claim it changes recording cadence without a traced consumer.",
         "- LocationNavigation must be classified from the full getter/setter/consumer census, not from its preference name or the presence of a clean-install default.",
         "- Annotation Presets reorder/delete completion requires joining the OrderAnnotations callbacks to the exact persisted-state setter. The Add flow is separate and must not be used as evidence for reorder/delete.",
         "- Original subscription/quota/preset caps are product restrictions and are not rebuild requirements.",
         "",
-        "## 4. Runtime boundary",
+        "## 5. Runtime boundary",
         "",
         "Permission prompts, actual foreground watcher delivery, accuracy updates, effect timing during route transitions, drag gestures, delete confirmation behavior, and persisted-state behavior on device remain runtime questions unless a separate recorded fixture establishes them.",
         "",
