@@ -83,7 +83,7 @@ def render_creator_windows(text: str, target_ids: tuple[int, ...], radius: int =
             continue
         targets = [
             target for target in target_ids
-            if re.search(rf"function_id: {target}\\b", line)
+            if re.search(rf"function_id: {target}\b", line)
         ]
         if not targets:
             continue
