@@ -17,7 +17,7 @@ The exact compression implementation is not yet identified. The app calls a dedi
 | Path | Source anchors | What is proven |
 |---|---|---|
 | Settings copy action | HBC pseudo-source 1183358–3373; component #18701 | Calls `getExportable(settings, false)`, prepends `sensorlogger://config/`, and writes to clipboard. |
-| Export serializer | `getExportable`, function #13677; pseudo-source 569775–568887 | Allowlist selection, special-field normalization, compact JSON, compression level 10, Base64 encoding. |
+| Export serializer | `getExportable`, function #13677; pseudo-source 569775–569887 | Allowlist selection, special-field normalization, compact JSON, compression level 10, Base64 encoding. |
 | Decoder | `decodeConfig`, function #13678; pseudo-source 568985–569058 | Prefix removal, Base64 decode, decompression, JSON parse, file-format/file-name normalization, catch/fallback behavior. |
 | Restore routine | `restoreFromExported`, function #13679; pseudo-source 569890–570219 | Merge semantics, import flags, allowlist, legacy product gates/caps, sensor validation, Sensor Zoo validation, and error/no-op returns. |
 | Notification preflight | `promptNotificationsForConfig`, function #32923; pseudo-source 695939–696075 | Detects imported local notification needs and runs the platform permission flow. |
