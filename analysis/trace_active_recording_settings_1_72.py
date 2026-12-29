@@ -25,6 +25,8 @@ WINDOWS = [
     (1_180_000, 1_186_600, "All Settings parent component definition, closure captures and Record on Boot binding"),
     (1_185_900, 1_187_360, "All Settings component render and Record on Boot setValue callback"),
     (1_186_170, 1_186_243, "Timestamp format and NTP settings"),
+    (1_183_000, 1_183_650, "Configuration clipboard copy and restore Settings handlers"),
+    (1_169_900, 1_170_080, "Study editor configuration restore caller"),
     (1_440_000, 1_443_500, "Recording start/stop coordinator and capture-option construction"),
     (1_443_500, 1_444_150, "Checkpoint scheduler and recording-state callback"),
     (1_434_700, 1_435_180, "NTP offset updater and corrected-timestamp getter"),
@@ -52,6 +54,10 @@ WINDOWS = [
 ]
 
 TOKENS = [
+    "getExportable",
+    "restoreFromExported",
+    "promptNotificationsForConfig",
+    "sensorlogger://config/",
     "adjustFrequency",
     "setSensorEnabled",
     "getSensorEnabled",
