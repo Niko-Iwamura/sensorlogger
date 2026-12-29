@@ -1,0 +1,38 @@
+name: Validate RT-01 ADB capture helper
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - analysis/scripts/capture_rt01_matrix.sh
+      - analysis/RT01_START_EVENT_STOP_VALIDATION_1.72.md
+      - analysis/ANALYSIS_TODO.md
+      - .github/workflows/validate-rt01-capture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v7
+        with:
+          ref: inspect-original-apks
+          fetch-depth: 1
+
+      - name: Validate Bash syntax
+        run: bash -n analysis/scripts/capture_rt01_matrix.sh
+
+      - name: Install ShellCheck
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y shellcheck
+          fi
+
+      - name: Lint RT-01 capture helper
+        run: shellcheck --severity=warning analysis/scripts/capture_rt01_matrix.sh
