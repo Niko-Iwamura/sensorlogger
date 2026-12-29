@@ -223,6 +223,7 @@ jobs:
             output/native-acquisition-smali/
             output/native-zip-smali/
             output/native-zstd-smali/
+            output/native-gatt-smali/
           if-no-files-found: error
           retention-days: 30
 
@@ -235,6 +236,7 @@ jobs:
           mkdir -p "$evidence_dir"
           cp -a output/native-acquisition-smali/1.72 "$evidence_dir/acquisition"
           cp -a output/native-zstd-smali/1.72 "$evidence_dir/zstd"
+          cp -a output/native-gatt-smali/1.72 "$evidence_dir/gatt"
           python3 - "$evidence_dir/acquisition" "$evidence_dir/METHOD_INDEX.md" <<'PY'
           from pathlib import Path
           import re, sys
@@ -274,6 +276,10 @@ jobs:
           rm -rf analysis/original-apk-1.72/native-smali/zstd
           mkdir -p analysis/original-apk-1.72/native-smali/zstd
           cp -a "$evidence_dir/zstd/." analysis/original-apk-1.72/native-smali/zstd/
+          # Replace the GATT evidence snapshot too; do not retain stale matches.
+          rm -rf analysis/original-apk-1.72/native-smali/gatt
+          mkdir -p analysis/original-apk-1.72/native-smali/gatt
+          cp -a "$evidence_dir/gatt/." analysis/original-apk-1.72/native-smali/gatt/
           python3 analysis/trace_ble_native_timeout_1_72.py
           git add analysis/original-apk-1.72/native-smali
           git add analysis/BLE_NATIVE_SCAN_TIMEOUT_1.72.md
