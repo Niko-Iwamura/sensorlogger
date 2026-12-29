@@ -31,6 +31,7 @@ WINDOWS = [
     (1_149_900, 1_150_450, "Additional configuration import/export action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
     (530_000, 531_205, "Compression utility module and configuration compression/decompression wrappers"),
+    (531_900, 532_200, "Metro module-1316 registration and dependency list for compress/decompress backend"),
     (146_990, 147_900, "Metro module-295 registration and full imported-module factory; identify its exports and default codec object"),
     (1_416_800, 1_418_350, "Pako/Deflate module wrapper and exports"),
     (1_426_200, 1_428_250, "Pako Deflate/Inflate API implementation"),
