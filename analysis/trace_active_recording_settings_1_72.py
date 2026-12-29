@@ -30,7 +30,7 @@ WINDOWS = [
     (694_500, 696_250, "Notification configuration helpers and their captured dependencies"),
     (1_149_900, 1_150_450, "Additional configuration import/export action handlers"),
     (1_169_700, 1_171_100, "Study creation and configuration restore/export callers"),
-    (531_145, 531_205, "Configuration compression/decompression helper wrappers"),
+    (530_000, 531_205, "Compression utility module and configuration compression/decompression wrappers"),
     (1_183_000, 1_183_650, "Configuration clipboard copy and restore Settings handlers"),
     (1_169_900, 1_170_080, "Study editor configuration restore caller"),
     (1_440_000, 1_443_500, "Recording start/stop coordinator and capture-option construction"),
