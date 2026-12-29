@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: writer-close-audit-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -21,6 +25,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Sync to latest analysis branch tip
+        run: |
+          git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+          git checkout -B inspect-original-apks refs/remotes/origin/inspect-original-apks
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,5 +61,7 @@ jobs:
             echo "Generated report is unchanged."
           else
             git commit -m "analysis: add reproducible writer close idempotence audit"
+            git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+            git rebase refs/remotes/origin/inspect-original-apks
             git push origin HEAD:refs/heads/inspect-original-apks
           fi
