@@ -184,6 +184,26 @@ TOKENS = [
     "getUpdates",
     "sensorConfigurationChanged",
     "sampling",
+    # GATT Device Information path: census whole-bundle callers and data producers,
+    # not just the Settings getter or the native BLE manager's generic methods.
+    "getGattMode",
+    "setGattMode",
+    "hasDeviceInfo",
+    "BluetoothMetadata",
+    "serviceUUIDs",
+    "manufacturer",
+    "model",
+    "localName",
+    "isConnectable",
+    "retrieveServices",
+    "readCharacteristic",
+    "Device Information",
+    "deviceInformation",
+    "Manufacturer Name String",
+    "Model Number String",
+    "0000180a-0000-1000-8000-00805f9b34fb",
+    "00002a29-0000-1000-8000-00805f9b34fb",
+    "00002a24-0000-1000-8000-00805f9b34fb",
 ]
 
 
