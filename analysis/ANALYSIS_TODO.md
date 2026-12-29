@@ -8,7 +8,7 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
-**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) records audited HEAD `069f8ca97710d9f39dd528b2809175fcba5abd29`, which predates 55 commits now present on this branch. Its executive summary is a historical snapshot, not the current source of truth. This TODO and the later focused reports supersede older statements where they conflict; refreshing the audit against the current branch is explicitly tracked in P2.
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) records audited HEAD `069f8ca97710d9f39dd528b2809175fcba5abd29`, which predates the current branch HEAD. Its executive summary is a historical snapshot, not the current source of truth. This TODO and the later focused reports supersede older statements where they conflict; refreshing the audit against the current branch is explicitly tracked in P2.
 
 ---
 
