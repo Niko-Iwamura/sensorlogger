@@ -9,6 +9,7 @@ on:
       - "analysis/trace_keep_awake_callers_1_72.py"
       - "analysis/trace_active_recording_settings_1_72.py"
       - "analysis/trace_ble_native_timeout_1_72.py"
+      - "analysis/extract_zstd_native_library_1_72.py"
       - "Sensor Logger \\[1.72\\].zip.7z.*"
       - "com.kelvin.sensorapp_1.71.xapk.7z.*"
 permissions:
@@ -29,7 +30,7 @@ jobs:
       - name: Install archive and APK tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full unzip apktool
+          sudo apt-get install -y p7zip-full unzip apktool binutils file
       - name: Extract both original base APKs
         run: |
           set -euo pipefail
@@ -47,6 +48,36 @@ jobs:
           test -f output/payload172/base.apk
           test -f output/payload171/com.kelvin.sensorapp.apk
           sha256sum output/payload172/base.apk output/payload171/com.kelvin.sensorapp.apk | tee output/base-apk-sha256.txt
+          # The 1.72 package includes ABI split APKs. Search every APK by the
+          # exact System.loadLibrary basename, not by optional Zstd strings.
+          python3 analysis/extract_zstd_native_library_1_72.py \
+            --apk-root output/payload172 \
+            --output-root output/native-zstd-smali/1.72/native-libraries
+          analysis_root=output/native-zstd-smali/1.72/native-libraries/elf-analysis
+          mkdir -p "$analysis_root"
+          while IFS= read -r -d '' library; do
+            relative="${library#output/native-zstd-smali/1.72/native-libraries/}"
+            report_name="$(printf '%s' "$relative" | tr '/' '_').txt"
+            {
+              echo "Library: $relative"
+              echo
+              file "$library" || true
+              echo
+              readelf -h "$library" || true
+              echo
+              readelf -d "$library" || true
+              echo
+              echo "## Dynamic symbols"
+              readelf --dyn-syms --wide "$library" || true
+              echo
+              nm -D --defined-only "$library" || true
+              echo
+              objdump -T "$library" || true
+              echo
+              echo "## JNI/Zstandard strings"
+              strings -a "$library" | grep -Ei 'JNI_OnLoad|nativeCompress|nativeDecompress|Java_com_reactlibrary|ZSTD|Zstandard|Zstd' || true
+            } > "$analysis_root/$report_name" 2>&1
+          done < <(find output/native-zstd-smali/1.72/native-libraries -type f -name 'libsensorlogger-parquet.so' -print0)
       - name: Decode and retain native acquisition classes
         run: |
           set -euo pipefail
