@@ -10,6 +10,7 @@ on:
       - "analysis/trace_interval_tone_cleanup_1_72.py"
       - "analysis/trace_live_activity_android_1_72.py"
       - "analysis/trace_export_advanced_settings_routes_1_72.py"
+      - "analysis/trace_before_remove_routes_1_72.py"
       - "analysis/ANALYSIS_TODO.md"
       - "analysis/ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md"
       - "analysis/CHECKPOINT_AND_INTERVAL_TONE_ACTIVE_REBINDING_1.72.md"
@@ -51,6 +52,11 @@ jobs:
           set -euo pipefail
           python3 -m py_compile analysis/trace_export_advanced_settings_routes_1_72.py
           python3 analysis/trace_export_advanced_settings_routes_1_72.py
+      - name: Generate beforeRemove listener census
+        run: |
+          set -euo pipefail
+          python3 -m py_compile analysis/trace_before_remove_routes_1_72.py
+          python3 analysis/trace_before_remove_routes_1_72.py
       - name: Commit generated evidence reports
         run: |
           set -euo pipefail
@@ -61,6 +67,7 @@ jobs:
           git add analysis/INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md
           git add analysis/LIVE_ACTIVITY_ANDROID_1.72.md
           git add analysis/EXPORT_ADVANCED_SETTINGS_ROUTE_CALLERS_1.72.md
+          git add analysis/BEFORE_REMOVE_LISTENER_CENSUS_1.72.md
           if ! git diff --cached --quiet; then
             git commit -m "Add raw HBC BLE scan argument identity audit"
             git fetch origin "$GITHUB_REF_NAME"
