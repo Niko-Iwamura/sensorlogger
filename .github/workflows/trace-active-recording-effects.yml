@@ -8,6 +8,9 @@ on:
       - "analysis/trace_active_recording_settings_1_72.py"
       - "analysis/trace_ble_scan_arguments_1_72.py"
       - "analysis/trace_interval_tone_cleanup_1_72.py"
+      - "analysis/ANALYSIS_TODO.md"
+      - "analysis/ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md"
+      - "analysis/CHECKPOINT_AND_INTERVAL_TONE_ACTIVE_REBINDING_1.72.md"
       - ".github/workflows/trace-active-recording-effects.yml"
 permissions:
   contents: write
