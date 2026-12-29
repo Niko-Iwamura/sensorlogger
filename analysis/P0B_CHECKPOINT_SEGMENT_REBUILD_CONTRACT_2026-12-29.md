@@ -1,11 +1,11 @@
 # P0-B — checkpoint and segment persistence rebuild contract
 
-**Date:** 2026-12-29  
+**Date:** 2026-12-30  
 **Original target:** Sensor Logger Android 1.72 only  
 **Original evidence branch:** `inspect-original-apks`  
-**Implementation inspected:** `rebuild-v3.1-parity` at `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`  
+**Implementation inspected:** current `rebuild-v3.1-parity` HEAD `6d2154ee39f67e37ae20701d7e043df747308a6b`. Compared with the earlier baseline `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`, the three intervening commits changed only `README.md` and added `docs/FEATURE_SKELETON.md`; no Kotlin implementation source changed.  
 **Scope:** checkpoint scheduling, per-source CSV rotation, segment directories/catalogue, active Microphone handling and segment sidecars  
-**Result:** static source-to-rebuild audit; no Kotlin implementation changes and no original-device validation.
+**Result:** static source-to-rebuild audit and current-branch Kotlin inventory; no Kotlin implementation changes and no original-device validation.
 
 ## Executive result
 
@@ -18,7 +18,7 @@ The original 1.72 checkpoint contract is now consistently resolved from raw HBC:
 - The just-finished audio file is moved under the old/current segment directory. The directory then advances before the next audio interval is later finalized. Repeated `Microphone.mp4` basenames therefore normally resolve to distinct full paths.
 - Sensor acquisition is not stopped/re-registered for ordinary CSV writer rotation. The original does have an event-loss gap while a writer-map entry is absent, and its per-source `Promise.all` is not transactional.
 
-The inspected Kotlin rebuild branch has no checkpoint scheduler, segment counter/directory transition, writer rotation or segment catalogue model. It currently creates one recording directory, opens one writer per selected source, and finalizes that folder on stop.
+The inspected Kotlin rebuild branch has no checkpoint scheduler, segment counter/directory transition, writer rotation or segment catalogue model. It currently creates one recording directory, opens one writer per selected source, and finalizes that folder on stop. A fresh recursive tree and source census against HEAD `6d2154ee39f67e37ae20701d7e043df747308a6b` confirms this is not just a filename guess: no checkpoint/segment implementation path exists, and the 25 application Kotlin files contain no checkpoint/segment/scheduler/rotation implementation references.
 
 **P0-B remains open.** P0-A writer ownership and stop serialization is a prerequisite for implementing safe checkpoint rotation.
 
@@ -123,7 +123,7 @@ Optional per-segment sidecars are a distinct helper: `writePerSegmentFiles` uses
 
 ## 2. Rebuild implementation inspected
 
-The source-to-source inspection is pinned to rebuild branch HEAD `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`.
+The source-to-source inspection is pinned to the current rebuild branch HEAD `6d2154ee39f67e37ae20701d7e043df747308a6b`; implementation blob SHAs below match that tree.
 
 | File | Blob SHA | Observed shape |
 |---|---|---|
@@ -147,6 +147,17 @@ The source-to-source inspection is pinned to rebuild branch HEAD `d28b7652ba4620
 - `RecordingsRepository.list()` scans immediate child directories and requires each to contain Metadata.csv (`RecordingsRepository.kt#L26-L45`). It has no parent-session/child-segment aggregation.
 
 This confirms that checkpoint and segment persistence are not merely untested; they are absent from the inspected implementation.
+
+### 2.3 Current-branch source inventory
+
+The recursive Git tree and source census were refreshed against `rebuild-v3.1-parity` HEAD `6d2154ee39f67e37ae20701d7e043df747308a6b`:
+
+- The path inventory contains no checkpoint/segment implementation source. The only path matching checkpoint/segment terms is the existing documentation file `docs/ORIGINAL_CHECKPOINT_RECOVERY_ANNOTATION_BLE_ANALYSIS.md`.
+- All 25 files under `app/src/main` ending in `.kt` were fetched and searched for checkpoint/segment/split/rotation identifiers. No application source contains checkpoint scheduling, segment identity, writer rotation or split-recording implementation. The sole generic "Rotation" hit is the Gyroscope catalogue subtitle "Rotation Rate".
+- The tree has one JVM test source, `app/src/test/java/com/zcode/sensorlogger/core/LocationCloakingTest.kt`, and no `app/src/androidTest` tree. It has no recording-specific JVM test.
+- The three commits after the earlier rebuild baseline are README/design-document changes only; the `RecordingService.kt`, `RecordingWriter.kt` and `RecordingsRepository.kt` implementation blobs are unchanged.
+
+This is a repository-wide Kotlin source/path census, not a runtime test. It closes the question of whether an already-existing checkpoint implementation was overlooked; P0-B remains an implementation gap.
 
 ## 3. Required P0-B rebuild contract
 
@@ -237,10 +248,10 @@ Execution order:
 
 ### Kotlin implementation source anchors
 
-- [RecordingService.kt — one-second flusher/poller](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L99-L127)
-- [RecordingService.kt — one directory and initial writer creation](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L190-L251)
-- [RecordingService.kt — one-time stop/finalization](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
-- [RecordingWriter.kt — single-file writer factory](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L111-L125)
-- [RecordingsRepository.kt — single-folder catalogue model and discovery](https://github.com/Niko-Iwamura/sensorlogger/blob/d28b7652ba46206b1055bdd71fa0a075ecd77a9b/app/src/main/java/com/zcode/sensorlogger/core/RecordingsRepository.kt#L8-L45)
+- [RecordingService.kt — one-second flusher/poller](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L99-L127)
+- [RecordingService.kt — one directory and initial writer creation](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L190-L251)
+- [RecordingService.kt — one-time stop/finalization](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt#L479-L541)
+- [RecordingWriter.kt — single-file writer factory](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingWriter.kt#L111-L125)
+- [RecordingsRepository.kt — single-folder catalogue model and discovery](https://github.com/Niko-Iwamura/sensorlogger/blob/6d2154ee39f67e37ae20701d7e043df747308a6b/app/src/main/java/com/zcode/sensorlogger/core/RecordingsRepository.kt#L8-L45)
 
 **Static result:** checkpoint rotation and segment persistence are a genuine missing rebuild capability, not a small metadata-writer refinement. The active-Microphone checkpoint path is now described consistently across the analysis documents.
