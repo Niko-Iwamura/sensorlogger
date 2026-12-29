@@ -4,7 +4,7 @@
 **Implementation:** native Kotlin / Android Views in `com.zcode.sensorlogger`.  
 **Scope:** local capture, recording, persistence, processing, browsing and export.
 
-This is the feature and component blueprint for the rebuild. It is not a claim that every listed feature already exists. The existing code is a starting implementation; status labels below distinguish working foundations from incomplete work and planned modules.
+This is the feature and component blueprint for the rebuild. It is not a claim that every listed feature already exists. The existing code is a starting implementation; status labels below distinguish working foundations from incomplete work and planned modules. The older `docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` files contain 1.71-era investigations; treat them as historical inputs, not as v1.72 proof, unless a behavior has been rechecked against the 1.72 APK.
 
 ## 1. Product boundary
 
