@@ -111,7 +111,7 @@ def main() -> None:
     # references, and optionally include nearby stop-chain functions only when
     # those exact headers exist in this disassembly.
     available_ids = {int(m.group(2)) for m in headers(hbc)}
-    preferred_ids = (30366, 30372, 35908, 35911, 38117, 39139, 39638)
+    preferred_ids = (21612, 21618, 30366, 30372, 35908, 35911, 38117, 39139, 39638)
     selected_ids = sorted(function_terms)
     selected_ids = sorted(set(selected_ids) | (set(preferred_ids) & available_ids))
 
@@ -131,7 +131,7 @@ def main() -> None:
         for fid, terms in sorted(function_terms.items())
     ]
     not_found = [fid for fid in preferred_ids if fid not in available_ids]
-    creator_windows = render_creator_windows(hbc, (30366, 30372, 35908, 35911, 38117, 39139, 39638))
+    creator_windows = render_creator_windows(hbc, (21612, 21618, 30366, 30372, 35908, 35911, 38117, 39139, 39638))
 
     report = [
         "# Interval Tone timer ownership and stop cleanup — raw HBC audit (Android 1.72)",
