@@ -38,7 +38,7 @@ Run each ordinary scenario from an idle state with a disposable recording config
 
 | Case | Operator action | Evidence to retain | What the case can establish |
 |---|---|---|---|
-| **01-A Normal first event** | Start once; mark the tap; wait for the first row; wait another 5 seconds; stop normally. | Before/start/first-row/stable/stop/finalized snapshots, logcat, complete recording folder, first 20 rows per CSV. | Whether the normal route records data; the first persisted event timestamp relative to the user action; whether source files and catalogue entry appear. It does not, by itself, reveal the exact internal call ordering. |
+| **01-A Normal first event** | Start once; mark the tap; mark the first live sample shown by the app; wait another 5 seconds; stop normally. | Before/start/first-row/stable/stop/finalized snapshots, logcat, complete recording folder, first 20 rows per CSV. | Whether the normal route records data; the first persisted event timestamp relative to the user action; whether source files and catalogue entry appear. It does not, by itself, reveal the exact internal call ordering. |
 | **01-B Immediate stop** | From idle, tap Start and immediately tap Stop. | Action-pair marker, post-stop snapshots, exported folder, UI observations. | Whether the start/stop race leaves a catalogue row, header-only/empty files, an error, or resources still active. Record what happened; do not infer a required outcome from static code alone. |
 | **01-C Duplicate start** | Tap Start, then repeat the start action while the first transition is still in progress. | Marker after the repeated action, logcat, snapshots, catalogue and file inventory. | Whether the component prevents a second start, and whether the recording-manager duplicate guard is reached. The inner \`internalStartRecording\` guard logs and ignores duplicate setup; it does not prove how the UI handles a rapid second tap. |
 | **01-D Stop under load** | Start and wait for rows; while the fast source is producing callbacks, tap Stop. | Stop-action and finalized snapshots, logcat, CSV tail rows and timestamps. | Whether final rows arrive and are persisted around stop; whether files continue changing after the UI stop action. The 50 ms delay is not assumed to be a complete drain barrier. |
@@ -60,6 +60,8 @@ PACKAGE=<installed.package.id> bash ./analysis/scripts/capture_rt01_matrix.sh ./
 \`\`\`
 
 For multiple connected devices, pass the serial as the second argument or set \`ADB_SERIAL\`. Set \`CAPTURE_SCREENSHOTS=1\` to opt into screenshots; screenshots are off by default. The helper does not tap controls, change app settings, clear logcat or export the private app recording directory. The operator performs the actions at each prompt and exports the resulting recording folder separately.
+
+The `first-live-sample` marker records when the operator first sees the app display a live sample. Identify the first persisted row later from the exported CSV bytes and their event timestamp; do not treat the UI marker as the write time.
 
 The helper records:
 - installed base/split APK files and SHA-256 values;
