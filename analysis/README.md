@@ -75,7 +75,8 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `ZIP_TEMP_PATH_RAW_HBC_CLOSURE_PROOF_1.72.md` | Raw HBC instruction/closure chain proving per-record E.slot4 = E.slot1 + `.tmp`, ZIP writer destination E.slot4, and finalizer fs.mv(E.slot4, E.slot1); confirms `.zip.tmp` and absolute DocumentDir base. |
 | `RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md` | Raw HBC proof linking the Start Recording on Boot Settings callback through the captured parent environment to `setupRecordOnBoot`; separates original paywall gating from local rebuild scope and leaves physical boot validation open. |
 | `DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md` | Separates structural/schema correctness and real Android/filesystem/resource constraints from original app-imposed count, length, range, quota and export truncation limits. |
-| `P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md` | Source-to-rebuild P0-A audit of three unclosed writer-rejection paths, poller/stop barrier timing, correction contract and deterministic tests. No Kotlin changes or runtime tests claimed. |
+| `P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md` | Source-to-rebuild P0-A audit of three unclosed writer-rejection paths, poller/stop barrier timing, correction contract and deterministic tests. Rechecked against current rebuild branch head 6d2154e. |
+| `REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md` and `audit_rebuild_writer_close.py` | Reproducible current-rebuild-branch source audit and JDK micro-probe proving that repeated wrapper close records `IOException("Stream closed")`; separates source proof from Android runtime testing. |
 | `P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md` | Source-to-rebuild P0-B contract for checkpoint scheduling, per-source CSV rotation, segment catalogue identity and active-Microphone continuation. |
 | `P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md` | Source-to-rebuild P0-C audit of CSV-based orphan discovery, initial/checkpoint Metadata.csv lifecycle and incomplete-recovery semantics. |
 | `P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md` | P0-D source-based failure/crash fixture map, separating host JVM, Android instrumentation, original-APK runtime, fault injection and controlled power-cut tests. No fixtures claimed as run. |
@@ -162,6 +163,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Configuration clipboard export and restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md)
 - [Static coverage gap audit — remaining 1.72 static work](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md)
 - [P0-A writer cleanup and stop serialization audit](P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md)
+- [Rebuild writer close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md)
 - [P0-B checkpoint and segment rebuild contract](P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md)
 - [P0-C interrupted recovery and metadata lifecycle audit](P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md)
 - [P0-D deterministic failure and crash fixture audit](P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md)
