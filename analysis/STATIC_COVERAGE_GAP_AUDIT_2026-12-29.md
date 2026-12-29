@@ -1,15 +1,15 @@
 # Static coverage gap audit — original Sensor Logger 1.72
 
-**Audit date:** 2026-12-29  
+**Audit date:** 2026-12-30 (refreshed; filename retained for link stability)  
 **Audited branch:** `inspect-original-apks`  
-**Audited HEAD:** `069f8ca97710d9f39dd528b2809175fcba5abd29`  
+**Audited HEAD:** `1a373b268f6c2dada6f8cb8ba9ece73c2eeaa002`  
 **Target:** Android Sensor Logger 1.72 only.
 
 ## Executive result
 
 The repository has broad static coverage. The branch tree contains **396 files under `analysis/`, including 113 Markdown reports** plus source extracts, generated traces, scripts, Smali and build evidence. The main status/TODO/index and the substantive reports for acquisition, recording, persistence, settings, navigation, processing, BLE, media, export and Android lifecycle were reviewed; large generated HBC/Smali dumps were inspected through targeted source windows rather than read byte-for-byte.
 
-The important result is not “start the APK analysis again.” Most major subsystems already have a source-backed contract. The remaining static work is concentrated in **a small number of control-to-effect joins**, particularly the less central Settings groups. Several apparent gaps are already runtime-only and should not consume more generic static searches.
+The important result is not “start the APK analysis again.” The focused Settings investigations ST-01 through ST-06 have now all reached **STATIC CLOSED**. There is no identified open control-to-effect static-analysis gap in the current local Android 1.72 scope. The remaining work is original-app runtime validation, one clipboard payload/persistence round-trip, rebuild implementation and evidence maintenance; those must not be relabeled as missing static analysis.
 
 ### Coverage already substantially closed
 
@@ -22,135 +22,99 @@ The important result is not “start the APK analysis again.” Most major subsy
 | Annotations and tags | Substantially closed | Annotation file/event path and automatic orientation-reset event; TagsScreen single/bulk semantics, vocabulary, tri-state normalization, duplicate handling and removal confirmation are traced. |
 | Rule Engine and Sensor Zoo | Substantially closed | Local rule condition/action semantics, recording-time evaluation, Sensor Zoo category/filter inventory, parameters, enablers, requirement checks and event-pipeline order are documented. |
 | Location and timekeeping | Substantially closed | Location default/frequency path and native provider routing, cloaking, NTP request/offset logic and timestamp correction are traced. |
-| BLE source/decoder pipeline | Substantially closed, with one control family open below | Raw, metadata and decoded streams, timestamps, decoder loading, scan argument/timeout and teardown are documented. GATT Device Info mode still needs a control-to-connection trace. |
+| BLE source/decoder pipeline | STATIC CLOSED / RUNTIME OPEN | Raw, metadata and decoded streams, timestamps, decoder loading, scan argument/timeout, GATT Device Info producer/native bridge/mode gate and teardown are documented. Physical service reads, disconnects and mode timing remain runtime work. |
 | Camera and microphone | Substantially closed statically | Camera configuration/prop delivery, photo/video/snapshot flash mapping, media persistence and Microphone recorder creation/checkpoint restart are documented. Physical device/session behavior remains open. |
 | Exports | Substantially closed statically | Format matrix, JSON/SQLite/XLSX/KML/Combined CSV/Parquet contracts, filename options, preference handoff, advanced settings entry routes and ZIP temp/final closure are documented. Runtime output and destination behavior remain open. |
-| Android lifecycle | Substantially closed statically | Foreground service, wake-lock caller wiring, Record-on-Boot closure/receiver/deep link and Android Live Activity no-op shim are documented. Physical behavior remains open. |
+| Android lifecycle | STATIC CLOSED / RUNTIME OPEN | Foreground service, wake-lock caller wiring, Record-on-Boot closure/receiver/deep link and Android Live Activity no-op shim are documented. Physical behavior remains open. |
 | Product restrictions | Closed for rebuild scope | Subscription, entitlement, fixed quotas, preset-only gates and arbitrary app-level input bounds are reference-only. Do not copy them into the local rebuild. |
 
-## Actual remaining static-analysis gaps
+## Focused static closure status — ST-01 through ST-06
 
-The priority is based on whether a result can still change the local rebuild's architecture or data contract, not on how large the original screen looks.
+**No outstanding static-analysis items remain in this focused Settings-control sequence.** The previous S1–S6 labels are retained below as historical identifiers, but each source-to-effect question is now closed. Device behavior and output compatibility are deliberately tracked separately.
 
-### S1 — Configuration clipboard export/restore contract
+### ST-01 / former S1 — Configuration clipboard export/restore and Zstandard JNI
 
-**Status: STATIC SUBSTANTIALLY CLOSED; Zstandard native module selection proven; native implementation details remain open.**
+**Status: STATIC CLOSED / ORIGINAL PAYLOAD RUNTIME ROUND-TRIP OPEN.**
 
-See the focused [Configuration clipboard export/restore report](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
+The [configuration clipboard report](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md) establishes the 60-key schema, compact JSON envelope, compression level 10, Base64 + sensorlogger://config/ prefix, decoder, merge/validation behavior, notification preflight and state-updater callers.
 
-Statically established:
-- The Settings copy action calls `getExportable(settings, false)` and writes `sensorlogger://config/<payload>` to the clipboard.
-- Export is a 60-key allowlist with null omission, special Keep Awake and Parquet compatibility fields, compact JSON serialization, app compression at level 10, and Base64 encoding.
-- Decode removes the prefix, Base64-decodes, decompresses, parses JSON and normalizes file format and filename.
-- Restore uses a validated merge into the existing state, not wholesale replacement. Missing keys remain unchanged.
-- The SensorState object is validated, unavailable sensor IDs are filtered (with a dedicated alert), and invalid Sensor Zoo parameters reject the candidate state.
-- Clipboard and confirmed deep-link import both run notification permission preflight and apply the result through a functional Settings state updater.
-- The codec selection is now identified: native sensor wrapper #1322 depends on `[295, 1316]`; raw HBC proves #295 supplies React Native APIs/NativeModules, while module #1316's default export is the native TurboModule returned by `TurboModuleRegistry.getEnforcing("BackgroundSensorsZstd")`. This is Zstandard, not the separate Pako bundle module.
+The concrete Android implementation is now recovered:
 
-**Remaining native-boundary work:** the concrete Android `BackgroundSensorsZstd` TurboModule implementation is not present in the currently committed selected-Smali subset. Extract its class/method bodies to establish argument/result conversion, exact byte framing and native error mapping. Runtime capture/round-trip and durable-persistence tests also remain open.
+- ZstdModule loads sensorlogger-parquet and implements synchronous BackgroundSensorsZstd TurboModule methods.
+- The exact library is in split_config.arm64_v8a.apk, member lib/arm64-v8a/libsensorlogger-parquet.so, ABI arm64-v8a, 594,608 bytes, SHA-256 9d0428592fde4933e6db6cc4f1f67e00025efc5d593692c23ff855113d5f13fd.
+- The ELF dynamic symbol table retains Java_com_reactlibrary_ZstdModule_nativeCompress at 0x121d8 and Java_com_reactlibrary_ZstdModule_nativeDecompress at 0x1244c; a separate Parquet exporter JNI method is also exported.
+- Compression passes the requested integer level, no dictionary, destination pointer/capacity and source pointer/length into the internal compressor. The native bound helper matches the Zstandard compressBound contract.
+- Decompression reads the frame's declared content size, rejects invalid/unknown-size frames, rejects unsafe output sizes, and requires the actual output count to equal the declared size.
+- Native exception behavior is traced: IllegalArgumentException covers invalid/null input, invalid frame, oversized output, codec errors and size mismatch; output-buffer allocation failure raises OutOfMemoryError.
 
-**Not rebuild requirements:** the original 19-key subscription filter, one-rule/three-preset caps, premium-format restrictions and the remote `http`/`mqtt` merge-only branch. These are product/remote workflows, not local data-integrity requirements.
+See [Zstandard native JNI static trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md), [exact-library manifest](original-apk-1.72/native-smali/zstd/native-libraries/exact-library-manifest.tsv), [six-APK scan manifest](original-apk-1.72/native-smali/zstd/native-libraries/apk-scan-manifest.tsv) and the [ELF/AArch64 disassembly report](original-apk-1.72/native-smali/zstd/native-libraries/elf-analysis/arm64-v8a_split_config.arm64_v8a_libsensorlogger-parquet.so.txt). Exact split extraction and disassembly passed [Actions run #192](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52575187816).
 
-### S2 — Bluetooth GATT Device Info mode
+**Remaining:** capture an original clipboard payload, round-trip it through the original app, compare decompressed JSON/bytes and verify persisted settings after restart. Comparing compressed bytes alone is not sufficient because codec implementation/version/level may affect byte identity. This is runtime compatibility work, not an open native static-analysis gap.
 
-**Status: setting UI/store path known; operational meaning not joined to the BLE manager path.**
+### ST-02 / former S2 — Bluetooth GATT Device Info Off / Scan / Always
 
-Known:
+**Status: STATIC CLOSED / RUNTIME OPEN.**
 
-- Bluetooth settings renders GATT Device Info values **Off / Scan / Always** and calls `setGattMode` (HBC pseudo-source **1184072–4125**).
-- The clean-install getter default is `Off`.
-- Recording startup reads `getGattMode` (HBC pseudo-source **1441374–1382**).
-- The recording inventory separately calls `getBluetoothSensors` with the active-study and decode-enabled inputs (HBC pseudo-source **1441471–1497**); the GATT mode is not one of those two visible arguments.
-- BLE metadata includes manufacturer/model and `hasDeviceInfo`; the separate BLE report does not yet link that state to the three GATT mode values.
+The [GATT Device Info static trace](GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md) joins:
+- Settings values/default and persisted store path;
+- Hermes getDeviceInformation service/characteristic enumeration and decoding;
+- generic native UUID-driven GATT service discovery/read/callback/disconnect bridge;
+- interactive discovery/SensorSettings startScan argument and shared manager environment flag;
+- the peripheral callback gate and BluetoothMetadata consumer;
+- the separate normal recording scan, which explicitly supplies false.
 
-Required static closure:
+In recovered interactive paths, Scan and Always both pass true; a distinct Always effect is not established. The normal recording scan does not enable Device Info. The old unknown mode-to-producer edge is therefore closed statically; actual connection/read timing, missing characteristics, disconnections, cleanup and whether Scan/Always differ are runtime tests.
 
-1. Find every consumer of the captured GATT mode after recording-start initialization.
-2. Trace the Device Info lookup/connect/read path separately from decoder-start GATT connections.
-3. Determine what Off, Scan and Always change: discovery-time lookup, on-demand lookup, repeat lookup, connection policy or another operation. Do not infer this from labels.
-4. Tie results to `BluetoothMetadata` fields and `hasDeviceInfo`; trace disconnect/error cleanup.
-5. Establish whether the setting affects only discovery or also active recording.
+Do not reopen the independently closed BLE discovery scan-duration/timeout path.
 
-Do not reopen the already-closed scan-duration path or confuse scan timeout with GATT connection lifetime.
+### ST-03 / former S3 — Additional Data and uncalibrated source selection
 
-### S3 — Additional Data and uncalibrated-value selection
+**Status: STATIC CLOSED / RUNTIME OPEN.**
 
-**Status: UI callback and parts of startup/native mapping are known; descriptor-selection semantics remain incomplete.**
+The [uncalibrated sensor selection trace](UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md) joins all three UI values to recording-start configuration, descriptor expansion and CSV writer admission:
+- Calibrated Only, Both and Uncalibrated Only map to their stored mode values.
+- Both/Uncalibrated Only append matching uncalibrated descriptors for the supported inertial source families.
+- Both retains calibrated base writers; Uncalibrated Only suppresses the six calibrated inertial base writer names while retaining uncalibrated variants. Other source families continue through the ordinary writer path.
+- Additional Orientation resolves the game/geomagnetic source names and guards; Additional Location appends LocationNetwork and LocationGps.
+- Native sensor mappings/payload fields are documented.
 
-Known:
+Missing optional hardware, actual row output, source cadence and the presence of the secondary sensor variants remain device fixtures. Arbitrary selector/feature count limits are product restrictions, not rebuild requirements.
 
-- Additional Data renders **Calibrated Only / Both / Uncalibrated Only**, plus Additional Location Data and Additional Orientation Data toggles (HBC pseudo-source **1185051–5313**).
-- The uncalibrated selector maps its visible choices to stored values `CalibratedOnly`, `Both` and `UncalibratedOnly`, invokes `checkFusionRequirements`, and calls `setUncalibrated` (around **1185083–5141**).
-- The UI displays a missing-`accelerometeruncalibrated` warning when Uncalibrated Only is chosen and Accelerometer is enabled (around **1185173–5190**).
-- Fusion requirement checks use `recordsUncalibrated(settings)`; Sensor Zoo enablers can request uncalibrated data.
-- Recording startup reads `getUncalibrated` and passes it into `internalStartRecording`; the recording configuration/metadata object also stores an `uncalibrated` value (HBC pseudo-source **1443232–3379**).
-- Native source mapping exists for `accelerometeruncalibrated`, `gyroscopeuncalibrated` and `magnetometeruncalibrated`. Android's listener emits x/y/z and drops the bias fields. This is documented in [native acquisition](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md).
+### ST-04 / former S4 — Standardise Units & Frames
 
-Still to prove:
+**Status: STATIC CLOSED / OPTIONAL RUNTIME COMPARISON.**
 
-1. Exactly how the selected mode changes the enabled source inventory: which calibrated and uncalibrated descriptors are added, suppressed or substituted for each of the three sensor families.
-2. Whether **Both** means recording both streams concurrently, whether Uncalibrated Only replaces calibrated streams, and how absent hardware/fallback is handled outside the visible accelerometer warning.
-3. Whether the captured `uncalibrated` field is only metadata/config passed to the native manager or also consumed by native/JS source selection.
-4. Additional Orientation Data checks the enabled Orientation descriptor and appends `GameOrientation` and `GeomagneticOrientation` descriptors at the Orientation sampling period (HBC pseudo-source **1442465–2526**). Resolve the source-name identities currently represented by closure variables and confirm exact conditions.
-5. Additional Location Data appends `LocationNetwork` and `LocationGps` with the Location period (HBC pseudo-source **1441645–1669**). This descriptor path is already visible; document it as closed in the focused report rather than reopening it.
+The [Standardise Units & Frames trace](STANDARDISE_UNITS_FRAMES_STATIC_TRACE_1.72.md) proves the preference is persisted and forwarded at recording startup but is not consumed by the local Android recording callee for sample conversion, descriptor selection or writer admission. The JavaScript helper is an identity function and its recovered caller belongs to the remote Sandbox path. Native Android SensorEvent mappings use source-specific conversions independent of this preference.
 
-This is the most direct route to determining whether the selector is just metadata/feature-requirement state or changes actual recording contents.
+**Conclusion:** no Standardise-controlled transformation is recovered in the in-scope local Android pipeline. Keep native units and documented adapter derivations; do not invent conversion behavior. Comparing representative recordings with the setting enabled/disabled is an optional compatibility fixture.
 
-### S4 — Standardise Units & Frames
+### ST-05 / former S5 — Location Prewarm and LocationNavigation
 
-**Status: toggle and Sensor Zoo requirements known; complete data-source effect not established.**
+**Status: STATIC CLOSED / PREWARM DEVICE CHECKS OPEN.**
 
-Known:
+The [remaining Settings controls trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md) records the focused effect and whole-bundle getter/setter census.
 
-- Settings control calls `setStandardise` through the fusion-requirements path (HBC pseudo-source **1183286–3314**).
-- Recording start snapshots `getStandardise` and carries the value into the recording configuration (around **1442357–2360**, and **1443310–3379**).
-- The event pipeline calls `standardiseData` after `transformData` and `cloakData`, but the recovered 1.72 JS helper returns an identity function (HBC pseudo-source **1438987–8995**).
-- Sensor Zoo filters declare `standardise` as a requirement; several enablers turn the setting on.
-- Native Android sensor payloads have explicit per-source conversions (rotation-vector Euler/quaternion output, relative barometer altitude, steps-since-start), but the native source report does not identify a general-purpose standardisation pass.
+Location Prewarm is a separate LoggerScreen focus-bound foreground watcher, not the native recording Location provider. It checks foreground permission status and starts only when already granted; it does not request permission in the recovered path. It uses High accuracy, a 1,000 ms time interval and zero distance interval. Cleanup deactivates the effect and removes the captured subscription.
 
-Remaining static work:
+LocationNavigation has a false default; its two recovered reads are discarded before use and its setter has no recovered caller. No visible local Settings row or effective local Android consumer is found. Treat it as inert legacy/compatibility state, not as an active feature to invent in the rebuild.
 
-1. Search for native/provider-side or external-source conversions that depend on the standardise flag.
-2. Confirm which sources can actually be affected: handset sensors, Watch, headphones, BLE decoded data or another adapter.
-3. Trace any conversion before the JS `gotData` event pipeline; the JS identity helper alone cannot close this.
-4. Decide whether the Android handset path is already in native units and therefore unaffected, while an external-source family owns the feature.
+Actual watcher callbacks, permission revocation, provider errors, route/focus transitions and cleanup remain runtime checks.
 
-Do not implement speculative unit/frame conversions. Watch/external integrations can remain deferred if they are outside the current Android-local target.
+### ST-06 / former S6 — Annotation Presets reorder/delete
 
-### S5 — Location Prewarm and the orphaned LocationNavigation state
+**Status: STATIC CLOSED / UI-PERSISTENCE CHECKS OPEN.**
 
-**Status: Prewarm is partially traced; LocationNavigation semantics are unresolved.**
+The [remaining Settings controls trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md) joins the OrderAnnotations drag/delete handlers to the exact persisted-state setter:
+- Drag completion maps the reordered draggable rows back to preset strings and calls setAnnotationPresets with the screen's state updater.
+- Delete opens an explicit Cancel/Delete confirmation. Cancel does not mutate state; confirmed deletion filters the selected name and calls the same persisted setter.
+- Deleting the final preset stores an empty array. The getter returns defaults only for null/missing state, not for an empty array.
+- The Add flow is separate. Original count/length/upgrade gates are product behavior and are not rebuild requirements.
 
-Location Prewarm:
-- Store setter and Settings callback are visible at pseudo-source **572776–785** and **1184277–4304**.
-- The Logger effect depends on focus, the setting and Location enabled state (around **1447265–95**).
-- It calls `Location.watchPositionAsync` using High accuracy, a 1,000 ms time interval and zero distance interval; it displays rounded accuracy (around **1447383–7435**).
-- It fetches foreground Location permission (around **1447477**).
-- The effect cleanup removes the subscription (around **1447544–7564**).
+Actual gesture interaction, confirmation presentation and persistence after restart remain device/UI fixtures.
 
-Still to consolidate: exact permission-status branch/retry behavior, watcher error handling, focus-loss/re-enable transitions and whether the effect's cleanup is reached on every route transition. The report should be concise; no need to repeat the native Location provider contract.
+## Stale evidence reconciliation
 
-LocationNavigation:
-- Clean-install default is false and the getter reads the `locationNavigation` key.
-- Recording startup reads `getLocationNavigation` only when a Location descriptor exists (pseudo-source **1441671–1680**).
-- The current extracted control report does not show a Settings row or a concrete setter invocation; a nearby-function marker alone is not proof of a callsite.
-- The downstream consumer of the returned value is not classified in the existing report.
-
-Find all reads/writes and determine whether this is an active local feature, an internal compatibility field or an unused legacy read. Do not invent a visible toggle.
-
-### S6 — Annotation Presets editor write path
-
-**Status: principal behavior is mapped; callback-level persistence proof could be made easier to locate.**
-
-The Settings UI inventory maps `OrderAnnotations` drag reordering and delete-with-confirmation at HBC **1176207–6427**. The store exposes `getAnnotationPresets` / `setAnnotationPresets` (pseudo-source **572990–3018**), and the Add action trims, rejects duplicates, appends through the setter, and includes an original 100-character product validation branch (HBC **1182188–2478**).
-
-Remaining focused-source task: join the reorder/delete handlers to the exact setter and capture cancellation/confirmation branches in one short report. Do not copy original arbitrary name-length/count limits or upgrade prompts into the rebuild. The two order screens for **sensor sections** and **camera lenses** are already recorded as statically resolved in the current TODO; they are not re-opened here.
-
-## Stale evidence that must be reconciled
-
-`ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md` § Important distinctions item 6 still says the Interval Tone slot-77 identity is partial. Its own matrix row 31, the dedicated [Interval Tone raw-HBC cleanup audit](INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md), `ANALYSIS_STATUS.md` and `ANALYSIS_TODO.md` now establish the same holder cell for start/replacement and successful-stop cleanup.
-
-Correct wording: same slot-77 token-holder identity is **STATIC CLOSED**; the clear occurs only after awaited `stopRecording()` succeeds, so a rejection skips it. Actual timer timing/audible behavior remains runtime-open.
+The former stale Interval Tone entry is now corrected: same slot-77 token-holder identity is **STATIC CLOSED**. Raw HBC establishes that start/replacement and successful-stop cleanup resolve the same LoggerScreen component environment and same slot-77 token. The clear is reached only after awaited stopRecording() succeeds, so a rejection skips it. Physical timer cancellation latency and audible behavior remain runtime-open. See [Interval Tone raw-HBC cleanup audit](INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md) and [checkpoint/Interval Tone active reconfiguration](CHECKPOINT_AND_INTERVAL_TONE_ACTIVE_REBINDING_1.72.md).
 
 ## Runtime-only work — do not misclassify as missing static analysis
 
@@ -168,20 +132,28 @@ These items need an original device, controlled fixture or platform behavior; mo
 
 The existing RT-01 capture protocol is a device-test aid; GitHub Actions syntax/ShellCheck success is not a phone test.
 
-## Recommended next static sequence
+## Recommended next work — runtime and rebuild, not more static search
 
-1. **Clipboard configuration export/restore** — settle whether it belongs in local parity and define the import/export model.
-2. **GATT Device Info Off/Scan/Always** — connect UI selection to the BLE manager's lookup/connection path.
-3. **Uncalibrated Additional Data** — prove exact descriptor inventory and payload selection.
-4. **Standardisation** — determine whether any in-scope Android source is changed beyond the JS identity helper.
-5. **Location Prewarm + LocationNavigation** — finish the permission/cleanup map and classify the orphaned state key.
-6. **Annotation Presets reorder/delete** — small callback-to-setter closure.
+1. **RT-01 — start/admission/stop:** obtain an original-device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate/immediate start, final batch, registration failure and stop cleanup.
+2. **P0-A — writer ownership/serialization:** fix rejected-source writer leaks, producer quiescence and serialized stop before adding checkpoint complexity.
+3. **RT-02 + P0-B — checkpoint/segment:** verify original output and implement writer-only rotation, catalogue identity and crash-safe segment transitions.
+4. **RT-03 + P0-C — recovery/metadata:** validate original orphan discovery and Metadata.csv bytes; implement robust rebuild recovery and metadata lifecycle.
+5. **RT-04 + P0-D — deterministic failures/crashes:** add host JVM and Android instrumentation coverage, plus original device fixtures. Keep power-cut claims separate.
+6. **RT-05–RT-10:** validate adapters, media, algorithms, Route Editor, Rule Engine and geofencing.
+7. **Export fixtures and Records/UI matrix:** validate exact output, destination/failure states, dialogs, screenshots and interactions.
+8. **P3 implementation handoff:** consolidate canonical models, responsibility boundaries, compatibility decisions, failure semantics and acceptance criteria.
 
-After these, broad static discovery should stop unless a focused report reveals a new local data path. The next large block of work is P0 implementation/runtime validation, not more keyword searches.
+No further ST-01–ST-06 generic static investigation is recommended unless a runtime mismatch or new source artifact contradicts the current proofs. All original-device fixtures remain open until the device, procedure, observations and exported artifacts are recorded.
 
 ## Evidence references
 
 - [Settings control trace](LOCAL_SETTINGS_CONTROL_TRACE_1.72.md)
+- [Remaining Settings controls static trace (ST-05/ST-06)](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md)
+- [Standardise Units & Frames static trace](STANDARDISE_UNITS_FRAMES_STATIC_TRACE_1.72.md)
+- [Configuration clipboard export/restore](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md)
+- [Zstandard native JNI static trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md)
+- [Exact Zstandard ABI split manifest](original-apk-1.72/native-smali/zstd/native-libraries/exact-library-manifest.tsv)
+- [AArch64 Zstandard JNI disassembly](original-apk-1.72/native-smali/zstd/native-libraries/elf-analysis/arm64-v8a_split_config.arm64_v8a_libsensorlogger-parquet.so.txt)
 - [Settings side-effect trace](LOCAL_SETTINGS_SIDE_EFFECT_TRACE_1.72.md)
 - [Active recording settings source trace](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md)
 - [Settings clean-install defaults](SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md)
