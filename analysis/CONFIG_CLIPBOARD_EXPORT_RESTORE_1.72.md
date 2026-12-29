@@ -1,7 +1,7 @@
 # Sensor Logger Android 1.72 — configuration clipboard export and restore
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** source-to-state behavior substantially closed; the Zstandard native module is identified, while its concrete Android implementation and runtime byte behavior remain open.  
+**Status:** JavaScript, Android TurboModule bridge and native Zstandard JNI implementation STATIC CLOSED; original payload byte-compatibility and persistence RUNTIME OPEN. See [Zstandard native JNI static trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md).  
 **Scope:** local Settings import/export contract only. Study/account/cloud workflows are documented as exclusions, not local parity requirements.
 
 ## Executive result
@@ -10,7 +10,7 @@ The Settings clipboard feature serializes a selected configuration object as com
 
 Import reverses that envelope, normalizes selected compatibility fields, validates the configuration, then merges accepted settings into the existing Settings state. It is not a wholesale replacement of the user's settings.
 
-The codec family is identified as Zstandard: Metro module `1316` is a wrapper around the native TurboModule `BackgroundSensorsZstd`, and the app's `compress`/`decompress` methods delegate to that module. Metro module `295` is the React Native core export proxy used to access `TurboModuleRegistry`; it is not the compressor. Pako is a separate bundled module and is not the dependency used by this wrapper. The concrete Android TurboModule implementation is not yet in the checked-in selected-Smali subset, so its exact byte-array/string conversions, framing, and failure semantics still need native DEX/source inspection or runtime round-trip evidence.
+The codec family is Zstandard: Metro module `1316` wraps the native TurboModule `BackgroundSensorsZstd`; module `295` supplies React Native APIs/`TurboModuleRegistry`, not compression. Pako is a separate bundled module and is not used by this wrapper. The Android TurboModule implementation is extracted in `original-apk-1.72/native-smali/zstd/`, and its exact string/byte conversions are documented. The native library is recovered from `split_config.arm64_v8a.apk`, and the exported JNI compression/decompression functions have been statically traced through AArch64 disassembly, including frame-size requirements and exception behavior. See [the native JNI trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md). Original clipboard byte-round-trip and durable-persistence validation remain runtime work.
 
 ## Evidence map
 
@@ -25,6 +25,10 @@ The codec family is identified as Zstandard: Metro module `1316` is a wrapper ar
 | UI callers | deep-link async callback #36695 and updater #38385; clipboard callback #37883 and updater #39049 | Both local import entry points run the notification preflight and apply the result through a functional Settings state updater. |
 
 The reproducible source windows and raw HBC function bodies are in [ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md](ACTIVE_RECORDING_SETTINGS_SOURCE_TRACE_1.72.md). Function IDs are bundle-specific anchors, not public APIs.
+
+## Native implementation evidence
+
+The exact library is `lib/arm64-v8a/libsensorlogger-parquet.so` in the 1.72 arm64 split APK. Its SHA-256, ABI, ELF metadata, dynamic JNI exports, error strings with file offsets and AArch64 wrapper disassembly are recorded in [the native JNI static trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md) and its referenced manifest/report. Compression uses the requested integer level and no dictionary. Decompression requires a Zstandard frame with a known content size and rejects invalid/unknown-size frames. Native errors propagate synchronously through the TurboModule as Java exceptions; the bridge does not translate them locally.
 
 ## 1. Export envelope
 
