@@ -47,15 +47,22 @@ The callback's use of `hasDeviceInfo` is downstream evidence that some periphera
 
 Do not conflate this with decoder GATT connections. The recording pipeline independently connects peripherals whose selected decoder exposes a `start` method and registers `disconnectAll` for recording teardown. That is a separate, already-documented path.
 
-## Next static extraction
+## Native Smali candidate extraction
 
-The existing acquisition workflow decodes the complete 1.72 base APK with apktool but retains only a selected set of native classes. Extend the extraction to produce a targeted index of all Smali references to:
-- `hasDeviceInfo`
-- `Device Information`, `deviceInformation`, `manufacturer`, `model`
-- standard Device Information Service / characteristic UUID literals
-- generic GATT `connect`, `retrieveServices`, `read` and `disconnect` callsites around the matching classes.
+The complete 1.72 base APK is decoded by [the native acquisition workflow](../.github/workflows/extract-native-acquisition.yml). The workflow now writes a separate `output/native-gatt-smali/1.72` tree, uploads it as part of the Actions artifact and replaces the committed snapshot at `analysis/original-apk-1.72/native-smali/gatt/`. This is deliberately separate from the already-closed discovery scan-duration implementation.
 
-Retain matching class files and inspect the call graph from the peripheral scan result producer. If the strings are not present in DEX, check native libraries and the JS/native bridge boundary before concluding the behavior is externally supplied.
+The first retained run exposed a matcher defect rather than an implementation:
+- Actions run #180 uploaded and committed the GATT output successfully.
+- The only matched class was obfuscated `Ll;`, whose 256-byte AES substitution table includes the unrelated integer literal `-0x18a2a246`.
+- The search expression matched the substring `18a` inside that integer because it searched short UUID fragments without UUID boundaries.
+- The class is an AES lookup-table implementation, not a Bluetooth/GATT class. Its appearance is a confirmed false positive.
+
+The matcher has therefore been tightened to search for:
+- `hasDeviceInfo` and Device Information Service/characteristic names;
+- Android API/type references such as `BluetoothGatt`, `BluetoothDevice`, `connectGatt`, `discoverServices`, `readCharacteristic` and characteristic callbacks;
+- full canonical 128-bit Device Information Service/characteristic UUID strings, rather than unbounded short hexadecimal fragments.
+
+The follow-up run must be inspected to establish whether DEX contains the producer or only generic GATT plumbing. A string/API match is a candidate locator, not proof that Off / Scan / Always selects a particular operation. If the tightened DEX search does not locate the producer, the next boundary is the Hermes JS/native bridge and any relevant native-library code; absence of a match in this specific Smali search alone does not establish that the feature is absent.
 
 ## Rebuild policy
 
