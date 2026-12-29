@@ -199,7 +199,7 @@ def main() -> None:
     focused_specs = (
         ("Study metadata persistence helper", "Original name: persistMetadata", 12, 180),
         ("QuestionnaireScreen consumer", "Original name: QuestionnaireScreen", 8, 180),
-        ("Study Detail Info Editor onSave caller", "Original name: onSave", 8, 100),
+        ("Study Detail Info Editor onSave caller", "Original name: onSave", 600, 150),
     )
     for title, needle, before, after in focused_specs:
         found = [i for i, line in enumerate(lines) if needle in line]
@@ -227,11 +227,39 @@ def main() -> None:
             f"### Details screen Info Editor launch/save context — source line {index + 1}",
             "",
             "~~~text",
-            window(lines, index, 18, 180),
+            window(lines, index, 1100, 220),
             "~~~",
             "",
         ])
         break
+
+    # Explicit reference census for the exported StudyMetadata.json writer,
+    # its QuestionnaireScreen route and local call-site evidence. This avoids
+    # mistaking an exported helper for a live recording persistence path.
+    report.extend([
+        "## StudyMetadata.json export/helper reference census",
+        "",
+    ])
+    for term in ("persistMetadata", "StudyMetadata.json", "QuestionnaireScreen", "Questionnaire"):
+        indices = [i for i, line in enumerate(lines) if term in line]
+        report.extend([
+            f"### {term}",
+            "",
+            f"Occurrences: {len(indices)}",
+            "",
+        ])
+        for index in indices[:100]:
+            report.extend([
+                f"#### Source line {index + 1} — {nearest_function(lines, index)}",
+                "",
+                "~~~text",
+                window(lines, index, 10, 20),
+                "~~~",
+                "",
+            ])
+        if len(indices) > 100:
+            report.append(f"First 100 shown; {len(indices) - 100} further hits omitted.")
+            report.append("")
 
     # A wider census of related route-leave methods can reveal custom back
     # paths even if they do not literally use the beforeRemove event.
