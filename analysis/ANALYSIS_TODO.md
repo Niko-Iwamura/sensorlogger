@@ -70,7 +70,7 @@ Use the focused [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29
 
 ### ST-01 — Configuration clipboard export/restore
 
-**Status: STATIC SUBSTANTIALLY CLOSED; compression backend identity remains open.**
+**Status: STATIC SUBSTANTIALLY CLOSED; Zstandard native module selection proven; native implementation details remain open.**
 
 Completed and recorded in [Configuration clipboard export/restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
 
@@ -81,16 +81,17 @@ Proven:
 - Restore merge behavior, allowlist, local caller flags, sensor availability handling, Sensor Zoo validation and invalid-import rollback.
 - Settings clipboard and confirmed deep-link paths apply the returned merged state through a functional state updater.
 - Notification preflight checks local notification/rule needs and delegates permission handling to the OS.
+- Raw HBC establishes that Metro module `1316` wraps `TurboModuleRegistry.getEnforcing("BackgroundSensorsZstd")`; module `295` supplies React Native APIs and is not the compressor. The separate bundled Pako module is not used by this wrapper.
 
 Remaining:
-- Identify the implementation behind imported Metro module ID `295`, which supplies `default.compress` / `default.decompress`. Pako exists elsewhere in the bundle, but is not yet proven to be this dependency.
+- Extract/inspect the concrete Android `BackgroundSensorsZstd` TurboModule implementation to establish method argument/result conversion, exact byte framing and native error mapping. The currently committed selected-Smali subset does not include that class.
 - Runtime capture of an original clipboard payload and round-trip validation; state updater wiring is static evidence, not proof of durable persistence.
 
 Rebuild policy:
 - Implement a local-only schema and validated merge; exclude remote/account/Study-only state.
 - Preserve real OS notification permission behavior.
 - Do not copy subscription filters, the original one-rule/three-preset caps, premium-format restrictions or other product gates.
-- Do not claim original deep-link wire compatibility until module 295's codec is identified and tested.
+- Zstandard is the identified codec family, but do not claim original deep-link byte compatibility until the native method implementation is inspected and a captured original payload round-trips.
 
 ### ST-02 — Bluetooth GATT Device Info: Off / Scan / Always
 
