@@ -57,6 +57,10 @@ Functions containing the searched strings:
 
 A string occurrence is not treated as a call by itself; inspect the surrounding loads, closure creation, environment copies and call opcode.
 
+## Creator closure environments
+
+The following contexts are the actual raw-HBC CreateClosure/CreateGenerator sites for the start and stop lifecycle functions. They are included to trace shared environment ancestry; function IDs are not inferred from pseudo-source numbering.
+
 ## Full recording lifecycle functions
 
 ## Raw HBC function #1322 — clearIntervalBg, setIntervalBg
