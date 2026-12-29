@@ -3,6 +3,7 @@
 - [Original APK 1.72 runtime fixture protocol](ORIGINAL_APK_RUNTIME_FIXTURE_PROTOCOL_1.72.md)
 - [RT-01 start, event admission and stop validation](RT01_START_EVENT_STOP_VALIDATION_1.72.md)
 - [RT-01 guided ADB capture matrix](scripts/capture_rt01_matrix.sh)
+- [Android 1.72 Live Activity capability audit](LIVE_ACTIVITY_ANDROID_1.72.md)
 - [General ADB runtime capture helper](scripts/capture_original_apk_fixture.sh)
 
 This directory contains the recoverable research outputs produced while inspecting the original Sensor Logger 1.71 and 1.72 Android packages. The original 1.71 evidence remains the baseline; the dated 1.72 reports capture the additional version-specific investigations.
