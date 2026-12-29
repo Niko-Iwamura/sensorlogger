@@ -126,7 +126,7 @@ def main() -> None:
         writer_lines, "fun create(", "return RecordingWriter("
     )
     row_start, row_end, row_block = block_between(
-        writer_lines, "fun writeRow(", "val bytes: Long get()"
+        writer_lines, "fun writeRow(", "@Synchronized"
     )
     callback_start, callback_end, callback_block = block_between(
         service_lines, "override fun onSensorChanged(event: SensorEvent)", "override fun onAccuracyChanged"
