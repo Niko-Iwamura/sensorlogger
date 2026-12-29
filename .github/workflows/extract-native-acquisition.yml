@@ -76,6 +76,15 @@ jobs:
               echo
               echo "## JNI/Zstandard strings"
               strings -a "$library" | grep -Ei 'JNI_OnLoad|nativeCompress|nativeDecompress|Java_com_reactlibrary|ZSTD|Zstandard|Zstd' || true
+              echo
+              echo "## Zstd JNI nativeCompress disassembly"
+              objdump -d --disassemble=Java_com_reactlibrary_ZstdModule_nativeCompress "$library" || true
+              echo
+              echo "## Zstd JNI nativeDecompress disassembly"
+              objdump -d --disassemble=Java_com_reactlibrary_ZstdModule_nativeDecompress "$library" || true
+              echo
+              echo "## Parquet JNI nativeExport disassembly"
+              objdump -d --disassemble=Java_com_reactlibrary_ParquetExporter_nativeExport "$library" || true
             } > "$analysis_root/$report_name" 2>&1
           done < <(find output/native-zstd-smali/1.72/native-libraries -type f -name 'libsensorlogger-parquet.so' -print0)
       - name: Decode and retain native acquisition classes
