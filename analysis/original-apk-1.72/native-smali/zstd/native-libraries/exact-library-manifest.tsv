@@ -1,0 +1,2 @@
+apk	abi	archive_member	size_bytes	sha256	elf_magic	extracted_path
+split_config.arm64_v8a.apk	arm64-v8a	lib/arm64-v8a/libsensorlogger-parquet.so	594608	9d0428592fde4933e6db6cc4f1f67e00025efc5d593692c23ff855113d5f13fd	yes	output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so

@@ -1,0 +1,7 @@
+apk	status	matching_entries
+base.apk	no_exact_library	0
+split_config.arm64_v8a.apk	exact_library_found	1
+split_config.en.apk	no_exact_library	0
+split_config.ja.apk	no_exact_library	0
+split_config.ru.apk	no_exact_library	0
+split_config.xxhdpi.apk	no_exact_library	0

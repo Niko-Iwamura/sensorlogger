@@ -1,0 +1,260 @@
+Library: arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so
+
+output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 21, built by NDK r27b (12297006), BuildID[sha1]=f69c6802fbb87f63ef62c5a5e60689e2d3dc5f8b, stripped
+
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          592880 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         9
+  Size of section headers:           64 (bytes)
+  Number of section headers:         27
+  Section header string table index: 26
+
+
+Dynamic section at offset 0x90368 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x000000000000000e (SONAME)             Library soname: [libsensorlogger-parquet.so]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x0000000000000007 (RELA)               0x1340
+ 0x0000000000000008 (RELASZ)             2712 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffff9 (RELACOUNT)          109
+ 0x0000000000000017 (JMPREL)             0x1dd8
+ 0x0000000000000002 (PLTRELSZ)           1968 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x94698
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000006 (SYMTAB)             0x2f8
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000005 (STRTAB)             0xed8
+ 0x000000000000000a (STRSZ)              1122 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0xbf8
+ 0x0000000000000004 (HASH)               0xc20
+ 0x0000000000000019 (INIT_ARRAY)         0x94358
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x94348
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)
+ 0x000000006ffffff0 (VERSYM)             0xb08
+ 0x000000006ffffffe (VERNEED)            0xbb4
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x0000000000000000 (NULL)               0x0
+
+## Dynamic symbols
+
+Symbol table '.dynsym' contains 86 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_finalize@LIBC (2)
+     2: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_atexit@LIBC (2)
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fopen@LIBC (2)
+     4: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getline@LIBC (2)
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strchr@LIBC (2)
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND free@LIBC (2)
+     7: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fclose@LIBC (2)
+     8: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __errno@LIBC (2)
+     9: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strerror@LIBC (2)
+    10: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND calloc@LIBC (2)
+    11: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strdup@LIBC (2)
+    12: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strcmp@LIBC (2)
+    13: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strlen@LIBC (2)
+    14: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND ferror@LIBC (2)
+    15: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND malloc@LIBC (2)
+    16: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strrchr@LIBC (2)
+    17: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fseek@LIBC (2)
+    18: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strtod@LIBC (2)
+    19: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __stack_chk_fail@LIBC (2)
+    20: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND vsnprintf@LIBC (2)
+    21: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND realloc@LIBC (2)
+    22: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memcpy@LIBC (2)
+    23: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mkdir@LIBC (2)
+    24: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND opendir@LIBC (2)
+    25: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND readdir@LIBC (2)
+    26: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND stat@LIBC (2)
+    27: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strcasecmp@LIBC (2)
+    28: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND closedir@LIBC (2)
+    29: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND link@LIBC (2)
+    30: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND symlink@LIBC (2)
+    31: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __open_2@LIBC (2)
+    32: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND open@LIBC (2)
+    33: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND read@LIBC (2)
+    34: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND write@LIBC (2)
+    35: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND close@LIBC (2)
+    36: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memset@LIBC (2)
+    37: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_once@LIBC (2)
+    38: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_getspecific@LIBC (2)
+    39: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND inflateEnd
+    40: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND deflateEnd
+    41: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_setspecific@LIBC (2)
+    42: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_key_create@LIBC (2)
+    43: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND deflateReset
+    44: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND deflateInit2_
+    45: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND deflate
+    46: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND compressBound
+    47: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __memcpy_chk@LIBC (2)
+    48: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND time@LIBC (2)
+    49: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fileno@LIBC (2)
+    50: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fstat@LIBC (2)
+    51: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memcmp@LIBC (2)
+    52: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND log@LIBC (3)
+    53: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND log10l@LIBC (3)
+    54: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND floorl@LIBC (3)
+    55: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_init@LIBC (2)
+    56: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_cond_init@LIBC (2)
+    57: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_create@LIBC (2)
+    58: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_destroy@LIBC (2)
+    59: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_cond_destroy@LIBC (2)
+    60: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_cond_signal@LIBC (2)
+    61: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_unlock@LIBC (2)
+    62: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_lock@LIBC (2)
+    63: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_cond_wait@LIBC (2)
+    64: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_cond_broadcast@LIBC (2)
+    65: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_join@LIBC (2)
+    66: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND getauxval@LIBC (2)
+    67: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND crc32
+    68: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pwrite@LIBC (2)
+    69: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND ftruncate@LIBC (2)
+    70: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fdopen@LIBC (2)
+    71: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND remove@LIBC (2)
+    72: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND ftello@LIBC (2)
+    73: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fwrite@LIBC (2)
+    74: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fflush@LIBC (2)
+    75: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND sysconf@LIBC (2)
+    76: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memmove@LIBC (2)
+    77: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND ZSTD_trace_compress_begin
+    78: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND ZSTD_trace_compress_end
+    79: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND ZSTD_trace_decompress_end
+    80: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND ZSTD_trace_decompress_begin
+    81: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __system_property_get@LIBC (2)
+    82: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strncmp@LIBC (2)
+    83: 0000000000012054   388 FUNC    GLOBAL DEFAULT   14 Java_com_reactlibrary_ParquetExporter_nativeExport
+    84: 00000000000121d8   628 FUNC    GLOBAL DEFAULT   14 Java_com_reactlibrary_ZstdModule_nativeCompress
+    85: 000000000001244c   720 FUNC    GLOBAL DEFAULT   14 Java_com_reactlibrary_ZstdModule_nativeDecompress
+
+0000000000012054 T Java_com_reactlibrary_ParquetExporter_nativeExport
+00000000000121d8 T Java_com_reactlibrary_ZstdModule_nativeCompress
+000000000001244c T Java_com_reactlibrary_ZstdModule_nativeDecompress
+
+
+output/native-zstd-smali/1.72/native-libraries/arm64-v8a/split_config.arm64_v8a/libsensorlogger-parquet.so:     file format elf64-little
+
+DYNAMIC SYMBOL TABLE:
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __cxa_finalize
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __cxa_atexit
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fopen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getline
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strchr
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       free
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fclose
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __errno
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strerror
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       calloc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strdup
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcmp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strlen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ferror
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       malloc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strrchr
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fseek
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strtod
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __stack_chk_fail
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       vsnprintf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       realloc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memcpy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       mkdir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       opendir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       readdir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       stat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcasecmp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       closedir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       link
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       symlink
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __open_2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       open
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       read
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       write
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       close
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memset
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_once
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_getspecific
+0000000000000000      DF *UND*	0000000000000000  Base        inflateEnd
+0000000000000000      DF *UND*	0000000000000000  Base        deflateEnd
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_setspecific
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_key_create
+0000000000000000      DF *UND*	0000000000000000  Base        deflateReset
+0000000000000000      DF *UND*	0000000000000000  Base        deflateInit2_
+0000000000000000      DF *UND*	0000000000000000  Base        deflate
+0000000000000000      DF *UND*	0000000000000000  Base        compressBound
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __memcpy_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       time
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fileno
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fstat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memcmp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       log
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       log10l
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       floorl
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_create
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_signal
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_unlock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_lock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_wait
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_broadcast
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_join
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getauxval
+0000000000000000      DF *UND*	0000000000000000  Base        crc32
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pwrite
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ftruncate
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fdopen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       remove
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ftello
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fwrite
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fflush
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sysconf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memmove
+0000000000000000  w   D  *UND*	0000000000000000  Base        ZSTD_trace_compress_begin
+0000000000000000  w   D  *UND*	0000000000000000  Base        ZSTD_trace_compress_end
+0000000000000000  w   D  *UND*	0000000000000000  Base        ZSTD_trace_decompress_end
+0000000000000000  w   D  *UND*	0000000000000000  Base        ZSTD_trace_decompress_begin
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __system_property_get
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strncmp
+0000000000012054 g    DF .text	0000000000000184  Base        Java_com_reactlibrary_ParquetExporter_nativeExport
+00000000000121d8 g    DF .text	0000000000000274  Base        Java_com_reactlibrary_ZstdModule_nativeCompress
+000000000001244c g    DF .text	00000000000002d0  Base        Java_com_reactlibrary_ZstdModule_nativeDecompress
+
+
+
+## JNI/Zstandard strings
+Java_com_reactlibrary_ParquetExporter_nativeExport
+Java_com_reactlibrary_ZstdModule_nativeCompress
+Java_com_reactlibrary_ZstdModule_nativeDecompress
+ZSTD_trace_compress_begin
+ZSTD_trace_compress_end
+ZSTD_trace_decompress_end
+ZSTD_trace_decompress_begin
+ZSTD input bytes are null
+Invalid ZSTD frame or original size is unknown
+ZSTD output is too large
+Could not allocate ZSTD output
+ZSTD input array is null
+ZSTD output size mismatch
+zstd-%d
