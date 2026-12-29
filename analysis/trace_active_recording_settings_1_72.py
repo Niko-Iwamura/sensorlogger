@@ -353,29 +353,34 @@ def main() -> None:
                 "These are complete compiled function bodies selected from the 1.72 Hermes assembly because they contain Device Information identifiers or the startScan entry/helper names. They are retained to map the seventh startScan argument through actual environment-cell reads/writes.",
                 "",
             ]
-            candidate_tokens = (
-                "hasDeviceInfo", "getDeviceInformation", "retrieveServices",
-                "180a", "2a29", "2a24", "2a25", "2a27", "2a26", "2a28",
-                "startScan", "handleDiscoverPeripheral", "handleStopScan",
-            )
-            starts = [
-                i for i, line in enumerate(raw_lines)
-                if line.startswith("=> [") and "Function #" in line
-            ]
+            target_function_ids = {
+                # Device Information helper and UUID-based native bridge caller.
+                32809, 32812, 15074, 26090, 36663, 36664, 36665, 36668,
+                # Discovery scan generator, its peripheral callback and teardown.
+                32813, 15062, 15060, 26081,
+                # Normal Logger recording-start caller and the mode UI callbacks.
+                35908, 35949, 35951,
+            }
+            starts = []
+            for i, line in enumerate(raw_lines):
+                match = re.search(r"Function #(\\d+)", line) if line.startswith("=> [") else None
+                if match and int(match.group(1)) in target_function_ids:
+                    starts.append(i)
             selected = []
             for n, start in enumerate(starts):
                 end = starts[n + 1] if n + 1 < len(starts) else len(raw_lines)
-                body = raw_lines[start:end]
-                joined = "\\n".join(body)
-                hits = [token for token in candidate_tokens if token in joined]
-                if hits:
-                    selected.append((start, end, hits))
-            report += [f"- Candidate raw-HBC functions retained: {len(selected)}", ""]
-            for start, end, hits in selected:
+                match = re.search(r"Function #(\\d+)", raw_lines[start])
+                function_id = int(match.group(1)) if match else -1
+                selected.append((function_id, start, end))
+            report += [
+                f"- Explicit raw-HBC function allowlist retained: {len(selected)}",
+                f"- Function IDs: {', '.join(str(item[0]) for item in selected)}",
+                "",
+            ]
+            for function_id, start, end in selected:
                 header = raw_lines[start].strip()
                 report += [
                     f"### {header}",
-                    f"- Match tokens: {', '.join(hits)}",
                     "",
                     "~~~text",
                     *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)],
