@@ -18679,7 +18679,7 @@ The following windows are retained intact so that callers, guards, state setters
    696250: case 120:
 ~~~
 
-### Study configuration export/restore action handlers — pseudo-source 1,149,900–1,150,450
+### Additional configuration import/export action handlers — pseudo-source 1,149,900–1,150,450
 
 ~~~text
   1149900:                                 return r1;
