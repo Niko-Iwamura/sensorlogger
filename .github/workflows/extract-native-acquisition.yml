@@ -125,7 +125,10 @@ jobs:
             if [ "$version" = "1.72" ]; then
               gatt_dest="output/native-gatt-smali/1.72"
               mkdir -p "$gatt_dest"
-              pattern='hasDeviceInfo|deviceInformation|Device Information|Manufacturer Name String|Model Number String|Serial Number String|Hardware Revision String|Firmware Revision String|Software Revision String|180a|2a29|2a24|2a25|2a26|2a27|2a28'
+              # Match semantic Device Information identifiers and actual Android
+              # Bluetooth GATT API references. Full 128-bit UUID strings avoid
+              # accidental hits on unrelated numeric constants (e.g. 0x18a...).
+              pattern='hasDeviceInfo|deviceInformation|Device Information|Manufacturer Name String|Model Number String|Serial Number String|Hardware Revision String|Firmware Revision String|Software Revision String|BluetoothGatt|BluetoothDevice|connectGatt|discoverServices|readCharacteristic|onCharacteristicRead|onServicesDiscovered|setCharacteristicNotification|0000180a-0000-1000-8000-00805f9b34fb|00002a29-0000-1000-8000-00805f9b34fb|00002a24-0000-1000-8000-00805f9b34fb|00002a25-0000-1000-8000-00805f9b34fb|00002a26-0000-1000-8000-00805f9b34fb|00002a27-0000-1000-8000-00805f9b34fb|00002a28-0000-1000-8000-00805f9b34fb'
               grep -R -l -I -i -E "$pattern" "$decoded"/smali* 2>/dev/null | while IFS= read -r file; do
                 rel="${file#"$decoded"/}"
                 mkdir -p "$gatt_dest/$(dirname "$rel")"
@@ -133,7 +136,7 @@ jobs:
               done
               grep -R -n -I -i -E "$pattern" "$decoded"/smali* > "$gatt_dest/device-info-reference-index.txt" 2>/dev/null || true
               if ! find "$gatt_dest" -type f -name '*.smali' | grep -q .; then
-                echo "No matching Device Information strings or UUIDs were found in decoded 1.72 DEX Smali." > "$gatt_dest/NO_MATCH.txt"
+                echo "No matching Device Information identifiers, full standard UUIDs, or Android BluetoothGatt API references were found in decoded 1.72 DEX Smali." > "$gatt_dest/NO_MATCH.txt"
               fi
             fi
 
