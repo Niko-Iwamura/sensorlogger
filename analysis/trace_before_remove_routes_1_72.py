@@ -116,6 +116,44 @@ def main() -> None:
         report.extend(f"- Line {n + 1}: {name}" for n, name in nearby_markers[-18:])
         report.append("")
 
+    # Reconstruct each app-owned screen's component prologue through its
+    # exit handler. This reveals callback props, local draft state and save
+    # helpers that the short listener window alone cannot identify.
+    report.extend([
+        "## Screen-level prologue and beforeRemove wiring",
+        "",
+    ])
+    screen_names = (
+        "AggregationSettingsScreen",
+        "ParquetSettingsScreen",
+        "ExportScreen",
+        "StudyMetadataView",
+        "MapSelectorScreen",
+        "RulesEditorScreen",
+        "RuleTriggerScreen",
+        "InfoEditorScreen",
+    )
+    for index in screen_hits:
+        screen_start = None
+        screen_name = None
+        for n in range(index, max(-1, index - 1200), -1):
+            marker = MARKER.search(lines[n])
+            if marker and marker.group(1).strip() in screen_names:
+                screen_start = n
+                screen_name = marker.group(1).strip()
+                break
+        if screen_start is None:
+            screen_start = max(0, index - 180)
+            screen_name = "unknown-screen-component"
+        report.extend([
+            f"### {screen_name} — source lines {screen_start + 1}–{min(len(lines), index + 230)}",
+            "",
+            "~~~text",
+            window(lines, screen_start, 8, index - screen_start + 230),
+            "~~~",
+            "",
+        ])
+
     # A wider census of related route-leave methods can reveal custom back
     # paths even if they do not literally use the beforeRemove event.
     related = {
