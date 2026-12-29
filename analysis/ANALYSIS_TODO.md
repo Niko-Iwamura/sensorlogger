@@ -178,6 +178,8 @@ These tests validate the highest-risk paths. They are separate from static sourc
 
 ### RT-01 — Start, event admission and stop
 
+**Preparation update (2026-12-29):** the source-derived start/admission/stop sequence has been consolidated into [RT-01 start, event admission and stop validation](RT01_START_EVENT_STOP_VALIDATION_1.72.md). A guided ADB capture matrix now covers normal first-row admission, immediate stop, rapid duplicate start, stop under load and background/resume, with explicit NOT RUN boundaries for native registration-result injection, writer-close rejection and callback/removal interleaving. The capture helper and its CI lint do not execute Android runtime cases. All RT-01 runtime checkboxes below remain open until exported recording artifacts and observations are reviewed.
+
 - [ ] Record the exact ordering of native start request, native registration, JS data listener, `internalStartRecording`, writer-map insertion and first appended row.
 - [ ] Test a fast source and inspect the first rows for event loss.
 - [ ] Test duplicate start, immediate stop, normal stop and final-batch delivery.
