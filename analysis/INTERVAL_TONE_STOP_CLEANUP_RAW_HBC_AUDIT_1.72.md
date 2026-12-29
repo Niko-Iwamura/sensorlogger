@@ -57,6 +57,15 @@ Functions containing the searched strings:
 
 A string occurrence is not treated as a call by itself; inspect the surrounding loads, closure creation, environment copies and call opcode.
 
+## Mapped findings and evidence boundary
+
+1. Raw-HBC start generator #35908 replaces any previously held Interval Tone timer before installing a new one. At offsets 0x0968–0x0981 it checks the existing slot-77 value, loads the timer environment, obtains clearIntervalBg from slot 14, and calls it with the slot-77 token.
+2. The same start generator then obtains setIntervalBg from slot 14 of the timer environment, creates the periodic callback, calls setIntervalBg, and stores the returned token to slot 77 of that environment (offsets 0x0986–0x09ab).
+3. Raw-HBC stop generator #39638 contains a separate cleanup path. At offsets 0x035b–0x0397 it follows GetParentEnvironment/GetEnvironment, reads slot 77 from the resulting environment, obtains clearIntervalBg from slot 14, calls it with that token, and writes null back to slot 77. Therefore a stop-time clear path is present; the earlier conclusion that no stop-time clear exists is withdrawn.
+4. Creator evidence shows outer function #3020 creates both wrapper closures #21612 (runRecordingStart) and #21618 (toggleRecordingEnd) using the same environment register r6. The start and stop chains then diverge: #21612 → #30366 → #35908, while #21618 → #30372 → #35911 → #38117 → #39139 → #39638.
+
+**Remaining identity question: PARTIAL.** The start generator loads its timer-holder environment from its lexical-parent slot 20 and stores the new token in that environment's slot 77. The stop generator reaches its cleanup environment through a GetParentEnvironment/GetEnvironment chain and clears that environment's slot 77. The current creator and body windows prove a shared outer wrapper owner and a real stop-clear operation, but they do not prove that the start-side holder object is identical to the stop-side environment register r7. Do not claim either a confirmed missing cleanup or confirmed clearing of the same timer token. A device fixture should observe whether Interval Tone fires after stop and whether a subsequent start leaves more than one active timer.
+
 ## Creator closure environments
 
 The following contexts are the actual raw-HBC CreateClosure/CreateGenerator sites for the start and stop lifecycle functions. They are included to trace shared environment ancestry; function IDs are not inferred from pseudo-source numbering.
@@ -64,61 +73,421 @@ The following contexts are the actual raw-HBC CreateClosure/CreateGenerator site
 ### Creator function #0 creates #3020 at HBC line 15223
 
 ~~~text
-   15205: ==> 00016e8f: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15206: ==> 00016e95: <LoadConstInt>: <Reg8: 7, Imm32: 3010>\n   15207: ==> 00016e9b: <NewArray>: <Reg8: 6, UInt16: 0>\n   15208: ==> 00016e9f: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3017>  # Function: [#3017  of 3698 bytes]: 8 params @ offset 0x004f68a0\n   15209: ==> 00016ea4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15210: ==> 00016eab: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15211: ==> 00016eb1: <LoadConstInt>: <Reg8: 7, Imm32: 3011>\n   15212: ==> 00016eb7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 12, UInt16: 12, UInt16: 40096>  # Array: [1815, 53, 295, 1319, 615, 1563, 1814, 1572, 1853, 856, 2403, 230]\n   15213: ==> 00016ebf: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3018>  # Function: [#3018  of 2506 bytes]: 8 params @ offset 0x004f7712\n   15214: ==> 00016ec4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15215: ==> 00016ecb: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15216: ==> 00016ed1: <LoadConstInt>: <Reg8: 7, Imm32: 3012>\n   15217: ==> 00016ed7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 14, UInt16: 14, UInt16: 40238>  # Array: [53, 295, 615, 1319, 1563, 1717, 1853, 1814, 3013, 2443, 2015, 3039, 2403, 230]\n   15218: ==> 00016edf: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3019>  # Function: [#3019  of 373 bytes]: 8 params @ offset 0x004f80dc\n   15219: ==> 00016ee4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15220: ==> 00016eeb: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15221: ==> 00016ef1: <LoadConstInt>: <Reg8: 7, Imm32: 3013>\n   15222: ==> 00016ef7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 64, UInt16: 64, UInt16: 40295>  # Array: [1859, 1854, 1815, 616, 856, 1295, 3014, 3017, 1969, 2464, 2931, 53, 1312, 295, 1315, 1987, 2469, 3019, 2007, 1718, 2511, 2025, 2458, 2015, 2010, 2028, 3020, 1784, 1319, 1797, 1813, 2402, 615, 3021, 2459, 3023, 3024, 1563, 1943, 3025, 1717, 1775, 2668, 3029, 3036, 2670, 1882, 2790, 2792, 2404, 1853, 764, 2403, 2442, 2916, 2460, 2509, 2922, 3037, 2849, 3011, 2784, 2848, 230]\n   15223: ==> 00016eff: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3020>  # Function: [#3020  of 3503 bytes]: 8 params @ offset 0x004f8251\n   15224: ==> 00016f04: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15225: ==> 00016f0b: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15226: ==> 00016f11: <LoadConstInt>: <Reg8: 7, Imm32: 3014>\n   15227: ==> 00016f17: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 3, UInt16: 3, UInt16: 40553>  # Array: [53, 3015, 3016]\n   15228: ==> 00016f1f: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3021>  # Function: [#3021  of 304 bytes]: 8 params @ offset 0x004f9000\n   15229: ==> 00016f24: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15230: ==> 00016f2b: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15231: ==> 00016f31: <LoadConstInt>: <Reg8: 7, Imm32: 3015>\n   15232: ==> 00016f37: <NewArray>: <Reg8: 6, UInt16: 0>\n   15233: ==> 00016f3b: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3022>  # Function: [#3022  of 167 bytes]: 8 params @ offset 0x004f9130\n   15234: ==> 00016f40: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15235: ==> 00016f47: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15236: ==> 00016f4d: <LoadConstInt>: <Reg8: 7, Imm32: 3016>\n   15237: ==> 00016f53: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 1, UInt16: 1, UInt16: 22330>  # Array: [2]\n   15238: ==> 00016f5b: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3023>  # Function: [#3023  of 111 bytes]: 8 params @ offset 0x004f91d7\n   15239: ==> 00016f60: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>\n   15240: ==> 00016f67: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)\n   15241: ==> 00016f6d: <LoadConstInt>: <Reg8: 7, Imm32: 3017>
+   15205: ==> 00016e8f: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15206: ==> 00016e95: <LoadConstInt>: <Reg8: 7, Imm32: 3010>
+   15207: ==> 00016e9b: <NewArray>: <Reg8: 6, UInt16: 0>
+   15208: ==> 00016e9f: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3017>  # Function: [#3017  of 3698 bytes]: 8 params @ offset 0x004f68a0
+   15209: ==> 00016ea4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15210: ==> 00016eab: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15211: ==> 00016eb1: <LoadConstInt>: <Reg8: 7, Imm32: 3011>
+   15212: ==> 00016eb7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 12, UInt16: 12, UInt16: 40096>  # Array: [1815, 53, 295, 1319, 615, 1563, 1814, 1572, 1853, 856, 2403, 230]
+   15213: ==> 00016ebf: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3018>  # Function: [#3018  of 2506 bytes]: 8 params @ offset 0x004f7712
+   15214: ==> 00016ec4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15215: ==> 00016ecb: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15216: ==> 00016ed1: <LoadConstInt>: <Reg8: 7, Imm32: 3012>
+   15217: ==> 00016ed7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 14, UInt16: 14, UInt16: 40238>  # Array: [53, 295, 615, 1319, 1563, 1717, 1853, 1814, 3013, 2443, 2015, 3039, 2403, 230]
+   15218: ==> 00016edf: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3019>  # Function: [#3019  of 373 bytes]: 8 params @ offset 0x004f80dc
+   15219: ==> 00016ee4: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15220: ==> 00016eeb: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15221: ==> 00016ef1: <LoadConstInt>: <Reg8: 7, Imm32: 3013>
+   15222: ==> 00016ef7: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 64, UInt16: 64, UInt16: 40295>  # Array: [1859, 1854, 1815, 616, 856, 1295, 3014, 3017, 1969, 2464, 2931, 53, 1312, 295, 1315, 1987, 2469, 3019, 2007, 1718, 2511, 2025, 2458, 2015, 2010, 2028, 3020, 1784, 1319, 1797, 1813, 2402, 615, 3021, 2459, 3023, 3024, 1563, 1943, 3025, 1717, 1775, 2668, 3029, 3036, 2670, 1882, 2790, 2792, 2404, 1853, 764, 2403, 2442, 2916, 2460, 2509, 2922, 3037, 2849, 3011, 2784, 2848, 230]
+   15223: ==> 00016eff: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3020>  # Function: [#3020  of 3503 bytes]: 8 params @ offset 0x004f8251
+   15224: ==> 00016f04: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15225: ==> 00016f0b: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15226: ==> 00016f11: <LoadConstInt>: <Reg8: 7, Imm32: 3014>
+   15227: ==> 00016f17: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 3, UInt16: 3, UInt16: 40553>  # Array: [53, 3015, 3016]
+   15228: ==> 00016f1f: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3021>  # Function: [#3021  of 304 bytes]: 8 params @ offset 0x004f9000
+   15229: ==> 00016f24: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15230: ==> 00016f2b: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15231: ==> 00016f31: <LoadConstInt>: <Reg8: 7, Imm32: 3015>
+   15232: ==> 00016f37: <NewArray>: <Reg8: 6, UInt16: 0>
+   15233: ==> 00016f3b: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3022>  # Function: [#3022  of 167 bytes]: 8 params @ offset 0x004f9130
+   15234: ==> 00016f40: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15235: ==> 00016f47: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15236: ==> 00016f4d: <LoadConstInt>: <Reg8: 7, Imm32: 3016>
+   15237: ==> 00016f53: <NewArrayWithBuffer>: <Reg8: 6, UInt16: 1, UInt16: 1, UInt16: 22330>  # Array: [2]
+   15238: ==> 00016f5b: <CreateClosure>: <Reg8: 3, Reg8: 2, function_id: 3023>  # Function: [#3023  of 111 bytes]: 8 params @ offset 0x004f91d7
+   15239: ==> 00016f60: <Call4>: <Reg8: 3, Reg8: 8, Reg8: 2, Reg8: 3, Reg8: 7, Reg8: 6>
+   15240: ==> 00016f67: <TryGetById>: <Reg8: 8, Reg8: 0, UInt8: 13, string_id: 62>  # String: '__d' (Identifier)
+   15241: ==> 00016f6d: <LoadConstInt>: <Reg8: 7, Imm32: 3017>
 ~~~
 
 ### Creator function #3020 creates #21612 at HBC line 256365
 
 ~~~text
-  256347: ==> 000000b9: <CreateClosure>: <Reg8: 7, Reg8: 2, function_id: 21603>  # Function: [#21603 expandDecoded of 170 bytes]: 2 params @ offset 0x0063f00a\n  256348: ==> 000000be: <StoreToEnvironment>: <Reg8: 6, UInt8: 116, Reg8: 7>\n  256349: ==> 000000c2: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21604>  # Function: [#21604 usePushDropping of 125 bytes]: 1 params @ offset 0x006b8835\n  256350: ==> 000000c7: <StoreToEnvironment>: <Reg8: 6, UInt8: 124, Reg8: 7>\n  256351: ==> 000000cb: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21605>  # Function: [#21605 httpPushData of 274 bytes]: 5 params @ offset 0x006b88b2\n  256352: ==> 000000d0: <StoreToEnvironment>: <Reg8: 6, UInt8: 125, Reg8: 7>\n  256353: ==> 000000d4: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21606>  # Function: [#21606 mqttPushData of 461 bytes]: 5 params @ offset 0x006b89c4\n  256354: ==> 000000d9: <StoreToEnvironment>: <Reg8: 6, UInt8: 130, Reg8: 7>\n  256355: ==> 000000dd: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21607>  # Function: [#21607 disconnectMqtt of 42 bytes]: 1 params @ offset 0x006b8b91\n  256356: ==> 000000e2: <StoreToEnvironment>: <Reg8: 6, UInt8: 131, Reg8: 7>\n  256357: ==> 000000e6: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21608>  # Function: [#21608 keepAwakeOn of 32 bytes]: 3 params @ offset 0x006b8bbb\n  256358: ==> 000000eb: <StoreToEnvironment>: <Reg8: 6, UInt8: 144, Reg8: 7>\n  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb\n  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>\n  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48\n  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>\n  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68\n  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>\n  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88\n  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>\n  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8\n  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>\n  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3\n  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>\n  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51\n  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>\n  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71\n  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>\n  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91\n  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>\n  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67\n  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>\n  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87\n  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>\n  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7\n  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>\n  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf
+  256347: ==> 000000b9: <CreateClosure>: <Reg8: 7, Reg8: 2, function_id: 21603>  # Function: [#21603 expandDecoded of 170 bytes]: 2 params @ offset 0x0063f00a
+  256348: ==> 000000be: <StoreToEnvironment>: <Reg8: 6, UInt8: 116, Reg8: 7>
+  256349: ==> 000000c2: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21604>  # Function: [#21604 usePushDropping of 125 bytes]: 1 params @ offset 0x006b8835
+  256350: ==> 000000c7: <StoreToEnvironment>: <Reg8: 6, UInt8: 124, Reg8: 7>
+  256351: ==> 000000cb: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21605>  # Function: [#21605 httpPushData of 274 bytes]: 5 params @ offset 0x006b88b2
+  256352: ==> 000000d0: <StoreToEnvironment>: <Reg8: 6, UInt8: 125, Reg8: 7>
+  256353: ==> 000000d4: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21606>  # Function: [#21606 mqttPushData of 461 bytes]: 5 params @ offset 0x006b89c4
+  256354: ==> 000000d9: <StoreToEnvironment>: <Reg8: 6, UInt8: 130, Reg8: 7>
+  256355: ==> 000000dd: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21607>  # Function: [#21607 disconnectMqtt of 42 bytes]: 1 params @ offset 0x006b8b91
+  256356: ==> 000000e2: <StoreToEnvironment>: <Reg8: 6, UInt8: 131, Reg8: 7>
+  256357: ==> 000000e6: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21608>  # Function: [#21608 keepAwakeOn of 32 bytes]: 3 params @ offset 0x006b8bbb
+  256358: ==> 000000eb: <StoreToEnvironment>: <Reg8: 6, UInt8: 144, Reg8: 7>
+  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb
+  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>
+  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48
+  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>
+  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68
+  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>
+  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88
+  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>
+  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8
+  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>
+  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3
+  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>
+  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51
+  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>
+  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71
+  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>
+  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91
+  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>
+  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67
+  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>
+  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87
+  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>
+  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7
+  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>
+  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf
 ~~~
 
 ### Creator function #3020 creates #21618 at HBC line 256377
 
 ~~~text
-  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb\n  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>\n  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48\n  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>\n  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68\n  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>\n  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88\n  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>\n  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8\n  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>\n  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3\n  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>\n  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51\n  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>\n  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71\n  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>\n  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91\n  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>\n  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67\n  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>\n  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87\n  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>\n  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7\n  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>\n  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf\n  256384: ==> 00000160: <StoreToEnvironment>: <Reg8: 6, UInt8: 158, Reg8: 7>\n  256385: ==> 00000164: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21622>  # Function: [#21622 SecondaryButton of 227 bytes]: 2 params @ offset 0x006b9212\n  256386: ==> 00000169: <StoreToEnvironment>: <Reg8: 6, UInt8: 159, Reg8: 7>\n  256387: ==> 0000016d: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21623>  # Function: [#21623 useSensorPermissionsWrapper of 160 bytes]: 1 params @ offset 0x006b92f5\n  256388: ==> 00000172: <StoreToEnvironment>: <Reg8: 6, UInt8: 160, Reg8: 7>\n  256389: ==> 00000176: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21624>  # Function: [#21624 requestSensorPermissionWrapper of 159 bytes]: 2 params @ offset 0x006b9395\n  256390: ==> 0000017b: <StoreToEnvironment>: <Reg8: 6, UInt8: 161, Reg8: 7>\n  256391: ==> 0000017f: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21625>  # Function: [#21625 checkWatchFiles of 32 bytes]: 3 params @ offset 0x006b9434\n  256392: ==> 00000184: <StoreToEnvironment>: <Reg8: 6, UInt8: 163, Reg8: 7>\n  256393: ==> 00000188: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21626>  # Function: [#21626 AnnotationButton of 249 bytes]: 2 params @ offset 0x006b9454\n  256394: ==> 0000018d: <StoreToEnvironment>: <Reg8: 6, UInt8: 164, Reg8: 7>\n  256395: ==> 00000191: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21627>  # Function: [#21627 AnnotationPanel of 922 bytes]: 2 params @ offset 0x006b954d
+  256359: ==> 000000ef: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21609>  # Function: [#21609 keepAwakeOff of 109 bytes]: 2 params @ offset 0x006b8bdb
+  256360: ==> 000000f4: <StoreToEnvironment>: <Reg8: 6, UInt8: 145, Reg8: 7>
+  256361: ==> 000000f8: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21610>  # Function: [#21610 toggleRecording of 32 bytes]: 15 params @ offset 0x006b8c48
+  256362: ==> 000000fd: <StoreToEnvironment>: <Reg8: 6, UInt8: 146, Reg8: 7>
+  256363: ==> 00000101: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21611>  # Function: [#21611 toggleRecordingStart of 32 bytes]: 1 params @ offset 0x006b8c68
+  256364: ==> 00000106: <StoreToEnvironment>: <Reg8: 6, UInt8: 148, Reg8: 7>
+  256365: ==> 0000010a: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21612>  # Function: [#21612 runRecordingStart of 32 bytes]: 12 params @ offset 0x006b8c88
+  256366: ==> 0000010f: <StoreToEnvironment>: <Reg8: 6, UInt8: 149, Reg8: 7>
+  256367: ==> 00000113: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21613>  # Function: [#21613 writePerSegmentFiles of 43 bytes]: 1 params @ offset 0x006b8ca8
+  256368: ==> 00000118: <StoreToEnvironment>: <Reg8: 6, UInt8: 150, Reg8: 7>
+  256369: ==> 0000011c: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21614>  # Function: [#21614 segmentTitle of 126 bytes]: 3 params @ offset 0x006b8cd3
+  256370: ==> 00000121: <StoreToEnvironment>: <Reg8: 6, UInt8: 151, Reg8: 7>
+  256371: ==> 00000125: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21615>  # Function: [#21615 checkpoint of 32 bytes]: 3 params @ offset 0x006b8d51
+  256372: ==> 0000012a: <StoreToEnvironment>: <Reg8: 6, UInt8: 152, Reg8: 7>
+  256373: ==> 0000012e: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21616>  # Function: [#21616 splitRecording of 32 bytes]: 3 params @ offset 0x006b8d71
+  256374: ==> 00000133: <StoreToEnvironment>: <Reg8: 6, UInt8: 153, Reg8: 7>
+  256375: ==> 00000137: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21617>  # Function: [#21617 getStreamHintBar of 470 bytes]: 4 params @ offset 0x006b8d91
+  256376: ==> 0000013c: <StoreToEnvironment>: <Reg8: 6, UInt8: 154, Reg8: 7>
+  256377: ==> 00000140: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21618>  # Function: [#21618 toggleRecordingEnd of 32 bytes]: 7 params @ offset 0x006b8f67
+  256378: ==> 00000145: <StoreToEnvironment>: <Reg8: 6, UInt8: 155, Reg8: 7>
+  256379: ==> 00000149: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21619>  # Function: [#21619 clearEmptyAndroidWatchFiles of 32 bytes]: 2 params @ offset 0x006b8f87
+  256380: ==> 0000014e: <StoreToEnvironment>: <Reg8: 6, UInt8: 156, Reg8: 7>
+  256381: ==> 00000152: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21620>  # Function: [#21620 getWatchMessage of 296 bytes]: 3 params @ offset 0x006b8fa7
+  256382: ==> 00000157: <StoreToEnvironment>: <Reg8: 6, UInt8: 157, Reg8: 7>
+  256383: ==> 0000015b: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21621>  # Function: [#21621 updateWatch of 323 bytes]: 3 params @ offset 0x006b90cf
+  256384: ==> 00000160: <StoreToEnvironment>: <Reg8: 6, UInt8: 158, Reg8: 7>
+  256385: ==> 00000164: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21622>  # Function: [#21622 SecondaryButton of 227 bytes]: 2 params @ offset 0x006b9212
+  256386: ==> 00000169: <StoreToEnvironment>: <Reg8: 6, UInt8: 159, Reg8: 7>
+  256387: ==> 0000016d: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21623>  # Function: [#21623 useSensorPermissionsWrapper of 160 bytes]: 1 params @ offset 0x006b92f5
+  256388: ==> 00000172: <StoreToEnvironment>: <Reg8: 6, UInt8: 160, Reg8: 7>
+  256389: ==> 00000176: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21624>  # Function: [#21624 requestSensorPermissionWrapper of 159 bytes]: 2 params @ offset 0x006b9395
+  256390: ==> 0000017b: <StoreToEnvironment>: <Reg8: 6, UInt8: 161, Reg8: 7>
+  256391: ==> 0000017f: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21625>  # Function: [#21625 checkWatchFiles of 32 bytes]: 3 params @ offset 0x006b9434
+  256392: ==> 00000184: <StoreToEnvironment>: <Reg8: 6, UInt8: 163, Reg8: 7>
+  256393: ==> 00000188: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21626>  # Function: [#21626 AnnotationButton of 249 bytes]: 2 params @ offset 0x006b9454
+  256394: ==> 0000018d: <StoreToEnvironment>: <Reg8: 6, UInt8: 164, Reg8: 7>
+  256395: ==> 00000191: <CreateClosure>: <Reg8: 7, Reg8: 6, function_id: 21627>  # Function: [#21627 AnnotationPanel of 922 bytes]: 2 params @ offset 0x006b954d
 ~~~
 
 ### Creator function #21612 creates #30366 at HBC line 875766
 
 ~~~text
-  875748: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30365>  # Function: [#30365 ?anon_0_toggleRecordingStart of 43 bytes]: 1 params @ offset 0x007eb86c\n  875749: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>\n  875750: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>\n  875751: ==> 0000001e: <Ret>: <Reg8: 2>\n  875752: \n  875753: \n  875754: ===============\n  875755: \n  875756: => [Async function #21612 "runRecordingStart" of 32 bytes]: 12 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c88\n  875757: \n  875758: Bytecode listing:\n  875759: \n  875760: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>\n  875761: ==> 00000002: <LoadConstUndefined>: <Reg8: 1>\n  875762: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>\n  875763: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>\n  875764: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]\n  875765: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>\n  875766: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 30366>  # Function: [#30366 ?anon_2_runRecordingStart of 101 bytes]: 12 params @ offset 0x007eb897\n  875767: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>\n  875768: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>\n  875769: ==> 0000001e: <Ret>: <Reg8: 1>\n  875770: \n  875771: \n  875772: ===============\n  875773: \n  875774: => [Function #21613 "writePerSegmentFiles" of 43 bytes]: 1 params, frame size=14, strict=1, exc handler=0, debug info=0  @ offset 0x006b8ca8\n  875775: \n  875776: Bytecode listing:\n  875777: \n  875778: ==> 00000000: <GetParentEnvironment>: <Reg8: 0, UInt8: 0>\n  875779: ==> 00000003: <GetGlobalObject>: <Reg8: 1>\n  875780: ==> 00000005: <TryGetById>: <Reg8: 2, Reg8: 1, UInt8: 0, string_id: 44>  # String: 'Promise' (Identifier)\n  875781: ==> 0000000b: <GetById>: <Reg8: 1, Reg8: 2, UInt8: 1, string_id: 41101>  # String: 'all' (Identifier)\n  875782: ==> 00000011: <LoadFromEnvironment>: <Reg8: 4, Reg8: 0, UInt8: 141>\n  875783: ==> 00000015: <GetByIdShort>: <Reg8: 3, Reg8: 4, UInt8: 2, string_id: 187>  # String: 'map' (Identifier)\n  875784: ==> 0000001a: <CreateClosure>: <Reg8: 0, Reg8: 0, function_id: 30367>  # Function: [#30367  of 96 bytes]: 2 params @ offset 0x007eb8fc
+  875748: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30365>  # Function: [#30365 ?anon_0_toggleRecordingStart of 43 bytes]: 1 params @ offset 0x007eb86c
+  875749: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+  875750: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+  875751: ==> 0000001e: <Ret>: <Reg8: 2>
+  875752: 
+  875753: 
+  875754: ===============
+  875755: 
+  875756: => [Async function #21612 "runRecordingStart" of 32 bytes]: 12 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8c88
+  875757: 
+  875758: Bytecode listing:
+  875759: 
+  875760: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+  875761: ==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+  875762: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+  875763: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+  875764: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+  875765: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+  875766: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 30366>  # Function: [#30366 ?anon_2_runRecordingStart of 101 bytes]: 12 params @ offset 0x007eb897
+  875767: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+  875768: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+  875769: ==> 0000001e: <Ret>: <Reg8: 1>
+  875770: 
+  875771: 
+  875772: ===============
+  875773: 
+  875774: => [Function #21613 "writePerSegmentFiles" of 43 bytes]: 1 params, frame size=14, strict=1, exc handler=0, debug info=0  @ offset 0x006b8ca8
+  875775: 
+  875776: Bytecode listing:
+  875777: 
+  875778: ==> 00000000: <GetParentEnvironment>: <Reg8: 0, UInt8: 0>
+  875779: ==> 00000003: <GetGlobalObject>: <Reg8: 1>
+  875780: ==> 00000005: <TryGetById>: <Reg8: 2, Reg8: 1, UInt8: 0, string_id: 44>  # String: 'Promise' (Identifier)
+  875781: ==> 0000000b: <GetById>: <Reg8: 1, Reg8: 2, UInt8: 1, string_id: 41101>  # String: 'all' (Identifier)
+  875782: ==> 00000011: <LoadFromEnvironment>: <Reg8: 4, Reg8: 0, UInt8: 141>
+  875783: ==> 00000015: <GetByIdShort>: <Reg8: 3, Reg8: 4, UInt8: 2, string_id: 187>  # String: 'map' (Identifier)
+  875784: ==> 0000001a: <CreateClosure>: <Reg8: 0, Reg8: 0, function_id: 30367>  # Function: [#30367  of 96 bytes]: 2 params @ offset 0x007eb8fc
 ~~~
 
 ### Creator function #21618 creates #30372 at HBC line 875987
 
 ~~~text
-  875969: ==> 000001ca: <JNotEqual>: <Addr8: 6, Reg8: 2, Reg8: 0>  # Address: 000001d0\n  875970: ==> 000001ce: <LoadConstUndefined>: <Reg8: 2>\n  875971: ==> 000001d0: <PutOwnBySlotIdx>: <Reg8: 1, Reg8: 2, UInt8: 3>\n  875972: ==> 000001d4: <Ret>: <Reg8: 1>\n  875973: \n  875974: \n  875975: ===============\n  875976: \n  875977: => [Async function #21618 "toggleRecordingEnd" of 32 bytes]: 7 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f67\n  875978: \n  875979: Bytecode listing:\n  875980: \n  875981: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>\n  875982: ==> 00000002: <LoadConstUndefined>: <Reg8: 2>\n  875983: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 2>\n  875984: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 2>\n  875985: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]\n  875986: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>\n  875987: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30372>  # Function: [#30372 ?anon_2_toggleRecordingEnd of 58 bytes]: 7 params @ offset 0x007eb9f5\n  875988: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>\n  875989: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>\n  875990: ==> 0000001e: <Ret>: <Reg8: 2>\n  875991: \n  875992: \n  875993: ===============\n  875994: \n  875995: => [Async function #21619 "clearEmptyAndroidWatchFiles" of 32 bytes]: 2 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f87\n  875996: \n  875997: Bytecode listing:\n  875998: \n  875999: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>\n  876000: ==> 00000002: <LoadConstUndefined>: <Reg8: 2>\n  876001: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 2>\n  876002: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 2>\n  876003: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]\n  876004: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>\n  876005: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30373>  # Function: [#30373 ?anon_2_clearEmptyAndroidWatchFiles of 31 bytes]: 2 params @ offset 0x007eba2f
+  875969: ==> 000001ca: <JNotEqual>: <Addr8: 6, Reg8: 2, Reg8: 0>  # Address: 000001d0
+  875970: ==> 000001ce: <LoadConstUndefined>: <Reg8: 2>
+  875971: ==> 000001d0: <PutOwnBySlotIdx>: <Reg8: 1, Reg8: 2, UInt8: 3>
+  875972: ==> 000001d4: <Ret>: <Reg8: 1>
+  875973: 
+  875974: 
+  875975: ===============
+  875976: 
+  875977: => [Async function #21618 "toggleRecordingEnd" of 32 bytes]: 7 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f67
+  875978: 
+  875979: Bytecode listing:
+  875980: 
+  875981: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+  875982: ==> 00000002: <LoadConstUndefined>: <Reg8: 2>
+  875983: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 2>
+  875984: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 2>
+  875985: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+  875986: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+  875987: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30372>  # Function: [#30372 ?anon_2_toggleRecordingEnd of 58 bytes]: 7 params @ offset 0x007eb9f5
+  875988: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+  875989: ==> 00000017: <Call4>: <Reg8: 2, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+  875990: ==> 0000001e: <Ret>: <Reg8: 2>
+  875991: 
+  875992: 
+  875993: ===============
+  875994: 
+  875995: => [Async function #21619 "clearEmptyAndroidWatchFiles" of 32 bytes]: 2 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x006b8f87
+  875996: 
+  875997: Bytecode listing:
+  875998: 
+  875999: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+  876000: ==> 00000002: <LoadConstUndefined>: <Reg8: 2>
+  876001: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 2>
+  876002: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 2>
+  876003: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+  876004: ==> 0000000c: <GetParentEnvironment>: <Reg8: 2, UInt8: 0>
+  876005: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 2, function_id: 30373>  # Function: [#30373 ?anon_2_clearEmptyAndroidWatchFiles of 31 bytes]: 2 params @ offset 0x007eba2f
 ~~~
 
 ### Creator function #30366 creates #35908 at HBC line 1258458
 
 ~~~text
- 1258440: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>\n 1258441: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>\n 1258442: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>\n 1258443: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>\n 1258444: ==> 0000002d: <LoadParam>: <Reg8: 2, UInt8: 7>\n 1258445: ==> 00000030: <StoreToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 2>\n 1258446: ==> 00000034: <LoadParam>: <Reg8: 2, UInt8: 8>\n 1258447: ==> 00000037: <StoreToEnvironment>: <Reg8: 1, UInt8: 7, Reg8: 2>\n 1258448: ==> 0000003b: <LoadParam>: <Reg8: 2, UInt8: 9>\n 1258449: ==> 0000003e: <StoreToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 2>\n 1258450: ==> 00000042: <LoadParam>: <Reg8: 2, UInt8: 10>\n 1258451: ==> 00000045: <StoreToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 2>\n 1258452: ==> 00000049: <LoadParam>: <Reg8: 2, UInt8: 11>\n 1258453: ==> 0000004c: <StoreToEnvironment>: <Reg8: 1, UInt8: 10, Reg8: 2>\n 1258454: ==> 00000050: <LoadConstZero>: <Reg8: 0>\n 1258455: ==> 00000052: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 23, Reg8: 0>\n 1258456: ==> 00000056: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 24, Reg8: 0>\n 1258457: ==> 0000005a: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 22, Reg8: 0>\n 1258458: ==> 0000005e: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35908>  # Function: [#35908 ?anon_2_runRecordingStart of 7027 bytes]: 12 params @ offset 0x008aa77d\n 1258459: ==> 00000063: <Ret>: <Reg8: 1>\n 1258460: \n 1258461: \n 1258462: ===============\n 1258463: \n 1258464: => [Function #30367 "" of 96 bytes]: 2 params, frame size=22, strict=1, exc handler=0, debug info=0  @ offset 0x007eb8fc\n 1258465: \n 1258466: Bytecode listing:\n 1258467: \n 1258468: ==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>\n 1258469: ==> 00000003: <LoadParam>: <Reg8: 0, UInt8: 1>\n 1258470: ==> 00000006: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 19>\n 1258471: ==> 0000000a: <GetByIdShort>: <Reg8: 2, Reg8: 2, UInt8: 0, string_id: 88>  # String: 'default' (Identifier)\n 1258472: ==> 0000000f: <GetById>: <Reg8: 4, Reg8: 2, UInt8: 1, string_id: 42476>  # String: 'fs' (Identifier)\n 1258473: ==> 00000015: <GetById>: <Reg8: 3, Reg8: 4, UInt8: 2, string_id: 50641>  # String: 'createFile' (Identifier)\n 1258474: ==> 0000001b: <LoadFromEnvironment>: <Reg8: 13, Reg8: 1, UInt8: 71>\n 1258475: ==> 0000001f: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 15>\n 1258476: ==> 00000023: <GetById>: <Reg8: 11, Reg8: 1, UInt8: 3, string_id: 62735>  # String: 'curFileDir' (Identifier)
+ 1258440: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+ 1258441: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+ 1258442: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+ 1258443: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+ 1258444: ==> 0000002d: <LoadParam>: <Reg8: 2, UInt8: 7>
+ 1258445: ==> 00000030: <StoreToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 2>
+ 1258446: ==> 00000034: <LoadParam>: <Reg8: 2, UInt8: 8>
+ 1258447: ==> 00000037: <StoreToEnvironment>: <Reg8: 1, UInt8: 7, Reg8: 2>
+ 1258448: ==> 0000003b: <LoadParam>: <Reg8: 2, UInt8: 9>
+ 1258449: ==> 0000003e: <StoreToEnvironment>: <Reg8: 1, UInt8: 8, Reg8: 2>
+ 1258450: ==> 00000042: <LoadParam>: <Reg8: 2, UInt8: 10>
+ 1258451: ==> 00000045: <StoreToEnvironment>: <Reg8: 1, UInt8: 9, Reg8: 2>
+ 1258452: ==> 00000049: <LoadParam>: <Reg8: 2, UInt8: 11>
+ 1258453: ==> 0000004c: <StoreToEnvironment>: <Reg8: 1, UInt8: 10, Reg8: 2>
+ 1258454: ==> 00000050: <LoadConstZero>: <Reg8: 0>
+ 1258455: ==> 00000052: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 23, Reg8: 0>
+ 1258456: ==> 00000056: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 24, Reg8: 0>
+ 1258457: ==> 0000005a: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 22, Reg8: 0>
+ 1258458: ==> 0000005e: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35908>  # Function: [#35908 ?anon_2_runRecordingStart of 7027 bytes]: 12 params @ offset 0x008aa77d
+ 1258459: ==> 00000063: <Ret>: <Reg8: 1>
+ 1258460: 
+ 1258461: 
+ 1258462: ===============
+ 1258463: 
+ 1258464: => [Function #30367 "" of 96 bytes]: 2 params, frame size=22, strict=1, exc handler=0, debug info=0  @ offset 0x007eb8fc
+ 1258465: 
+ 1258466: Bytecode listing:
+ 1258467: 
+ 1258468: ==> 00000000: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+ 1258469: ==> 00000003: <LoadParam>: <Reg8: 0, UInt8: 1>
+ 1258470: ==> 00000006: <LoadFromEnvironment>: <Reg8: 2, Reg8: 1, UInt8: 19>
+ 1258471: ==> 0000000a: <GetByIdShort>: <Reg8: 2, Reg8: 2, UInt8: 0, string_id: 88>  # String: 'default' (Identifier)
+ 1258472: ==> 0000000f: <GetById>: <Reg8: 4, Reg8: 2, UInt8: 1, string_id: 42476>  # String: 'fs' (Identifier)
+ 1258473: ==> 00000015: <GetById>: <Reg8: 3, Reg8: 4, UInt8: 2, string_id: 50641>  # String: 'createFile' (Identifier)
+ 1258474: ==> 0000001b: <LoadFromEnvironment>: <Reg8: 13, Reg8: 1, UInt8: 71>
+ 1258475: ==> 0000001f: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 15>
+ 1258476: ==> 00000023: <GetById>: <Reg8: 11, Reg8: 1, UInt8: 3, string_id: 62735>  # String: 'curFileDir' (Identifier)
 ~~~
 
 ### Creator function #30372 creates #35911 at HBC line 1258585
 
 ~~~text
- 1258567: \n 1258568: Bytecode listing:\n 1258569: \n 1258570: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>\n 1258571: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>\n 1258572: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>\n 1258573: ==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>\n 1258574: ==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>\n 1258575: ==> 00000011: <LoadParam>: <Reg8: 2, UInt8: 3>\n 1258576: ==> 00000014: <StoreToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 2>\n 1258577: ==> 00000018: <LoadParam>: <Reg8: 2, UInt8: 4>\n 1258578: ==> 0000001b: <StoreToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 2>\n 1258579: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>\n 1258580: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>\n 1258581: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>\n 1258582: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>\n 1258583: ==> 0000002d: <LoadConstZero>: <Reg8: 0>\n 1258584: ==> 0000002f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>\n 1258585: ==> 00000033: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35911>  # Function: [#35911 ?anon_2_toggleRecordingEnd of 327 bytes]: 7 params @ offset 0x008ac7fb\n 1258586: ==> 00000038: <Ret>: <Reg8: 1>\n 1258587: \n 1258588: \n 1258589: ===============\n 1258590: \n 1258591: => [Generator function #30373 "?anon_2_clearEmptyAndroidWatchFiles" of 31 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eba2f\n 1258592: \n 1258593: Bytecode listing:\n 1258594: \n 1258595: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 6>\n 1258596: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>\n 1258597: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>\n 1258598: ==> 0000000a: <LoadConstZero>: <Reg8: 0>\n 1258599: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 0>\n 1258600: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>\n 1258601: ==> 00000014: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>\n 1258602: ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35912>  # Function: [#35912 ?anon_2_clearEmptyAndroidWatchFiles of 542 bytes]: 2 params @ offset 0x008ac942\n 1258603: ==> 0000001d: <Ret>: <Reg8: 1>
+ 1258567: 
+ 1258568: Bytecode listing:
+ 1258569: 
+ 1258570: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>
+ 1258571: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+ 1258572: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+ 1258573: ==> 0000000a: <LoadParam>: <Reg8: 2, UInt8: 2>
+ 1258574: ==> 0000000d: <StoreToEnvironment>: <Reg8: 1, UInt8: 1, Reg8: 2>
+ 1258575: ==> 00000011: <LoadParam>: <Reg8: 2, UInt8: 3>
+ 1258576: ==> 00000014: <StoreToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 2>
+ 1258577: ==> 00000018: <LoadParam>: <Reg8: 2, UInt8: 4>
+ 1258578: ==> 0000001b: <StoreToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 2>
+ 1258579: ==> 0000001f: <LoadParam>: <Reg8: 2, UInt8: 5>
+ 1258580: ==> 00000022: <StoreToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 2>
+ 1258581: ==> 00000026: <LoadParam>: <Reg8: 2, UInt8: 6>
+ 1258582: ==> 00000029: <StoreToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 2>
+ 1258583: ==> 0000002d: <LoadConstZero>: <Reg8: 0>
+ 1258584: ==> 0000002f: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+ 1258585: ==> 00000033: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35911>  # Function: [#35911 ?anon_2_toggleRecordingEnd of 327 bytes]: 7 params @ offset 0x008ac7fb
+ 1258586: ==> 00000038: <Ret>: <Reg8: 1>
+ 1258587: 
+ 1258588: 
+ 1258589: ===============
+ 1258590: 
+ 1258591: => [Generator function #30373 "?anon_2_clearEmptyAndroidWatchFiles" of 31 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x007eba2f
+ 1258592: 
+ 1258593: Bytecode listing:
+ 1258594: 
+ 1258595: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 6>
+ 1258596: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+ 1258597: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+ 1258598: ==> 0000000a: <LoadConstZero>: <Reg8: 0>
+ 1258599: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 2, Reg8: 0>
+ 1258600: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+ 1258601: ==> 00000014: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>
+ 1258602: ==> 00000018: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 35912>  # Function: [#35912 ?anon_2_clearEmptyAndroidWatchFiles of 542 bytes]: 2 params @ offset 0x008ac942
+ 1258603: ==> 0000001d: <Ret>: <Reg8: 1>
 ~~~
 
 ### Creator function #35911 creates #38117 at HBC line 1507495
 
 ~~~text
- 1507477: ==> 00000082: <StoreToEnvironment>: <Reg8: 5, UInt8: 4, Reg8: 13>\n 1507478: ==> 00000086: <GetById>: <Reg8: 13, Reg8: 10, UInt8: 1, string_id: 63267>  # String: 'getKeepAwake' (Identifier)\n 1507479: ==> 0000008c: <Call2>: <Reg8: 13, Reg8: 13, Reg8: 11, Reg8: 12>\n 1507480: ==> 00000091: <StoreToEnvironment>: <Reg8: 5, UInt8: 5, Reg8: 13>\n 1507481: ==> 00000095: <GetById>: <Reg8: 10, Reg8: 10, UInt8: 2, string_id: 63195>  # String: 'getActiveStudy' (Identifier)\n 1507482: ==> 0000009b: <Call2>: <Reg8: 10, Reg8: 10, Reg8: 11, Reg8: 12>\n 1507483: ==> 000000a0: <StoreToEnvironment>: <Reg8: 5, UInt8: 6, Reg8: 10>\n 1507484: ==> 000000a4: <JmpFalse>: <Addr8: 41, Reg8: 8>  # Address: 000000cd\n 1507485: ==> 000000a7: <LoadConstNull>: <Reg8: 8>\n 1507486: ==> 000000a9: <JEqual>: <Addr8: 36, Reg8: 10, Reg8: 8>  # Address: 000000cd\n 1507487: ==> 000000ad: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 72>\n 1507488: ==> 000000b1: <JmpFalse>: <Addr8: 28, Reg8: 8>  # Address: 000000cd\n 1507489: ==> 000000b4: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 18>\n 1507490: ==> 000000b8: <GetById>: <Reg8: 10, Reg8: 8, UInt8: 3, string_id: 55203>  # String: 'sendMessage' (Identifier)\n 1507491: ==> 000000be: <NewObjectWithBufferLong>: <Reg8: 8, UInt32: 5881, UInt32: 186865>  # Object: {'alert': 'Recording saved. Upload it from your phone to contribute to the study.'}\n 1507492: ==> 000000c8: <Call2>: <Reg8: 8, Reg8: 10, Reg8: 11, Reg8: 8>\n 1507493: ==> 000000cd: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 97>\n 1507494: ==> 000000d1: <LoadConstZero>: <Reg8: 7>\n 1507495: ==> 000000d3: <CreateClosure>: <Reg8: 5, Reg8: 5, function_id: 38117>  # Function: [#38117  of 32 bytes]: 1 params @ offset 0x00900687\n 1507496: ==> 000000d8: <Call3>: <Reg8: 5, Reg8: 8, Reg8: 7, Reg8: 9, Reg8: 5>\n 1507497: ==> 000000de: <Mov>: <Reg8: 2, Reg8: 6>\n 1507498: ==> 000000e1: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>\n 1507499: ==> 000000e5: <NewObjectWithBuffer>: <Reg8: 5, UInt16: 1687, UInt16: 51849>  # Object: {'value': undefined, 'done': true}\n 1507500: ==> 000000eb: <Ret>: <Reg8: 5>\n 1507501: ==> 000000ed: <Mov>: <Reg8: 2, Reg8: 6>\n 1507502: ==> 000000f0: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>\n 1507503: ==> 000000f4: <NewObjectWithBuffer>: <Reg8: 5, UInt16: 1687, UInt16: 46584>  # Object: {'value': null, 'done': true}\n 1507504: ==> 000000fa: <PutOwnBySlotIdx>: <Reg8: 5, Reg8: 0, UInt8: 0>\n 1507505: ==> 000000fe: <Ret>: <Reg8: 5>\n 1507506: ==> 00000100: <Mov>: <Reg8: 2, Reg8: 6>\n 1507507: ==> 00000103: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>\n 1507508: ==> 00000107: <Throw>: <Reg8: 0>\n 1507509: ==> 00000109: <Catch>: <Reg8: 5>\n 1507510: ==> 0000010b: <Mov>: <Reg8: 2, Reg8: 6>\n 1507511: ==> 0000010e: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>\n 1507512: ==> 00000112: <Throw>: <Reg8: 5>\n 1507513: ==> 00000114: <LoadConstUInt8>: <Reg8: 5, UInt8: 1>
+ 1507477: ==> 00000082: <StoreToEnvironment>: <Reg8: 5, UInt8: 4, Reg8: 13>
+ 1507478: ==> 00000086: <GetById>: <Reg8: 13, Reg8: 10, UInt8: 1, string_id: 63267>  # String: 'getKeepAwake' (Identifier)
+ 1507479: ==> 0000008c: <Call2>: <Reg8: 13, Reg8: 13, Reg8: 11, Reg8: 12>
+ 1507480: ==> 00000091: <StoreToEnvironment>: <Reg8: 5, UInt8: 5, Reg8: 13>
+ 1507481: ==> 00000095: <GetById>: <Reg8: 10, Reg8: 10, UInt8: 2, string_id: 63195>  # String: 'getActiveStudy' (Identifier)
+ 1507482: ==> 0000009b: <Call2>: <Reg8: 10, Reg8: 10, Reg8: 11, Reg8: 12>
+ 1507483: ==> 000000a0: <StoreToEnvironment>: <Reg8: 5, UInt8: 6, Reg8: 10>
+ 1507484: ==> 000000a4: <JmpFalse>: <Addr8: 41, Reg8: 8>  # Address: 000000cd
+ 1507485: ==> 000000a7: <LoadConstNull>: <Reg8: 8>
+ 1507486: ==> 000000a9: <JEqual>: <Addr8: 36, Reg8: 10, Reg8: 8>  # Address: 000000cd
+ 1507487: ==> 000000ad: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 72>
+ 1507488: ==> 000000b1: <JmpFalse>: <Addr8: 28, Reg8: 8>  # Address: 000000cd
+ 1507489: ==> 000000b4: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 18>
+ 1507490: ==> 000000b8: <GetById>: <Reg8: 10, Reg8: 8, UInt8: 3, string_id: 55203>  # String: 'sendMessage' (Identifier)
+ 1507491: ==> 000000be: <NewObjectWithBufferLong>: <Reg8: 8, UInt32: 5881, UInt32: 186865>  # Object: {'alert': 'Recording saved. Upload it from your phone to contribute to the study.'}
+ 1507492: ==> 000000c8: <Call2>: <Reg8: 8, Reg8: 10, Reg8: 11, Reg8: 8>
+ 1507493: ==> 000000cd: <LoadFromEnvironment>: <Reg8: 8, Reg8: 7, UInt8: 97>
+ 1507494: ==> 000000d1: <LoadConstZero>: <Reg8: 7>
+ 1507495: ==> 000000d3: <CreateClosure>: <Reg8: 5, Reg8: 5, function_id: 38117>  # Function: [#38117  of 32 bytes]: 1 params @ offset 0x00900687
+ 1507496: ==> 000000d8: <Call3>: <Reg8: 5, Reg8: 8, Reg8: 7, Reg8: 9, Reg8: 5>
+ 1507497: ==> 000000de: <Mov>: <Reg8: 2, Reg8: 6>
+ 1507498: ==> 000000e1: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>
+ 1507499: ==> 000000e5: <NewObjectWithBuffer>: <Reg8: 5, UInt16: 1687, UInt16: 51849>  # Object: {'value': undefined, 'done': true}
+ 1507500: ==> 000000eb: <Ret>: <Reg8: 5>
+ 1507501: ==> 000000ed: <Mov>: <Reg8: 2, Reg8: 6>
+ 1507502: ==> 000000f0: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>
+ 1507503: ==> 000000f4: <NewObjectWithBuffer>: <Reg8: 5, UInt16: 1687, UInt16: 46584>  # Object: {'value': null, 'done': true}
+ 1507504: ==> 000000fa: <PutOwnBySlotIdx>: <Reg8: 5, Reg8: 0, UInt8: 0>
+ 1507505: ==> 000000fe: <Ret>: <Reg8: 5>
+ 1507506: ==> 00000100: <Mov>: <Reg8: 2, Reg8: 6>
+ 1507507: ==> 00000103: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>
+ 1507508: ==> 00000107: <Throw>: <Reg8: 0>
+ 1507509: ==> 00000109: <Catch>: <Reg8: 5>
+ 1507510: ==> 0000010b: <Mov>: <Reg8: 2, Reg8: 6>
+ 1507511: ==> 0000010e: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 6>
+ 1507512: ==> 00000112: <Throw>: <Reg8: 5>
+ 1507513: ==> 00000114: <LoadConstUInt8>: <Reg8: 5, UInt8: 1>
 ~~~
 
 ### Creator function #38117 creates #39139 at HBC line 1613357
 
 ~~~text
- 1613339: ==> 0000000b: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 76>\n 1613340: ==> 0000000f: <LoadConstUndefined>: <Reg8: 0>\n 1613341: ==> 00000011: <Call2>: <Reg8: 1, Reg8: 2, Reg8: 0, Reg8: 1>\n 1613342: ==> 00000016: <Ret>: <Reg8: 1>\n 1613343: \n 1613344: \n 1613345: ===============\n 1613346: \n 1613347: => [Async function #38117 "" of 32 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x00900687\n 1613348: \n 1613349: Bytecode listing:\n 1613350: \n 1613351: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>\n 1613352: ==> 00000002: <LoadConstUndefined>: <Reg8: 1>\n 1613353: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>\n 1613354: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>\n 1613355: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]\n 1613356: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>\n 1613357: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39139>  # Function: [#39139 ?anon_0_ of 20 bytes]: 1 params @ offset 0x0091bf98\n 1613358: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>\n 1613359: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>\n 1613360: ==> 0000001e: <Ret>: <Reg8: 1>\n 1613361: \n 1613362: \n 1613363: ===============\n 1613364: \n 1613365: => [Function #38118 "" of 36 bytes]: 2 params, frame size=13, strict=1, exc handler=0, debug info=0  @ offset 0x009006a7\n 1613366: \n 1613367: Bytecode listing:\n 1613368: \n 1613369: ==> 00000000: <LoadParam>: <Reg8: 3, UInt8: 1>\n 1613370: ==> 00000003: <GetByIdShort>: <Reg8: 1, Reg8: 3, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)\n 1613371: ==> 00000008: <LoadConstString>: <Reg8: 0, string_id: 41781>  # String: 'Watch' (Identifier)\n 1613372: ==> 0000000c: <Call2>: <Reg8: 0, Reg8: 1, Reg8: 3, Reg8: 0>\n 1613373: ==> 00000011: <JmpTrue>: <Addr8: 17, Reg8: 0>  # Address: 00000022\n 1613374: ==> 00000014: <GetByIdShort>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)\n 1613375: ==> 00000019: <LoadConstString>: <Reg8: 1, string_id: 1937>  # String: 'HeartRate' (String)
+ 1613339: ==> 0000000b: <LoadFromEnvironment>: <Reg8: 1, Reg8: 1, UInt8: 76>
+ 1613340: ==> 0000000f: <LoadConstUndefined>: <Reg8: 0>
+ 1613341: ==> 00000011: <Call2>: <Reg8: 1, Reg8: 2, Reg8: 0, Reg8: 1>
+ 1613342: ==> 00000016: <Ret>: <Reg8: 1>
+ 1613343: 
+ 1613344: 
+ 1613345: ===============
+ 1613346: 
+ 1613347: => [Async function #38117 "" of 32 bytes]: 1 params, frame size=16, strict=1, exc handler=0, debug info=0  @ offset 0x00900687
+ 1613348: 
+ 1613349: Bytecode listing:
+ 1613350: 
+ 1613351: ==> 00000000: <LoadConstUndefined>: <Reg8: 0>
+ 1613352: ==> 00000002: <LoadConstUndefined>: <Reg8: 1>
+ 1613353: ==> 00000004: <ReifyArgumentsStrict>: <Reg8: 1>
+ 1613354: ==> 00000006: <Mov>: <Reg8: 4, Reg8: 1>
+ 1613355: ==> 00000009: <GetBuiltinClosure>: <Reg8: 3, UInt8: 58>  # Built-in function: [#58 makeAsyncIterator]
+ 1613356: ==> 0000000c: <GetParentEnvironment>: <Reg8: 1, UInt8: 0>
+ 1613357: ==> 0000000f: <CreateClosure>: <Reg8: 2, Reg8: 1, function_id: 39139>  # Function: [#39139 ?anon_0_ of 20 bytes]: 1 params @ offset 0x0091bf98
+ 1613358: ==> 00000014: <LoadParam>: <Reg8: 1, UInt8: 0>
+ 1613359: ==> 00000017: <Call4>: <Reg8: 1, Reg8: 3, Reg8: 0, Reg8: 2, Reg8: 1, Reg8: 4>
+ 1613360: ==> 0000001e: <Ret>: <Reg8: 1>
+ 1613361: 
+ 1613362: 
+ 1613363: ===============
+ 1613364: 
+ 1613365: => [Function #38118 "" of 36 bytes]: 2 params, frame size=13, strict=1, exc handler=0, debug info=0  @ offset 0x009006a7
+ 1613366: 
+ 1613367: Bytecode listing:
+ 1613368: 
+ 1613369: ==> 00000000: <LoadParam>: <Reg8: 3, UInt8: 1>
+ 1613370: ==> 00000003: <GetByIdShort>: <Reg8: 1, Reg8: 3, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)
+ 1613371: ==> 00000008: <LoadConstString>: <Reg8: 0, string_id: 41781>  # String: 'Watch' (Identifier)
+ 1613372: ==> 0000000c: <Call2>: <Reg8: 0, Reg8: 1, Reg8: 3, Reg8: 0>
+ 1613373: ==> 00000011: <JmpTrue>: <Addr8: 17, Reg8: 0>  # Address: 00000022
+ 1613374: ==> 00000014: <GetByIdShort>: <Reg8: 2, Reg8: 3, UInt8: 0, string_id: 174>  # String: 'includes' (Identifier)
+ 1613375: ==> 00000019: <LoadConstString>: <Reg8: 1, string_id: 1937>  # String: 'HeartRate' (String)
 ~~~
 
 ### Creator function #39139 creates #39638 at HBC line 1651454
 
 ~~~text
- 1651436: ==> 00000003: <LoadConstZero>: <Reg8: 0>\n 1651437: ==> 00000005: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>\n 1651438: ==> 00000009: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>\n 1651439: ==> 0000000d: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>\n 1651440: ==> 00000011: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39637>  # Function: [#39637 ?anon_0_ of 545 bytes]: 1 params @ offset 0x0092b046\n 1651441: ==> 00000016: <Ret>: <Reg8: 1>\n 1651442: \n 1651443: \n 1651444: ===============\n 1651445: \n 1651446: => [Generator function #39139 "?anon_0_" of 20 bytes]: 1 params, frame size=2, strict=1, exc handler=0, debug info=0  @ offset 0x0091bf98\n 1651447: \n 1651448: Bytecode listing:\n 1651449: \n 1651450: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>\n 1651451: ==> 00000003: <LoadConstZero>: <Reg8: 0>\n 1651452: ==> 00000005: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>\n 1651453: ==> 00000009: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>\n 1651454: ==> 0000000d: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39638>  # Function: [#39638 ?anon_0_ of 1152 bytes]: 1 params @ offset 0x0092b267\n 1651455: ==> 00000012: <Ret>: <Reg8: 1>\n 1651456: \n 1651457: \n 1651458: ===============\n 1651459: \n 1651460: => [Generator function #39140 "?anon_0_" of 27 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0091bfac\n 1651461: \n 1651462: Bytecode listing:\n 1651463: \n 1651464: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 5>\n 1651465: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>\n 1651466: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>\n 1651467: ==> 0000000a: <LoadConstZero>: <Reg8: 0>\n 1651468: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>\n 1651469: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>\n 1651470: ==> 00000014: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39639>  # Function: [#39639 ?anon_0_ of 427 bytes]: 2 params @ offset 0x0092b6e7\n 1651471: ==> 00000019: <Ret>: <Reg8: 1>\n 1651472: 
+ 1651436: ==> 00000003: <LoadConstZero>: <Reg8: 0>
+ 1651437: ==> 00000005: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>
+ 1651438: ==> 00000009: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+ 1651439: ==> 0000000d: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+ 1651440: ==> 00000011: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39637>  # Function: [#39637 ?anon_0_ of 545 bytes]: 1 params @ offset 0x0092b046
+ 1651441: ==> 00000016: <Ret>: <Reg8: 1>
+ 1651442: 
+ 1651443: 
+ 1651444: ===============
+ 1651445: 
+ 1651446: => [Generator function #39139 "?anon_0_" of 20 bytes]: 1 params, frame size=2, strict=1, exc handler=0, debug info=0  @ offset 0x0091bf98
+ 1651447: 
+ 1651448: Bytecode listing:
+ 1651449: 
+ 1651450: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 7>
+ 1651451: ==> 00000003: <LoadConstZero>: <Reg8: 0>
+ 1651452: ==> 00000005: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 5, Reg8: 0>
+ 1651453: ==> 00000009: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 6, Reg8: 0>
+ 1651454: ==> 0000000d: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39638>  # Function: [#39638 ?anon_0_ of 1152 bytes]: 1 params @ offset 0x0092b267
+ 1651455: ==> 00000012: <Ret>: <Reg8: 1>
+ 1651456: 
+ 1651457: 
+ 1651458: ===============
+ 1651459: 
+ 1651460: => [Generator function #39140 "?anon_0_" of 27 bytes]: 2 params, frame size=3, strict=1, exc handler=0, debug info=0  @ offset 0x0091bfac
+ 1651461: 
+ 1651462: Bytecode listing:
+ 1651463: 
+ 1651464: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 1, UInt8: 5>
+ 1651465: ==> 00000003: <LoadParam>: <Reg8: 2, UInt8: 1>
+ 1651466: ==> 00000006: <StoreToEnvironment>: <Reg8: 1, UInt8: 0, Reg8: 2>
+ 1651467: ==> 0000000a: <LoadConstZero>: <Reg8: 0>
+ 1651468: ==> 0000000c: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 3, Reg8: 0>
+ 1651469: ==> 00000010: <StoreNPToEnvironment>: <Reg8: 1, UInt8: 4, Reg8: 0>
+ 1651470: ==> 00000014: <CreateGenerator>: <Reg8: 1, Reg8: 1, function_id: 39639>  # Function: [#39639 ?anon_0_ of 427 bytes]: 2 params @ offset 0x0092b6e7
+ 1651471: ==> 00000019: <Ret>: <Reg8: 1>
+ 1651472: 
 ~~~
 
 ## Full recording lifecycle functions
