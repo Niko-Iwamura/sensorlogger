@@ -2678,6 +2678,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### AggregationSettingsScreen — source lines 1054490–1054901
 
 ~~~text
+ 1053970:             r0 = undefined;
+ 1053971:             r6 = r4.bind(r0)(r1);
+ 1053972:             if(!r6) { _fun2447_ip = 128; continue _fun2447 }
+ 1053973: case 117:
+ 1053974:             r5 = r6.__esModule;
+ 1053975:             r1 = r6;
+ 1053976:             if(r5) { _fun2447_ip = 141; continue _fun2447 }
+ 1053977: case 128:
+ 1053978:             r5 = {'default': null};
+ 1053979:             r5[0] = r6;
+ 1053980:             r1 = r5;
+ 1053981: case 141:
+ 1053982:             var _closure0_slot0 = r1;
+ 1053983:             r1 = r3[r1];
+ 1053984:             r1 = r4.bind(r0)(r1);
+ 1053985:             r1 = r3[r2];
+ 1053986:             r1 = r4.bind(r0)(r1);
+ 1053987:             var _closure0_slot1 = r1;
+ 1053988:             r5 = r3[r3];
+ 1053989:             r7 = r4.bind(r0)(r5);
+ 1053990:             if(!r7) { _fun2447_ip = 190; continue _fun2447 }
+ 1053991: case 179:
+ 1053992:             r5 = r7.__esModule;
+ 1053993:             r6 = r7;
+ 1053994:             if(r5) { _fun2447_ip = 203; continue _fun2447 }
+ 1053995: case 190:
+ 1053996:             r5 = {'default': null};
+ 1053997:             r5[0] = r7;
+ 1053998:             r6 = r5;
+ 1053999: case 203:
+ 1054000:             var _closure0_slot2 = r6;
+ 1054001:             r5 = r3[r4];
+ 1054002:             r5 = r4.bind(r0)(r5);
+ 1054003:             var _closure0_slot3 = r5;
+ 1054004:             r5 = r3[r5];
+ 1054005:             r5 = r4.bind(r0)(r5);
+ 1054006:             var _closure0_slot4 = r5;
+ 1054007:             r5 = r3[r6];
+ 1054008:             r5 = r4.bind(r0)(r5);
+ 1054009:             var _closure0_slot5 = r5;
+ 1054010:             r5 = r3[r7];
+ 1054011:             r5 = r4.bind(r0)(r5);
+ 1054012:             var _closure0_slot6 = r5;
+ 1054013:             r5 = r3[r8];
+ 1054014:             r5 = r4.bind(r0)(r5);
+ 1054015:             var _closure0_slot7 = r5;
+ 1054016:             r5 = r3[r9];
+ 1054017:             r5 = r4.bind(r0)(r5);
+ 1054018:             var _closure0_slot8 = r5;
+ 1054019:             r3 = r3[r10];
+ 1054020:             r3 = r4.bind(r0)(r3);
+ 1054021:             var _closure0_slot9 = r3;
+ 1054022:             r3 = {'borderRadius': 100, 'marginHorizontal': 'auto', 'paddingVertical': 10, 'paddingHorizontal': 25, 'alignItems': 'center', 'justifyContent': 'center', 'alignSelf': 'center', 'marginTop': 20};
+ 1054023:             var _closure0_slot10 = r3;
+ 1054024:             r3 = {'fontSize': 20, 'color': null, 'fontFamily': null};
+ 1054025:             r4 = r6.default;
+ 1054026:             r4 = r4.white;
+ 1054027:             r3[1] = r4;
+ 1054028:             r4 = r6.default;
+ 1054029:             r4 = r4.boldFont;
+ 1054030:             r3[2] = r4;
+ 1054031:             var _closure0_slot11 = r3;
+ 1054032:             r4 = r1.StyleSheet;
+ 1054033:             r3 = r4.create;
+ 1054034:             r1 = {'item': null, 'title': null, 'subtitle': null, 'metadata': null};
+ 1054035:             r5 = {'paddingVertical': 12, 'paddingHorizontal': 10, 'borderBottomWidth': 1, 'borderBottomColor': null, 'flexDirection': 'row', 'alignItems': 'center'};
+ 1054036:             r7 = r6.default;
+ 1054037:             r7 = r7.grey5;
+ 1054038:             r5[3] = r7;
+ 1054039:             r1[0] = r5;
+ 1054040:             r5 = {'fontSize': 20, 'fontFamily': null};
+ 1054041:             r7 = r6.default;
+ 1054042:             r7 = r7.boldFont;
+ 1054043:             r5[1] = r7;
+ 1054044:             r1[1] = r5;
+ 1054045:             r5 = {'fontSize': 14, 'color': null, 'marginTop': 8, 'textAlign': 'center', 'marginHorizontal': 20, 'fontFamily': null};
+ 1054046:             r7 = r6.default;
+ 1054047:             r7 = r7.grey3;
+ 1054048:             r5[1] = r7;
+ 1054049:             r6 = r6.default;
+ 1054050:             r6 = r6.regularFont;
+ 1054051:             r5[5] = r6;
+ 1054052:             r1[2] = r5;
+ 1054053:             r5 = {'flexDirection': 'row', 'alignItems': 'center', 'flex': 1};
+ 1054054:             r1[3] = r5;
+ 1054055:             r1 = r3.bind(r4)(r1);
+ 1054056:             var _closure0_slot14 = r1;
+ 1054057:             return r0;
+ 1054058:         }
+ 1054059:     };
+ 1054060:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1054061:     r8 = r0.__d;
+ 1054062:     r7 = 2441;
+ 1054063:     r6 = [53, 295, 615, 1814, 230];
+ 1054064:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1054065:         _fun2448: for(var _fun2448_ip = 0; ; ) switch(_fun2448_ip) {
+ 1054066: case 0:
+ 1054067:             r4 = a1;
+ 1054068:             r8 = a5;
+ 1054069:             r3 = a6;
+ 1054070:             r1 = global;
+ 1054071:             r9 = r1.Object;
+ 1054072:             r7 = r9.defineProperty;
+ 1054073:             r6 = '__esModule';
+ 1054074:             r5 = {'value': true};
+ 1054075:             r5 = r7.bind(r9)(r8, r6, r5);
+ 1054076:             r5 = function(a0) { // Original name: TipFootnote, environment: r2
+ 1054077:                 _fun18315: for(var _fun18315_ip = 0; ; ) switch(_fun18315_ip) {
+ 1054078: case 0:
+ 1054079:                     r5 = a0;
+ 1054080:                     r8 = r5.marginBottom;
+ 1054081:                     r4 = r5.marginTop;
+ 1054082:                     r14 = r5.text;
+ 1054083:                     r7 = r5.hideDivider;
+ 1054084:                     r12 = _closure0_slot4;
+ 1054085:                     r6 = r12.jsxs;
+ 1054086:                     r11 = _closure0_slot1;
+ 1054087:                     r5 = r11.View;
+ 1054088:                     r2 = null;
+ 1054089:                     r3 = r4 == r2;
+ 1054090:                     r0 = 20;
+ 1054091:                     r10 = r0;
+ 1054092:                     if(r3) { _fun18315_ip = 63; continue _fun18315 }
+ 1054093: case 60:
+ 1054094:                     r10 = r4;
+ 1054095: case 63:
+ 1054096:                     r4 = {'style': null, 'children': null};
+ 1054097:                     r9 = {'marginTop': null};
+ 1054098:                     r9[0] = r10;
+ 1054099:                     r4[0] = r9;
+ 1054100:                     r9 = null;
+ 1054101:                     if(r7) { _fun18315_ip = 113; continue _fun18315 }
+ 1054102: case 88:
+ 1054103:                     r13 = r12.jsx;
+ 1054104:                     r7 = _closure0_slot3;
+ 1054105:                     r10 = r7.ThinDivider;
+ 1054106:                     r3 = undefined;
+ 1054107:                     r7 = {};
+ 1054108:                     r9 = r13.bind(r3)(r10, r7);
+ 1054109: case 113:
+ 1054110:                     r7 = new Array(2);
+ 1054111:                     r7[0] = r9;
+ 1054112:                     r10 = r12.jsx;
+ 1054113:                     r9 = r11.View;
+ 1054114:                     r2 = r8 == r2;
+ 1054115:                     r15 = 50;
+ 1054116:                     if(r2) { _fun18315_ip = 144; continue _fun18315 }
+ 1054117: case 141:
+ 1054118:                     r15 = r8;
+ 1054119: case 144:
+ 1054120:                     r8 = {'style': null, 'children': null};
+ 1054121:                     r13 = {'marginBottom': null, 'alignItems': 'center'};
+ 1054122:                     r13[0] = r15;
+ 1054123:                     r8[0] = r13;
+ 1054124:                     r13 = r12.jsx;
+ 1054125:                     r12 = r11.Text;
+ 1054126:                     r11 = {'style': null, 'children': null};
+ 1054127:                     r15 = {};
+ 1054128:                     r17 = _closure0_slot5;
+ 1054129:                     r18 = r17.subtitle;
+ 1054130:                     r19 = r15;
+ 1054131:                     r17 = copyDataProperties(r20, r19);
+ 1054132:                     r1 = 15;
+ 1054133:                     r15['fontSize'] = r1;
+ 1054134:                     r15['marginTop'] = r0;
+ 1054135:                     r16 = _closure0_slot2;
+ 1054136:                     r16 = r16.default;
+ 1054137:                     r16 = r16.grey3;
+ 1054138:                     r15['color'] = r16;
+ 1054139:                     r0 = 25;
+ 1054140:                     r15['marginHorizontal'] = r0;
+ 1054141:                     r11[0] = r15;
+ 1054142:                     r11[1] = r14;
+ 1054143:                     r2 = undefined;
+ 1054144:                     r11 = r13.bind(r2)(r12, r11);
+ 1054145:                     r8[1] = r11;
+ 1054146:                     r8 = r10.bind(r2)(r9, r8);
+ 1054147:                     r7[1] = r8;
+ 1054148:                     r4[1] = r7;
+ 1054149:                     r4 = r6.bind(r2)(r5, r4);
+ 1054150:                     return r4;
+ 1054151:                 }
+ 1054152:             };
+ 1054153:             r8['TipFootnote'] = r5;
+ 1054154:             r5 = function(a0) { // Original name: DynamicTipFootnote, environment: r2
+ 1054155:                 _fun18316: for(var _fun18316_ip = 0; ; ) switch(_fun18316_ip) {
+ 1054156: case 0:
+ 1054157:                     r6 = a0;
+ 1054158:                     r14 = r6.marginBottom;
+ 1054159:                     r5 = r6.marginTop;
+ 1054160:                     r17 = r6.texts;
+ 1054161:                     var _closure1_slot0 = r17;
+ 1054162:                     r16 = r6.prefix;
+ 1054163:                     r8 = r6.hideDivider;
+ 1054164:                     r3 = undefined;
+ 1054165:                     var _closure1_slot1 = r3;
+ 1054166:                     var _closure1_slot2 = r3;
+ 1054167:                     r6 = _closure0_slot0;
+ 1054168:                     r9 = r6.default;
+ 1054169:                     r7 = r9.useState;
+ 1054170:                     r6 = global;
+ 1054171:                     r11 = r6.Math;
+ 1054172:                     r10 = r11.floor;
+ 1054173:                     r12 = r6.Math;
+ 1054174:                     r6 = r12.random;
+ 1054175:                     r12 = r6.bind(r12)();
+ 1054176:                     r6 = r17.length;
+ 1054177:                     r6 = r12 * r6;
+ 1054178:                     r6 = r10.bind(r11)(r6);
+ 1054179:                     r7 = r7.bind(r9)(r6);
+ 1054180:                     r9 = r7;
+ 1054181:                     r6 = r9[Symbol.iterator];
+ 1054182:                     r9 = r6().next;
+ 1054183:                     r7 = r9;
+ 1054184:                     r7 = r7().value;
+ 1054185:                     r10 = r6;
+ 1054186:                     r2 = r10 === r3;
+ 1054187:                     r15 = undefined;
+ 1054188:                     if(r2) { _fun18316_ip = 144; continue _fun18316 }
+ 1054189: case 141:
+ 1054190:                     r15 = r7;
+ 1054191: case 144:
+ 1054192:                     _closure1_slot1 = r15;
+ 1054193:                     r7 = undefined;
+ 1054194:                     if(r2) { _fun18316_ip = 178; continue _fun18316 }
+ 1054195: case 153:
+ 1054196:                     r9 = r9().value;
+ 1054197:                     r10 = r6;
+ 1054198:                     r4 = r10 === r3;
+ 1054199:                     r7 = undefined;
+ 1054200:                     r2 = r4;
+ 1054201:                     if(r4) { _fun18316_ip = 178; continue _fun18316 }
+ 1054202: case 172:
+ 1054203:                     r7 = r9;
+ 1054204:                     r2 = r4;
+ 1054205: case 178:
+ 1054206:                     _closure1_slot2 = r7;
+ 1054207:                     if(r2) { _fun18316_ip = 188; continue _fun18316 }
+ 1054208: case 185:
+ 1054209:                     r6.return();
+ 1054210: case 188:
+ 1054211:                     r13 = _closure0_slot4;
+ 1054212:                     r7 = r13.jsxs;
+ 1054213:                     r12 = _closure0_slot1;
+ 1054214:                     r6 = r12.View;
+ 1054215:                     r2 = null;
+ 1054216:                     r4 = r5 == r2;
+ 1054217:                     r0 = 20;
+ 1054218:                     r10 = r0;
+ 1054219:                     if(r4) { _fun18316_ip = 224; continue _fun18316 }
+ 1054220: case 221:
+ 1054221:                     r10 = r5;
+ 1054222: case 224:
+ 1054223:                     r5 = {'style': null, 'children': null};
+ 1054224:                     r9 = {'marginTop': null};
+ 1054225:                     r9[0] = r10;
+ 1054226:                     r5[0] = r9;
+ 1054227:                     r9 = null;
+ 1054228:                     if(r8) { _fun18316_ip = 272; continue _fun18316 }
+ 1054229: case 249:
+ 1054230:                     r11 = r13.jsx;
+ 1054231:                     r8 = _closure0_slot3;
+ 1054232:                     r10 = r8.ThinDivider;
+ 1054233:                     r8 = {};
+ 1054234:                     r9 = r11.bind(r3)(r10, r8);
+ 1054235: case 272:
+ 1054236:                     r8 = new Array(2);
+ 1054237:                     r8[0] = r9;
+ 1054238:                     r11 = r13.jsx;
+ 1054239:                     r10 = r12.TouchableOpacity;
+ 1054240:                     r9 = {'onPress': null, 'style': null, 'children': null};
+ 1054241:                     r18 = function() { // Original name: onPress, environment: r18
+ 1054242:                         r2 = _closure1_slot2;
+ 1054243:                         r4 = _closure1_slot1;
+ 1054244:                         r0 = 1;
+ 1054245:                         r4 = r4 + r0;
+ 1054246:                         r3 = _closure1_slot0;
+ 1054247:                         r3 = r3.length;
+ 1054248:                         r0 = r4 % r3;
+ 1054249:                         r1 = undefined;
+ 1054250:                         r2 = r2.bind(r1)(r0);
+ 1054251:                         return r1;
+ 1054252:                     };
+ 1054253:                     r9[0] = r18;
+ 1054254:                     r2 = r14 == r2;
+ 1054255:                     r18 = 50;
+ 1054256:                     if(r2) { _fun18316_ip = 318; continue _fun18316 }
+ 1054257: case 315:
+ 1054258:                     r18 = r14;
+ 1054259: case 318:
+ 1054260:                     r14 = {'marginBottom': null, 'alignItems': 'center'};
+ 1054261:                     r14[0] = r18;
+ 1054262:                     r9[1] = r14;
+ 1054263:                     r14 = r13.jsx;
+ 1054264:                     r13 = r12.Text;
+ 1054265:                     r12 = {'style': null, 'children': null};
+ 1054266:                     r18 = {};
+ 1054267:                     r20 = _closure0_slot5;
+ 1054268:                     r21 = r20.subtitle;
+ 1054269:                     r22 = r18;
+ 1054270:                     r20 = copyDataProperties(r23, r22);
+ 1054271:                     r1 = 15;
+ 1054272:                     r18['fontSize'] = r1;
+ 1054273:                     r18['marginTop'] = r0;
+ 1054274:                     r19 = _closure0_slot2;
+ 1054275:                     r19 = r19.default;
+ 1054276:                     r19 = r19.grey3;
+ 1054277:                     r18['color'] = r19;
+ 1054278:                     r0 = 25;
+ 1054279:                     r18['marginHorizontal'] = r0;
+ 1054280:                     r12[0] = r18;
+ 1054281:                     r15 = r17[r15];
+ 1054282:                     r15 = r16 + r15;
+ 1054283:                     r12[1] = r15;
+ 1054284:                     r12 = r14.bind(r3)(r13, r12);
+ 1054285:                     r9[2] = r12;
+ 1054286:                     r9 = r11.bind(r3)(r10, r9);
+ 1054287:                     r8[1] = r9;
+ 1054288:                     r5[1] = r8;
+ 1054289:                     r5 = r7.bind(r3)(r6, r5);
+ 1054290:                     return r5;
+ 1054291:                 }
+ 1054292:             };
+ 1054293:             r8['DynamicTipFootnote'] = r5;
+ 1054294:             r7 = r1.Object;
+ 1054295:             r6 = r7.defineProperty;
+ 1054296:             r5 = {'enumerable': true, 'get': null};
+ 1054297:             r1 = function() { // Original name: get, environment: r2
+ 1054298:                 r0 = _closure0_slot5;
+ 1054299:                 return r0;
+ 1054300:             };
+ 1054301:             r5[1] = r1;
+ 1054302:             r1 = 'styles';
+ 1054303:             r1 = r6.bind(r7)(r8, r1, r5);
+ 1054304:             r1 = r3[r0];
+ 1054305:             r0 = undefined;
+ 1054306:             r6 = r4.bind(r0)(r1);
+ 1054307:             if(!r6) { _fun2448_ip = 126; continue _fun2448 }
+ 1054308: case 115:
+ 1054309:             r5 = r6.__esModule;
+ 1054310:             r1 = r6;
+ 1054311:             if(r5) { _fun2448_ip = 139; continue _fun2448 }
+ 1054312: case 126:
+ 1054313:             r5 = {'default': null};
+ 1054314:             r5[0] = r6;
+ 1054315:             r1 = r5;
+ 1054316: case 139:
+ 1054317:             var _closure0_slot0 = r1;
+ 1054318:             r1 = r3[r1];
+ 1054319:             r1 = r4.bind(r0)(r1);
+ 1054320:             var _closure0_slot1 = r1;
+ 1054321:             r5 = r3[r2];
+ 1054322:             r7 = r4.bind(r0)(r5);
+ 1054323:             if(!r7) { _fun2448_ip = 179; continue _fun2448 }
+ 1054324: case 168:
+ 1054325:             r5 = r7.__esModule;
+ 1054326:             r6 = r7;
+ 1054327:             if(r5) { _fun2448_ip = 192; continue _fun2448 }
+ 1054328: case 179:
+ 1054329:             r5 = {'default': null};
+ 1054330:             r5[0] = r7;
+ 1054331:             r6 = r5;
+ 1054332: case 192:
+ 1054333:             var _closure0_slot2 = r6;
+ 1054334:             r5 = r3[r3];
+ 1054335:             r5 = r4.bind(r0)(r5);
+ 1054336:             var _closure0_slot3 = r5;
+ 1054337:             r3 = r3[r4];
+ 1054338:             r3 = r4.bind(r0)(r3);
+ 1054339:             var _closure0_slot4 = r3;
+ 1054340:             r4 = r1.StyleSheet;
+ 1054341:             r3 = r4.create;
+ 1054342:             r1 = {'subtitle': null};
+ 1054343:             r5 = {'fontSize': 14, 'color': null, 'marginTop': 8, 'textAlign': 'center', 'marginHorizontal': 20, 'fontFamily': null};
+ 1054344:             r7 = r6.default;
+ 1054345:             r7 = r7.grey3;
+ 1054346:             r5[1] = r7;
+ 1054347:             r6 = r6.default;
+ 1054348:             r6 = r6.regularFont;
+ 1054349:             r5[5] = r6;
+ 1054350:             r1[0] = r5;
+ 1054351:             r1 = r3.bind(r4)(r1);
+ 1054352:             var _closure0_slot5 = r1;
+ 1054353:             return r0;
+ 1054354:         }
+ 1054355:     };
+ 1054356:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1054357:     r8 = r0.__d;
+ 1054358:     r7 = 2442;
+ 1054359:     r6 = [1854, 1815, 616, 53, 295, 615, 1563, 1814, 2441, 2443, 2403, 2444, 230];
+ 1054360:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1054361:         _fun2449: for(var _fun2449_ip = 0; ; ) switch(_fun2449_ip) {
+ 1054362: case 0:
+ 1054363:             r3 = a1;
+ 1054364:             r5 = a5;
+ 1054365:             r1 = a6;
+ 1054366:             r4 = function(a0) { // Original name: Option, environment: r2
+ 1054367:                 r1 = a0;
+ 1054368:                 r12 = r1.optionKey;
+ 1054369:                 var _closure1_slot0 = r12;
+ 1054370:                 r11 = r1.accentColor;
+ 1054371:                 r9 = r1.internalState;
+ 1054372:                 var _closure1_slot1 = r9;
+ 1054373:                 r1 = r1.setInternalState;
+ 1054374:                 var _closure1_slot2 = r1;
+ 1054375:                 r0 = undefined;
+ 1054376:                 var _closure1_slot3 = r0;
+ 1054377:                 r1 = _closure0_slot13;
+ 1054378:                 r10 = r1[r12];
+ 1054379:                 _closure1_slot3 = r10;
+ 1054380:                 r6 = _closure0_slot12;
+ 1054381:                 r3 = r6.jsxs;
+ 1054382:                 r7 = _closure0_slot4;
+ 1054383:                 r2 = r7.View;
+ 1054384:                 r1 = {'children': null};
+ 1054385:                 r14 = r6.jsxs;
+ 1054386:                 r13 = r7.View;
+ 1054387:                 r4 = {'style': null, 'children': null};
+ 1054388:                 r15 = {'flexDirection': 'row', 'justifyContent': 'space-between', 'textAlignVertical': 'center', 'alignItems': 'center'};
+ 1054389:                 r4[0] = r15;
+ 1054390:                 r18 = r6.jsx;
+ 1054391:                 r17 = r7.Text;
+ 1054392:                 r15 = {'style': null, 'children': null};
+ 1054393:                 r19 = {'fontSize': 16, 'color': null, 'fontFamily': null, 'marginTop': 15, 'marginBottom': 10};
+ 1054394:                 r19[1] = r11;
+ 1054395:                 r16 = _closure0_slot5;
+ 1054396:                 r20 = r16.default;
+ 1054397:                 r20 = r20.boldFont;
+ 1054398:                 r19[2] = r20;
+ 1054399:                 r15[0] = r19;
+ 1054400:                 r19 = r10.title;
+ 1054401:                 r15[1] = r19;
+ 1054402:                 r17 = r18.bind(r0)(r17, r15);
+ 1054403:                 r15 = new Array(2);
+ 1054404:                 r15[0] = r17;
+ 1054405:                 r19 = r6.jsx;
+ 1054406:                 r18 = r7.TouchableOpacity;
+ 1054407:                 r17 = {'onPress': null, 'children': null};
+ 1054408:                 r20 = function() { // Original name: onPress, environment: r8
+ 1054409:                     r1 = _closure0_slot4;
+ 1054410:                     r4 = r1.Alert;
+ 1054411:                     r3 = r4.alert;
+ 1054412:                     r1 = _closure1_slot3;
+ 1054413:                     r2 = r1.title;
+ 1054414:                     r1 = r1.help;
+ 1054415:                     r1 = r3.bind(r4)(r2, r1);
+ 1054416:                     r0 = undefined;
+ 1054417:                     return r0;
+ 1054418:                 };
+ 1054419:                 r17[0] = r20;
+ 1054420:                 r22 = r6.jsx;
+ 1054421:                 r20 = _closure0_slot1;
+ 1054422:                 r21 = r20.default;
+ 1054423:                 r20 = {'name': 'help-circle', 'size': 22, 'color': null, 'style': null};
+ 1054424:                 r23 = r16.default;
+ 1054425:                 r23 = r23.grey5;
+ 1054426:                 r20[2] = r23;
+ 1054427:                 r23 = {'marginRight': 5};
+ 1054428:                 r20[3] = r23;
+ 1054429:                 r20 = r22.bind(r0)(r21, r20);
+ 1054430:                 r17[1] = r20;
+ 1054431:                 r17 = r19.bind(r0)(r18, r17);
+ 1054432:                 r15[1] = r17;
+ 1054433:                 r4[1] = r15;
+ 1054434:                 r13 = r14.bind(r0)(r13, r4);
+ 1054435:                 r4 = new Array(3);
+ 1054436:                 r4[0] = r13;
+ 1054437:                 r14 = r6.jsx;
+ 1054438:                 r13 = r7.Text;
+ 1054439:                 r7 = {'style': null, 'children': null};
+ 1054440:                 r15 = {'fontSize': 16, 'color': null, 'fontFamily': null};
+ 1054441:                 r17 = r16.default;
+ 1054442:                 r17 = r17.grey3;
+ 1054443:                 r15[1] = r17;
+ 1054444:                 r16 = r16.default;
+ 1054445:                 r16 = r16.regularFont;
+ 1054446:                 r15[2] = r16;
+ 1054447:                 r7[0] = r15;
+ 1054448:                 r15 = r10.description;
+ 1054449:                 r7[1] = r15;
+ 1054450:                 r7 = r14.bind(r0)(r13, r7);
+ 1054451:                 r4[1] = r7;
+ 1054452:                 r7 = r6.jsx;
+ 1054453:                 r5 = _closure0_slot9;
+ 1054454:                 r6 = r5.ScrollableSegmentedControl;
+ 1054455:                 r5 = {'accentColor': null, 'style': null, 'values': null, 'selectedIndex': null, 'onChange': null};
+ 1054456:                 r5[0] = r11;
+ 1054457:                 r11 = {'marginTop': 10};
+ 1054458:                 r5[1] = r11;
+ 1054459:                 r11 = r10.options;
+ 1054460:                 r5[2] = r11;
+ 1054461:                 r11 = r10.options;
+ 1054462:                 r10 = r11.indexOf;
+ 1054463:                 r9 = r9[r12];
+ 1054464:                 r9 = r10.bind(r11)(r9);
+ 1054465:                 r5[3] = r9;
+ 1054466:                 r8 = function(a0) { // Original name: onChange, environment: r8
+ 1054467:                     r2 = _closure1_slot2;
+ 1054468:                     r1 = {};
+ 1054469:                     r6 = _closure1_slot1;
+ 1054470:                     r7 = r1;
+ 1054471:                     r4 = copyDataProperties(r8, r7);
+ 1054472:                     r4 = _closure1_slot0;
+ 1054473:                     r3 = _closure1_slot3;
+ 1054474:                     r5 = r3.options;
+ 1054475:                     r3 = a0;
+ 1054476:                     r3 = r5[r3];
+ 1054477:                     r1[4] = r3;
+ 1054478:                     r0 = undefined;
+ 1054479:                     r1 = r2.bind(r0)(r1);
+ 1054480:                     return r0;
+ 1054481:                 };
  1054482:                 r5[4] = r8;
  1054483:                 r5 = r7.bind(r0)(r6, r5);
  1054484:                 r4[2] = r5;
@@ -3103,6 +3615,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### ParquetSettingsScreen — source lines 1056940–1057342
 
 ~~~text
+ 1056420:                     r10 = {'ref': null, 'horizontal': true, 'showsHorizontalScrollIndicator': false, 'contentContainerStyle': null, 'onScroll': null, 'onContentSizeChange': null, 'onLayout': null, 'scrollEventThrottle': 16, 'children': null};
+ 1056421:                     r10[0] = r17;
+ 1056422:                     r0 = 1;
+ 1056423:                     r2 = r0;
+ 1056424:                     if(!r11) { _fun18329_ip = 1366; continue _fun18329 }
+ 1056425: case 1364:
+ 1056426:                     r2 = 0;
+ 1056427: case 1366:
+ 1056428:                     r17 = function(a0) { // Original name: handleScroll, environment: r21
+ 1056429:                         r1 = a0;
+ 1056430:                         r1 = r1.nativeEvent;
+ 1056431:                         r2 = r1.contentOffset;
+ 1056432:                         r1 = r1.layoutMeasurement;
+ 1056433:                         r5 = _closure1_slot14;
+ 1056434:                         r4 = r2.x;
+ 1056435:                         r5['current'] = r4;
+ 1056436:                         r3 = _closure1_slot22;
+ 1056437:                         r2 = r2.x;
+ 1056438:                         r1 = r1.width;
+ 1056439:                         r0 = undefined;
+ 1056440:                         r1 = r3.bind(r0)(r2, r1);
+ 1056441:                         return r0;
+ 1056442:                     };
+ 1056443:                     r18 = {'flexGrow': null};
+ 1056444:                     r18[0] = r2;
+ 1056445:                     r10[3] = r18;
+ 1056446:                     r10[4] = r17;
+ 1056447:                     r17 = function(a0) { // Original name: onContentSizeChange, environment: r21
+ 1056448:                         _fun28225: for(var _fun28225_ip = 0; ; ) switch(_fun28225_ip) {
+ 1056449: case 0:
+ 1056450:                             r4 = _closure1_slot19;
+ 1056451:                             r3 = _closure1_slot0;
+ 1056452:                             r3 = r3.length;
+ 1056453:                             r7 = r4 * r3;
+ 1056454:                             r1 = _closure1_slot17;
+ 1056455:                             if(!r1) { _fun28225_ip = 90; continue _fun28225 }
+ 1056456: case 27:
+ 1056457:                             r3 = _closure1_slot15;
+ 1056458:                             r3 = r3.current;
+ 1056459:                             if(r3) { _fun28225_ip = 90; continue _fun28225 }
+ 1056460: case 39:
+ 1056461:                             r4 = a0;
+ 1056462:                             r3 = global;
+ 1056463:                             r6 = r3.Math;
+ 1056464:                             r5 = r6.abs;
+ 1056465:                             r4 = r4 - r7;
+ 1056466:                             r4 = r5.bind(r6)(r4);
+ 1056467:                             r0 = 1;
+ 1056468:                             if(!(r4 < r0)) { _fun28225_ip = 90; continue _fun28225 }
+ 1056469: case 72:
+ 1056470:                             r3 = r3.requestAnimationFrame;
+ 1056471:                             r1 = undefined;
+ 1056472:                             r2 = function() { // Environment: r2
+ 1056473:                                 r4 = _closure1_slot20;
+ 1056474:                                 r3 = _closure1_slot1;
+ 1056475:                                 r0 = false;
+ 1056476:                                 r1 = undefined;
+ 1056477:                                 r3 = r4.bind(r1)(r3, r0);
+ 1056478:                                 r2 = _closure1_slot15;
+ 1056479:                                 r0 = true;
+ 1056480:                                 r2['current'] = r0;
+ 1056481:                                 return r1;
+ 1056482:                             };
+ 1056483:                             r2 = r3.bind(r1)(r2);
+ 1056484: case 90:
+ 1056485:                             r1 = undefined;
+ 1056486:                             return r1;
+ 1056487:                         }
+ 1056488:                     };
+ 1056489:                     r10[5] = r17;
+ 1056490:                     r17 = function(a0) { // Original name: onLayout, environment: r21
+ 1056491:                         r2 = _closure1_slot7;
+ 1056492:                         r1 = a0;
+ 1056493:                         r1 = r1.nativeEvent;
+ 1056494:                         r1 = r1.layout;
+ 1056495:                         r1 = r1.width;
+ 1056496:                         r0 = undefined;
+ 1056497:                         r1 = r2.bind(r0)(r1);
+ 1056498:                         return r1;
+ 1056499:                     };
+ 1056500:                     r10[6] = r17;
+ 1056501:                     if(r5) { _fun18329_ip = 1474; continue _fun18329 }
+ 1056502: case 1410:
+ 1056503:                     r25 = r16.jsx;
+ 1056504:                     r18 = r27.View;
+ 1056505:                     r17 = {'pointerEvents': 'none', 'style': null, 'children': null};
+ 1056506:                     r26 = {'flexDirection': 'row', 'opacity': 0, 'alignSelf': 'flex-start'};
+ 1056507:                     r17[1] = r26;
+ 1056508:                     r28 = r30.map;
+ 1056509:                     r26 = function(a0, a1) { // Environment: r21
+ 1056510:                         r6 = a1;
+ 1056511:                         var _closure2_slot0 = r6;
+ 1056512:                         r5 = _closure0_slot4;
+ 1056513:                         r4 = r5.jsx;
+ 1056514:                         r1 = _closure0_slot2;
+ 1056515:                         r3 = r1.View;
+ 1056516:                         r2 = {'style': null, 'children': null};
+ 1056517:                         r7 = {'paddingVertical': null, 'paddingHorizontal': null, 'flexDirection': 'row', 'alignItems': 'center'};
+ 1056518:                         r0 = _closure0_slot6;
+ 1056519:                         r7[0] = r0;
+ 1056520:                         r0 = _closure0_slot5;
+ 1056521:                         r7[1] = r0;
+ 1056522:                         r2[0] = r7;
+ 1056523:                         r7 = r5.jsx;
+ 1056524:                         r5 = r1.Text;
+ 1056525:                         r1 = {'onLayout': null, 'style': null, 'children': null};
+ 1056526:                         r8 = function(a0) { // Original name: onLayout, environment: r8
+ 1056527:                             _fun34892: for(var _fun34892_ip = 0; ; ) switch(_fun34892_ip) {
+ 1056528: case 0:
+ 1056529:                                 r1 = _closure1_slot23;
+ 1056530:                                 r4 = _closure2_slot0;
+ 1056531:                                 r3 = a0;
+ 1056532:                                 r3 = r3.nativeEvent;
+ 1056533:                                 r3 = r3.layout;
+ 1056534:                                 r3 = r3.width;
+ 1056535:                                 if(!(typeof r1 !== 'object')) { _fun34892_ip = 49; continue _fun34892 }
+ 1056536: case 41:
+ 1056537:                                 r5 = 'Trying to call a non-function';
+ 1056538:                                 r1 = throwTypeError(r6);
+ 1056539: case 49:
+ 1056540:                                 var _closure3_slot0 = r4;
+ 1056541:                                 var _closure3_slot1 = r3;
+ 1056542:                                 r2 = _closure1_slot5;
+ 1056543:                                 r0 = undefined;
+ 1056544:                                 r1 = function(a0) { // Environment: r1
+ 1056545:                                     _fun34890: for(var _fun34890_ip = 0; ; ) switch(_fun34890_ip) {
+ 1056546: case 0:
+ 1056547:                                         r1 = a0;
+ 1056548:                                         r4 = _closure3_slot0;
+ 1056549:                                         r7 = r1[r4];
+ 1056550:                                         if(!r7) { _fun34890_ip = 58; continue _fun34890 }
+ 1056551: case 17:
+ 1056552:                                         r2 = global;
+ 1056553:                                         r6 = r2.Math;
+ 1056554:                                         r5 = r6.abs;
+ 1056555:                                         r2 = _closure3_slot1;
+ 1056556:                                         r2 = r7 - r2;
+ 1056557:                                         r2 = r5.bind(r6)(r2);
+ 1056558:                                         r0 = 0.1;
+ 1056559:                                         if(!(!(r2 < r0))) { _fun34890_ip = 81; continue _fun34890 }
+ 1056560: case 58:
+ 1056561:                                         r2 = {};
+ 1056562:                                         r9 = r2;
+ 1056563:                                         r8 = r1;
+ 1056564:                                         r5 = copyDataProperties(r10, r9);
+ 1056565:                                         r3 = _closure3_slot1;
+ 1056566:                                         r2[4] = r3;
+ 1056567:                                         return r2;
+ 1056568: case 81:
+ 1056569:                                         return r1;
+ 1056570:                                     }
+ 1056571:                                 };
+ 1056572:                                 r1 = r2.bind(r0)(r1);
+ 1056573:                                 return r0;
+ 1056574:                             }
+ 1056575:                         };
+ 1056576:                         r1[0] = r8;
+ 1056577:                         r8 = {'fontSize': 14, 'fontWeight': '600'};
+ 1056578:                         r1[1] = r8;
+ 1056579:                         r8 = a0;
+ 1056580:                         r1[2] = r8;
+ 1056581:                         r0 = undefined;
+ 1056582:                         r1 = r7.bind(r0)(r5, r1);
+ 1056583:                         r2[1] = r1;
+ 1056584:                         r1 = global;
+ 1056585:                         r1 = r1.HermesInternal;
+ 1056586:                         r5 = r1.concat;
+ 1056587:                         r1 = 'm-';
+ 1056588:                         r1 = r5.bind(r1)(r6);
+ 1056589:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1056590:                         return r1;
+ 1056591:                     };
+ 1056592:                     r26 = r28.bind(r30)(r26);
+ 1056593:                     r17[2] = r26;
+ 1056594:                     r17 = r25.bind(r3)(r18, r17);
+ 1056595:                     _fun18329_ip = 1617; continue _fun18329;
+ 1056596: case 1474:
+ 1056597:                     r26 = r16.jsxs;
+ 1056598:                     r25 = r27.View;
+ 1056599:                     if(!r11) { _fun18329_ip = 1489; continue _fun18329 }
+ 1056600: case 1487:
+ 1056601:                     r0 = 0;
+ 1056602: case 1489:
+ 1056603:                     r18 = {'style': null, 'children': null};
+ 1056604:                     r28 = {'flexDirection': 'row', 'flexGrow': null};
+ 1056605:                     r28[1] = r0;
+ 1056606:                     r18[0] = r28;
+ 1056607:                     r29 = r16.jsx;
+ 1056608:                     r27 = r27.Animated;
+ 1056609:                     r28 = r27.View;
+ 1056610:                     r27 = {'style': null};
+ 1056611:                     r31 = {'position': 'absolute', 'top': 0, 'bottom': 0, 'width': null, 'backgroundColor': null, 'borderRadius': 6, 'transform': null};
+ 1056612:                     r31[3] = r33;
+ 1056613:                     r31[4] = r19;
+ 1056614:                     r33 = {'translateX': null};
+ 1056615:                     r33[0] = r32;
+ 1056616:                     r32 = new Array(1);
+ 1056617:                     r32[0] = r33;
+ 1056618:                     r31[6] = r32;
+ 1056619:                     r27[0] = r31;
+ 1056620:                     r28 = r29.bind(r3)(r28, r27);
+ 1056621:                     r27 = new Array(2);
+ 1056622:                     r27[0] = r28;
+ 1056623:                     r29 = r30.map;
+ 1056624:                     r28 = function(a0, a1) { // Environment: r21
+ 1056625:                         r4 = a0;
+ 1056626:                         r13 = a1;
+ 1056627:                         var _closure2_slot0 = r13;
+ 1056628:                         r9 = _closure0_slot4;
+ 1056629:                         r3 = r9.jsx;
+ 1056630:                         r5 = _closure0_slot2;
+ 1056631:                         r2 = r5.TouchableOpacity;
+ 1056632:                         r1 = {'activeOpacity': 0.7, 'onPress': null, 'style': null, 'children': null};
+ 1056633:                         r6 = function() { // Original name: onPress, environment: r6
+ 1056634:                             r3 = _closure1_slot8;
+ 1056635:                             r2 = _closure2_slot0;
+ 1056636:                             r0 = undefined;
+ 1056637:                             r3 = r3.bind(r0)(r2);
+ 1056638:                             r3 = _closure1_slot21;
+ 1056639:                             r3 = r3.bind(r0)(r2);
+ 1056640:                             r1 = _closure1_slot2;
+ 1056641:                             r1 = r1.bind(r0)(r2);
+ 1056642:                             return r0;
+ 1056643:                         };
+ 1056644:                         r1[1] = r6;
+ 1056645:                         r6 = {'width': null, 'minWidth': null, 'alignItems': 'center', 'justifyContent': 'center'};
+ 1056646:                         r12 = _closure1_slot19;
+ 1056647:                         r6[0] = r12;
+ 1056648:                         r6[1] = r12;
+ 1056649:                         r1[2] = r6;
+ 1056650:                         r7 = r9.jsx;
+ 1056651:                         r6 = r5.View;
+ 1056652:                         r5 = {'style': null, 'children': null};
+ 1056653:                         r10 = {'width': '100%', 'paddingVertical': null, 'paddingHorizontal': null};
+ 1056654:                         r0 = _closure0_slot6;
+ 1056655:                         r10[1] = r0;
+ 1056656:                         r0 = _closure0_slot5;
+ 1056657:                         r10[2] = r0;
+ 1056658:                         r5[0] = r10;
+ 1056659:                         r10 = r9.jsx;
+ 1056660:                         r9 = _closure0_slot7;
+ 1056661:                         r8 = {'slideAnim': null, 'x': null, 'width': null, 'accentColor': null, 'children': null};
+ 1056662:                         r14 = _closure1_slot16;
+ 1056663:                         r8[0] = r14;
+ 1056664:                         r13 = r13 * r12;
+ 1056665:                         r8[1] = r13;
+ 1056666:                         r8[2] = r12;
+ 1056667:                         r11 = _closure1_slot3;
+ 1056668:                         r8[3] = r11;
+ 1056669:                         r8[4] = r4;
+ 1056670:                         r0 = undefined;
+ 1056671:                         r8 = r10.bind(r0)(r9, r8);
+ 1056672:                         r5[1] = r8;
+ 1056673:                         r5 = r7.bind(r0)(r6, r5);
+ 1056674:                         r1[3] = r5;
+ 1056675:                         r1 = r3.bind(r0)(r2, r1, r4);
+ 1056676:                         return r1;
+ 1056677:                     };
+ 1056678:                     r28 = r29.bind(r30)(r28);
+ 1056679:                     r27[1] = r28;
+ 1056680:                     r18[1] = r27;
+ 1056681:                     r17 = r26.bind(r3)(r25, r18);
+ 1056682: case 1617:
+ 1056683:                     r10[8] = r17;
+ 1056684:                     r13 = r14.bind(r3)(r13, r10);
+ 1056685:                     r10 = new Array(2);
+ 1056686:                     r10[0] = r13;
+ 1056687:                     if(!r11) { _fun18329_ip = 1791; continue _fun18329 }
+ 1056688: case 1641:
+ 1056689:                     r14 = r16.jsxs;
+ 1056690:                     r13 = r16.Fragment;
+ 1056691:                     r17 = r16.jsx;
+ 1056692:                     r18 = _closure0_slot8;
+ 1056693:                     r15 = {'visible': null, 'direction': 'left', 'onPress': null, 'iconColor': null};
+ 1056694:                     r15[0] = r23;
+ 1056695:                     r23 = function() { // Original name: onPress, environment: r21
+ 1056696:                         _fun28229: for(var _fun28229_ip = 0; ; ) switch(_fun28229_ip) {
+ 1056697: case 0:
+ 1056698:                             r1 = _closure1_slot13;
+ 1056699:                             r4 = r1.current;
+ 1056700:                             r0 = null;
+ 1056701:                             r0 = r4 == r0;
+ 1056702:                             r1 = undefined;
+ 1056703:                             if(r0) { _fun28229_ip = 44; continue _fun28229 }
+ 1056704: case 23:
+ 1056705:                             r3 = r4.scrollTo;
+ 1056706:                             r2 = {'x': 0, 'animated': true};
+ 1056707:                             r1 = r3.bind(r4)(r2);
+ 1056708: case 44:
+ 1056709:                             return r1;
+ 1056710:                         }
+ 1056711:                     };
+ 1056712:                     r15[2] = r23;
+ 1056713:                     r23 = r19;
+ 1056714:                     if(r24) { _fun18329_ip = 1701; continue _fun18329 }
+ 1056715: case 1690:
+ 1056716:                     r24 = r12.default;
+ 1056717:                     r23 = r24.grey5;
+ 1056718: case 1701:
+ 1056719:                     r15[3] = r23;
+ 1056720:                     r17 = r17.bind(r3)(r18, r15);
+ 1056721:                     r15 = new Array(2);
+ 1056722:                     r15[0] = r17;
+ 1056723:                     r17 = r16.jsx;
+ 1056724:                     r16 = {'visible': null, 'direction': 'right', 'onPress': null, 'iconColor': null};
+ 1056725:                     r16[0] = r22;
+ 1056726:                     r21 = function() { // Original name: onPress, environment: r21
+ 1056727:                         _fun28230: for(var _fun28230_ip = 0; ; ) switch(_fun28230_ip) {
+ 1056728: case 0:
+ 1056729:                             r1 = _closure1_slot13;
+ 1056730:                             r4 = r1.current;
+ 1056731:                             r0 = null;
+ 1056732:                             r0 = r4 == r0;
+ 1056733:                             r1 = undefined;
+ 1056734:                             if(r0) { _fun28230_ip = 40; continue _fun28230 }
+ 1056735: case 23:
+ 1056736:                             r3 = r4.scrollToEnd;
+ 1056737:                             r2 = {'animated': true};
+ 1056738:                             r1 = r3.bind(r4)(r2);
+ 1056739: case 40:
+ 1056740:                             return r1;
+ 1056741:                         }
+ 1056742:                     };
+ 1056743:                     r16[2] = r21;
+ 1056744:                     if(r20) { _fun18329_ip = 1761; continue _fun18329 }
+ 1056745: case 1750:
+ 1056746:                     r12 = r12.default;
+ 1056747:                     r19 = r12.grey5;
+ 1056748: case 1761:
+ 1056749:                     r12 = {'children': null};
+ 1056750:                     r16[3] = r19;
+ 1056751:                     r16 = r17.bind(r3)(r18, r16);
+ 1056752:                     r15[1] = r16;
+ 1056753:                     r12[0] = r15;
+ 1056754:                     r11 = r14.bind(r3)(r13, r12);
+ 1056755: case 1791:
+ 1056756:                     r10[1] = r11;
+ 1056757:                     r7[2] = r10;
+ 1056758:                     r7 = r9.bind(r3)(r8, r7);
+ 1056759:                     return r7;
+ 1056760:                 }
+ 1056761:             };
+ 1056762:             r6['ScrollableSegmentedControl'] = r5;
+ 1056763:             r5 = r3[r0];
+ 1056764:             r1 = undefined;
+ 1056765:             r7 = r4.bind(r1)(r5);
+ 1056766:             if(!r7) { _fun2450_ip = 96; continue _fun2450 }
+ 1056767: case 85:
+ 1056768:             r6 = r7.__esModule;
+ 1056769:             r5 = r7;
+ 1056770:             if(r6) { _fun2450_ip = 109; continue _fun2450 }
+ 1056771: case 96:
+ 1056772:             r6 = {'default': null};
+ 1056773:             r6[0] = r7;
+ 1056774:             r5 = r6;
+ 1056775: case 109:
+ 1056776:             var _closure0_slot0 = r5;
+ 1056777:             r5 = r3[r1];
+ 1056778:             r5 = r4.bind(r1)(r5);
+ 1056779:             var _closure0_slot1 = r5;
+ 1056780:             r5 = r3[r2];
+ 1056781:             r5 = r4.bind(r1)(r5);
+ 1056782:             var _closure0_slot2 = r5;
+ 1056783:             r5 = r3[r3];
+ 1056784:             r7 = r4.bind(r1)(r5);
+ 1056785:             if(!r7) { _fun2450_ip = 162; continue _fun2450 }
+ 1056786: case 151:
+ 1056787:             r6 = r7.__esModule;
+ 1056788:             r5 = r7;
+ 1056789:             if(r6) { _fun2450_ip = 175; continue _fun2450 }
+ 1056790: case 162:
+ 1056791:             r6 = {'default': null};
+ 1056792:             r6[0] = r7;
+ 1056793:             r5 = r6;
+ 1056794: case 175:
+ 1056795:             var _closure0_slot3 = r5;
+ 1056796:             r3 = r3[r4];
+ 1056797:             r3 = r4.bind(r1)(r3);
+ 1056798:             var _closure0_slot4 = r3;
+ 1056799:             r0 = 10;
+ 1056800:             var _closure0_slot5 = r0;
+ 1056801:             r0 = 8;
+ 1056802:             var _closure0_slot6 = r0;
+ 1056803:             return r1;
+ 1056804:         }
+ 1056805:     };
+ 1056806:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1056807:     r8 = r0.__d;
+ 1056808:     r7 = 2444;
+ 1056809:     r6 = [1854, 1815, 616, 53, 295, 615, 1563, 2441, 2443, 2403, 230];
+ 1056810:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1056811:         _fun2451: for(var _fun2451_ip = 0; ; ) switch(_fun2451_ip) {
+ 1056812: case 0:
+ 1056813:             r3 = a1;
+ 1056814:             r5 = a5;
+ 1056815:             r1 = a6;
+ 1056816:             r4 = function(a0) { // Original name: Option, environment: r2
+ 1056817:                 r1 = a0;
+ 1056818:                 r12 = r1.optionKey;
+ 1056819:                 var _closure1_slot0 = r12;
+ 1056820:                 r11 = r1.accentColor;
+ 1056821:                 r9 = r1.internalState;
+ 1056822:                 var _closure1_slot1 = r9;
+ 1056823:                 r1 = r1.setInternalState;
+ 1056824:                 var _closure1_slot2 = r1;
+ 1056825:                 r0 = undefined;
+ 1056826:                 var _closure1_slot3 = r0;
+ 1056827:                 r1 = _closure0_slot11;
+ 1056828:                 r10 = r1[r12];
+ 1056829:                 _closure1_slot3 = r10;
+ 1056830:                 r6 = _closure0_slot10;
+ 1056831:                 r3 = r6.jsxs;
+ 1056832:                 r7 = _closure0_slot4;
+ 1056833:                 r2 = r7.View;
+ 1056834:                 r1 = {'children': null};
+ 1056835:                 r14 = r6.jsxs;
+ 1056836:                 r13 = r7.View;
+ 1056837:                 r4 = {'style': null, 'children': null};
+ 1056838:                 r15 = {'flexDirection': 'row', 'justifyContent': 'space-between', 'alignItems': 'center'};
+ 1056839:                 r4[0] = r15;
+ 1056840:                 r18 = r6.jsx;
+ 1056841:                 r17 = r7.Text;
+ 1056842:                 r15 = {'style': null, 'children': null};
+ 1056843:                 r19 = {'fontSize': 16, 'color': null, 'fontFamily': null, 'marginTop': 15, 'marginBottom': 10};
+ 1056844:                 r19[1] = r11;
+ 1056845:                 r16 = _closure0_slot5;
+ 1056846:                 r20 = r16.default;
+ 1056847:                 r20 = r20.boldFont;
+ 1056848:                 r19[2] = r20;
+ 1056849:                 r15[0] = r19;
+ 1056850:                 r19 = r10.title;
+ 1056851:                 r15[1] = r19;
+ 1056852:                 r17 = r18.bind(r0)(r17, r15);
+ 1056853:                 r15 = new Array(2);
+ 1056854:                 r15[0] = r17;
+ 1056855:                 r19 = r6.jsx;
+ 1056856:                 r18 = r7.TouchableOpacity;
+ 1056857:                 r17 = {'onPress': null, 'children': null};
+ 1056858:                 r20 = function() { // Original name: onPress, environment: r8
+ 1056859:                     r1 = _closure0_slot4;
+ 1056860:                     r4 = r1.Alert;
+ 1056861:                     r3 = r4.alert;
+ 1056862:                     r1 = _closure1_slot3;
+ 1056863:                     r2 = r1.title;
+ 1056864:                     r1 = r1.help;
+ 1056865:                     r1 = r3.bind(r4)(r2, r1);
+ 1056866:                     r0 = undefined;
+ 1056867:                     return r0;
+ 1056868:                 };
+ 1056869:                 r17[0] = r20;
+ 1056870:                 r22 = r6.jsx;
+ 1056871:                 r20 = _closure0_slot1;
+ 1056872:                 r21 = r20.default;
+ 1056873:                 r20 = {'name': 'help-circle', 'size': 22, 'color': null, 'style': null};
+ 1056874:                 r23 = r16.default;
+ 1056875:                 r23 = r23.grey5;
+ 1056876:                 r20[2] = r23;
+ 1056877:                 r23 = {'marginRight': 5};
+ 1056878:                 r20[3] = r23;
+ 1056879:                 r20 = r22.bind(r0)(r21, r20);
+ 1056880:                 r17[1] = r20;
+ 1056881:                 r17 = r19.bind(r0)(r18, r17);
+ 1056882:                 r15[1] = r17;
+ 1056883:                 r4[1] = r15;
+ 1056884:                 r13 = r14.bind(r0)(r13, r4);
+ 1056885:                 r4 = new Array(3);
+ 1056886:                 r4[0] = r13;
+ 1056887:                 r14 = r6.jsx;
+ 1056888:                 r13 = r7.Text;
+ 1056889:                 r7 = {'style': null, 'children': null};
+ 1056890:                 r15 = {'fontSize': 16, 'color': null, 'fontFamily': null};
+ 1056891:                 r17 = r16.default;
+ 1056892:                 r17 = r17.grey3;
+ 1056893:                 r15[1] = r17;
+ 1056894:                 r16 = r16.default;
+ 1056895:                 r16 = r16.regularFont;
+ 1056896:                 r15[2] = r16;
+ 1056897:                 r7[0] = r15;
+ 1056898:                 r15 = r10.description;
+ 1056899:                 r7[1] = r15;
+ 1056900:                 r7 = r14.bind(r0)(r13, r7);
+ 1056901:                 r4[1] = r7;
+ 1056902:                 r7 = r6.jsx;
+ 1056903:                 r5 = _closure0_slot8;
+ 1056904:                 r6 = r5.ScrollableSegmentedControl;
+ 1056905:                 r5 = {'accentColor': null, 'style': null, 'values': null, 'selectedIndex': null, 'onChange': null};
+ 1056906:                 r5[0] = r11;
+ 1056907:                 r11 = {'marginTop': 10};
+ 1056908:                 r5[1] = r11;
+ 1056909:                 r11 = r10.options;
+ 1056910:                 r5[2] = r11;
+ 1056911:                 r11 = r10.options;
+ 1056912:                 r10 = r11.indexOf;
+ 1056913:                 r9 = r9[r12];
+ 1056914:                 r9 = r10.bind(r11)(r9);
+ 1056915:                 r5[3] = r9;
+ 1056916:                 r8 = function(a0) { // Original name: onChange, environment: r8
+ 1056917:                     r2 = _closure1_slot2;
+ 1056918:                     r1 = {};
+ 1056919:                     r6 = _closure1_slot1;
+ 1056920:                     r7 = r1;
+ 1056921:                     r4 = copyDataProperties(r8, r7);
+ 1056922:                     r4 = _closure1_slot0;
+ 1056923:                     r3 = _closure1_slot3;
+ 1056924:                     r5 = r3.options;
+ 1056925:                     r3 = a0;
+ 1056926:                     r3 = r5[r3];
+ 1056927:                     r1[4] = r3;
+ 1056928:                     r0 = undefined;
+ 1056929:                     r1 = r2.bind(r0)(r1);
+ 1056930:                     return r0;
+ 1056931:                 };
  1056932:                 r5[4] = r8;
  1056933:                 r5 = r7.bind(r0)(r6, r5);
  1056934:                 r4[2] = r5;
@@ -3519,6 +4543,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### ExportScreen — source lines 1374671–1375091
 
 ~~~text
+ 1374151:                     r3 = r1.jsx;
+ 1374152:                     r1 = _closure0_slot4;
+ 1374153:                     r2 = r1.View;
+ 1374154:                     r1 = {'style': null, 'children': null};
+ 1374155:                     r6 = {'paddingHorizontal': 20};
+ 1374156:                     r1[0] = r6;
+ 1374157:                     r6 = _closure0_slot11;
+ 1374158:                     r8 = r6.namingOptions;
+ 1374159:                     r7 = r8.map;
+ 1374160:                     r6 = function(a0, a1) { // Environment: r4
+ 1374161:                         _fun29978: for(var _fun29978_ip = 0; ; ) switch(_fun29978_ip) {
+ 1374162: case 0:
+ 1374163:                             r12 = a0;
+ 1374164:                             var _closure2_slot0 = r12;
+ 1374165:                             r10 = _closure0_slot15;
+ 1374166:                             r4 = r10.jsx;
+ 1374167:                             r5 = _closure0_slot4;
+ 1374168:                             r3 = r5.TouchableOpacity;
+ 1374169:                             r2 = {'disabled': null, 'onPress': null, 'children': null};
+ 1374170:                             r7 = _closure1_slot2;
+ 1374171:                             r0 = false;
+ 1374172:                             r0 = r7 !== r0;
+ 1374173:                             r2[0] = r0;
+ 1374174:                             r6 = function() { // Original name: onPress, environment: r6
+ 1374175:                                 _fun35741: for(var _fun35741_ip = 0; ; ) switch(_fun35741_ip) {
+ 1374176: case 0:
+ 1374177:                                     r4 = _closure2_slot0;
+ 1374178:                                     r6 = r4.id;
+ 1374179:                                     r5 = r6.indexOf;
+ 1374180:                                     r4 = 'AGGREGATION_OPTION';
+ 1374181:                                     r4 = r5.bind(r6)(r4);
+ 1374182:                                     r0 = -1;
+ 1374183:                                     if(!(r4 !== r0)) { _fun35741_ip = 57; continue _fun35741 }
+ 1374184: case 36:
+ 1374185:                                     r4 = _closure1_slot3;
+ 1374186:                                     r5 = r4.format;
+ 1374187:                                     r4 = '.csv';
+ 1374188:                                     if(!(r5 === r4)) { _fun35741_ip = 170; continue _fun35741 }
+ 1374189: case 57:
+ 1374190:                                     r5 = _closure1_slot6;
+ 1374191:                                     r2 = null;
+ 1374192:                                     if(!(r5 != r2)) { _fun35741_ip = 88; continue _fun35741 }
+ 1374193: case 70:
+ 1374194:                                     r5 = _closure1_slot4;
+ 1374195:                                     r1 = undefined;
+ 1374196:                                     r3 = function(a0) { // Environment: r3
+ 1374197:                                         r0 = {};
+ 1374198:                                         r2 = a0;
+ 1374199:                                         r3 = r0;
+ 1374200:                                         r1 = copyDataProperties(r4, r3);
+ 1374201:                                         r1 = _closure2_slot0;
+ 1374202:                                         r1 = r1.id;
+ 1374203:                                         r0['name'] = r1;
+ 1374204:                                         return r0;
+ 1374205:                                     };
+ 1374206:                                     r3 = r5.bind(r1)(r3);
+ 1374207:                                     return r1;
+ 1374208: case 88:
+ 1374209:                                     r5 = _closure0_slot8;
+ 1374210:                                     r7 = r5.subscriptionNag;
+ 1374211:                                     r6 = _closure1_slot1;
+ 1374212:                                     r13 = _closure1_slot0;
+ 1374213:                                     r4 = _closure0_slot6;
+ 1374214:                                     r9 = r4.i18n;
+ 1374215:                                     r8 = r9.t;
+ 1374216:                                     r4 = 'exportScreen.customFileNames';
+ 1374217:                                     r11 = r8.bind(r9)(r4);
+ 1374218:                                     r3 = _closure0_slot6;
+ 1374219:                                     r9 = r3.i18n;
+ 1374220:                                     r8 = r9.t;
+ 1374221:                                     r3 = 'exportScreen.customFileNamesMessage';
+ 1374222:                                     r10 = r8.bind(r9)(r3);
+ 1374223:                                     r1 = undefined;
+ 1374224:                                     r15 = undefined;
+ 1374225:                                     r14 = r6;
+ 1374226:                                     r12 = null;
+ 1374227:                                     r3 = r16[r7](r15, r14, r13, r12, r11, r10);
+ 1374228:                                     return r1;
+ 1374229: case 170:
+ 1374230:                                     r4 = _closure0_slot4;
+ 1374231:                                     r6 = r4.Alert;
+ 1374232:                                     r5 = r6.alert;
+ 1374233:                                     r4 = _closure0_slot6;
+ 1374234:                                     r8 = r4.i18n;
+ 1374235:                                     r7 = r8.t;
+ 1374236:                                     r4 = 'exportScreen.incompatibleNamingPattern';
+ 1374237:                                     r4 = r7.bind(r8)(r4);
+ 1374238:                                     r3 = _closure0_slot6;
+ 1374239:                                     r8 = r3.i18n;
+ 1374240:                                     r7 = r8.t;
+ 1374241:                                     r3 = 'exportScreen.incompatibleNamingPatternMessage';
+ 1374242:                                     r3 = r7.bind(r8)(r3);
+ 1374243:                                     r3 = r5.bind(r6)(r4, r3);
+ 1374244:                                     r1 = undefined;
+ 1374245:                                     return r1;
+ 1374246:                                 }
+ 1374247:                             };
+ 1374248:                             r2[1] = r6;
+ 1374249:                             r7 = r10.jsxs;
+ 1374250:                             r6 = r5.View;
+ 1374251:                             r5 = {'style': null, 'children': null};
+ 1374252:                             r8 = {'flexDirection': 'row', 'alignItems': 'center', 'marginBottom': 5};
+ 1374253:                             r5[0] = r8;
+ 1374254:                             r13 = r10.jsx;
+ 1374255:                             r8 = _closure0_slot1;
+ 1374256:                             r11 = r8.default;
+ 1374257:                             r8 = {'style': null, 'name': null, 'size': 36, 'color': null};
+ 1374258:                             r14 = {'marginRight': 10};
+ 1374259:                             r8[0] = r14;
+ 1374260:                             r14 = _closure1_slot3;
+ 1374261:                             r17 = r14.name;
+ 1374262:                             r16 = r12.id;
+ 1374263:                             r15 = 'ellipse-outline';
+ 1374264:                             if(!(r17 === r16)) { _fun29978_ip = 153; continue _fun29978 }
+ 1374265: case 149:
+ 1374266:                             r15 = 'checkmark-circle';
+ 1374267: case 153:
+ 1374268:                             r8[1] = r15;
+ 1374269:                             r15 = r14.name;
+ 1374270:                             r14 = r12.id;
+ 1374271:                             if(!(r15 !== r14)) { _fun29978_ip = 188; continue _fun29978 }
+ 1374272: case 171:
+ 1374273:                             r14 = _closure0_slot5;
+ 1374274:                             r14 = r14.default;
+ 1374275:                             r14 = r14.grey5;
+ 1374276:                             _fun29978_ip = 192; continue _fun29978;
+ 1374277: case 188:
+ 1374278:                             r14 = _closure1_slot5;
+ 1374279: case 192:
+ 1374280:                             r1 = a1;
+ 1374281:                             r8[3] = r14;
+ 1374282:                             r0 = undefined;
+ 1374283:                             r11 = r13.bind(r0)(r11, r8);
+ 1374284:                             r8 = new Array(2);
+ 1374285:                             r8[0] = r11;
+ 1374286:                             r11 = r10.jsx;
+ 1374287:                             r10 = _closure0_slot24;
+ 1374288:                             r9 = {'option': null};
+ 1374289:                             r9[0] = r12;
+ 1374290:                             r9 = r11.bind(r0)(r10, r9);
+ 1374291:                             r8[1] = r9;
+ 1374292:                             r5[1] = r8;
+ 1374293:                             r5 = r7.bind(r0)(r6, r5);
+ 1374294:                             r2[2] = r5;
+ 1374295:                             r1 = r4.bind(r0)(r3, r2, r1);
+ 1374296:                             return r1;
+ 1374297:                         }
+ 1374298:                     };
+ 1374299:                     r6 = r7.bind(r8)(r6);
+ 1374300:                     r1[1] = r6;
+ 1374301:                     r1 = r3.bind(r0)(r2, r1);
+ 1374302:                     return r1;
+ 1374303: case 488:
+ 1374304:                     r1 = _closure0_slot15;
+ 1374305:                     r3 = r1.jsx;
+ 1374306:                     r1 = _closure0_slot4;
+ 1374307:                     r2 = r1.View;
+ 1374308:                     r1 = {'style': null, 'children': null};
+ 1374309:                     r6 = {'paddingHorizontal': 20};
+ 1374310:                     r1[0] = r6;
+ 1374311:                     r5 = _closure0_slot11;
+ 1374312:                     r5 = r5.getFormatOptions;
+ 1374313:                     r6 = r5.bind(r0)();
+ 1374314:                     r5 = r6.map;
+ 1374315:                     r4 = function(a0, a1) { // Environment: r4
+ 1374316:                         r8 = a0;
+ 1374317:                         var _closure2_slot0 = r8;
+ 1374318:                         r5 = _closure0_slot15;
+ 1374319:                         r4 = r5.jsx;
+ 1374320:                         r2 = _closure0_slot4;
+ 1374321:                         r3 = r2.TouchableOpacity;
+ 1374322:                         r2 = {'disabled': null, 'onPress': null, 'children': null};
+ 1374323:                         r9 = _closure1_slot2;
+ 1374324:                         r0 = false;
+ 1374325:                         r0 = r9 !== r0;
+ 1374326:                         r2[0] = r0;
+ 1374327:                         r6 = function() { // Original name: onPress, environment: r6
+ 1374328:                             _fun35740: for(var _fun35740_ip = 0; ; ) switch(_fun35740_ip) {
+ 1374329: case 0:
+ 1374330:                                 r5 = _closure1_slot3;
+ 1374331:                                 r7 = r5.name;
+ 1374332:                                 r6 = r7.indexOf;
+ 1374333:                                 r5 = 'AGGREGATION_OPTION';
+ 1374334:                                 r5 = r6.bind(r7)(r5);
+ 1374335:                                 r0 = -1;
+ 1374336:                                 if(!(r5 !== r0)) { _fun35740_ip = 141; continue _fun35740 }
+ 1374337: case 39:
+ 1374338:                                 r5 = _closure2_slot0;
+ 1374339:                                 r6 = r5.id;
+ 1374340:                                 r5 = '.csv';
+ 1374341:                                 if(!(r6 !== r5)) { _fun35740_ip = 141; continue _fun35740 }
+ 1374342: case 56:
+ 1374343:                                 r6 = _closure1_slot4;
+ 1374344:                                 r1 = undefined;
+ 1374345:                                 r5 = function(a0) {
+ 1374346:                                     r0 = {};
+ 1374347:                                     r2 = a0;
+ 1374348:                                     r3 = r0;
+ 1374349:                                     r1 = copyDataProperties(r4, r3);
+ 1374350:                                     r1 = 'RECORDING_NAME-DATETIME_UTC_FORMATTED';
+ 1374351:                                     r0['name'] = r1;
+ 1374352:                                     return r0;
+ 1374353:                                 };
+ 1374354:                                 r5 = r6.bind(r1)(r5);
+ 1374355:                                 r6 = _closure0_slot4;
+ 1374356:                                 r8 = r6.Alert;
+ 1374357:                                 r7 = r8.alert;
+ 1374358:                                 r6 = _closure0_slot6;
+ 1374359:                                 r10 = r6.i18n;
+ 1374360:                                 r9 = r10.t;
+ 1374361:                                 r6 = 'exportScreen.namingPatternReset';
+ 1374362:                                 r6 = r9.bind(r10)(r6);
+ 1374363:                                 r5 = _closure0_slot6;
+ 1374364:                                 r10 = r5.i18n;
+ 1374365:                                 r9 = r10.t;
+ 1374366:                                 r5 = 'exportScreen.namingPatternResetMessage';
+ 1374367:                                 r5 = r9.bind(r10)(r5);
+ 1374368:                                 r5 = r7.bind(r8)(r6, r5);
+ 1374369: case 141:
+ 1374370:                                 r5 = _closure1_slot6;
+ 1374371:                                 r2 = null;
+ 1374372:                                 if(!(r5 == r2)) { _fun35740_ip = 229; continue _fun35740 }
+ 1374373: case 151:
+ 1374374:                                 r5 = _closure2_slot0;
+ 1374375:                                 r7 = r5.id;
+ 1374376:                                 r6 = '.xlsx';
+ 1374377:                                 if(!(r7 !== r6)) { _fun35740_ip = 247; continue _fun35740 }
+ 1374378: case 168:
+ 1374379:                                 r7 = r5.id;
+ 1374380:                                 r6 = '.kml';
+ 1374381:                                 if(!(r7 !== r6)) { _fun35740_ip = 247; continue _fun35740 }
+ 1374382: case 181:
+ 1374383:                                 r7 = r5.id;
+ 1374384:                                 r6 = '.sqlite';
+ 1374385:                                 if(!(r7 !== r6)) { _fun35740_ip = 247; continue _fun35740 }
+ 1374386: case 194:
+ 1374387:                                 r7 = r5.id;
+ 1374388:                                 r6 = '.csv';
+ 1374389:                                 if(!(r7 !== r6)) { _fun35740_ip = 247; continue _fun35740 }
+ 1374390: case 207:
+ 1374391:                                 r6 = r5.id;
+ 1374392:                                 r5 = _closure0_slot7;
+ 1374393:                                 r5 = r5.PARQUET_FORMAT;
+ 1374394:                                 if(!(r6 !== r5)) { _fun35740_ip = 247; continue _fun35740 }
+ 1374395: case 229:
+ 1374396:                                 r5 = _closure1_slot4;
+ 1374397:                                 r1 = undefined;
+ 1374398:                                 r3 = function(a0) { // Environment: r3
+ 1374399:                                     r0 = {};
+ 1374400:                                     r2 = a0;
+ 1374401:                                     r3 = r0;
+ 1374402:                                     r1 = copyDataProperties(r4, r3);
+ 1374403:                                     r1 = _closure2_slot0;
+ 1374404:                                     r1 = r1.id;
+ 1374405:                                     r0['format'] = r1;
+ 1374406:                                     return r0;
+ 1374407:                                 };
+ 1374408:                                 r3 = r5.bind(r1)(r3);
+ 1374409:                                 return r1;
+ 1374410: case 247:
+ 1374411:                                 r5 = _closure0_slot8;
+ 1374412:                                 r7 = r5.subscriptionNag;
+ 1374413:                                 r6 = _closure1_slot1;
+ 1374414:                                 r14 = _closure1_slot0;
+ 1374415:                                 r4 = _closure0_slot6;
+ 1374416:                                 r9 = r4.i18n;
+ 1374417:                                 r8 = r9.t;
+ 1374418:                                 r4 = 'exportScreen.advancedExportFormats';
+ 1374419:                                 r12 = r8.bind(r9)(r4);
+ 1374420:                                 r3 = _closure0_slot6;
+ 1374421:                                 r9 = r3.i18n;
+ 1374422:                                 r8 = r9.t;
+ 1374423:                                 r3 = 'exportScreen.advancedExportFormatsMessage';
+ 1374424:                                 r11 = r8.bind(r9)(r3);
+ 1374425:                                 r1 = undefined;
+ 1374426:                                 r16 = undefined;
+ 1374427:                                 r15 = r6;
+ 1374428:                                 r13 = null;
+ 1374429:                                 r3 = r17[r7](r16, r15, r14, r13, r12, r11);
+ 1374430:                                 return r1;
+ 1374431:                             }
+ 1374432:                         };
+ 1374433:                         r2[1] = r6;
+ 1374434:                         r6 = r5.jsx;
+ 1374435:                         r5 = _closure0_slot19;
+ 1374436:                         r1 = {'internalFileOptions': null, 'option': null, 'accentColor': null, 'navigation': null, 'subscription': null, 'aggregateOptions': null, 'parquetOptions': null};
+ 1374437:                         r9 = _closure1_slot3;
+ 1374438:                         r1[0] = r9;
+ 1374439:                         r1[1] = r8;
+ 1374440:                         r8 = _closure1_slot5;
+ 1374441:                         r1[2] = r8;
+ 1374442:                         r8 = _closure1_slot0;
+ 1374443:                         r1[3] = r8;
+ 1374444:                         r8 = _closure1_slot6;
+ 1374445:                         r1[4] = r8;
+ 1374446:                         r8 = _closure1_slot7;
+ 1374447:                         r1[5] = r8;
+ 1374448:                         r7 = _closure1_slot8;
+ 1374449:                         r1[6] = r7;
+ 1374450:                         r0 = undefined;
+ 1374451:                         r1 = r6.bind(r0)(r5, r1);
+ 1374452:                         r2[2] = r1;
+ 1374453:                         r1 = a1;
+ 1374454:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1374455:                         return r1;
+ 1374456:                     };
+ 1374457:                     r4 = r5.bind(r6)(r4);
+ 1374458:                     r1[1] = r4;
+ 1374459:                     r1 = r3.bind(r0)(r2, r1);
+ 1374460:                     return r1;
+ 1374461:                 }
+ 1374462:             };
+ 1374463:             var _closure0_slot18 = r5;
+ 1374464:             r5 = function(a0) { // Original name: AggregationOptions, environment: r3
+ 1374465:                 r1 = a0;
+ 1374466:                 r16 = r1.aggregateOptions;
+ 1374467:                 var _closure1_slot0 = r16;
+ 1374468:                 r2 = r1.navigation;
+ 1374469:                 var _closure1_slot1 = r2;
+ 1374470:                 r1 = r1.screen;
+ 1374471:                 var _closure1_slot2 = r1;
+ 1374472:                 r11 = _closure0_slot15;
+ 1374473:                 r3 = r11.jsx;
+ 1374474:                 r8 = _closure0_slot4;
+ 1374475:                 r2 = r8.TouchableOpacity;
+ 1374476:                 r1 = {'style': null, 'onPress': null, 'children': null};
+ 1374477:                 r4 = {'marginTop': 5};
+ 1374478:                 r1[0] = r4;
+ 1374479:                 r4 = function() { // Original name: onPress, environment: r12
+ 1374480:                     r3 = _closure1_slot1;
+ 1374481:                     r2 = r3.navigate;
+ 1374482:                     r1 = _closure1_slot2;
+ 1374483:                     r1 = r2.bind(r3)(r1);
+ 1374484:                     r0 = undefined;
+ 1374485:                     return r0;
+ 1374486:                 };
+ 1374487:                 r1[1] = r4;
+ 1374488:                 r6 = r11.jsxs;
+ 1374489:                 r5 = r8.View;
+ 1374490:                 r4 = {'style': null, 'children': null};
+ 1374491:                 r7 = {'flexDirection': 'row', 'alignItems': 'center'};
+ 1374492:                 r4[0] = r7;
+ 1374493:                 r10 = r11.jsx;
+ 1374494:                 r9 = r8.View;
+ 1374495:                 r7 = {'style': null, 'children': null};
+ 1374496:                 r13 = {'flex': 1};
+ 1374497:                 r7[0] = r13;
+ 1374498:                 r13 = global;
+ 1374499:                 r15 = r13.Object;
+ 1374500:                 r13 = r15.keys;
+ 1374501:                 r15 = r13.bind(r15)(r16);
+ 1374502:                 r13 = r15.map;
+ 1374503:                 r12 = function(a0, a1) { // Environment: r12
+ 1374504:                     r9 = a0;
+ 1374505:                     r6 = _closure0_slot15;
+ 1374506:                     r4 = r6.jsxs;
+ 1374507:                     r5 = _closure0_slot4;
+ 1374508:                     r3 = r5.View;
+ 1374509:                     r2 = {'style': null, 'children': null};
+ 1374510:                     r1 = {'flexDirection': 'row', 'alignItems': 'center', 'alignContent': 'space-between', 'flex': 1};
+ 1374511:                     r2[0] = r1;
+ 1374512:                     r10 = r6.jsxs;
+ 1374513:                     r7 = r5.View;
+ 1374514:                     r1 = {'style': null, 'children': null};
+ 1374515:                     r8 = {'flexDirection': 'row', 'alignItems': 'center', 'flex': 1};
+ 1374516:                     r1[0] = r8;
+ 1374517:                     r14 = r6.jsx;
+ 1374518:                     r8 = _closure0_slot1;
+ 1374519:                     r13 = r8.default;
+ 1374520:                     r12 = {'name': null, 'size': 16, 'color': null, 'style': null};
+ 1374521:                     r8 = _closure1_slot0;
+ 1374522:                     r15 = r8[r9];
+ 1374523:                     r15 = r15.icon;
+ 1374524:                     r12[0] = r15;
+ 1374525:                     r11 = _closure0_slot5;
+ 1374526:                     r15 = r11.default;
+ 1374527:                     r15 = r15.grey5;
+ 1374528:                     r12[2] = r15;
+ 1374529:                     r15 = {'marginRight': 3};
+ 1374530:                     r12[3] = r15;
+ 1374531:                     r0 = undefined;
+ 1374532:                     r13 = r14.bind(r0)(r13, r12);
+ 1374533:                     r12 = new Array(2);
+ 1374534:                     r12[0] = r13;
+ 1374535:                     r15 = r6.jsx;
+ 1374536:                     r14 = r5.Text;
+ 1374537:                     r13 = {'numberOfLines': 1, 'style': null, 'children': null};
+ 1374538:                     r16 = {'fontSize': 16, 'color': null, 'fontFamily': null, 'flex': 1};
+ 1374539:                     r17 = r11.default;
+ 1374540:                     r17 = r17.grey5;
+ 1374541:                     r16[1] = r17;
+ 1374542:                     r17 = r11.default;
+ 1374543:                     r17 = r17.regularFont;
+ 1374544:                     r16[2] = r17;
+ 1374545:                     r13[1] = r16;
+ 1374546:                     r13[2] = r9;
+ 1374547:                     r13 = r15.bind(r0)(r14, r13);
+ 1374548:                     r12[1] = r13;
+ 1374549:                     r1[1] = r12;
+ 1374550:                     r7 = r10.bind(r0)(r7, r1);
+ 1374551:                     r1 = new Array(2);
+ 1374552:                     r1[0] = r7;
+ 1374553:                     r7 = r6.jsx;
+ 1374554:                     r6 = r5.Text;
+ 1374555:                     r5 = {'style': null, 'children': null};
+ 1374556:                     r10 = {'fontSize': 16, 'color': null, 'fontFamily': null};
+ 1374557:                     r12 = r11.default;
+ 1374558:                     r12 = r12.grey5;
+ 1374559:                     r10[1] = r12;
+ 1374560:                     r11 = r11.default;
+ 1374561:                     r11 = r11.regularFont;
+ 1374562:                     r10[2] = r11;
+ 1374563:                     r5[0] = r10;
+ 1374564:                     r8 = r8[r9];
+ 1374565:                     r8 = r8.value;
+ 1374566:                     r5[1] = r8;
+ 1374567:                     r5 = r7.bind(r0)(r6, r5);
+ 1374568:                     r1[1] = r5;
+ 1374569:                     r2[1] = r1;
+ 1374570:                     r1 = a1;
+ 1374571:                     r1 = r4.bind(r0)(r3, r2, r1);
+ 1374572:                     return r1;
+ 1374573:                 };
+ 1374574:                 r12 = r13.bind(r15)(r12);
+ 1374575:                 r7[1] = r12;
+ 1374576:                 r0 = undefined;
+ 1374577:                 r9 = r10.bind(r0)(r9, r7);
+ 1374578:                 r7 = new Array(2);
+ 1374579:                 r7[0] = r9;
+ 1374580:                 r10 = r11.jsx;
+ 1374581:                 r9 = r8.View;
+ 1374582:                 r8 = {'style': null, 'children': null};
+ 1374583:                 r12 = {'marginLeft': 12};
+ 1374584:                 r8[0] = r12;
+ 1374585:                 r13 = r11.jsx;
+ 1374586:                 r11 = _closure0_slot0;
+ 1374587:                 r12 = r11.default;
+ 1374588:                 r11 = {'name': 'arrow-right', 'size': 20, 'color': null, 'iconStyle': 'solid'};
+ 1374589:                 r14 = _closure0_slot5;
+ 1374590:                 r14 = r14.default;
+ 1374591:                 r14 = r14.grey5;
+ 1374592:                 r11[2] = r14;
+ 1374593:                 r11 = r13.bind(r0)(r12, r11);
+ 1374594:                 r8[1] = r11;
+ 1374595:                 r8 = r10.bind(r0)(r9, r8);
+ 1374596:                 r7[1] = r8;
+ 1374597:                 r4[1] = r7;
+ 1374598:                 r4 = r6.bind(r0)(r5, r4);
+ 1374599:                 r1[2] = r4;
+ 1374600:                 r1 = r3.bind(r0)(r2, r1);
+ 1374601:                 return r1;
+ 1374602:             };
+ 1374603:             var _closure0_slot20 = r5;
+ 1374604:             r5 = function(a0) { // Original name: SectionHeader, environment: r3
+ 1374605:                 r3 = a0;
+ 1374606:                 r10 = r3.title;
+ 1374607:                 r16 = r3.icon;
+ 1374608:                 r13 = r3.navigation;
+ 1374609:                 r4 = r3.state;
+ 1374610:                 r3 = _closure0_slot7;
+ 1374611:                 r5 = r3.getAccentColor;
+ 1374612:                 r1 = undefined;
+ 1374613:                 r14 = r5.bind(r1)(r4);
+ 1374614:                 r3 = r3.getSubscription;
+ 1374615:                 r12 = r3.bind(r1)(r4);
+ 1374616:                 r9 = _closure0_slot15;
+ 1374617:                 r5 = r9.jsxs;
+ 1374618:                 r8 = _closure0_slot4;
+ 1374619:                 r4 = r8.View;
+ 1374620:                 r3 = {'style': null, 'children': null};
+ 1374621:                 r6 = {'flexDirection': 'row', 'alignItems': 'center', 'paddingVertical': 15, 'paddingHorizontal': 20, 'backgroundColor': null};
+ 1374622:                 r11 = _closure0_slot5;
+ 1374623:                 r11 = r11.default;
+ 1374624:                 r11 = r11.white;
+ 1374625:                 r6[4] = r11;
+ 1374626:                 r3[0] = r6;
+ 1374627:                 r15 = r9.jsx;
+ 1374628:                 r6 = _closure0_slot1;
+ 1374629:                 r11 = r6.default;
+ 1374630:                 r6 = {'name': null, 'size': 20, 'color': null};
+ 1374631:                 r6[0] = r16;
+ 1374632:                 r6[2] = r14;
+ 1374633:                 r11 = r15.bind(r1)(r11, r6);
+ 1374634:                 r6 = new Array(3);
+ 1374635:                 r6[0] = r11;
+ 1374636:                 r16 = r9.jsx;
+ 1374637:                 r15 = r8.Text;
+ 1374638:                 r11 = {'style': null, 'children': null};
+ 1374639:                 r17 = {};
+ 1374640:                 r8 = _closure0_slot8;
+ 1374641:                 r19 = r8.titleTextStyle;
+ 1374642:                 r20 = r17;
+ 1374643:                 r18 = copyDataProperties(r21, r20);
+ 1374644:                 r0 = 5;
+ 1374645:                 r17['paddingLeft'] = r0;
+ 1374646:                 r17['color'] = r14;
+ 1374647:                 r11[0] = r17;
+ 1374648:                 r11[1] = r10;
+ 1374649:                 r11 = r16.bind(r1)(r15, r11);
+ 1374650:                 r6[1] = r11;
+ 1374651:                 r8 = r8.renderIf;
+ 1374652:                 r11 = r9.jsx;
+ 1374653:                 r7 = _closure0_slot12;
+ 1374654:                 r9 = r7.PlusProBadge;
+ 1374655:                 r7 = {'accentColor': null, 'navigation': null, 'subscription': null, 'style': null, 'logReason': 'Upgrade button for naming pattern'};
+ 1374656:                 r7[0] = r14;
+ 1374657:                 r7[1] = r13;
+ 1374658:                 r7[2] = r12;
+ 1374659:                 r12 = {'marginRight': 0};
+ 1374660:                 r7[3] = r12;
+ 1374661:                 r7 = r11.bind(r1)(r9, r7);
+ 1374662:                 r9 = 'Naming Pattern';
  1374663:                 r2 = r10 === r9;
  1374664:                 r7 = r8.bind(r1)(r2, r7);
  1374665:                 r6[2] = r7;
@@ -3953,6 +5489,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### StudyMetadataView — source lines 1377429–1377798
 
 ~~~text
+ 1376909:                     r14 = {'automaticallyAdjustsScrollIndicatorInsets': false, 'style': null, 'data': null, 'keyExtractor': null, 'getItemLayout': null, 'renderItem': null, 'ListFooterComponent': null};
+ 1376910:                     r19 = {'backgroundColor': null};
+ 1376911:                     r20 = r20.default;
+ 1376912:                     r20 = r20.white;
+ 1376913:                     r19[0] = r20;
+ 1376914:                     r14[1] = r19;
+ 1376915:                     r14[2] = r18;
+ 1376916:                     r18 = function(a0) { // Original name: keyExtractor
+ 1376917:                         r0 = a0;
+ 1376918:                         return r0;
+ 1376919:                     };
+ 1376920:                     r14[3] = r18;
+ 1376921:                     r18 = function(a0, a1) { // Original name: getItemLayout, environment: r17
+ 1376922:                         _fun30003: for(var _fun30003_ip = 0; ; ) switch(_fun30003_ip) {
+ 1376923: case 0:
+ 1376924:                             r3 = a1;
+ 1376925:                             r2 = _closure1_slot6;
+ 1376926:                             r2 = r2[r3];
+ 1376927:                             r0 = 50;
+ 1376928:                             if(!r2) { _fun30003_ip = 27; continue _fun30003 }
+ 1376929: case 20:
+ 1376930:                             r0 = _closure0_slot50;
+ 1376931: case 27:
+ 1376932:                             r2 = {'length': null, 'offset': null, 'index': null};
+ 1376933:                             r2[0] = r0;
+ 1376934:                             r4 = _closure1_slot8;
+ 1376935:                             r4 = r4[r3];
+ 1376936:                             r2[1] = r4;
+ 1376937:                             r2[2] = r3;
+ 1376938:                             return r2;
+ 1376939:                         }
+ 1376940:                     };
+ 1376941:                     r14[4] = r18;
+ 1376942:                     r18 = function(a0) { // Original name: renderItem, environment: r17
+ 1376943:                         r1 = a0;
+ 1376944:                         r6 = r1.item;
+ 1376945:                         r4 = r1.index;
+ 1376946:                         r2 = _closure0_slot39;
+ 1376947:                         r3 = r2.jsx;
+ 1376948:                         r2 = _closure0_slot52;
+ 1376949:                         r1 = {'setLargeView': null, 'largeView': null, 'item': null, 'path': null, 'index': null};
+ 1376950:                         r7 = _closure1_slot7;
+ 1376951:                         r1[0] = r7;
+ 1376952:                         r7 = _closure1_slot6;
+ 1376953:                         r7 = r7[r4];
+ 1376954:                         r1[1] = r7;
+ 1376955:                         r1[2] = r6;
+ 1376956:                         r5 = _closure1_slot0;
+ 1376957:                         r1[3] = r5;
+ 1376958:                         r1[4] = r4;
+ 1376959:                         r0 = undefined;
+ 1376960:                         r1 = r3.bind(r0)(r2, r1);
+ 1376961:                         return r1;
+ 1376962:                     };
+ 1376963:                     r14[5] = r18;
+ 1376964:                     r17 = function() { // Original name: ListFooterComponent, environment: r17
+ 1376965:                         r1 = _closure0_slot39;
+ 1376966:                         r3 = r1.jsx;
+ 1376967:                         r1 = _closure0_slot11;
+ 1376968:                         r2 = r1.Text;
+ 1376969:                         r1 = {'style': null, 'children': null};
+ 1376970:                         r5 = {'fontSize': 15, 'textAlign': 'center', 'color': null, 'paddingTop': 20, 'paddingBottom': 50, 'fontFamily': null};
+ 1376971:                         r6 = _closure0_slot25;
+ 1376972:                         r7 = r6.default;
+ 1376973:                         r7 = r7.lightgrey1;
+ 1376974:                         r5[2] = r7;
+ 1376975:                         r6 = r6.default;
+ 1376976:                         r6 = r6.regularFont;
+ 1376977:                         r5[5] = r6;
+ 1376978:                         r1[0] = r5;
+ 1376979:                         r4 = _closure0_slot23;
+ 1376980:                         r7 = r4.i18n;
+ 1376981:                         r6 = r7.t;
+ 1376982:                         r5 = {'count': null};
+ 1376983:                         r4 = _closure1_slot4;
+ 1376984:                         r4 = r4.length;
+ 1376985:                         r5[0] = r4;
+ 1376986:                         r4 = 'plotsScreen.showingFiles';
+ 1376987:                         r4 = r6.bind(r7)(r4, r5);
+ 1376988:                         r1[1] = r4;
+ 1376989:                         r0 = undefined;
+ 1376990:                         r1 = r3.bind(r0)(r2, r1);
+ 1376991:                         return r1;
+ 1376992:                     };
+ 1376993:                     r14[6] = r17;
+ 1376994:                     r14 = r16.bind(r2)(r15, r14);
+ 1376995:                     r12[1] = r14;
+ 1376996:                     r4[1] = r12;
+ 1376997:                     r4 = r6.bind(r2)(r5, r4);
+ 1376998:                     return r4;
+ 1376999: case 789:
+ 1377000:                     r6 = r11.jsx;
+ 1377001:                     r4 = _closure0_slot11;
+ 1377002:                     r5 = r4.View;
+ 1377003:                     r4 = {'style': null, 'children': null};
+ 1377004:                     r12 = {'backgroundColor': null, 'height': '100%'};
+ 1377005:                     r14 = _closure0_slot25;
+ 1377006:                     r14 = r14.default;
+ 1377007:                     r14 = r14.white;
+ 1377008:                     r12[0] = r14;
+ 1377009:                     r4[0] = r12;
+ 1377010:                     r12 = r11.jsx;
+ 1377011:                     r11 = r10.VideoView;
+ 1377012:                     r10 = {'player': null, 'style': null, 'contentFit': 'contain', 'nativeControls': true};
+ 1377013:                     r10[0] = r13;
+ 1377014:                     r13 = {'width': '80%', 'height': '80%', 'borderRadius': 10, 'marginLeft': 'auto', 'marginRight': 'auto', 'marginVertical': 30};
+ 1377015:                     r10[1] = r13;
+ 1377016:                     r10 = r12.bind(r2)(r11, r10);
+ 1377017:                     r4[1] = r10;
+ 1377018:                     r4 = r6.bind(r2)(r5, r4);
+ 1377019:                     return r4;
+ 1377020: case 898:
+ 1377021:                     r4 = _closure0_slot39;
+ 1377022:                     r6 = r4.jsx;
+ 1377023:                     r4 = _closure0_slot31;
+ 1377024:                     r5 = r4.ZeroState;
+ 1377025:                     r4 = {'iconName': 'images', 'title': null, 'subtitle': null, 'accentColor': null, 'additionalStyles': null};
+ 1377026:                     r9 = _closure0_slot23;
+ 1377027:                     r12 = r9.i18n;
+ 1377028:                     r11 = r12.t;
+ 1377029:                     r10 = 'plotsScreen.noImages';
+ 1377030:                     r10 = r11.bind(r12)(r10);
+ 1377031:                     r4[1] = r10;
+ 1377032:                     r11 = r9.i18n;
+ 1377033:                     r10 = r11.t;
+ 1377034:                     r9 = 'plotsScreen.noImagesSubtitle';
+ 1377035:                     r9 = r10.bind(r11)(r9);
+ 1377036:                     r4[2] = r9;
+ 1377037:                     r4[3] = r8;
+ 1377038:                     r4[4] = r7;
+ 1377039:                     r4 = r6.bind(r2)(r5, r4);
+ 1377040:                     return r4;
+ 1377041: case 993:
+ 1377042:                     return r1;
+ 1377043:                 }
+ 1377044:             };
+ 1377045:             var _closure0_slot51 = r3;
+ 1377046:             r3 = function(a0) { // Original name: RenderImage, environment: r4
+ 1377047:                 _fun21000: for(var _fun21000_ip = 0; ; ) switch(_fun21000_ip) {
+ 1377048: case 0:
+ 1377049:                     r7 = a0;
+ 1377050:                     r8 = r7.setLargeView;
+ 1377051:                     var _closure1_slot0 = r8;
+ 1377052:                     r23 = r7.largeView;
+ 1377053:                     r22 = r7.item;
+ 1377054:                     r21 = r7.path;
+ 1377055:                     r7 = r7.index;
+ 1377056:                     var _closure1_slot1 = r7;
+ 1377057:                     r5 = undefined;
+ 1377058:                     var _closure1_slot2 = r5;
+ 1377059:                     r37 = _closure0_slot40;
+ 1377060:                     r19 = global;
+ 1377061:                     r7 = r19.HermesInternal;
+ 1377062:                     r10 = r7.concat;
+ 1377063:                     r34 = '/Camera/';
+ 1377064:                     r36 = '/';
+ 1377065:                     r38 = '';
+ 1377066:                     r35 = r21;
+ 1377067:                     r33 = r22;
+ 1377068:                     r26 = r39[r10](r38, r37, r36, r35, r34, r33);
+ 1377069:                     r8 = _closure0_slot10;
+ 1377070:                     r9 = r8.useState;
+ 1377071:                     r7 = new Array(0);
+ 1377072:                     r10 = r9.bind(r8)(r7);
+ 1377073:                     r9 = r10;
+ 1377074:                     r7 = r9[Symbol.iterator];
+ 1377075:                     r9 = r7().next;
+ 1377076:                     r10 = r9;
+ 1377077:                     r10 = r10().value;
+ 1377078:                     r12 = r7;
+ 1377079:                     r4 = r12 === r5;
+ 1377080:                     r25 = undefined;
+ 1377081:                     if(r4) { _fun21000_ip = 139; continue _fun21000 }
+ 1377082: case 136:
+ 1377083:                     r25 = r10;
+ 1377084: case 139:
+ 1377085:                     _closure1_slot2 = r25;
+ 1377086:                     if(r4) { _fun21000_ip = 157; continue _fun21000 }
+ 1377087: case 146:
+ 1377088:                     r9 = r9().value;
+ 1377089:                     r9 = r7;
+ 1377090:                     r4 = r9 === r5;
+ 1377091: case 157:
+ 1377092:                     if(r4) { _fun21000_ip = 163; continue _fun21000 }
+ 1377093: case 160:
+ 1377094:                     r7.return();
+ 1377095: case 163:
+ 1377096:                     r10 = r8.useEffect;
+ 1377097:                     r9 = new Array(1);
+ 1377098:                     r9[0] = r23;
+ 1377099:                     r7 = function() { // Environment: r20
+ 1377100:                         r1 = _closure1_slot2;
+ 1377101:                         r1 = r1.length;
+ 1377102:                         r0 = undefined;
+ 1377103:                         return r0;
+ 1377104:                     };
+ 1377105:                     r7 = r10.bind(r8)(r7, r9);
+ 1377106:                     r7 = r8.useState;
+ 1377107:                     r2 = 0;
+ 1377108:                     r9 = r7.bind(r8)(r2);
+ 1377109:                     r8 = r9;
+ 1377110:                     r7 = r8[Symbol.iterator];
+ 1377111:                     r8 = r7().next;
+ 1377112:                     r9 = r8;
+ 1377113:                     r9 = r9().value;
+ 1377114:                     r10 = r7;
+ 1377115:                     r4 = r10 === r5;
+ 1377116:                     r24 = undefined;
+ 1377117:                     if(r4) { _fun21000_ip = 227; continue _fun21000 }
+ 1377118: case 224:
+ 1377119:                     r24 = r9;
+ 1377120: case 227:
+ 1377121:                     r28 = undefined;
+ 1377122:                     if(r4) { _fun21000_ip = 257; continue _fun21000 }
+ 1377123: case 232:
+ 1377124:                     r8 = r8().value;
+ 1377125:                     r9 = r7;
+ 1377126:                     r6 = r9 === r5;
+ 1377127:                     r28 = undefined;
+ 1377128:                     r4 = r6;
+ 1377129:                     if(r6) { _fun21000_ip = 257; continue _fun21000 }
+ 1377130: case 251:
+ 1377131:                     r28 = r8;
+ 1377132:                     r4 = r6;
+ 1377133: case 257:
+ 1377134:                     if(r4) { _fun21000_ip = 263; continue _fun21000 }
+ 1377135: case 260:
+ 1377136:                     r7.return();
+ 1377137: case 263:
+ 1377138:                     r12 = _closure0_slot39;
+ 1377139:                     r9 = r12.jsxs;
+ 1377140:                     r16 = _closure0_slot11;
+ 1377141:                     r8 = r16.View;
+ 1377142:                     r7 = {'style': null, 'children': null};
+ 1377143:                     r10 = {'alignItems': 'center', 'width': '100%'};
+ 1377144:                     r7[0] = r10;
+ 1377145:                     r14 = r12.jsxs;
+ 1377146:                     r13 = r16.View;
+ 1377147:                     r10 = _closure0_slot49;
+ 1377148:                     if(r23) { _fun21000_ip = 361; continue _fun21000 }
+ 1377149: case 318:
+ 1377150:                     r15 = {};
+ 1377151:                     r37 = r15;
+ 1377152:                     r36 = r10;
+ 1377153:                     r17 = copyDataProperties(r38, r37);
+ 1377154:                     r17 = 'row';
+ 1377155:                     r15['flexDirection'] = r17;
+ 1377156:                     r1 = 20;
+ 1377157:                     r15['marginTop'] = r1;
+ 1377158:                     r17 = 'space-between';
+ 1377159:                     r15['justifyContent'] = r17;
+ 1377160:                     _fun21000_ip = 364; continue _fun21000;
+ 1377161: case 361:
+ 1377162:                     r15 = r10;
+ 1377163: case 364:
+ 1377164:                     r10 = {'style': null, 'children': null};
+ 1377165:                     r10[0] = r15;
+ 1377166:                     r18 = r12.jsx;
+ 1377167:                     r17 = _closure0_slot53;
+ 1377168:                     r15 = {'item': null, 'path': null};
+ 1377169:                     r15[0] = r22;
+ 1377170:                     r15[1] = r21;
+ 1377171:                     r17 = r18.bind(r5)(r17, r15);
+ 1377172:                     r15 = new Array(3);
+ 1377173:                     r15[0] = r17;
+ 1377174:                     r17 = _closure0_slot31;
+ 1377175:                     r21 = r17.renderIf;
+ 1377176:                     r17 = r25.length;
+ 1377177:                     r1 = 1;
+ 1377178:                     r18 = r17 > r1;
+ 1377179:                     if(!r18) { _fun21000_ip = 439; continue _fun21000 }
+ 1377180: case 436:
+ 1377181:                     r18 = r23;
+ 1377182: case 439:
+ 1377183:                     r27 = r12.jsx;
+ 1377184:                     r17 = _closure0_slot28;
+ 1377185:                     r22 = r17.ScrollableSegmentedControl;
+ 1377186:                     r17 = {'values': null, 'selectedIndex': null, 'style': null, 'accentColor': null, 'onChange': null};
+ 1377187:                     r29 = r25.length;
+ 1377188:                     r32 = r19.Array;
+ 1377189:                     r31 = r32.from;
+ 1377190:                     r30 = {'length': null};
+ 1377191:                     r30[0] = r29;
+ 1377192:                     r29 = function(a0, a1) { // Environment: r11
+ 1377193:                         r1 = _closure0_slot23;
+ 1377194:                         r4 = r1.i18n;
+ 1377195:                         r3 = r4.t;
+ 1377196:                         r2 = {'n': null};
+ 1377197:                         r0 = 1;
+ 1377198:                         r1 = a1;
+ 1377199:                         r1 = r1 + r0;
+ 1377200:                         r2[0] = r1;
+ 1377201:                         r1 = 'plotsScreen.imageN';
+ 1377202:                         r1 = r3.bind(r4)(r1, r2);
+ 1377203:                         return r1;
+ 1377204:                     };
+ 1377205:                     r29 = r31.bind(r32)(r30, r29);
+ 1377206:                     r17[0] = r29;
+ 1377207:                     r17[1] = r24;
+ 1377208:                     r29 = {'marginHorizontal': 20, 'marginBottom': 10, 'width': '100%'};
+ 1377209:                     r17[2] = r29;
+ 1377210:                     r29 = _closure0_slot25;
+ 1377211:                     r29 = r29.default;
+ 1377212:                     r29 = r29.grey3;
+ 1377213:                     r17[3] = r29;
+ 1377214:                     r17[4] = r28;
+ 1377215:                     r17 = r27.bind(r5)(r22, r17);
+ 1377216:                     r17 = r21.bind(r5)(r18, r17);
+ 1377217:                     r15[1] = r17;
+ 1377218:                     r18 = r12.jsx;
+ 1377219:                     r17 = r16.TouchableOpacity;
+ 1377220:                     r16 = {'onPress': null, 'style': null, 'children': null};
+ 1377221:                     r20 = function() { // Original name: onPress, environment: r20
+ 1377222:                         r2 = _closure1_slot0;
+ 1377223:                         r0 = undefined;
+ 1377224:                         r1 = function(a0) { // Environment: r1
+ 1377225:                             r2 = new Array(0);
+ 1377226:                             r5 = 0;
+ 1377227:                             r6 = a0;
+ 1377228:                             r7 = r2;
+ 1377229:                             r0 = arraySpread(r8, r7, r6);
+ 1377230:                             r3 = _closure1_slot1;
+ 1377231:                             r4 = r2[r3];
+ 1377232:                             r1 = !r4;
+ 1377233:                             r2[r3] = r1;
+ 1377234:                             return r2;
+ 1377235:                         };
+ 1377236:                         r1 = r2.bind(r0)(r1);
+ 1377237:                         return r0;
+ 1377238:                     };
+ 1377239:                     r16[0] = r20;
+ 1377240:                     r21 = undefined;
+ 1377241:                     if(!r23) { _fun21000_ip = 591; continue _fun21000 }
+ 1377242: case 587:
+ 1377243:                     r21 = '100%';
+ 1377244: case 591:
+ 1377245:                     r20 = {'width': null, 'alignItems': null};
+ 1377246:                     r20[0] = r21;
+ 1377247:                     r21 = undefined;
+ 1377248:                     if(!r23) { _fun21000_ip = 610; continue _fun21000 }
+ 1377249: case 606:
+ 1377250:                     r21 = 'center';
+ 1377251: case 610:
+ 1377252:                     r20[1] = r21;
+ 1377253:                     r16[1] = r20;
+ 1377254:                     r22 = r12.jsx;
+ 1377255:                     r20 = _closure0_slot0;
+ 1377256:                     r21 = r20.default;
+ 1377257:                     r20 = r25.length;
+ 1377258:                     if(!(r20 > r1)) { _fun21000_ip = 645; continue _fun21000 }
+ 1377259: case 641:
+ 1377260:                     if(!(r24 === r2)) { _fun21000_ip = 667; continue _fun21000 }
+ 1377261: case 645:
+ 1377262:                     r19 = r19.HermesInternal;
+ 1377263:                     r20 = r19.concat;
+ 1377264:                     r19 = 'file://';
+ 1377265:                     r26 = r20.bind(r19)(r26);
+ 1377266:                     _fun21000_ip = 685; continue _fun21000;
+ 1377267: case 667:
+ 1377268:                     r19 = r25[r24];
+ 1377269:                     r20 = r19.img;
+ 1377270:                     r19 = 'data:image/jpeg;base64,';
+ 1377271:                     r26 = r19 + r20;
+ 1377272: case 685:
+ 1377273:                     r20 = {'source': null, 'objectFit': 'contain', 'style': null};
+ 1377274:                     r19 = {'uri': null};
+ 1377275:                     r19[0] = r26;
+ 1377276:                     r20[0] = r19;
+ 1377277:                     r0 = 50;
+ 1377278:                     if(!r23) { _fun21000_ip = 717; continue _fun21000 }
+ 1377279: case 711:
+ 1377280:                     r0 = 300;
+ 1377281: case 717:
+ 1377282:                     r19 = {'width': null, 'height': null, 'transform': null};
+ 1377283:                     r19[0] = r0;
+ 1377284:                     r0 = 70;
+ 1377285:                     if(!r23) { _fun21000_ip = 739; continue _fun21000 }
+ 1377286: case 733:
+ 1377287:                     r0 = 300;
+ 1377288: case 739:
+ 1377289:                     r19[1] = r0;
+ 1377290:                     r26 = r25.length;
+ 1377291:                     if(!(r26 > r1)) { _fun21000_ip = 756; continue _fun21000 }
+ 1377292: case 752:
+ 1377293:                     if(!(r24 === r2)) { _fun21000_ip = 762; continue _fun21000 }
+ 1377294: case 756:
+ 1377295:                     r24 = new Array(0);
+ 1377296:                     _fun21000_ip = 772; continue _fun21000;
+ 1377297: case 762:
+ 1377298:                     r25 = r25[r0];
+ 1377299:                     r24 = r25.deg;
+ 1377300: case 772:
+ 1377301:                     r19[2] = r24;
+ 1377302:                     r20[2] = r19;
+ 1377303:                     r19 = 'small';
+ 1377304:                     if(!r23) { _fun21000_ip = 791; continue _fun21000 }
+ 1377305: case 787:
+ 1377306:                     r19 = 'large';
+ 1377307: case 791:
+ 1377308:                     r19 = r22.bind(r5)(r21, r20, r19);
+ 1377309:                     r16[2] = r19;
+ 1377310:                     r16 = r18.bind(r5)(r17, r16);
+ 1377311:                     r15[2] = r16;
+ 1377312:                     r10[1] = r15;
+ 1377313:                     r13 = r14.bind(r5)(r13, r10);
+ 1377314:                     r10 = new Array(2);
+ 1377315:                     r10[0] = r13;
+ 1377316:                     r13 = r12.jsx;
+ 1377317:                     r11 = _closure0_slot33;
+ 1377318:                     r12 = r11.Divider;
+ 1377319:                     r11 = {'style': null};
+ 1377320:                     r14 = {'width': '100%'};
+ 1377321:                     r11[0] = r14;
+ 1377322:                     r11 = r13.bind(r5)(r12, r11);
+ 1377323:                     r10[1] = r11;
+ 1377324:                     r7[1] = r10;
+ 1377325:                     r7 = r9.bind(r5)(r8, r7);
+ 1377326:                     return r7;
+ 1377327:                 }
+ 1377328:             };
+ 1377329:             var _closure0_slot52 = r3;
+ 1377330:             r3 = function(a0) { // Original name: ImageHeader, environment: r4
+ 1377331:                 r1 = a0;
+ 1377332:                 r17 = r1.item;
+ 1377333:                 var _closure1_slot0 = r17;
+ 1377334:                 r1 = r1.path;
+ 1377335:                 var _closure1_slot1 = r1;
+ 1377336:                 r9 = _closure0_slot39;
+ 1377337:                 r3 = r9.jsxs;
+ 1377338:                 r5 = _closure0_slot11;
+ 1377339:                 r2 = r5.View;
+ 1377340:                 r1 = {'style': null, 'children': null};
+ 1377341:                 r4 = {'flexDirection': 'row', 'alignItems': 'center'};
+ 1377342:                 r1[0] = r4;
+ 1377343:                 r7 = r9.jsx;
+ 1377344:                 r6 = r5.Text;
+ 1377345:                 r4 = {'style': null, 'children': null};
+ 1377346:                 r11 = {'fontSize': 18, 'marginVertical': 15, 'color': null, 'fontFamily': null};
+ 1377347:                 r12 = _closure0_slot25;
+ 1377348:                 r13 = r12.default;
+ 1377349:                 r13 = r13.grey3;
+ 1377350:                 r11[2] = r13;
+ 1377351:                 r13 = r12.default;
+ 1377352:                 r13 = r13.regularFont;
+ 1377353:                 r11[3] = r13;
+ 1377354:                 r4[0] = r11;
+ 1377355:                 r11 = global;
+ 1377356:                 r14 = r11.Date;
+ 1377357:                 r13 = r11.parseInt;
+ 1377358:                 r16 = r17.replace;
+ 1377359:                 r15 = '';
+ 1377360:                 r11 = '.jpg';
+ 1377361:                 r11 = r16.bind(r17)(r11, r15);
+ 1377362:                 r0 = undefined;
+ 1377363:                 r19 = r13.bind(r0)(r11);
+ 1377364:                 r13 = Object.create(r14.prototype);
+ 1377365:                 r20 = r13;
+ 1377366:                 r11 = new r21[r14](r20, r19);
+ 1377367:                 r13 = r11 instanceof Object ? r11 : r13;
+ 1377368:                 r11 = r13.toLocaleString;
+ 1377369:                 r11 = r11.bind(r13)();
+ 1377370:                 r4[1] = r11;
+ 1377371:                 r6 = r7.bind(r0)(r6, r4);
+ 1377372:                 r4 = new Array(2);
+ 1377373:                 r4[0] = r6;
+ 1377374:                 r7 = r9.jsx;
+ 1377375:                 r6 = r5.TouchableOpacity;
+ 1377376:                 r5 = {'onPress': null, 'children': null};
+ 1377377:                 r10 = function() { // Original name: onPress, environment: r10
+ 1377378:                     r6 = _closure0_slot4;
+ 1377379:                     r3 = r6.captureMessage;
+ 1377380:                     r2 = {'level': 'info', 'extra': null};
+ 1377381:                     r1 = {'exportType': 'standalone image'};
+ 1377382:                     r2[1] = r1;
+ 1377383:                     r1 = 'Exporting recordings';
+ 1377384:                     r1 = r3.bind(r6)(r1, r2);
+ 1377385:                     r1 = _closure0_slot18;
+ 1377386:                     r3 = r1.default;
+ 1377387:                     r2 = r3.open;
+ 1377388:                     r1 = {'url': null};
+ 1377389:                     r15 = _closure0_slot40;
+ 1377390:                     r13 = _closure1_slot1;
+ 1377391:                     r11 = _closure1_slot0;
+ 1377392:                     r4 = global;
+ 1377393:                     r4 = r4.HermesInternal;
+ 1377394:                     r7 = r4.concat;
+ 1377395:                     r12 = '/Camera/';
+ 1377396:                     r14 = '/';
+ 1377397:                     r16 = 'file://';
+ 1377398:                     r4 = r17[r7](r16, r15, r14, r13, r12, r11);
+ 1377399:                     r1[0] = r4;
+ 1377400:                     r3 = r2.bind(r3)(r1);
+ 1377401:                     r2 = r3.catch;
+ 1377402:                     r0 = undefined;
+ 1377403:                     r1 = function() {
+ 1377404:                         r0 = undefined;
+ 1377405:                         return r0;
+ 1377406:                     };
+ 1377407:                     r1 = r2.bind(r3)(r1);
+ 1377408:                     return r0;
+ 1377409:                 };
+ 1377410:                 r5[0] = r10;
+ 1377411:                 r10 = r9.jsx;
+ 1377412:                 r8 = _closure0_slot3;
+ 1377413:                 r9 = r8.default;
+ 1377414:                 r8 = {'name': 'share', 'size': 20, 'style': null};
+ 1377415:                 r11 = {'color': null, 'marginLeft': 5};
+ 1377416:                 r12 = r12.default;
+ 1377417:                 r12 = r12.grey3;
+ 1377418:                 r11[0] = r12;
+ 1377419:                 r8[2] = r11;
+ 1377420:                 r8 = r10.bind(r0)(r9, r8);
  1377421:                 r5[1] = r8;
  1377422:                 r5 = r7.bind(r0)(r6, r5);
  1377423:                 r4[1] = r5;
@@ -4336,6 +6384,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### MapSelectorScreen — source lines 1472706–1473829
 
 ~~~text
+ 1472186:         r2 = function(a0, a1) { // Original name: resolveNotificationIcon, environment: r3
+ 1472187:             _fun21805: for(var _fun21805_ip = 0; ; ) switch(_fun21805_ip) {
+ 1472188: case 0:
+ 1472189:                 r8 = _closure0_slot5;
+ 1472190:                 r1 = _closure0_slot2;
+ 1472191:                 r6 = a1;
+ 1472192:                 var _closure1_slot0 = r6;
+ 1472193:                 r3 = /* fn#30506 already emitted */;
+ 1472194:                 var _closure1_slot0 = r3;
+ 1472195:                 r2 = false;
+ 1472196:                 var _closure1_slot1 = r2;
+ 1472197:                 r7 = r8.replace;
+ 1472198:                 r6 = _closure0_slot6;
+ 1472199:                 r3 = /* fn#30507 already emitted */;
+ 1472200:                 r10 = r7.bind(r8)(r6, r3);
+ 1472201:                 r3 = global;
+ 1472202:                 r7 = r3.Array;
+ 1472203:                 r6 = r7.from;
+ 1472204:                 r9 = r10.replace;
+ 1472205:                 r8 = ' ';
+ 1472206:                 r3 = /\s+/g;
+ 1472207:                 r8 = r9.bind(r10)(r3, r8);
+ 1472208:                 r3 = r8.trim;
+ 1472209:                 r3 = r3.bind(r8)();
+ 1472210:                 r6 = r6.bind(r7)(r3);
+ 1472211:                 r3 = r6.slice;
+ 1472212:                 r0 = 0;
+ 1472213:                 r7 = r3.bind(r6)(r0, r1);
+ 1472214:                 r6 = r7.join;
+ 1472215:                 r3 = '';
+ 1472216:                 r3 = r6.bind(r7)(r3);
+ 1472217:                 r1 = _closure1_slot1;
+ 1472218:                 if(r1) { _fun21805_ip = 163; continue _fun21805 }
+ 1472219: case 152:
+ 1472220:                 r5 = r3.length;
+ 1472221:                 if(!(r5 > r0)) { _fun21805_ip = 163; continue _fun21805 }
+ 1472222: case 161:
+ 1472223:                 return r3;
+ 1472224: case 163:
+ 1472225:                 r3 = a0;
+ 1472226:                 r1 = null;
+ 1472227:                 if(!(r3 == r1)) { _fun21805_ip = 176; continue _fun21805 }
+ 1472228: case 172:
+ 1472229:                 r3 = _closure0_slot1;
+ 1472230: case 176:
+ 1472231:                 return r3;
+ 1472232:             }
+ 1472233:         };
+ 1472234:         r5['resolveNotificationIcon'] = r2;
+ 1472235:         r2 = a6;
+ 1472236:         r5 = r2[r0];
+ 1472237:         r2 = a1;
+ 1472238:         r2 = r2.bind(r1)(r5);
+ 1472239:         var _closure0_slot0 = r2;
+ 1472240:         r2 = '🔔';
+ 1472241:         var _closure0_slot1 = r2;
+ 1472242:         r0 = 200;
+ 1472243:         var _closure0_slot2 = r0;
+ 1472244:         r0 = 500;
+ 1472245:         var _closure0_slot3 = r0;
+ 1472246:         var _closure0_slot4 = r0;
+ 1472247:         r2 = '${message.icon}';
+ 1472248:         var _closure0_slot5 = r2;
+ 1472249:         r2 = /\$\{(message|topic)((?:\.[^.}]+)*)\}/g;
+ 1472250:         var _closure0_slot6 = r2;
+ 1472251:         r5 = r4.RegExp;
+ 1472252:         r11 = r2.source;
+ 1472253:         r4 = Object.create(r5.prototype);
+ 1472254:         r12 = r4;
+ 1472255:         r2 = new r13[r5](r12, r11);
+ 1472256:         r2 = r2 instanceof Object ? r2 : r4;
+ 1472257:         var _closure0_slot7 = r2;
+ 1472258:         return r1;
+ 1472259:     };
+ 1472260:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1472261:     r8 = r0.__d;
+ 1472262:     r7 = 3039;
+ 1472263:     r6 = [53, 295, 2511, 2025, 2015, 2028, 230];
+ 1472264:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1472265:         _fun3046: for(var _fun3046_ip = 0; ; ) switch(_fun3046_ip) {
+ 1472266: case 0:
+ 1472267:             r4 = a1;
+ 1472268:             r8 = a5;
+ 1472269:             r3 = a6;
+ 1472270:             r1 = global;
+ 1472271:             r9 = r1.Object;
+ 1472272:             r7 = r9.defineProperty;
+ 1472273:             r6 = '__esModule';
+ 1472274:             r5 = {'value': true};
+ 1472275:             r5 = r7.bind(r9)(r8, r6, r5);
+ 1472276:             r7 = r1.Object;
+ 1472277:             r6 = r7.defineProperty;
+ 1472278:             r5 = {'enumerable': true, 'get': null};
+ 1472279:             r1 = function() { // Original name: get, environment: r2
+ 1472280:                 r0 = _closure0_slot11;
+ 1472281:                 return r0;
+ 1472282:             };
+ 1472283:             r5[1] = r1;
+ 1472284:             r1 = 'default';
+ 1472285:             r1 = r6.bind(r7)(r8, r1, r5);
+ 1472286:             r1 = r3[r0];
+ 1472287:             r0 = undefined;
+ 1472288:             r1 = r4.bind(r0)(r1);
+ 1472289:             var _closure0_slot0 = r1;
+ 1472290:             if(!r1) { _fun3046_ip = 108; continue _fun3046 }
+ 1472291: case 97:
+ 1472292:             r6 = r1.__esModule;
+ 1472293:             r5 = r1;
+ 1472294:             if(r6) { _fun3046_ip = 121; continue _fun3046 }
+ 1472295: case 108:
+ 1472296:             r6 = {'default': null};
+ 1472297:             r6[0] = r1;
+ 1472298:             r5 = r6;
+ 1472299: case 121:
+ 1472300:             var _closure0_slot1 = r5;
+ 1472301:             r5 = r3[r1];
+ 1472302:             r5 = r4.bind(r0)(r5);
+ 1472303:             var _closure0_slot2 = r5;
+ 1472304:             r5 = r3[r2];
+ 1472305:             r5 = r4.bind(r0)(r5);
+ 1472306:             var _closure0_slot3 = r5;
+ 1472307:             r5 = r3[r3];
+ 1472308:             r7 = r4.bind(r0)(r5);
+ 1472309:             var _closure0_slot4 = r7;
+ 1472310:             if(!r7) { _fun3046_ip = 178; continue _fun3046 }
+ 1472311: case 167:
+ 1472312:             r6 = r7.__esModule;
+ 1472313:             r5 = r7;
+ 1472314:             if(r6) { _fun3046_ip = 191; continue _fun3046 }
+ 1472315: case 178:
+ 1472316:             r6 = {'default': null};
+ 1472317:             r6[0] = r7;
+ 1472318:             r5 = r6;
+ 1472319: case 191:
+ 1472320:             var _closure0_slot5 = r5;
+ 1472321:             r5 = r3[r4];
+ 1472322:             r5 = r4.bind(r0)(r5);
+ 1472323:             var _closure0_slot6 = r5;
+ 1472324:             r5 = r3[r5];
+ 1472325:             r5 = r4.bind(r0)(r5);
+ 1472326:             var _closure0_slot7 = r5;
+ 1472327:             r3 = r3[r6];
+ 1472328:             r3 = r4.bind(r0)(r3);
+ 1472329:             var _closure0_slot8 = r3;
+ 1472330:             r3 = {'code': '(function FocusCameraJs1({x:x,y:y}){const[scheduleOnRN,focus]=this.__closure;scheduleOnRN(focus,{x:x,y:y});})'};
+ 1472331:             var _closure0_slot9 = r3;
+ 1472332:             r3 = {'code': '(function FocusCameraJs2(){const[focusX,focusY,focusOpacity,focusScale]=this.__closure;return{position:"absolute",left:focusX.value-35,top:focusY.value-35,width:70,height:70,borderWidth:2,borderColor:"#ffff00",borderRadius:4,opacity:focusOpacity.value,transform:[{scale:focusScale.value}],pointerEvents:"none"};})'};
+ 1472333:             var _closure0_slot10 = r3;
+ 1472334:             r3 = r1.forwardRef;
+ 1472335:             r1 = function(a0, a1) { // Environment: r2
+ 1472336:                 _fun21811: for(var _fun21811_ip = 0; ; ) switch(_fun21811_ip) {
+ 1472337: case 0:
+ 1472338:                     r7 = a0;
+ 1472339:                     r18 = r7.device;
+ 1472340:                     var _closure1_slot0 = r18;
+ 1472341:                     r10 = r7.style;
+ 1472342:                     r26 = {};
+ 1472343:                     r1 = null;
+ 1472344:                     r24 = Object.assign(Object.create(r1), {'device': 0, 'style': 0});
+ 1472345:                     r25 = r7;
+ 1472346:                     r16 = copyDataProperties(r27, r26, r25);
+ 1472347:                     r2 = undefined;
+ 1472348:                     var _closure1_slot1 = r2;
+ 1472349:                     var _closure1_slot2 = r2;
+ 1472350:                     var _closure1_slot3 = r2;
+ 1472351:                     var _closure1_slot4 = r2;
+ 1472352:                     var _closure1_slot5 = r2;
+ 1472353:                     r4 = _closure0_slot0;
+ 1472354:                     r5 = r4.useRef;
+ 1472355:                     r19 = r5.bind(r2)(r1);
+ 1472356:                     _closure1_slot1 = r19;
+ 1472357:                     r7 = r4.useImperativeHandle;
+ 1472358:                     r5 = function() { // Environment: r6
+ 1472359:                         r0 = _closure1_slot1;
+ 1472360:                         r0 = r0.current;
+ 1472361:                         return r0;
+ 1472362:                     };
+ 1472363:                     r4 = a1;
+ 1472364:                     r4 = r7.bind(r2)(r4, r5);
+ 1472365:                     r5 = _closure0_slot4;
+ 1472366:                     r4 = r5.useSharedValue;
+ 1472367:                     r0 = 0;
+ 1472368:                     r12 = r4.bind(r2)(r0);
+ 1472369:                     _closure1_slot2 = r12;
+ 1472370:                     r4 = r5.useSharedValue;
+ 1472371:                     r11 = r4.bind(r2)(r0);
+ 1472372:                     _closure1_slot3 = r11;
+ 1472373:                     r4 = r5.useSharedValue;
+ 1472374:                     r9 = r4.bind(r2)(r0);
+ 1472375:                     _closure1_slot4 = r9;
+ 1472376:                     r4 = r5.useSharedValue;
+ 1472377:                     r0 = 1;
+ 1472378:                     r4 = r4.bind(r2)(r0);
+ 1472379:                     _closure1_slot5 = r4;
+ 1472380:                     r7 = _closure0_slot1;
+ 1472381:                     r14 = r7.default;
+ 1472382:                     r13 = r14.useCallback;
+ 1472383:                     r7 = new Array(5);
+ 1472384:                     r7[0] = r18;
+ 1472385:                     r7[1] = r12;
+ 1472386:                     r7[2] = r11;
+ 1472387:                     r7[3] = r9;
+ 1472388:                     r7[4] = r4;
+ 1472389:                     r6 = function(a0) { // Environment: r6
+ 1472390:                         _fun30509: for(var _fun30509_ip = 0; ; ) switch(_fun30509_ip) {
+ 1472391: case 0:
+ 1472392:                             r4 = _closure1_slot1;
+ 1472393:                             r6 = r4.current;
+ 1472394:                             r2 = null;
+ 1472395:                             if(!(r6 != r2)) { _fun30509_ip = 284; continue _fun30509 }
+ 1472396: case 21:
+ 1472397:                             r4 = _closure1_slot0;
+ 1472398:                             if(!(r4 != r2)) { _fun30509_ip = 284; continue _fun30509 }
+ 1472399: case 32:
+ 1472400:                             r4 = r4.supportsFocus;
+ 1472401:                             if(!r4) { _fun30509_ip = 284; continue _fun30509 }
+ 1472402: case 44:
+ 1472403:                             r4 = a0;
+ 1472404:                             r5 = r6.focus;
+ 1472405:                             r5 = r5.bind(r6)(r4);
+ 1472406:                             r6 = _closure1_slot2;
+ 1472407:                             r5 = r4.x;
+ 1472408:                             r6['value'] = r5;
+ 1472409:                             r5 = _closure1_slot3;
+ 1472410:                             r4 = r4.y;
+ 1472411:                             r5['value'] = r4;
+ 1472412:                             r4 = _closure1_slot5;
+ 1472413:                             r0 = 1.5;
+ 1472414:                             r4['value'] = r0;
+ 1472415:                             r6 = _closure1_slot4;
+ 1472416:                             r3 = _closure0_slot4;
+ 1472417:                             r8 = r3.withSequence;
+ 1472418:                             r7 = r3.withTiming;
+ 1472419:                             r0 = 1;
+ 1472420:                             r2 = undefined;
+ 1472421:                             r5 = {'duration': 100};
+ 1472422:                             r7 = r7.bind(r2)(r0, r5);
+ 1472423:                             r9 = r3.withDelay;
+ 1472424:                             r10 = r3.withTiming;
+ 1472425:                             r1 = 0;
+ 1472426:                             r5 = {'duration': 200};
+ 1472427:                             r5 = r10.bind(r2)(r1, r5);
+ 1472428:                             r1 = 1000;
+ 1472429:                             r5 = r9.bind(r2)(r1, r5);
+ 1472430:                             r5 = r8.bind(r2)(r7, r5);
+ 1472431:                             r6['value'] = r5;
+ 1472432:                             r6 = r3.withSequence;
+ 1472433:                             r7 = r3.withTiming;
+ 1472434:                             r5 = {'duration': 200};
+ 1472435:                             r5 = r7.bind(r2)(r0, r5);
+ 1472436:                             r7 = r3.withDelay;
+ 1472437:                             r8 = r3.withTiming;
+ 1472438:                             r3 = {'duration': 0};
+ 1472439:                             r3 = r8.bind(r2)(r0, r3);
+ 1472440:                             r0 = 800;
+ 1472441:                             r3 = r7.bind(r2)(r0, r3);
+ 1472442:                             r3 = r6.bind(r2)(r5, r3);
+ 1472443:                             r4['value'] = r3;
+ 1472444:                             return r2;
+ 1472445: case 284:
+ 1472446:                             r2 = undefined;
+ 1472447:                             return r2;
+ 1472448:                         }
+ 1472449:                     };
+ 1472450:                     r6 = r13.bind(r14)(r6, r7);
+ 1472451:                     r7 = _closure0_slot3;
+ 1472452:                     r14 = r7.Gesture;
+ 1472453:                     r13 = r14.Tap;
+ 1472454:                     r14 = r13.bind(r14)();
+ 1472455:                     r13 = r14.onEnd;
+ 1472456:                     r17 = _closure0_slot9;
+ 1472457:                     r15 = new Array(3);
+ 1472458:                     r15[0] = r17;
+ 1472459:                     r17 = _closure0_slot7;
+ 1472460:                     r17 = r17.scheduleOnRN;
+ 1472461:                     r15[1] = r17;
+ 1472462:                     r15[2] = r6;
+ 1472463:                     var _closure1_slot0 = r2;
+ 1472464:                     var _closure1_slot1 = r2;
+ 1472465:                     r22 = r15;
+ 1472466:                     r17 = r22[Symbol.iterator];
+ 1472467:                     r22 = r17().next;
+ 1472468:                     r15 = r22;
+ 1472469:                     r20 = r15().value;
+ 1472470:                     r15 = r17;
+ 1472471:                     r1 = r15 === r2;
+ 1472472:                     r15 = undefined;
+ 1472473:                     if(r1) { _fun21811_ip = 322; continue _fun21811 }
+ 1472474: case 319:
+ 1472475:                     r15 = r20;
+ 1472476: case 322:
+ 1472477:                     r21 = undefined;
+ 1472478:                     if(r1) { _fun21811_ip = 355; continue _fun21811 }
+ 1472479: case 327:
+ 1472480:                     r20 = r22;
+ 1472481:                     r20 = r20().value;
+ 1472482:                     r23 = r17;
+ 1472483:                     r3 = r23 === r2;
+ 1472484:                     r21 = undefined;
+ 1472485:                     r1 = r3;
+ 1472486:                     if(r3) { _fun21811_ip = 355; continue _fun21811 }
+ 1472487: case 349:
+ 1472488:                     r21 = r20;
+ 1472489:                     r1 = r3;
+ 1472490: case 355:
+ 1472491:                     _closure1_slot0 = r21;
+ 1472492:                     r20 = undefined;
+ 1472493:                     if(r1) { _fun21811_ip = 389; continue _fun21811 }
+ 1472494: case 364:
+ 1472495:                     r22 = r22().value;
+ 1472496:                     r23 = r17;
+ 1472497:                     r3 = r23 === r2;
+ 1472498:                     r20 = undefined;
+ 1472499:                     r1 = r3;
+ 1472500:                     if(r3) { _fun21811_ip = 389; continue _fun21811 }
+ 1472501: case 383:
+ 1472502:                     r20 = r22;
+ 1472503:                     r1 = r3;
+ 1472504: case 389:
+ 1472505:                     _closure1_slot1 = r20;
+ 1472506:                     if(r1) { _fun21811_ip = 399; continue _fun21811 }
+ 1472507: case 396:
+ 1472508:                     r17.return();
+ 1472509: case 399:
+ 1472510:                     r6 = function(a0) { // Original name: FocusCameraJs1, environment: r6
+ 1472511:                         r2 = a0;
+ 1472512:                         r5 = r2.x;
+ 1472513:                         r4 = r2.y;
+ 1472514:                         r3 = _closure1_slot0;
+ 1472515:                         r2 = _closure1_slot1;
+ 1472516:                         r1 = {'x': null, 'y': null};
+ 1472517:                         r1[0] = r5;
+ 1472518:                         r1[1] = r4;
+ 1472519:                         r0 = undefined;
+ 1472520:                         r1 = r3.bind(r0)(r2, r1);
+ 1472521:                         return r0;
+ 1472522:                     };
+ 1472523:                     r17 = new Array(2);
+ 1472524:                     r17[0] = r21;
+ 1472525:                     r17[1] = r20;
+ 1472526:                     r6['__closure'] = r17;
+ 1472527:                     r0 = 3235013756088.0;
+ 1472528:                     r6['__workletHash'] = r0;
+ 1472529:                     r6['__initData'] = r15;
+ 1472530:                     r13 = r13.bind(r14)(r6);
+ 1472531:                     r5 = r5.useAnimatedStyle;
+ 1472532:                     r14 = _closure0_slot10;
+ 1472533:                     r6 = new Array(5);
+ 1472534:                     r6[0] = r14;
+ 1472535:                     r6[1] = r12;
+ 1472536:                     r6[2] = r11;
+ 1472537:                     r6[3] = r9;
+ 1472538:                     r6[4] = r4;
+ 1472539:                     var _closure1_slot0 = r2;
+ 1472540:                     var _closure1_slot1 = r2;
+ 1472541:                     var _closure1_slot2 = r2;
+ 1472542:                     var _closure1_slot3 = r2;
+ 1472543:                     r17 = r6;
+ 1472544:                     r9 = r17[Symbol.iterator];
+ 1472545:                     r17 = r9().next;
+ 1472546:                     r6 = r17;
+ 1472547:                     r11 = r6().value;
+ 1472548:                     r6 = r9;
+ 1472549:                     r1 = r6 === r2;
+ 1472550:                     r6 = undefined;
+ 1472551:                     if(r1) { _fun21811_ip = 533; continue _fun21811 }
+ 1472552: case 530:
+ 1472553:                     r6 = r11;
+ 1472554: case 533:
+ 1472555:                     r15 = undefined;
+ 1472556:                     if(r1) { _fun21811_ip = 566; continue _fun21811 }
+ 1472557: case 538:
+ 1472558:                     r11 = r17;
+ 1472559:                     r11 = r11().value;
+ 1472560:                     r12 = r9;
+ 1472561:                     r3 = r12 === r2;
+ 1472562:                     r15 = undefined;
+ 1472563:                     r1 = r3;
+ 1472564:                     if(r3) { _fun21811_ip = 566; continue _fun21811 }
+ 1472565: case 560:
+ 1472566:                     r15 = r11;
+ 1472567:                     r1 = r3;
+ 1472568: case 566:
+ 1472569:                     _closure1_slot0 = r15;
+ 1472570:                     r14 = undefined;
+ 1472571:                     if(r1) { _fun21811_ip = 603; continue _fun21811 }
+ 1472572: case 575:
+ 1472573:                     r11 = r17;
+ 1472574:                     r11 = r11().value;
+ 1472575:                     r12 = r9;
+ 1472576:                     r3 = r12 === r2;
+ 1472577:                     r14 = undefined;
+ 1472578:                     r1 = r3;
+ 1472579:                     if(r3) { _fun21811_ip = 603; continue _fun21811 }
+ 1472580: case 597:
+ 1472581:                     r14 = r11;
+ 1472582:                     r1 = r3;
+ 1472583: case 603:
+ 1472584:                     _closure1_slot1 = r14;
+ 1472585:                     r12 = undefined;
+ 1472586:                     if(r1) { _fun21811_ip = 640; continue _fun21811 }
+ 1472587: case 612:
+ 1472588:                     r11 = r17;
+ 1472589:                     r11 = r11().value;
+ 1472590:                     r20 = r9;
+ 1472591:                     r3 = r20 === r2;
+ 1472592:                     r12 = undefined;
+ 1472593:                     r1 = r3;
+ 1472594:                     if(r3) { _fun21811_ip = 640; continue _fun21811 }
+ 1472595: case 634:
+ 1472596:                     r12 = r11;
+ 1472597:                     r1 = r3;
+ 1472598: case 640:
+ 1472599:                     _closure1_slot2 = r12;
+ 1472600:                     r11 = undefined;
+ 1472601:                     if(r1) { _fun21811_ip = 674; continue _fun21811 }
+ 1472602: case 649:
+ 1472603:                     r17 = r17().value;
+ 1472604:                     r20 = r9;
+ 1472605:                     r3 = r20 === r2;
+ 1472606:                     r11 = undefined;
+ 1472607:                     r1 = r3;
+ 1472608:                     if(r3) { _fun21811_ip = 674; continue _fun21811 }
+ 1472609: case 668:
+ 1472610:                     r11 = r17;
+ 1472611:                     r1 = r3;
+ 1472612: case 674:
+ 1472613:                     _closure1_slot3 = r11;
+ 1472614:                     if(r1) { _fun21811_ip = 684; continue _fun21811 }
+ 1472615: case 681:
+ 1472616:                     r9.return();
+ 1472617: case 684:
+ 1472618:                     r4 = function() { // Original name: FocusCameraJs2, environment: r4
+ 1472619:                         r2 = {'position': 'absolute', 'left': null, 'top': null, 'width': 70, 'height': 70, 'borderWidth': 2, 'borderColor': '#ffff00', 'borderRadius': 4, 'opacity': null, 'transform': null, 'pointerEvents': 'none'};
+ 1472620:                         r4 = _closure1_slot0;
+ 1472621:                         r4 = r4.value;
+ 1472622:                         r0 = 35;
+ 1472623:                         r1 = r4 - r0;
+ 1472624:                         r2[1] = r1;
+ 1472625:                         r4 = _closure1_slot1;
+ 1472626:                         r4 = r4.value;
+ 1472627:                         r0 = r4 - r0;
+ 1472628:                         r2[2] = r0;
+ 1472629:                         r4 = _closure1_slot2;
+ 1472630:                         r4 = r4.value;
+ 1472631:                         r2[8] = r4;
+ 1472632:                         r4 = {'scale': null};
+ 1472633:                         r3 = _closure1_slot3;
+ 1472634:                         r3 = r3.value;
+ 1472635:                         r4[0] = r3;
+ 1472636:                         r3 = new Array(1);
+ 1472637:                         r3[0] = r4;
+ 1472638:                         r2[9] = r3;
+ 1472639:                         return r2;
+ 1472640:                     };
+ 1472641:                     r9 = new Array(4);
+ 1472642:                     r9[0] = r15;
+ 1472643:                     r9[1] = r14;
+ 1472644:                     r9[2] = r12;
+ 1472645:                     r9[3] = r11;
+ 1472646:                     r4['__closure'] = r9;
+ 1472647:                     r0 = 4954799782228.0;
+ 1472648:                     r4['__workletHash'] = r0;
+ 1472649:                     r4['__initData'] = r6;
+ 1472650:                     r11 = r5.bind(r2)(r4);
+ 1472651:                     r9 = _closure0_slot8;
+ 1472652:                     r6 = r9.jsxs;
+ 1472653:                     r17 = _closure0_slot2;
+ 1472654:                     r5 = r17.View;
+ 1472655:                     r4 = {'style': null, 'children': null};
+ 1472656:                     r4[0] = r10;
+ 1472657:                     r12 = r9.jsx;
+ 1472658:                     r10 = r7.GestureDetector;
+ 1472659:                     r7 = {'gesture': null, 'children': null};
+ 1472660:                     r7[0] = r13;
+ 1472661:                     r15 = r9.jsx;
+ 1472662:                     r13 = _closure0_slot6;
+ 1472663:                     r14 = r13.Camera;
+ 1472664:                     r13 = {'ref': null, 'device': null, 'style': null};
+ 1472665:                     r13[0] = r19;
+ 1472666:                     r13[1] = r18;
+ 1472667:                     r17 = r17.StyleSheet;
+ 1472668:                     r17 = r17.absoluteFill;
+ 1472669:                     r13[2] = r17;
+ 1472670:                     r26 = r13;
+ 1472671:                     r25 = r16;
+ 1472672:                     r16 = copyDataProperties(r27, r26);
+ 1472673:                     r13 = r15.bind(r2)(r14, r13);
+ 1472674:                     r7[1] = r13;
+ 1472675:                     r10 = r12.bind(r2)(r10, r7);
+ 1472676:                     r7 = new Array(2);
+ 1472677:                     r7[0] = r10;
+ 1472678:                     r10 = r9.jsx;
+ 1472679:                     r8 = _closure0_slot5;
+ 1472680:                     r8 = r8.default;
+ 1472681:                     r9 = r8.View;
+ 1472682:                     r8 = {'style': null};
+ 1472683:                     r8[0] = r11;
+ 1472684:                     r8 = r10.bind(r2)(r9, r8);
+ 1472685:                     r7[1] = r8;
+ 1472686:                     r4[1] = r7;
+ 1472687:                     r4 = r6.bind(r2)(r5, r4);
+ 1472688:                     return r4;
+ 1472689:                 }
+ 1472690:             };
+ 1472691:             r1 = r3.bind(r0)(r1);
+ 1472692:             var _closure0_slot11 = r1;
+ 1472693:             return r0;
+ 1472694:         }
+ 1472695:     };
+ 1472696:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1472697:     r8 = r0.__d;
  1472698:     r7 = 3040;
  1472699:     r6 = [53, 295, 615, 2939, 1563, 1859, 1854, 1853, 1717, 2443, 2931, 2459, 2403, 230];
  1472700:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
@@ -5473,6 +8033,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### RulesEditorScreen — source lines 1526596–1527147
 
 ~~~text
+ 1526076:                                 r1 = undefined;
+ 1526077:                                 return r1;
+ 1526078: case 124:
+ 1526079:                                 r1 = undefined;
+ 1526080:                                 return r1;
+ 1526081:                             }
+ 1526082:                         };
+ 1526083:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1526084:                         return r0;
+ 1526085:                     };
+ 1526086:                     r21[1] = r26;
+ 1526087:                     r28 = r11.jsx;
+ 1526088:                     r26 = _closure0_slot1;
+ 1526089:                     r27 = r26.default;
+ 1526090:                     r26 = {'name': 'ellipsis-h', 'size': 18, 'color': 'white', 'style': null};
+ 1526091:                     r29 = {'paddingHorizontal': 6};
+ 1526092:                     r26[3] = r29;
+ 1526093:                     r26 = r28.bind(r1)(r27, r26);
+ 1526094:                     r21[2] = r26;
+ 1526095:                     r23 = r24.bind(r1)(r23, r21);
+ 1526096:                     r21 = new Array(2);
+ 1526097:                     r21[0] = r23;
+ 1526098:                     r26 = r11.jsx;
+ 1526099:                     r24 = r22.TouchableOpacity;
+ 1526100:                     r23 = {'onPress': null, 'style': null, 'children': null};
+ 1526101:                     r27 = function() { // Original name: onPress, environment: r15
+ 1526102:                         r4 = _closure1_slot5;
+ 1526103:                         r3 = r4.navigate;
+ 1526104:                         r2 = {'triggerOnChange': null, 'onChange': null};
+ 1526105:                         r5 = _closure1_slot0;
+ 1526106:                         r5 = r5.triggerOnChange;
+ 1526107:                         r0 = !r5;
+ 1526108:                         r0 = !r0;
+ 1526109:                         r2[0] = r0;
+ 1526110:                         r1 = function(a0) { // Original name: onChange, environment: r1
+ 1526111:                             r2 = a0;
+ 1526112:                             var _closure2_slot0 = r2;
+ 1526113:                             r2 = _closure1_slot4;
+ 1526114:                             r0 = undefined;
+ 1526115:                             r1 = function(a0) { // Environment: r1
+ 1526116:                                 _fun38212: for(var _fun38212_ip = 0; ; ) switch(_fun38212_ip) {
+ 1526117: case 0:
+ 1526118:                                     r1 = global;
+ 1526119:                                     r3 = r1.JSON;
+ 1526120:                                     r2 = r3.parse;
+ 1526121:                                     r5 = r1.JSON;
+ 1526122:                                     r4 = r5.stringify;
+ 1526123:                                     r1 = a0;
+ 1526124:                                     r1 = r4.bind(r5)(r1);
+ 1526125:                                     r1 = r2.bind(r3)(r1);
+ 1526126:                                     r3 = _closure2_slot0;
+ 1526127:                                     r2 = _closure1_slot3;
+ 1526128:                                     r2 = r1[r2];
+ 1526129:                                     if(r3) { _fun38212_ip = 70; continue _fun38212 }
+ 1526130: case 59:
+ 1526131:                                     r3 = 'triggerOnChange';
+ 1526132:                                     r0 = delete r2[r3];
+ 1526133:                                     _fun38212_ip = 78; continue _fun38212;
+ 1526134: case 70:
+ 1526135:                                     r0 = true;
+ 1526136:                                     r2['triggerOnChange'] = r0;
+ 1526137: case 78:
+ 1526138:                                     return r1;
+ 1526139:                                 }
+ 1526140:                             };
+ 1526141:                             r1 = r2.bind(r0)(r1);
+ 1526142:                             return r0;
+ 1526143:                         };
+ 1526144:                         r2[1] = r1;
+ 1526145:                         r1 = 'Rule Trigger';
+ 1526146:                         r1 = r3.bind(r4)(r1, r2);
+ 1526147:                         return r1;
+ 1526148:                     };
+ 1526149:                     r23[0] = r27;
+ 1526150:                     r27 = {'paddingHorizontal': 6, 'paddingVertical': 4};
+ 1526151:                     r23[1] = r27;
+ 1526152:                     r29 = r11.jsx;
+ 1526153:                     r28 = r22.View;
+ 1526154:                     r27 = {'style': null, 'children': null};
+ 1526155:                     r30 = {'paddingHorizontal': 6, 'height': 22, 'borderRadius': 6, 'borderWidth': 1.5, 'borderColor': 'white', 'alignItems': 'center', 'justifyContent': 'center'};
+ 1526156:                     r27[0] = r30;
+ 1526157:                     r32 = r11.jsx;
+ 1526158:                     r31 = r22.Text;
+ 1526159:                     r30 = {'style': null, 'children': null};
+ 1526160:                     r33 = {'color': 'white', 'fontSize': 12, 'fontWeight': 'bold', 'lineHeight': 13, 'includeFontPadding': false, 'textAlignVertical': 'center'};
+ 1526161:                     r30[0] = r33;
+ 1526162:                     r34 = r25.triggerOnChange;
+ 1526163:                     r33 = '∞';
+ 1526164:                     if(!r34) { _fun22613_ip = 704; continue _fun22613 }
+ 1526165: case 700:
+ 1526166:                     r33 = '𝚫';
+ 1526167: case 704:
+ 1526168:                     r30[1] = r33;
+ 1526169:                     r30 = r32.bind(r1)(r31, r30);
+ 1526170:                     r27[1] = r30;
+ 1526171:                     r27 = r29.bind(r1)(r28, r27);
+ 1526172:                     r23[2] = r27;
+ 1526173:                     r23 = r26.bind(r1)(r24, r23);
+ 1526174:                     r21[1] = r23;
+ 1526175:                     r10[1] = r21;
+ 1526176:                     r10 = r20.bind(r1)(r19, r10);
+ 1526177:                     r10 = r14.bind(r1)(r2, r10);
+ 1526178:                     r9[1] = r10;
+ 1526179:                     r6[1] = r9;
+ 1526180:                     r7 = r8.bind(r1)(r7, r6);
+ 1526181:                     r6 = new Array(2);
+ 1526182:                     r6[0] = r7;
+ 1526183:                     r9 = r11.jsxs;
+ 1526184:                     r8 = r22.View;
+ 1526185:                     r7 = {'style': null, 'children': null};
+ 1526186:                     r10 = {'marginVertical': 5};
+ 1526187:                     r7[0] = r10;
+ 1526188:                     r14 = r11.jsx;
+ 1526189:                     r21 = _closure0_slot22;
+ 1526190:                     r10 = {'label': 'IF', 'accentColor': null};
+ 1526191:                     r10[1] = r18;
+ 1526192:                     r14 = r14.bind(r1)(r21, r10);
+ 1526193:                     r10 = new Array(6);
+ 1526194:                     r10[0] = r14;
+ 1526195:                     r20 = r11.jsx;
+ 1526196:                     r19 = r22.ScrollView;
+ 1526197:                     r14 = {'horizontal': true, 'showsHorizontalScrollIndicator': false, 'children': null};
+ 1526198:                     r26 = r11.jsx;
+ 1526199:                     r24 = r22.View;
+ 1526200:                     r23 = {'onStartShouldSetResponder': null, 'children': null};
+ 1526201:                     r27 = function() { // Original name: onStartShouldSetResponder
+ 1526202:                         r0 = true;
+ 1526203:                         return r0;
+ 1526204:                     };
+ 1526205:                     r23[0] = r27;
+ 1526206:                     r29 = r25.if;
+ 1526207:                     r28 = r29.map;
+ 1526208:                     r27 = function(a0, a1) { // Environment: r15
+ 1526209:                         r6 = a1;
+ 1526210:                         var _closure2_slot0 = r6;
+ 1526211:                         r3 = _closure0_slot18;
+ 1526212:                         r4 = r3.jsx;
+ 1526213:                         r3 = _closure0_slot26;
+ 1526214:                         r2 = {'viewOnly': null, 'item': null, 'accentColor': null, 'showActionSheetWithOptions': null, 'navigation': null, 'onChange': null};
+ 1526215:                         r7 = _closure1_slot6;
+ 1526216:                         r2[0] = r7;
+ 1526217:                         r7 = a0;
+ 1526218:                         r2[1] = r7;
+ 1526219:                         r7 = _closure1_slot1;
+ 1526220:                         r2[2] = r7;
+ 1526221:                         r7 = _closure1_slot2;
+ 1526222:                         r2[3] = r7;
+ 1526223:                         r5 = _closure1_slot5;
+ 1526224:                         r2[4] = r5;
+ 1526225:                         r1 = function(a0) { // Original name: onChange, environment: r1
+ 1526226:                             r2 = a0;
+ 1526227:                             var _closure3_slot0 = r2;
+ 1526228:                             r2 = _closure1_slot4;
+ 1526229:                             r0 = undefined;
+ 1526230:                             r1 = function(a0) { // Environment: r1
+ 1526231:                                 _fun38213: for(var _fun38213_ip = 0; ; ) switch(_fun38213_ip) {
+ 1526232: case 0:
+ 1526233:                                     r2 = global;
+ 1526234:                                     r4 = r2.JSON;
+ 1526235:                                     r3 = r4.parse;
+ 1526236:                                     r6 = r2.JSON;
+ 1526237:                                     r5 = r6.stringify;
+ 1526238:                                     r2 = a0;
+ 1526239:                                     r2 = r5.bind(r6)(r2);
+ 1526240:                                     r2 = r3.bind(r4)(r2);
+ 1526241:                                     r5 = _closure3_slot0;
+ 1526242:                                     r1 = null;
+ 1526243:                                     if(!(r5 != r1)) { _fun38213_ip = 81; continue _fun38213 }
+ 1526244: case 51:
+ 1526245:                                     r3 = _closure1_slot3;
+ 1526246:                                     r3 = r2[r3];
+ 1526247:                                     r4 = r3.if;
+ 1526248:                                     r3 = _closure2_slot0;
+ 1526249:                                     r4[r3] = r5;
+ 1526250:                                     _fun38213_ip = 120; continue _fun38213;
+ 1526251: case 81:
+ 1526252:                                     r3 = _closure1_slot3;
+ 1526253:                                     r3 = r2[r3];
+ 1526254:                                     r5 = r3.if;
+ 1526255:                                     r4 = r5.splice;
+ 1526256:                                     r3 = _closure2_slot0;
+ 1526257:                                     r0 = 1;
+ 1526258:                                     r3 = r4.bind(r5)(r3, r0);
+ 1526259: case 120:
+ 1526260:                                     return r2;
+ 1526261:                                 }
+ 1526262:                             };
+ 1526263:                             r1 = r2.bind(r0)(r1);
+ 1526264:                             return r0;
+ 1526265:                         };
+ 1526266:                         r2[5] = r1;
+ 1526267:                         r1 = global;
+ 1526268:                         r1 = r1.HermesInternal;
+ 1526269:                         r5 = r1.concat;
+ 1526270:                         r1 = 'if-';
+ 1526271:                         r1 = r5.bind(r1)(r6);
+ 1526272:                         r0 = undefined;
+ 1526273:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1526274:                         return r1;
+ 1526275:                     };
+ 1526276:                     r27 = r28.bind(r29)(r27);
+ 1526277:                     r23[1] = r27;
+ 1526278:                     r23 = r26.bind(r1)(r24, r23);
+ 1526279:                     r14[2] = r23;
+ 1526280:                     r14 = r20.bind(r1)(r19, r14);
+ 1526281:                     r10[1] = r14;
+ 1526282:                     r20 = r12.renderIf;
+ 1526283:                     r2 = !r13;
+ 1526284:                     r23 = r11.jsx;
+ 1526285:                     r14 = _closure0_slot35;
+ 1526286:                     r19 = {'label': 'Add Condition', 'accentColor': null, 'showActionSheetWithOptions': null, 'title': 'Add New If Condition', 'message': 'Add a new condition to be evaluated based on sensor, time or location. Note that all conditions within the same rule block need all be simultaneously true for the rule to be triggered.', 'options': null, 'onChange': null};
+ 1526287:                     r19[1] = r18;
+ 1526288:                     r19[2] = r16;
+ 1526289:                     r17 = _closure0_slot13;
+ 1526290:                     r24 = r17.ifTypes;
+ 1526291:                     r19[5] = r24;
+ 1526292:                     r24 = function(a0) { // Original name: onChange, environment: r15
+ 1526293:                         r2 = a0;
+ 1526294:                         var _closure2_slot0 = r2;
+ 1526295:                         r2 = _closure1_slot4;
+ 1526296:                         r0 = undefined;
+ 1526297:                         r1 = function(a0) { // Environment: r1
+ 1526298:                             _fun36188: for(var _fun36188_ip = 0; ; ) switch(_fun36188_ip) {
+ 1526299: case 0:
+ 1526300:                                 r1 = a0;
+ 1526301:                                 r5 = _closure1_slot3;
+ 1526302:                                 r2 = r1[r5];
+ 1526303:                                 r2 = r2.if;
+ 1526304:                                 r3 = r2.length;
+ 1526305:                                 r0 = _closure0_slot20;
+ 1526306:                                 if(!(!(r3 >= r0))) { _fun36188_ip = 100; continue _fun36188 }
+ 1526307: case 36:
+ 1526308:                                 r3 = global;
+ 1526309:                                 r7 = r3.JSON;
+ 1526310:                                 r6 = r7.parse;
+ 1526311:                                 r8 = r3.JSON;
+ 1526312:                                 r3 = r8.stringify;
+ 1526313:                                 r3 = r3.bind(r8)(r1);
+ 1526314:                                 r3 = r6.bind(r7)(r3);
+ 1526315:                                 r5 = r3[r5];
+ 1526316:                                 r6 = r5.if;
+ 1526317:                                 r5 = r6.push;
+ 1526318:                                 r4 = _closure2_slot0;
+ 1526319:                                 r4 = r5.bind(r6)(r4);
+ 1526320:                                 return r3;
+ 1526321: case 100:
+ 1526322:                                 r2 = _closure0_slot4;
+ 1526323:                                 r5 = r2.Alert;
+ 1526324:                                 r4 = r5.alert;
+ 1526325:                                 r2 = global;
+ 1526326:                                 r2 = r2.HermesInternal;
+ 1526327:                                 r6 = r2.concat;
+ 1526328:                                 r3 = '.';
+ 1526329:                                 r2 = 'Maximum number of conditions per rule is ';
+ 1526330:                                 r3 = r6.bind(r2)(r0, r3);
+ 1526331:                                 r2 = 'Maximum Conditions Reached';
+ 1526332:                                 r2 = r4.bind(r5)(r2, r3);
+ 1526333:                                 return r1;
+ 1526334:                             }
+ 1526335:                         };
+ 1526336:                         r1 = r2.bind(r0)(r1);
+ 1526337:                         return r0;
+ 1526338:                     };
+ 1526339:                     r19[6] = r24;
+ 1526340:                     r19 = r23.bind(r1)(r14, r19);
+ 1526341:                     r19 = r20.bind(r1)(r2, r19);
+ 1526342:                     r10[2] = r19;
+ 1526343:                     r20 = r11.jsx;
+ 1526344:                     r19 = {'label': 'THEN', 'accentColor': null};
+ 1526345:                     r19[1] = r18;
+ 1526346:                     r19 = r20.bind(r1)(r21, r19);
+ 1526347:                     r10[3] = r19;
+ 1526348:                     r21 = r11.jsx;
+ 1526349:                     r20 = r22.ScrollView;
+ 1526350:                     r19 = {'horizontal': true, 'showsHorizontalScrollIndicator': false, 'children': null};
+ 1526351:                     r24 = r11.jsx;
+ 1526352:                     r23 = r22.View;
+ 1526353:                     r22 = {'onStartShouldSetResponder': null, 'children': null};
+ 1526354:                     r26 = function() { // Original name: onStartShouldSetResponder
+ 1526355:                         r0 = true;
+ 1526356:                         return r0;
+ 1526357:                     };
+ 1526358:                     r22[0] = r26;
+ 1526359:                     r27 = r25.then;
+ 1526360:                     r26 = r27.map;
+ 1526361:                     r25 = function(a0, a1) { // Environment: r15
+ 1526362:                         r6 = a1;
+ 1526363:                         var _closure2_slot0 = r6;
+ 1526364:                         r3 = _closure0_slot18;
+ 1526365:                         r4 = r3.jsx;
+ 1526366:                         r3 = _closure0_slot27;
+ 1526367:                         r2 = {'item': null, 'viewOnly': null, 'accentColor': null, 'showActionSheetWithOptions': null, 'navigation': null, 'onChange': null};
+ 1526368:                         r7 = a0;
+ 1526369:                         r2[0] = r7;
+ 1526370:                         r7 = _closure1_slot6;
+ 1526371:                         r2[1] = r7;
+ 1526372:                         r7 = _closure1_slot1;
+ 1526373:                         r2[2] = r7;
+ 1526374:                         r7 = _closure1_slot2;
+ 1526375:                         r2[3] = r7;
+ 1526376:                         r5 = _closure1_slot5;
+ 1526377:                         r2[4] = r5;
+ 1526378:                         r1 = function(a0) { // Original name: onChange, environment: r1
+ 1526379:                             r2 = a0;
+ 1526380:                             var _closure3_slot0 = r2;
+ 1526381:                             r2 = _closure1_slot4;
+ 1526382:                             r0 = undefined;
+ 1526383:                             r1 = function(a0) { // Environment: r1
+ 1526384:                                 _fun38214: for(var _fun38214_ip = 0; ; ) switch(_fun38214_ip) {
+ 1526385: case 0:
+ 1526386:                                     r2 = global;
+ 1526387:                                     r4 = r2.JSON;
+ 1526388:                                     r3 = r4.parse;
+ 1526389:                                     r6 = r2.JSON;
+ 1526390:                                     r5 = r6.stringify;
+ 1526391:                                     r2 = a0;
+ 1526392:                                     r2 = r5.bind(r6)(r2);
+ 1526393:                                     r2 = r3.bind(r4)(r2);
+ 1526394:                                     r5 = _closure3_slot0;
+ 1526395:                                     r1 = null;
+ 1526396:                                     if(!(r5 != r1)) { _fun38214_ip = 80; continue _fun38214 }
+ 1526397: case 51:
+ 1526398:                                     r3 = _closure1_slot3;
+ 1526399:                                     r3 = r2[r3];
+ 1526400:                                     r4 = r3.then;
+ 1526401:                                     r3 = _closure2_slot0;
+ 1526402:                                     r4[r3] = r5;
+ 1526403:                                     _fun38214_ip = 118; continue _fun38214;
+ 1526404: case 80:
+ 1526405:                                     r3 = _closure1_slot3;
+ 1526406:                                     r3 = r2[r3];
+ 1526407:                                     r5 = r3.then;
+ 1526408:                                     r4 = r5.splice;
+ 1526409:                                     r3 = _closure2_slot0;
+ 1526410:                                     r0 = 1;
+ 1526411:                                     r3 = r4.bind(r5)(r3, r0);
+ 1526412: case 118:
+ 1526413:                                     return r2;
+ 1526414:                                 }
+ 1526415:                             };
+ 1526416:                             r1 = r2.bind(r0)(r1);
+ 1526417:                             return r0;
+ 1526418:                         };
+ 1526419:                         r2[5] = r1;
+ 1526420:                         r1 = global;
+ 1526421:                         r1 = r1.HermesInternal;
+ 1526422:                         r5 = r1.concat;
+ 1526423:                         r1 = 'then-';
+ 1526424:                         r1 = r5.bind(r1)(r6);
+ 1526425:                         r0 = undefined;
+ 1526426:                         r1 = r4.bind(r0)(r3, r2, r1);
+ 1526427:                         return r1;
+ 1526428:                     };
+ 1526429:                     r25 = r26.bind(r27)(r25);
+ 1526430:                     r22[1] = r25;
+ 1526431:                     r22 = r24.bind(r1)(r23, r22);
+ 1526432:                     r19[2] = r22;
+ 1526433:                     r19 = r21.bind(r1)(r20, r19);
+ 1526434:                     r10[4] = r19;
+ 1526435:                     r12 = r12.renderIf;
+ 1526436:                     r2 = !r13;
+ 1526437:                     r13 = r11.jsx;
+ 1526438:                     r11 = {'label': 'Add Action', 'accentColor': null, 'title': 'Add New Action', 'message': 'Add an action to be triggered when all conditions within the same rule block are simultaneously true.', 'options': null, 'showActionSheetWithOptions': null, 'onChange': null};
+ 1526439:                     r11[1] = r18;
+ 1526440:                     r17 = r17.thenTypes;
+ 1526441:                     r11[4] = r17;
+ 1526442:                     r11[5] = r16;
+ 1526443:                     r15 = function(a0) { // Original name: onChange, environment: r15
+ 1526444:                         r2 = a0;
+ 1526445:                         var _closure2_slot0 = r2;
+ 1526446:                         r2 = _closure1_slot4;
+ 1526447:                         r0 = undefined;
+ 1526448:                         r1 = function(a0) { // Environment: r1
+ 1526449:                             _fun36190: for(var _fun36190_ip = 0; ; ) switch(_fun36190_ip) {
+ 1526450: case 0:
+ 1526451:                                 r1 = a0;
+ 1526452:                                 r5 = _closure1_slot3;
+ 1526453:                                 r2 = r1[r5];
+ 1526454:                                 r2 = r2.then;
+ 1526455:                                 r3 = r2.length;
+ 1526456:                                 r0 = _closure0_slot21;
+ 1526457:                                 if(!(!(r3 >= r0))) { _fun36190_ip = 98; continue _fun36190 }
+ 1526458: case 35:
+ 1526459:                                 r3 = global;
+ 1526460:                                 r7 = r3.JSON;
+ 1526461:                                 r6 = r7.parse;
+ 1526462:                                 r8 = r3.JSON;
+ 1526463:                                 r3 = r8.stringify;
+ 1526464:                                 r3 = r3.bind(r8)(r1);
+ 1526465:                                 r3 = r6.bind(r7)(r3);
+ 1526466:                                 r5 = r3[r5];
+ 1526467:                                 r6 = r5.then;
+ 1526468:                                 r5 = r6.push;
+ 1526469:                                 r4 = _closure2_slot0;
+ 1526470:                                 r4 = r5.bind(r6)(r4);
+ 1526471:                                 return r3;
+ 1526472: case 98:
+ 1526473:                                 r2 = _closure0_slot4;
+ 1526474:                                 r5 = r2.Alert;
+ 1526475:                                 r4 = r5.alert;
+ 1526476:                                 r2 = global;
+ 1526477:                                 r2 = r2.HermesInternal;
+ 1526478:                                 r6 = r2.concat;
+ 1526479:                                 r3 = '.';
+ 1526480:                                 r2 = 'Maximum number of actions per rule is ';
+ 1526481:                                 r3 = r6.bind(r2)(r0, r3);
+ 1526482:                                 r2 = 'Maximum Actions Reached';
+ 1526483:                                 r2 = r4.bind(r5)(r2, r3);
+ 1526484:                                 return r1;
+ 1526485:                             }
+ 1526486:                         };
+ 1526487:                         r1 = r2.bind(r0)(r1);
+ 1526488:                         return r0;
+ 1526489:                     };
+ 1526490:                     r11[6] = r15;
+ 1526491:                     r11 = r13.bind(r1)(r14, r11);
+ 1526492:                     r11 = r12.bind(r1)(r2, r11);
+ 1526493:                     r10[5] = r11;
+ 1526494:                     r7[1] = r10;
+ 1526495:                     r7 = r9.bind(r1)(r8, r7);
+ 1526496:                     r6[1] = r7;
+ 1526497:                     r3[1] = r6;
+ 1526498:                     r3 = r5.bind(r1)(r4, r3);
+ 1526499:                     return r3;
+ 1526500:                 }
+ 1526501:             };
+ 1526502:             var _closure0_slot28 = r6;
+ 1526503:             r1 = undefined;
+ 1526504:             r3 = function(a0) { // Original name: hasEmptyRule
+ 1526505:                 _fun22614: for(var _fun22614_ip = 0; ; ) switch(_fun22614_ip) {
+ 1526506: case 0:
+ 1526507:                     r3 = a0;
+ 1526508:                     r4 = r3.then;
+ 1526509:                     r4 = r4.length;
+ 1526510:                     r0 = 0;
+ 1526511:                     r1 = r4 === r0;
+ 1526512:                     if(r1) { _fun22614_ip = 37; continue _fun22614 }
+ 1526513: case 22:
+ 1526514:                     r3 = r3.if;
+ 1526515:                     r3 = r3.length;
+ 1526516:                     r1 = r3 === r0;
+ 1526517: case 37:
+ 1526518:                     return r1;
+ 1526519:                 }
+ 1526520:             };
+ 1526521:             var _closure0_slot29 = r3;
+ 1526522:             r3 = function(a0) { // Original name: isValidState, environment: r2
+ 1526523:                 _fun22615: for(var _fun22615_ip = 0; ; ) switch(_fun22615_ip) {
+ 1526524: case 0:
+ 1526525:                     r3 = a0;
+ 1526526:                     r0 = null;
+ 1526527:                     if(!(r3 != r0)) { _fun22615_ip = 95; continue _fun22615 }
+ 1526528: case 9:
+ 1526529:                     r2 = global;
+ 1526530:                     r5 = r2.Array;
+ 1526531:                     r4 = r5.isArray;
+ 1526532:                     r4 = r4.bind(r5)(r3);
+ 1526533:                     if(r4) { _fun22615_ip = 78; continue _fun22615 }
+ 1526534: case 33:
+ 1526535:                     if(!((typeof r3 !== 'function' && r3 !== null))) { _fun22615_ip = 45; continue _fun22615 }
+ 1526536: case 41:
+ 1526537:                     r0 = true;
+ 1526538:                     return r0;
+ 1526539: case 45:
+ 1526540:                     r4 = r2.Object;
+ 1526541:                     r2 = r4.values;
+ 1526542:                     r5 = r2.bind(r4)(r3);
+ 1526543:                     r4 = r5.every;
+ 1526544:                     r2 = _closure0_slot30;
+ 1526545:                     r2 = r4.bind(r5)(r2);
+ 1526546:                     return r2;
+ 1526547: case 78:
+ 1526548:                     r2 = r3.every;
+ 1526549:                     r1 = _closure0_slot30;
+ 1526550:                     r1 = r2.bind(r3)(r1);
+ 1526551:                     return r1;
+ 1526552: case 95:
+ 1526553:                     r0 = false;
+ 1526554:                     return r0;
+ 1526555:                 }
+ 1526556:             };
+ 1526557:             var _closure0_slot30 = r3;
+ 1526558:             r3 = function(a0, a1) { // Original name: getRuleKey, environment: r2
+ 1526559:                 _fun22616: for(var _fun22616_ip = 0; ; ) switch(_fun22616_ip) {
+ 1526560: case 0:
+ 1526561:                     r5 = a0;
+ 1526562:                     r0 = null;
+ 1526563:                     if(!(r5 != r0)) { _fun22616_ip = 90; continue _fun22616 }
+ 1526564: case 9:
+ 1526565:                     if(!((typeof r5 === 'function' || r5 === null))) { _fun22616_ip = 90; continue _fun22616 }
+ 1526566: case 17:
+ 1526567:                     r4 = _closure0_slot31;
+ 1526568:                     r1 = r4.get;
+ 1526569:                     r1 = r1.bind(r4)(r5);
+ 1526570:                     if(!(r1 == r0)) { _fun22616_ip = 88; continue _fun22616 }
+ 1526571: case 38:
+ 1526572:                     r2 = _closure0_slot32;
+ 1526573:                     r6 = parseFloat(r2);
+ 1526574:                     r2 = r6 + 1;
+ 1526575:                     _closure0_slot32 = r2;
+ 1526576:                     r2 = global;
+ 1526577:                     r2 = r2.HermesInternal;
+ 1526578:                     r3 = r2.concat;
+ 1526579:                     r2 = 'rule-';
+ 1526580:                     r2 = r3.bind(r2)(r6);
+ 1526581:                     r3 = r4.set;
+ 1526582:                     r3 = r3.bind(r4)(r5, r2);
+ 1526583:                     r1 = r2;
+ 1526584: case 88:
+ 1526585:                     return r1;
+ 1526586: case 90:
+ 1526587:                     r2 = a1;
  1526588:                     r1 = global;
  1526589:                     r1 = r1.String;
  1526590:                     r0 = undefined;
@@ -6038,6 +9110,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### RuleTriggerScreen — source lines 1529106–1529422
 
 ~~~text
+ 1528586:                 r10[0] = r13;
+ 1528587:                 r1 = undefined;
+ 1528588:                 r10 = r12.bind(r1)(r11, r10);
+ 1528589:                 r5[1] = r10;
+ 1528590:                 r8 = r9.bind(r1)(r8, r5);
+ 1528591:                 r5 = new Array(2);
+ 1528592:                 r5[0] = r8;
+ 1528593:                 r8 = r7.jsx;
+ 1528594:                 r7 = r6.View;
+ 1528595:                 r6 = {'style': null};
+ 1528596:                 r9 = {'height': 50};
+ 1528597:                 r6[0] = r9;
+ 1528598:                 r6 = r8.bind(r1)(r7, r6);
+ 1528599:                 r5[1] = r6;
+ 1528600:                 r2[0] = r5;
+ 1528601:                 r2 = r4.bind(r1)(r3, r2);
+ 1528602:                 return r2;
+ 1528603:             };
+ 1528604:             var _closure0_slot14 = r6;
+ 1528605:             r6 = function() { // Original name: WhatAreRulesFor, environment: r2
+ 1528606:                 r10 = _closure0_slot9;
+ 1528607:                 r4 = r10.jsx;
+ 1528608:                 r9 = _closure0_slot0;
+ 1528609:                 r3 = r9.View;
+ 1528610:                 r2 = {'children': null};
+ 1528611:                 r7 = r10.jsxs;
+ 1528612:                 r6 = r9.View;
+ 1528613:                 r5 = {'style': null, 'children': null};
+ 1528614:                 r8 = {'paddingHorizontal': 15, 'paddingVertical': 10, 'borderRadius': 10, 'marginHorizontal': 20, 'marginBottom': 10, 'borderColor': null, 'borderWidth': 1.5};
+ 1528615:                 r13 = _closure0_slot1;
+ 1528616:                 r11 = r13.default;
+ 1528617:                 r11 = r11.grey3;
+ 1528618:                 r8[5] = r11;
+ 1528619:                 r5[0] = r8;
+ 1528620:                 r12 = r10.jsxs;
+ 1528621:                 r11 = r9.View;
+ 1528622:                 r8 = {'style': null, 'children': null};
+ 1528623:                 r15 = {'flexDirection': 'row', 'alignItems': 'center'};
+ 1528624:                 r8[0] = r15;
+ 1528625:                 r17 = r10.jsx;
+ 1528626:                 r15 = _closure0_slot5;
+ 1528627:                 r16 = r15.default;
+ 1528628:                 r15 = {'name': 'info-circle', 'size': 16, 'color': null, 'style': null};
+ 1528629:                 r18 = r13.default;
+ 1528630:                 r18 = r18.grey3;
+ 1528631:                 r15[2] = r18;
+ 1528632:                 r18 = {'marginRight': 6};
+ 1528633:                 r15[3] = r18;
+ 1528634:                 r1 = undefined;
+ 1528635:                 r16 = r17.bind(r1)(r16, r15);
+ 1528636:                 r15 = new Array(2);
+ 1528637:                 r15[0] = r16;
+ 1528638:                 r18 = r10.jsx;
+ 1528639:                 r17 = r9.Text;
+ 1528640:                 r16 = {'style': null, 'children': 'Example Uses for Rules'};
+ 1528641:                 r19 = {};
+ 1528642:                 r14 = _closure0_slot16;
+ 1528643:                 r21 = r14.title;
+ 1528644:                 r22 = r19;
+ 1528645:                 r20 = copyDataProperties(r23, r22);
+ 1528646:                 r20 = r13.default;
+ 1528647:                 r20 = r20.grey3;
+ 1528648:                 r19['color'] = r20;
+ 1528649:                 r0 = 16;
+ 1528650:                 r19['fontSize'] = r0;
+ 1528651:                 r16[0] = r19;
+ 1528652:                 r16 = r18.bind(r1)(r17, r16);
+ 1528653:                 r15[1] = r16;
+ 1528654:                 r8[1] = r15;
+ 1528655:                 r11 = r12.bind(r1)(r11, r8);
+ 1528656:                 r8 = new Array(2);
+ 1528657:                 r8[0] = r11;
+ 1528658:                 r11 = r10.jsx;
+ 1528659:                 r10 = r9.Text;
+ 1528660:                 r9 = {'style': null, 'children': '- Start recording when entering a region.\n- Increase sampling at certain hours.\n- Start recording when acceleration is high.\n- Start recording when heart rate is low.\n- Stop a recording when joining a wifi network.\n- Reduce sampling when battery is low.\n- Ignore readings if GPS accuracy is low.\n- Start recording when reaching an altitude.'};
+ 1528661:                 r12 = {};
+ 1528662:                 r21 = r14.subtitle;
+ 1528663:                 r22 = r12;
+ 1528664:                 r14 = copyDataProperties(r23, r22);
+ 1528665:                 r13 = r13.default;
+ 1528666:                 r13 = r13.grey3;
+ 1528667:                 r12['color'] = r13;
+ 1528668:                 r0 = 14;
+ 1528669:                 r12['fontSize'] = r0;
+ 1528670:                 r0 = 20;
+ 1528671:                 r12['lineHeight'] = r0;
+ 1528672:                 r9[0] = r12;
+ 1528673:                 r9 = r11.bind(r1)(r10, r9);
+ 1528674:                 r8[1] = r9;
+ 1528675:                 r5[1] = r8;
+ 1528676:                 r5 = r7.bind(r1)(r6, r5);
+ 1528677:                 r2[0] = r5;
+ 1528678:                 r2 = r4.bind(r1)(r3, r2);
+ 1528679:                 return r2;
+ 1528680:             };
+ 1528681:             var _closure0_slot15 = r6;
+ 1528682:             r10 = global;
+ 1528683:             r9 = r10.Object;
+ 1528684:             r8 = r9.defineProperty;
+ 1528685:             r7 = '__esModule';
+ 1528686:             r6 = {'value': true};
+ 1528687:             r6 = r8.bind(r9)(r5, r7, r6);
+ 1528688:             r9 = r10.Object;
+ 1528689:             r8 = r9.defineProperty;
+ 1528690:             r7 = {'enumerable': true, 'get': null};
+ 1528691:             r6 = function() { // Original name: get, environment: r2
+ 1528692:                 r0 = _closure0_slot12;
+ 1528693:                 return r0;
+ 1528694:             };
+ 1528695:             r7[1] = r6;
+ 1528696:             r6 = 'default';
+ 1528697:             r6 = r8.bind(r9)(r5, r6, r7);
+ 1528698:             r5['GoodToKnow'] = r1;
+ 1528699:             r1 = r3[r0];
+ 1528700:             r0 = undefined;
+ 1528701:             r1 = r4.bind(r0)(r1);
+ 1528702:             r1 = r3[r1];
+ 1528703:             r1 = r4.bind(r0)(r1);
+ 1528704:             var _closure0_slot0 = r1;
+ 1528705:             r5 = r3[r2];
+ 1528706:             r7 = r4.bind(r0)(r5);
+ 1528707:             if(!r7) { _fun3128_ip = 168; continue _fun3128 }
+ 1528708: case 157:
+ 1528709:             r5 = r7.__esModule;
+ 1528710:             r6 = r7;
+ 1528711:             if(r5) { _fun3128_ip = 181; continue _fun3128 }
+ 1528712: case 168:
+ 1528713:             r5 = {'default': null};
+ 1528714:             r5[0] = r7;
+ 1528715:             r6 = r5;
+ 1528716: case 181:
+ 1528717:             var _closure0_slot1 = r6;
+ 1528718:             r5 = r3[r3];
+ 1528719:             r5 = r4.bind(r0)(r5);
+ 1528720:             var _closure0_slot2 = r5;
+ 1528721:             r5 = r3[r4];
+ 1528722:             r5 = r4.bind(r0)(r5);
+ 1528723:             var _closure0_slot3 = r5;
+ 1528724:             r5 = r3[r5];
+ 1528725:             r5 = r4.bind(r0)(r5);
+ 1528726:             var _closure0_slot4 = r5;
+ 1528727:             r5 = r3[r6];
+ 1528728:             r8 = r4.bind(r0)(r5);
+ 1528729:             if(!r8) { _fun3128_ip = 247; continue _fun3128 }
+ 1528730: case 236:
+ 1528731:             r7 = r8.__esModule;
+ 1528732:             r5 = r8;
+ 1528733:             if(r7) { _fun3128_ip = 260; continue _fun3128 }
+ 1528734: case 247:
+ 1528735:             r7 = {'default': null};
+ 1528736:             r7[0] = r8;
+ 1528737:             r5 = r7;
+ 1528738: case 260:
+ 1528739:             var _closure0_slot5 = r5;
+ 1528740:             r5 = r3[r7];
+ 1528741:             r8 = r4.bind(r0)(r5);
+ 1528742:             if(!r8) { _fun3128_ip = 287; continue _fun3128 }
+ 1528743: case 276:
+ 1528744:             r7 = r8.__esModule;
+ 1528745:             r5 = r8;
+ 1528746:             if(r7) { _fun3128_ip = 300; continue _fun3128 }
+ 1528747: case 287:
+ 1528748:             r7 = {'default': null};
+ 1528749:             r7[0] = r8;
+ 1528750:             r5 = r7;
+ 1528751: case 300:
+ 1528752:             var _closure0_slot6 = r5;
+ 1528753:             r5 = r3[r8];
+ 1528754:             r8 = r4.bind(r0)(r5);
+ 1528755:             var _closure0_slot0 = r8;
+ 1528756:             var _closure0_slot1 = r0;
+ 1528757:             if(!r8) { _fun3128_ip = 338; continue _fun3128 }
+ 1528758: case 327:
+ 1528759:             r7 = r8.__esModule;
+ 1528760:             r5 = r8;
+ 1528761:             if(r7) { _fun3128_ip = 387; continue _fun3128 }
+ 1528762: case 338:
+ 1528763:             r7 = {};
+ 1528764:             _closure0_slot1 = r7;
+ 1528765:             if(!r8) { _fun3128_ip = 378; continue _fun3128 }
+ 1528766: case 347:
+ 1528767:             r11 = r10.Object;
+ 1528768:             r10 = r11.keys;
+ 1528769:             r11 = r10.bind(r11)(r8);
+ 1528770:             r10 = r11.forEach;
+ 1528771:             r9 = function(a0) { // Environment: r9
+ 1528772:                 _fun30950: for(var _fun30950_ip = 0; ; ) switch(_fun30950_ip) {
+ 1528773: case 0:
+ 1528774:                     r5 = a0;
+ 1528775:                     var _closure1_slot0 = r5;
+ 1528776:                     r1 = 'default';
+ 1528777:                     if(!(r5 !== r1)) { _fun30950_ip = 96; continue _fun30950 }
+ 1528778: case 18:
+ 1528779:                     r3 = global;
+ 1528780:                     r6 = r3.Object;
+ 1528781:                     r4 = r6.getOwnPropertyDescriptor;
+ 1528782:                     r1 = _closure0_slot0;
+ 1528783:                     r1 = r4.bind(r6)(r1, r5);
+ 1528784:                     r4 = r3.Object;
+ 1528785:                     r3 = r4.defineProperty;
+ 1528786:                     r2 = _closure0_slot1;
+ 1528787:                     r6 = r1.get;
+ 1528788:                     if(r6) { _fun30950_ip = 85; continue _fun30950 }
+ 1528789: case 67:
+ 1528790:                     r6 = {'enumerable': true, 'get': null};
+ 1528791:                     r7 = function() { // Original name: get, environment: r7
+ 1528792:                         r1 = _closure0_slot0;
+ 1528793:                         r0 = _closure1_slot0;
+ 1528794:                         r0 = r1[r0];
+ 1528795:                         return r0;
+ 1528796:                     };
+ 1528797:                     r6[1] = r7;
+ 1528798:                     r1 = r6;
+ 1528799: case 85:
+ 1528800:                     r1 = r3.bind(r4)(r2, r5, r1);
+ 1528801:                     r0 = undefined;
+ 1528802:                     return r0;
+ 1528803: case 96:
+ 1528804:                     r0 = undefined;
+ 1528805:                     return r0;
+ 1528806:                 }
+ 1528807:             };
+ 1528808:             r9 = r10.bind(r11)(r9);
+ 1528809: case 378:
+ 1528810:             r7['default'] = r8;
+ 1528811:             r5 = r7;
+ 1528812: case 387:
+ 1528813:             var _closure0_slot7 = r5;
+ 1528814:             r5 = r3[r9];
+ 1528815:             r5 = r4.bind(r0)(r5);
+ 1528816:             var _closure0_slot8 = r5;
+ 1528817:             r3 = r3[r10];
+ 1528818:             r3 = r4.bind(r0)(r3);
+ 1528819:             var _closure0_slot9 = r3;
+ 1528820:             r3 = {'paddingHorizontal': 20, 'fontSize': 15, 'color': null, 'fontFamily': null, 'lineHeight': 20};
+ 1528821:             r4 = r6.default;
+ 1528822:             r4 = r4.grey3;
+ 1528823:             r3[2] = r4;
+ 1528824:             r4 = r6.default;
+ 1528825:             r4 = r4.regularFont;
+ 1528826:             r3[3] = r4;
+ 1528827:             var _closure0_slot10 = r3;
+ 1528828:             r3 = new Array(11);
+ 1528829:             r4 = {'icon': 'play-circle', 'text': 'Rules are only active during a recording session.'};
+ 1528830:             r3[0] = r4;
+ 1528831:             r4 = {'icon': 'warning', 'text': 'Ensure all background permissions are granted for reliable operation.'};
+ 1528832:             r3[1] = r4;
+ 1528833:             r4 = {'icon': 'checkmark-circle', 'text': 'All conditions in a rule must be met for the actions to be taken.'};
+ 1528834:             r3[2] = r4;
+ 1528835:             r4 = {'icon': 'arrow-down-circle', 'text': 'Rules are evaluated from top to bottom sequentially.'};
+ 1528836:             r3[3] = r4;
+ 1528837:             r4 = {'icon': 'trash-bin', 'text': 'Remove unused rules to improve performance.'};
+ 1528838:             r3[4] = r4;
+ 1528839:             r4 = {'icon': 'time', 'text': 'Rules are evaluated on every new data point, and at least once every minute.'};
+ 1528840:             r3[5] = r4;
+ 1528841:             r4 = {'icon': 'alert-circle', 'text': 'If you have a rule that requires multiple sensors to be active, make sure all relevant sensors report data at approximately the same time. The rule engine will cache latest values for up to 30 seconds.'};
+ 1528842:             r3[6] = r4;
+ 1528843:             r4 = {'icon': 'settings', 'text': 'Make sure you enable all sensors that you require on the Logger screen.'};
+ 1528844:             r3[7] = r4;
+ 1528845:             r4 = {'icon': 'color-filter', 'text': 'If you require OR conditions, create multiple rules.'};
+ 1528846:             r3[8] = r4;
+ 1528847:             r4 = {'icon': 'code-slash', 'text': 'Notifications, tags and annotations can include text from an incoming MQTT message: ${message} for the whole message, ${message.field} for a field of a JSON message, or ${topic} for its topic.'};
+ 1528848:             r3[9] = r4;
+ 1528849:             r4 = {'icon': 'bug', 'text': 'Every time a rule is triggered, a log is created in the recording. View these live in the console or in the recording details page afterwards.'};
+ 1528850:             r3[10] = r4;
+ 1528851:             var _closure0_slot11 = r3;
+ 1528852:             r4 = r1.StyleSheet;
+ 1528853:             r3 = r4.create;
+ 1528854:             r1 = {'container': null, 'title': null, 'input': null, 'tagText': null, 'infoTextStyle': null, 'nullTags': null, 'subtitle': null};
+ 1528855:             r5 = {'backgroundColor': 'white'};
+ 1528856:             r1[0] = r5;
+ 1528857:             r5 = {'fontSize': 30, 'fontFamily': null};
+ 1528858:             r7 = r6.default;
+ 1528859:             r7 = r7.boldFont;
+ 1528860:             r5[1] = r7;
+ 1528861:             r1[1] = r5;
+ 1528862:             r5 = {'height': 40, 'borderColor': null, 'borderWidth': 1, 'borderRadius': 5, 'padding': 10, 'marginBottom': 20};
+ 1528863:             r7 = r6.default;
+ 1528864:             r7 = r7.grey5;
+ 1528865:             r5[1] = r7;
+ 1528866:             r1[2] = r5;
+ 1528867:             r5 = {'color': null, 'fontFamily': null, 'fontSize': 18, 'textAlign': 'center'};
+ 1528868:             r7 = r6.default;
+ 1528869:             r7 = r7.lightgrey5;
+ 1528870:             r5[0] = r7;
+ 1528871:             r7 = r6.default;
+ 1528872:             r7 = r7.boldFont;
+ 1528873:             r5[1] = r7;
+ 1528874:             r1[3] = r5;
+ 1528875:             r5 = {'marginTop': 15, 'fontSize': 15, 'color': null, 'fontFamily': null, 'lineHeight': 20};
+ 1528876:             r7 = r6.default;
+ 1528877:             r7 = r7.grey3;
+ 1528878:             r5[2] = r7;
+ 1528879:             r7 = r6.default;
+ 1528880:             r7 = r7.regularFont;
+ 1528881:             r5[3] = r7;
+ 1528882:             r1[4] = r5;
+ 1528883:             r5 = {'marginTop': 50, 'justifyContent': 'center', 'alignItems': 'center'};
+ 1528884:             r1[5] = r5;
+ 1528885:             r5 = {'fontSize': 14, 'color': null, 'marginRight': 7, 'marginTop': 5, 'fontFamily': null};
+ 1528886:             r7 = r6.default;
+ 1528887:             r7 = r7.grey3;
+ 1528888:             r5[1] = r7;
+ 1528889:             r6 = r6.default;
+ 1528890:             r6 = r6.regularFont;
+ 1528891:             r5[4] = r6;
+ 1528892:             r1[6] = r5;
+ 1528893:             r1 = r3.bind(r4)(r1);
+ 1528894:             var _closure0_slot16 = r1;
+ 1528895:             return r0;
+ 1528896:         }
+ 1528897:     };
+ 1528898:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1528899:     r8 = r0.__d;
+ 1528900:     r7 = 3122;
+ 1528901:     r6 = [53, 295, 615, 1563, 2509, 3037, 2403, 230];
+ 1528902:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1528903:         _fun3129: for(var _fun3129_ip = 0; ; ) switch(_fun3129_ip) {
+ 1528904: case 0:
+ 1528905:             r3 = a1;
+ 1528906:             r8 = a5;
+ 1528907:             r1 = a6;
+ 1528908:             r4 = function(a0) { // Original name: RulesSettingsScreen, environment: r2
+ 1528909:                 _fun22632: for(var _fun22632_ip = 0; ; ) switch(_fun22632_ip) {
+ 1528910: case 0:
+ 1528911:                     r3 = a0;
+ 1528912:                     r11 = r3.navigation;
+ 1528913:                     r3 = r3.route;
+ 1528914:                     r0 = undefined;
+ 1528915:                     var _closure1_slot0 = r0;
+ 1528916:                     r17 = _closure0_slot2;
+ 1528917:                     r4 = r17.useStore;
+ 1528918:                     r5 = r4.bind(r0)();
+ 1528919:                     r6 = r5;
+ 1528920:                     r4 = r6[Symbol.iterator];
+ 1528921:                     r6 = r4().next;
+ 1528922:                     r5 = r6;
+ 1528923:                     r5 = r5().value;
+ 1528924:                     r8 = r4;
+ 1528925:                     r1 = r8 === r0;
+ 1528926:                     r18 = undefined;
+ 1528927:                     if(r1) { _fun22632_ip = 68; continue _fun22632 }
+ 1528928: case 65:
+ 1528929:                     r18 = r5;
+ 1528930: case 68:
+ 1528931:                     r5 = undefined;
+ 1528932:                     if(r1) { _fun22632_ip = 98; continue _fun22632 }
+ 1528933: case 73:
+ 1528934:                     r6 = r6().value;
+ 1528935:                     r8 = r4;
+ 1528936:                     r2 = r8 === r0;
+ 1528937:                     r5 = undefined;
+ 1528938:                     r1 = r2;
+ 1528939:                     if(r2) { _fun22632_ip = 98; continue _fun22632 }
+ 1528940: case 92:
+ 1528941:                     r5 = r6;
+ 1528942:                     r1 = r2;
+ 1528943: case 98:
+ 1528944:                     _closure1_slot0 = r5;
+ 1528945:                     if(r1) { _fun22632_ip = 108; continue _fun22632 }
+ 1528946: case 105:
+ 1528947:                     r4.return();
+ 1528948: case 108:
+ 1528949:                     r3 = r3.params;
+ 1528950:                     r10 = r3.isInStudy;
+ 1528951:                     r3 = r17.getAccentColor;
+ 1528952:                     r12 = r3.bind(r0)(r18);
+ 1528953:                     r3 = r17.getRulesRateLimit;
+ 1528954:                     r14 = r3.bind(r0)(r18);
+ 1528955:                     r3 = _closure0_slot5;
+ 1528956:                     r3 = r3.useHorizontalSafePadding;
+ 1528957:                     r6 = r3.bind(r0)();
+ 1528958:                     r9 = _closure0_slot6;
+ 1528959:                     r5 = r9.jsxs;
+ 1528960:                     r3 = _closure0_slot0;
+ 1528961:                     r4 = r3.ScrollView;
+ 1528962:                     r3 = {'style': null, 'contentContainerStyle': null, 'children': null};
+ 1528963:                     r8 = {'backgroundColor': null};
+ 1528964:                     r15 = _closure0_slot1;
+ 1528965:                     r15 = r15.default;
+ 1528966:                     r15 = r15.white;
+ 1528967:                     r8[0] = r15;
+ 1528968:                     r3[0] = r8;
+ 1528969:                     r3[1] = r6;
+ 1528970:                     r16 = r9.jsx;
+ 1528971:                     r8 = _closure0_slot3;
+ 1528972:                     r15 = r8.ToggleSetting;
+ 1528973:                     r6 = {'title': 'Rules Logging', 'subtitle': 'For debugging, the history of rule evaluations is logged as part of the recording, which can be viewed and exported alongside sensor data. For long recordings, the log file can become large. Regardless of this setting, you can always see the live logs in the console next to the Start Recording button.', 'value': null, 'setValue': null, 'accentColor': null, 'isInStudy': null, 'paddingTop': 20};
+ 1528974:                     r17 = r17.getRulesLogging;
+ 1528975:                     r17 = r17.bind(r0)(r18);
+ 1528976:                     r6[2] = r17;
+ 1528977:                     r17 = function(a0) { // Original name: setValue, environment: r13
+ 1528978:                         r2 = a0;
+ 1528979:                         var _closure1_slot0 = r2;
+ 1528980:                         r2 = _closure1_slot0;
+ 1528981:                         r0 = undefined;
+ 1528982:                         r1 = function(a0) { // Environment: r1
+ 1528983:                             r1 = _closure0_slot2;
+ 1528984:                             r3 = r1.setRulesLogging;
+ 1528985:                             r2 = _closure1_slot0;
+ 1528986:                             r0 = undefined;
+ 1528987:                             r1 = a0;
+ 1528988:                             r1 = r3.bind(r0)(r1, r2);
+ 1528989:                             return r1;
+ 1528990:                         };
+ 1528991:                         r1 = r2.bind(r0)(r1);
+ 1528992:                         return r0;
+ 1528993:                     };
+ 1528994:                     r6[3] = r17;
+ 1528995:                     r6[4] = r12;
+ 1528996:                     r6[5] = r10;
+ 1528997:                     r15 = r16.bind(r0)(r15, r6);
+ 1528998:                     r6 = new Array(2);
+ 1528999:                     r6[0] = r15;
+ 1529000:                     r9 = r9.jsx;
+ 1529001:                     r8 = r8.SegmentedControlSetting;
+ 1529002:                     r15 = _closure0_slot4;
+ 1529003:                     r7 = r15.RATE_LIMIT_UNRESTRICTED;
+ 1529004:                     r16 = 'Each notification is sent at most once every 5 seconds for On Change rules, or once per minute for Every Time rules. Sounds play at most once every 3 seconds.';
+ 1529005:                     if(!(r14 === r7)) { _fun22632_ip = 316; continue _fun22632 }
+ 1529006: case 312:
+ 1529007:                     r16 = 'Every time a rule fires, its notifications are sent and its sounds play, with no limit. Use with care: an Every Time rule fires on every data point while its conditions are met, which can flood you with notifications and sounds.';
+ 1529008: case 316:
+ 1529009:                     r7 = {'title': 'Rate Limit', 'subtitle': null, 'values': null, 'value': null, 'setValue': null, 'accentColor': null, 'navigation': null, 'isInStudy': null};
+ 1529010:                     r7[1] = r16;
+ 1529011:                     r15 = r15.rateLimits;
+ 1529012:                     r7[2] = r15;
+ 1529013:                     r7[3] = r14;
+ 1529014:                     r13 = function(a0) { // Original name: setValue, environment: r13
+ 1529015:                         r2 = a0;
+ 1529016:                         var _closure1_slot0 = r2;
+ 1529017:                         r2 = _closure1_slot0;
+ 1529018:                         r0 = undefined;
+ 1529019:                         r1 = function(a0) { // Environment: r1
+ 1529020:                             r1 = _closure0_slot2;
+ 1529021:                             r3 = r1.setRulesRateLimit;
+ 1529022:                             r2 = _closure1_slot0;
+ 1529023:                             r0 = undefined;
+ 1529024:                             r1 = a0;
+ 1529025:                             r1 = r3.bind(r0)(r1, r2);
+ 1529026:                             return r1;
+ 1529027:                         };
+ 1529028:                         r1 = r2.bind(r0)(r1);
+ 1529029:                         return r0;
+ 1529030:                     };
+ 1529031:                     r7[4] = r13;
+ 1529032:                     r7[5] = r12;
+ 1529033:                     r7[6] = r11;
+ 1529034:                     r7[7] = r10;
+ 1529035:                     r7 = r9.bind(r0)(r8, r7);
+ 1529036:                     r6[1] = r7;
+ 1529037:                     r3[2] = r6;
+ 1529038:                     r3 = r5.bind(r0)(r4, r3);
+ 1529039:                     return r3;
+ 1529040:                 }
+ 1529041:             };
+ 1529042:             var _closure0_slot7 = r4;
+ 1529043:             r4 = global;
+ 1529044:             r9 = r4.Object;
+ 1529045:             r7 = r9.defineProperty;
+ 1529046:             r6 = '__esModule';
+ 1529047:             r5 = {'value': true};
+ 1529048:             r5 = r7.bind(r9)(r8, r6, r5);
+ 1529049:             r7 = r4.Object;
+ 1529050:             r6 = r7.defineProperty;
+ 1529051:             r5 = {'enumerable': true, 'get': null};
+ 1529052:             r4 = function() { // Original name: get, environment: r2
+ 1529053:                 r0 = _closure0_slot7;
+ 1529054:                 return r0;
+ 1529055:             };
+ 1529056:             r5[1] = r4;
+ 1529057:             r4 = 'default';
+ 1529058:             r4 = r6.bind(r7)(r8, r4, r5);
+ 1529059:             r4 = r1[r0];
+ 1529060:             r0 = undefined;
+ 1529061:             r4 = r3.bind(r0)(r4);
+ 1529062:             r4 = r1[r1];
+ 1529063:             r4 = r3.bind(r0)(r4);
+ 1529064:             var _closure0_slot0 = r4;
+ 1529065:             r4 = r1[r2];
+ 1529066:             r6 = r3.bind(r0)(r4);
+ 1529067:             if(!r6) { _fun3129_ip = 135; continue _fun3129 }
+ 1529068: case 124:
+ 1529069:             r5 = r6.__esModule;
+ 1529070:             r4 = r6;
+ 1529071:             if(r5) { _fun3129_ip = 148; continue _fun3129 }
+ 1529072: case 135:
+ 1529073:             r5 = {'default': null};
+ 1529074:             r5[0] = r6;
+ 1529075:             r4 = r5;
+ 1529076: case 148:
+ 1529077:             var _closure0_slot1 = r4;
+ 1529078:             r4 = r1[r3];
+ 1529079:             r4 = r3.bind(r0)(r4);
+ 1529080:             var _closure0_slot2 = r4;
+ 1529081:             r4 = r1[r4];
+ 1529082:             r4 = r3.bind(r0)(r4);
+ 1529083:             var _closure0_slot3 = r4;
+ 1529084:             r4 = r1[r5];
+ 1529085:             r4 = r3.bind(r0)(r4);
+ 1529086:             var _closure0_slot4 = r4;
+ 1529087:             r4 = r1[r6];
+ 1529088:             r4 = r3.bind(r0)(r4);
+ 1529089:             var _closure0_slot5 = r4;
+ 1529090:             r1 = r1[r7];
+ 1529091:             r1 = r3.bind(r0)(r1);
+ 1529092:             var _closure0_slot6 = r1;
+ 1529093:             return r0;
+ 1529094:         }
+ 1529095:     };
+ 1529096:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1529097:     r8 = r0.__d;
  1529098:     r7 = 3123;
  1529099:     r6 = [53, 295, 615, 1563, 1853, 2403, 230];
  1529100:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
@@ -6368,6 +9952,518 @@ Nearby screen/component markers (lookback 900 lines):
 ### InfoEditorScreen — source lines 1539675–1540060
 
 ~~~text
+ 1539155: case 15:
+ 1539156:                                     r3 = _closure0_slot4;
+ 1539157:                                     r6 = r3.i18n;
+ 1539158:                                     r5 = r6.t;
+ 1539159:                                     r4 = 'storyWizard.uploading';
+ 1539160:                                     r3 = {'progress': '0'};
+ 1539161:                                     r1 = r5.bind(r6)(r4, r3);
+ 1539162: case 52:
+ 1539163:                                     r0 = undefined;
+ 1539164:                                     r1 = r2.bind(r0)(r1);
+ 1539165:                                     return r1;
+ 1539166:                                 }
+ 1539167:                             };
+ 1539168:                             r20 = undefined;
+ 1539169:                             r17 = r12;
+ 1539170:                             r6 = r21[r11](r20, r19, r18, r17, r16, r15, r14, r13);
+ 1539171:                             _fun31026_ip = 134; continue _fun31026;
+ 1539172: case 121:
+ 1539173:                             r4 = r4.secretCode;
+ 1539174:                             r0 = 0;
+ 1539175:                             r1 = r5.bind(r0)(r4);
+ 1539176: case 134:
+ 1539177:                             return r2;
+ 1539178:                         }
+ 1539179:                     };
+ 1539180:                     r6[1] = r9;
+ 1539181:                     r11 = r14.jsxs;
+ 1539182:                     r10 = r13.View;
+ 1539183:                     r9 = {'style': null, 'children': null};
+ 1539184:                     r12 = {'backgroundColor': null, 'borderRadius': 50, 'width': '90%', 'paddingVertical': 15, 'alignItems': 'center', 'justifyContent': 'center', 'alignSelf': 'center', 'flexDirection': 'row'};
+ 1539185:                     r12[0] = r15;
+ 1539186:                     r9[0] = r12;
+ 1539187:                     r15 = null;
+ 1539188:                     if(!r16) { _fun22669_ip = 316; continue _fun22669 }
+ 1539189: case 275:
+ 1539190:                     r20 = r14.jsx;
+ 1539191:                     r18 = r13.ActivityIndicator;
+ 1539192:                     r12 = {'size': 20, 'color': null, 'marginRight': 5};
+ 1539193:                     r21 = r19.default;
+ 1539194:                     r21 = r21.white;
+ 1539195:                     r12[1] = r21;
+ 1539196:                     r15 = r20.bind(r0)(r18, r12);
+ 1539197: case 316:
+ 1539198:                     r12 = new Array(2);
+ 1539199:                     r12[0] = r15;
+ 1539200:                     r15 = r14.jsx;
+ 1539201:                     r14 = r13.Text;
+ 1539202:                     r13 = {'style': null, 'children': null};
+ 1539203:                     r18 = {'marginLeft': 5, 'fontSize': 20, 'color': null, 'fontFamily': null};
+ 1539204:                     r20 = r19.default;
+ 1539205:                     r20 = r20.white;
+ 1539206:                     r18[2] = r20;
+ 1539207:                     r19 = r19.default;
+ 1539208:                     r19 = r19.boldFont;
+ 1539209:                     r18[3] = r19;
+ 1539210:                     r13[0] = r18;
+ 1539211:                     if(!(r16 == r1)) { _fun22669_ip = 409; continue _fun22669 }
+ 1539212: case 386:
+ 1539213:                     r17 = _closure0_slot4;
+ 1539214:                     r19 = r17.i18n;
+ 1539215:                     r18 = r19.t;
+ 1539216:                     r17 = 'storyWizard.uploadAndContinue';
+ 1539217:                     r16 = r18.bind(r19)(r17);
+ 1539218: case 409:
+ 1539219:                     r13[1] = r16;
+ 1539220:                     r13 = r15.bind(r0)(r14, r13);
+ 1539221:                     r12[1] = r13;
+ 1539222:                     r9[1] = r12;
+ 1539223:                     r9 = r11.bind(r0)(r10, r9);
+ 1539224:                     r6[2] = r9;
+ 1539225:                     r6 = r8.bind(r0)(r7, r6);
+ 1539226:                     r3[1] = r6;
+ 1539227:                     r3 = r5.bind(r0)(r4, r3);
+ 1539228:                     return r3;
+ 1539229:                 }
+ 1539230:             };
+ 1539231:             var _closure0_slot17 = r4;
+ 1539232:             r4 = function(a0) { // Original name: CompleteActionButton, environment: r2
+ 1539233:                 r1 = a0;
+ 1539234:                 r2 = r1.navigation;
+ 1539235:                 var _closure1_slot0 = r2;
+ 1539236:                 r2 = r1.link;
+ 1539237:                 var _closure1_slot1 = r2;
+ 1539238:                 r14 = r1.accentColor;
+ 1539239:                 r1 = _closure0_slot13;
+ 1539240:                 r1 = r1.useHorizontalSafePadding;
+ 1539241:                 r0 = undefined;
+ 1539242:                 r17 = r1.bind(r0)();
+ 1539243:                 r11 = _closure0_slot14;
+ 1539244:                 r3 = r11.jsx;
+ 1539245:                 r10 = _closure0_slot1;
+ 1539246:                 r2 = r10.View;
+ 1539247:                 r1 = {'style': null, 'children': null};
+ 1539248:                 r4 = {'position': 'absolute', 'bottom': 0, 'width': '100%', 'backgroundColor': null, 'paddingBottom': 30, 'paddingTop': 15};
+ 1539249:                 r15 = _closure0_slot3;
+ 1539250:                 r6 = r15.default;
+ 1539251:                 r6 = r6.white;
+ 1539252:                 r4[3] = r6;
+ 1539253:                 r18 = r4;
+ 1539254:                 r5 = copyDataProperties(r19, r18);
+ 1539255:                 r1[0] = r4;
+ 1539256:                 r6 = r11.jsx;
+ 1539257:                 r5 = r10.TouchableOpacity;
+ 1539258:                 r4 = {'onPress': null, 'children': null};
+ 1539259:                 r7 = function() { // Original name: onPress, environment: r7
+ 1539260:                     r2 = _closure0_slot1;
+ 1539261:                     r4 = r2.Linking;
+ 1539262:                     r3 = r4.openURL;
+ 1539263:                     r2 = _closure1_slot1;
+ 1539264:                     r2 = r3.bind(r4)(r2);
+ 1539265:                     r2 = _closure1_slot0;
+ 1539266:                     r1 = r2.goBack;
+ 1539267:                     r1 = r1.bind(r2)();
+ 1539268:                     r0 = undefined;
+ 1539269:                     return r0;
+ 1539270:                 };
+ 1539271:                 r4[0] = r7;
+ 1539272:                 r9 = r11.jsx;
+ 1539273:                 r8 = r10.View;
+ 1539274:                 r7 = {'style': null, 'children': null};
+ 1539275:                 r12 = {'backgroundColor': null, 'borderRadius': 50, 'width': '90%', 'paddingVertical': 15, 'alignItems': 'center', 'justifyContent': 'center', 'alignSelf': 'center', 'flexDirection': 'row'};
+ 1539276:                 r12[0] = r14;
+ 1539277:                 r7[0] = r12;
+ 1539278:                 r12 = r11.jsx;
+ 1539279:                 r11 = r10.Text;
+ 1539280:                 r10 = {'style': null, 'children': null};
+ 1539281:                 r14 = {'marginLeft': 5, 'fontSize': 20, 'color': null, 'fontFamily': null};
+ 1539282:                 r16 = r15.default;
+ 1539283:                 r16 = r16.white;
+ 1539284:                 r14[2] = r16;
+ 1539285:                 r15 = r15.default;
+ 1539286:                 r15 = r15.boldFont;
+ 1539287:                 r14[3] = r15;
+ 1539288:                 r10[0] = r14;
+ 1539289:                 r13 = _closure0_slot4;
+ 1539290:                 r15 = r13.i18n;
+ 1539291:                 r14 = r15.t;
+ 1539292:                 r13 = 'storyWizard.openAndDone';
+ 1539293:                 r13 = r14.bind(r15)(r13);
+ 1539294:                 r10[1] = r13;
+ 1539295:                 r10 = r12.bind(r0)(r11, r10);
+ 1539296:                 r7[1] = r10;
+ 1539297:                 r7 = r9.bind(r0)(r8, r7);
+ 1539298:                 r4[1] = r7;
+ 1539299:                 r4 = r6.bind(r0)(r5, r4);
+ 1539300:                 r1[1] = r4;
+ 1539301:                 r1 = r3.bind(r0)(r2, r1);
+ 1539302:                 return r1;
+ 1539303:             };
+ 1539304:             var _closure0_slot18 = r4;
+ 1539305:             r4 = function(a0) { // Original name: UploadStageExplanations, environment: r2
+ 1539306:                 r1 = a0;
+ 1539307:                 r2 = r1.navigation;
+ 1539308:                 var _closure1_slot0 = r2;
+ 1539309:                 r12 = r1.accentColor;
+ 1539310:                 r6 = _closure0_slot14;
+ 1539311:                 r3 = r6.jsxs;
+ 1539312:                 r2 = r6.Fragment;
+ 1539313:                 r1 = {'children': null};
+ 1539314:                 r10 = r6.jsx;
+ 1539315:                 r7 = _closure0_slot11;
+ 1539316:                 r9 = r7.MetaData;
+ 1539317:                 r4 = {'metaDataKey': null, 'data': null, 'accentColor': null};
+ 1539318:                 r8 = _closure0_slot4;
+ 1539319:                 r15 = r8.i18n;
+ 1539320:                 r14 = r15.t;
+ 1539321:                 r13 = 'storyWizard.whatIsStory';
+ 1539322:                 r13 = r14.bind(r15)(r13);
+ 1539323:                 r4[0] = r13;
+ 1539324:                 r15 = r8.i18n;
+ 1539325:                 r14 = r15.t;
+ 1539326:                 r13 = 'storyWizard.whatIsStoryDescription';
+ 1539327:                 r13 = r14.bind(r15)(r13);
+ 1539328:                 r4[1] = r13;
+ 1539329:                 r4[2] = r12;
+ 1539330:                 r0 = undefined;
+ 1539331:                 r9 = r10.bind(r0)(r9, r4);
+ 1539332:                 r4 = new Array(4);
+ 1539333:                 r4[0] = r9;
+ 1539334:                 r13 = r6.jsx;
+ 1539335:                 r10 = r7.MetaData;
+ 1539336:                 r9 = {'metaDataKey': null, 'data': null, 'accentColor': null};
+ 1539337:                 r16 = r8.i18n;
+ 1539338:                 r15 = r16.t;
+ 1539339:                 r14 = 'storyWizard.howDoesItWork';
+ 1539340:                 r14 = r15.bind(r16)(r14);
+ 1539341:                 r9[0] = r14;
+ 1539342:                 r16 = r8.i18n;
+ 1539343:                 r15 = r16.t;
+ 1539344:                 r14 = 'storyWizard.howDoesItWorkDescription';
+ 1539345:                 r14 = r15.bind(r16)(r14);
+ 1539346:                 r9[1] = r14;
+ 1539347:                 r9[2] = r12;
+ 1539348:                 r9 = r13.bind(r0)(r10, r9);
+ 1539349:                 r4[1] = r9;
+ 1539350:                 r10 = r6.jsx;
+ 1539351:                 r9 = r7.MetaData;
+ 1539352:                 r7 = {'metaDataKey': null, 'data': null, 'accentColor': null, 'action': null};
+ 1539353:                 r15 = r8.i18n;
+ 1539354:                 r14 = r15.t;
+ 1539355:                 r13 = 'storyWizard.viewExamples';
+ 1539356:                 r13 = r14.bind(r15)(r13);
+ 1539357:                 r7[0] = r13;
+ 1539358:                 r15 = r8.i18n;
+ 1539359:                 r14 = r15.t;
+ 1539360:                 r13 = 'storyWizard.viewExamplesDescription';
+ 1539361:                 r13 = r14.bind(r15)(r13);
+ 1539362:                 r7[1] = r13;
+ 1539363:                 r7[2] = r12;
+ 1539364:                 r11 = function() { // Original name: action, environment: r11
+ 1539365:                     r3 = _closure1_slot0;
+ 1539366:                     r2 = r3.navigate;
+ 1539367:                     r1 = 'Story Template';
+ 1539368:                     r1 = r2.bind(r3)(r1);
+ 1539369:                     r0 = undefined;
+ 1539370:                     return r0;
+ 1539371:                 };
+ 1539372:                 r7[3] = r11;
+ 1539373:                 r7 = r10.bind(r0)(r9, r7);
+ 1539374:                 r4[2] = r7;
+ 1539375:                 r7 = r6.jsx;
+ 1539376:                 r5 = _closure0_slot12;
+ 1539377:                 r6 = r5.TipFootnote;
+ 1539378:                 r5 = {'marginBottom': 125, 'text': null};
+ 1539379:                 r10 = r8.i18n;
+ 1539380:                 r9 = r10.t;
+ 1539381:                 r8 = 'storyWizard.freeFootnote';
+ 1539382:                 r8 = r9.bind(r10)(r8);
+ 1539383:                 r5[1] = r8;
+ 1539384:                 r5 = r7.bind(r0)(r6, r5);
+ 1539385:                 r4[3] = r5;
+ 1539386:                 r1[0] = r4;
+ 1539387:                 r1 = r3.bind(r0)(r2, r1);
+ 1539388:                 return r1;
+ 1539389:             };
+ 1539390:             var _closure0_slot19 = r4;
+ 1539391:             r4 = function(a0) { // Original name: StoryCreationStageExplanations, environment: r2
+ 1539392:                 r1 = a0;
+ 1539393:                 r11 = r1.link;
+ 1539394:                 r10 = r1.accentColor;
+ 1539395:                 r6 = _closure0_slot14;
+ 1539396:                 r3 = r6.jsxs;
+ 1539397:                 r2 = r6.Fragment;
+ 1539398:                 r1 = {'children': null};
+ 1539399:                 r9 = r6.jsx;
+ 1539400:                 r4 = _closure0_slot11;
+ 1539401:                 r7 = r4.MetaData;
+ 1539402:                 r4 = {'metaDataKey': null, 'data': null, 'accentColor': null};
+ 1539403:                 r8 = _closure0_slot4;
+ 1539404:                 r14 = r8.i18n;
+ 1539405:                 r13 = r14.t;
+ 1539406:                 r12 = 'storyWizard.whatsNext';
+ 1539407:                 r12 = r13.bind(r14)(r12);
+ 1539408:                 r4[0] = r12;
+ 1539409:                 r14 = r8.i18n;
+ 1539410:                 r13 = r14.t;
+ 1539411:                 r12 = 'storyWizard.whatsNextDescription';
+ 1539412:                 r12 = r13.bind(r14)(r12);
+ 1539413:                 r4[1] = r12;
+ 1539414:                 r4[2] = r10;
+ 1539415:                 r0 = undefined;
+ 1539416:                 r7 = r9.bind(r0)(r7, r4);
+ 1539417:                 r4 = new Array(4);
+ 1539418:                 r4[0] = r7;
+ 1539419:                 r10 = r6.jsx;
+ 1539420:                 r7 = _closure0_slot1;
+ 1539421:                 r9 = r7.View;
+ 1539422:                 r7 = {'marginTop': 10};
+ 1539423:                 r7 = r10.bind(r0)(r9, r7);
+ 1539424:                 r4[1] = r7;
+ 1539425:                 r10 = r6.jsx;
+ 1539426:                 r7 = _closure0_slot10;
+ 1539427:                 r9 = r7.StoryLink;
+ 1539428:                 r7 = {'title': null, 'link': null};
+ 1539429:                 r14 = r8.i18n;
+ 1539430:                 r13 = r14.t;
+ 1539431:                 r12 = 'storyWizard.viewStory';
+ 1539432:                 r12 = r13.bind(r14)(r12);
+ 1539433:                 r7[0] = r12;
+ 1539434:                 r7[1] = r11;
+ 1539435:                 r7 = r10.bind(r0)(r9, r7);
+ 1539436:                 r4[2] = r7;
+ 1539437:                 r7 = r6.jsx;
+ 1539438:                 r5 = _closure0_slot12;
+ 1539439:                 r6 = r5.TipFootnote;
+ 1539440:                 r5 = {'marginBottom': 125, 'text': null};
+ 1539441:                 r10 = r8.i18n;
+ 1539442:                 r9 = r10.t;
+ 1539443:                 r8 = 'storyWizard.storiesTabFootnote';
+ 1539444:                 r8 = r9.bind(r10)(r8);
+ 1539445:                 r5[1] = r8;
+ 1539446:                 r5 = r7.bind(r0)(r6, r5);
+ 1539447:                 r4[3] = r5;
+ 1539448:                 r1[0] = r4;
+ 1539449:                 r1 = r3.bind(r0)(r2, r1);
+ 1539450:                 return r1;
+ 1539451:             };
+ 1539452:             var _closure0_slot20 = r4;
+ 1539453:             r8 = global;
+ 1539454:             r7 = r8.Object;
+ 1539455:             r6 = r7.defineProperty;
+ 1539456:             r5 = '__esModule';
+ 1539457:             r4 = {'value': true};
+ 1539458:             r4 = r6.bind(r7)(r9, r5, r4);
+ 1539459:             r7 = r8.Object;
+ 1539460:             r6 = r7.defineProperty;
+ 1539461:             r5 = {'enumerable': true, 'get': null};
+ 1539462:             r4 = function() { // Original name: get, environment: r2
+ 1539463:                 r0 = _closure0_slot16;
+ 1539464:                 return r0;
+ 1539465:             };
+ 1539466:             r5[1] = r4;
+ 1539467:             r4 = 'default';
+ 1539468:             r4 = r6.bind(r7)(r9, r4, r5);
+ 1539469:             r4 = r1[r0];
+ 1539470:             r0 = undefined;
+ 1539471:             r6 = r3.bind(r0)(r4);
+ 1539472:             var _closure0_slot0 = r6;
+ 1539473:             var _closure0_slot1 = r0;
+ 1539474:             if(!r6) { _fun3139_ip = 169; continue _fun3139 }
+ 1539475: case 158:
+ 1539476:             r5 = r6.__esModule;
+ 1539477:             r4 = r6;
+ 1539478:             if(r5) { _fun3139_ip = 218; continue _fun3139 }
+ 1539479: case 169:
+ 1539480:             r5 = {};
+ 1539481:             _closure0_slot1 = r5;
+ 1539482:             if(!r6) { _fun3139_ip = 209; continue _fun3139 }
+ 1539483: case 178:
+ 1539484:             r9 = r8.Object;
+ 1539485:             r8 = r9.keys;
+ 1539486:             r9 = r8.bind(r9)(r6);
+ 1539487:             r8 = r9.forEach;
+ 1539488:             r7 = function(a0) { // Environment: r7
+ 1539489:                 _fun31024: for(var _fun31024_ip = 0; ; ) switch(_fun31024_ip) {
+ 1539490: case 0:
+ 1539491:                     r5 = a0;
+ 1539492:                     var _closure1_slot0 = r5;
+ 1539493:                     r1 = 'default';
+ 1539494:                     if(!(r5 !== r1)) { _fun31024_ip = 96; continue _fun31024 }
+ 1539495: case 18:
+ 1539496:                     r3 = global;
+ 1539497:                     r6 = r3.Object;
+ 1539498:                     r4 = r6.getOwnPropertyDescriptor;
+ 1539499:                     r1 = _closure0_slot0;
+ 1539500:                     r1 = r4.bind(r6)(r1, r5);
+ 1539501:                     r4 = r3.Object;
+ 1539502:                     r3 = r4.defineProperty;
+ 1539503:                     r2 = _closure0_slot1;
+ 1539504:                     r6 = r1.get;
+ 1539505:                     if(r6) { _fun31024_ip = 85; continue _fun31024 }
+ 1539506: case 67:
+ 1539507:                     r6 = {'enumerable': true, 'get': null};
+ 1539508:                     r7 = function() { // Original name: get, environment: r7
+ 1539509:                         r1 = _closure0_slot0;
+ 1539510:                         r0 = _closure1_slot0;
+ 1539511:                         r0 = r1[r0];
+ 1539512:                         return r0;
+ 1539513:                     };
+ 1539514:                     r6[1] = r7;
+ 1539515:                     r1 = r6;
+ 1539516: case 85:
+ 1539517:                     r1 = r3.bind(r4)(r2, r5, r1);
+ 1539518:                     r0 = undefined;
+ 1539519:                     return r0;
+ 1539520: case 96:
+ 1539521:                     r0 = undefined;
+ 1539522:                     return r0;
+ 1539523:                 }
+ 1539524:             };
+ 1539525:             r7 = r8.bind(r9)(r7);
+ 1539526: case 209:
+ 1539527:             r5['default'] = r6;
+ 1539528:             r4 = r5;
+ 1539529: case 218:
+ 1539530:             var _closure0_slot0 = r4;
+ 1539531:             r4 = r1[r1];
+ 1539532:             r4 = r3.bind(r0)(r4);
+ 1539533:             var _closure0_slot1 = r4;
+ 1539534:             r4 = r1[r2];
+ 1539535:             r6 = r3.bind(r0)(r4);
+ 1539536:             if(!r6) { _fun3139_ip = 258; continue _fun3139 }
+ 1539537: case 247:
+ 1539538:             r5 = r6.__esModule;
+ 1539539:             r4 = r6;
+ 1539540:             if(r5) { _fun3139_ip = 271; continue _fun3139 }
+ 1539541: case 258:
+ 1539542:             r5 = {'default': null};
+ 1539543:             r5[0] = r6;
+ 1539544:             r4 = r5;
+ 1539545: case 271:
+ 1539546:             var _closure0_slot2 = r4;
+ 1539547:             r4 = r1[r3];
+ 1539548:             r6 = r3.bind(r0)(r4);
+ 1539549:             if(!r6) { _fun3139_ip = 298; continue _fun3139 }
+ 1539550: case 287:
+ 1539551:             r5 = r6.__esModule;
+ 1539552:             r4 = r6;
+ 1539553:             if(r5) { _fun3139_ip = 311; continue _fun3139 }
+ 1539554: case 298:
+ 1539555:             r5 = {'default': null};
+ 1539556:             r5[0] = r6;
+ 1539557:             r4 = r5;
+ 1539558: case 311:
+ 1539559:             var _closure0_slot3 = r4;
+ 1539560:             r4 = r1[r4];
+ 1539561:             r4 = r3.bind(r0)(r4);
+ 1539562:             var _closure0_slot4 = r4;
+ 1539563:             r4 = r1[r5];
+ 1539564:             r4 = r3.bind(r0)(r4);
+ 1539565:             var _closure0_slot5 = r4;
+ 1539566:             r4 = r1[r6];
+ 1539567:             r4 = r3.bind(r0)(r4);
+ 1539568:             var _closure0_slot6 = r4;
+ 1539569:             r4 = r1[r7];
+ 1539570:             r4 = r3.bind(r0)(r4);
+ 1539571:             var _closure0_slot7 = r4;
+ 1539572:             r4 = r1[r8];
+ 1539573:             r4 = r3.bind(r0)(r4);
+ 1539574:             var _closure0_slot8 = r4;
+ 1539575:             r4 = r1[r9];
+ 1539576:             r4 = r3.bind(r0)(r4);
+ 1539577:             var _closure0_slot9 = r4;
+ 1539578:             r4 = r1[r10];
+ 1539579:             r4 = r3.bind(r0)(r4);
+ 1539580:             var _closure0_slot10 = r4;
+ 1539581:             r4 = r1[r11];
+ 1539582:             r4 = r3.bind(r0)(r4);
+ 1539583:             var _closure0_slot11 = r4;
+ 1539584:             r4 = r1[r12];
+ 1539585:             r4 = r3.bind(r0)(r4);
+ 1539586:             var _closure0_slot12 = r4;
+ 1539587:             r4 = r1[r13];
+ 1539588:             r4 = r3.bind(r0)(r4);
+ 1539589:             var _closure0_slot13 = r4;
+ 1539590:             r1 = r1[r14];
+ 1539591:             r1 = r3.bind(r0)(r1);
+ 1539592:             var _closure0_slot14 = r1;
+ 1539593:             return r0;
+ 1539594:         }
+ 1539595:     };
+ 1539596:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1539597:     r8 = r0.__d;
+ 1539598:     r7 = 3133;
+ 1539599:     r6 = [53, 1578, 230];
+ 1539600:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1539601:         _fun3140: for(var _fun3140_ip = 0; ; ) switch(_fun3140_ip) {
+ 1539602: case 0:
+ 1539603:             r3 = a1;
+ 1539604:             r8 = a5;
+ 1539605:             r1 = a6;
+ 1539606:             r4 = global;
+ 1539607:             r9 = r4.Object;
+ 1539608:             r7 = r9.defineProperty;
+ 1539609:             r6 = '__esModule';
+ 1539610:             r5 = {'value': true};
+ 1539611:             r5 = r7.bind(r9)(r8, r6, r5);
+ 1539612:             r7 = r4.Object;
+ 1539613:             r6 = r7.defineProperty;
+ 1539614:             r5 = {'enumerable': true, 'get': null};
+ 1539615:             r4 = function() { // Original name: get, environment: r2
+ 1539616:                 r0 = _closure0_slot3;
+ 1539617:                 return r0;
+ 1539618:             };
+ 1539619:             r5[1] = r4;
+ 1539620:             r4 = 'default';
+ 1539621:             r4 = r6.bind(r7)(r8, r4, r5);
+ 1539622:             r4 = r1[r0];
+ 1539623:             r0 = undefined;
+ 1539624:             r4 = r3.bind(r0)(r4);
+ 1539625:             r4 = r1[r1];
+ 1539626:             r6 = r3.bind(r0)(r4);
+ 1539627:             var _closure0_slot0 = r6;
+ 1539628:             if(!r6) { _fun3140_ip = 117; continue _fun3140 }
+ 1539629: case 106:
+ 1539630:             r5 = r6.__esModule;
+ 1539631:             r4 = r6;
+ 1539632:             if(r5) { _fun3140_ip = 130; continue _fun3140 }
+ 1539633: case 117:
+ 1539634:             r5 = {'default': null};
+ 1539635:             r5[0] = r6;
+ 1539636:             r4 = r5;
+ 1539637: case 130:
+ 1539638:             var _closure0_slot1 = r4;
+ 1539639:             r1 = r1[r2];
+ 1539640:             r1 = r3.bind(r0)(r1);
+ 1539641:             var _closure0_slot2 = r1;
+ 1539642:             r1 = function(a0) { // Original name: SvgDashboard, environment: r2
+ 1539643:                 r5 = _closure0_slot2;
+ 1539644:                 r3 = r5.jsx;
+ 1539645:                 r1 = _closure0_slot1;
+ 1539646:                 r2 = r1.default;
+ 1539647:                 r1 = {'xmlns': 'http://www.w3.org/2000/svg', 'viewBox': '0 0 1200 1200'};
+ 1539648:                 r7 = a0;
+ 1539649:                 r8 = r1;
+ 1539650:                 r6 = copyDataProperties(r9, r8);
+ 1539651:                 r6 = r5.jsx;
+ 1539652:                 r4 = _closure0_slot0;
+ 1539653:                 r5 = r4.Path;
+ 1539654:                 r0 = undefined;
+ 1539655:                 r4 = {'d': 'M978.52 1004.3a219.368 219.368 0 0 1-174 85.781c-68.203 0-132.52-31.688-174-85.781l174-107.86zm-158.39-135 175.74 108.98c37.406-65.625 38.391-145.82 2.719-212.39-35.72-66.562-103.12-110.06-178.45-115.22zm-31.266 0V650.67c-55.453 3.984-107.39 28.828-145.36 69.516-37.922 40.688-59.062 94.219-59.109 149.86-.047 37.969 9.89 75.281 28.734 108.23zm-583.5-245.39h260.26v155.02h-260.26zm27.375 120.61v.047c0 4.125 1.64 8.11 4.594 11.016 2.906 2.953 6.89 4.594 11.062 4.594h174.1c8.625 0 15.656-6.985 15.656-15.61s-7.031-15.655-15.656-15.655h-12.516l.047-63.234c0-8.625-7.032-15.61-15.656-15.61s-15.61 6.985-15.61 15.61v63.234h-27.608v-38.25c0-8.625-7.032-15.61-15.656-15.61s-15.61 6.985-15.61 15.61v38.25h-27.233v-13.22c0-8.624-7.032-15.655-15.656-15.655s-15.61 7.03-15.61 15.656v13.266h-12.515v-.047c-4.22-.14-8.297 1.453-11.344 4.406a15.635 15.635 0 0 0-4.782 11.25zM1102.129 282v521.29c-.047 33.516-17.953 64.5-47.016 81.234 0-5.016.75-9.89.75-14.859a251.37 251.37 0 0 0-78.188-183.24c-50.156-47.672-117.8-72.562-186.94-68.766-69.141 3.797-133.64 35.906-178.31 88.828-44.672 52.875-65.531 121.87-57.656 190.69h-362.53c-51.797-.094-93.797-42.094-93.844-93.891v-520.87zm-605.26 326.29c0-4.125-1.64-8.11-4.594-11.062a15.613 15.613 0 0 0-11.016-4.547H189.74c-8.625 0-15.609 6.984-15.609 15.61v186.24c0 4.171 1.64 8.155 4.547 11.061a15.65 15.65 0 0 0 11.062 4.594h291.52c4.125 0 8.11-1.64 11.016-4.594 2.953-2.906 4.594-6.89 4.594-11.062zm0-254.11c0-4.172-1.64-8.156-4.594-11.062a15.462 15.462 0 0 0-11.016-4.594H189.74c-8.625 0-15.609 7.031-15.609 15.656v186.24c0 4.125 1.64 8.11 4.547 11.062a15.805 15.805 0 0 0 11.062 4.547h291.52c4.125 0 8.11-1.64 11.016-4.547a15.65 15.65 0 0 0 4.594-11.062zm69.516 0c0 4.125 1.64 8.11 4.547 11.016a15.65 15.65 0 0 0 11.062 4.594h56.25c8.625 0 15.609-6.985 15.609-15.61s-6.984-15.655-15.61-15.655h-56.25c-8.624 0-15.608 7.031-15.608 15.656zm0 62.484c0 4.125 1.64 8.11 4.547 11.062a15.805 15.805 0 0 0 11.062 4.547h258.61c8.625 0 15.656-6.985 15.656-15.61s-7.031-15.608-15.656-15.608h-258.61c-4.172 0-8.156 1.64-11.11 4.594a15.698 15.698 0 0 0-4.5 11.156zm0 62.484c0 4.172 1.64 8.156 4.547 11.062a15.65 15.65 0 0 0 11.062 4.594h68.859c8.625 0 15.656-7.031 15.656-15.656s-7.031-15.61-15.656-15.61h-68.86a15.681 15.681 0 0 0-11.155 4.688 15.492 15.492 0 0 0-4.453 11.203zm296.26 62.484v.047a15.83 15.83 0 0 0-4.547-11.11 15.832 15.832 0 0 0-11.109-4.546H582.01c-8.625 0-15.609 7.031-15.609 15.656s6.984 15.609 15.61 15.609h264.98c8.483 0 15.374-6.797 15.515-15.234zm146.26 0v.047c0-4.172-1.64-8.156-4.594-11.062-2.906-2.953-6.89-4.594-11.062-4.594H925c-8.625 0-15.609 7.031-15.609 15.656s6.985 15.61 15.61 15.61h67.874a15.604 15.604 0 0 0 11.156-4.313c3-2.86 4.781-6.797 4.875-10.922zm0-62.484c0-4.125-1.64-8.11-4.594-11.016-2.906-2.953-6.89-4.594-11.062-4.594H713.51c-8.625 0-15.609 6.985-15.609 15.61s6.985 15.655 15.61 15.655h279.74c8.53 0 15.515-6.844 15.655-15.375zm0-62.484c0-4.125-1.64-8.11-4.594-11.062-2.906-2.906-6.89-4.547-11.062-4.547h-90c-8.625 0-15.609 6.984-15.609 15.61s6.985 15.608 15.61 15.608h90c8.577 0 15.561-6.89 15.655-15.469zm0-62.484c0-4.172-1.64-8.156-4.594-11.062-2.906-2.953-6.89-4.594-11.062-4.594H701.03c-8.625 0-15.656 7.031-15.656 15.656s7.031 15.61 15.656 15.61h292.22c4.172 0 8.156-1.641 11.062-4.595a15.462 15.462 0 0 0 4.594-11.016zm-803.53 15.609h260.26v155.26h-260.26zm57.141 126.37c2.953 2.953 6.937 4.64 11.109 4.64s8.156-1.64 11.016-4.64l36.891-36.891 13.5 13.5c2.906 2.953 6.89 4.594 11.062 4.594 4.125 0 8.11-1.64 11.062-4.594l26.391-26.391-.047.047c1.313 7.172 7.594 12.422 14.906 12.469 4.125 0 8.11-1.64 11.016-4.547a15.65 15.65 0 0 0 4.594-11.062v-33.891c0-4.125-1.64-8.11-4.594-11.016a15.462 15.462 0 0 0-11.016-4.594h-34.125c-8.625 0-15.656 6.985-15.656 15.61.094 7.312 5.344 13.593 12.516 14.905l-15.375 15.375-13.359-13.5a15.65 15.65 0 0 0-11.062-4.594c-4.172 0-8.156 1.641-11.062 4.594l-47.766 47.86c-2.953 2.952-4.594 6.89-4.594 11.061s1.64 8.11 4.594 11.062zm839.63-308.02v62.484l-1004.3.047v-62.531c0-43.125 34.969-78.094 78.141-78.094h847.97a78.123 78.123 0 0 1 55.266 22.875 78.13 78.13 0 0 1 22.875 55.219zm-781.5-7.64v.046c0-4.172-1.64-8.156-4.594-11.062a15.462 15.462 0 0 0-11.016-4.594H217.52c-8.625 0-15.609 7.032-15.609 15.656s6.985 15.61 15.61 15.61h87.515c4.125 0 8.11-1.641 11.016-4.594a15.462 15.462 0 0 0 4.594-11.016zm172.26 0v.046c0-4.172-1.64-8.156-4.594-11.062-2.906-2.953-6.89-4.594-11.062-4.594h-87.516.047c-8.625 0-15.656 7.032-15.656 15.656s7.031 15.61 15.656 15.61h87.516-.047c4.172 0 8.156-1.641 11.062-4.594a15.462 15.462 0 0 0 4.594-11.016z'};
+ 1539656:                 r4 = r6.bind(r0)(r5, r4);
+ 1539657:                 r1['children'] = r4;
+ 1539658:                 r1 = r3.bind(r0)(r2, r1);
+ 1539659:                 return r1;
+ 1539660:             };
+ 1539661:             var _closure0_slot3 = r1;
+ 1539662:             return r0;
+ 1539663:         }
+ 1539664:     };
+ 1539665:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1539666:     r8 = r0.__d;
  1539667:     r7 = 3134;
  1539668:     r6 = [53, 295, 615, 2484, 2443, 1853, 2403, 230];
  1539669:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
@@ -6762,6 +10858,457 @@ Nearby screen/component markers (lookback 900 lines):
  1540058:                             r4 = _closure1_slot5;
  1540059:                             r2 = undefined;
  1540060:                             r4 = r4.bind(r2)(r5);
+~~~
+
+## StudyMetadataView and InfoEditorScreen caller/prop census
+
+### StudyMetadataView
+
+Occurrences: 3
+
+#### Source line 1377429 — StudyMetadataView (source line 1377429)
+
+~~~text
+ 1377419:                 r8[2] = r11;
+ 1377420:                 r8 = r10.bind(r0)(r9, r8);
+ 1377421:                 r5[1] = r8;
+ 1377422:                 r5 = r7.bind(r0)(r6, r5);
+ 1377423:                 r4[1] = r5;
+ 1377424:                 r1[1] = r4;
+ 1377425:                 r1 = r3.bind(r0)(r2, r1);
+ 1377426:                 return r1;
+ 1377427:             };
+ 1377428:             var _closure0_slot53 = r3;
+ 1377429:             r11 = function(a0) { // Original name: StudyMetadataView, environment: r4
+ 1377430:                 _fun21002: for(var _fun21002_ip = 0; ; ) switch(_fun21002_ip) {
+ 1377431: case 0:
+ 1377432:                     r5 = a0;
+ 1377433:                     r20 = r5.text;
+ 1377434:                     r4 = r5.navigation;
+ 1377435:                     var _closure1_slot0 = r4;
+ 1377436:                     r6 = r5.action;
+ 1377437:                     var _closure1_slot1 = r6;
+ 1377438:                     r6 = r5.isEditable;
+ 1377439:                     var _closure1_slot2 = r6;
+ 1377440:                     r6 = r5.askedType;
+ 1377441:                     var _closure1_slot3 = r6;
+ 1377442:                     r17 = r5.initialMetadata;
+ 1377443:                     r10 = r5.showContinueButton;
+ 1377444:                     r2 = undefined;
+ 1377445:                     if(!(r10 === r2)) { _fun21002_ip = 70; continue _fun21002 }
+ 1377446: case 68:
+~~~
+
+#### Source line 1384774 — get (source line 1384767)
+
+~~~text
+ 1384764:             r15 = r10.Object;
+ 1384765:             r14 = r15.defineProperty;
+ 1384766:             r13 = {'enumerable': true, 'get': null};
+ 1384767:             r12 = function() { // Original name: get, environment: r4
+ 1384768:                 r0 = _closure0_slot58;
+ 1384769:                 return r0;
+ 1384770:             };
+ 1384771:             r13[1] = r12;
+ 1384772:             r12 = 'default';
+ 1384773:             r12 = r14.bind(r15)(r5, r12, r13);
+ 1384774:             r5['StudyMetadataView'] = r11;
+ 1384775:             r11 = function(a0, a1) { // Original name: persistMetadata, environment: r4
+ 1384776:                 _fun21008: for(var _fun21008_ip = 0; ; ) switch(_fun21008_ip) {
+ 1384777: case 0:
+ 1384778:                     r7 = a1;
+ 1384779:                     r1 = null;
+ 1384780:                     if(!(r7 != r1)) { _fun21008_ip = 109; continue _fun21008 }
+ 1384781: case 9:
+ 1384782:                     r2 = r7.length;
+ 1384783:                     r0 = 0;
+ 1384784:                     if(!(r2 !== r0)) { _fun21008_ip = 109; continue _fun21008 }
+ 1384785: case 20:
+ 1384786:                     r13 = a0;
+ 1384787:                     r3 = _closure0_slot12;
+ 1384788:                     r3 = r3.default;
+ 1384789:                     r6 = r3.fs;
+ 1384790:                     r5 = r6.writeFile;
+ 1384791:                     r15 = _closure0_slot40;
+~~~
+
+#### Source line 1523503 — QuestionnaireScreen (source line 1523392)
+
+~~~text
+ 1523493:                     r15 = _closure0_slot4;
+ 1523494:                     r15 = r15.default;
+ 1523495:                     r15 = r15.white;
+ 1523496:                     r7[1] = r15;
+ 1523497:                     r17 = r7;
+ 1523498:                     r16 = r14;
+ 1523499:                     r14 = copyDataProperties(r18, r17);
+ 1523500:                     r2[0] = r7;
+ 1523501:                     r7 = r6.jsx;
+ 1523502:                     r5 = _closure0_slot1;
+ 1523503:                     r6 = r5.StudyMetadataView;
+ 1523504:                     r5 = {'text': null, 'navigation': null, 'askedType': null, 'isEditable': true, 'initialMetadata': null, 'showReadOnlyStudyQuestionnaire': null, 'action': null};
+ 1523505:                     r5[0] = r13;
+ 1523506:                     r5[1] = r12;
+ 1523507:                     r5[2] = r11;
+ 1523508:                     r5[4] = r10;
+ 1523509:                     r5[5] = r9;
+ 1523510:                     r5[6] = r8;
+ 1523511:                     r5 = r7.bind(r0)(r6, r5);
+ 1523512:                     r2[1] = r5;
+ 1523513:                     r2 = r4.bind(r0)(r3, r2);
+ 1523514:                     return r2;
+ 1523515:                 }
+ 1523516:             };
+ 1523517:             var _closure0_slot7 = r4;
+ 1523518:             r4 = global;
+ 1523519:             r9 = r4.Object;
+ 1523520:             r7 = r9.defineProperty;
+~~~
+
+### InfoEditorScreen
+
+Occurrences: 1
+
+#### Source line 1539675 — InfoEditorScreen (source line 1539675)
+
+~~~text
+ 1539665:     r3 = r8.bind(r2)(r3, r7, r6);
+ 1539666:     r8 = r0.__d;
+ 1539667:     r7 = 3134;
+ 1539668:     r6 = [53, 295, 615, 2484, 2443, 1853, 2403, 230];
+ 1539669:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+ 1539670:         _fun3141: for(var _fun3141_ip = 0; ; ) switch(_fun3141_ip) {
+ 1539671: case 0:
+ 1539672:             r4 = a1;
+ 1539673:             r10 = a5;
+ 1539674:             r3 = a6;
+ 1539675:             r5 = function(a0) { // Original name: InfoEditorScreen, environment: r2
+ 1539676:                 _fun22676: for(var _fun22676_ip = 0; ; ) switch(_fun22676_ip) {
+ 1539677: case 0:
+ 1539678:                     r6 = a0;
+ 1539679:                     r7 = r6.route;
+ 1539680:                     r6 = r6.navigation;
+ 1539681:                     var _closure1_slot0 = r6;
+ 1539682:                     r2 = undefined;
+ 1539683:                     var _closure1_slot1 = r2;
+ 1539684:                     var _closure1_slot2 = r2;
+ 1539685:                     var _closure1_slot3 = r2;
+ 1539686:                     var _closure1_slot4 = r2;
+ 1539687:                     var _closure1_slot5 = r2;
+ 1539688:                     var _closure1_slot6 = r2;
+ 1539689:                     var _closure1_slot7 = r2;
+ 1539690:                     var _closure1_slot8 = r2;
+ 1539691:                     var _closure1_slot9 = r2;
+ 1539692:                     var _closure1_slot10 = r2;
+~~~
+
+### Info Editor
+
+Occurrences: 4
+
+#### Source line 222073 — options (source line 222058)
+
+~~~text
+  222063:                         r1 = 'screenTitle.studyDetail';
+  222064:                         r1 = r2.bind(r3)(r1);
+  222065:                         r0[0] = r1;
+  222066:                         return r0;
+  222067:                     };
+  222068:                     r17[2] = r21;
+  222069:                     r17 = r20.bind(r0)(r19, r17);
+  222070:                     r14[17] = r17;
+  222071:                     r20 = r16.jsx;
+  222072:                     r19 = r15.Screen;
+  222073:                     r17 = {'name': 'Info Editor', 'component': null, 'options': null};
+  222074:                     r21 = _closure0_slot60;
+  222075:                     r21 = r21.default;
+  222076:                     r17[1] = r21;
+  222077:                     r21 = function() { // Original name: options, environment: r18
+  222078:                         r0 = {'title': null};
+  222079:                         r1 = _closure0_slot75;
+  222080:                         r3 = r1.i18n;
+  222081:                         r2 = r3.t;
+  222082:                         r1 = 'screenTitle.infoEditor';
+  222083:                         r1 = r2.bind(r3)(r1);
+  222084:                         r0[0] = r1;
+  222085:                         return r0;
+  222086:                     };
+  222087:                     r17[2] = r21;
+  222088:                     r17 = r20.bind(r0)(r19, r17);
+  222089:                     r14[18] = r17;
+  222090:                     r20 = r16.jsx;
+~~~
+
+#### Source line 565292 — get (source line 565207)
+
+~~~text
+  565282:         var _closure0_slot1 = r2;
+  565283:         r1 = undefined;
+  565284:         return r1;
+  565285:     };
+  565286:     r3 = r8.bind(r2)(r3, r7, r6);
+  565287:     r8 = r0.__d;
+  565288:     r7 = 1550;
+  565289:     r6 = new Array(0);
+  565290:     r3 = function(a0, a1, a2, a3, a4, a5, a6) {
+  565291:         r2 = {'screenTitle': null, 'quickActions': null, 'common': null, 'license': null, 'validation': null, 'api': null, 'stories': null, 'addStory': null, 'storyTemplate': null, 'storyWizard': null, 'createStory': null, 'cloudUpload': null, 'appIconScreen': null, 'storyDetails': null, 'recordings': null, 'about': null, 'sensorSettings': null, 'plotsScreen': null, 'logger': null, 'settings': null, 'settingsSections': null, 'exportFormats': null, 'detailsScreen': null, 'addStudy': null, 'joinStudy': null, 'sandbox': null, 'citations': null, 'studyDetail': null, 'exportScreen': null, 'tagsScreen': null, 'studiesScreen': null, 'sensors': null, 'stateAlerts': null, 'deepLinks': null, 'cloudScreen': null, 'backupsScreen': null, 'healthCheck': null, 'skills': null, 'fileServer': null, 'liveActivity': null, 'stream': null, 'emojiPicker': null};
+  565292:         r1 = {'logger': 'Logger', 'recordings': 'Recordings', 'studies': 'Studies', 'stories': 'Stories', 'about': 'About', 'settings': 'Settings', 'viewSensor': 'View Sensor', 'details': 'Details', 'settingsPreview': 'Settings Preview', 'questionnaire': 'Questionnaire', 'whatsNew': "What's New", 'healthCheck': 'Health Check', 'plot': 'Plot', 'tags': 'Tags', 'subscribe': 'Subscribe', 'appIcon': 'App Icon', 'export': 'Export', 'addStudy': 'Add Study', 'studyDetail': 'Study Detail', 'aggregationSettings': 'Aggregation Settings', 'parquetSettings': 'Parquet Settings', 'joinStudy': 'Join Study', 'allSettings': 'All Settings', 'mapSelector': 'Map Selector', 'console': 'Console', 'cloud': 'Cloud', 'cloudRecording': 'Cloud Recording', 'cloudRecordingUpload': 'Cloud Recording Upload', 'storyDetails': 'Story Details', 'addStory': 'Add Story', 'createStory': 'Create Story', 'storyTemplate': 'Story Template', 'storyTemplateDetails': 'Story Template Details', 'storyWizard': 'Story Wizard', 'infoEditor': 'Info Editor', 'update': 'Update', 'createStudy': 'Create Study', 'rulesEditor': 'Rules Editor', 'rulesGallery': 'Rules Gallery', 'rulesHelp': 'Rules Help', 'rulesSettings': 'Rules Settings', 'ruleTrigger': 'Rule Trigger', 'notificationEditor': 'Notification Editor', 'fileServer': 'File Server', 'skills': 'AI & MCP', 'citations': 'Citations'};
+  565293:         r2[0] = r1;
+  565294:         r1 = {'toggleRecording': 'Toggle Recording', 'toggleRecordingSubtitle': 'Start or End Recording', 'joinStudy': 'Join Study', 'joinStudySubtitle': 'With Code or QR Code', 'dontDeleteMe': "Wait! Don't Delete Me!", 'problemsHelp': 'Problems? We Can Help!', 'hereToHelp': "We're Here to Help"};
+  565295:         r2[1] = r1;
+  565296:         r1 = {'saveAsImage': 'Save as Image', 'cancel': 'Cancel', 'ok': 'OK', 'delete': 'Delete', 'done': 'Done', 'tags': 'Tags', 'export': 'Export', 'select': 'Select', 'selectAll': 'All', 'add': 'Add', 'later': 'Later', 'continue': 'Continue', 'continueToApp': 'Continue to App', 'openSettings': 'Open Settings', 'upgrade': 'Upgrade', 'error': 'Error', 'success': 'Success', 'discard': 'Discard', 'upload': 'Upload'};
+  565297:         r2[2] = r1;
+  565298:         r1 = {'activated': 'License Activated', 'activatedMessage': 'Your license has been activated'};
+  565299:         r2[3] = r1;
+  565300:         r1 = {'requiredField': 'This field is required and cannot be empty.'};
+  565301:         r2[4] = r1;
+  565302:         r1 = {'noInternet': 'You are not connected to the internet.', 'genericError': 'There was an error. Please try again later.', 'uploadError': 'There was an error during upload: %{error}'};
+  565303:         r2[5] = r1;
+  565304:         r1 = {'storiesTab': 'Stories', 'recordingsTab': 'Recordings', 'create': 'Create', 'upload': 'Upload', 'connectToInternet': 'Connect to the Internet', 'noConnectionSubtitle': 'Unable to load stories and recordings without a connection.', 'whatAreStories': 'What are Stories?', 'whatBullet1': 'Dashboard visualisations of recordings', 'whatBullet2': 'Hosted on the web for easy sharing', 'whatBullet3': 'Data processing with minimal coding', 'tellStoriesWithData': 'Tell Stories with Data', 'tellStoriesSubtitle': 'Create data-driven stories with your recordings and share them on the web.', 'foundStories': 'Found %{count} %{noun} you own. Create more from scratch, duplicate an existing Story or start from a template.', 'storyNounSingular': 'Story', 'storyNounPlural': 'Stories', 'learnTo': 'Learn to:', 'uploadRecordings': 'Upload Recordings', 'uploadRecordingsSubtitle': 'Upload recordings to Sensor Logger Cloud to be used in Stories.', 'uploaded': 'Uploaded %{date}', 'recorded': 'Recorded %{date}'};
+  565305:         r2[6] = r1;
+  565306:         r1 = {'templateTitle': 'Start from a Template', 'templateSubtitle': 'Start with a pre-made template and customize it to fit the story you want to tell with your data.', 'templateAction': 'View Gallery', 'scratchTitle': 'Start from Scratch', 'scratchSubtitle': "I know what I am doing and I'm familiar with the basics of SQLite.", 'scratchAction': 'Create', 'duplicateTitle': 'Duplicate an Existing Story', 'duplicateSubtitle': 'I want to build on top of an existing Story and make it my own.', 'duplicateAction': 'Make a Copy', 'footnote': 'Anyone with the link can view and make copies of your story. Do not put sensitive information.'};
+  565307:         r2[7] = r1;
+  565308:         r1 = {'instruction': 'Start from a template and create your own data story.', 'footnote': 'You can also create Stories based on Stories others have made.', 'previewWithRealData': 'Preview with Real Data', 'whatIsItAbout': 'What is It About?', 'whatSensors': 'What Sensors are Used?', 'whatWillILearn': 'What Will I Learn?', 'category': 'Category', 'previewFootnote': 'You can also preview this template using your own recordings. Just visit the link and swap out the data in the Sources.', 'useTemplate': 'Use Template', 'copiedToClipboard': 'Copied to Clipboard', 'visitLink': 'Visit %{link} in any web browser, preferably on a larger screen or computer.'};
+  565309:         r2[8] = r1;
+~~~
+
+#### Source line 1151696 — onSave (source line 1151668)
+
+~~~text
+ 1151686:                             r9 = function() {
+ 1151687:                                 r0 = undefined;
+ 1151688:                                 return r0;
+ 1151689:                             };
+ 1151690:                             r13 = undefined;
+ 1151691:                             r10 = r6;
+ 1151692:                             r1 = r14[r4](r13, r12, r11, r10, r9, r8);
+ 1151693:                             return r0;
+ 1151694:                         };
+ 1151695:                         r2[3] = r1;
+ 1151696:                         r1 = 'Info Editor';
+ 1151697:                         r1 = r3.bind(r4)(r1, r2);
+ 1151698:                         r0 = undefined;
+ 1151699:                         return r0;
+ 1151700:                     };
+ 1151701:                     r6[3] = r9;
+ 1151702:                     r9 = {'position': 'absolute', 'bottom': 20, 'alignSelf': 'center'};
+ 1151703:                     r6[4] = r9;
+ 1151704:                     r5 = r8.bind(r0)(r7, r6);
+ 1151705: case 330:
+ 1151706:                     r4[1] = r5;
+ 1151707:                     r1[1] = r4;
+ 1151708:                     r1 = r3.bind(r0)(r2, r1);
+ 1151709:                     return r1;
+ 1151710:                 }
+ 1151711:             };
+ 1151712:             var _closure0_slot41 = r9;
+ 1151713:             r9 = function(a0) { // Original name: ActivationButtons, environment: r3
+~~~
+
+#### Source line 1168820 — onSave (source line 1168797)
+
+~~~text
+ 1168810:                                 r7 = r1;
+ 1168811:                                 r5 = copyDataProperties(r8, r7);
+ 1168812:                                 r3 = _closure1_slot0;
+ 1168813:                                 r1[3] = r4;
+ 1168814:                                 r0 = undefined;
+ 1168815:                                 r1 = r2.bind(r0)(r1);
+ 1168816:                                 return r1;
+ 1168817:                             }
+ 1168818:                         };
+ 1168819:                         r1[2] = r0;
+ 1168820:                         r0 = 'Info Editor';
+ 1168821:                         r0 = r2.bind(r3)(r0, r1);
+ 1168822:                         return r0;
+ 1168823:                     };
+ 1168824:                     r20[3] = r23;
+ 1168825:                     r20 = r22.bind(r2)(r21, r20);
+ 1168826:                     r17[1] = r20;
+ 1168827:                     r17 = r19.bind(r2)(r18, r17);
+ 1168828:                     r16[2] = r17;
+ 1168829:                     r12[1] = r16;
+ 1168830:                     r12 = r15.bind(r2)(r13, r12);
+ 1168831:                     r11[5] = r12;
+ 1168832:                     r8[1] = r11;
+ 1168833:                     r8 = r10.bind(r2)(r9, r8);
+ 1168834:                     return r8;
+ 1168835: case 5894:
+ 1168836:                     r12 = _closure0_slot19;
+ 1168837:                     r10 = r12.jsx;
+~~~
+
+### initialInfo
+
+Occurrences: 3
+
+#### Source line 1151663 — onPress (source line 1151660)
+
+~~~text
+ 1151653:                     r11 = 'studyDetail.edit';
+ 1151654:                     r11 = r12.bind(r13)(r11);
+ 1151655:                     r6[1] = r11;
+ 1151656:                     r10 = _closure0_slot14;
+ 1151657:                     r10 = r10.default;
+ 1151658:                     r10 = r10.grey5;
+ 1151659:                     r6[2] = r10;
+ 1151660:                     r9 = function() { // Original name: onPress, environment: r9
+ 1151661:                         r4 = _closure1_slot2;
+ 1151662:                         r3 = r4.navigate;
+ 1151663:                         r2 = {'initialInfo': null, 'accentColor': null, 'isEditing': true, 'onSave': null};
+ 1151664:                         r5 = _closure1_slot0;
+ 1151665:                         r2[0] = r5;
+ 1151666:                         r5 = _closure1_slot1;
+ 1151667:                         r2[1] = r5;
+ 1151668:                         r1 = function(a0) { // Original name: onSave, environment: r1
+ 1151669:                             r6 = {};
+ 1151670:                             r2 = _closure1_slot4;
+ 1151671:                             r12 = r6;
+ 1151672:                             r11 = r2;
+ 1151673:                             r3 = copyDataProperties(r13, r12);
+ 1151674:                             r3 = a0;
+ 1151675:                             r6['info'] = r3;
+ 1151676:                             r12 = _closure1_slot3;
+ 1151677:                             r7 = _closure1_slot5;
+ 1151678:                             r4 = _closure1_slot2;
+ 1151679:                             var _closure1_slot0 = r7;
+ 1151680:                             var _closure1_slot1 = r4;
+~~~
+
+#### Source line 1168792 — onPress (source line 1168789)
+
+~~~text
+ 1168782:                     r20[1] = r24;
+ 1168783:                     r24 = 'Add Info';
+ 1168784:                     if(!r25) { _fun18629_ip = 5835; continue _fun18629 }
+ 1168785: case 5831:
+ 1168786:                     r24 = 'Edit Info';
+ 1168787: case 5835:
+ 1168788:                     r20[2] = r24;
+ 1168789:                     r23 = function() { // Original name: onPress, environment: r23
+ 1168790:                         r3 = _closure1_slot0;
+ 1168791:                         r2 = r3.navigate;
+ 1168792:                         r1 = {'initialInfo': null, 'accentColor': null, 'onSave': null};
+ 1168793:                         r4 = _closure1_slot22;
+ 1168794:                         r1[0] = r4;
+ 1168795:                         r4 = _closure1_slot3;
+ 1168796:                         r1[1] = r4;
+ 1168797:                         r0 = function(a0) { // Original name: onSave, environment: r0
+ 1168798:                             _fun35255: for(var _fun35255_ip = 0; ; ) switch(_fun35255_ip) {
+ 1168799: case 0:
+ 1168800:                                 r1 = _closure1_slot20;
+ 1168801:                                 if(!(typeof r1 !== 'object')) { _fun35255_ip = 23; continue _fun35255 }
+ 1168802: case 15:
+ 1168803:                                 r7 = 'Trying to call a non-function';
+ 1168804:                                 r2 = throwTypeError(r8);
+ 1168805: case 23:
+ 1168806:                                 r4 = a0;
+ 1168807:                                 r2 = _closure0_slot2;
+ 1168808:                                 r1 = {};
+ 1168809:                                 r6 = _closure0_slot1;
+~~~
+
+#### Source line 1539694 — InfoEditorScreen (source line 1539675)
+
+~~~text
+ 1539684:                     var _closure1_slot2 = r2;
+ 1539685:                     var _closure1_slot3 = r2;
+ 1539686:                     var _closure1_slot4 = r2;
+ 1539687:                     var _closure1_slot5 = r2;
+ 1539688:                     var _closure1_slot6 = r2;
+ 1539689:                     var _closure1_slot7 = r2;
+ 1539690:                     var _closure1_slot8 = r2;
+ 1539691:                     var _closure1_slot9 = r2;
+ 1539692:                     var _closure1_slot10 = r2;
+ 1539693:                     r9 = r7.params;
+ 1539694:                     r8 = r9.initialInfo;
+ 1539695:                     r7 = r9.onSave;
+ 1539696:                     _closure1_slot1 = r7;
+ 1539697:                     r13 = r9.accentColor;
+ 1539698:                     _closure1_slot2 = r13;
+ 1539699:                     r14 = r9.isEditing;
+ 1539700:                     _closure1_slot3 = r14;
+ 1539701:                     r9 = _closure0_slot0;
+ 1539702:                     r12 = r9.useState;
+ 1539703:                     r5 = null;
+ 1539704:                     r10 = r8;
+ 1539705:                     if(!(r8 == r5)) { _fun22676_ip = 128; continue _fun22676 }
+ 1539706: case 124:
+ 1539707:                     r10 = '';
+ 1539708: case 128:
+ 1539709:                     r12 = r12.bind(r9)(r10);
+ 1539710:                     r15 = r12;
+ 1539711:                     r10 = r15[Symbol.iterator];
+~~~
+
+### isEditing
+
+Occurrences: 2
+
+#### Source line 1151663 — onPress (source line 1151660)
+
+~~~text
+ 1151653:                     r11 = 'studyDetail.edit';
+ 1151654:                     r11 = r12.bind(r13)(r11);
+ 1151655:                     r6[1] = r11;
+ 1151656:                     r10 = _closure0_slot14;
+ 1151657:                     r10 = r10.default;
+ 1151658:                     r10 = r10.grey5;
+ 1151659:                     r6[2] = r10;
+ 1151660:                     r9 = function() { // Original name: onPress, environment: r9
+ 1151661:                         r4 = _closure1_slot2;
+ 1151662:                         r3 = r4.navigate;
+ 1151663:                         r2 = {'initialInfo': null, 'accentColor': null, 'isEditing': true, 'onSave': null};
+ 1151664:                         r5 = _closure1_slot0;
+ 1151665:                         r2[0] = r5;
+ 1151666:                         r5 = _closure1_slot1;
+ 1151667:                         r2[1] = r5;
+ 1151668:                         r1 = function(a0) { // Original name: onSave, environment: r1
+ 1151669:                             r6 = {};
+ 1151670:                             r2 = _closure1_slot4;
+ 1151671:                             r12 = r6;
+ 1151672:                             r11 = r2;
+ 1151673:                             r3 = copyDataProperties(r13, r12);
+ 1151674:                             r3 = a0;
+ 1151675:                             r6['info'] = r3;
+ 1151676:                             r12 = _closure1_slot3;
+ 1151677:                             r7 = _closure1_slot5;
+ 1151678:                             r4 = _closure1_slot2;
+ 1151679:                             var _closure1_slot0 = r7;
+ 1151680:                             var _closure1_slot1 = r4;
+~~~
+
+#### Source line 1539699 — InfoEditorScreen (source line 1539675)
+
+~~~text
+ 1539689:                     var _closure1_slot7 = r2;
+ 1539690:                     var _closure1_slot8 = r2;
+ 1539691:                     var _closure1_slot9 = r2;
+ 1539692:                     var _closure1_slot10 = r2;
+ 1539693:                     r9 = r7.params;
+ 1539694:                     r8 = r9.initialInfo;
+ 1539695:                     r7 = r9.onSave;
+ 1539696:                     _closure1_slot1 = r7;
+ 1539697:                     r13 = r9.accentColor;
+ 1539698:                     _closure1_slot2 = r13;
+ 1539699:                     r14 = r9.isEditing;
+ 1539700:                     _closure1_slot3 = r14;
+ 1539701:                     r9 = _closure0_slot0;
+ 1539702:                     r12 = r9.useState;
+ 1539703:                     r5 = null;
+ 1539704:                     r10 = r8;
+ 1539705:                     if(!(r8 == r5)) { _fun22676_ip = 128; continue _fun22676 }
+ 1539706: case 124:
+ 1539707:                     r10 = '';
+ 1539708: case 128:
+ 1539709:                     r12 = r12.bind(r9)(r10);
+ 1539710:                     r15 = r12;
+ 1539711:                     r10 = r15[Symbol.iterator];
+ 1539712:                     r15 = r10().next;
+ 1539713:                     r12 = r15;
+ 1539714:                     r12 = r12().value;
+ 1539715:                     r16 = r10;
+ 1539716:                     r3 = r16 === r2;
 ~~~
 
 ## Related navigation exit API census
