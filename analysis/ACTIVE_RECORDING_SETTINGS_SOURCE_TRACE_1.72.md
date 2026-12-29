@@ -51170,6 +51170,16 @@ The following windows are retained intact so that callers, guards, state setters
   1448850:                         _fun30407: for(var _fun30407_ip = 0; ; ) switch(_fun30407_ip) {
 ~~~
 
+## 2.1 Module-id 295 and compressor dependency locator
+
+The native sensor wrapper imports module 295 as its first dependency and exposes compress/decompress wrappers. The following scan preserves every direct module-id assignment candidate so the imported module can be identified without guessing from bundle-wide package presence.
+
+### Direct assignments to module ID 295: 0
+
+
+### Direct assignments to module ID 1316: 0
+
+
 ## 2. Whole-bundle reference census
 
 These counts locate references throughout the bundle. Each row includes the nearest reconstructed function marker and the exact source line. Definitions, prop names, and call sites are all counted; inspect the full windows above before classifying a setting.
