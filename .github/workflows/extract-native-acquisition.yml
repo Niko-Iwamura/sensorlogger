@@ -77,6 +77,9 @@ jobs:
               echo "## JNI/Zstandard strings"
               strings -a "$library" | grep -Ei 'JNI_OnLoad|nativeCompress|nativeDecompress|Java_com_reactlibrary|ZSTD|Zstandard|Zstd' || true
               echo
+              echo "## JNI/Zstandard strings with file offsets"
+              strings -a -t x "$library" | grep -Ei 'java/lang/|ZSTD|Zstandard|Zstd|Exception|Error|output|frame|allocate|null' || true
+              echo
               echo "## Zstd JNI nativeCompress disassembly"
               aarch64-linux-gnu-objdump -d --disassemble=Java_com_reactlibrary_ZstdModule_nativeCompress "$library" || true
               echo
