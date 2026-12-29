@@ -55176,6 +55176,327 @@ No exact pseudo-source line hit.
 | 567,592 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'annotationHint': '녹화 세션 중에 주석을 추가하려면 로거 화면에서 연필 아이콘을 탭하세요. 길게 누르면 지속 시간을 조절할 수 있습니다.', 'loadingData': '불러오는 중 %{progress}%', 'samplingThinned': '전체 데이터 표시 중. 샘플링 1:%{stride}.', 'samplingCutOff': '데이터의 처음 %{percent}% 표시 중.', 'sampling |
 | … | … | 204 further hits omitted from this table |
 
+### getGattMode — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,963 | line 573963: r4 = function(a0) { // Original name: getGattMode | r4 = function(a0) { // Original name: getGattMode |
+| 573,981 | line 573963: r4 = function(a0) { // Original name: getGattMode | r6['getGattMode'] = r4; |
+| 1,181,752 | line 1181634: r5 = function(a0) { // Original name: RenderSectionInternal, environment: r3 | r1 = r4.getGattMode; |
+| 1,441,379 | line 1440734: r1 = function* () { // Original name: ?anon_0_, environment: r1 | r61 = r60.getGattMode; |
+| 1,450,142 | line 1449340: r1 = function* (a0, a1) { // Original name: ?anon_0_, environment: r1 | r0 = r0.getGattMode; |
+| 1,530,113 | line 1530066: r4 = function(a0) { // Original name: SensorSettings, environment: r2 | r8 = r6.getGattMode; |
+
+### setGattMode — 3 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 573,982 | line 573982: r4 = function(a0, a1) { // Original name: setGattMode | r4 = function(a0, a1) { // Original name: setGattMode |
+| 573,991 | line 573982: r4 = function(a0, a1) { // Original name: setGattMode | r6['setGattMode'] = r4; |
+| 1,184,092 | line 1184090: r64 = function(a0) { // Original name: setValue, environment: r12 | r3 = r2.setGattMode; |
+
+### hasDeviceInfo — 4 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 649,420 | line 649301: r1 = function* () { // Original name: ?anon_2_getDeviceInformation, environment: r1 | r24 = {'hasDeviceInfo': true}; |
+| 1,442,054 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r10 = r9.hasDeviceInfo; |
+| 1,442,057 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r12 = r9.hasDeviceInfo; |
+| 1,442,229 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r7 = 'hasDeviceInfo'; |
+
+### BluetoothMetadata — 2 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 1,379,864 | line 1379367: r1 = function* (a0, a1) { // Original name: ?anon_0_, environment: r1 | r19 = 'BluetoothMetadata'; |
+| 1,441,871 | line 1440734: r1 = function* () { // Original name: ?anon_0_, environment: r1 | r60 = {'name': 'BluetoothMetadata', 'sampleFrequencyMs': 0}; |
+
+### serviceUUIDs — 27 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 649,484 | line 649301: r1 = function* () { // Original name: ?anon_2_getDeviceInformation, environment: r1 | r26['serviceUUIDs'] = r25; |
+| 650,963 | line 650951: r9 = function(a0, a1) { // Original name: mergePeripheralMeta | r6 = r6.serviceUUIDs; |
+| 650,966 | line 650951: r9 = function(a0, a1) { // Original name: mergePeripheralMeta | r4 = r4.serviceUUIDs; |
+| 650,995 | line 650951: r9 = function(a0, a1) { // Original name: mergePeripheralMeta | r2['serviceUUIDs'] = r3; |
+| 652,157 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r12 = r12.serviceUUIDs; |
+| 652,160 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r10 = r10.serviceUUIDs; |
+| 652,182 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r8['serviceUUIDs'] = r9; |
+| 653,395 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r8 = r8.serviceUUIDs; |
+| 653,398 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r10 = r9.serviceUUIDs; |
+| 653,411 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7['serviceUUIDs'] = r8; |
+| 653,514 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r6 = r6.serviceUUIDs; |
+| 653,519 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7['serviceUUIDs'] = r6; |
+| 653,575 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r16 = r14.serviceUUIDs; |
+| 653,582 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r16 = r14.serviceUUIDs; |
+| 653,615 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r6 = r2.serviceUUIDs; |
+| 653,625 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r2['serviceUUIDs'] = r5; |
+| 653,628 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7 = r2.serviceUUIDs; |
+| 653,632 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r2['serviceUUIDs'] = r5; |
+| 653,697 | line 653674: r5 = function(a0) { // Original name: addOrUpdatePeripheral, environment: r6 | r9 = r4.serviceUUIDs; |
+| 653,700 | line 653674: r5 = function(a0) { // Original name: addOrUpdatePeripheral, environment: r6 | r7 = r7.serviceUUIDs; |
+| 653,723 | line 653674: r5 = function(a0) { // Original name: addOrUpdatePeripheral, environment: r6 | r3['serviceUUIDs'] = r6; |
+| 656,646 | line 656602: r6 = function(a0, a1) { // Original name: findDecoderForPeripheral, environment: r2 | r12 = r5.serviceUUIDs; |
+| 656,773 | line 656602: r6 = function(a0, a1) { // Original name: findDecoderForPeripheral, environment: r2 | r13 = r5.serviceUUIDs; |
+| 1,335,757 | line 1335737: r5 = function(a0) { // Original name: isMeshtasticPeripheral, environment: r6 | r3 = r2.serviceUUIDs; |
+| 1,442,072 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r12 = {'id': null, 'name': null, 'localName': null, 'isConnectable': null, 'serviceUUIDs': null, 'manufacturer': null, 'model': null}; |
+| 1,442,081 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r14 = r9.serviceUUIDs; |
+| 1,442,223 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r7 = 'serviceUUIDs'; |
+
+### manufacturer — 53 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 321,280 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'device.manufacturer'; |
+| 322,302 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = {'ai.citations': 'string[]', 'ai.completion_tokens.used': 'integer', 'ai.documents': 'string[]', 'ai.finish_reason': 'string', 'ai.frequency_penalty': 'double', 'ai.function_call': 'string', 'ai.generation_id': 'string', 'ai.input_mess |
+| 322,304 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = {'ai.citations': null, 'ai.completion_tokens.used': null, 'ai.documents': null, 'ai.finish_reason': null, 'ai.frequency_penalty': null, 'ai.function_call': null, 'ai.generation_id': null, 'ai.input_messages': null, 'ai.is_search_requir |
+| 325,159 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The manufacturer of the device.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'Google', 'changelog': null}; |
+| 325,162 | line 320809: r1 = function() { // Original name: get, environment: r2 | r5 = {'version': '0.5.0', 'prs': null, 'description': 'Added device.manufacturer attribute'}; |
+| 445,819 | line 445631: r4 = function(a0, a1, a2, a3) { // Original name: createProfilePayload, environment: r5 | r12 = {'locale': null, 'model': null, 'manufacturer': null, 'architecture': null, 'is_emulator': false}; |
+| 477,047 | line 477031: r5 = function(a0, a1, a2) { // Original name: enrichAndroidProfileWithEventContext, environment: r2 | r4 = {'debug_meta': null, 'build_id': null, 'device_cpu_frequencies': null, 'device_is_emulator': null, 'device_locale': null, 'device_manufacturer': null, 'device_model': null, 'device_os_name': null, 'device_os_version': null, 'device_phy |
+| 477,121 | line 477031: r5 = function(a0, a1, a2) { // Original name: enrichAndroidProfileWithEventContext, environment: r2 | r12 = r13.manufacturer; |
+| 477,642 | line 477432: r7 = function(a0, a1, a2) { // Original name: enrichCombinedProfileWithEventContext, environment: r2 | r12 = {'locale': null, 'model': null, 'manufacturer': null, 'architecture': null, 'is_emulator': null}; |
+| 477,681 | line 477432: r7 = function(a0, a1, a2) { // Original name: enrichCombinedProfileWithEventContext, environment: r2 | r14 = r15.manufacturer; |
+| 479,140 | line 479118: r1 = function(a0) { // Original name: processEvent, environment: r1 | r5 = {'name': null, 'simulator': null, 'model': null, 'manufacturer': null, 'memory_size': null}; |
+| 479,156 | line 479118: r1 = function(a0) { // Original name: processEvent, environment: r1 | r7 = r6.manufacturer; |
+| 525,696 | line 525691: r6 = function() { // Original name: get, environment: r2 | r6 = 'manufacturer'; |
+| 526,798 | line 526642: r1 = function* (a0) { // Original name: ?anon_0_hasPlatformFeatureAsync, environment: r1 | r4 = r5.manufacturer; |
+| 565,326 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Waiting for Data', 'waitingForDataSubtitle': 'Waiting for values to be reported by the sensors.', 'noPlottableData': 'No Plottable Data', 'noPlottableDataSubtitle': 'This Bluetooth data does not contain any plottabl |
+| 565,363 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'scanningDuration': 'Scanning Duration', 'scanningDurationSubtitle': 'How many seconds to scan for nearby Bluetooth devices when refreshing the list.', 'rssiThreshold': 'RSSI Threshold', 'rssiThresholdSubtitle': 'Minimum signal streng |
+| 565,497 | line 565207: r2 = function() { // Original name: get, environment: r3 | r3 = {'subtitle': 'All Nearby Devices', 'description': 'Bluetooth is a wireless technology standard used for exchanging data between fixed and mobile devices over short distances.', 'frequency': 'Dependent on bluetooth device, usually as fr |
+| 651,825 | line 651811: r7 = function(a0, a1) { // Original name: advertisementDecode, environment: r6 | r1 = r0.manufacturerData; |
+| 652,191 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r7 = r5.manufacturerData; |
+| 653,271 | line 653101: r1 = function* () { // Original name: ?anon_0_, environment: r1 | r8 = {'2a29': 'manufacturer', '2a24': 'model', '2a25': 'serialNumber', '2a27': 'hardwareRevision', '2a26': 'firmwareRevision', '2a28': 'softwareRevision'}; |
+| 653,461 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7 = r6.manufacturerRawData; |
+| 653,474 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r8['manufacturerData'] = r7; |
+| 653,479 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7 = r7.manufacturerRawData; |
+| 653,482 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r8['manufacturerData'] = r7; |
+| 653,497 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r7['manufacturerData'] = r6; |
+| 653,503 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r6 = 'manufacturerRawData'; |
+| 656,618 | line 656602: r6 = function(a0, a1) { // Original name: findDecoderForPeripheral, environment: r2 | r11 = r5.manufacturerData; |
+| 656,634 | line 656602: r6 = function(a0, a1) { // Original name: findDecoderForPeripheral, environment: r2 | r2 = r1.manufacturer; |
+| 656,751 | line 656602: r6 = function(a0, a1) { // Original name: findDecoderForPeripheral, environment: r2 | r12 = r5.manufacturerData; |
+| 657,019 | line 657012: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'ruuvi', 'name': null, 'manufacturer': '9904', 'advertisementDecode': null, 'units': 'Values will be in the appropriate units based on documentation: https://github.com/ruuvi/ruuvi-sensor-protocols/blob/master/dataforma |
+| 657,169 | line 657021: r3 = function(a0) { // Original name: decodeRuuviTags | r1 = {'manufacturerData': '99040512FC5394C37C0004FFFC040CAC364200CDCBB8334C884F'}; |
+| 657,176 | line 657021: r3 = function(a0) { // Original name: decodeRuuviTags | r4 = {'manufacturerData': '990405138effffffff0000ffdc03f09f169de950c50782d95bc7'}; |
+| 657,497 | line 657424: r2 = function() { // Original name: get, environment: r3 | r2 = {'decoderName': 'musev3', 'name': 'muse_v3', 'manufacturer': null, 'advertisementDecode': null, 'onConnect': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Values will be in the appropriate units based on documentation: h |
+| 659,424 | line 659411: r2 = function() { // Original name: get, environment: r3 | r2 = {'decoderName': 'mopeka', 'name': null, 'manufacturer': '5900', 'serviceUUID': 'fee5', 'advertisementDecode': null, 'units': 'Values will be in the appropriate units based on documentation: https://github.com/ruuvi/ruuvi-sensor-protoco |
+| 659,525 | line 659425: r4 = function(a0) { // Original name: decodeMopeka, environment: r3 | r2 = {'manufacturerData': '590003444200006e8d17cd84'}; |
+| 659,532 | line 659425: r4 = function(a0) { // Original name: decodeMopeka, environment: r3 | r5 = {'manufacturerData': '59000c543573c8f2eb441413'}; |
+| 659,575 | line 659566: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'cscs', 'name': null, 'manufacturer': null, 'serviceUUID': '1816', 'advertisementDecode': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Cumulative revolutions are dimensionless counts. Event times are in  |
+| 660,021 | line 660014: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'hrs', 'name': null, 'manufacturer': null, 'serviceUUID': '180d', 'advertisementDecode': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Heart rate in bpm, energy expended in kJ. RR-intervals converted from |
+| 660,414 | line 660405: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'cps', 'name': null, 'manufacturer': null, 'serviceUUID': '1818', 'advertisementDecode': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Power in W, balance in %, torque in Nm, energy in kJ, force in N, ang |
+| 661,014 | line 661007: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'rscs', 'name': null, 'manufacturer': null, 'serviceUUID': '1814', 'advertisementDecode': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Speed in m/s (from 1/256 m/s), cadence in steps/min, stride length i |
+| 661,350 | line 661325: r2 = function() { // Original name: get, environment: r3 | r2 = {'decoderName': 'witmotion', 'name': 'WT9', 'manufacturer': null, 'advertisementDecode': null, 'start': null, 'stop': null, 'notify': null, 'units': 'Acceleration in g (±16g), angular velocity in deg/s (±2000), roll/pitch/yaw in degree |
+| 661,797 | line 661788: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'xiaomi_atc', 'name': 'ATC', 'manufacturer': null, 'serviceUUID': '181a', 'advertisementDecode': null, 'units': 'Temperature in °C, humidity in %, battery in % and mV. Frame counter increments per broadcast. See https:/ |
+| 661,983 | line 661976: r1 = function() { // Original name: get, environment: r2 | r1 = {'decoderName': 'mikrotik', 'manufacturer': '4f09', 'advertisementDecode': null}; |
+| 662,119 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r1 = {'manufacturerData': '4f09010010a90000fdff010000806be866000062'}; |
+| 662,126 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r4 = {'manufacturerData': '4f09010010a90000fdff0100a1196be866000062'}; |
+| 662,132 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r4 = {'manufacturerData': '4f090100c517040001000200b017996f75000064'}; |
+| 662,138 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r4 = {'manufacturerData': '4f090100c10affff0100f6ff0080636e75000050'}; |
+| 662,144 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r4 = {'manufacturerData': '4f090100cea6000000000200a01c91085700185f'}; |
+| 662,150 | line 661985: r3 = function(a0) { // Original name: decodeMikrotik | r4 = {'manufacturerData': '4f0901009e11fffffeff0000a119e802000029e4'}; |
+| 1,442,072 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r12 = {'id': null, 'name': null, 'localName': null, 'isConnectable': null, 'serviceUUIDs': null, 'manufacturer': null, 'model': null}; |
+| 1,442,083 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r18 = r9.manufacturer; |
+| 1,442,113 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r10 = r9.manufacturerData; |
+| 1,442,225 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r7 = 'manufacturer'; |
+
+### model — 190 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 221,584 | line 221212: r5 = function(a0) { // Original name: onChange, environment: r6 | r23 = r9.modelName; |
+| 261,935 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r11 = 'Unknown model: '; |
+| 262,001 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r10; |
+| 262,003 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r10 = r8.model; |
+| 262,037 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r10; |
+| 262,059 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r9; |
+| 262,061 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r9 = r8.model; |
+| 262,104 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r9 = r10.model; |
+| 262,105 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r9; |
+| 262,107 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r9 = r8.model; |
+| 262,136 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r9 = r6.model; |
+| 262,137 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r9; |
+| 262,149 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r8['model'] = r6; |
+| 262,156 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r6 = r8.model; |
+| 262,161 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r6 = r8.model; |
+| 262,171 | line 261901: r2 = function(a0, a1) { // Original name: Color, environment: r3 | r9 = r8.model; |
+| 262,374 | line 262372: r6 = function() { // Original name: toJSON | r0 = r1.model; |
+| 262,384 | line 262380: r6 = function(a0) { // Original name: string, environment: r3 | r4 = r5.model; |
+| 262,418 | line 262380: r6 = function(a0) { // Original name: string, environment: r3 | r2 = r2.model; |
+| 262,498 | line 262492: r6 = function() { // Original name: object, environment: r3 | r6 = r5.model; |
+| 262,501 | line 262492: r6 = function() { // Original name: object, environment: r3 | r6 = r5.model; |
+| 262,622 | line 262586: r6 = function(a0) { // Original name: round, environment: r3 | r1 = r1.model; |
+| 262,658 | line 262631: r6 = function(a0) { // Original name: alpha, environment: r3 | r4 = r4.model; |
+| 262,763 | line 262754: r6 = function(a0) { // Original name: keyword, environment: r3 | r4 = r2.model; |
+| 263,359 | line 263336: r4 = function(a0) { // Original name: _loop, environment: r3 | r1 = r3.model; |
+| 263,368 | line 263336: r4 = function(a0) { // Original name: _loop, environment: r3 | r1 = r3.model; |
+| 263,580 | line 263336: r4 = function(a0) { // Original name: _loop, environment: r3 | r3 = {'model': null, 'value': null}; |
+| 320,836 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'ai.model_id'; |
+| 320,838 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'ai.model.provider'; |
+| 321,286 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'device.model'; |
+| 321,288 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'device.model_id'; |
+| 321,458 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'gen_ai.request.model'; |
+| 321,478 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = 'gen_ai.response.model'; |
+| 322,302 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = {'ai.citations': 'string[]', 'ai.completion_tokens.used': 'integer', 'ai.documents': 'string[]', 'ai.finish_reason': 'string', 'ai.frequency_penalty': 'double', 'ai.function_call': 'string', 'ai.generation_id': 'string', 'ai.input_mess |
+| 322,304 | line 320809: r1 = function() { // Original name: get, environment: r2 | r1 = {'ai.citations': null, 'ai.completion_tokens.used': null, 'ai.documents': null, 'ai.finish_reason': null, 'ai.frequency_penalty': null, 'ai.function_call': null, 'ai.generation_id': null, 'ai.input_messages': null, 'ai.is_search_requir |
+| 322,305 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'References or sources cited by the AI model in its response.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 322,343 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Documents or content chunks used as context for the AI model.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 322,361 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The reason why the model stopped generating.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'COMPLETE', 'deprecation': null, 'aliases': null, 'changelog': null}; |
+| 322,393 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'For an AI model call, the function that was called. This is deprecated for OpenAI, and replaced by tool_calls', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'function_name', |
+| 322,421 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The input messages sent to the model', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': '[{"role": "user", "message": "hello"}]', 'deprecation': null, 'aliases': null, 'changelo |
+| 322,437 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Boolean indicating if the model needs to perform a search.', 'type': 'boolean', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': false, 'deprecation': null, 'changelog': null}; |
+| 322,469 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The vendor-specific ID of the model used.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'gpt-4', 'deprecation': null, 'aliases': null, 'changelog': null}; |
+| 322,472 | line 320809: r1 = function() { // Original name: get, environment: r2 | r4 = {'replacement': 'gen_ai.response.model'}; |
+| 322,474 | line 320809: r1 = function() { // Original name: get, environment: r2 | r4 = ['gen_ai.response.model']; |
+| 322,485 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The provider of the model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'openai', 'deprecation': null, 'aliases': null, 'changelog': null}; |
+| 322,517 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': "For an AI model call, the preamble parameter. Preambles are a part of the prompt used to adjust the model's overall behavior and conversation style.", 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility' |
+| 322,573 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'When enabled, the user’s prompt will be sent to the model without any pre-processing.', 'type': 'boolean', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': true, 'deprecation': null, 'changelog': |
+| 322,589 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The response messages sent back by the AI model.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 322,605 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'For an AI model call, the format of the response', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'json_object', 'deprecation': null, 'changelog': null}; |
+| 322,657 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The seed, ideally models given the same seed and same other parameters will produce the exact same output.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': '1234567890', 'depr |
+| 322,703 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'For an AI model call, the temperature parameter. Temperature essentially means how random the output will be.', 'type': 'double', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 0.1, 'deprecatio |
+| 322,721 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Raw text inputs provided to the model.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'aliases': null, 'changelog': null}; |
+| 322,741 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'For an AI model call, the functions that are available', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 322,755 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'For an AI model call, the tool calls that were made.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 322,769 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Limits the model to only consider the K most likely next tokens, where K is an integer (e.g., top_k=20 means only the 20 highest probability tokens are considered).', 'type': 'integer', 'applyScrubbing': null, 'isInOtel': fa |
+| 322,787 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Limits the model to only consider tokens whose cumulative probability mass adds up to p, where p is a float between 0 and 1 (e.g., top_p=0.7 means only tokens that sum up to 70% of the probability mass are considered).', 'ty |
+| 322,847 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'Warning messages generated during model execution.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': null, 'deprecation': null, 'changelog': null}; |
+| 325,191 | line 320809: r1 = function() { // Original name: get, environment: r2 | r3 = {'brief': 'The model of the device.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'iPhone 15 Pro Max', 'changelog': null}; |
+| 325,204 | line 320809: r1 = function() { // Original name: get, environment: r2 | r5 = {'version': '0.5.0', 'prs': null, 'description': 'Added device.model_id attribute'}; |
+| 325,907 | no nearby Original name marker | r3 = {'brief': 'The fraction of the model context window utilized by this generation.', 'type': 'double', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 0.75, 'changelog': null}; |
+| 325,917 | no nearby Original name marker | r3 = {'brief': 'The maximum context window size supported by the model for this generation.', 'type': 'integer', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 128000, 'changelog': null}; |
+| 326,033 | no nearby Original name marker | r3 = {'brief': 'The input to the embeddings model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': "What's the weather in Paris?", 'changelog': null}; |
+| 326,053 | no nearby Original name marker | r3 = {'brief': 'The messages passed to the model. It has to be a stringified version of an array of objects. The `role` attribute of each object must be `"user"`, `"assistant"`, `"tool"`, or `"system"`. For messages of the role `"tool"`, th |
+| 326,097 | no nearby Original name marker | r3 = {'brief': "The model's response messages. It has to be a stringified version of an array of message objects, which can include text responses and tool calls.", 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': ' |
+| 326,119 | no nearby Original name marker | r3 = {'brief': 'The input messages sent to the model', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': '[{"role": "user", "message": "hello"}]', 'deprecation': null, 'changelog': null}; |
+| 326,148 | no nearby Original name marker | r4 = ['ai.model.provider', 'gen_ai.system']; |
+| 326,157 | no nearby Original name marker | r3 = {'brief': 'The available tools for the model. It has to be a stringified version of an array of objects.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': '[{"name": "get_weather", "descr |
+| 326,203 | no nearby Original name marker | r3 = {'brief': 'The messages passed to the model. It has to be a stringified version of an array of objects. The `role` attribute of each object must be `"user"`, `"assistant"`, `"tool"`, or `"system"`. For messages of the role `"tool"`, th |
+| 326,221 | no nearby Original name marker | r3 = {'brief': 'The model identifier being used for the request.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'gpt-4-turbo-preview', 'changelog': null}; |
+| 326,247 | no nearby Original name marker | r3 = {'brief': 'Constrains the effort on reasoning for reasoning models. Supported values vary by provider.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'high', 'changelog': null}; |
+| 326,257 | no nearby Original name marker | r3 = {'brief': 'The seed, ideally models given the same seed and same other parameters will produce the exact same output.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': '1234567890', 'alias |
+| 326,269 | no nearby Original name marker | r3 = {'brief': 'List of sequences that the model will use to stop generating further tokens.', 'type': 'string[]', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': null, 'changelog': null}; |
+| 326,281 | no nearby Original name marker | r3 = {'brief': 'For an AI model call, the temperature parameter. Temperature essentially means how random the output will be.', 'type': 'double', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 0.1, 'aliases': n |
+| 326,297 | no nearby Original name marker | r3 = {'brief': 'Limits the model to only consider the K most likely next tokens, where K is an integer (e.g., top_k=20 means only the 20 highest probability tokens are considered).', 'type': 'integer', 'applyScrubbing': null, 'isInOtel': tr |
+| 326,313 | no nearby Original name marker | r3 = {'brief': 'Limits the model to only consider tokens whose cumulative probability mass adds up to p, where p is a float between 0 and 1 (e.g., top_p=0.7 means only tokens that sum up to 70% of the probability mass are considered).', 'ty |
+| 326,329 | no nearby Original name marker | r3 = {'brief': 'The reason why the model stopped generating.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'COMPLETE', 'aliases': null, 'changelog': null}; |
+| 326,353 | no nearby Original name marker | r3 = {'brief': 'The vendor-specific ID of the model used.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'gpt-4', 'aliases': null, 'changelog': null}; |
+| 326,356 | no nearby Original name marker | r4 = ['ai.model_id']; |
+| 326,367 | no nearby Original name marker | r3 = {'brief': "Whether or not the AI model call's response was streamed back asynchronously", 'type': 'boolean', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': true, 'aliases': null, 'changelog': null}; |
+| 326,379 | no nearby Original name marker | r3 = {'brief': "The model's response text messages. It has to be a stringified version of an array of response text messages.", 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': '["The weather i |
+| 326,439 | no nearby Original name marker | r3 = {'brief': "The tool calls in the model's response. It has to be a stringified version of an array of objects.", 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': '[{"name": "get_weather", " |
+| 326,455 | no nearby Original name marker | r3 = {'brief': 'The provider of the model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'openai', 'deprecation': null, 'aliases': null, 'changelog': null}; |
+| 326,460 | no nearby Original name marker | r4 = ['ai.model.provider', 'gen_ai.provider.name']; |
+| 326,473 | no nearby Original name marker | r3 = {'brief': 'The system instructions passed to the model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': 'You are a helpful assistant', 'aliases': null, 'changelog': null}; |
+| 326,489 | no nearby Original name marker | r3 = {'brief': 'The system instructions passed to the model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'You are a helpful assistant', 'deprecation': null, 'changelog': null}; |
+| 326,537 | no nearby Original name marker | r3 = {'brief': 'The list of source system tool definitions available to the GenAI agent or model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': true, 'visibility': 'public', 'example': '[{"type": "function", "name": "get_current_w |
+| 326,575 | no nearby Original name marker | r3 = {'brief': 'The response from a tool or function call passed to the model.', 'type': 'string', 'applyScrubbing': null, 'isInOtel': false, 'visibility': 'public', 'example': 'rainy, 57°F', 'deprecation': null, 'aliases': null, 'changelog |
+| 328,114 | no nearby Original name marker | r4 = {'replacement': 'jsonrpc.request.id', 'reason': 'OTel models MCP as JSON-RPC, uses jsonrpc.request.id'}; |
+| 359,888 | line 359877: r1 = function() { // Original name: get, environment: r2 | r1 = 'gen_ai.request.model'; |
+| 359,910 | line 359877: r1 = function() { // Original name: get, environment: r2 | r1 = 'gen_ai.response.model'; |
+| 445,819 | line 445631: r4 = function(a0, a1, a2, a3) { // Original name: createProfilePayload, environment: r5 | r12 = {'locale': null, 'model': null, 'manufacturer': null, 'architecture': null, 'is_emulator': false}; |
+| 447,451 | line 447344: r7 = function() { // Original name: get, environment: r5 | r6 = ['architecture', 'model', 'platform', 'platformVersion', 'fullVersionList']; |
+| 447,470 | line 447344: r7 = function() { // Original name: get, environment: r5 | r3 = r5.model; |
+| 477,047 | line 477031: r5 = function(a0, a1, a2) { // Original name: enrichAndroidProfileWithEventContext, environment: r2 | r4 = {'debug_meta': null, 'build_id': null, 'device_cpu_frequencies': null, 'device_is_emulator': null, 'device_locale': null, 'device_manufacturer': null, 'device_model': null, 'device_os_name': null, 'device_os_version': null, 'device_phy |
+| 477,143 | line 477031: r5 = function(a0, a1, a2) { // Original name: enrichAndroidProfileWithEventContext, environment: r2 | r12 = r13.model; |
+| 477,642 | line 477432: r7 = function(a0, a1, a2) { // Original name: enrichCombinedProfileWithEventContext, environment: r2 | r12 = {'locale': null, 'model': null, 'manufacturer': null, 'architecture': null, 'is_emulator': null}; |
+| 477,659 | line 477432: r7 = function(a0, a1, a2) { // Original name: enrichCombinedProfileWithEventContext, environment: r2 | r14 = r15.model; |
+| 479,140 | line 479118: r1 = function(a0) { // Original name: processEvent, environment: r1 | r5 = {'name': null, 'simulator': null, 'model': null, 'manufacturer': null, 'memory_size': null}; |
+| 479,154 | line 479118: r1 = function(a0) { // Original name: processEvent, environment: r1 | r7 = r6.modelName; |
+| 510,515 | line 510434: r1 = function* () { // Original name: ?anon_0_, environment: r1 | r14 = {'brand': null, 'model': null, 'family': null}; |
+| … | … | 90 further hits omitted from this table |
+
+### localName — 13 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 373,942 | line 373898: r3 = function(a0, a1, a2, a3, a4, a5, a6, a7, a8) { // Original name: z$1, environment: r4 | r16 = r15.localName; |
+| 653,634 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r6 = r2.localName; |
+| 653,643 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r8 = r2.localName; |
+| 653,648 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r2['localName'] = r5; |
+| 1,335,806 | line 1335737: r5 = function(a0) { // Original name: isMeshtasticPeripheral, environment: r6 | r3 = r2.localName; |
+| 1,335,809 | line 1335737: r5 = function(a0) { // Original name: isMeshtasticPeripheral, environment: r6 | r3 = r1.localName; |
+| 1,336,031 | line 1335949: r5 = function() { // Original name: ensureBleListeners, environment: r6 | r12 = r9.localName; |
+| 1,336,035 | line 1335949: r5 = function() { // Original name: ensureBleListeners, environment: r6 | r12 = r8.localName; |
+| 1,336,795 | line 1336770: r14 = function(a0) { // Original name: addCandidate, environment: r15 | r10 = r7.localName; |
+| 1,336,799 | line 1336770: r14 = function(a0) { // Original name: addCandidate, environment: r15 | r10 = r4.localName; |
+| 1,442,072 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r12 = {'id': null, 'name': null, 'localName': null, 'isConnectable': null, 'serviceUUIDs': null, 'manufacturer': null, 'model': null}; |
+| 1,442,077 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r14 = r9.localName; |
+| 1,442,219 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r7 = 'localName'; |
+
+### isConnectable — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 652,188 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r7 = r5.isConnectable; |
+| 652,330 | line 652081: r7 = function(a0, a1) { // Original name: getBluetoothSensors, environment: r6 | r13 = r11.isConnectable; |
+| 653,367 | line 653286: r5 = function(a0) { // Original name: handleDiscoverPeripheral, environment: r6 | r2 = r6.isConnectable; |
+| 1,442,072 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r12 = {'id': null, 'name': null, 'localName': null, 'isConnectable': null, 'serviceUUIDs': null, 'manufacturer': null, 'model': null}; |
+| 1,442,079 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r14 = r9.isConnectable; |
+| 1,442,221 | line 1441877: r60 = function(a0, a1) { // Original name: makeDataCallback, environment: r58 | r7 = 'isConnectable'; |
+
+### retrieveServices — 6 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 649,536 | line 649301: r1 = function* () { // Original name: ?anon_2_getDeviceInformation, environment: r1 | r1 = r2.retrieveServices; |
+| 650,374 | line 650036: r1 = function* (a0, a1, a2, a3) { // Original name: ?anon_2_connectPeripheral, environment: r1 | r23 = r24.retrieveServices; |
+| 654,252 | line 654208: r7 = function(a0) { // Original name: refreshCache, environment: r4 | r8 = 'retrieveServices'; |
+| 654,253 | line 654253: r7 = function(a0) { // Original name: retrieveServices, environment: r4 | r7 = function(a0) { // Original name: retrieveServices, environment: r4 |
+| 654,274 | line 654253: r7 = function(a0) { // Original name: retrieveServices, environment: r4 | r4 = r5.retrieveServices; |
+| 1,339,918 | line 1339595: r1 = function* () { // Original name: ?anon_0_runConnect, environment: r1 | r36 = r37.retrieveServices; |
+
+### readCharacteristic — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### Device Information — 1 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 565,326 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Waiting for Data', 'waitingForDataSubtitle': 'Waiting for values to be reported by the sensors.', 'noPlottableData': 'No Plottable Data', 'noPlottableDataSubtitle': 'This Bluetooth data does not contain any plottabl |
+
+### deviceInformation — 15 exact line hit(s)
+
+| Source line | Nearest function marker | Exact line |
+|---:|---|---|
+| 565,326 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Waiting for Data', 'waitingForDataSubtitle': 'Waiting for values to be reported by the sensors.', 'noPlottableData': 'No Plottable Data', 'noPlottableDataSubtitle': 'This Bluetooth data does not contain any plottabl |
+| 565,609 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Esperando Datos', 'waitingForDataSubtitle': 'Esperando valores de los sensores.', 'noPlottableData': 'Sin Datos Graficables', 'noPlottableDataSubtitle': 'Estos datos Bluetooth no contienen campos graficables.', 'sel |
+| 565,892 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': '等待数据', 'waitingForDataSubtitle': '等待传感器报告数值。', 'noPlottableData': '无可绘制数据', 'noPlottableDataSubtitle': '此蓝牙数据不包含任何可绘制字段。', 'selectData': '选择数据', 'samples': '样本', 'connectingDevice': '正在连接设备以获取额外数据。', 'totalAccelerat |
+| 566,175 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': '等待數據', 'waitingForDataSubtitle': '等待感測器報告數值。', 'noPlottableData': '無可繪製數據', 'noPlottableDataSubtitle': '此藍牙數據不包含任何可繪製字段。', 'selectData': '選擇數據', 'samples': '樣本', 'connectingDevice': '正在連接裝置以獲取額外數據。', 'totalAccelerat |
+| 566,458 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'データ待機中', 'waitingForDataSubtitle': 'センサーからの値を待っています。', 'noPlottableData': 'プロット可能なデータなし', 'noPlottableDataSubtitle': 'このBluetoothデータにはプロット可能なフィールドが含まれていません。', 'selectData': 'データを選択', 'samples': 'サンプル', 'connectingDe |
+| 566,741 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Warten auf Daten', 'waitingForDataSubtitle': 'Warten auf Werte von den Sensoren.', 'noPlottableData': 'Keine darstellbaren Daten', 'noPlottableDataSubtitle': 'Diese Bluetooth-Daten enthalten keine darstellbaren Feld |
+| 567,024 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'En attente de données', 'waitingForDataSubtitle': 'En attente des valeurs rapportées par les capteurs.', 'noPlottableData': 'Aucune donnée traçable', 'noPlottableDataSubtitle': 'Ces données Bluetooth ne contiennent  |
+| 567,307 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Aguardando Dados', 'waitingForDataSubtitle': 'Aguardando valores serem reportados pelos sensores.', 'noPlottableData': 'Nenhum Dado Plotável', 'noPlottableDataSubtitle': 'Estes dados Bluetooth não contêm campos plot |
+| 567,590 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': '데이터 대기 중', 'waitingForDataSubtitle': '센서에서 값을 보고하기를 기다리고 있습니다.', 'noPlottableData': '플롯 가능한 데이터 없음', 'noPlottableDataSubtitle': '이 블루투스 데이터에는 플롯 가능한 필드가 포함되어 있지 않습니다.', 'selectData': '데이터 선택', 'samples': '샘플', 'conn |
+| 567,873 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'डेटा की प्रतीक्षा है', 'waitingForDataSubtitle': 'सेंसर द्वारा मानों की रिपोर्ट किए जाने की प्रतीक्षा है।', 'noPlottableData': 'कोई प्लॉट करने योग्य डेटा नहीं', 'noPlottableDataSubtitle': 'इस ब्लूटूथ डेटा में कोई प् |
+| 568,156 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Đang chờ dữ liệu', 'waitingForDataSubtitle': 'Đang chờ giá trị được báo cáo từ cảm biến.', 'noPlottableData': 'Không có dữ liệu để vẽ', 'noPlottableDataSubtitle': 'Dữ liệu Bluetooth này không chứa trường nào có thể  |
+| 568,439 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Veri Bekleniyor', 'waitingForDataSubtitle': 'Sensörlerden değerlerin raporlanması bekleniyor.', 'noPlottableData': 'Çizilebilir Veri Yok', 'noPlottableDataSubtitle': 'Bu Bluetooth verisi çizilebilir alan içermiyor.' |
+| 568,722 | line 565207: r2 = function() { // Original name: get, environment: r3 | r1 = {'waitingForData': 'Menunggu Data', 'waitingForDataSubtitle': 'Menunggu nilai dilaporkan oleh sensor.', 'noPlottableData': 'Tidak Ada Data yang Dapat Digrafik', 'noPlottableDataSubtitle': 'Data Bluetooth ini tidak mengandung bidang yan |
+| 1,532,386 | line 1531991: r4 = function(a0) { // Original name: DetailView, environment: r2 | r41 = 'sensorSettings.deviceInformation'; |
+| 1,532,391 | line 1531991: r4 = function(a0) { // Original name: DetailView, environment: r2 | r41 = 'sensorSettings.deviceInformationDescription'; |
+
+### Manufacturer Name String — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### Model Number String — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### 0000180a-0000-1000-8000-00805f9b34fb — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### 00002a29-0000-1000-8000-00805f9b34fb — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
+### 00002a24-0000-1000-8000-00805f9b34fb — 0 exact line hit(s)
+
+No exact pseudo-source line hit.
+
 ## 3. Raw HBC CameraMask child
 
 CameraIcon passes a sampled interval and recording state to CameraMask. The raw compiled CameraMask body is reproduced here to establish whether it owns a capture timer and how it responds to changed props.
