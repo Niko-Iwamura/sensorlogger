@@ -50254,6 +50254,111 @@ CameraIcon passes a sampled interval and recording state to CameraMask. The raw 
 142506: 
 ~~~
 
+### Native sensor manager module factory and dependency bindings — function #1322
+
+~~~text
+129311: => [Function #1322 "" of 442 bytes]: 8 params, frame size=22, strict=1, exc handler=0, debug info=0  @ offset 0x00478b95
+129312: 
+129313: Bytecode listing:
+129314: 
+129315: ==> 00000000: <CreateFunctionEnvironment>: <Reg8: 4, UInt8: 10>
+129316: ==> 00000003: <LoadParam>: <Reg8: 6, UInt8: 2>
+129317: ==> 00000006: <LoadParam>: <Reg8: 7, UInt8: 6>
+129318: ==> 00000009: <LoadParam>: <Reg8: 5, UInt8: 7>
+129319: ==> 0000000c: <LoadConstUndefined>: <Reg8: 1>
+129320: ==> 0000000e: <CreateClosure>: <Reg8: 3, Reg8: 1, function_id: 13062>  # Function: [#13062 permissionToType of 54 bytes]: 2 params @ offset 0x005d2cee
+129321: ==> 00000013: <StoreToEnvironment>: <Reg8: 4, UInt8: 9, Reg8: 3>
+129322: ==> 00000017: <GetGlobalObject>: <Reg8: 3>
+129323: ==> 00000019: <TryGetById>: <Reg8: 10, Reg8: 3, UInt8: 0, string_id: 41>  # String: 'Object' (Identifier)
+129324: ==> 0000001f: <GetByIdShort>: <Reg8: 9, Reg8: 10, UInt8: 1, string_id: 34>  # String: 'defineProperty' (Identifier)
+129325: ==> 00000024: <LoadConstString>: <Reg8: 8, string_id: 33>  # String: '__esModule' (Identifier)
+129326: ==> 00000028: <NewObjectWithBuffer>: <Reg8: 3, UInt16: 26, UInt16: 5021>  # Object: {'value': true}
+129327: ==> 0000002e: <Call4>: <Reg8: 3, Reg8: 9, Reg8: 10, Reg8: 7, Reg8: 8, Reg8: 3>
+129328: ==> 00000035: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13040>  # Function: [#13040 adjustFrequency of 71 bytes]: 2 params @ offset 0x005d280d
+129329: ==> 0000003a: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 0, string_id: 61305>  # String: 'adjustFrequency' (Identifier)
+129330: ==> 00000040: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13041>  # Function: [#13041 startRecordingBackground of 362 bytes]: 5 params @ offset 0x005d2854
+129331: ==> 00000045: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 1, string_id: 64673>  # String: 'startRecordingBackground' (Identifier)
+129332: ==> 0000004b: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13042>  # Function: [#13042 startRecording of 268 bytes]: 3 params @ offset 0x005d29be
+129333: ==> 00000050: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 2, string_id: 57207>  # String: 'startRecording' (Identifier)
+129334: ==> 00000056: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13043>  # Function: [#13043 saveFiles of 27 bytes]: 3 params @ offset 0x005d2aca
+129335: ==> 0000005b: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 3, string_id: 52403>  # String: 'saveFiles' (Identifier)
+129336: ==> 00000061: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13044>  # Function: [#13044 getSensors of 19 bytes]: 1 params @ offset 0x005d2ae5
+129337: ==> 00000066: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 4, string_id: 63315>  # String: 'getSensors' (Identifier)
+129338: ==> 0000006c: <CreateClosure>: <Reg8: 3, Reg8: 1, function_id: 13045>  # Function: [#13045 hasHeadphonePermission of 4 bytes]: 1 params @ offset 0x0050db38
+129339: ==> 00000071: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 5, string_id: 58885>  # String: 'hasHeadphonePermission' (Identifier)
+129340: ==> 00000077: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13046>  # Function: [#13046 hasLocationPermission of 33 bytes]: 1 params @ offset 0x005d2af8
+129341: ==> 0000007c: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 6, string_id: 63460>  # String: 'hasLocationPermission' (Identifier)
+129342: ==> 00000082: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13047>  # Function: [#13047 requestLocationPermission of 37 bytes]: 2 params @ offset 0x005d2b19
+129343: ==> 00000087: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 7, string_id: 64612>  # String: 'requestLocationPermission' (Identifier)
+129344: ==> 0000008d: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13048>  # Function: [#13048 exportRecording of 31 bytes]: 4 params @ offset 0x005d2b3e
+129345: ==> 00000092: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 8, string_id: 53296>  # String: 'exportRecording' (Identifier)
+129346: ==> 00000098: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13049>  # Function: [#13049 compress of 41 bytes]: 2 params @ offset 0x005d2b5d
+129347: ==> 0000009d: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 9, string_id: 42447>  # String: 'compress' (Identifier)
+129348: ==> 000000a3: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13050>  # Function: [#13050 decompress of 28 bytes]: 2 params @ offset 0x005d2b86
+129349: ==> 000000a8: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 10, string_id: 52864>  # String: 'decompress' (Identifier)
+129350: ==> 000000ae: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13051>  # Function: [#13051 setProximityLock of 23 bytes]: 2 params @ offset 0x005d2ba2
+129351: ==> 000000b3: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 11, string_id: 60292>  # String: 'setProximityLock' (Identifier)
+129352: ==> 000000b9: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13052>  # Function: [#13052 requestOverlayPermission of 19 bytes]: 1 params @ offset 0x005d2bb9
+129353: ==> 000000be: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 12, string_id: 59144>  # String: 'requestOverlayPermission' (Identifier)
+129354: ==> 000000c4: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13053>  # Function: [#13053 hasOverlayPermission of 19 bytes]: 1 params @ offset 0x005d2bcc
+129355: ==> 000000c9: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 13, string_id: 63464>  # String: 'hasOverlayPermission' (Identifier)
+129356: ==> 000000cf: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13054>  # Function: [#13054 getBatteryTemperature of 32 bytes]: 1 params @ offset 0x005d2bdf
+129357: ==> 000000d4: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 14, string_id: 45397>  # String: 'getBatteryTemperature' (Identifier)
+129358: ==> 000000da: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13055>  # Function: [#13055 getLastExitReasons of 32 bytes]: 1 params @ offset 0x005d2bff
+129359: ==> 000000df: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 15, string_id: 63268>  # String: 'getLastExitReasons' (Identifier)
+129360: ==> 000000e5: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13056>  # Function: [#13056 getNetworkInterfaces of 32 bytes]: 1 params @ offset 0x005d2c1f
+129361: ==> 000000ea: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 16, string_id: 63269>  # String: 'getNetworkInterfaces' (Identifier)
+129362: ==> 000000f0: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13057>  # Function: [#13057 isIgnoringBatteryOptimizations of 32 bytes]: 1 params @ offset 0x005d2c3f
+129363: ==> 000000f5: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 17, string_id: 63869>  # String: 'isIgnoringBatteryOptimizations' (Identifier)
+129364: ==> 000000fb: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13058>  # Function: [#13058 quitApp of 19 bytes]: 1 params @ offset 0x005d2c5f
+129365: ==> 00000100: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 18, string_id: 50159>  # String: 'quitApp' (Identifier)
+129366: ==> 00000106: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13059>  # Function: [#13059 getSensorInfo of 32 bytes]: 2 params @ offset 0x005d2c72
+129367: ==> 0000010b: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 19, string_id: 63307>  # String: 'getSensorInfo' (Identifier)
+129368: ==> 00000111: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13060>  # Function: [#13060 setIntervalBg of 58 bytes]: 3 params @ offset 0x005d2c92
+129369: ==> 00000116: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 20, string_id: 54788>  # String: 'setIntervalBg' (Identifier)
+129370: ==> 0000011c: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13061>  # Function: [#13061 clearIntervalBg of 34 bytes]: 2 params @ offset 0x005d2ccc
+129371: ==> 00000121: <PutByIdStrict>: <Reg8: 7, Reg8: 3, UInt8: 21, string_id: 62295>  # String: 'clearIntervalBg' (Identifier)
+129372: ==> 00000127: <GetByIndex>: <Reg8: 3, Reg8: 5, UInt8: 0>
+129373: ==> 0000012b: <Call2>: <Reg8: 3, Reg8: 6, Reg8: 1, Reg8: 3>
+129374: ==> 00000130: <GetByIndex>: <Reg8: 5, Reg8: 5, UInt8: 1>
+129375: ==> 00000134: <Call2>: <Reg8: 7, Reg8: 6, Reg8: 1, Reg8: 5>
+129376: ==> 00000139: <JmpFalse>: <Addr8: 14, Reg8: 7>  # Address: 00000147
+129377: ==> 0000013c: <GetByIdShort>: <Reg8: 6, Reg8: 7, UInt8: 2, string_id: 33>  # String: '__esModule' (Identifier)
+129378: ==> 00000141: <Mov>: <Reg8: 5, Reg8: 7>
+129379: ==> 00000144: <JmpTrue>: <Addr8: 16, Reg8: 6>  # Address: 00000154
+129380: ==> 00000147: <NewObjectWithBuffer>: <Reg8: 6, UInt16: 25, UInt16: 12859>  # Object: {'default': null}
+129381: ==> 0000014d: <PutOwnBySlotIdx>: <Reg8: 6, Reg8: 7, UInt8: 0>
+129382: ==> 00000151: <Mov>: <Reg8: 5, Reg8: 6>
+129383: ==> 00000154: <StoreToEnvironment>: <Reg8: 4, UInt8: 0, Reg8: 5>
+129384: ==> 00000158: <GetById>: <Reg8: 5, Reg8: 3, UInt8: 3, string_id: 49946>  # String: 'NativeModules' (Identifier)
+129385: ==> 0000015e: <GetById>: <Reg8: 6, Reg8: 5, UInt8: 4, string_id: 47021>  # String: 'ReactNativeBackgroundSensors' (Identifier)
+129386: ==> 00000164: <StoreToEnvironment>: <Reg8: 4, UInt8: 1, Reg8: 6>
+129387: ==> 00000168: <GetById>: <Reg8: 3, Reg8: 3, UInt8: 5, string_id: 50597>  # String: 'NativeEventEmitter' (Identifier)
+129388: ==> 0000016e: <CreateThisForNew>: <Reg8: 5, Reg8: 3, UInt8: 6>
+129389: ==> 00000172: <Mov>: <Reg8: 14, Reg8: 5>
+129390: ==> 00000175: <Mov>: <Reg8: 13, Reg8: 6>
+129391: ==> 00000178: <Construct>: <Reg8: 3, Reg8: 3, UInt8: 2>
+129392: ==> 0000017c: <SelectObject>: <Reg8: 7, Reg8: 5, Reg8: 3>
+129393: ==> 00000180: <StoreToEnvironment>: <Reg8: 4, UInt8: 2, Reg8: 7>
+129394: ==> 00000184: <LoadConstFalse>: <Reg8: 2>
+129395: ==> 00000186: <StoreNPToEnvironment>: <Reg8: 4, UInt8: 5, Reg8: 2>
+129396: ==> 0000018a: <NewArrayWithBufferLong>: <Reg8: 3, UInt16: 1, UInt16: 1, UInt32: 92124>  # Array: ['hinge']
+129397: ==> 00000194: <StoreToEnvironment>: <Reg8: 4, UInt8: 6, Reg8: 3>
+129398: ==> 00000198: <GetByIdShort>: <Reg8: 6, Reg8: 7, UInt8: 7, string_id: 72>  # String: 'addListener' (Identifier)
+129399: ==> 0000019d: <LoadConstString>: <Reg8: 5, string_id: 42182>  # String: 'timeout' (Identifier)
+129400: ==> 000001a1: <CreateClosure>: <Reg8: 3, Reg8: 4, function_id: 13063>  # Function: [#13063  of 32 bytes]: 2 params @ offset 0x005d2d24
+129401: ==> 000001a6: <Call3>: <Reg8: 3, Reg8: 6, Reg8: 7, Reg8: 5, Reg8: 3>
+129402: ==> 000001ac: <LoadConstZero>: <Reg8: 0>
+129403: ==> 000001ae: <StoreNPToEnvironment>: <Reg8: 4, UInt8: 7, Reg8: 0>
+129404: ==> 000001b2: <NewObject>: <Reg8: 3>
+129405: ==> 000001b4: <StoreToEnvironment>: <Reg8: 4, UInt8: 8, Reg8: 3>
+129406: ==> 000001b8: <Ret>: <Reg8: 1>
+129407: 
+129408: 
+129409: ===============
+129410: 
+~~~
+
 ### handleUrlOrScheme — function #13674
 
 ~~~text
