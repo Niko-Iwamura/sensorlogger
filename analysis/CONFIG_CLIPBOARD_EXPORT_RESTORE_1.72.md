@@ -1,7 +1,7 @@
 # Sensor Logger Android 1.72 — configuration clipboard export and restore
 
 **Target:** original Android Sensor Logger 1.72 only.  
-**Status:** source-to-state behavior substantially closed; compression backend identity remains unresolved.  
+**Status:** source-to-state behavior substantially closed; the Zstandard native module is identified, while its concrete Android implementation and runtime byte behavior remain open.  
 **Scope:** local Settings import/export contract only. Study/account/cloud workflows are documented as exclusions, not local parity requirements.
 
 ## Executive result
@@ -10,7 +10,7 @@ The Settings clipboard feature serializes a selected configuration object as com
 
 Import reverses that envelope, normalizes selected compatibility fields, validates the configuration, then merges accepted settings into the existing Settings state. It is not a wholesale replacement of the user's settings.
 
-The exact compression implementation is not yet identified. The app calls a dedicated imported `compress`/`decompress` wrapper whose first dependency is Metro module ID `295`; Pako also exists elsewhere in the bundle, but the recovered import chain does not prove that Pako is this helper. Do not claim a particular codec or promise original-app wire compatibility until module 295 is identified.
+The codec family is identified as Zstandard: Metro module `1316` is a wrapper around the native TurboModule `BackgroundSensorsZstd`, and the app's `compress`/`decompress` methods delegate to that module. Metro module `295` is the React Native core export proxy used to access `TurboModuleRegistry`; it is not the compressor. Pako is a separate bundled module and is not the dependency used by this wrapper. The concrete Android TurboModule implementation is not yet in the checked-in selected-Smali subset, so its exact byte-array/string conversions, framing, and failure semantics still need native DEX/source inspection or runtime round-trip evidence.
 
 ## Evidence map
 
@@ -219,9 +219,9 @@ This is a local OS permission concern and belongs in the rebuild for local notif
 
 The serializer calls the app wrapper `compress(value, 10)`; the decoder calls `decompress(byteArray)`. The wrapper delegates to `default.compress` and `default.decompress` on its first imported dependency. The module registration/import chain identifies that dependency as Metro module ID `295` (the sibling dependency is `1316`).
 
-Pako's Deflate/Inflate implementation is present elsewhere in the bundle as a separate module (registration around pseudo-source 1,417,433; functions and public Deflate/Inflate exports around 1,416,800–1,433,050). That presence is not proof it supplies module 295's `compress`/`decompress` methods. The evidence therefore does **not** yet establish whether this helper uses Pako, another JavaScript compression library, native code, or a project-local wrapper around another implementation.
+Pako's Deflate/Inflate implementation is present elsewhere in the bundle as a separate module (registration around pseudo-source 1,417,433; functions and public Deflate/Inflate exports around 1,416,800–1,433,050). It is not the dependency used by the configuration wrapper: the recovered module chain points to the native `BackgroundSensorsZstd` TurboModule.
 
-A corrected reproducible scan of candidate module-ID registrations is being generated. Until module 295 is identified, do not claim exact codec interoperability or implement a guessed decoder.
+The reproducible source trace now includes the module `295` and `1316` registrations and the `BackgroundSensorsZstd` factory. The remaining static/native work is to extract the concrete Android module implementation and establish its input/output type handling, compression-frame details and exception mapping. Do not treat the JavaScript wrapper alone as proof of every native failure behavior.
 
 ## 6. Local rebuild contract
 
@@ -234,13 +234,13 @@ Implement a dedicated local configuration schema and import/export service:
 5. Validate types, enum values, sensor availability and Sensor Zoo parameters before committing the candidate state. Apply the candidate atomically so a failed import leaves the existing configuration untouched.
 6. Keep OS notification permission requests tied to imported local notification/rule settings. Permission grants are platform state and should not be serialized as ordinary app preferences.
 7. Do not enforce the original subscription filter, one-rule cap, three-preset cap, or nine-field product restriction. Do not invent arbitrary bounds.
-8. Do not claim wire compatibility with original `sensorlogger://config/` payloads until the compressor backend has been identified and tested against a captured original payload.
+8. The codec family is now known (Zstandard), but do not claim full wire compatibility until the native method implementation is inspected and a captured original payload is round-tripped.
 
 ## 7. Static/runtime boundary
 
 **Statically resolved:** export allowlist and transformations, JSON/compress/Base64 call order, prefix and reverse decode path, restore merge behavior, import flags used by local Settings/link callers, sensor-state filtering, Sensor Zoo validation, notification-preflight logic, and state-updater wiring.
 
-**Still open statically:** exact implementation behind imported module ID 295 and therefore the precise compressed byte stream format.
+**Still open at the native boundary:** concrete Android implementation behind `BackgroundSensorsZstd`, including exact argument/result conversions and failure mapping. The JavaScript codec selection is statically identified as Zstandard.
 
 **Runtime still required:** capture real clipboard payloads from the original 1.72 app; verify round-trip decoding with the original app; test invalid payloads, sensor catalogue differences, permission denial/settings redirection, and whether Settings state changes are persisted across app restart. GitHub Actions generation success is not a device/runtime test.
 
