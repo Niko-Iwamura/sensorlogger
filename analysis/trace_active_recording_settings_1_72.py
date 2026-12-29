@@ -237,6 +237,23 @@ def main() -> None:
         report += ["~~~", ""]
 
     report += [
+        "## 2.1 Module-id 295 and compressor dependency locator",
+        "",
+        "The native sensor wrapper imports module 295 as its first dependency and exposes compress/decompress wrappers. The following scan preserves every direct module-id assignment candidate so the imported module can be identified without guessing from bundle-wide package presence.",
+        "",
+    ]
+    import re
+    for module_id in (295, 1316):
+        pattern = re.compile(rf"\\br\\d+\\s*=\\s*{module_id};")
+        matches = [i for i, line in enumerate(lines) if pattern.search(line)]
+        report += [f"### Direct assignments to module ID {module_id}: {len(matches)}", ""]
+        for index in matches:
+            report += [f"- Source line {index + 1:,}: {lines[index].strip()}"]
+            if index < 3 or index > len(lines) - 4:
+                report += [f"  - Context: {lines[max(0,index-2)].strip()} | {lines[min(len(lines)-1,index+1)].strip()}"]
+        report.append("")
+
+    report += [
         "## 2. Whole-bundle reference census",
         "",
         "These counts locate references throughout the bundle. Each row includes the nearest reconstructed function marker and the exact source line. Definitions, prop names, and call sites are all counted; inspect the full windows above before classifying a setting.",
