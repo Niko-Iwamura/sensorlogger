@@ -11,6 +11,7 @@ on:
       - ".github/workflows/trace-active-recording-effects.yml"
 permissions:
   contents: write
+# Raw-HBC Interval Tone audit follows the shared owner function as well as both wrappers.
 concurrency:
   group: active-recording-effects-${{ github.ref }}
   cancel-in-progress: false
