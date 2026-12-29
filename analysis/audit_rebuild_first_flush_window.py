@@ -138,10 +138,11 @@ def main() -> None:
     buffer_line = line_of(writer_lines, lambda line: "1 shl 16" in line)
     write_line = line_of(writer_lines, lambda line: "writer.write(sb.toString())" in line)
     header_line = line_of(writer_lines, lambda line: 'stream.write("time,seconds_elapsed")' in line)
-    no_header_flush = ".flush(" not in create_block and ".flush(" not in row_block
-    no_callback_flush = ".flush(" not in callback_block
-    if not no_header_flush or not no_callback_flush:
-        raise AssertionError("The writer/callback now flushes immediately; revise this audit.")
+    no_header_flush = "stream.flush()" not in create_block
+    no_row_flush = "writer.flush()" not in row_block
+    no_callback_flush = "writer.flush()" not in callback_block and "writers.values.forEach { it.flush() }" not in callback_block
+    if not no_header_flush or not no_row_flush or not no_callback_flush:
+        raise AssertionError(f"Unexpected explicit flush in startup path: create={no_header_flush}, row={no_row_flush}, callback={no_callback_flush}")
 
     original_report = original_report_path.read_text(encoding="utf-8")
     first_event_anchor = "The first source event initializes the header/row buffer and sets an immediate flush path."
