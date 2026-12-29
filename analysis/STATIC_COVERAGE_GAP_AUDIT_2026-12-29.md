@@ -34,27 +34,24 @@ The priority is based on whether a result can still change the local rebuild's a
 
 ### S1 — Configuration clipboard export/restore contract
 
-**Status: partially traced; payload/parser contract still open.**
+**Status: STATIC SUBSTANTIALLY CLOSED; compression backend identity remains open.**
 
-The Settings screen's copy action is directly visible in the HBC pseudo-source:
+See the focused [Configuration clipboard export/restore report](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md).
 
-- `getExportable(settings, false)` produces the value copied to the clipboard.
-- The copied text is prefixed with `sensorlogger://config/`.
-- The restore action calls clipboard `getStringAsync()`.
-- The returned string is passed to `restoreFromExported`; the call also supplies notification/prompt handling and an error label.
-- A separate Study editor path also calls `restoreFromExported` with a different set of Boolean options.
+Statically established:
+- The Settings copy action calls `getExportable(settings, false)` and writes `sensorlogger://config/<payload>` to the clipboard.
+- Export is a 60-key allowlist with null omission, special Keep Awake and Parquet compatibility fields, compact JSON serialization, app compression at level 10, and Base64 encoding.
+- Decode removes the prefix, Base64-decodes, decompresses, parses JSON and normalizes file format and filename.
+- Restore uses a validated merge into the existing state, not wholesale replacement. Missing keys remain unchanged.
+- The SensorState object is validated, unavailable sensor IDs are filtered (with a dedicated alert), and invalid Sensor Zoo parameters reject the candidate state.
+- Clipboard and confirmed deep-link import both run notification permission preflight and apply the result through a functional Settings state updater.
+- The local notification preflight is required OS behavior; the original subscription filter is not.
 
-Anchors: HBC pseudo-source **1183318–3373** (copy), **1183422–3578** (restore), and **1169972–9985** (Study caller).
+**One static codec question remains:** the `compress`/`decompress` wrapper delegates to the default export of imported Metro module ID `295`. Pako exists as a separate module elsewhere in the bundle, but the recovered import chain does not prove Pako is module 295. Do not claim exact codec interoperability until this dependency is identified.
 
-What is not yet established in a focused report:
+**Not rebuild requirements:** the original 19-key subscription filter, one-rule/three-preset caps, premium-format restrictions and the remote `http`/`mqtt` merge-only branch. These are product/remote workflows, not local data-integrity requirements.
 
-1. Exact `getExportable` output schema and which local settings/fields it includes or omits.
-2. Whether the `sensorlogger://config/` suffix is raw JSON, encoded JSON, compressed data or another representation.
-3. `restoreFromExported` parsing, validation, version compatibility and merge/replace semantics.
-4. Exact state keys written, ordering of writes, error rollback, and the role of `promptNotificationsForConfig`.
-5. Whether the clipboard restore is purely local settings restore or also stages any remote/account-related configuration.
-
-This is worth resolving: it may be a useful local settings backup/import feature. Do not implement a guessed parser or automatically include cloud/account fields.
+**Runtime boundary:** actual original clipboard payload capture, codec round-trip testing and durable persistence after app restart remain runtime fixtures. The functional state-updater chain is statically proven; it is not proof of durable storage.
 
 ### S2 — Bluetooth GATT Device Info mode
 
