@@ -73,6 +73,15 @@ TOKENS = [
     "APP_URL",
     "configNeedsNotifications",
     "handleUrlOrScheme",
+    "compress",
+    "decompress",
+    "deflate",
+    "inflate",
+    "gzip",
+    "fflate",
+    "pako",
+    "fileFormatParquet",
+    "keepAwakeBlack",
     "decodeConfig",
     "getExportable",
     "restoreFromExported",
@@ -252,7 +261,7 @@ def main() -> None:
     if HASM.is_file():
         try:
             raw_lines = read_source_assembly()
-            for function_id, label in ((1570, "Config helper module factory"), (13677, "getExportable"), (13678, "decodeConfig"), (13679, "restoreFromExported"), (15543, "handleUrl"), (18701, "Settings export/restore component"), (32923, "promptNotificationsForConfig"), (36695, "Deep-link config import callback"), (37883, "Clipboard config restore callback"), (21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
+            for function_id, label in ((1570, "Config helper module factory"), (13674, "handleUrlOrScheme"), (13677, "getExportable"), (13678, "decodeConfig"), (13679, "restoreFromExported"), (13818, "getFileFormat"), (13820, "getFileName"), (15543, "handleUrl"), (18701, "Settings export/restore component"), (25676, "getExportable reducer"), (25677, "restore allowlist reducer"), (25678, "restore array cap reducer"), (25679, "sensorState availability filter"), (25680, "sensorState unavailable-key remover"), (26245, "deep-link config import confirmation callback"), (32923, "promptNotificationsForConfig"), (36695, "Settings clipboard restore callback"), (37883, "Study config restore callback"), (21591, "CameraIcon"), (21698, "CaptureCountdown"), (21770, "CameraMask")):
                 starts = [i for i, line in enumerate(raw_lines) if line.startswith("=> [") and f"Function #{function_id}" in line]
                 if not starts:
                     report += [f"Compiled {label} function #{function_id} was not found in the raw assembly dump.", ""]
