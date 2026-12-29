@@ -1,0 +1,65 @@
+name: Audit rebuild first-event CSV flush window
+
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'analysis/audit_rebuild_first_flush_window.py'
+      - 'analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md'
+      - '.github/workflows/audit-rebuild-first-flush-window.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: first-flush-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to latest analysis branch tip
+        run: |
+          git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+          git checkout -B inspect-original-apks refs/remotes/origin/inspect-original-apks
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Fetch current rebuild branch
+        run: git fetch --no-tags origin refs/heads/rebuild-v3.1-parity:refs/remotes/origin/rebuild-v3.1-parity
+
+      - name: Generate static trace and JDK file-visibility probe
+        run: |
+          python analysis/audit_rebuild_first_flush_window.py \
+            --source-ref refs/remotes/origin/rebuild-v3.1-parity \
+            --output analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md
+
+      - name: Commit generated evidence report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md
+          if git diff --cached --quiet; then
+            echo "Generated report is unchanged."
+          else
+            git commit -m "analysis: add rebuild first-event flush window audit"
+            git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+            git rebase refs/remotes/origin/inspect-original-apks
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
