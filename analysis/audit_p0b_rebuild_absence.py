@@ -54,7 +54,7 @@ def main() -> None:
 
     term_pattern = re.compile(
         r"\b(checkpoint|segment|splitRecording|checkpointHours|checkpointMode|"
-        r"writerRotation|currentSegment|rotateWriter|rotateWriters)\b",
+        r"writerRotation|currentSegment|rotateWriter|rotateWriters|rotation|rotate)\b",
         re.IGNORECASE,
     )
     hits: list[tuple[str, int, str]] = []
