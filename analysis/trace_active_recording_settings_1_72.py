@@ -343,8 +343,47 @@ def main() -> None:
                 while end < len(raw_lines) and not (raw_lines[end].startswith("=> [") and "Function #" in raw_lines[end]):
                     end += 1
                 report += [f"### {label} — function #{function_id}", "", "~~~text", *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)], "~~~", ""]
+            # Retain exact raw-HBC function bodies for the Bluetooth Device
+            # Information producer and its scan/callback state. Pseudo-source
+            # closure aliases are local names; raw environment slots are the
+            # authority for proving shared-cell identity.
+            report += [
+                "## 3.1 Raw HBC Bluetooth Device Information candidates",
+                "",
+                "These are complete compiled function bodies selected from the 1.72 Hermes assembly because they contain Device Information identifiers or the startScan entry/helper names. They are retained to map the seventh startScan argument through actual environment-cell reads/writes.",
+                "",
+            ]
+            candidate_tokens = (
+                "hasDeviceInfo", "getDeviceInformation", "retrieveServices",
+                "180a", "2a29", "2a24", "2a25", "2a27", "2a26", "2a28",
+                "startScan", "handleDiscoverPeripheral", "handleStopScan",
+            )
+            starts = [
+                i for i, line in enumerate(raw_lines)
+                if line.startswith("=> [") and "Function #" in line
+            ]
+            selected = []
+            for n, start in enumerate(starts):
+                end = starts[n + 1] if n + 1 < len(starts) else len(raw_lines)
+                body = raw_lines[start:end]
+                joined = "\\n".join(body)
+                hits = [token for token in candidate_tokens if token in joined]
+                if hits:
+                    selected.append((start, end, hits))
+            report += [f"- Candidate raw-HBC functions retained: {len(selected)}", ""]
+            for start, end, hits in selected:
+                header = raw_lines[start].strip()
+                report += [
+                    f"### {header}",
+                    f"- Match tokens: {', '.join(hits)}",
+                    "",
+                    "~~~text",
+                    *[f"{i + 1}: {raw_lines[i].rstrip()}" for i in range(start, end)],
+                    "~~~",
+                    "",
+                ]
         except (OSError, EOFError, UnicodeError) as exc:
-            report += [f"Raw CameraMask assembly unavailable: {type(exc).__name__}: {exc}", ""]
+            report += [f"Raw Hermes assembly unavailable: {type(exc).__name__}: {exc}", ""]
     else:
         report += ["Raw Hermes assembly dump is not checked in.", ""]
 
