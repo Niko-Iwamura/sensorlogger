@@ -1,6 +1,6 @@
 # Sensor Logger Android 1.72 — analysis and validation roadmap
 
-**Updated:** 2026-12-29  
+**Updated:** 2026-12-30  
 **Working branch:** inspect-original-apks  
 **Status companion:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)  
 **Static coverage review:** [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md)  
@@ -58,7 +58,7 @@ A green GitHub Actions report, static assertion or ShellCheck run is not an Andr
 | Route Editor and linear referencing | **STATIC CLOSED / RUNTIME OPEN** | Import/editor interactions, GPS projection, malformed input and large-data fixtures. Original app caps/validation quirks are not rebuild requirements. |
 | Records, filters, tags and naming | **STATIC SUBSTANTIALLY CLOSED / RUNTIME OPEN** | Long-value/serialization fixtures, geocoder/locale behavior, complete dialogs and visual states. |
 | Export formats and worker handoff | **STATIC PATHS DOCUMENTED / RUNTIME OPEN** | Exact output bytes, destination-picker behavior, ZIP failure/collision behavior and Parquet interoperability. |
-| Local Settings and configuration semantics | **STATIC PARTIAL (ST-01 native/JNI only) / RUNTIME OPEN** | JavaScript configuration semantics and the Java/Kotlin TurboModule bridge are statically closed. ST-02 GATT, ST-03 uncalibrated selection, ST-04 Standardise, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete are STATIC CLOSED; only their runtime/device checks remain. ST-01 exact ABI library/JNI implementation and original payload round-trip remain. |
+| Local Settings and configuration semantics | **STATIC CLOSED / RUNTIME OPEN** | ST-01 JavaScript configuration semantics, Android TurboModule bridge, exact ABI library, compression/decompression JNI paths and exception mapping are documented. ST-02–ST-06 control-to-effect joins are STATIC CLOSED. Remaining work is original payload round-trip, durable-persistence and control-specific runtime verification. |
 | Screen-by-screen parity | **STATIC PARTIAL / VISUAL RUNTIME OPEN** | Exhaustive non-paywall dialogs, destination/failure states, screenshot geometry and device interactions. |
 | Rebuild handoff | **REBUILD OPEN** | Canonical models, source-to-Kotlin ownership, compatibility decisions, failure policy and acceptance criteria. |
 
@@ -72,7 +72,7 @@ Use the focused [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29
 
 ### ST-01 — Configuration clipboard export/restore
 
-**Status: JavaScript contract and Android TurboModule bridge STATIC CLOSED; JNI implementation / exact compressed-byte compatibility OPEN; RUNTIME OPEN.**
+**Status: STATIC CLOSED / RUNTIME BYTE-COMPATIBILITY OPEN.** The JavaScript contract, Android TurboModule bridge, exact ABI library and both native Zstandard JNI paths are documented. See [Zstandard native JNI static trace](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md).
 
 The complete JS-side import/export contract is recorded in [Configuration clipboard export/restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md). The native bridge classes have since been extracted and committed under [the 1.72 Zstandard Smali evidence](original-apk-1.72/native-smali/zstd/smali/com/reactlibrary/ZstdModule.smali) and [NativeZstdSpec](original-apk-1.72/native-smali/zstd/smali/com/reactlibrary/NativeZstdSpec.smali). The extraction is produced by the [native acquisition workflow](../.github/workflows/extract-native-acquisition.yml); its successful [Actions run #178](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52495088112) uploaded the selected Smali evidence and committed it to this branch.
 
@@ -90,20 +90,24 @@ Proven:
 - Decompression converts each array integer back to a byte, calls `nativeDecompress(byte[])`, and constructs a string using the same charset. An empty input array returns an empty string. The inspected bridge methods contain no local catch/translation block around the native calls.
 - The exact library was found in `split_config.arm64_v8a.apk`, not `base.apk`: archive member `lib/arm64-v8a/libsensorlogger-parquet.so`, ABI `arm64-v8a`, 594,608 bytes, SHA-256 `9d0428592fde4933e6db6cc4f1f67e00025efc5d593692c23ff855113d5f13fd`. The six-APK scan inventory and [exact-library manifest](original-apk-1.72/native-smali/zstd/native-libraries/exact-library-manifest.tsv) are committed under `original-apk-1.72/native-smali/zstd/native-libraries/`.
 - ELF inspection identifies an ELF64 little-endian AArch64 Android shared object, built with NDK r27b for Android 21. Its dynamic symbols export `Java_com_reactlibrary_ZstdModule_nativeCompress` (offset `0x121d8`, size 628), `Java_com_reactlibrary_ZstdModule_nativeDecompress` (`0x1244c`, size 720), and the separate `Java_com_reactlibrary_ParquetExporter_nativeExport` (`0x12054`, size 388). The library is stripped, but these JNI entry points remain named in `.dynsym`.
-- The binary contains native error strings for null ZSTD input, invalid frame/unknown original size, oversized output, allocation failure, null input array and output-size mismatch. These establish concrete native validation/failure branches exist, but not their exact mapping to Java exceptions or return values.
+- The native wrappers are disassembled at `0x121d8` and `0x1244c`. Compression uses the requested integer level, no dictionary, a Zstandard compression-bound helper and the native codec error predicate/name helpers. Decompression reads the frame content size, rejects invalid/unknown-size frames, rejects oversized output, and requires actual output size to equal the declared size.
+- Native exceptions are mapped: invalid/null input, invalid frame, oversized output, codec errors and size mismatch raise `java.lang.IllegalArgumentException`; native output-buffer allocation failure raises `java.lang.OutOfMemoryError`. Exact strings and callsite/file offsets are recorded in the native JNI trace and ELF report.
+- The native path is synchronous. JNI input arrays are released with `JNI_ABORT`; native output is copied into a Java byte array. The JS bridge then maps bytes to/from unsigned integer arrays and uses the same charset for strings.
 
-Remaining:
+Remaining runtime work:
 
-- Exact library extraction is complete: the 1.72 arm64-v8a split contains `libsensorlogger-parquet.so`, and its manifest records APK path, ABI, size and SHA-256. The base APK did not contain the exact entry; this is now resolved by the all-APK split scan.
-- Inspect the function-level disassembly now being generated for the two exported Zstd JNI methods. Establish the exact compression call, parameter handling, frame/content-size behavior, allocation bounds, decompression sizing, and which failure paths return null or throw JNI exceptions. The workflow retains ELF headers, dynamic symbols, strings and per-function disassembly alongside the exact binary.
-- Capture an original clipboard payload and perform a byte-preserving import/export round trip. Static state-updater wiring and native symbol discovery are not proof of durable persistence or exact payload compatibility.
+- Capture an original clipboard payload and retain the exact `sensorlogger://config/` string.
+- Independently decode the payload and compare its frame, decompressed bytes, JSON bytes and charset behavior against the static contract.
+- Import the captured payload in the original app, verify resulting local settings and confirm persistence across app restart.
+- Compare compressed bytes separately from semantic JSON equality; compression output can vary with compressor/version/level even where decompressed content is identical.
+- Exercise malformed frame, corrupt data and native allocation failures only through controlled runtime fixtures; the static exception mapping is now known, but user-visible caller behavior is not.
 
 Rebuild policy:
 
 - Implement a local-only schema and validated merge; exclude remote/account/Study-only state.
 - Preserve real OS notification permission behavior.
 - Do not copy subscription filters, the original one-rule/three-preset caps, premium-format restrictions or other product gates.
-- Zstandard is the proven codec family and the bridge conversion contract is documented. Do not claim original deep-link byte compatibility until the native library behavior is inspected and a captured original payload round-trips.
+- Zstandard frame compression is statically traced, including native level handling, known-content-size decompression and exception mapping. Do not claim original deep-link byte compatibility or persistence parity until a captured original payload round-trips through the original app.
 
 ### ST-02 — Bluetooth GATT Device Info: Off / Scan / Always
 
@@ -458,7 +462,7 @@ Complete after high-risk source questions and required validation are explicit.
 
 ## 11. Recommended execution order
 
-1. **Finish ST-01 native codec analysis:** inspect the exact 1.72 ABI library and JNI implementation, then capture an original clipboard payload for round-trip validation. ST-02 through ST-06 are now static-closed; do not repeat those source investigations. Their device/runtime checks remain in the relevant RT work.
+1. **Finish the static coverage audit:** all focused 1.72 Settings/control paths ST-01 through ST-06 are now STATIC CLOSED. Do not schedule more generic static searches. The remaining ST-01 clipboard payload round-trip is runtime compatibility work, not static analysis.
 2. **RT-01 — start/admission/stop:** obtain a device trace of the normal LoggerScreen native-start boundary; test first-event admission, duplicate/immediate start, final batch, registration failure and stop cleanup.
 3. **P0-A — writer ownership/serialization:** fix rejected-source writer leaks, producer quiescence and serialized stop before adding checkpoint complexity.
 4. **RT-02 + P0-B — checkpoint/segment:** verify original output and implement writer-only rotation, catalogue identity and crash-safe segment transitions.
