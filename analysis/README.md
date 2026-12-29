@@ -41,6 +41,8 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `original-apk-1.72/native-smali/gatt/` | Actions-retained 1.72 Android BLE manager/peripheral/callback Smali and full DEX GATT API reference index. |
 | `UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md` | Exact CalibratedOnly/Both/UncalibratedOnly descriptor expansion, per-family CSV-writer behavior, and Additional Orientation source identities/guards. |
 | `extract_zstd_native_library_1_72.py` | Reproducible exact-filename scan of every 1.72 APK/split for libsensorlogger-parquet.so; records APK, ABI, SHA-256 and ELF magic rather than relying on string matching. |
+| `ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md` | Static-closed AArch64 JNI contract for configuration Zstandard compression/decompression, including frame-size requirements, compression-level forwarding, exception mapping and runtime-only payload round-trip. |
+| `original-apk-1.72/native-smali/zstd/native-libraries/elf-analysis/` | Exact arm64-v8a split library ELF metadata, dynamic JNI exports, offset-indexed native error strings and AArch64 function disassembly. |
 | `CHECKPOINT_SEGMENT_STOP_LIFECYCLE_1.72.md` | Writer checkpoint/reopen behaviour, segment rotation, stop/finalization ordering, concurrency caveats and durability questions. |
 | `SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md` | 1.72 scheduled split-to-catalogue path identity: strict `recording.path` deduplication, same-object use for `.path`/`.title`/optional `.stream`/study metadata/tags/`addRecording`, and distinct segment-path progression on both ordinary and active-Microphone successful checkpoint branches. |
 | `EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md` | Ordered event transformation pipeline, compass conversion, location cloaking, Sensor Zoo processor output mapping and decoded Bluetooth expansion. |
@@ -95,6 +97,9 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `SETTINGS_GETTER_DEFAULTS_AND_CLEAN_INSTALL_EFFECTIVE_STATE_1.72.md` | 1.72 clean-install state shape and effective getter fallbacks for local recording, camera, Bluetooth, checkpoint, tones, exports, Rule Engine, timestamps and Sensor Zoo settings; distinguishes sparse persisted state, captured-constant defaults and selectors with no fallback; clean-install accent selection remains unset, with the separate React Navigation DefaultTheme still supplied. |
 | `LANGUAGE_SELECTION_AND_DEVICE_LOCALE_FALLBACK_1.72.md` | 1.72 supported-language catalogue, Expo device-locale initialization, Chinese TW/HK/MO normalization, English translation fallback, saved-language override, Settings selection and Restore Settings reset; static audit finds no caller of the exported OS-locale-change listener hook. |
 | `NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md` | 1.72 NTP settings/UI gate, UDP4 NTP request packet and offset/delay formula, eight-attempt successful-sample median, three-hour offset refresh, session-state retention, and timestamp correction for sensor events and Camera media paths. |
+
+- [Configuration clipboard export and restore — 1.72](CONFIG_CLIPBOARD_EXPORT_RESTORE_1.72.md)
+- [Zstandard native JNI static trace — 1.72](ZSTD_NATIVE_JNI_STATIC_TRACE_1.72.md)
 
 ## Important interpretation notes
 
