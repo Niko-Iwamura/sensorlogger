@@ -4,7 +4,7 @@
 # it does not tap controls, change app settings, stop the app, or export app data.
 #
 # Usage:
-#   PACKAGE=<installed.package.id> ./analysis/scripts/capture_rt01_matrix.sh <output-dir> [adb-serial]
+#   PACKAGE=<installed.package.id> bash ./analysis/scripts/capture_rt01_matrix.sh <output-dir> [adb-serial]
 #
 # Optional:
 #   ADB_SERIAL=<serial>              Select one adb device.
@@ -29,7 +29,7 @@ Optional:
 
 Example:
   PACKAGE=com.example.sensorlogger CAPTURE_SCREENSHOTS=1 \
-    ./analysis/scripts/capture_rt01_matrix.sh ./fixture-RT01
+    bash ./analysis/scripts/capture_rt01_matrix.sh ./fixture-RT01
 EOF
 }
 
