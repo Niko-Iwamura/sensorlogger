@@ -132,23 +132,30 @@ A whole-bundle Hermes reference census has now been added to `trace_active_recor
 
 ### ST-03 — Additional Data and uncalibrated source selection
 
-**Status: STATIC PARTIAL.**
+**Status: STATIC CLOSED / RUNTIME OPEN.** The three selector values are now joined through recording-start configuration, descriptor expansion and CSV writer creation. See [uncalibrated sensor selection static trace](UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md).
 
-Known:
-- UI maps Calibrated Only / Both / Uncalibrated Only to stored values and calls setUncalibrated.
-- The selection calls the Sensor Zoo fusion-requirements checker; the UI has a missing-accelerometer-uncalibrated warning.
-- Recording startup reads the setting and passes it into the recording configuration/metadata handoff.
-- Native mappings exist for accelerometer, gyroscope and magnetometer uncalibrated sources; the native listener emits x/y/z and drops bias fields.
-- Additional Location Data appends LocationNetwork and LocationGps descriptors using the Location period. This subpath is already visible and should be documented as closed, not reopened.
+Established:
+- UI maps Calibrated Only / Both / Uncalibrated Only to `CalibratedOnly`, `Both` and `UncalibratedOnly`, calls `setUncalibrated` and invokes the Sensor Zoo fusion-requirements checker.
+- Logger start reads `getUncalibrated` and passes the value into `internalStartRecording`; that value directly controls the writer descriptor list, not just metadata.
+- Both and Uncalibrated Only append cloned descriptors for matching enabled base sources:
+  - magnetometer → MagnetometerUncalibrated
+  - gyroscope → GyroscopeUncalibrated
+  - accelerometer or totalacceleration → AccelerometerUncalibrated
+  - gyroscope2 → GyroscopeUncalibrated2
+  - totalacceleration2 → AccelerometerUncalibrated2.
+- Calibrated Only skips that expansion. Both retains calibrated base writers and creates the appended uncalibrated writers. Uncalibrated Only suppresses CSV-writer creation for the six calibrated base names in the inertial family list while retaining the uncalibrated variants. Other source families continue through the ordinary writer path.
+- Additional Orientation closure identities are resolved: when enabled and an Orientation descriptor exists, detected `gameorientation` and/or `geomagneticorientation` inventory entries append `GameOrientation` and/or `GeomagneticOrientation` descriptors with their configured sampling periods.
+- Additional Location Data appends LocationNetwork and LocationGps using the Location period. This subpath remains statically closed.
+- The native acquisition mappings for accelerometer, gyroscope and magnetometer uncalibrated sources remain documented; the native listener emits x/y/z and omits bias fields.
 
-HBC anchors: selector **1185051–5190**; recording config **1443232–3379**; Additional Location **1441645–1669**; orientation extras **1442465–2526**.
+HBC anchors: selector **1185051–5190**; orientation identifier constants **1440623–1440625**; orientation descriptor append **1442465–2526**; recording configuration **1443232–3379**; uncalibrated expansion **934425–934600**; Uncalibrated Only CSV-writer exclusion **934701–934771**.
 
-Still to resolve:
-- Exact descriptor inventory for all three selector values.
-- Whether Both records calibrated and uncalibrated streams concurrently, and whether Uncalibrated Only substitutes or supplements.
-- Hardware-absence/fallback behavior for each sensor family.
-- Whether the captured metadata/config value is consumed by source selection or only passed downstream.
-- Resolve the closure identities for the GameOrientation/GeomagneticOrientation conditions and document precisely when those descriptors are appended.
+Remaining runtime work:
+- Verify actual files/rows for all three selector values on hardware with the relevant calibrated and uncalibrated sources.
+- Test missing AccelerometerUncalibrated, GyroscopeUncalibrated and MagnetometerUncalibrated behavior, including whether streams are omitted, empty or erroring.
+- Test variants gyroscope2/totalacceleration2 when exposed and verify other enabled families remain present in Uncalibrated Only.
+- Validate Additional Orientation when neither, one or both optional source identifiers appear in the actual Android sensor inventory.
+- Confirm native delivery rates and payloads against persisted CSV output.
 
 Do not reproduce the original selector's arbitrary app-level restrictions.
 
