@@ -45,7 +45,7 @@ def main() -> None:
         ("Smart Name", 1186823, 1186848,
          ("settings.recordingMechanism.smartName", "setEnableSmartName")),
         ("Smart Name priority", 1186875, 1186902,
-         ("setSmartNamePriority", "Object.keys", ".find")),
+         ("setSmartNamePriority", "r5 = r6.keys", ".find")),
         ("Start/Stop Tone", 1185497, 1185540,
          ("settings.audioIndicator.startStopTone", "setAudioIndicator")),
         ("Interval Tone enabled", 1185603, 1185647,
