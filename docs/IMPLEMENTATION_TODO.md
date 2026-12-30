@@ -215,7 +215,7 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [ ] At checkpoint, write/rewrite metadata only at the defined successful segment transition point. Make the active-Microphone continuation join the same shared rotation path.
 - [x] Define final-stop behavior explicitly. The original direct stop does not call rewriteMetadata; the rebuild writes a final snapshot after producer quiescence and writer close as an intentional safety improvement.
 - [x] Make Metadata.csv write failures part of the terminal recording result through the P0-A failure accumulator.
-- [ ] Write metadata through a temporary snapshot plus atomic replacement where filesystem semantics permit. Current snapshots use direct file writes.
+- [x] Write metadata through a sibling temporary snapshot, flush and `FileDescriptor.sync()` it, then replace `Metadata.csv` with same-directory POSIX `rename` (`android.system.Os.rename`). A failed temp write or rename leaves the previous snapshot untouched; temp cleanup failures are suppressed onto the primary failure. Host failure/replace fixtures are in `AtomicFileReplacementTest`; CI validation is pending.
 - [x] Change orphan discovery to inspect immediate child files and admit a candidate when an immediate filename ends in `.csv`, even when Metadata.csv is absent. Metadata.csv-only and source-CSV-only folders qualify.
 - [x] Do not use a recursive-only CSV search for the original immediate-child recovery contract. A nested-only CSV does not satisfy that predicate.
 - [x] Recovered folders have explicit catalogue status. Persisted `RECORDING` after process restart resolves to `UNVERIFIED`; sidecar `INCOMPLETE` or `RECORDING_INCOMPLETE.txt` resolves to `INCOMPLETE`; only an explicit successful terminal status resolves to `COMPLETED`. No writers are resumed or tails repaired.
@@ -225,6 +225,9 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [x] Align Manifest.csv generation with P0-A writer quiescence. It is generated only after poller/producer/queue barriers and writer close attempts; it is not evidence that rows survived a process death.
 
 **P0-C implementation evidence (2026-12-31):** [Android build/JVM tests #201–#208](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52824299734) passed. #204 covers immediate-child CSV discovery and Metadata v3 readback; #205 validates the corrected initial-Metadata-before-writer-open order; #206 validates the persisted RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED model and Records list/Details UI; #207 tests zero-byte CSV candidate behavior; #208 tests media-only exclusion. [#211](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52825189381) passed the focused canonical-path deduplication and per-directory failure-isolation fixtures; the Android debug build and APK upload also succeeded.
+
+**Atomic metadata replacement fixtures:**
+- [x] Verify complete replacement, previous-snapshot preservation on temp write/sync failure and rename failure, temporary-file cleanup, and primary/suppressed cleanup error ordering. Android debug build/JVM CI validation is pending.
 
 **P0-C fixtures:**
 - [x] CSV-only orphan without Metadata.csv is a candidate; missing/stale status resolves to UNVERIFIED.
