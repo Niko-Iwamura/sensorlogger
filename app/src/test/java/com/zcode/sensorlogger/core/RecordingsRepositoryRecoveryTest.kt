@@ -38,6 +38,29 @@ class RecordingsRepositoryRecoveryTest {
     }
 
     @Test
+    fun zeroByteImmediateCsvStillSatisfiesPresencePredicateButStatusIsUnverified() {
+        val root = Files.createTempDirectory("sensorlogger-zero-byte-csv").toFile()
+        try {
+            val recording = File(root, "2023-11-14_22-13-20").apply { mkdirs() }
+            val empty = File(recording, "Accelerometer.csv")
+            empty.createNewFile()
+
+            assertEquals(0L, empty.length())
+            assertTrue(RecordingsRepository.isRecordingCandidate(recording))
+            assertEquals(
+                RecordingStatus.UNVERIFIED,
+                resolveRecordingStatus(
+                    storedStatus = null,
+                    incompleteMarkerPresent = false,
+                    activeInThisProcess = false,
+                ),
+            )
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
     fun nestedOnlyCsvDoesNotQualify() {
         val root = Files.createTempDirectory("sensorlogger-nested-only").toFile()
         try {
