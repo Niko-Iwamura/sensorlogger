@@ -71,6 +71,7 @@ The inspection workflow extracts the XAPK, identifies the base APK, extracts `as
 | `SHA256SUMS.txt` | Digests of the source archives and key extracted binaries used by this run. |
 | `RECORDING_FILE_WRITER_PERSISTENCE_1.71_1.72.md` | Live CSV stream open/truncate/write/close semantics, per-source JS buffer and original 50 MiB permanent-drop behavior (forensic observation only, not a rebuild quota), Metadata.csv replacement, createFile string-versus-URI branch semantics, checkpoint partial failure and durability limits. |
 | `EXPORT_PREFERENCES_AND_HANDOFF_1.72.md` | Consolidated 1.72 export preferences and worker arguments: seven formats, 18 naming sequences, Combined CSV and Parquet defaults, conversion into worker options, and root/child navigation persistence branches. Product gates and format/name rejection are excluded. |
+| `SETTINGS_CONTROL_ALIAS_CLOSURE_1.72.md` and `audit_settings_control_aliases.py` | Reconciles zero-hit candidate setter names with actual local Settings callbacks and draft-based export preference saves, checked against exact original 1.72 pseudo-source windows. |
 | `ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md` | Main per-record ZIP path is now statically closed by raw HBC: final path + `.tmp`, same captured environment passed to ZIP writer and final `fs.mv`, exact `.zip.tmp` on the ZIP branch under Android DocumentDir. Distinguishes `.dir.tmp` and separate `prepareZip` helper; runtime collision/failure/output tests remain. |
 | `ZIP_TEMP_PATH_RAW_HBC_CLOSURE_PROOF_1.72.md` | Raw HBC instruction/closure chain proving per-record E.slot4 = E.slot1 + `.tmp`, ZIP writer destination E.slot4, and finalizer fs.mv(E.slot4, E.slot1); confirms `.zip.tmp` and absolute DocumentDir base. |
 | `RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md` | Raw HBC proof linking the Start Recording on Boot Settings callback through the captured parent environment to `setupRecordOnBoot`; separates original paywall gating from local rebuild scope and leaves physical boot validation open. |
@@ -159,6 +160,7 @@ The following reports are implementation-oriented summaries. Each records recove
 - [Recording start admission and initial writer installation — 1.72](RECORDING_START_ADMISSION_AND_INITIAL_WRITER_SETUP_1.72.md)
 - [Recording deletion and recursive filesystem cleanup](RECORDING_DELETION_AND_RECURSIVE_UNLINK_1.71_1.72.md)
 - [Export preferences and worker handoff — 1.72](EXPORT_PREFERENCES_AND_HANDOFF_1.72.md)
+- [Settings control setter-alias closure — 1.72](SETTINGS_CONTROL_ALIAS_CLOSURE_1.72.md)
 - [ZIP temporary path and final move audit — 1.72](ZIP_TEMP_PATH_AND_FINAL_MOVE_AUDIT_2026-12-29.md)
 - [Data-integrity validation versus product limits — 1.72](DATA_INTEGRITY_VS_PRODUCT_LIMITS_1.72.md)
 - [Record-on-Boot Settings closure chain — 1.72](RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md)
