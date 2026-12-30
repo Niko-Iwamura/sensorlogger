@@ -92,8 +92,13 @@ def main() -> None:
     size_end = m72_text.index(":goto_0", size_start)
     size_block = m72_text[size_start:size_end]
     last_modified_start = m72_text.index('const-string v0, "last_modified"')
-    last_modified_end = m72_text.index(":cond_1", last_modified_start)
-    last_modified_block = m72_text[last_modified_start:last_modified_end]
+    last_modified_tail = m72_text[last_modified_start:]
+    # Match the actual label declaration, not the earlier branch operand
+    # (":cond_1") that jumps to it.
+    last_modified_label = re.search(r"(?m)^[ \t]*:cond_1\\b", last_modified_tail)
+    if last_modified_label is None:
+        raise AssertionError("The last_modified branch label is missing.")
+    last_modified_block = last_modified_tail[:last_modified_label.start()]
     if "Cursor;->getColumnIndex(Ljava/lang/String;)I" not in size_block:
         raise AssertionError("The _size column lookup changed.")
     if "Cursor;->isNull(I)Z" not in size_block or "Cursor;->getLong(I)J" not in size_block:
