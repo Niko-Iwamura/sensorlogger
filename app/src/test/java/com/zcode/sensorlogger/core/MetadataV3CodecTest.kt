@@ -48,6 +48,27 @@ class MetadataV3CodecTest {
         )
 
         assertTrue(encoded.contains("\"Device, \"\"A\"\"\nsecond line\""))
-        assertEquals(2, encoded.count { it == '\n' } - 1 + 1) // header newline plus quoted row newline
+        assertEquals(2, encoded.count { it == '\n' }) // header separator plus quoted device-name newline
+        assertEquals(12, csvColumnCount(encoded.substringAfter('\n')))
+    }
+
+    private fun csvColumnCount(row: String): Int {
+        var quoted = false
+        var columns = 1
+        var index = 0
+        while (index < row.length) {
+            when (row[index]) {
+                '"' -> {
+                    if (quoted && index + 1 < row.length && row[index + 1] == '"') {
+                        index++
+                    } else {
+                        quoted = !quoted
+                    }
+                }
+                ',' -> if (!quoted) columns++
+            }
+            index++
+        }
+        return columns
     }
 }
