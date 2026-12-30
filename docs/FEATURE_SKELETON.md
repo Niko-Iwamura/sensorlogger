@@ -4,7 +4,7 @@
 **Implementation:** native Kotlin / Android Views in `com.zcode.sensorlogger`.  
 **Scope:** local capture, recording, persistence, processing, browsing and export.
 
-This is the feature and component blueprint for the rebuild. It is not a claim that every listed feature already exists. The existing code is a starting implementation; status labels below distinguish working foundations from incomplete work and planned modules. The older `docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` files contain 1.71-era investigations; treat them as historical inputs, not as v1.72 proof, unless a behavior has been rechecked against the 1.72 APK.
+This is the feature and component blueprint for the rebuild. It is not a claim that every listed feature already exists. The existing code is a starting implementation; status labels below distinguish working foundations from incomplete work and planned modules. The older `docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` files contain 1.71-era investigations; treat them as historical inputs, not as v1.72 proof, unless a behavior has been rechecked against the 1.72 APK. The authoritative implementation order and actionable acceptance checklist are in [docs/IMPLEMENTATION_TODO.md](IMPLEMENTATION_TODO.md); original-app runtime validation remains separately tracked on `inspect-original-apks`.
 
 ## 1. Product boundary
 
@@ -57,7 +57,7 @@ Status meanings:
 | BLE decoding | Discover/configure peripherals, RSSI selection, raw/metadata/decoded streams and custom decoders | **Not implemented** — scan timing contract is statically understood |
 | Camera and microphone | Local media capture, segment/file lifecycle and metadata references | **Not implemented** |
 | Records browser | List, details, sort, search/filter, select, rename, tags, delete and open local files | **Partial** — list/details/sort and some local actions exist |
-| Exports | ZIP, JSON, Combined CSV, XLSX, KML and SQLite with local save | **Partial** — several exporters exist; Combined CSV and output validation remain |
+| Exports | ZIP, JSON, Combined CSV, XLSX, KML, SQLite and Parquet-in-ZIP with local save | **Partial** — ZIP/JSON/SQLite/KML/SpreadsheetML foundations exist; Combined CSV, real XLSX, Parquet and output validation remain |
 | Export configuration | Aggregation, filename tokens/presets, local destination, temporary staging and cache management | **Partial** |
 | Local automation | Optional rules evaluated against current recording data; local actions only | **Not implemented** — keep separate from the capture/write pipeline |
 | Boot and device behavior | Start-on-boot handoff, Keep Awake, proximity/display behaviors and Android notifications | **Evidence-only / partial** — 1.72 boot chain is statically mapped; physical device behavior is untested |
@@ -245,6 +245,7 @@ Keep each format independent behind a shared request/result contract:
 - XLSX — real workbook with one worksheet per source, not XML renamed to an Excel extension.
 - KML — location track output from the established location source.
 - SQLite — per-stream tables plus the required recording metadata/tags representation.
+- Parquet-in-ZIP — convert eligible source CSV streams to individual Parquet files, preserve metadata/tags/manifest sidecars and non-CSV assets, retain CSV fallbacks for unsupported inputs, and package the mixed-format directory as ZIP. Full/Balanced are the defaults; Compact uses float32 only for eligible numeric columns; Zstandard levels are 3 (Balanced) and 9 (Smallest).
 
 Combined CSV needs distinct numeric and categorical policies (aggregation, absolute-value option and upsampling); it must not be implemented as a naïve timestamp join. Parse CSV with a quote-aware parser even if the original parser was less robust.
 
