@@ -103,6 +103,36 @@ class RecordingLifecycleTest {
         lifecycle.finish(success = true)
     }
 
+
+    @Test
+    fun fullQueueFailsStopAndRejectsLaterEventsWithoutDroppingAcceptedWork() {
+        val lifecycle = RecordingLifecycle<FakeWriter>(eventQueueCapacity = 1)
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val received = java.util.Collections.synchronizedList(mutableListOf<Int>())
+
+        assertTrue(lifecycle.beginStart())
+        lifecycle.markRecording()
+        assertTrue(lifecycle.dispatchEvent {
+            entered.countDown()
+            check(release.await(2, TimeUnit.SECONDS))
+            received += 1
+        })
+        assertTrue(entered.await(1, TimeUnit.SECONDS))
+        assertTrue(lifecycle.dispatchEvent { received += 2 })
+
+        // One task is running and one is queued; the next submission must fail.
+        assertFalse(lifecycle.dispatchEvent { received += 3 })
+        assertTrue(lifecycle.eventFailure() is RecordingQueueOverflowException)
+        assertFalse(lifecycle.dispatchEvent { received += 4 })
+
+        assertTrue(lifecycle.beginStopping())
+        release.countDown()
+        assertTrue(lifecycle.awaitEventsDrained(2, TimeUnit.SECONDS))
+        lifecycle.finish(success = false)
+        assertEquals(listOf(1, 2), received.toList())
+    }
+
     @Test
     fun eventFailureIsRetainedUntilAfterDrain() {
         val lifecycle = RecordingLifecycle<FakeWriter>()

@@ -1,8 +1,10 @@
 package com.zcode.sensorlogger.core
 
 import java.io.Closeable
+import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /** Lifecycle states shared by the Android service and host-side tests. */
@@ -15,6 +17,10 @@ internal enum class RecordingPhase {
     INCOMPLETE,
 }
 
+/** Queue saturation is a recording failure, not a silent sample-drop policy. */
+internal class RecordingQueueOverflowException(capacity: Int) :
+    IllegalStateException("Recording event queue capacity ($capacity) exhausted; stopping to avoid silent sample loss")
+
 /**
  * Owns one recording's state, writer resources and ordered event queue.
  *
@@ -23,7 +29,10 @@ internal enum class RecordingPhase {
  * its file. Event submission and STOPPING use the same lock, so every accepted
  * event is ordered before executor shutdown and every later event is rejected.
  */
-internal class RecordingLifecycle<T : Closeable> {
+internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity: Int = 8192) {
+    init {
+        require(eventQueueCapacity > 0) { "eventQueueCapacity must be positive" }
+    }
     private val lock = Any()
     private var currentPhase = RecordingPhase.IDLE
     private val owned = LinkedHashMap<String, T>()
@@ -43,9 +52,15 @@ internal class RecordingLifecycle<T : Closeable> {
         }
         owned.clear()
         firstEventFailure = null
-        eventExecutor = Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "sensorlogger-recording-writer").apply { isDaemon = true }
-        }
+        eventExecutor = ThreadPoolExecutor(
+            1,
+            1,
+            0L,
+            TimeUnit.MILLISECONDS,
+            ArrayBlockingQueue(eventQueueCapacity),
+            { runnable -> Thread(runnable, "sensorlogger-recording-writer").apply { isDaemon = true } },
+            ThreadPoolExecutor.AbortPolicy(),
+        )
         currentPhase = RecordingPhase.STARTING
         true
     }
@@ -74,6 +89,9 @@ internal class RecordingLifecycle<T : Closeable> {
         if (currentPhase != RecordingPhase.STARTING && currentPhase != RecordingPhase.RECORDING) {
             return@synchronized false
         }
+        // Once any task fails or the bounded queue saturates, fail-stop admission:
+        // accepted work is drained, but new samples are never silently dropped.
+        if (firstEventFailure != null) return@synchronized false
         val executor = eventExecutor ?: return@synchronized false
         try {
             executor.execute {
@@ -86,7 +104,10 @@ internal class RecordingLifecycle<T : Closeable> {
                 }
             }
             true
-        } catch (_: java.util.concurrent.RejectedExecutionException) {
+        } catch (_: RejectedExecutionException) {
+            if (firstEventFailure == null) {
+                firstEventFailure = RecordingQueueOverflowException(eventQueueCapacity)
+            }
             false
         }
     }

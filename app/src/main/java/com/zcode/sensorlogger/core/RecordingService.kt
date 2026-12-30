@@ -120,7 +120,33 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val rejected = writers.remove(key) ?: return
         // Queue the close behind every earlier accepted row for this writer.
         // If admission has already closed, the finalizer owns the close instead.
-        recordingLifecycle.dispatchEvent { rejected.close() }
+        dispatchRecordingEvent { rejected.close() }
+    }
+
+    /**
+     * Any dispatch failure while the session is starting/recording is a fail-stop
+     * condition. The lifecycle retains the cause; this callback routes it through
+     * the same queue-draining finalizer used by an ordinary user stop.
+     */
+    private fun dispatchRecordingEvent(event: () -> Unit): Boolean {
+        val accepted = recordingLifecycle.dispatchEvent(event)
+        if (!accepted && (recordingLifecycle.phase == RecordingPhase.STARTING ||
+                recordingLifecycle.phase == RecordingPhase.RECORDING)
+        ) {
+            handler.post {
+                if (recordingLifecycle.phase == RecordingPhase.STARTING ||
+                    recordingLifecycle.phase == RecordingPhase.RECORDING
+                ) {
+                    Toast.makeText(
+                        this,
+                        "Recording stopped: writer queue failed or was saturated; partial data retained.",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    stopRecording { stopSelf() }
+                }
+            }
+        }
+        return accepted
     }
 
     private fun enqueueRow(
@@ -130,7 +156,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     ) {
         val target = writers[key] ?: return
         val immutableValues = values.toList()
-        recordingLifecycle.dispatchEvent {
+        dispatchRecordingEvent {
             target.writeRow(immutableValues, measurementElapsedNs)
             row(key)
         }
@@ -143,7 +169,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     ) {
         val target = writers[key] ?: return
         val immutableValues = values.toList()
-        recordingLifecycle.dispatchEvent {
+        dispatchRecordingEvent {
             target.write(immutableValues, measurementElapsedNs)
             row(key)
         }
@@ -151,7 +177,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private val flusher = object : Runnable {
         override fun run() {
-            val accepted = recordingLifecycle.dispatchEvent {
+            val accepted = dispatchRecordingEvent {
                 val owned = recordingLifecycle.ownedWriters().map { it.second }
                 owned.forEach { it.flush() }
                 val writerFailure = owned.firstNotNullOfOrNull { it.ioFailure }
@@ -392,7 +418,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val target = annotationWriter ?: return
         val values = listOf(text.replace('\n', ' ').replace('\r', ' '), "0")
         val timestamp = SystemClock.elapsedRealtimeNanos()
-        recordingLifecycle.dispatchEvent { target.writeRow(values, timestamp) }
+        dispatchRecordingEvent { target.writeRow(values, timestamp) }
     }
 
     private fun startInForeground(wantsLocation: Boolean) {
@@ -834,7 +860,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             eventWrites += Triple(def.key, SensorCatalog.eventValues(def, event.values).toList(), event.timestamp)
         }
         if (eventWrites.isNotEmpty()) {
-            recordingLifecycle.dispatchEvent {
+            dispatchRecordingEvent {
                 eventWrites.forEach { (key, values, timestamp) ->
                     writers[key]?.let { target ->
                         target.write(values, timestamp)
@@ -884,7 +910,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             bAcc.toString(),
         )
         val timestamp = location.elapsedRealtimeNanos
-        recordingLifecycle.dispatchEvent {
+        dispatchRecordingEvent {
             writer.writeRow(values, timestamp)
             row(def.key)
         }
