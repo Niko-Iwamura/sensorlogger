@@ -1,6 +1,8 @@
 package com.zcode.sensorlogger.core
 
 import java.io.Closeable
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -29,6 +31,7 @@ class RecordingLifecycleTest {
         assertFalse(lifecycle.beginStopping())
 
         writer.close()
+        assertTrue(lifecycle.awaitEventsDrained(1, TimeUnit.SECONDS))
         lifecycle.finish(success = true)
 
         assertEquals(1, writer.closeCalls)
@@ -44,6 +47,7 @@ class RecordingLifecycleTest {
         lifecycle.ownWriter("previous", previous)
         lifecycle.markRecording()
         assertTrue(lifecycle.beginStopping())
+        assertTrue(lifecycle.awaitEventsDrained(1, TimeUnit.SECONDS))
         lifecycle.finish(success = false)
 
         assertTrue(lifecycle.beginStart())
@@ -59,5 +63,57 @@ class RecordingLifecycleTest {
         assertFalse(lifecycle.beginStart())
         lifecycle.markRecording()
         assertFalse(lifecycle.beginStart())
+    }
+
+    @Test
+    fun acceptedEventsRunInOrderAndEventsAfterStopAreRejected() {
+        val lifecycle = RecordingLifecycle<FakeWriter>()
+        val received = java.util.Collections.synchronizedList(mutableListOf<Int>())
+
+        assertTrue(lifecycle.beginStart())
+        lifecycle.markRecording()
+        assertTrue(lifecycle.dispatchEvent { received += 1 })
+        assertTrue(lifecycle.dispatchEvent { received += 2 })
+        assertTrue(lifecycle.beginStopping())
+        assertFalse(lifecycle.dispatchEvent { received += 3 })
+
+        assertTrue(lifecycle.awaitEventsDrained(2, TimeUnit.SECONDS))
+        lifecycle.finish(success = true)
+        assertEquals(listOf(1, 2), received.toList())
+    }
+
+    @Test
+    fun finalizerCannotPassQueueWhileAcceptedEventIsInFlight() {
+        val lifecycle = RecordingLifecycle<FakeWriter>()
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+
+        assertTrue(lifecycle.beginStart())
+        lifecycle.markRecording()
+        assertTrue(lifecycle.dispatchEvent {
+            entered.countDown()
+            check(release.await(2, TimeUnit.SECONDS))
+        })
+        assertTrue(entered.await(1, TimeUnit.SECONDS))
+        assertTrue(lifecycle.beginStopping())
+
+        assertFalse(lifecycle.awaitEventsDrained(20, TimeUnit.MILLISECONDS))
+        release.countDown()
+        assertTrue(lifecycle.awaitEventsDrained(2, TimeUnit.SECONDS))
+        lifecycle.finish(success = true)
+    }
+
+    @Test
+    fun eventFailureIsRetainedUntilAfterDrain() {
+        val lifecycle = RecordingLifecycle<FakeWriter>()
+        val expected = IllegalStateException("fixture failure")
+
+        assertTrue(lifecycle.beginStart())
+        lifecycle.markRecording()
+        assertTrue(lifecycle.dispatchEvent { throw expected })
+        assertTrue(lifecycle.beginStopping())
+        assertTrue(lifecycle.awaitEventsDrained(2, TimeUnit.SECONDS))
+        assertEquals(expected, lifecycle.eventFailure())
+        lifecycle.finish(success = false)
     }
 }

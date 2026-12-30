@@ -1,6 +1,9 @@
 package com.zcode.sensorlogger.core
 
 import java.io.Closeable
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /** Lifecycle states shared by the Android service and host-side tests. */
 internal enum class RecordingPhase {
@@ -13,17 +16,19 @@ internal enum class RecordingPhase {
 }
 
 /**
- * Small JVM-only owner for one recording's state and opened writer resources.
+ * Owns one recording's state, writer resources and ordered event queue.
  *
- * The registry deliberately outlives the active-source map: removing a source
- * from sampling must not discard the only reference capable of closing its file.
- * Android producer shutdown and queue-drain barriers are layered on this state
- * machine in the following P0-A step.
+ * The active-source map is deliberately separate from this owner registry:
+ * rejecting a source must not discard the only reference capable of closing
+ * its file. Event submission and STOPPING use the same lock, so every accepted
+ * event is ordered before executor shutdown and every later event is rejected.
  */
 internal class RecordingLifecycle<T : Closeable> {
     private val lock = Any()
     private var currentPhase = RecordingPhase.IDLE
     private val owned = LinkedHashMap<String, T>()
+    private var eventExecutor: ExecutorService? = null
+    private var firstEventFailure: Throwable? = null
 
     val phase: RecordingPhase
         get() = synchronized(lock) { currentPhase }
@@ -37,6 +42,10 @@ internal class RecordingLifecycle<T : Closeable> {
             return@synchronized false
         }
         owned.clear()
+        firstEventFailure = null
+        eventExecutor = Executors.newSingleThreadExecutor { runnable ->
+            Thread(runnable, "sensorlogger-recording-writer").apply { isDaemon = true }
+        }
         currentPhase = RecordingPhase.STARTING
         true
     }
@@ -57,13 +66,51 @@ internal class RecordingLifecycle<T : Closeable> {
         currentPhase = RecordingPhase.RECORDING
     }
 
-    /** Returns true only to the caller that owns this session's finalization. */
+    /**
+     * Submit one immutable event. Submission and beginStopping are serialized:
+     * if this returns true, the event is guaranteed to be ahead of queue shutdown.
+     */
+    fun dispatchEvent(event: () -> Unit): Boolean = synchronized(lock) {
+        if (currentPhase != RecordingPhase.STARTING && currentPhase != RecordingPhase.RECORDING) {
+            return@synchronized false
+        }
+        val executor = eventExecutor ?: return@synchronized false
+        try {
+            executor.execute {
+                try {
+                    event()
+                } catch (error: Throwable) {
+                    synchronized(lock) {
+                        if (firstEventFailure == null) firstEventFailure = error
+                    }
+                }
+            }
+            true
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+            false
+        }
+    }
+
+    /** First exception thrown by an accepted event, observed after queue drain. */
+    fun eventFailure(): Throwable? = synchronized(lock) { firstEventFailure }
+
+    /**
+     * Atomically closes event admission and the executor. The executor continues
+     * draining every task accepted before this transition.
+     */
     fun beginStopping(): Boolean = synchronized(lock) {
         if (currentPhase != RecordingPhase.STARTING && currentPhase != RecordingPhase.RECORDING) {
             return@synchronized false
         }
         currentPhase = RecordingPhase.STOPPING
+        eventExecutor?.shutdown()
         true
+    }
+
+    /** Wait for all previously accepted events. Call from the finalizer, never the writer thread. */
+    fun awaitEventsDrained(timeout: Long, unit: TimeUnit): Boolean {
+        val executor = synchronized(lock) { eventExecutor } ?: return true
+        return executor.awaitTermination(timeout, unit)
     }
 
     /** Stable insertion-ordered snapshot, including writers removed from active sampling. */
@@ -74,6 +121,9 @@ internal class RecordingLifecycle<T : Closeable> {
     fun finish(success: Boolean) = synchronized(lock) {
         check(currentPhase == RecordingPhase.STOPPING) {
             "Cannot finish recording from $currentPhase"
+        }
+        check(eventExecutor?.isTerminated != false) {
+            "Cannot finish recording before the accepted event queue drains"
         }
         currentPhase = if (success) RecordingPhase.COMPLETED else RecordingPhase.INCOMPLETE
     }
