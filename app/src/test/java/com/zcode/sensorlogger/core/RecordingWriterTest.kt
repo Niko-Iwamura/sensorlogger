@@ -46,7 +46,7 @@ class RecordingWriterTest {
             )
 
             assertEquals(
-                "time,seconds_elapsed,x,y,z\\n",
+                "time,seconds_elapsed,x,y,z\n",
                 writer.file.readText(Charsets.UTF_8),
             )
             writer.close()
