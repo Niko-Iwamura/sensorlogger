@@ -678,7 +678,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 if (failure == null || directory == null) return
                 val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "recording finalization failure"}"
                 RecordingState.outputError = detail
-                failures.attempt { File(directory, "RECORDING_INCOMPLETE.txt").writeText(detail + "\\n") }
+                failures.attempt { File(directory, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n") }
             }
             persistIncompleteMarker(failures.failure())
 
