@@ -219,18 +219,18 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [x] Change orphan discovery to inspect immediate child files and admit a candidate when an immediate filename ends in `.csv`, even when Metadata.csv is absent. Metadata.csv-only and source-CSV-only folders qualify.
 - [x] Do not use a recursive-only CSV search for the original immediate-child recovery contract. A nested-only CSV does not satisfy that predicate.
 - [x] Recovered folders have explicit catalogue status. Persisted `RECORDING` after process restart resolves to `UNVERIFIED`; sidecar `INCOMPLETE` or `RECORDING_INCOMPLETE.txt` resolves to `INCOMPLETE`; only an explicit successful terminal status resolves to `COMPLETED`. No writers are resumed or tails repaired.
-- [x] Avoid duplicate catalogue entries by canonical path; the list merges roots and applies `distinctBy(canonicalPath)`. A focused duplicate-root fixture remains open.
-- [ ] Isolate a bad/unreadable directory so it does not hide other recordings.
+- [x] Avoid duplicate catalogue entries by canonical path; the list merges roots and applies canonical-path deduplication. The focused duplicate-root fixture passed in #211.
+- [x] Isolate a bad/unreadable directory so it does not hide other recordings; each directory is loaded independently and a failing directory is logged/skipped without aborting neighboring entries. The focused isolation fixture passed in #211.
 - [x] Keep media-only recovery distinct from CSV-based recording recovery; media-only folders do not satisfy the CSV candidate predicate.
 - [x] Align Manifest.csv generation with P0-A writer quiescence. It is generated only after poller/producer/queue barriers and writer close attempts; it is not evidence that rows survived a process death.
 
-**P0-C implementation evidence (2026-12-31):** [Android build/JVM tests #201–#208](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52824299734) passed. #204 covers immediate-child CSV discovery and Metadata v3 readback; #205 validates the corrected initial-Metadata-before-writer-open order; #206 validates the persisted RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED model and Records list/Details UI; #207 tests zero-byte CSV candidate behavior; #208 tests media-only exclusion.
+**P0-C implementation evidence (2026-12-31):** [Android build/JVM tests #201–#208](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52824299734) passed. #204 covers immediate-child CSV discovery and Metadata v3 readback; #205 validates the corrected initial-Metadata-before-writer-open order; #206 validates the persisted RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED model and Records list/Details UI; #207 tests zero-byte CSV candidate behavior; #208 tests media-only exclusion. [#211](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52825189381) passed the focused canonical-path deduplication and per-directory failure-isolation fixtures; the Android debug build and APK upload also succeeded.
 
 **P0-C fixtures:**
 - [x] CSV-only orphan without Metadata.csv is a candidate; missing/stale status resolves to UNVERIFIED.
 - [x] Zero-byte immediate CSV satisfies the presence predicate and is not reported as verified data.
 - [x] Metadata.csv-only, nested-only CSV and media-only folders follow the documented predicate (Metadata-only accepted; nested-only and media-only rejected).
-- [ ] Existing catalogue paths are not duplicated (canonical-path deduplication is implemented; add a focused duplicate-root test).
+- [x] Existing catalogue paths are not duplicated; canonical-path deduplication is covered by the focused duplicate-root test in #211.
 - [ ] Metadata initial/checkpoint/final writes preserve the schema and surface write errors (initial/final are covered; checkpoint metadata rewrite remains open until P0-B).
 - [ ] Process death before stop leaves a discoverable UNVERIFIED recording, with a retained fixture from an Android process-death test.
 ### P0-D — Deterministic failure, process-death and persistence test suite
