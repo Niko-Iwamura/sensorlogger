@@ -41,6 +41,42 @@ def main() -> None:
             shutil.copy2(source, dest)
             classes.append(dest)
 
+    model_path = output / "smali_classes2/expo/modules/documentpicker/DocumentInfo.smali"
+    m72_path = output / "cross-package/smali_classes2/m72.smali"
+    k72_path = output / "cross-package/smali_classes2/k72.smali"
+    if not model_path.is_file() or not m72_path.is_file() or not k72_path.is_file():
+        raise AssertionError("DocumentInfo model or native constructor/serializer callsite was not retained.")
+    model_text = model_path.read_text(encoding="utf-8", errors="replace")
+    m72_text = m72_path.read_text(encoding="utf-8", errors="replace")
+    k72_text = k72_path.read_text(encoding="utf-8", errors="replace")
+
+    size_start = m72_text.index('const-string v0, "_size"')
+    size_end = m72_text.index(":goto_0", size_start)
+    size_block = m72_text[size_start:size_end]
+    last_modified_start = m72_text.index('const-string v0, "last_modified"')
+    last_modified_end = m72_text.index(":cond_1", last_modified_start)
+    last_modified_block = m72_text[last_modified_start:last_modified_end]
+    if "Cursor;->getColumnIndex(Ljava/lang/String;)I" not in size_block:
+        raise AssertionError("The _size column lookup changed.")
+    if "Cursor;->isNull(I)Z" not in size_block or "Cursor;->getLong(I)J" not in size_block:
+        raise AssertionError("The _size null/value read path changed.")
+    if "Long;->valueOf(J)Ljava/lang/Long;" not in size_block:
+        raise AssertionError("The _size Long boxing path changed.")
+    if "if-eq v0, v10" in size_block or "if-gez v0" in size_block:
+        raise AssertionError("The _size column lookup now has an explicit -1 guard; re-audit this report.")
+    if "if-eq v0, v10, :cond_1" not in last_modified_block:
+        raise AssertionError("The last_modified missing-column guard changed.")
+    if '.field public size:Ljava/lang/Long;' not in model_text:
+        raise AssertionError("DocumentInfo.size is no longer nullable Long storage.")
+    if "DocumentInfo;->getSize()Ljava/lang/Long;" not in k72_text:
+        raise AssertionError("The JS-facing record getter no longer reads nullable getSize().")
+    if 'const-string v1, "size"' not in k72_text:
+        raise AssertionError("The DocumentInfo record schema no longer exposes the size field.")
+    if "DocumentInfo;->size:Ljava/lang/Long;" not in k72_text:
+        raise AssertionError("The record setter no longer writes the nullable size field.")
+    if "DocumentInfo;->copy$default" not in m72_text:
+        raise AssertionError("The cache-copy metadata preservation path changed.")
+
     patterns = re.compile(
         r"OpenableColumns|COLUMN_SIZE|SIZE|size|length|ContentResolver|query\(|"
         r"getColumnIndex|getLong|Cursor|putString|putInt|putLong|putDouble|"
@@ -129,18 +165,30 @@ def main() -> None:
     report.extend(f"- {p}:{line_no}: {text}" for p, line_no, text in global_hits)
     report.extend([
         "",
-        "## Interpretation requirements",
+        "## Resolved native size-population contract",
         "",
-        "Do not conclude that every picker result has a positive numeric size merely because the JS wrapper reads asset.size. Confirm whether the native module:",
+        "The actual 1.72 Expo DocumentPicker module is smali_classes2/m72.smali. Its b(Uri) method queries ContentResolver with a null projection (all provider columns), finds _display_name and _size, and constructs DocumentInfo from those values.",
         "",
-        "1. Queries ContentResolver / OpenableColumns.SIZE, and how it handles a missing column or null cursor.",
-        "2. Emits the size key unconditionally, emits null, or omits the key when metadata is unavailable.",
-        "3. Converts the cursor value to a JavaScript number or string.",
-        "4. Uses a separate file-length fallback for local/content URIs.",
+        "- If the _size column exists and Cursor.isNull(index) is true, the native method leaves the boxed Long as null and passes that null into DocumentInfo.",
+        "- If the _size column exists and is non-null, it calls Cursor.getLong(index), boxes the result with Long.valueOf, and passes that Long into DocumentInfo.",
+        "- Unlike the last_modified path in the same method, the _size path does not check whether getColumnIndex returned -1 before calling isNull(index). If a provider omits _size altogether, the native code passes the missing-column index into Cursor.isNull; it does not normalize that case to null. The resulting exception/behavior depends on the Cursor implementation and should be treated as a provider-compatibility failure edge.",
+        "- DocumentInfo stores size as java.lang.Long and its getter returns that reference. The k72 record schema exposes a field named size, and its property getter returns DocumentInfo.getSize(); the native bridge does not replace null with zero.",
+        "- When copyToCacheDirectory is enabled, m72 copies the selected stream into its cache file and uses DocumentInfo.copy$default to replace the URI while defaulting the other metadata properties. It does not recompute the size from the copied file length; the original nullable/provider size is retained.",
         "",
-        "The RouteEditor comparison is against the captured closure state slot 24, whose initial value and point-label writes are established in ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md. This native trace determines whether normal Android picker metadata usually supplies a value that reaches that comparison; actual providers can still vary.",
+        "The same m72 method treats last_modified differently: it checks for a missing column and then falls back to File(uri.path).lastModified(), or currentTimeMillis when no file timestamp is available. There is no analogous fallback for _size.",
         "",
-        "**Static result:** extracted the exact Expo DocumentPicker native code bundled in APK 1.72. Whether an individual Android content provider exposes a usable size remains provider/runtime dependent.",
+        "## Route Editor implication",
+        "",
+        "The RouteEditor HBC path in ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md first tests asset.size for nullishness, then compares a non-null value against captured slot 24. That slot is initialized to null and reused for the selected label-point index.",
+        "",
+        "- A provider-supplied positive _size is non-null and therefore reaches the faulty comparison; the fresh-editor null state compares numerically as zero, so a positive size is routed to the too-large warning.",
+        "- A provider result whose _size column exists but whose row value is SQL-null becomes DocumentInfo.size = null; the RouteEditor size guard is skipped and the importer can proceed to read/parse.",
+        "- A provider that omits _size entirely is not shown to produce a null-size asset; the native code invokes Cursor.isNull(-1) without a guard, creating a separate picker failure edge.",
+        "- The optional cache-copy path preserves the provider-reported size instead of obtaining a new size from the cached copy.",
+        "",
+        "This closes the static JS-to-native data-flow question. The exact behavior of individual DocumentsProviders, Cursor implementations, null/unsupported metadata and visible picker errors still needs a device fixture. The generic record mapper exposes getSize as the size property, but this report does not claim whether a nullable value is represented to JavaScript as null versus an omitted property without tracing the shared record-to-JS serializer runtime.",
+        "",
+        "**Static result:** native size retrieval and the nullable-data path are traced through the actual bundled APK 1.72 classes; provider-specific runtime behavior remains open.",
         "",
     ])
     report_path = output / "DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md"
