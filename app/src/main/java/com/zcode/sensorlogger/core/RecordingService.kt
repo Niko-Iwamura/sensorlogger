@@ -638,43 +638,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val finalizer = Thread({
             var failure: Throwable? = startFailure
 
-            // Do not block the main looper. The poller may be inside a bounded
-            // root command; wait for its actual exit before inspecting writers.
-            var interrupted = false
-            if (pt != null) {
-                while (pt.isAlive) {
-                    try {
-                        pt.join()
-                    } catch (_: InterruptedException) {
-                        interrupted = true
-                    }
-                }
-            }
+            // The shared, JVM-testable barrier enforces poller exit → producer
+            // quiescence → accepted-event queue drain before any writer is finalized.
+            RecordingFinalizationBarrier(recordingLifecycle, pt).await()
             pollThread = null
             pollHandler = null
-
-            // STOPPING closes producer admission. Prove no producer remains in
-            // its sampling pass before allowing the writer queue to drain/finalize.
-            var producersQuiescent = false
-            while (!producersQuiescent) {
-                try {
-                    producersQuiescent = recordingLifecycle.awaitProducersQuiescent(1, TimeUnit.DAYS)
-                } catch (_: InterruptedException) {
-                    interrupted = true
-                }
-            }
-
-            // The lifecycle executor was shut down atomically with STOPPING and
-            // drains every previously accepted callback before any finalizer touches a writer.
-            var drained = false
-            while (!drained) {
-                try {
-                    drained = recordingLifecycle.awaitEventsDrained(1, TimeUnit.DAYS)
-                } catch (_: InterruptedException) {
-                    interrupted = true
-                }
-            }
-            if (interrupted) Thread.currentThread().interrupt()
 
             recordingLifecycle.eventFailure()?.let { eventError ->
                 if (failure == null) failure = eventError
