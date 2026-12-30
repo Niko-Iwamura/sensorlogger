@@ -38,6 +38,8 @@ internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity:
     private val owned = LinkedHashMap<String, T>()
     private var eventExecutor: ExecutorService? = null
     private var firstEventFailure: Throwable? = null
+    private var producerAdmissionOpen = false
+    private var activeProducers = 0
 
     val phase: RecordingPhase
         get() = synchronized(lock) { currentPhase }
@@ -52,6 +54,8 @@ internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity:
         }
         owned.clear()
         firstEventFailure = null
+        producerAdmissionOpen = true
+        activeProducers = 0
         eventExecutor = ThreadPoolExecutor(
             1,
             1,
@@ -124,6 +128,7 @@ internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity:
             return@synchronized false
         }
         currentPhase = RecordingPhase.STOPPING
+        producerAdmissionOpen = false
         eventExecutor?.shutdown()
         true
     }
@@ -145,6 +150,9 @@ internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity:
         }
         check(eventExecutor?.isTerminated != false) {
             "Cannot finish recording before the accepted event queue drains"
+        }
+        check(activeProducers == 0) {
+            "Cannot finish recording while producer work remains in flight"
         }
         currentPhase = if (success) RecordingPhase.COMPLETED else RecordingPhase.INCOMPLETE
     }

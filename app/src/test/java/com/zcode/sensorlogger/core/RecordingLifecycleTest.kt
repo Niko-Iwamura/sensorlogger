@@ -105,6 +105,39 @@ class RecordingLifecycleTest {
 
 
     @Test
+    fun stoppingClosesProducerGateAndWaitsForInFlightProducer() {
+        val lifecycle = RecordingLifecycle<FakeWriter>()
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val producer = Thread {
+            if (lifecycle.beginProducer()) {
+                try {
+                    entered.countDown()
+                    check(release.await(2, TimeUnit.SECONDS))
+                } finally {
+                    lifecycle.endProducer()
+                }
+            }
+        }
+
+        assertTrue(lifecycle.beginStart())
+        lifecycle.markRecording()
+        producer.start()
+        assertTrue(entered.await(1, TimeUnit.SECONDS))
+
+        assertTrue(lifecycle.beginStopping())
+        assertFalse(lifecycle.beginProducer())
+        assertFalse(lifecycle.awaitProducersQuiescent(20, TimeUnit.MILLISECONDS))
+
+        release.countDown()
+        assertTrue(lifecycle.awaitProducersQuiescent(1, TimeUnit.SECONDS))
+        producer.join(1_000)
+        assertFalse(producer.isAlive)
+        assertTrue(lifecycle.awaitEventsDrained(1, TimeUnit.SECONDS))
+        lifecycle.finish(success = true)
+    }
+
+    @Test
     fun fullQueueFailsStopAndRejectsLaterEventsWithoutDroppingAcceptedWork() {
         val lifecycle = RecordingLifecycle<FakeWriter>(eventQueueCapacity = 1)
         val entered = CountDownLatch(1)
