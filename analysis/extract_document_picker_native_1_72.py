@@ -124,7 +124,6 @@ def main() -> None:
         f"Referenced Smali source files retained: {len(copied_cross_paths)}",
         "",
     ])
-    report.extend(f"- {q}: {q}" for q in [])
     report.extend(f"- {p}" for p in copied_cross_paths)
     report.extend(["", "### Reference lines", ""])
     report.extend(f"- {p}:{line_no}: {text}" for p, line_no, text in global_hits)
