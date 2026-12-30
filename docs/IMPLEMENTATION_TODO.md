@@ -111,7 +111,7 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 **P0-A.1 implementation status (2026-12-31):** implemented in [`RecordingLifecycle.kt`](https://github.com/Niko-Iwamura/sensorlogger/blob/rebuild-v3.1-parity/app/src/main/java/com/zcode/sensorlogger/core/RecordingLifecycle.kt), `RecordingService.kt` and `RecordingWriter.kt`. The service now has an explicit lifecycle state/ownership registry independent of its active-source map; rejected sensor, Location and root writers are closed but retained for final accounting; partial Location registration is rolled back; writer close is idempotent; and startup exceptions are carried into rollback so a partially created directory is not treated as a successful recording. `RecordingLifecycleTest` and `RecordingWriterTest` cover lifecycle transitions/ownership, repeated close, stable output and post-close write rejection.
 
-Validation: [Android debug build + JVM tests #170](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52816083011) passed on commit `135b92616402656093cfea20e97b76fc5335000f`, including `testDebugUnitTest` and `assembleDebug`. The subsequent startup-failure propagation change is commit `7274157409a93671e514252f8296d55107e87f52`; its Actions run [#171](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52816317340) is still being validated. This is **not** P0-A completion: the recording-wide event queue/admission barrier, producer quiescence, first-event persistence barrier and full Android/crash fixtures remain open. The old 1.5-second poller join is still present pending P0-A.2.
+Validation: [Android debug build + JVM tests #170](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52816083011) passed on commit `135b92616402656093cfea20e97b76fc5335000f`; [run #171](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52816317340) also passed after startup-failure propagation was added. These were build/host-test runs, not Android device fixtures. P0-A.1 is implemented; the subsequent P0-A.2 queue/barrier work is recorded below.
 
 - [x] Extract a JVM-testable recording coordinator/state machine from the Android Service. Model IDLE, STARTING, RECORDING, STOPPING, COMPLETED and INCOMPLETE.
 - [x] Give every opened writer one explicit owner until a close attempt and its result are recorded. Keep active-source membership separate from ownership/closing registries.
@@ -120,13 +120,19 @@ Validation: [Android debug build + JVM tests #170](https://github.com/Niko-Iwamu
 - [x] Make RecordingWriter.close() idempotent. A repeated close must not manufacture IOException("Stream closed"); preserve the first genuine I/O failure.
 - [x] Define deterministic behavior for a write attempted after close; it is rejected and retained as an I/O failure.
 - [ ] Add a concurrent write/flush/close boundary fixture and verify that the first genuine I/O failure is preserved.
-- [ ] Route SensorEvent, Location, polled values, root-channel results, annotation, periodic flush, checkpoint and stop through one serialized coordinator/ordered writer executor. Callbacks submit immutable timestamped events; only the coordinator mutates writer/session state.
-- [ ] Add an admission gate and a real producer-quiescence barrier. STOPPING rejects new events, unregisters listeners, cancels future work, awaits in-flight poll operations, drains accepted events and only then finalizes.
-- [ ] Remove the 1.5-second "join and hope" behavior. If a bounded shutdown deadline is used, timeout must result in an explicit INCOMPLETE state, never a false successful finalization.
-- [ ] Make repeated/concurrent stop requests join the same finalization result; never run two independent finalizers.
-- [ ] Close/flush every writer even when another writer fails. Attempt each resource cleanup independently and aggregate errors rather than aborting at the first exception.
-- [ ] Finalize in an explicit order: stop admission → stop producers → drain queue → flush/close all owned writers → collect errors → write final metadata/manifest/status → release wakelock/service resources.
-- [ ] Generate Manifest.csv only from a quiescent, finalized writer/file snapshot. Clearly distinguish persisted bytes from in-memory row counters.
+
+**P0-A.2 implementation status (2026-12-31):** implemented in [`RecordingLifecycle.kt`](https://github.com/Niko-Iwamura/sensorlogger/blob/rebuild-v3.1-parity/app/src/main/java/com/zcode/sensorlogger/core/RecordingLifecycle.kt) and [`RecordingService.kt`](https://github.com/Niko-Iwamura/sensorlogger/blob/rebuild-v3.1-parity/app/src/main/java/com/zcode/sensorlogger/core/RecordingService.kt). The lifecycle lock serializes event admission with STOPPING; one FIFO executor now handles sensor, Location, polled, root-channel, annotation and periodic-flush work. Producer values are copied before dispatch. Stop closes admission first, unregisters listeners and cancels polling, then a background finalizer waits for the poller’s actual exit and for the accepted event queue to terminate before flushing/closing writers or generating Metadata.csv/Manifest.csv. The prior 1.5-second join is removed without blocking the main looper. Duplicate stop requests attach to the same finalization completion. Event-task and writer errors produce an incomplete marker instead of a false successful status.
+
+Validation: [Android debug build + JVM tests #174](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52817268726) passed on commit `2a76d7679b0377300d600523bf1a9528fa60332a`; latest [run #175](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52817365325) passed `clean testDebugUnitTest assembleDebug` on commit `07d8a42b21ac91ffbc74db94966bb8dbde374d0d`. New host tests cover FIFO ordering, rejection after STOPPING, a blocked accepted event preventing queue termination, and event-failure retention. No physical Android recording/device test has been run. P0-A remains open for first-event durability, bounded/backpressure policy, service-level producer/failure fixtures and full lifecycle validation.
+
+- [x] Route existing SensorEvent, Location, polled values, root-channel results, annotation and periodic flush through one serialized coordinator/ordered writer executor. Callbacks submit copied/timestamped events; only the queue worker performs writer operations.
+- [ ] Integrate checkpoint boundary/finalization operations with the same serialized coordinator when P0-B is implemented.
+- [x] Add an admission gate and producer-quiescence barrier. STOPPING atomically rejects new events; listeners are unregistered; future polling is cancelled; the finalizer waits for the in-flight poller and drains accepted queue work before touching writers.
+- [x] Remove the 1.5-second "join and hope" behavior. The finalizer waits for actual poller termination off the main looper; it does not proceed to close/manifest on a timed-out join.
+- [x] Make repeated/concurrent stop requests share one finalization result; duplicate requests attach completion callbacks instead of running another finalizer.
+- [x] Close/flush every owned writer even when another writer fails. Each writer is attempted independently and failures are aggregated.
+- [x] Finalize in the established order: close admission → stop/unregister producers and release the recording wakelock → await poller quiescence → drain queue → flush/close owned writers → collect errors → write final metadata/manifest/status → release foreground/service resources.
+- [x] Generate Manifest.csv only after the producer and event-queue barriers and writer close attempts; include the full owned-writer snapshot, including rejected sources.
 - [ ] Attempt all source/media/timer/keep-awake/proximity disposers in failure-safe cleanup; await asynchronous finalizers where applicable.
 - [ ] Keep source-registration failures visible in session diagnostics and the UI instead of silently dropping a source.
 
@@ -138,6 +144,8 @@ Validation: [Android debug build + JVM tests #170](https://github.com/Niko-Iwamu
 
 **P0-A host fixtures:**
 
+- [x] Lifecycle queue tests: accepted events run FIFO; submissions after STOPPING are rejected; a blocked accepted event prevents the drain barrier from completing; task exceptions remain visible after drain.
+- [ ] Add a service-level fake-poller fixture proving stop waits for a blocked poll operation and cannot finalize its file/manifest early.
 - [ ] HD-01/02: sensor registration false/exception and Location partial-registration failure close rejected writers and roll back listeners.
 - [ ] HD-03: root denial closes all rejected root writers and keeps manifest/state honest.
 - [ ] HD-04/05: blocked poll + stop proves no finalization while a producer remains active; timeout is visibly incomplete.
