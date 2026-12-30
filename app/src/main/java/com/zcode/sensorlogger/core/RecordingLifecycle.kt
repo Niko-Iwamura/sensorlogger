@@ -116,6 +116,43 @@ internal class RecordingLifecycle<T : Closeable>(private val eventQueueCapacity:
         }
     }
 
+    /**
+     * Admit one producer operation (currently the polled/root sampling pass).
+     * STOPPING closes this gate under the same lock as event admission.
+     */
+    fun beginProducer(): Boolean = synchronized(lock) {
+        if (!producerAdmissionOpen ||
+            (currentPhase != RecordingPhase.STARTING && currentPhase != RecordingPhase.RECORDING)
+        ) {
+            return@synchronized false
+        }
+        activeProducers++
+        true
+    }
+
+    /** Must be called from finally for every successful beginProducer(). */
+    fun endProducer() = synchronized(lock) {
+        check(activeProducers > 0) { "endProducer called without a matching beginProducer" }
+        activeProducers--
+        (lock as java.lang.Object).notifyAll()
+    }
+
+    /** Wait until every producer admitted before STOPPING has left its critical work section. */
+    fun awaitProducersQuiescent(timeout: Long, unit: TimeUnit): Boolean {
+        var remainingNanos = unit.toNanos(timeout)
+        val deadline = System.nanoTime() + remainingNanos
+        synchronized(lock) {
+            while (activeProducers > 0) {
+                if (remainingNanos <= 0L) return false
+                val millis = remainingNanos / 1_000_000L
+                val nanos = (remainingNanos % 1_000_000L).toInt()
+                (lock as java.lang.Object).wait(millis, nanos)
+                remainingNanos = deadline - System.nanoTime()
+            }
+            return true
+        }
+    }
+
     /** First exception thrown by an accepted event, observed after queue drain. */
     fun eventFailure(): Throwable? = synchronized(lock) { firstEventFailure }
 

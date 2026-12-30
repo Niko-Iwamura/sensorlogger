@@ -220,8 +220,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var tick = 0
     private val poller = object : Runnable {
         override fun run() {
-            pollPolledSensors()
-            if (tick++ % 2 == 0) pollRootChannels()
+            if (!recordingLifecycle.beginProducer()) return
+            try {
+                pollPolledSensors()
+                if (tick++ % 2 == 0) pollRootChannels()
+            } finally {
+                recordingLifecycle.endProducer()
+            }
             pollHandler?.postDelayed(this, 1000)
         }
     }
@@ -648,10 +653,19 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             pollThread = null
             pollHandler = null
 
-            // All producers are now stopped. The lifecycle executor was shut
-            // down atomically with STOPPING and drains every previously accepted
-            // callback before any finalizer touches a writer. Preserve interrupts
-            // without allowing one to bypass the queue barrier.
+            // STOPPING closes producer admission. Prove no producer remains in
+            // its sampling pass before allowing the writer queue to drain/finalize.
+            var producersQuiescent = false
+            while (!producersQuiescent) {
+                try {
+                    producersQuiescent = recordingLifecycle.awaitProducersQuiescent(1, TimeUnit.DAYS)
+                } catch (_: InterruptedException) {
+                    interrupted = true
+                }
+            }
+
+            // The lifecycle executor was shut down atomically with STOPPING and
+            // drains every previously accepted callback before any finalizer touches a writer.
             var drained = false
             while (!drained) {
                 try {
