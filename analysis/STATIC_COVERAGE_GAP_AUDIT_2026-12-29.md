@@ -1,15 +1,26 @@
 # Static coverage gap audit — original Sensor Logger 1.72
 
-**Audit date:** 2026-12-30 (refreshed; filename retained for link stability)  
+**Audit date:** 2026-12-31 (refreshed; filename retained for link stability)  
 **Audited branch:** `inspect-original-apks`  
-**Audited HEAD:** `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`  
+**Audited HEAD:** `adea42415080e9c874105ccde5629a4bef20575e`  
 **Target:** Android Sensor Logger 1.72 only.
 
 ## Executive result
 
-The repository has broad static coverage. The branch tree contains **396 files under `analysis/`, including 113 Markdown reports** plus source extracts, generated traces, scripts, Smali and build evidence. The main status/TODO/index and the substantive reports for acquisition, recording, persistence, settings, navigation, processing, BLE, media, export and Android lifecycle were reviewed; large generated HBC/Smali dumps were inspected through targeted source windows rather than read byte-for-byte.
+The repository has broad static coverage. The current branch tree contains **564 files under `analysis/`, including 126 Markdown reports** plus source extracts, generated traces, scripts, Smali and build evidence. The main status/TODO/index and the substantive reports for acquisition, recording, persistence, settings, navigation, processing, BLE, media, export, route handling and Android lifecycle were reviewed; large generated HBC/Smali dumps were inspected through targeted source windows rather than read byte-for-byte.
 
 The important result is not “start the APK analysis again.” The focused Settings investigations ST-01 through ST-06 have now all reached **STATIC CLOSED**. There is no identified open control-to-effect static-analysis gap in the current local Android 1.72 scope. The remaining work is original-app runtime validation, one clipboard payload/persistence round-trip, rebuild implementation and evidence maintenance; those must not be relabeled as missing static analysis.
+
+## Delta since the previous audited HEAD
+
+The previous audit was pinned to `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`. GitHub comparison shows **91 commits** through the reviewed source snapshot `adea42415080e9c874105ccde5629a4bef20575e`. Their substantive analysis changes were reconciled by scope rather than treating every generated/documentation commit as a new reverse-engineering gap:
+
+- The P0-A/P0-B/P0-D reports and reproducible Actions checks refine the **rebuild** writer ownership, partial Location-registration rollback, poller/stop barrier, first-event flush window, checkpoint/segment absence and deterministic failure fixture requirements. They do not create missing original-app static-analysis work.
+- The Settings setter-alias census joins visible controls to their real state setters. The seven Combined CSV/Parquet values were found to be draft-state saves, not missing setter paths.
+- The 1.72 GeoJSON DocumentPicker path is now closed against actual bundled Smali. The integrated [native acquisition workflow run #204](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52810032812) passed syntax preflight, APK extraction, cross-package helper retention, assertions, artifact upload and generated evidence commits. The retained [native picker trace](DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md) plus [Route Editor report](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md) establish: positive provider `_size` becomes a boxed `Long`; a present-but-SQL-null value remains null; an absent `_size` column is not guarded before `Cursor.isNull(-1)`; `k72` exposes the nullable `DocumentInfo.getSize()` result as the `size` property; cache-copy preserves the provider value rather than recomputing file length; and the GeoJSON importer compares `asset.size` against its null-initialized point-selection state slot.
+- The native extraction run is a reproducible **static evidence check**, not an original-app DocumentsProvider/device fixture. The shared record-to-JavaScript serializer's null-versus-omitted representation is deliberately not claimed as resolved.
+
+The focused Settings conclusions ST-01 through ST-06 remain STATIC CLOSED. The DocumentPicker/GeoJSON source path is an additional static closure; no new open control-to-effect static-analysis gap was identified in the in-scope Android 1.72 application.
 
 ### Coverage already substantially closed
 
@@ -22,6 +33,7 @@ The important result is not “start the APK analysis again.” The focused Sett
 | Annotations and tags | Substantially closed | Annotation file/event path and automatic orientation-reset event; TagsScreen single/bulk semantics, vocabulary, tri-state normalization, duplicate handling and removal confirmation are traced. |
 | Rule Engine and Sensor Zoo | Substantially closed | Local rule condition/action semantics, recording-time evaluation, Sensor Zoo category/filter inventory, parameters, enablers, requirement checks and event-pipeline order are documented. |
 | Location and timekeeping | Substantially closed | Location default/frequency path and native provider routing, cloaking, NTP request/offset logic and timestamp correction are traced. |
+| Route Editor / GeoJSON import | Static source path closed / runtime provider behavior open | GeoJSON formats/parser, route setter, Route Editor size-check state-slot collision, and native DocumentPicker `m72` query → nullable `DocumentInfo.size` → `k72` record-property path are documented. Actual DocumentsProvider results, shared JS serializer null-versus-omitted representation and visible import/route outcomes remain runtime fixtures. |
 | BLE source/decoder pipeline | STATIC CLOSED / RUNTIME OPEN | Raw, metadata and decoded streams, timestamps, decoder loading, scan argument/timeout, GATT Device Info producer/native bridge/mode gate and teardown are documented. Physical service reads, disconnects and mode timing remain runtime work. |
 | Camera and microphone | Substantially closed statically | Camera configuration/prop delivery, photo/video/snapshot flash mapping, media persistence and Microphone recorder creation/checkpoint restart are documented. Physical device/session behavior remains open. |
 | Exports | Substantially closed statically | Format matrix, JSON/SQLite/XLSX/KML/Combined CSV/Parquet contracts, filename options, preference handoff, advanced settings entry routes and ZIP temp/final closure are documented. Runtime output and destination behavior remain open. |
@@ -128,7 +140,7 @@ These items need an original device, controlled fixture or platform behavior; mo
 - BLE scan timing/OEM behavior, real GATT service/device information, decoder callback timing and disconnect failures.
 - Camera session/flash/torch hardware results, microphone output validity and media finalization.
 - Boot broadcast/activity launch, foreground-service behavior, Keep Awake/proximity behavior and visual UI geometry/gestures.
-- Export byte fixtures, ZIP collision/failure cleanup, filesystem move results, document-picker behavior and cross-reader compatibility.
+- Export byte fixtures, ZIP collision/failure cleanup, filesystem move results, actual DocumentsProvider metadata behavior, shared JS serializer null-versus-omitted representation, picker errors and GeoJSON import/route outcomes; plus cross-reader compatibility.
 
 The existing RT-01 capture protocol is a device-test aid; GitHub Actions syntax/ShellCheck success is not a phone test.
 
