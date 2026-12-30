@@ -61,6 +61,19 @@ class RecordingsRepositoryRecoveryTest {
     }
 
     @Test
+    fun mediaOnlyFolderDoesNotSatisfyCsvRecoveryPredicate() {
+        val root = Files.createTempDirectory("sensorlogger-media-only").toFile()
+        try {
+            val recording = File(root, "2023-11-14_22-13-20").apply { mkdirs() }
+            File(recording, "Camera.mp4").writeBytes(byteArrayOf(0, 1, 2))
+
+            assertFalse(RecordingsRepository.isRecordingCandidate(recording))
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
     fun nestedOnlyCsvDoesNotQualify() {
         val root = Files.createTempDirectory("sensorlogger-nested-only").toFile()
         try {
