@@ -38,6 +38,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 
 /** Live state the UI polls, like the original's logger screen. */
 object RecordingState {
@@ -95,6 +96,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private val handler = Handler(Looper.getMainLooper())
     private var pollThread: HandlerThread? = null
     private var pollHandler: Handler? = null
+    private val finalizationCallbacks = mutableListOf<() -> Unit>()
     private val rowTotal: Long get() = RecordingState.rows.values.sum()
 
     /**
@@ -115,26 +117,67 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     /** Stop sampling with a source but retain lifecycle ownership for diagnostics/final inventory. */
     private fun rejectWriter(key: String) {
-        writers.remove(key)?.close()
+        val rejected = writers.remove(key) ?: return
+        // Queue the close behind every earlier accepted row for this writer.
+        // If admission has already closed, the finalizer owns the close instead.
+        recordingLifecycle.dispatchEvent { rejected.close() }
+    }
+
+    private fun enqueueRow(
+        key: String,
+        values: List<String>,
+        measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
+    ) {
+        val target = writers[key] ?: return
+        val immutableValues = values.toList()
+        recordingLifecycle.dispatchEvent {
+            target.writeRow(immutableValues, measurementElapsedNs)
+            row(key)
+        }
+    }
+
+    private fun enqueueValues(
+        key: String,
+        values: List<Double>,
+        measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
+    ) {
+        val target = writers[key] ?: return
+        val immutableValues = values.toList()
+        recordingLifecycle.dispatchEvent {
+            target.write(immutableValues, measurementElapsedNs)
+            row(key)
+        }
     }
 
     private val flusher = object : Runnable {
         override fun run() {
-            writers.values.forEach { it.flush() }
-            val failed = writers.values.firstNotNullOfOrNull { it.ioFailure }
-            if (failed != null) {
-                android.util.Log.e("RecordingService", "Stopping recording after a CSV write failure", failed)
-                Toast.makeText(
-                    this@RecordingService,
-                    "Recording stopped: storage write failed (${failed.message ?: failed.javaClass.simpleName}).",
-                    Toast.LENGTH_LONG,
-                ).show()
-                stopRecording()
-                stopSelf()
-                return
+            val accepted = recordingLifecycle.dispatchEvent {
+                val owned = recordingLifecycle.ownedWriters().map { it.second }
+                owned.forEach { it.flush() }
+                val writerFailure = owned.firstNotNullOfOrNull { it.ioFailure }
+                val eventFailure = recordingLifecycle.eventFailure()
+                handler.post {
+                    if (recordingLifecycle.phase != RecordingPhase.RECORDING) return@post
+                    val failure = writerFailure ?: eventFailure
+                    if (failure != null) {
+                        android.util.Log.e(
+                            "RecordingService",
+                            "Stopping recording after a CSV/event failure",
+                            failure,
+                        )
+                        Toast.makeText(
+                            this@RecordingService,
+                            "Recording stopped: storage write failed (${failure.message ?: failure.javaClass.simpleName}).",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                        stopRecording { stopSelf() }
+                    } else {
+                        updateNotification()
+                        handler.postDelayed(this, 1000)
+                    }
+                }
             }
-            updateNotification()
-            handler.postDelayed(this, 1000)
+            if (!accepted) return
         }
     }
 
@@ -157,8 +200,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
-                stopRecording()
-                stopSelf(startId)
+                stopRecording { stopSelf(startId) }
                 return START_NOT_STICKY
             }
             ACTION_ANNOTATE -> {
@@ -173,14 +215,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     try {
                         startInForeground(wantsLocation)
                         if (!startRecording()) {
-                            stopRecording()
-                            stopSelf(startId)
+                            stopRecording { stopSelf(startId) }
                             return START_NOT_STICKY
                         }
                     } catch (error: Exception) {
                         android.util.Log.e("RecordingService", "Could not start recording", error)
-                        try { stopRecording(startFailure = error) } catch (_: Exception) {}
-                        stopSelf(startId)
+                        stopRecording(startFailure = error) { stopSelf(startId) }
                         return START_NOT_STICKY
                     }
                 }
@@ -349,7 +389,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private fun annotate(tag: String?) {
         val text = tag?.trim().orEmpty()
         if (text.isEmpty()) return
-        annotationWriter?.writeRow(listOf(text.replace('\n', ' ').replace('\r', ' '), "0"))
+        val target = annotationWriter ?: return
+        val values = listOf(text.replace('\n', ' ').replace('\r', ' '), "0")
+        val timestamp = SystemClock.elapsedRealtimeNanos()
+        recordingLifecycle.dispatchEvent { target.writeRow(values, timestamp) }
     }
 
     private fun startInForeground(wantsLocation: Boolean) {
@@ -447,12 +490,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                         val bm = getSystemService(BATTERY_SERVICE) as BatteryManager
                         val currentUa = bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
                         val powerSave = (getSystemService(POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode
-                        writers[key]?.writeRow(listOf(
+                        enqueueRow(key, listOf(
                             (level.toDouble() / scale).toString(), state, powerSave.toString(),
                             String.format(java.util.Locale.US, "%.3f", voltageMv / 1000.0),
                             if (currentUa == Long.MIN_VALUE) "" else String.format(java.util.Locale.US, "%.3f", currentUa / 1_000_000.0),
                             health))
-                        row(key)
                     }
                 }
                 SensorCatalog.BATTERY_TEMP -> {
@@ -460,15 +502,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     val temperatureTenthsC = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
                         ?: Int.MIN_VALUE
                     if (temperatureTenthsC != Int.MIN_VALUE) {
-                        writers[key]?.write(listOf(temperatureTenthsC / 10.0))
-                        row(key)
+                        enqueueValues(key, listOf(temperatureTenthsC / 10.0))
                     }
                 }
                 SensorCatalog.BRIGHTNESS -> {
                     try {
                         val b = Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS)
-                        writers[key]?.write(listOf((b / 255.0).coerceIn(0.0, 1.0)))
-                        row(key)
+                        enqueueValues(key, listOf((b / 255.0).coerceIn(0.0, 1.0)))
                     } catch (_: Settings.SettingNotFoundException) {
                     } catch (_: SecurityException) {
                     }
@@ -505,8 +545,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 null
             }
             if (values != null) {
-                writers[key]?.writeRow(values)
-                row(key)
+                enqueueRow(key, values)
             }
         }
     }
@@ -515,30 +554,36 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.rows[key] = (RecordingState.rows[key] ?: 0L) + 1
     }
 
-    private fun stopRecording(startFailure: Exception? = null) {
-        // Only one caller owns finalization. A duplicate stop while another caller
-        // is already finalizing must not run a second metadata/close sequence.
+    private fun stopRecording(
+        startFailure: Exception? = null,
+        onComplete: (() -> Unit)? = null,
+    ) {
+        // This method is called on the service main thread. The lifecycle lock
+        // closes event admission before any producer is unregistered or cancelled.
+        if (onComplete != null) finalizationCallbacks += onComplete
         if (!recordingLifecycle.beginStopping()) {
             if (recordingLifecycle.phase == RecordingPhase.STOPPING) return
             removeForeground()
+            val callbacks = finalizationCallbacks.toList()
+            finalizationCallbacks.clear()
+            callbacks.forEach { it() }
             return
         }
 
-        handler.removeCallbacksAndMessages(null)
+        RecordingState.running = false
+        handler.removeCallbacks(flusher)
+
         val pt = pollThread
         if (pt != null) {
             pollHandler?.removeCallbacksAndMessages(null)
             pt.quitSafely()
-            try {
-                pt.join(1500)
-            } catch (_: InterruptedException) {
-                Thread.currentThread().interrupt()
-            }
-            pollThread = null
-            pollHandler = null
         }
-        try { sensorManager.unregisterListener(this) } catch (_: Exception) {}
-        try { locationManager.removeUpdates(this) } catch (_: Exception) {}
+        try { sensorManager.unregisterListener(this) } catch (error: Exception) {
+            android.util.Log.w("RecordingService", "Could not unregister sensor listeners", error)
+        }
+        try { locationManager.removeUpdates(this) } catch (error: Exception) {
+            android.util.Log.w("RecordingService", "Could not remove location listeners", error)
+        }
         try {
             if (wakeLock?.isHeld == true) wakeLock?.release()
         } catch (error: Exception) {
@@ -547,75 +592,126 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             wakeLock = null
         }
 
-        val d = dir
+        val directory = dir
         val ownedWriters = recordingLifecycle.ownedWriters()
-        // A setup exception must never turn a partially created directory into a
-        // successful recording merely because its opened writers closed cleanly.
-        var finalizationFailure: Exception? = startFailure
+        val finalizer = Thread({
+            var failure: Throwable? = startFailure
 
-        // Close every writer ever opened for this session, not only the writers
-        // still accepting samples. Rejected sensor/location/root writers remain
-        // owned here after being removed from the active source map.
-        ownedWriters.forEach { (_, writer) ->
-            try {
-                writer.flush()
-            } catch (error: Exception) {
-                if (finalizationFailure == null) finalizationFailure = error
+            // Do not block the main looper. The poller may be inside a bounded
+            // root command; wait for its actual exit before inspecting writers.
+            if (pt != null) {
+                var interrupted = false
+                while (pt.isAlive) {
+                    try {
+                        pt.join()
+                    } catch (_: InterruptedException) {
+                        interrupted = true
+                    }
+                }
+                if (interrupted) Thread.currentThread().interrupt()
             }
-        }
-        ownedWriters.forEach { (_, writer) ->
-            try {
-                writer.close()
-            } catch (error: Exception) {
-                if (finalizationFailure == null) finalizationFailure = error
-            }
-        }
+            pollThread = null
+            pollHandler = null
 
-        // Snapshot the manifest only after every owned writer has had its close
-        // attempt, so row/byte values are not intentionally sampled pre-close.
-        if (d != null) {
-            try {
-                writeMetadata(d)
-                writeManifest(d, ownedWriters)
-            } catch (error: Exception) {
-                finalizationFailure = finalizationFailure ?: error
-                android.util.Log.e("RecordingService", "Could not finalize recording metadata", error)
+            // All producers are now stopped. The lifecycle executor was shut
+            // down atomically with STOPPING and drains every previously accepted
+            // callback before any finalizer touches a writer.
+            var interruptedWhileDraining = false
+            while (!recordingLifecycle.awaitEventsDrained(1, TimeUnit.DAYS)) {
+                // A one-day wait is practically unbounded, but remains interruptible.
             }
-        }
+            if (Thread.interrupted()) interruptedWhileDraining = true
+            if (interruptedWhileDraining) Thread.currentThread().interrupt()
 
-        val writerFailure = ownedWriters.firstNotNullOfOrNull { it.second.ioFailure }
-        val failure = writerFailure ?: finalizationFailure
-        if (failure != null) {
-            val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
-            RecordingState.outputError = detail
-            if (d != null) {
+            recordingLifecycle.eventFailure()?.let { eventError ->
+                if (failure == null) failure = eventError
+                else failure?.addSuppressed(eventError)
+            }
+
+            // Close all writers independently. Rejected-source writers remain
+            // in the ownership snapshot even though they are absent from writers.
+            ownedWriters.forEach { (_, writer) ->
                 try {
-                    File(d, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n")
-                } catch (markerError: Exception) {
-                    android.util.Log.e("RecordingService", "Could not write incomplete-recording marker", markerError)
+                    writer.flush()
+                } catch (error: Throwable) {
+                    if (failure == null) failure = error else failure?.addSuppressed(error)
                 }
             }
-        }
+            ownedWriters.forEach { (_, writer) ->
+                try {
+                    writer.close()
+                } catch (error: Throwable) {
+                    if (failure == null) failure = error else failure?.addSuppressed(error)
+                }
+            }
 
-        recordingLifecycle.finish(success = d != null && failure == null)
-        writers.clear()
-        defs.clear()
-        sampleRatesUs.clear()
-        samplePeriodsNs.clear()
-        lastSampleElapsedNs.clear()
-        locationDef = null
-        pollDefKeys = emptyList()
-        rootDefKeys = emptyList()
-        rootChecked = false
-        annotationWriter = null
-        RecordingState.running = false
-        RecordingState.startedAt = 0L
-        RecordingState.folderName = null
-        dir = null
-        startedAt = 0L
-        startedElapsedNs = 0L
-        epochOffsetNs = 0L
-        removeForeground()
+            if (directory != null) {
+                try {
+                    writeMetadata(directory)
+                } catch (error: Throwable) {
+                    if (failure == null) failure = error else failure?.addSuppressed(error)
+                    android.util.Log.e("RecordingService", "Could not write final Metadata.csv", error)
+                }
+                try {
+                    writeManifest(directory, ownedWriters)
+                } catch (error: Throwable) {
+                    if (failure == null) failure = error else failure?.addSuppressed(error)
+                    android.util.Log.e("RecordingService", "Could not write final Manifest.csv", error)
+                }
+            }
+
+            val writerFailure = ownedWriters.firstNotNullOfOrNull { it.second.ioFailure }
+            if (writerFailure != null) {
+                if (failure == null) failure = writerFailure
+                else if (failure !== writerFailure) failure?.addSuppressed(writerFailure)
+            }
+            if (failure != null) {
+                val detail = "Recording is incomplete: ${failure!!.javaClass.simpleName}: ${failure!!.message ?: "recording finalization failure"}"
+                RecordingState.outputError = detail
+                if (directory != null) {
+                    try {
+                        File(directory, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n")
+                    } catch (markerError: Exception) {
+                        android.util.Log.e("RecordingService", "Could not write incomplete-recording marker", markerError)
+                    }
+                }
+            }
+
+            val succeeded = directory != null && failure == null
+            handler.post {
+                recordingLifecycle.finish(success = succeeded)
+                writers.clear()
+                defs.clear()
+                sampleRatesUs.clear()
+                samplePeriodsNs.clear()
+                lastSampleElapsedNs.clear()
+                locationDef = null
+                pollDefKeys = emptyList()
+                rootDefKeys = emptyList()
+                rootChecked = false
+                annotationWriter = null
+                RecordingState.startedAt = 0L
+                RecordingState.folderName = null
+                dir = null
+                startedAt = 0L
+                startedElapsedNs = 0L
+                epochOffsetNs = 0L
+                removeForeground()
+
+                val callbacks = finalizationCallbacks.toList()
+                finalizationCallbacks.clear()
+                callbacks.forEach { callback ->
+                    try {
+                        callback()
+                    } catch (error: Exception) {
+                        android.util.Log.e("RecordingService", "Stop completion callback failed", error)
+                    }
+                }
+            }
+        }, "sensorlogger-recording-finalizer").apply {
+            isDaemon = true
+            start()
+        }
     }
 
     private fun removeForeground() {
@@ -707,8 +803,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     @Suppress("DEPRECATION")
     override fun onTimeout(startId: Int, fgsType: Int) {
         // Defensive cleanup for any legacy dataSync start on Android 15+.
-        stopRecording()
-        stopSelf(startId)
+        stopRecording { stopSelf(startId) }
     }
 
     override fun onDestroy() {
@@ -723,18 +818,27 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     // ---- SensorEventListener ----
 
     override fun onSensorChanged(event: SensorEvent) {
-        // One hardware sample may feed multiple logical streams (Magnetometer
-        // and Compass). Apply each descriptor's own 5%-early throttle.
+        // Copy values before leaving the Android callback: SensorEvent.values is
+        // owned/reused by the framework. Accepted samples are then written FIFO.
+        val eventWrites = mutableListOf<Triple<String, List<Double>, Long>>()
         val targets = defs.values.filter { it.sensorType == event.sensor.type }
         for (def in targets) {
-            val writer = writers[def.key] ?: continue
+            if (writers[def.key] == null) continue
             val periodNs = samplePeriodsNs[def.key] ?: 0L
             val previous = lastSampleElapsedNs[def.key]
             if (periodNs > 0L && previous != null && event.timestamp - previous < periodNs) continue
             lastSampleElapsedNs[def.key] = event.timestamp
-            val values = SensorCatalog.eventValues(def, event.values)
-            writer.write(values, event.timestamp)
-            row(def.key)
+            eventWrites += Triple(def.key, SensorCatalog.eventValues(def, event.values).toList(), event.timestamp)
+        }
+        if (eventWrites.isNotEmpty()) {
+            recordingLifecycle.dispatchEvent {
+                eventWrites.forEach { (key, values, timestamp) ->
+                    writers[key]?.let { target ->
+                        target.write(values, timestamp)
+                        row(key)
+                    }
+                }
+            }
         }
     }
 
@@ -765,21 +869,22 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             location.longitude,
             SelectionStore.locationCloakingMode(this),
         )
-        writer.writeRow(
-            listOf(
-                coordinates.latitude?.toString().orEmpty(),
-                coordinates.longitude?.toString().orEmpty(),
-                location.altitude.toString(),
-                vAcc.toString(),
-                hAcc.toString(),
-                location.speed.toString(),
-                sAcc.toString(),
-                location.bearing.toString(),
-                bAcc.toString(),
-            ),
-            location.elapsedRealtimeNanos,
+        val values = listOf(
+            coordinates.latitude?.toString().orEmpty(),
+            coordinates.longitude?.toString().orEmpty(),
+            location.altitude.toString(),
+            vAcc.toString(),
+            hAcc.toString(),
+            location.speed.toString(),
+            sAcc.toString(),
+            location.bearing.toString(),
+            bAcc.toString(),
         )
-        row(def.key)
+        val timestamp = location.elapsedRealtimeNanos
+        recordingLifecycle.dispatchEvent {
+            writer.writeRow(values, timestamp)
+            row(def.key)
+        }
     }
 
     @Deprecated("Deprecated in Java")
