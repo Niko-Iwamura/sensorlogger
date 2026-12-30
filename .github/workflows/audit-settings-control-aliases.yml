@@ -1,0 +1,53 @@
+name: Audit original Settings control setter aliases
+
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'analysis/audit_settings_control_aliases.py'
+      - 'analysis/SETTINGS_CONTROL_ALIAS_CLOSURE_1.72.md'
+      - '.github/workflows/audit-settings-control-aliases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: settings-control-alias-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to latest analysis branch tip
+        run: |
+          git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+          git checkout -B inspect-original-apks refs/remotes/origin/inspect-original-apks
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate original 1.72 Settings alias report
+        run: python analysis/audit_settings_control_aliases.py
+
+      - name: Commit generated evidence report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/SETTINGS_CONTROL_ALIAS_CLOSURE_1.72.md
+          if git diff --cached --quiet; then
+            echo "Generated report is unchanged."
+          else
+            git commit -m "analysis: close original Settings setter aliases"
+            git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+            git rebase refs/remotes/origin/inspect-original-apks
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
