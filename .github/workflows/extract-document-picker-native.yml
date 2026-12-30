@@ -1,0 +1,77 @@
+name: Extract original 1.72 Expo DocumentPicker Smali
+
+on:
+  push:
+    branches: [inspect-original-apks]
+    paths:
+      - 'analysis/extract_document_picker_native_1_72.py'
+      - 'analysis/ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md'
+      - '.github/workflows/extract-document-picker-native.yml'
+      - 'Sensor Logger \\[1.72\\].zip.7z.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: document-picker-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to latest analysis branch tip
+        run: |
+          git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+          git checkout -B inspect-original-apks refs/remotes/origin/inspect-original-apks
+
+      - name: Install APK extraction tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full unzip apktool
+
+      - name: Extract and decode original 1.72 base APK
+        run: |
+          set -euo pipefail
+          mkdir -p output/archive172 output/payload172
+          7z t "Sensor Logger [1.72].zip.7z.001"
+          7z x "Sensor Logger [1.72].zip.7z.001" -ooutput/archive172 -y -bd
+          find output/archive172 -type f -iname '*.zip' -print0 | while IFS= read -r -d '' z; do unzip -o "$z" -d output/payload172 >/dev/null; done
+          test -f output/payload172/base.apk
+          apktool d -f -r -o "$RUNNER_TEMP/apktool-1.72" output/payload172/base.apk
+
+      - name: Extract DocumentPicker classes and analyze size metadata
+        run: |
+          python3 analysis/extract_document_picker_native_1_72.py \
+            --decoded-apk "$RUNNER_TEMP/apktool-1.72" \
+            --output-root output/document-picker-native/1.72
+
+      - name: Upload native DocumentPicker evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensorlogger-1.72-document-picker-smali
+          path: output/document-picker-native/1.72/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit retained native source and report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p analysis/original-apk-1.72/native-smali/document-picker
+          cp -a output/document-picker-native/1.72/. analysis/original-apk-1.72/native-smali/document-picker/
+          cp output/document-picker-native/1.72/DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md analysis/DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md
+          git add analysis/original-apk-1.72/native-smali/document-picker analysis/DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md
+          if ! git diff --cached --quiet; then
+            git commit -m "analysis: retain 1.72 DocumentPicker native source"
+            git fetch origin refs/heads/inspect-original-apks:refs/remotes/origin/inspect-original-apks
+            git rebase refs/remotes/origin/inspect-original-apks
+            git push origin HEAD:refs/heads/inspect-original-apks
+          fi
