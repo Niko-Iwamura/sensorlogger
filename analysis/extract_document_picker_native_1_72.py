@@ -41,6 +41,35 @@ def main() -> None:
             shutil.copy2(source, dest)
             classes.append(dest)
 
+    # Retain cross-package callers before validating the helper classes below.\n    # The DocumentPicker models live under expo/modules/documentpicker, but R8\n    # places the provider-query and JS record-mapping helpers elsewhere in DEX.\n    global_pattern = re.compile(
+        r"DocumentInfo;->|DocumentPickerResult;->|OpenableColumns|COLUMN_SIZE|"
+        r"getColumnIndex|getLong|ContentResolver;->query|const-string[^\n]*['\"]size['\"]",
+        re.IGNORECASE,
+    )
+    global_hits: list[tuple[str, int, str]] = []
+    referenced_sources: set[pathlib.Path] = set()
+    for root in decoded.glob("smali*"):
+        for source in sorted(root.rglob("*.smali")):
+            for line_no, line in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if global_pattern.search(line):
+                    global_hits.append((str(source.relative_to(decoded)), line_no, line.strip()))
+                    if ("DocumentInfo;->" in line or "DocumentPickerResult;->" in line
+                            or ("->size:Ljava/lang/Long;" in line and "documentpicker" in str(source).lower())):
+                        referenced_sources.add(source)
+    cross_package_dir = output / "cross-package"
+    cross_package_dir.mkdir(parents=True, exist_ok=True)
+    copied_cross_paths = []
+    for source in sorted(referenced_sources):
+        relative = source.relative_to(decoded)
+        dest = cross_package_dir / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, dest)
+        copied_cross_paths.append(str(relative))
+    global_index = output / "DOCUMENT_PICKER_GLOBAL_REFERENCE_INDEX.txt"
+    global_index.write_text(
+        "\n".join(f"{p}:{line_no}: {text}" for p, line_no, text in global_hits) + "\n",
+        encoding="utf-8",
+    )
     model_candidates = list(output.rglob("DocumentInfo.smali"))
     m72_candidates = list(output.rglob("m72.smali"))
     k72_candidates = list(output.rglob("k72.smali"))
@@ -90,35 +119,6 @@ def main() -> None:
         re.IGNORECASE,
     )
     hits: list[tuple[str, int, str]] = []
-    global_pattern = re.compile(
-        r"DocumentInfo;->|DocumentPickerResult;->|OpenableColumns|COLUMN_SIZE|"
-        r"getColumnIndex|getLong|ContentResolver;->query|const-string[^\n]*['\"]size['\"]",
-        re.IGNORECASE,
-    )
-    global_hits: list[tuple[str, int, str]] = []
-    referenced_sources: set[pathlib.Path] = set()
-    for root in decoded.glob("smali*"):
-        for source in sorted(root.rglob("*.smali")):
-            for line_no, line in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                if global_pattern.search(line):
-                    global_hits.append((str(source.relative_to(decoded)), line_no, line.strip()))
-                    if ("DocumentInfo;->" in line or "DocumentPickerResult;->" in line
-                            or ("->size:Ljava/lang/Long;" in line and "documentpicker" in str(source).lower())):
-                        referenced_sources.add(source)
-    cross_package_dir = output / "cross-package"
-    cross_package_dir.mkdir(parents=True, exist_ok=True)
-    copied_cross_paths = []
-    for source in sorted(referenced_sources):
-        relative = source.relative_to(decoded)
-        dest = cross_package_dir / relative
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, dest)
-        copied_cross_paths.append(str(relative))
-    global_index = output / "DOCUMENT_PICKER_GLOBAL_REFERENCE_INDEX.txt"
-    global_index.write_text(
-        "\n".join(f"{p}:{line_no}: {text}" for p, line_no, text in global_hits) + "\n",
-        encoding="utf-8",
-    )
     descriptors = []
     method_rows = []
     for path in classes:
