@@ -43,6 +43,39 @@ internal fun resolveRecordingStatus(
 enum class SortMode { NEWEST, OLDEST, LONGEST, SHORTEST, NAME_AZ, NAME_ZA }
 
 /**
+ * Deduplicate the same recording directory when it appears under more than one
+ * discovery root (for example app-private and legacy external paths).
+ */
+internal fun deduplicateRecordingDirectories(directories: List<File>): List<File> =
+    directories.distinctBy { directory ->
+        try {
+            directory.canonicalPath
+        } catch (_: Exception) {
+            directory.absolutePath
+        }
+    }
+
+/**
+ * Load independently so one unreadable/corrupt folder does not hide every other
+ * recording from the Records screen. Callers receive each per-folder error.
+ */
+internal fun <T> loadRecordingDirectoriesIndependently(
+    directories: List<File>,
+    loader: (File) -> T,
+    onError: (File, Exception) -> Unit,
+): List<T> {
+    val loaded = ArrayList<T>(directories.size)
+    directories.forEach { directory ->
+        try {
+            loaded += loader(directory)
+        } catch (error: Exception) {
+            onError(directory, error)
+        }
+    }
+    return loaded
+}
+
+/**
  * Reads original version-3 Metadata.csv plus a rebuild-local sidecar.
  * The sidecar keeps display names, tags and derived catalogue fields out of
  * the original-format metadata file.
@@ -64,15 +97,24 @@ object RecordingsRepository {
         // Also scan the previous external-files/Recordings location so upgrades
         // do not make recordings created by earlier rebuilds disappear.
         val roots = listOf(context.filesDir, root(context), File(context.filesDir, "Recordings"))
-        val dirs = roots.flatMap { base ->
-            base.listFiles { child ->
-                isRecordingCandidate(child)
-            }?.toList().orEmpty()
-        }.distinctBy { dir ->
-            try { dir.canonicalPath } catch (_: Exception) { dir.absolutePath }
-        }
+        val dirs = deduplicateRecordingDirectories(
+            roots.flatMap { base ->
+                base.listFiles { child -> isRecordingCandidate(child) }?.toList().orEmpty()
+            },
+        )
+        val recordings = loadRecordingDirectoriesIndependently(
+            directories = dirs,
+            loader = ::load,
+            onError = { directory, error ->
+                android.util.Log.w(
+                    "RecordingsRepository",
+                    "Skipping unreadable recording directory: ${directory.absolutePath}",
+                    error,
+                )
+            },
+        )
 
-        return dirs.map { load(it) }
+        return recordings
             .filter { tagFilter.isNullOrBlank() || tagFilter in it.tags }
             .sortedWith(
                 when (mode) {
