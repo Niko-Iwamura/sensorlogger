@@ -1,63 +1,79 @@
-# Sensor Logger — v3.1 parity rebuild
+# Sensor Logger — v3.1 native parity rebuild
 
-A native Kotlin + Android Views rebuild. The current implementation began as a UI and local-recording baseline for Sensor Logger 1.71; the active behavior target is Sensor Logger 1.72, as defined in [the feature skeleton](docs/FEATURE_SKELETON.md). This branch is an incomplete rebuild, not full parity. The app package is `com.zcode.sensorlogger`, not the original `com.kelvin.sensorapp`.
+A native Kotlin + Android Views rebuild. The implementation began as a UI/local-recording baseline for Sensor Logger 1.71; the active behavior target is Sensor Logger 1.72. This branch is an incomplete rebuild, not full parity. The app package is `com.zcode.sensorlogger`, not the original `com.kelvin.sensorapp`.
 
-## Feature blueprint\n\nSee [docs/FEATURE_SKELETON.md](docs/FEATURE_SKELETON.md) for the local-only feature inventory, status of the current code, proposed module boundaries, data flow, integrity invariants, priorities and release gates.\n\n## UI structure
+## Current work boards
 
-The five bottom tabs follow the reference app:
+- **[Implementation TODO](docs/IMPLEMENTATION_TODO.md)** — authoritative, prioritized implementation plan for the 1.72 local rebuild.
+- **[Feature skeleton](docs/FEATURE_SKELETON.md)** — target architecture, local feature inventory, domain boundaries and release gates.
+- **[Original APK analysis](https://github.com/Niko-Iwamura/sensorlogger/tree/inspect-original-apks/analysis)** — source-derived behavior and separate original-app runtime validation.
 
-- **Logger** — seven groups: Inertial Sensors, Non-inertial Sensors, Vision, Watch, Other Sensors, Device Properties, and Bluetooth Beacons. Sensor rows expose a switch when the source is implemented, a preview/eye action, and a warning indicator when configuration requires attention. The gear and Start/End Recording controls remain pinned at the bottom.
-- **View Sensor** — chart-first detail view with live values, Description, Important Notes, Setting Shortcuts, units, and a reference action.
-- **All Settings** — a separate destination opened from the Logger gear. The settings hierarchy is represented; individual settings without their original backend are explicitly shown as unavailable.
-- **Recordings** — Select, Cloud, WiFi, and Sort actions, timestamped recording folders, selection actions, a count footer, and recording details.
-- **Studies** — As Participant / As Investigator modes. Cloud join/create actions are placeholders.
-- **Stories** — Stories / Recordings modes and the reference-style empty states.
-- **About** — app identity, version, Lord Kelvin quote, Customise, Upgrades, Resources, References, Support, and Info.
+`docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` are historical 1.71-era investigations. Use them as supporting evidence only where behavior has been rechecked against the 1.72 APK; do not treat their unchecked boxes as the current implementation priority.
 
-Root-interface channels are retained for rooted devices and appear within **Device Properties**, rather than introducing an eighth Logger section.
+## UI structure
 
-## Recording implementation
+The current app shell contains the five reference top-level tabs:
 
-The currently implemented local sources are linear acceleration, gravity, gyroscope, orientation, magnetic field, compass, barometer, location, ambient light, step counter, battery level and temperature, screen brightness, and the optional root-interface channels. Camera, microphone, activity classification, watch transport, and Bluetooth beacon scanning remain unavailable placeholders.
+- **Logger** — seven sensor groups, selection switches, live preview/eye actions, warning state, settings gear and Start/End Recording controls.
+- **View Sensor** — chart-first sensor detail with live values, units and reference information.
+- **All Settings** — a represented settings hierarchy; most controls still need their local backend.
+- **Recordings** — local recording list, sorting, selection, tag filtering, details, export and deletion.
+- **Studies** and **Stories** — visible reference-style shells/placeholders only; cloud/account workflows are out of scope.
+- **About** — app identity, version and reference/support sections.
 
-The local recording service writes one CSV per enabled implemented source, plus `Tags.csv`, `Metadata.csv`, and `Manifest.csv`. Recording folders use local-time names in `yyyy-MM-dd_HH-mm-ss` format. Metadata stores the UTC epoch in milliseconds, UTC recording time, timezone, platform, and app version so sorting remains stable even if the device's timezone later changes. Sensor rows preserve Android's measurement timestamp by converting its monotonic event clock into Unix epoch nanoseconds; `seconds_elapsed` is measured from the recording start and can be negative for buffered samples received after the Start tap.
+Root-interface channels are optional diagnostics in Device Properties. They are not substitutes for normal Android Network, Wi-Fi or Bluetooth beacon sources.
 
-The service promotes itself to the foreground before initializing writers or sensor listeners. The service owns the active-recording state and finalizes writers when recording stops. On Android 14 and later, it declares the `specialUse` foreground-service type for continuous on-device sensor recording, adding the `location` type when location is selected. Android 10–13 use the applicable `dataSync` or `location` type fallback.
+## Recording implementation baseline
 
-**Distribution note:** `specialUse` is intended for ongoing use cases that do not fit a more specific foreground-service category. Google Play distribution may require a foreground-service declaration and review; the manifest subtype describes the sensor-recording use case. Do not remove the subtype or relabel this work as data sync merely to bypass platform limits.
+Implemented local source paths currently include linear acceleration (the current Accelerometer descriptor uses `TYPE_LINEAR_ACCELERATION`), gravity, gyroscope, legacy orientation, magnetic field, compass, barometer, location, ambient light, step counter, battery, battery temperature, brightness and optional root-interface channels. Several of these still differ from the original 1.72 schema or transformation contract; see the [implementation TODO](docs/IMPLEMENTATION_TODO.md).
 
-The app requests the Android 10+ Physical Activity permission when the Step Counter is selected, and requests location/notification permissions when needed.
+The current service creates a UTC `yyyy-MM-dd_HH-mm-ss` directory under app-private `filesDir`. It opens one CSV writer per selected implemented source and creates `Annotation.csv`. On stop it writes `Metadata.csv` and `Manifest.csv`. Recording-level tags, display name, duration and derived catalogue fields are currently stored in `.sensorlogger-local.json`.
 
-## Exports
+**Important current limitations:** Metadata.csv is written at stop rather than at recording start; orphan discovery requires Metadata.csv; the first row is not guaranteed to be flushed before the first one-second flush callback; writer ownership/stop serialization is not yet safe; checkpoints and segments are not implemented. The current service does **not** create `Tags.csv`, despite an older service comment and previous README wording. A compatible Tags.csv export-sidecar lifecycle remains to be implemented.
 
-The recording detail screen exposes the original-style format picker for CSV in ZIP, JSON, Excel Sheets, KML, and SQLite. JSON is a flat array of sensor-tagged rows, grouped by source and sorted by measurement time. SQLite uses one table per sensor plus recording metadata. Excel Sheets writes one worksheet per source, splitting each at 10,000 rows. JSON, SQLite, KML, and Excel exports are streamed or processed in bounded chunks where practical; cached exports are keyed to the source recording and can be cleared from the Recordings footer.
+The writer converts Android monotonic measurement timestamps to Unix epoch nanoseconds and computes `seconds_elapsed` from the recording start anchor. This is a starting implementation, not yet validated for exact 1.72 output or failure behavior.
 
-Combined CSV export is not implemented. The original combines different sensor rates using configurable resampling, upsampling, and downsampling strategies; silently substituting a simplistic timestamp join would produce misleading data. The ZIP contains all files this rebuild actually records, but cannot include camera images or microphone audio because those sources are not implemented.
+## Export implementation baseline
 
-## Deliberate limitations
+Current exporter functions exist for ZIP, JSON, SQLite, KML and Excel-compatible SpreadsheetML. The SpreadsheetML file currently uses a `.xls` extension; it is **not** a real `.xlsx` workbook.
 
-The following integrations are not implemented and are shown as disabled placeholders or explanatory actions: camera capture, microphone capture, activity recognition beyond the platform step counter, Wear OS transport, Bluetooth beacon scanning/decoding, cloud sync, WiFi sharing, studies backend, Stories cloud publishing, and several paid/reference subpages. A placeholder being visible does not mean that its data source is functional.
+Not implemented yet:
 
-The rebuild is not a binary-compatible replacement for the original app. It has a different application ID, its own local recording format implementation, and no access to the original service's cloud account.
+- Combined CSV with time-grid resampling and aggregation.
+- Real XLSX workbook output.
+- Parquet-in-ZIP, introduced by original Sensor Logger 1.72.
+- The full local export queue, destination picker, filename preset/token behavior and output compatibility fixtures.
 
-## Build
+Parquet is an export-time conversion over completed recording files, not a live recording format. Its original 1.72 schema, precision, Zstandard settings, CSV fallback and sidecar/media preservation are documented in the analysis branch and broken into implementation tasks in [IMPLEMENTATION_TODO.md](docs/IMPLEMENTATION_TODO.md).
 
-Requirements: JDK 17, Android SDK Platform 36, and Android Build Tools 35.0.0 (as configured in `app/build.gradle.kts`).
+## Deliberate scope limits
+
+The rebuild targets local capture, recording, processing, persistence, browsing and export. It does not implement cloud synchronization, MQTT/HTTP upload, remote sharing, accounts, subscription/Pro gates or cloud-backed Studies/Stories.
+
+Camera, microphone, activity classification, Wear OS transport, ordinary Wi-Fi scanning, Network.csv, Bluetooth beacon scanning/decoding, Sensor Zoo, Rule Engine and route editing are not all implemented yet. A visible screen or menu item does not mean its data source or backend works.
+
+Do not copy arbitrary product limits from the original app (tag/rule/annotation caps, premium-format restrictions or artificial text-length limits). Keep real Android permissions, API, hardware, process, storage and resource constraints.
+
+## Build and tests
+
+Requirements: JDK 17, Android SDK Platform 36 and Android Build Tools 35.0.0 (as configured in `app/build.gradle.kts`).
 
 Linux/macOS:
 
 ```bash
-./gradlew --no-daemon clean assembleDebug
+./gradlew --no-daemon clean testDebugUnitTest assembleDebug
 ```
 
 Windows:
 
 ```powershell
-.\gradlew.bat --no-daemon clean assembleDebug
+.\gradlew.bat --no-daemon clean testDebugUnitTest assembleDebug
 ```
 
-The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always rebuild from the current source before installing; an APK already committed to this branch predates the fixes described above.
+The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always build from the current source before installing; a committed APK may be stale.
+
+The current tree has one JVM test class (five Location Cloaking tests) and no Android instrumentation suite. [Android debug build #162](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52471438406) passed the build and current unit-test task, but does not validate recording integrity or device behavior.
 
 ## Reference material
 
-The repository's `UI_tree.txt` and `UI_LAYOUT_original.md` are earlier 1.71 UI snapshots. Use the v1.72 feature skeleton and the `inspect-original-apks` analysis reports for the active behavior target; do not assume an unverified 1.71 detail is unchanged in 1.72.
+`UI_tree.txt` and `UI_LAYOUT_original.md` are earlier 1.71 UI snapshots. Use the 1.72 feature skeleton and the `inspect-original-apks` evidence reports for active behavior; do not assume an unverified 1.71 detail is unchanged in 1.72.
