@@ -707,6 +707,25 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 // Foreground removal is also a disposer. Include its failure in
                 // the final status, then refresh the marker if it changed success.
                 failures.attempt { removeForeground() }
+                if (directory != null) {
+                    val intendedStatus = if (failures.failure() == null) {
+                        RecordingStatus.COMPLETED
+                    } else {
+                        RecordingStatus.INCOMPLETE
+                    }
+                    failures.attempt {
+                        if (!RecordingsRepository.setRecordingStatus(directory, intendedStatus)) {
+                            throw java.io.IOException("Could not persist terminal recording status")
+                        }
+                    }
+                    if (failures.failure() != null) {
+                        failures.attempt {
+                            if (!RecordingsRepository.setRecordingStatus(directory, RecordingStatus.INCOMPLETE)) {
+                                throw java.io.IOException("Could not persist incomplete recording status")
+                            }
+                        }
+                    }
+                }
                 val failure = failures.failure()
                 persistIncompleteMarker(failure)
 
@@ -789,6 +808,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             if (!localInfo.has("name")) localInfo.put("name", dir.name)
             localInfo.put("durationSec", durationSeconds)
             localInfo.put("sensorCount", sensorDefs.size)
+            localInfo.put("recordingStatus", RecordingStatus.RECORDING.storedValue)
             if (!localInfo.has("tags")) localInfo.put("tags", JSONArray())
             val warningRecords = JSONArray()
             RecordingState.sourceWarnings.toSortedMap().forEach { (source, reason) ->

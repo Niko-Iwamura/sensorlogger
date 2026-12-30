@@ -15,7 +15,31 @@ data class Recording(
     val sensorsCount: Int,
     val sizeBytes: Long,
     val tags: Set<String> = emptySet(),
+    val status: RecordingStatus = RecordingStatus.UNVERIFIED,
 )
+
+enum class RecordingStatus(val storedValue: String) {
+    RECORDING("RECORDING"),
+    COMPLETED("COMPLETED"),
+    INCOMPLETE("INCOMPLETE"),
+    UNVERIFIED("UNVERIFIED"),
+}
+
+/** A stale RECORDING marker after process restart is evidence of interruption, not completion. */
+internal fun resolveRecordingStatus(
+    storedStatus: String?,
+    incompleteMarkerPresent: Boolean,
+    activeInThisProcess: Boolean,
+): RecordingStatus {
+    if (incompleteMarkerPresent) return RecordingStatus.INCOMPLETE
+    return when (storedStatus) {
+        "COMPLETED" -> RecordingStatus.COMPLETED
+        "INCOMPLETE" -> RecordingStatus.INCOMPLETE
+        "RECORDING" -> if (activeInThisProcess) RecordingStatus.RECORDING else RecordingStatus.UNVERIFIED
+        else -> RecordingStatus.UNVERIFIED
+    }
+}
+
 enum class SortMode { NEWEST, OLDEST, LONGEST, SHORTEST, NAME_AZ, NAME_ZA }
 
 /**
@@ -87,8 +111,17 @@ object RecordingsRepository {
         }
         val displayName = local.optString("name").takeIf { it.isNotBlank() } ?: dir.name
         val size = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
-        return Recording(dir, displayName, started, duration, sensorCount, size, tags)
+        val status = resolveRecordingStatus(
+            storedStatus = local.optString("recordingStatus").takeIf { it.isNotBlank() },
+            incompleteMarkerPresent = File(dir, "RECORDING_INCOMPLETE.txt").isFile,
+            activeInThisProcess = RecordingState.running && RecordingState.folderName == dir.name,
+        )
+        return Recording(dir, displayName, started, duration, sensorCount, size, tags, status)
     }
+
+    /** Persist rebuild-local lifecycle state without changing original Metadata.csv bytes. */
+    fun setRecordingStatus(dir: File, status: RecordingStatus): Boolean =
+        updateLocalIndex(dir) { json -> json.put("recordingStatus", status.storedValue) }
 
     /** Original Metadata.csv v3 fields as a map; legacy key/value files remain readable. */
     fun readMetadata(dir: File): Map<String, String> {

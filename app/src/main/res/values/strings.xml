@@ -75,6 +75,10 @@
 
     <!-- recordings tab, original wording -->
     <string name="recordings_title">Recordings</string>
+    <string name="recording_status_recording">Recording</string>
+    <string name="recording_status_completed">Complete</string>
+    <string name="recording_status_incomplete">Incomplete</string>
+    <string name="recording_status_unverified">Unverified</string>
     <string name="no_recordings">No Recordings</string>
     <string name="create_recordings">Create recordings using the logger.</string>
     <string name="sort_newest">Newest first</string>

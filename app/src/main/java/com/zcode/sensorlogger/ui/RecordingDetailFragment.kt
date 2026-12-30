@@ -19,6 +19,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.zcode.sensorlogger.R
 import com.zcode.sensorlogger.core.ExportUtils
 import com.zcode.sensorlogger.core.Recording
+import com.zcode.sensorlogger.core.RecordingStatus
 import com.zcode.sensorlogger.core.RecordingsRepository
 import com.zcode.sensorlogger.util.Fmt
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +86,13 @@ class RecordingDetailFragment : Fragment() {
             append(resources.getQuantityString(R.plurals.sensors_count, rec.sensorsCount, rec.sensorsCount))
             append(" · ")
             append(Fmt.bytes(rec.sizeBytes))
+            append(" · ")
+            append(getString(when (rec.status) {
+                RecordingStatus.RECORDING -> R.string.recording_status_recording
+                RecordingStatus.COMPLETED -> R.string.recording_status_completed
+                RecordingStatus.INCOMPLETE -> R.string.recording_status_incomplete
+                RecordingStatus.UNVERIFIED -> R.string.recording_status_unverified
+            }))
         }
         list.layoutManager = LinearLayoutManager(context)
         list.adapter = FileAdapter(files)

@@ -19,6 +19,7 @@ import com.zcode.sensorlogger.MainActivity
 import com.zcode.sensorlogger.R
 import com.zcode.sensorlogger.core.ExportUtils
 import com.zcode.sensorlogger.core.Recording
+import com.zcode.sensorlogger.core.RecordingStatus
 import com.zcode.sensorlogger.core.RecordingsRepository
 import com.zcode.sensorlogger.core.SortMode
 import com.zcode.sensorlogger.util.Fmt
@@ -197,6 +198,13 @@ class RecordingsAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_recording, parent, false))
     override fun getItemCount() = items.size
+    private fun statusLabel(status: RecordingStatus): Int = when (status) {
+        RecordingStatus.RECORDING -> R.string.recording_status_recording
+        RecordingStatus.COMPLETED -> R.string.recording_status_completed
+        RecordingStatus.INCOMPLETE -> R.string.recording_status_incomplete
+        RecordingStatus.UNVERIFIED -> R.string.recording_status_unverified
+    }
+
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val rec = items[position]
         val ctx = holder.itemView.context
@@ -206,6 +214,7 @@ class RecordingsAdapter(
             append(Fmt.duration(rec.durationSec)); append(" · ")
             append(ctx.resources.getQuantityString(R.plurals.sensors_count, rec.sensorsCount, rec.sensorsCount))
             append(" · "); append(Fmt.bytes(rec.sizeBytes))
+            append(" · "); append(ctx.getString(statusLabel(rec.status)))
         }
         val choosing = selectionMode()
         holder.check.visibility = if (choosing) View.VISIBLE else View.GONE
