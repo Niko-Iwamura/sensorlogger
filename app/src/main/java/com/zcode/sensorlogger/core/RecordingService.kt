@@ -113,6 +113,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         return writer
     }
 
+    /** Stop sampling with a source but retain lifecycle ownership for diagnostics/final inventory. */
+    private fun rejectWriter(key: String) {
+        writers.remove(key)?.close()
+    }
+
     private val flusher = object : Runnable {
         override fun run() {
             writers.values.forEach { it.flush() }
@@ -293,7 +298,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
             if (!registered) {
                 targets.forEach { target ->
-                    writers.remove(target.key)
+                    rejectWriter(target.key)
                     defs.remove(target.key)
                     sampleRatesUs.remove(target.key)
                     samplePeriodsNs.remove(target.key)
@@ -312,8 +317,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     locationManager.requestLocationUpdates(it.name, 0, 0f, this)
                 }
             } catch (_: SecurityException) {
-                // permission revoked mid-flight; drop the location writer
-                writers.remove(locDef.key)
+                // Roll back a provider that may have registered before the next request failed.
+                try { locationManager.removeUpdates(this) } catch (_: Exception) {}
+                rejectWriter(locDef.key)
+                locationDef = null
+                sampleRatesUs.remove(locDef.key)
+                samplePeriodsNs.remove(locDef.key)
+                lastSampleElapsedNs.remove(locDef.key)
             }
         }
 
@@ -478,7 +488,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             if (Su.checkRoot(4000) != Su.ROOT_GRANTED) {
                 RecordingState.rootDenied = true
                 for (key in rootDefKeys) {
-                    writers.remove(key)
+                    rejectWriter(key)
                     RecordingState.rows.remove(key)
                 }
                 rootDefKeys = emptyList()
