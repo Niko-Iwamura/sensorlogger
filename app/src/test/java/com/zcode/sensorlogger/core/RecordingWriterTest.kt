@@ -1,6 +1,7 @@
 package com.zcode.sensorlogger.core
 
 import java.io.BufferedWriter
+import java.io.File
 import java.io.IOException
 import java.io.Writer
 import java.nio.file.Files
@@ -135,7 +136,7 @@ class RecordingWriterTest {
             writer.close()
 
             assertSame(first, writer.ioFailure)
-            assertTrue(sink.content().contains(",value\\n"))
+            assertTrue(sink.content().contains(",value\n"))
         } finally {
             directory.deleteRecursively()
         }
