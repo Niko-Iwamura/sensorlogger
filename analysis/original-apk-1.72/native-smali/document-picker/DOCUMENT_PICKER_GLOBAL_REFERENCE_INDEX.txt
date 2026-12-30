@@ -1,0 +1,552 @@
+smali_classes2/ajb.smali:443: invoke-virtual/range {v1 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
+smali_classes2/at.smali:186: const-string v1, "size"
+smali_classes2/ee7.smali:794: invoke-virtual {p1}, Lexpo/modules/location/records/Region;->getLongitude()D
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:112: iput-object p1, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:116: iput-object p2, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:120: iput-object p3, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:124: iput-object p4, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:128: iput-wide p5, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:745: iget-object p1, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:758: iget-object p2, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:771: iget-object p3, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:784: iget-object p4, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:797: iget-wide p5, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:820: invoke-virtual/range {p2 .. p8}, Lexpo/modules/documentpicker/DocumentInfo;->copy(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;J)Lexpo/modules/documentpicker/DocumentInfo;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1494: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1529: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1564: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1599: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1634: iget-wide v0, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:1683: invoke-direct/range {p0 .. p6}, Lexpo/modules/documentpicker/DocumentInfo;-><init>(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;J)V
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2331: iget-object v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2335: iget-object v3, p1, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2355: iget-object v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2359: iget-object v3, p1, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2379: iget-object v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2383: iget-object v3, p1, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2403: iget-object v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2407: iget-object v3, p1, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2427: iget-wide v3, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2431: iget-wide p0, p1, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2575: iget-wide v0, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2610: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2645: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2680: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2715: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2750: iget-object v0, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2769: iget-object v2, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2781: iget-object v2, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2814: iget-object v2, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2841: iget-wide v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2928: iget-object v0, p0, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2932: iget-object v1, p0, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2936: iget-object v2, p0, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2940: iget-object v3, p0, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/expo/modules/documentpicker/DocumentInfo.smali:2944: iget-wide v4, p0, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:90: invoke-direct {p0, v2, v0, v1, v0}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:110: iput-boolean p1, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:113: iput-object p2, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:146: invoke-direct {p0, p1, p2}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;)V
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:498: iget-boolean p1, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:511: iget-object p2, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:516: invoke-virtual {p0, p1, p2}, Lexpo/modules/documentpicker/DocumentPickerResult;->copy(ZLjava/util/List;)Lexpo/modules/documentpicker/DocumentPickerResult;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1204: iget-boolean p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1247: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1295: invoke-direct {p0, p1, p2}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;)V
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1393: iget-boolean v1, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1397: iget-boolean v3, p1, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1409: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1413: iget-object p1, p1, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1455: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1490: iget-boolean p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1566: iget-boolean v0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1582: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1623: iget-boolean v0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali:1627: iget-object p0, p0, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/expo/modules/location/next/Coordinates.smali:42: "getLongitude",
+smali_classes2/expo/modules/location/next/Coordinates.smali:43: "getLongitude$annotations",
+smali_classes2/expo/modules/location/next/Coordinates.smali:173: .method public static synthetic getLongitude$annotations()V
+smali_classes2/expo/modules/location/next/Coordinates.smali:342: .method public final getLongitude()D
+smali_classes2/expo/modules/location/records/GeocodeResponse.smali:39: "getLongitude",
+smali_classes2/expo/modules/location/records/GeocodeResponse.smali:41: "getLongitude$annotations",
+smali_classes2/expo/modules/location/records/GeocodeResponse.smali:1012: .method public static synthetic getLongitude$annotations()V
+smali_classes2/expo/modules/location/records/GeocodeResponse.smali:1195: .method public final getLongitude()D
+smali_classes2/expo/modules/location/records/LocationObjectCoords.smali:56: "getLongitude",
+smali_classes2/expo/modules/location/records/LocationObjectCoords.smali:58: "getLongitude$annotations",
+smali_classes2/expo/modules/location/records/LocationObjectCoords.smali:158: invoke-virtual {p1}, Landroid/location/Location;->getLongitude()D
+smali_classes2/expo/modules/location/records/LocationObjectCoords.smali:637: .method public static synthetic getLongitude$annotations()V
+smali_classes2/expo/modules/location/records/LocationObjectCoords.smali:1168: .method public final getLongitude()Ljava/lang/Double;
+smali_classes2/expo/modules/location/records/Region.smali:55: "getLongitude",
+smali_classes2/expo/modules/location/records/Region.smali:57: "getLongitude$annotations",
+smali_classes2/expo/modules/location/records/Region.smali:584: .method public static synthetic getLongitude$annotations()V
+smali_classes2/expo/modules/location/records/Region.smali:872: .method public final getLongitude()D
+smali_classes2/expo/modules/location/records/ReverseGeocodeLocation.smali:39: "getLongitude",
+smali_classes2/expo/modules/location/records/ReverseGeocodeLocation.smali:41: "getLongitude$annotations",
+smali_classes2/expo/modules/location/records/ReverseGeocodeLocation.smali:967: .method public static synthetic getLongitude$annotations()V
+smali_classes2/expo/modules/location/records/ReverseGeocodeLocation.smali:1150: .method public final getLongitude()D
+smali_classes2/expo/modules/motionactivitytracker/MotionEventStore.smali:1315: invoke-virtual {v3, v2}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali_classes2/expo/modules/notifications/notifications/NotificationSerializer.smali:1749: invoke-virtual {p0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali_classes2/expo/modules/notifications/notifications/model/NotificationData.smali:1330: invoke-virtual {v1, v3}, Lorg/json/JSONArray;->getLong(I)J
+smali_classes2/gc.smali:18456: const-string v5, "size"
+smali_classes2/gv6.smali:3945: .method public final getLongPressAnimationOutDuration()I
+smali_classes2/gv6.smali:3987: .method public final getLongPressDuration()I
+smali_classes2/gv6.smali:8331: invoke-virtual {p0}, Lgv6;->getLongPressAnimationOutDuration()I
+smali_classes2/hw4.smali:3628: invoke-virtual {p1}, Landroid/location/Address;->getLongitude()D
+smali_classes2/hw4.smali:3663: invoke-virtual {p0}, Landroid/location/Location;->getLongitude()D
+smali_classes2/hw4.smali:10849: invoke-virtual {v3}, Landroid/location/Location;->getLongitude()D
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:83: "getLong",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:84: "getLong-impl",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:134: "getLongArray",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:135: "getLongArray-impl",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:163: "getLongs",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:164: "getLongs-impl",
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:1917: .method public static final getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:1921: invoke-virtual {p0}, Ljava/nio/ByteBuffer;->getLong()J
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:1965: .method public static final getLongArray-impl(Ljava/nio/ByteBuffer;)[J
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:1977: invoke-static {p0, v0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongs-impl(Ljava/nio/ByteBuffer;I)[J
+smali_classes2/io/github/expo/kolibri/binary/BinaryBuffer.smali:2017: .method public static final getLongs-impl(Ljava/nio/ByteBuffer;I)[J
+smali_classes2/io/github/expo/modules/v2/args/BufferTrampolineArguments.smali:1093: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/args/BufferTrampolineArguments.smali:1132: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongArray-impl(Ljava/nio/ByteBuffer;)[J
+smali_classes2/io/github/expo/modules/v2/args/BufferTrampolineArguments.smali:1187: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongArray-impl(Ljava/nio/ByteBuffer;)[J
+smali_classes2/io/github/expo/modules/v2/args/BufferTrampolineArguments.smali:1239: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/binary/BinaryValueCodec.smali:656: invoke-static {p1, v0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongs-impl(Ljava/nio/ByteBuffer;I)[J
+smali_classes2/io/github/expo/modules/v2/binary/BinaryValueCodec.smali:2432: invoke-static {p1}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/converters/BoxedLongConverter.smali:115: invoke-static {p1}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/converters/ListConverter.smali:949: invoke-static {p1, v0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongs-impl(Ljava/nio/ByteBuffer;I)[J
+smali_classes2/io/github/expo/modules/v2/converters/ListConverter.smali:1115: invoke-virtual {v4}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/converters/ListConverter.smali:2380: invoke-virtual {v1}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/converters/LongArrayConverter.smali:209: invoke-virtual {v0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG_ARRAY-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/converters/LongArrayConverter.smali:338: invoke-static {p1}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLongArray-impl(Ljava/nio/ByteBuffer;)[J
+smali_classes2/io/github/expo/modules/v2/converters/LongConverter.smali:56: invoke-virtual {v0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/converters/LongConverter.smali:102: invoke-static {p1}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/jsi/JavaScriptValue.smali:49: "getLong",
+smali_classes2/io/github/expo/modules/v2/jsi/JavaScriptValue.smali:401: .method public final getLong()J
+smali_classes2/io/github/expo/modules/v2/records/readers/BufferRecordReader.smali:706: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/records/readers/BufferRecordReader.smali:768: invoke-static {p0}, Lio/github/expo/kolibri/binary/BinaryBuffer;->getLong-impl(Ljava/nio/ByteBuffer;)J
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:35: "getLONG-z4oZP-Q",
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:51: "getLONG_ARRAY-z4oZP-Q",
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:818: .method public final getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:822: invoke-static {}, Lio/github/expo/modules/v2/types/CppType;->access$getLONG$cp()I
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:855: .method public final getLONG_ARRAY-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/types/CppType$Companion.smali:859: invoke-static {}, Lio/github/expo/modules/v2/types/CppType;->access$getLONG_ARRAY$cp()I
+smali_classes2/io/github/expo/modules/v2/types/CppType.smali:1484: .method public static final synthetic access$getLONG$cp()I
+smali_classes2/io/github/expo/modules/v2/types/CppType.smali:1519: .method public static final synthetic access$getLONG_ARRAY$cp()I
+smali_classes2/io/github/expo/modules/v2/types/DynamicTypes.smali:278: invoke-virtual {p0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/types/DynamicTypes.smali:374: invoke-virtual {p0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG_ARRAY-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/types/TypeDescriptor$Long.smali:199: invoke-virtual {p0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG-z4oZP-Q()I
+smali_classes2/io/github/expo/modules/v2/types/TypeDescriptor$LongArray.smali:178: invoke-virtual {p0}, Lio/github/expo/modules/v2/types/CppType$Companion;->getLONG_ARRAY-z4oZP-Q()I
+smali_classes2/io/sentry/protocol/d0.smali:5878: const-string v8, "size"
+smali_classes2/io/sentry/rrweb/m.smali:706: const-string v0, "size"
+smali_classes2/io/sentry/x6.smali:2578: invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali_classes2/io/sentry/x6.smali:2609: invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali_classes2/io/sentry/x6.smali:2636: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali_classes2/j4.smali:923: invoke-interface {p0, v1, v6, v7}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali_classes2/jw4.smali:1294: invoke-virtual {v5, v0}, Ljava/nio/ByteBuffer;->getLong(I)J
+smali_classes2/k72.smali:226: const-string v1, "size"
+smali_classes2/k72.smali:705: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentInfo;->getLastModified()J
+smali_classes2/k72.smali:754: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentInfo;->getSize()Ljava/lang/Long;
+smali_classes2/k72.smali:775: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentInfo;->getMimeType()Ljava/lang/String;
+smali_classes2/k72.smali:796: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentInfo;->getName()Ljava/lang/String;
+smali_classes2/k72.smali:817: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentInfo;->getUri()Landroid/net/Uri;
+smali_classes2/k72.smali:1115: iput-wide p2, p1, Lexpo/modules/documentpicker/DocumentInfo;->lastModified:J
+smali_classes2/k72.smali:1148: iput-object p3, p1, Lexpo/modules/documentpicker/DocumentInfo;->size:Ljava/lang/Long;
+smali_classes2/k72.smali:1164: iput-object p3, p1, Lexpo/modules/documentpicker/DocumentInfo;->mimeType:Ljava/lang/String;
+smali_classes2/k72.smali:1185: iput-object p3, p1, Lexpo/modules/documentpicker/DocumentInfo;->name:Ljava/lang/String;
+smali_classes2/k72.smali:1206: iput-object p3, p1, Lexpo/modules/documentpicker/DocumentInfo;->uri:Landroid/net/Uri;
+smali_classes2/kk8.smali:1952: const-string v0, "size"
+smali_classes2/l72.smali:253: invoke-direct {v0, v1, p2, v3, v4}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+smali_classes2/l72.smali:400: invoke-direct {p2, v3, v4, v0, v4}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+smali_classes2/le1.smali:1604: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali_classes2/le1.smali:1646: invoke-interface {v0, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali_classes2/m72.smali:225: invoke-direct {p1, v0, v2, v3, v1}, Lexpo/modules/documentpicker/DocumentPickerResult;-><init>(ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+smali_classes2/m72.smali:533: invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali_classes2/m72.smali:555: invoke-interface {v9, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali_classes2/m72.smali:575: invoke-interface {v9, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali_classes2/m72.smali:595: invoke-interface {v9, v0}, Landroid/database/Cursor;->getLong(I)J
+smali_classes2/m72.smali:659: invoke-interface {v9, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali_classes2/m72.smali:683: invoke-interface {v9, v0}, Landroid/database/Cursor;->getLong(I)J
+smali_classes2/m72.smali:778: invoke-direct/range {v0 .. v6}, Lexpo/modules/documentpicker/DocumentInfo;-><init>(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;J)V
+smali_classes2/m72.smali:807: invoke-virtual {v0}, Lexpo/modules/documentpicker/DocumentInfo;->getName()Ljava/lang/String;
+smali_classes2/m72.smali:1265: invoke-static/range {v11 .. v19}, Lexpo/modules/documentpicker/DocumentInfo;->copy$default(Lexpo/modules/documentpicker/DocumentInfo;Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;JILjava/lang/Object;)Lexpo/modules/documentpicker/DocumentInfo;
+smali_classes2/nn9.smali:213: const-string v1, "size"
+smali_classes2/nz3.smali:266: const-string v2, "size"
+smali_classes2/oh3.smali:684: invoke-virtual {p1}, Lexpo/modules/location/records/GeocodeResponse;->getLongitude()D
+smali_classes2/org/jni_zero/JniZero.smali:96: invoke-virtual {v3, v4}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
+smali_classes2/org/jni_zero/JniZero.smali:116: invoke-virtual {v1, v4}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
+smali_classes2/p23.smali:407: .method public final getLong(Ljava/lang/String;)J
+smali_classes2/p23.smali:420: invoke-interface {p0, p1}, Lcom/facebook/react/bridge/ReadableMap;->getLong(Ljava/lang/String;)J
+smali_classes2/p72.smali:620: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentPickerResult;->getAssets()Ljava/util/List;
+smali_classes2/p72.smali:661: invoke-virtual {p1}, Lexpo/modules/documentpicker/DocumentPickerResult;->getCanceled()Z
+smali_classes2/p72.smali:727: iput-object p3, p1, Lexpo/modules/documentpicker/DocumentPickerResult;->assets:Ljava/util/List;
+smali_classes2/p72.smali:773: iput-boolean p0, p1, Lexpo/modules/documentpicker/DocumentPickerResult;->canceled:Z
+smali_classes2/r03.smali:795: const-string v13, "size"
+smali_classes2/rf1.smali:244: invoke-virtual {p1}, Lexpo/modules/location/next/Coordinates;->getLongitude()D
+smali_classes2/te0.smali:115: const-string v1, "size"
+smali_classes2/tf3.smali:142: invoke-virtual {p1}, Landroid/location/Location;->getLongitude()D
+smali_classes2/tgb.smali:445: invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali_classes2/tgb.smali:473: invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali_classes2/ts1.smali:54: invoke-static {v2, v0, v1}, Ljava/lang/Long;->getLong(Ljava/lang/String;J)Ljava/lang/Long;
+smali_classes2/tw4.smali:807: invoke-virtual {p1}, Lexpo/modules/location/records/LocationObjectCoords;->getLongitude()Ljava/lang/Double;
+smali_classes2/ug7.smali:132: const-string v1, "size"
+smali_classes2/uv4.smali:584: invoke-virtual {v1}, Lexpo/modules/location/records/ReverseGeocodeLocation;->getLongitude()D
+smali_classes2/uv4.smali:660: invoke-virtual {v5}, Landroid/location/Location;->getLongitude()D
+smali_classes2/vq4.smali:1084: invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
+smali_classes2/wl4.smali:1867: const-string v13, "getLongType"
+smali_classes2/wq.smali:741: invoke-virtual {p0}, Ljava/nio/ByteBuffer;->getLong()J
+smali_classes2/wq.smali:749: invoke-virtual {p0}, Ljava/nio/ByteBuffer;->getLong()J
+smali_classes2/wx2.smali:214: const-string v1, "size"
+smali_classes2/wz2.smali:1000: const-string v11, "size"
+smali_classes2/yl7.smali:684: invoke-virtual {p1}, Lexpo/modules/location/records/ReverseGeocodeLocation;->getLongitude()D
+smali_classes2/z42.smali:294: const-string v1, "size"
+smali_classes2/z9.smali:2780: const-string v0, "size"
+smali/a22.smali:11369: invoke-interface {v1, p1, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/a75.smali:358: invoke-virtual {v6, v7}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/abb.smali:814: invoke-virtual {v13}, Landroid/location/Location;->getLongitude()D
+smali/ae0.smali:1278: invoke-interface {p1, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:898: invoke-interface {v5, v13}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:906: invoke-interface {v5, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:914: invoke-interface {v5, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:946: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:954: invoke-interface {v5, v1}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:966: invoke-interface {v5, v3}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:982: invoke-interface {v5, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:1095: invoke-interface {v5, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:1315: invoke-interface {v5, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/androidx/work/impl/workers/DiagnosticsWorker.smali:1331: invoke-interface {v5, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/ax3.smali:74: const-string v0, "size"
+smali/axa.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/b36.smali:134: const-string v0, "size"
+smali/b39.smali:51: invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
+smali/b61.smali:2690: invoke-virtual {p1, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/bk3.smali:2591: invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/c52.smali:9602: invoke-interface {p0, v2}, Landroid/database/Cursor;->getLong(I)J
+smali/c52.smali:9613: invoke-interface {p0, v4}, Landroid/database/Cursor;->getLong(I)J
+smali/cb5.smali:583: invoke-virtual {v0, v1, v7, v8}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/cf9.smali:869: const-string v1, "getLong"
+smali/cn.smali:1521: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/cn.smali:1758: invoke-interface {v7, v8}, Landroid/database/Cursor;->getLong(I)J
+smali/cn.smali:2012: invoke-interface {v1, v8}, Landroid/database/Cursor;->getLong(I)J
+smali/cn.smali:2084: invoke-interface {v1, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/cn.smali:2107: invoke-interface {v1, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/cn7.smali:3502: invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/com/ReactNativeBlobUtil/ReactNativeBlobUtil.smali:640: const-string v0, "size"
+smali/com/amazon/device/iap/internal/b/c.smali:284: invoke-virtual {v0, v5}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/com/amazon/device/iap/internal/b/d.smali:416: invoke-interface {v0, v3, v4, v5}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/com/amazon/device/simplesignin/a/d/b.smali:272: invoke-virtual {v3, v5}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/com/android/billingclient/api/ProxyBillingActivity.smali:1570: invoke-virtual {v2, v6, v3, v4}, Landroid/content/Intent;->getLongExtra(Ljava/lang/String;J)J
+smali/com/android/billingclient/api/ProxyBillingActivity.smali:1849: invoke-virtual {p1, v6}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/com/facebook/react/bridge/JavaOnlyArray.smali:44: "getLong",
+smali/com/facebook/react/bridge/JavaOnlyArray.smali:718: .method public getLong(I)J
+smali/com/facebook/react/bridge/JavaOnlyMap.smali:43: "getLong",
+smali/com/facebook/react/bridge/JavaOnlyMap.smali:865: .method public getLong(Ljava/lang/String;)J
+smali/com/facebook/react/bridge/ReadableArray.smali:24: "getLong",
+smali/com/facebook/react/bridge/ReadableArray.smali:64: .method public abstract getLong(I)J
+smali/com/facebook/react/bridge/ReadableMap.smali:31: "getLong",
+smali/com/facebook/react/bridge/ReadableMap.smali:84: .method public abstract getLong(Ljava/lang/String;)J
+smali/com/facebook/react/bridge/ReadableNativeArray.smali:51: "getLong",
+smali/com/facebook/react/bridge/ReadableNativeArray.smali:766: .method public getLong(I)J
+smali/com/facebook/react/bridge/ReadableNativeMap.smali:66: "getLong",
+smali/com/facebook/react/bridge/ReadableNativeMap.smali:1698: .method public getLong(Ljava/lang/String;)J
+smali/com/facebook/react/modules/blob/BlobModule.smali:1062: invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/com/facebook/react/modules/blob/BlobModule.smali:1541: const-string v6, "size"
+smali/com/facebook/react/modules/blob/BlobModule.smali:2465: const-string v2, "size"
+smali/com/facebook/react/modules/blob/BlobModule.smali:2510: const-string v2, "size"
+smali/com/facebook/react/modules/blob/BlobModule.smali:2749: const-string v2, "size"
+smali/com/facebook/react/modules/blob/FileReaderModule.smali:322: const-string v5, "size"
+smali/com/facebook/react/modules/blob/FileReaderModule.smali:598: const-string v3, "size"
+smali/com/facebook/react/modules/network/NetworkingModule.smali:6227: const-string v15, "size"
+smali/com/facebook/react/views/swiperefresh/SwipeRefreshLayoutManager.smali:655: const-string v1, "SIZE"
+smali/com/fastimage/FastImageGlideModule.smali:93: invoke-interface {p0, v0, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/com/google/android/gms/location/LocationResult.smali:317: invoke-virtual {v0}, Landroid/location/Location;->getLongitude()D
+smali/com/google/android/gms/location/LocationResult.smali:325: invoke-virtual {v2}, Landroid/location/Location;->getLongitude()D
+smali/com/google/android/gms/location/LocationResult.smali:735: invoke-virtual {v4}, Landroid/location/Location;->getLongitude()D
+smali/com/reactcommunity/rndatetimepicker/DatePickerModule.smali:414: invoke-virtual {p2, p1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/com/reactcommunity/rndatetimepicker/MaterialDatePickerModule.smali:392: invoke-virtual {v1, p3}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/com/reactcommunity/rndatetimepicker/MaterialDatePickerModule.smali:1535: invoke-virtual {v1, p3}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/com/reactcommunity/rndatetimepicker/MaterialTimePickerModule.smali:400: invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/com/reactcommunity/rndatetimepicker/TimePickerModule.smali:414: invoke-virtual {p2, p1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/da5.smali:1036: invoke-virtual {v1, v3, v6, v7}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1056: invoke-virtual {v1, v3, v6, v7}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1076: invoke-virtual {v1, v3, v6, v7}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1242: invoke-virtual {v1, v5, v9, v10}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1303: invoke-virtual {v1, v5, v9, v10}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1449: invoke-virtual {v1, v5, v13, v14}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:1499: invoke-virtual {v1, v5, v11, v12}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/da5.smali:2362: invoke-virtual {v0, v1, v2, v3}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/dc5.smali:2297: invoke-virtual {v0, v3}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/df9.smali:200: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/df9.smali:810: const-string v0, "getLong"
+smali/dg9.smali:253: invoke-virtual/range {v5 .. v10}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/dg9.smali:278: invoke-interface {p0, p1}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali/dm8.smali:242: invoke-virtual {p0, v4}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/dw9.smali:721: const-string p0, "size"
+smali/dya.smali:15606: invoke-virtual {v8, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:15694: invoke-virtual {v8, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:16256: invoke-virtual {v8, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:16320: invoke-virtual {v8, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:16352: invoke-virtual {v8, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:22790: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:23358: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/dya.smali:23403: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/e29.smali:281: invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
+smali/e29.smali:1400: invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
+smali/e29.smali:1424: invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
+smali/e36.smali:98: const-string v0, "size"
+smali/ekb.smali:1875: invoke-interface {p0, v1}, Landroid/database/Cursor;->getLong(I)J
+smali/fib.smali:1488: invoke-virtual {p0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/fib.smali:1769: invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/fib.smali:1896: invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/g09.smali:101: const-string v0, "size"
+smali/g0a.smali:110: const-string v1, "size"
+smali/gw9.smali:100: const-string v0, "size"
+smali/gxa.smali:142: const-string v8, "getLong"
+smali/gxa.smali:1380: invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/hj7.smali:163: invoke-interface {p0, v3, v5, v6}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/hv2.smali:289: const-string v9, "size"
+smali/i26.smali:80: const-string v0, "size"
+smali/ia5.smali:2125: invoke-virtual {p0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/ibb.smali:1975: invoke-virtual {v2}, Landroid/location/Location;->getLongitude()D
+smali/ibb.smali:2103: invoke-virtual {v2}, Landroid/location/Location;->getLongitude()D
+smali/ibb.smali:2126: invoke-virtual {v2}, Landroid/location/Location;->getLongitude()D
+smali/ih5.smali:330: invoke-virtual {p1}, Landroid/location/Location;->getLongitude()D
+smali/jqa.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/jx1.smali:535: invoke-interface {p1, v2, v3, v4}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/k0a.smali:2283: invoke-interface {v2, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2291: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2299: invoke-interface {v2, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2331: invoke-interface {v2, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2339: invoke-interface {v2, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2351: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2367: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2480: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2700: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:2716: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5022: invoke-interface {v2, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5030: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5038: invoke-interface {v2, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5070: invoke-interface {v2, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5078: invoke-interface {v2, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5090: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5106: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5219: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5439: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:5455: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6729: invoke-interface {v2, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6737: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6745: invoke-interface {v2, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6777: invoke-interface {v2, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6785: invoke-interface {v2, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6797: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6813: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:6926: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:7146: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:7162: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9461: invoke-interface {v2, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9469: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9477: invoke-interface {v2, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9509: invoke-interface {v2, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9517: invoke-interface {v2, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9529: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9545: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9658: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9878: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:9894: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12193: invoke-interface {v2, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12201: invoke-interface {v2, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12209: invoke-interface {v2, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12241: invoke-interface {v2, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12249: invoke-interface {v2, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12261: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12277: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12390: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12610: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:12626: invoke-interface {v2, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15415: invoke-interface {v3, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15423: invoke-interface {v3, v10}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15431: invoke-interface {v3, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15463: invoke-interface {v3, v14}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15471: invoke-interface {v3, v15}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15479: invoke-interface {v3, v1}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15491: invoke-interface {v3, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15583: invoke-interface {v3, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15763: invoke-interface {v3, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k0a.smali:15775: invoke-interface {v3, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/k36.smali:116: const-string v0, "size"
+smali/k7a.smali:2253: invoke-virtual {p1}, Landroid/location/Location;->getLongitude()D
+smali/ke1.smali:47: invoke-virtual {p0}, Ljava/nio/ByteBuffer;->getLong()J
+smali/kn2.smali:980: invoke-virtual {p1}, Landroid/location/Location;->getLongitude()D
+smali/l37.smali:1385: const-string v5, "size"
+smali/l7a.smali:1481: invoke-virtual {v7, v11, v12, v13}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/lh.smali:542: invoke-virtual {v9}, Landroid/location/Location;->getLongitude()D
+smali/lh.smali:563: invoke-virtual {v9}, Landroid/location/Location;->getLongitude()D
+smali/lh.smali:612: invoke-virtual {v9}, Landroid/location/Location;->getLongitude()D
+smali/lr8.smali:19506: invoke-interface {v2, v3, v4, v5}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/lw6.smali:133: invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/lz7.smali:373: invoke-virtual {p0}, Landroid/location/Location;->getLongitude()D
+smali/m26.smali:89: const-string v0, "size"
+smali/mo1.smali:284: invoke-virtual {v0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/mqa.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/n68.smali:1384: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/n90.smali:99: const-string p0, "size"
+smali/nc2.smali:7605: invoke-interface {v4, v11}, Landroid/database/Cursor;->getLong(I)J
+smali/nc2.smali:7804: invoke-interface {v8, p0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/nc2.smali:7847: invoke-interface {v8, p0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/o1b.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/o90.smali:107: const-string v2, "size"
+smali/og6.smali:4273: invoke-interface {p0, p1}, Landroid/database/Cursor;->getLong(I)J
+smali/p26.smali:71: const-string v0, "size"
+smali/p93.smali:111: invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
+smali/px7.smali:3479: invoke-interface {v1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/px7.smali:3536: invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/px7.smali:3577: invoke-interface {v1, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/px7.smali:3666: invoke-interface {v1, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/px7.smali:3686: invoke-interface {v1, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qg5.smali:11502: invoke-virtual {v9, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:11615: invoke-virtual {v9, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:12033: invoke-virtual {v9, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:12115: invoke-virtual {v9, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:12156: invoke-virtual {v9, v5, v10, v11}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:31332: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:31979: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qg5.smali:32024: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/qn5.smali:432: invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:444: invoke-interface {p0, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:456: invoke-interface {p0, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:468: invoke-interface {p0, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:696: invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:708: invoke-interface {p0, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:720: invoke-interface {p0, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qn5.smali:732: invoke-interface {p0, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/qp.smali:5606: invoke-virtual {v1}, Landroid/location/Location;->getLongitude()D
+smali/qw8.smali:137: const-string v0, "size"
+smali/r1b.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/r85.smali:5315: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/rc1.smali:566: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:578: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:590: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:622: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:634: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:658: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:815: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rc1.smali:827: invoke-interface {v5, v7}, Landroid/database/Cursor;->getLong(I)J
+smali/rf0.smali:88: const-string v0, "size"
+smali/rn8.smali:2404: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2420: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2436: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2452: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2468: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2484: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2546: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2590: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:2630: invoke-interface {p1, p0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rn8.smali:4003: invoke-virtual/range {v3 .. v8}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/ro7.smali:688: invoke-interface {p0, v2}, Landroid/database/Cursor;->getLong(I)J
+smali/rs8.smali:310: invoke-interface {v2, v7}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:322: invoke-interface {v2, v8}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:334: invoke-interface {v2, v9}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:346: invoke-interface {v2, v10}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:358: invoke-interface {v2, v11}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:531: invoke-interface {v2, v8}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:543: invoke-interface {v2, v9}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:555: invoke-interface {v2, v10}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:567: invoke-interface {v2, v11}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:579: invoke-interface {v2, v12}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:973: invoke-interface {v2, v7}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:985: invoke-interface {v2, v6}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rs8.smali:997: invoke-interface {v2, v7}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/rx8.smali:3120: invoke-virtual {v6, v7}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/rz8.smali:396: invoke-virtual {v0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/si1.smali:120: invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali/si1.smali:508: invoke-interface {p1, p0}, Landroid/database/Cursor;->getLong(I)J
+smali/sk9.smali:116: const-string v0, "size"
+smali/sm0.smali:1580: invoke-virtual {v11, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/sm0.smali:1762: invoke-virtual {v11, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/sq6.smali:3657: invoke-interface {v3, v4, v7, v8}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+smali/ta4.smali:3008: invoke-interface {v12, v13}, Landroid/database/Cursor;->getLong(I)J
+smali/tmb.smali:287: invoke-virtual {v2, p0}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/u2b.smali:69: invoke-virtual/range {p0 .. p0}, Landroid/location/Location;->getLongitude()D
+smali/u37.smali:98: invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/u37.smali:203: invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/u37.smali:226: invoke-interface {p1, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/u37.smali:234: invoke-interface {p1, v4}, Landroid/database/Cursor;->getLong(I)J
+smali/uba.smali:1163: invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
+smali/uu0.smali:92: const-string v0, "size"
+smali/uw9.smali:6711: const-string v3, "size"
+smali/v26.smali:71: const-string v0, "size"
+smali/v37.smali:2676: invoke-virtual {p2, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/v37.smali:2823: invoke-interface {p2, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v37.smali:2923: invoke-interface {p2, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v37.smali:2980: invoke-virtual/range {v4 .. v9}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/v4.smali:221: invoke-virtual {p0}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
+smali/v63.smali:1356: invoke-interface {v4, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1377: invoke-interface {v4, v8}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1389: invoke-interface {v4, v9}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1401: invoke-interface {v4, v10}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1413: invoke-interface {v4, v11}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1425: invoke-interface {v4, v12}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/v63.smali:1509: invoke-interface {v4, v8}, Landroid/database/Cursor;->getLong(I)J
+smali/v63.smali:1533: invoke-interface {v4, v9}, Landroid/database/Cursor;->getLong(I)J
+smali/vqa.smali:142: const-string v8, "getLong"
+smali/vqa.smali:1380: invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/vz2.smali:340: invoke-virtual {v0, v4}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/w18.smali:435: invoke-virtual {p0, v1, v4, v5}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/w8b.smali:313: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:475: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:613: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:697: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:801: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:939: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:989: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:1046: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:1152: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/w8b.smali:1198: invoke-virtual {v2}, Ljava/nio/ByteBuffer;->getLong()J
+smali/wd5.smali:590: invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/wd5.smali:622: invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali/ws6.smali:2174: invoke-virtual/range {v6 .. v11}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/ws6.smali:2205: invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali/ws8.smali:71: const-string v0, "size"
+smali/wt4.smali:394: invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/wt4.smali:428: invoke-interface {v1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/wt4.smali:436: invoke-interface {v1, v0}, Landroid/database/Cursor;->getLong(I)J
+smali/wt4.smali:460: invoke-interface {v1, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/wt4.smali:786: invoke-interface {p1, p2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/wx6.smali:392: invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+smali/x04.smali:706: const-string v1, "size"
+smali/x1b.smali:142: const-string v8, "getLong"
+smali/x1b.smali:1376: invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/x37.smali:3075: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/x37.smali:3092: invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/x85.smali:4573: invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->getLong(Ljava/lang/String;)J
+smali/xla.smali:10309: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:10880: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:10917: invoke-virtual {v6, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:18926: invoke-virtual {v9, v5, v11, v12}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:19052: invoke-virtual {v9, v5, v11, v12}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:19539: invoke-virtual {v9, v5, v11, v12}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:19655: invoke-virtual {v9, v5, v11, v12}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xla.smali:19700: invoke-virtual {v9, v5, v11, v12}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xu6.smali:97: invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/xwa.smali:15: invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/xx6.smali:97: invoke-virtual {v0, v4}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+smali/y26.smali:62: const-string v0, "size"
+smali/y4b.smali:954: const-string v4, "size"
+smali/ylb.smali:446: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/ylb.smali:659: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/ylb.smali:694: invoke-interface {p0, p1}, Landroid/database/Cursor;->getLong(I)J
+smali/ylb.smali:942: invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+smali/z97.smali:5818: invoke-virtual {v0}, Landroid/location/Location;->getLongitude()D
+smali/zc8.smali:83: const-string v0, "size"
+smali/zj6.smali:490: invoke-virtual {v0, v2}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/zj6.smali:499: invoke-virtual {v0, v2}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+smali/zjb.smali:881: invoke-interface {p0, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/zjb.smali:932: invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+smali/zm7.smali:1974: invoke-virtual {p0, p1, v3, v4}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+smali/zsa.smali:11965: invoke-virtual {v6, v5, v7, v8}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:12541: invoke-virtual {v6, v5, v7, v8}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:12586: invoke-virtual {v6, v5, v7, v8}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:20794: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:20899: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:21319: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:21399: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zsa.smali:21439: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+smali/zu3.smali:92: const-string v0, "size"
