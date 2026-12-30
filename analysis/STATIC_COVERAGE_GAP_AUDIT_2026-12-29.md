@@ -13,14 +13,14 @@ The important result is not “start the APK analysis again.” The focused Sett
 
 ## Delta since the previous audited HEAD
 
-The previous audit was pinned to `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`. GitHub comparison shows **91 commits** through the reviewed source snapshot `adea42415080e9c874105ccde5629a4bef20575e`. Their substantive analysis changes were reconciled by scope rather than treating every generated/documentation commit as a new reverse-engineering gap:
+The previous audit was pinned to `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`. GitHub comparison shows **95 commits** through the reviewed source snapshot `adea42415080e9c874105ccde5629a4bef20575e`. Their substantive analysis changes were reconciled by scope rather than treating every generated/documentation commit as a new reverse-engineering gap:
 
 - The P0-A/P0-B/P0-D reports and reproducible Actions checks refine the **rebuild** writer ownership, partial Location-registration rollback, poller/stop barrier, first-event flush window, checkpoint/segment absence and deterministic failure fixture requirements. They do not create missing original-app static-analysis work.
 - The Settings setter-alias census joins visible controls to their real state setters. The seven Combined CSV/Parquet values were found to be draft-state saves, not missing setter paths.
 - The 1.72 GeoJSON DocumentPicker path is now closed against actual bundled Smali. The integrated [native acquisition workflow run #204](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52810032812) passed syntax preflight, APK extraction, cross-package helper retention, assertions, artifact upload and generated evidence commits. The retained [native picker trace](DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md) plus [Route Editor report](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md) establish: positive provider `_size` becomes a boxed `Long`; a present-but-SQL-null value remains null; an absent `_size` column is not guarded before `Cursor.isNull(-1)`; `k72` exposes the nullable `DocumentInfo.getSize()` result as the `size` property; cache-copy preserves the provider value rather than recomputing file length; and the GeoJSON importer compares `asset.size` against its null-initialized point-selection state slot.
-- The native extraction run is a reproducible **static evidence check**, not an original-app DocumentsProvider/device fixture. The shared record-to-JavaScript serializer's null-versus-omitted representation is deliberately not claimed as resolved.
+- The native extraction run is a reproducible **static evidence check**, not an original-app DocumentsProvider/device fixture. The shared record-to-JavaScript serializer's null-versus-omitted representation is deliberately not claimed as resolved; tracing the generic Expo `Record`/`Field` conversion from nullable `Long` to the JavaScript property is retained as a narrow static follow-up in the TODO.
 
-The focused Settings conclusions ST-01 through ST-06 remain STATIC CLOSED. The DocumentPicker/GeoJSON source path is an additional static closure; no new open control-to-effect static-analysis gap was identified in the in-scope Android 1.72 application.
+The focused Settings conclusions ST-01 through ST-06 remain STATIC CLOSED. The DocumentPicker/GeoJSON native source path is an additional static closure. No new control-to-effect gap was identified; one narrowly scoped generic nullable-Long-to-JavaScript serialization boundary remains for source tracing.
 
 ### Coverage already substantially closed
 
@@ -140,7 +140,7 @@ These items need an original device, controlled fixture or platform behavior; mo
 - BLE scan timing/OEM behavior, real GATT service/device information, decoder callback timing and disconnect failures.
 - Camera session/flash/torch hardware results, microphone output validity and media finalization.
 - Boot broadcast/activity launch, foreground-service behavior, Keep Awake/proximity behavior and visual UI geometry/gestures.
-- Export byte fixtures, ZIP collision/failure cleanup, filesystem move results, actual DocumentsProvider metadata behavior, shared JS serializer null-versus-omitted representation, picker errors and GeoJSON import/route outcomes; plus cross-reader compatibility.
+- Export byte fixtures, ZIP collision/failure cleanup, filesystem move results, actual DocumentsProvider metadata behavior, picker errors and GeoJSON import/route outcomes; plus cross-reader compatibility. The generic Record-to-JavaScript nullable-Long conversion is a static source-trace follow-up, not a provider fixture.
 
 The existing RT-01 capture protocol is a device-test aid; GitHub Actions syntax/ShellCheck success is not a phone test.
 
