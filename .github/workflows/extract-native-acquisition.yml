@@ -264,8 +264,8 @@ jobs:
           PY
       - name: Extract original 1.72 DocumentPicker native asset-size metadata
         run: |
-          python3 analysis/extract_document_picker_native_1_72.py \\
-            --decoded-apk "$RUNNER_TEMP/apktool-1.72" \\
+          python3 analysis/extract_document_picker_native_1_72.py \
+            --decoded-apk "$RUNNER_TEMP/apktool-1.72" \
             --output-root output/document-picker-native/1.72
 
       - name: Upload native acquisition source evidence
