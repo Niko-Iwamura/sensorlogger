@@ -103,7 +103,11 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 **P0 exit gate:** ordinary start/sample/stop, failed start, immediate stop, concurrent stop, storage failure, checkpoint transition and process-death recovery have deterministic outcomes. The first accepted header/event must cross an explicit persistence barrier; finalized files and catalogue state must agree; every failure must remain visible.
 
-**Required vertical slice before checkpoint work:** after P0-A, demonstrate one source end to end: create a session → create its source file/header → persist the first accepted event under the defined barrier → stop and drain → close/finalize → reopen through the local repository. Cover this first with deterministic host fixtures and then with at least one real Android source/device smoke test. Do not start P0-B while this slice still has a writer-ownership or stop-ordering defect.
+**Required vertical slice before checkpoint work:** demonstrate one source end to end: create a session → create its source file/header → persist the first accepted event under the defined barrier → stop and drain → close/finalize → reopen through the local Records repository, then repeat on a real Android source/device.
+- [x] Host file-backed slice: `RecordingPipelineTest.oneSourceCanStartPersistStopCloseAndReopenCsv` creates a real `RecordingWriter`, dispatches its first sample through the lifecycle queue, closes admission, runs the shared finalization barrier, closes the writer and reopens the CSV to verify header/row bytes. [Android debug build + JVM tests #197](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52821741517) passed on commit `aa408cc45cb579223986205c8c0e2b5c90d968a4`.
+- [ ] Extend the host slice through initial `Metadata.csv` and `RecordingsRepository` catalogue discovery/reopen.
+- [ ] Run the same one-source path with a real Android sensor on a device/emulator, and preserve the recording folder/output as a fixture.
+Do not start P0-B while the remaining repository/device slices or a writer-ownership/stop-ordering defect remain open.
 
 ### P0-A — Recording ownership, event serialization and stop
 
