@@ -17,7 +17,7 @@ import java.util.TimeZone
  * reconstructed from Android's monotonic measurement clock. The elapsed
  * column is measured from the instant Start Recording was tapped.
  */
-class RecordingWriter private constructor(
+class RecordingWriter internal constructor(
     val file: File,
     private val writer: BufferedWriter,
     private val startedElapsedNs: Long,
