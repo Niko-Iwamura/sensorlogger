@@ -95,7 +95,7 @@ def main() -> None:
     last_modified_tail = m72_text[last_modified_start:]
     # Match the actual label declaration, not the earlier branch operand
     # (":cond_1") that jumps to it.
-    last_modified_label = re.search(r"(?m)^[ \t]*:cond_1\\b", last_modified_tail)
+    last_modified_label = re.search(r"(?m)^[ \t]*:cond_1$", last_modified_tail)
     if last_modified_label is None:
         raise AssertionError("The last_modified branch label is missing.")
     last_modified_block = last_modified_tail[:last_modified_label.start()]
