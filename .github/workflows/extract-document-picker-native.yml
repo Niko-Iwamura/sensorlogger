@@ -7,7 +7,6 @@ on:
       - 'analysis/extract_document_picker_native_1_72.py'
       - 'analysis/ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md'
       - '.github/workflows/extract-document-picker-native.yml'
-      - 'Sensor Logger \\[1.72\\].zip.7z.*'
   workflow_dispatch:
 
 permissions:
