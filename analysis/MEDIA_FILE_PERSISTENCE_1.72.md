@@ -130,17 +130,22 @@ Thus `quality="disable"` does **not** mean that the recorder is never prepared. 
 
 The move/unlink operation is inside a catch/report path. There is no proven fallback that preserves or relocates the file if the move fails.
 
-### Checkpoint consequence — corrected branch trace
+### Checkpoint consequence — corrected raw-HBC state-machine trace
 
-The detailed state-machine trace is now in [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md). Checkpoint does not have one unconditional “CSV rotate, then stop microphone” sequence.
+The controlling state-machine proof is in [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md), especially HBC Function #34603 and its normal state-3 Promise-fulfillment continuation. The active-Microphone route is not terminal after `setupAudio`:
 
-- If an active Audio.Recording URI exists, checkpoint first calls `stopAudio({keepSessionActive:true})`.
-- It then searches enabledSensors for Microphone. If found, it calls the serialized `setupAudio(microphoneDescriptor)` wrapper, which invokes `setupAudioInner` to prepare/start another Expo recording. This is the active-microphone branch; it does not reach the ordinary per-source CSV Promise.all rotation or the normal checkpoint metadata-rewrite leg.
-- If no active audio URI is available, or the active-audio path has no Microphone descriptor, checkpoint invokes `makeCurFileDir(new Date())` and then takes the ordinary CSV writer rotation path.
+1. If an active `Audio.Recording` URI exists, checkpoint calls `stopAudio({keepSessionActive:true})`. That finalizes the current temporary media file to `<recordingsRoot>/<old-curFileDir>/Microphone.<extension>` when audio retention is enabled.
+2. It searches `enabledSensors` for the exact Microphone descriptor. If found, it calls the serialized `setupAudio(microphoneDescriptor)` wrapper to prepare/start the next audio interval and yields that Promise.
+3. On normal Promise fulfillment, generator state 3 resumes through the ordinary continuation at HBC `0x00ee–0x00f2 → 0x025a`. It calls `getRecordingMeta()`, then `makeCurFileDir(new Date())`, which advances `curFileDir`.
+4. The resumed checkpoint then reaches the shared per-source CSV `Promise.all` rotation and the common `rewriteMetadata` / Checkpoint completion leg.
 
-The audio destination remains `<recordingsRoot>/<curFileDir>/Microphone.<extension>`. The active-audio branch does not advance curFileDir. Since native `fs.mv` deletes an existing destination before renaming, a later checkpoint or final stop can replace the earlier Microphone.mp4 at that same path. This is a static data-loss risk; see [MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md](MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
+The no-active-audio branch and the active-audio branch therefore both reach the same successful CSV-writer rotation and metadata rewrite. The active branch adds audio stop/reinitialization before that continuation; it does not bypass CSV rotation.
 
-Do not assume the previous audio interval survives as a separate media file merely because split/catalogue bookkeeping advanced. Runtime file-hash/playability fixtures remain necessary.
+The audio file is moved into the directory that was current before the advance. The next interval is finalized under the newly current directory on the next checkpoint or final stop. Thus normal successful checkpoints use distinct full paths even though the basename repeats as `Microphone.mp4`.
+
+Native `fs.mv` still deletes an existing destination before rename. Replacing an earlier MP4 remains possible if a failure/retry or duplicate execution reuses the same full destination path, but the normal successful state machine does not do that. Keep that conditional collision/failure fixture distinct from the ordinary checkpoint path.
+
+Runtime file-hash/playability, move-failure and crash-window fixtures remain necessary; static state-machine proof does not establish that each resulting MP4 is playable or durable.
 
 ## 4. Camera: photo/video files are local media, not CSV rows
 
