@@ -263,8 +263,16 @@ class LoggerFragment : Fragment(), SensorEventListener {
             val sec = (System.currentTimeMillis() - RecordingState.startedAt) / 1000
             val duration = String.format(Locale.US, "%02d:%02d:%02d",
                 sec / 3600, (sec % 3600) / 60, sec % 60)
-            bannerText.text = getString(R.string.notif_text, RecordingState.rows.size, rows, duration) +
+            val baseText = getString(R.string.notif_text, RecordingState.rows.size, rows, duration) +
                 "\n" + RecordingState.folderName
+            val warnings = RecordingState.sourceWarnings.entries.sortedBy { it.key }
+            val warningText = if (warnings.isEmpty()) "" else {
+                val shown = warnings.take(4).joinToString("\n") { "${it.key}: ${it.value}" }
+                val remaining = warnings.size - 4
+                "\nSource warnings:\n" + shown +
+                    if (remaining > 0) "\n+ $remaining more" else ""
+            }
+            bannerText.text = baseText + warningText
             button.setText(R.string.record_stop)
             button.setIconResource(R.drawable.ic_stop)
         } else {

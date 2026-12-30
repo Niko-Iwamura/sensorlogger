@@ -48,6 +48,7 @@ object RecordingState {
     @Volatile var startedAt = 0L
     @Volatile var rootDenied = false
     @Volatile var outputError: String? = null
+    val sourceWarnings = ConcurrentHashMap<String, String>()
     val rows = ConcurrentHashMap<String, Long>()
 }
 
@@ -118,7 +119,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     /** Stop sampling with a source but retain lifecycle ownership for diagnostics/final inventory. */
-    private fun rejectWriter(key: String) {
+    private fun rejectWriter(key: String, reason: String) {
+        RecordingState.sourceWarnings[key] = reason
         val rejected = writers.remove(key) ?: return
         // Queue the close behind every earlier accepted row for this writer.
         // If admission has already closed, the finalizer owns the close instead.
@@ -325,6 +327,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.folderName = stamp
         RecordingState.rootDenied = false
         RecordingState.outputError = null
+        RecordingState.sourceWarnings.clear()
         RecordingState.rows.clear()
 
         // One writer per enabled source; root channels and polled values
@@ -378,8 +381,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 false
             }
             if (!registered) {
+                val reason = if (sensor == null) {
+                    "Required Android sensor hardware is unavailable"
+                } else {
+                    "Android rejected listener registration or the required permission is unavailable"
+                }
                 targets.forEach { target ->
-                    rejectWriter(target.key)
+                    rejectWriter(target.key, reason)
                     defs.remove(target.key)
                     sampleRatesUs.remove(target.key)
                     samplePeriodsNs.remove(target.key)
@@ -400,7 +408,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             } catch (_: SecurityException) {
                 // Roll back a provider that may have registered before the next request failed.
                 try { locationManager.removeUpdates(this) } catch (_: Exception) {}
-                rejectWriter(locDef.key)
+                rejectWriter(locDef.key, "Location permission was unavailable or revoked during provider registration")
                 locationDef = null
                 sampleRatesUs.remove(locDef.key)
                 samplePeriodsNs.remove(locDef.key)
@@ -569,7 +577,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             if (Su.checkRoot(4000) != Su.ROOT_GRANTED) {
                 RecordingState.rootDenied = true
                 for (key in rootDefKeys) {
-                    rejectWriter(key)
+                    rejectWriter(key, "Root access was denied; this diagnostic source was not captured")
                     RecordingState.rows.remove(key)
                 }
                 rootDefKeys = emptyList()
@@ -786,6 +794,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             localInfo.put("durationSec", durationSeconds)
             localInfo.put("sensorCount", sensorDefs.size)
             if (!localInfo.has("tags")) localInfo.put("tags", JSONArray())
+            val warningRecords = JSONArray()
+            RecordingState.sourceWarnings.toSortedMap().forEach { (source, reason) ->
+                warningRecords.put(JSONObject().put("source", source).put("reason", reason))
+            }
+            localInfo.put("sourceWarnings", warningRecords)
             localFile.writeText(localInfo.toString(), Charsets.UTF_8)
         } catch (error: Exception) {
             android.util.Log.w("RecordingService", "Could not update local recording index", error)
