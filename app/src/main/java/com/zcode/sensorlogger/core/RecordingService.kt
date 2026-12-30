@@ -599,8 +599,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
             // Do not block the main looper. The poller may be inside a bounded
             // root command; wait for its actual exit before inspecting writers.
+            var interrupted = false
             if (pt != null) {
-                var interrupted = false
                 while (pt.isAlive) {
                     try {
                         pt.join()
@@ -608,20 +608,23 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                         interrupted = true
                     }
                 }
-                if (interrupted) Thread.currentThread().interrupt()
             }
             pollThread = null
             pollHandler = null
 
             // All producers are now stopped. The lifecycle executor was shut
             // down atomically with STOPPING and drains every previously accepted
-            // callback before any finalizer touches a writer.
-            var interruptedWhileDraining = false
-            while (!recordingLifecycle.awaitEventsDrained(1, TimeUnit.DAYS)) {
-                // A one-day wait is practically unbounded, but remains interruptible.
+            // callback before any finalizer touches a writer. Preserve interrupts
+            // without allowing one to bypass the queue barrier.
+            var drained = false
+            while (!drained) {
+                try {
+                    drained = recordingLifecycle.awaitEventsDrained(1, TimeUnit.DAYS)
+                } catch (_: InterruptedException) {
+                    interrupted = true
+                }
             }
-            if (Thread.interrupted()) interruptedWhileDraining = true
-            if (interruptedWhileDraining) Thread.currentThread().interrupt()
+            if (interrupted) Thread.currentThread().interrupt()
 
             recordingLifecycle.eventFailure()?.let { eventError ->
                 if (failure == null) failure = eventError
