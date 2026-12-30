@@ -179,7 +179,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                         }
                     } catch (error: Exception) {
                         android.util.Log.e("RecordingService", "Could not start recording", error)
-                        try { stopRecording() } catch (_: Exception) {}
+                        try { stopRecording(startFailure = error) } catch (_: Exception) {}
                         stopSelf(startId)
                         return START_NOT_STICKY
                     }
@@ -515,7 +515,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.rows[key] = (RecordingState.rows[key] ?: 0L) + 1
     }
 
-    private fun stopRecording() {
+    private fun stopRecording(startFailure: Exception? = null) {
         // Only one caller owns finalization. A duplicate stop while another caller
         // is already finalizing must not run a second metadata/close sequence.
         if (!recordingLifecycle.beginStopping()) {
@@ -549,7 +549,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
         val d = dir
         val ownedWriters = recordingLifecycle.ownedWriters()
-        var finalizationFailure: Exception? = null
+        // A setup exception must never turn a partially created directory into a
+        // successful recording merely because its opened writers closed cleanly.
+        var finalizationFailure: Exception? = startFailure
 
         // Close every writer ever opened for this session, not only the writers
         // still accepting samples. Rejected sensor/location/root writers remain
