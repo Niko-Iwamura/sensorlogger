@@ -6857,7 +6857,7 @@ Function markers near range start: setRssiThreshold (line 572890); getBluetoothS
 
 ## 2. Setter-reference census
 
-This index locates exact state setter references in the full 1.72 pseudo-source. A reference does not by itself prove an immediate runtime side effect; read its caller and state-provider implementation.
+This index locates exact state setter references in the full 1.72 pseudo-source. A reference does not by itself prove an immediate runtime side effect; read its caller and state-provider implementation. Zero exact hits for a candidate label do not mean the control is absent: several labels route through a differently named setter or a child-screen draft save. See [Settings control setter-alias closure](SETTINGS_CONTROL_ALIAS_CLOSURE_1.72.md) for verified alias mappings and draft-based export settings.
 
 ### setSensorSpeed
 
