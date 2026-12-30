@@ -330,13 +330,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.sourceWarnings.clear()
         RecordingState.rows.clear()
 
-        // One writer per enabled source; root channels and polled values
-        // are sampled by the background poll thread.
+        // Normalize source descriptors and effective rates before opening files.
+        // Metadata.csv is the first persisted session snapshot and must exist even
+        // when process death happens before source registration or the first row.
         for (def in selected) {
-            registerWriter(
-                def.key,
-                RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs),
-            )
             when {
                 def.sensorType != null -> {
                     defs[def.key] = def
@@ -357,6 +354,16 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 def.isPolled -> pollDefKeys = pollDefKeys + def.key
             }
         }
+        writeMetadata(dir!!, selected)
+
+        // Open one writer per selected source after the initial metadata snapshot.
+        for (def in selected) {
+            registerWriter(
+                def.key,
+                RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs),
+            )
+        }
+
         // Annotation.csv is present in every original recording, even when empty.
         // It is a timestamped event stream, separate from recording-level tags.
         annotationWriter = registerWriter(
@@ -367,10 +374,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             ),
         )
 
-        // Write the initial Metadata.csv after all source headers exist but before
-        // any producer can emit samples. Records can now discover an interrupted
-        // session after process death; this does not imply the data files are complete.
-        writeMetadata(dir!!)
+        // Initial Metadata.csv was already persisted after descriptor/rate
+        // normalization and before opening the source writers.
 
         // Register each physical sensor once. Derived streams (such as Compass)
         // share the magnetic-field event source but keep independent sample periods.
@@ -744,8 +749,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         else @Suppress("DEPRECATION") stopForeground(true)
     }
 
-    private fun writeMetadata(dir: File) {
-        val sensorDefs = SensorCatalog.ALL.filter { it.key in writers.keys }
+    private fun writeMetadata(
+        dir: File,
+        metadataDefinitions: List<SensorDef> = SensorCatalog.ALL.filter { it.key in writers.keys },
+    ) {
+        val sensorDefs = metadataDefinitions
         val appVersion = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: "3.1"
         } catch (_: Exception) {
