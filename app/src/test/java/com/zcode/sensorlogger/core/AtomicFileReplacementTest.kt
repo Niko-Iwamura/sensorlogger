@@ -9,12 +9,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 class AtomicFileReplacementTest {
 
-    private val temporaryFolder = TemporaryFolder()
+    @Rule\n    @JvmField\n    val temporaryFolder = TemporaryFolder()
 
     @Test
     fun replacesExistingSnapshotWithCompleteSyncedTemporaryFile() {
