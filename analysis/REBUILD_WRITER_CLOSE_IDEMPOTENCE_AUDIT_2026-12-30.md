@@ -3,16 +3,17 @@
 **Date:** 2026-12-30  
 **Original contract:** Sensor Logger Android 1.72  
 **Rebuild branch:** `rebuild-v3.1-parity`  
-**Rebuild HEAD:** `6d2154ee39f67e37ae20701d7e043df747308a6b` (2026-12-29T14:17:09+07:00)  
+**Rebuild HEAD:** `2a6eb0497a211b5eff28cc7f77b18bc05a6d2655` (2026-12-31T00:50:41+07:00)  
 **Previous P0-A baseline:** `d28b7652ba46206b1055bdd71fa0a075ecd77a9b`  
 **Audit type:** source-shape assertions plus a JDK BufferedWriter micro-probe; no Kotlin patch, Gradle test, Android instrumentation or original-app runtime fixture.
 
 ## Rebuild branch freshness
 
-The branch has 3 commit(s) after the earlier P0-A baseline. Changed paths:
+The branch has 6 commit(s) after the earlier P0-A baseline. Changed paths:
 
 - `README.md`
 - `docs/FEATURE_SKELETON.md`
+- `docs/IMPLEMENTATION_TODO.md`
 
 No app Kotlin implementation files changed since the P0-A audit baseline.
 
