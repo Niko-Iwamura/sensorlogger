@@ -375,16 +375,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             val fastestTarget = targets.minByOrNull { samplePeriodsNs[it.key] ?: Long.MAX_VALUE }
             val registrationRate = fastestTarget?.let { sampleRatesUs[it.key] }
                 ?: SensorCatalog.RATE_FASTEST
-            val registered = try {
+            val registration = SensorListenerRegistration.register(sensorAvailable = sensor != null) {
                 sensor != null && sensorManager.registerListener(this, sensor, registrationRate)
-            } catch (_: SecurityException) {
-                false
             }
-            if (!registered) {
-                val reason = if (sensor == null) {
-                    "Required Android sensor hardware is unavailable"
-                } else {
-                    "Android rejected listener registration or the required permission is unavailable"
+            if (registration is SensorListenerRegistrationResult.Rejected) {
+                val reason = when {
+                    !registration.sensorAvailable -> "Required Android sensor hardware is unavailable"
+                    registration.permissionFailure != null ->
+                        "Android denied sensor listener registration: ${registration.permissionFailure.message ?: "permission error"}"
+                    else -> "Android rejected sensor listener registration"
                 }
                 targets.forEach { target ->
                     rejectWriter(target.key, reason)
