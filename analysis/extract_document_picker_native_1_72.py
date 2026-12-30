@@ -54,11 +54,24 @@ def main() -> None:
         re.IGNORECASE,
     )
     global_hits: list[tuple[str, int, str]] = []
+    referenced_sources: set[pathlib.Path] = set()
     for root in decoded.glob("smali*"):
         for source in sorted(root.rglob("*.smali")):
             for line_no, line in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 if global_pattern.search(line):
                     global_hits.append((str(source.relative_to(decoded)), line_no, line.strip()))
+                    if ("DocumentInfo;->" in line or "DocumentPickerResult;->" in line
+                            or ("->size:Ljava/lang/Long;" in line and "documentpicker" in str(source).lower())):
+                        referenced_sources.add(source)
+    cross_package_dir = output / "cross-package"
+    cross_package_dir.mkdir(parents=True, exist_ok=True)
+    copied_cross_paths = []
+    for source in sorted(referenced_sources):
+        relative = source.relative_to(decoded)
+        dest = cross_package_dir / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, dest)
+        copied_cross_paths.append(str(relative))
     global_index = output / "DOCUMENT_PICKER_GLOBAL_REFERENCE_INDEX.txt"
     global_index.write_text(
         "\n".join(f"{p}:{line_no}: {text}" for p, line_no, text in global_hits) + "\n",
@@ -108,8 +121,12 @@ def main() -> None:
         "## Cross-package references across all DEX Smali trees",
         "",
         f"Global matching lines: {len(global_hits)}",
+        f"Referenced Smali source files retained: {len(copied_cross_paths)}",
         "",
     ])
+    report.extend(f"- {q}: {q}" for q in [])
+    report.extend(f"- {p}" for p in copied_cross_paths)
+    report.extend(["", "### Reference lines", ""])
     report.extend(f"- {p}:{line_no}: {text}" for p, line_no, text in global_hits)
     report.extend([
         "",
@@ -131,6 +148,7 @@ def main() -> None:
     report_path.write_text("\n".join(report), encoding="utf-8")
     print(f"Classes copied: {len(classes)}")
     print(f"Asset-size related Smali lines: {len(hits)}")
+    print(f"Cross-package source files retained: {len(copied_cross_paths)}")
     print(f"Report: {report_path}")
 
 
