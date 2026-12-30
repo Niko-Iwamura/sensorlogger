@@ -75,6 +75,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private lateinit var sensorManager: SensorManager
     private lateinit var locationManager: LocationManager
     private var wakeLock: PowerManager.WakeLock? = null
+    private val recordingLifecycle = RecordingLifecycle<RecordingWriter>()
 
     private var dir: File? = null
     private val writers = ConcurrentHashMap<String, RecordingWriter>()
@@ -95,6 +96,22 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var pollThread: HandlerThread? = null
     private var pollHandler: Handler? = null
     private val rowTotal: Long get() = RecordingState.rows.values.sum()
+
+    /**
+     * Register ownership before exposing a writer to source callbacks. The active
+     * map may later drop a rejected source, but the lifecycle registry retains the
+     * writer so stop/rollback still closes it and accounts for its I/O result.
+     */
+    private fun registerWriter(key: String, writer: RecordingWriter): RecordingWriter {
+        try {
+            recordingLifecycle.ownWriter(key, writer)
+        } catch (error: Exception) {
+            writer.close()
+            throw error
+        }
+        writers[key] = writer
+        return writer
+    }
 
     private val flusher = object : Runnable {
         override fun run() {
@@ -172,6 +189,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun startRecording(): Boolean {
+        if (!recordingLifecycle.beginStart()) return false
+        pollDefKeys = emptyList()
+        rootDefKeys = emptyList()
+        rootChecked = false
+        annotationWriter = null
         val selectedKeys = SelectionStore.selected(this)
         val available = SensorCatalog.available(this).toSet()
         val compassNeedsMagDriver = "compass" in selectedKeys && "magnetometer" !in selectedKeys
@@ -222,7 +244,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         // One writer per enabled source; root channels and polled values
         // are sampled by the background poll thread.
         for (def in selected) {
-            writers[def.key] = RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs)
+            registerWriter(
+                def.key,
+                RecordingWriter.create(dir!!, def.csvName, def.columns, startedElapsedNs, epochOffsetNs),
+            )
             when {
                 def.sensorType != null -> {
                     defs[def.key] = def
@@ -245,10 +270,13 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         // Annotation.csv is present in every original recording, even when empty.
         // It is a timestamped event stream, separate from recording-level tags.
-        writers[ANNOTATION] = RecordingWriter.create(
-            dir!!, "Annotation.csv", listOf("text", "millisecond_press_duration"),
-            startedElapsedNs, epochOffsetNs,
-        ).also { annotationWriter = it }
+        annotationWriter = registerWriter(
+            ANNOTATION,
+            RecordingWriter.create(
+                dir!!, "Annotation.csv", listOf("text", "millisecond_press_duration"),
+                startedElapsedNs, epochOffsetNs,
+            ),
+        )
 
         // Register each physical sensor once. Derived streams (such as Compass)
         // share the magnetic-field event source but keep independent sample periods.
@@ -300,6 +328,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
         // Publish the active state only after the foreground service and
         // all selected writers/listeners have been initialized successfully.
+        recordingLifecycle.markRecording()
         RecordingState.running = true
         updateNotification()
         handler.postDelayed(flusher, 1000)
@@ -477,6 +506,14 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun stopRecording() {
+        // Only one caller owns finalization. A duplicate stop while another caller
+        // is already finalizing must not run a second metadata/close sequence.
+        if (!recordingLifecycle.beginStopping()) {
+            if (recordingLifecycle.phase == RecordingPhase.STOPPING) return
+            removeForeground()
+            return
+        }
+
         handler.removeCallbacksAndMessages(null)
         val pt = pollThread
         if (pt != null) {
@@ -485,32 +522,61 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             try {
                 pt.join(1500)
             } catch (_: InterruptedException) {
+                Thread.currentThread().interrupt()
             }
             pollThread = null
             pollHandler = null
         }
         try { sensorManager.unregisterListener(this) } catch (_: Exception) {}
         try { locationManager.removeUpdates(this) } catch (_: Exception) {}
-        if (wakeLock?.isHeld == true) wakeLock?.release()
+        try {
+            if (wakeLock?.isHeld == true) wakeLock?.release()
+        } catch (error: Exception) {
+            android.util.Log.w("RecordingService", "Could not release recording wakelock", error)
+        } finally {
+            wakeLock = null
+        }
 
         val d = dir
+        val ownedWriters = recordingLifecycle.ownedWriters()
+        var finalizationFailure: Exception? = null
+
+        // Close every writer ever opened for this session, not only the writers
+        // still accepting samples. Rejected sensor/location/root writers remain
+        // owned here after being removed from the active source map.
+        ownedWriters.forEach { (_, writer) ->
+            try {
+                writer.flush()
+            } catch (error: Exception) {
+                if (finalizationFailure == null) finalizationFailure = error
+            }
+        }
+        ownedWriters.forEach { (_, writer) ->
+            try {
+                writer.close()
+            } catch (error: Exception) {
+                if (finalizationFailure == null) finalizationFailure = error
+            }
+        }
+
+        // Snapshot the manifest only after every owned writer has had its close
+        // attempt, so row/byte values are not intentionally sampled pre-close.
         if (d != null) {
-            writers.values.forEach { it.flush() }
-            var finalizationFailure: Exception? = null
             try {
                 writeMetadata(d)
-                writeManifest(d)
+                writeManifest(d, ownedWriters)
             } catch (error: Exception) {
-                finalizationFailure = error
+                finalizationFailure = finalizationFailure ?: error
                 android.util.Log.e("RecordingService", "Could not finalize recording metadata", error)
-            } finally {
-                writers.values.forEach { it.close() }
             }
-            val writerFailure = writers.values.firstNotNullOfOrNull { it.ioFailure }
-            val failure = writerFailure ?: finalizationFailure
-            if (failure != null) {
-                val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
-                RecordingState.outputError = detail
+        }
+
+        val writerFailure = ownedWriters.firstNotNullOfOrNull { it.second.ioFailure }
+        val failure = writerFailure ?: finalizationFailure
+        if (failure != null) {
+            val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "storage I/O failure"}"
+            RecordingState.outputError = detail
+            if (d != null) {
                 try {
                     File(d, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n")
                 } catch (markerError: Exception) {
@@ -518,6 +584,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 }
             }
         }
+
+        recordingLifecycle.finish(success = d != null && failure == null)
         writers.clear()
         defs.clear()
         sampleRatesUs.clear()
@@ -535,6 +603,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         startedAt = 0L
         startedElapsedNs = 0L
         epochOffsetNs = 0L
+        removeForeground()
+    }
+
+    private fun removeForeground() {
         if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
         else @Suppress("DEPRECATION") stopForeground(true)
     }
@@ -612,10 +684,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         return "\"" + value.replace("\"", "\"\"") + "\""
     }
 
-    private fun writeManifest(dir: File) {
-        val sb = StringBuilder("file,rows,bytes\n")
-        writers.values.sortedBy { it.file.name }.forEach {
-            sb.append(it.file.name).append(',').append(it.rows).append(',').append(it.bytes).append('\n')
+    private fun writeManifest(dir: File, ownedWriters: List<Pair<String, RecordingWriter>>) {
+        val sb = StringBuilder("file,rows,bytes\\n")
+        ownedWriters.map { it.second }.sortedBy { it.file.name }.forEach {
+            sb.append(it.file.name).append(',').append(it.rows).append(',').append(it.bytes).append('\\n')
         }
         File(dir, "Manifest.csv").writeText(sb.toString())
     }

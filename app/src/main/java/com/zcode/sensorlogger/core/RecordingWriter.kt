@@ -31,6 +31,8 @@ class RecordingWriter private constructor(
     @Volatile var ioFailure: IOException? = null
         private set
 
+    @Volatile private var closed = false
+
     private fun rememberFailure(error: IOException) {
         if (ioFailure == null) ioFailure = error
     }
@@ -47,6 +49,10 @@ class RecordingWriter private constructor(
         values: List<String>,
         measurementElapsedNs: Long = SystemClock.elapsedRealtimeNanos(),
     ) {
+        if (closed) {
+            rememberFailure(IOException("Write attempted after writer close"))
+            return
+        }
         if (ioFailure != null) return
         val epochNs = measurementElapsedNs + epochOffsetNs
         val elapsedSeconds = (measurementElapsedNs - startedElapsedNs) / 1_000_000_000.0
@@ -67,6 +73,7 @@ class RecordingWriter private constructor(
 
     @Synchronized
     fun flush() {
+        if (closed) return
         try {
             writer.flush()
         } catch (error: IOException) {
@@ -76,7 +83,15 @@ class RecordingWriter private constructor(
 
     @Synchronized
     override fun close() {
-        flush()
+        if (closed) return
+        // Mark closed before touching the stream: concurrent/repeated callers
+        // cannot write or manufacture a second "Stream closed" failure.
+        closed = true
+        try {
+            writer.flush()
+        } catch (error: IOException) {
+            rememberFailure(error)
+        }
         try {
             writer.close()
         } catch (error: IOException) {
@@ -120,10 +135,19 @@ class RecordingWriter private constructor(
                 OutputStreamWriter(FileOutputStream(file), Charsets.UTF_8),
                 1 shl 16,
             )
-            stream.write("time,seconds_elapsed")
-            columns.forEach { stream.write(",${csvCell(it)}") }
-            stream.write("\n")
-            return RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
+            try {
+                stream.write("time,seconds_elapsed")
+                columns.forEach { stream.write(",${csvCell(it)}") }
+                stream.write("\n")
+                return RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
+            } catch (error: Throwable) {
+                try {
+                    stream.close()
+                } catch (closeError: Throwable) {
+                    error.addSuppressed(closeError)
+                }
+                throw error
+            }
         }
     }
 }
