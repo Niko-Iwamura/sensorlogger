@@ -1,0 +1,430 @@
+# Native rebuild implementation TODO — Sensor Logger 1.72
+
+**Authoritative implementation branch:** `rebuild-v3.1-parity`  
+**Original-app evidence branch:** `inspect-original-apks`  
+**Target:** local Android functionality of Sensor Logger 1.72, rebuilt in native Kotlin / Android Views.  
+**Plan created:** 2026-12-31
+
+## 0. Baseline and purpose
+
+This is the implementation work board. It supersedes the older 1.71-oriented `docs/PARITY_TODO.md` for current implementation ordering. Keep that file and the `docs/ORIGINAL_*.md` reports as historical/evidence material; do not treat their unchecked boxes as the current priority list.
+
+Audit snapshots used to prepare this plan:
+
+- Original-app analysis: `inspect-original-apks` at `fd3a3e74b90369bb3bac432b7e128781c73cc2de` (2026-12-30).
+- Rebuild: `rebuild-v3.1-parity` at `6d2154ee39f67e37ae20701d7e043df747308a6b` (2026-12-29).
+- Latest rebuild CI at that head: [Android debug build #162](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52471438406) passed `clean testDebugUnitTest assembleDebug` and uploaded a debug APK.
+- The rebuild tree has 25 application Kotlin files, one JVM test source (`LocationCloakingTest.kt`, five tests), and no `app/src/androidTest` suite. A successful build is not proof of device capture, persistence integrity or format compatibility.
+
+**Purpose:** turn the completed source research into an ordered implementation backlog. Keep three states separate:
+
+- **Source contract documented:** reverse-engineered from the 1.72 APK, Hermes/HBC, DEX/Smali or native code.
+- **Implemented:** present in this Kotlin branch and covered by tests appropriate to the feature.
+- **Runtime validated:** observed on Android using the rebuild and, where required, compared with an original-app fixture.
+
+A source contract being documented does not make the feature implemented or runtime validated.
+
+## 1. Research reconciliation — what is already understood
+
+The static research is broad enough to begin implementation. Do not restart generic APK searches or reopen already closed source paths without a concrete contradiction.
+
+### Contracts already documented
+
+- Android sensor acquisition, native registration/re-registration, event timestamps, per-source sampling gates, queue/thread and teardown.
+- Logger source mapping, sensor settings/defaults, derived source fan-out, uncalibrated selection, Additional Data and active-recording setting effects.
+- Location GPS/network routing, interval adjustment, permission behavior, Location Prewarm and NTP timestamp correction.
+- Battery, light/brightness, Activity Recognition and other available Android adapters.
+- Network state, Wi-Fi scanning, Bluetooth beacon recording, GATT Device Info modes, decoder loading/execution and scan timeout wiring.
+- CSV writer/open/flush/close behavior, Metadata.csv schema and call graph, annotations, stop ordering, checkpoint scheduling, segment rotation, microphone checkpoint continuation and interrupted-recording catalogue reconstruction.
+- Records catalogue, tags, annotation presets, manual rename, Smart Name/cache behavior and filename token/preset sequences.
+- Sensor Zoo filters, StepWindow ring-buffer/capacity semantics, local Rule Engine conditions/actions/evaluation and map/geofence algorithms.
+- Route Editor, GeoJSON import, native DocumentPicker size propagation and linear referencing.
+- Settings/control callback-to-effect traces, navigation and beforeRemove census, boot-start source chain, Keep Awake/Proximity Lock behavior and the Android Live Activity no-op finding.
+- All seven 1.72 export paths: ZIP, JSON, Combined CSV, SQLite, XLSX, KML and Parquet-in-ZIP, including export preferences, worker handoff, filename presets and Parquet/Zstandard JNI behavior.
+
+Primary evidence index: [ANALYSIS_STATUS.md](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ANALYSIS_STATUS.md) and [ANALYSIS_TODO.md](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ANALYSIS_TODO.md).
+
+### Known remaining original-app research/validation boundaries
+
+These are not reasons to repeat broad static reverse engineering:
+
+- The normal Logger start path still has a runtime-only provider/native-start handoff boundary. The source census is closed; the unresolved part needs an original-device trace.
+- Original-app device fixtures RT-01 through RT-10 have not been executed. Hardware timing, permission/OEM behavior, output bytes, media playability and failure behavior therefore remain unverified.
+- Export serializers, including Parquet, have static contracts; exact generated outputs and independent-reader compatibility still need fixtures.
+- The 1.72 analysis branch's latest integrated native-acquisition workflow runs #198/#199 failed in the DocumentPicker extraction assertion after integration. The standalone DocumentPicker extraction workflow passed, and the recovered size-path report is committed. Treat this as a workflow/parser integration cleanup, not as evidence that the original APK lacks the size path.
+
+The static coverage audit found no identified open control-to-effect static-analysis gap in the in-scope 1.72 local feature set. Focus effort on implementation and targeted runtime validation.
+
+## 2. Current rebuild baseline
+
+### Present foundations
+
+- Native Android app shell, five top-level tabs and child-screen stack navigation.
+- Logger groups, sensor catalogue, source selection, live preview and a basic sampling-rate preference.
+- Foreground RecordingService with partial permission handling.
+- Implemented local samples for linear acceleration, gravity, gyroscope, legacy orientation, magnetic field, compass, barometer, location, light, step counter, battery, battery temperature and brightness.
+- Optional root-only Cellular/Wi-Fi/Bluetooth/Thermal diagnostic channels. These are **not** equivalents of normal Android Network.csv, WiFi.csv or Bluetooth beacon capture.
+- Per-source CSV writer, monotonic-to-epoch timestamp conversion, elapsed-time column and periodic flush.
+- Basic Annotation.csv, Metadata.csv, Manifest.csv, local catalogue sidecar, tag filtering/editing, manual rename, sort, detail view and deletion.
+- Location Cloaking transform and five export-related UI/format foundations: ZIP, JSON, SQLite, SpreadsheetML `.xls`, and KML.
+
+### Confirmed gaps in the current code
+
+- P0 writer ownership and stop barriers are not fixed. The attempted serialization/idempotence commits were reverted.
+- There is no checkpoint scheduler, segment model, directory rotation or segment-aware catalogue.
+- Metadata.csv is written at stop only. The repository excludes a candidate recording unless Metadata.csv already exists.
+- First source rows are not explicitly flushed; the 64 KiB BufferedWriter can retain header/first row until the first one-second flush callback.
+- There are no recording-specific JVM tests or Android instrumentation tests.
+- Several visible Logger sources are placeholders; ordinary Network/Wi-Fi/BLE are absent.
+- Existing phone sensor descriptors/fields are not yet original-compatible: for example, the current “Accelerometer” uses `TYPE_LINEAR_ACCELERATION`, Orientation uses the legacy degree-based `TYPE_ORIENTATION`, Pedometer is cumulative since boot, Barometer omits relative altitude, and Battery charging current is in amperes rather than the original milliamps.
+- Sensor Zoo, StepWindow, the local Rule Engine, route processing/editor and media capture are absent.
+- Tags are held in `.sensorlogger-local.json`; a real Tags.csv/export-sidecar lifecycle is not implemented. The current README and a RecordingService comment overstate this by saying Tags.csv is written during recording.
+- Current Excel output is SpreadsheetML with a `.xls` extension, not a real `.xlsx` workbook.
+- Combined CSV and Parquet are absent.
+- The Settings screen is mostly a hierarchy with a few local controls, not the original local-settings backend.
+- Visual and interaction parity has not been validated on-device.
+
+## 3. Implementation rules
+
+1. **Keep the rebuild local-only.** Do not add MQTT, cloud sync, accounts, remote sharing, Study/Stories backends or remote Rule Engine actions.
+2. **Do not implement product gates.** No Pro/Ultimate format restrictions, subscription checks, arbitrary tag/rule/annotation limits, artificial text-length caps or fixed sensor-count quotas. Keep real OS, hardware, permission, storage and resource constraints.
+3. **Do not copy accidental original defects.** Improve unsafe writer-map gaps, partial checkpoint state, fire-and-forget finalization, unbounded cleanup ordering and malformed CSV handling. Document every intentional compatibility deviation.
+4. **Do not invent missing provenance.** In particular, keep device-ID source unresolved rather than substituting Android_ID or another guessed identifier.
+5. **Use monotonic time for ordering/elapsed duration.** Derive wall/UTC time from an explicit recording clock anchor; handle wall-clock and timezone changes separately.
+6. **Keep root diagnostics independent.** Root access must never be required for ordinary Network.csv, WiFi.csv, or BLE acquisition.
+7. **Build vertical slices.** Introduce interfaces/models when they create a real test seam; do not create empty packages/classes just to imitate the proposed architecture.
+8. **No false completion.** A compile, lint, source assertion or host-JVM micro-probe cannot close an Android/device fixture.
+
+## 4. P0 — trustworthy recording and persistence
+
+**P0 exit gate:** ordinary start/sample/stop, failed start, immediate stop, concurrent stop, storage failure, checkpoint transition and process-death recovery have deterministic outcomes. Finalized files and catalogue state must agree; every failure must remain visible.
+
+### P0-A — Recording ownership, event serialization and stop
+
+**Blocking dependency for checkpointing.** Current source audit: [P0-A writer cleanup/serialization](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md) and [writer close/idempotence audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
+
+- [ ] Extract a JVM-testable recording coordinator/state machine from the Android Service. Model at least IDLE, STARTING, RECORDING, STOPPING, COMPLETED and INCOMPLETE.
+- [ ] Give every opened writer one explicit owner until a close attempt and its result are recorded. Keep active-source membership separate from ownership/closing registries.
+- [ ] Close rejected writers on SensorManager registration failure, Location permission failure and root denial. Retain close errors after removing a source from active sampling.
+- [ ] Roll back partial Location registration: if GPS registration succeeds and Network registration then throws, remove the GPS listener and close/record the Location writer.
+- [ ] Make RecordingWriter.close() idempotent. A repeated close must not manufacture IOException("Stream closed"); preserve the first genuine I/O failure.
+- [ ] Define deterministic behavior for writes after close and for write/flush/close races.
+- [ ] Route SensorEvent, Location, polled values, root-channel results, annotation, periodic flush, checkpoint and stop through one serialized coordinator/ordered writer executor. Callbacks submit immutable timestamped events; only the coordinator mutates writer/session state.
+- [ ] Add an admission gate and a real producer-quiescence barrier. STOPPING rejects new events, unregisters listeners, cancels future work, awaits in-flight poll operations, drains accepted events and only then finalizes.
+- [ ] Remove the 1.5-second "join and hope" behavior. If a bounded shutdown deadline is used, timeout must result in an explicit INCOMPLETE state, never a false successful finalization.
+- [ ] Make repeated/concurrent stop requests join the same finalization result; never run two independent finalizers.
+- [ ] Close/flush every writer even when another writer fails. Attempt each resource cleanup independently and aggregate errors rather than aborting at the first exception.
+- [ ] Finalize in an explicit order: stop admission → stop producers → drain queue → flush/close all owned writers → collect errors → write final metadata/manifest/status → release wakelock/service resources.
+- [ ] Generate Manifest.csv only from a quiescent, finalized writer/file snapshot. Clearly distinguish persisted bytes from in-memory row counters.
+- [ ] Attempt all source/media/timer/keep-awake/proximity disposers in failure-safe cleanup; await asynchronous finalizers where applicable.
+- [ ] Keep source-registration failures visible in session diagnostics and the UI instead of silently dropping a source.
+
+**First-event persistence window (also required before P0 is considered complete):**
+
+- [ ] Ensure the first accepted event/header for every source reaches a defined persistence barrier immediately or within a documented bounded guarantee. Do not rely solely on the first one-second periodic flush.
+- [ ] Keep disk I/O off high-frequency sensor callbacks by submitting the first-flush operation to the serialized writer executor.
+- [ ] Ensure the UI does not claim a fully active recording before the chosen first-event readiness/persistence policy has been met.
+
+**P0-A host fixtures:**
+
+- [ ] HD-01/02: sensor registration false/exception and Location partial-registration failure close rejected writers and roll back listeners.
+- [ ] HD-03: root denial closes all rejected root writers and keeps manifest/state honest.
+- [ ] HD-04/05: blocked poll + stop proves no finalization while a producer remains active; timeout is visibly incomplete.
+- [ ] HD-06: two or more stop requests produce one finalization result.
+- [ ] HD-07: one writer fails while other writers and cleanup actions are still attempted.
+- [ ] HD-14: repeated close and post-close write preserve the original failure state without inventing a new one.
+- [ ] HD-15: abrupt child-process halt after the first accepted row proves the initial flush policy.
+
+### P0-B — Checkpoint scheduler and segment persistence
+
+**Depends on P0-A.** Source contract: [P0-B checkpoint/segment rebuild contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md), [checkpoint deep dive](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/CHECKPOINT_SEGMENT_ROTATION_DEEP_DIVE_1.72.md), [segment catalogue identity](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/SEGMENT_CATALOGUE_PATH_IDENTITY_1.72.md).
+
+- [ ] Add explicit RecordingSession and RecordingSegment models. A session owns stable identity, start clock anchors, config, status and ordered segments; a segment owns stable ID/path, number, times, duration, title, source/file inventory, metadata and finalization status.
+- [ ] Make segment catalogue insertion idempotent by stable ID/path. Keep active output directory separate from the last completed segment.
+- [ ] Implement checkpoint disabled by default, interval default 24 hours and Relative mode default.
+- [ ] Implement Relative scheduling using elapsed monotonic time, not wall-clock timers.
+- [ ] Implement Time-of-Day scheduling against local wall-clock hour boundaries; cover midnight, DST gaps/repeats, timezone changes and manual clock jumps.
+- [ ] Serialize scheduler arm/cancel/re-arm with the same coordinator as stop.
+- [ ] Implement a checkpoint boundary as an ordered event: all previously accepted samples belong to the old segment; later accepted samples belong to the new segment.
+- [ ] Drain the pre-boundary queue and finalize old writers without unregistering/re-registering Android sensor listeners.
+- [ ] Open replacement writers with correct headers under the next segment directory; keep each source's registration/rate lifecycle independent from file rotation.
+- [ ] Handle close/open failures per source. Preserve partial artifacts and explicit failure state; do not treat Promise.all-style fan-out as transactional.
+- [ ] Commit the prior segment only after its file/media finalization outcome is known. A failed segment remains visible as incomplete, not complete.
+- [ ] Add optional per-segment sidecar handling for SensorZoo/StudyMetadata only where relevant to the local feature scope.
+- [ ] Design the media hook so P2 Microphone files can be finalized under the old segment before advancing the active directory; do not let repeated basenames overwrite an earlier segment.
+- [ ] Recover partial old/new directory states after process death without claiming that missing rows were repaired.
+
+**P0-B fixtures:**
+
+- [ ] Relative: multiple short intervals create distinct directories with sensor listeners continuously registered.
+- [ ] Time of Day: verify next boundary at normal hour, midnight, DST gap/repeat and timezone/clock change.
+- [ ] Rotation: preserve old CSV bytes, create new headers, and assign every accepted boundary event exactly once.
+- [ ] Failure: one source close/open failure leaves a visible partial segment while successful sibling outcomes remain represented.
+- [ ] Stop/checkpoint overlap is serialized and cannot double-finalize.
+- [ ] Process death during transition makes both old and partial new state discoverable.
+
+### P0-C — Metadata lifecycle and interrupted-recording recovery
+
+**Depends on P0-A and the segment model from P0-B.** Source contract: [P0-C metadata/recovery audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0C_INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_AUDIT_2026-12-29.md), [Metadata writer call graph](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/METADATA_WRITER_CALLGRAPH_1.72.md), [interrupted recovery analysis](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/INTERRUPTED_RECOVERY_AND_METADATA_LIFECYCLE_1.72.md).
+
+- [ ] Separate initial metadata creation, checkpoint metadata rewrite and final-stop metadata policy into explicit operations.
+- [ ] Write the 12-column v3 Metadata.csv snapshot when the recording/segment starts, after descriptor normalization and before source writers begin. Do not wait until stop to make the recording discoverable.
+- [ ] Preserve the exact header/field order, UTC folder identity, epoch units, sensor/rate order and no-final-newline layout unless a deliberate compatibility deviation is recorded.
+- [ ] Keep device-ID provenance unresolved; do not invent a value.
+- [ ] At checkpoint, write/rewrite metadata only at the defined successful segment transition point. Make the active-Microphone continuation join the same shared rotation path.
+- [ ] Define final-stop behavior explicitly. The original direct stop does not call rewriteMetadata; any rebuild final snapshot is a safety improvement and must be documented as such.
+- [ ] Make metadata completion observable and failures part of the terminal recording result. Prefer temporary snapshot + atomic replacement where filesystem semantics permit.
+- [ ] Change orphan discovery to inspect immediate child files and admit a candidate when an immediate filename ends in `.csv`, even when Metadata.csv is absent. The recovered original predicate includes Metadata.csv-only folders because Metadata.csv itself ends in `.csv`.
+- [ ] Do not use a recursive-only CSV search for the original immediate-child recovery contract. A nested-only CSV does not satisfy that predicate.
+- [ ] Recovered folders are catalogue-visible but explicitly UNVERIFIED/INCOMPLETE as appropriate. Do not resume their writers, append to their CSVs, repair row tails or claim data integrity.
+- [ ] Avoid duplicate catalogue entries by canonical path/session ID. Isolate a bad/unreadable directory so it does not hide other recordings.
+- [ ] Keep media-only recovery distinct from CSV-based recording recovery.
+- [ ] Align Manifest.csv generation with P0-A writer quiescence. It must not be used as evidence that rows survived a process death.
+
+**P0-C fixtures:**
+
+- [ ] CSV-only orphan without Metadata.csv is visible and marked unverified.
+- [ ] Zero-byte immediate CSV satisfies the presence predicate but is not reported as valid data.
+- [ ] Metadata.csv-only, nested-only CSV and media-only folders follow the documented predicate.
+- [ ] Existing catalogue paths are not duplicated.
+- [ ] Metadata initial/checkpoint/final writes preserve the schema and surface write errors.
+- [ ] Process death before stop leaves a discoverable incomplete recording.
+
+### P0-D — Deterministic failure, process-death and persistence test suite
+
+Source plan: [P0-D failure/crash fixture audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md) and [first-event flush audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md).
+
+- [ ] Build host-side JVM fixtures for writer ownership, fake clocks, state transitions, metadata bytes, CSV parsing/escaping, recovery predicates, checkpoint math and injected failures.
+- [ ] Add Android instrumentation tests for SensorManager/LocationManager registration, permission revocation, foreground service lifetime, wakelock and actual file-descriptor cleanup.
+- [ ] Add deterministic fake writer/source/media interfaces; do not make all tests depend on Robolectric if the coordinator can be pure Kotlin.
+- [ ] Test open/write/flush/close failure, disk full, partial file, rejected source, duplicate stop, stop/poll race, checkpoint/stop race and process death at every state transition.
+- [ ] Test bounded queues/backpressure under fast sources and slow storage. Do not copy the original fixed 50 MiB source-drop threshold or invent a new arbitrary product cap.
+- [ ] Preserve fixture artifacts: output files, row counts, file sizes, hashes, log/error state, catalogue state and Android build/device details.
+- [ ] Keep process death, application crash, device reboot and sudden power loss as separate test cases. Do not claim fsync/power-loss durability without a controlled power-cut test.
+- [ ] Make CI run all host tests on every push; keep device/instrumentation jobs separate and clearly identified.
+
+**P0 completion gate:** P0-A through P0-D are not complete until the host test suite passes, Android-specific paths have instrumentation coverage, and the recovery/status behavior is demonstrated. A green assembleDebug alone is insufficient.
+
+## 5. P1 — source acquisition and per-sensor behavior
+
+### P1-A — Canonical descriptors, settings and sensor correctness
+
+Evidence: [native acquisition bridge](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/NATIVE_SENSOR_ACQUISITION_BRIDGE_AND_EVENT_GATE_1.72.md), [sensor settings/live dispatch separation](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/SENSOR_SETTINGS_TO_LIVE_DISPATCH_SEPARATION_1.72.md), [uncalibrated selection](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md).
+
+- [ ] Replace the global-only sampling UX with typed per-source settings and correct groups, bounds, presets, custom period/frequency conversion and effective sampling state.
+- [ ] Build a single descriptor registry for source ID, display name, group, units, ordered fields, default period, capability, permissions, producer and derived-source dependencies.
+- [ ] Separate supported capability from current selection and UI placeholder state. Do not show a missing hardware source as recording-capable.
+- [ ] Correct Accelerometer versus Linear Acceleration mapping; implement raw/calibrated/uncalibrated selection and explicit fallback warnings.
+- [ ] Implement Additional Location Data (GPS/network) and Total Acceleration fan-out when enabled/required, preserving source-specific rates and output schemas.
+- [ ] Replace legacy TYPE_ORIENTATION values with the original Euler-radian and quaternion output contract; define orientation frame and reset baseline explicitly.
+- [ ] Add Barometer relativeAltitude in metres relative to the recording start.
+- [ ] Convert Android cumulative step-counter values into steps since this recording's start; handle sensor reset/unavailable cases.
+- [ ] Correct Battery chargingCurrent units to milliamps and verify sign/charging-state semantics.
+- [ ] Verify Compass system bearing contract and keep it separate from Sensor Zoo tilt-compensated compass.
+- [ ] Implement exact per-source field names/order/units and event timestamp admission rules.
+- [ ] Add fixtures for maximum provider rate, standard/custom intervals, mid-recording changes, unavailable hardware, timestamp alignment and source registration failure.
+
+### P1-B — Location, time correction and device state
+
+Evidence: [Location GPS sampling contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/LOCATION_GPS_SAMPLING_CONTRACT_1.72.md), [NTP correction](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/NTP_TIME_SYNCHRONIZATION_AND_TIMESTAMP_CORRECTION_1.72.md), [active-recording settings effects](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md).
+
+- [ ] Complete GPS and Network location providers, permission-aware setup/rollback, callback cadence and location-interval changes while recording.
+- [ ] Implement Location Prewarm as a focus-bound watcher using the original permission precondition; do not silently request permission from the prewarm path.
+- [ ] Implement NTP time correction as a separate optional clock-offset service: disabled default, explicit preference/UI state, UDP4 request/response, sample rejection and session-scoped offset. Preserve monotonic sample ordering.
+- [ ] Implement Battery, Battery Temp, Brightness and Activity source semantics with explicit capability/permission errors and lifecycle cleanup.
+- [ ] Do not implement an Android Live Activity/Dynamic Island imitation: the original Android module exports are no-ops. Keep the actual foreground notification as a separate function.
+- [ ] Validate background/foreground, screen-off, battery state changes, provider disabled, permission denial/revocation and device reboot.
+
+### P1-C — Ordinary Network and Wi-Fi adapters
+
+Evidence: [catalogue Network/Wi-Fi analysis](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/CONTINUED_CATALOGUE_NETWORK_ANALYSIS.md), [Network/Wi-Fi/Parquet parity report](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/NETWORK_WIFI_PARQUET_PARITY_1.71_1.72.md).
+
+- [ ] Implement Network.csv through Android connectivity APIs, including connected transport, reachability, expense state, SSID/BSSID where permitted, strength, IP/frequency and cellular/carrier fields.
+- [ ] Use the recovered 2-second default polling plus connectivity-change callbacks; preserve null/unknown values instead of synthesizing data.
+- [ ] Implement WiFi.csv independently from Network.csv using Android scan APIs and the recovered 40-second default cadence.
+- [ ] Model scan outcomes as typed results (success, throttled/rejected, permission missing, Location services off, timeout/cancelled, platform error). Never pass an explanatory String into array processing.
+- [ ] Add bounded scan completion and unregister receivers on success, failure, timeout and cancellation.
+- [ ] Validate API-level permission and location-service requirements, Android scan throttling, background limits and OEM behavior.
+
+### P1-D — Bluetooth beacons, GATT and local decoders
+
+Evidence: [Bluetooth recording pipeline](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/BLUETOOTH_RECORDING_PIPELINE_1.72.md), [GATT Device Info modes](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md), [custom decoder loading](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/CUSTOM_BLUETOOTH_DECODER_LOADING_1.72.md), [native scan timeout](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/BLE_NATIVE_SCAN_TIMEOUT_1.72.md).
+
+- [ ] Implement scan setup/teardown, configured peripheral filtering, RSSI selection, raw advertisement streams and BluetoothMetadata.
+- [ ] Preserve event timestamps and align raw/decoded/metadata rows.
+- [ ] Implement Device Information GATT Off/Scan/Always behavior using the recovered state contract; keep the observed distinction/uncertainty covered by tests.
+- [ ] Implement the local bundled/custom decoder registry, file lifecycle, execution and error isolation. Treat decoder code as untrusted input; the original regex gate is not a security sandbox.
+- [ ] Keep discovery duration and recording scan lifetime distinct: positive duration has a guarded timeout; a zero value requires explicit lifecycle teardown.
+- [ ] Validate Android 12+ Bluetooth permissions, adapter off/on, scan failure, GATT timeout/disconnect, malformed advertisement and decoder exceptions.
+- [ ] Keep root Bluetooth diagnostic CSV separate from ordinary beacon capture.
+
+## 6. P1 — local processing and automation
+
+### P1-E — Processing pipeline and Sensor Zoo
+
+Evidence: [Sensor Zoo filter catalogue](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/SENSOR_ZOO_FILTER_CATALOGUE_AND_CONFIGURATION_1.71_1.72.md), [StepWindow capacity/ring-buffer contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/STEPWINDOW_CAPACITY_AND_FILTER_RING_BUFFER_1.72.md), [event ingestion and transforms](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/EVENT_INGESTION_TRANSFORM_SENSOR_ZOO_1.72.md).
+
+- [ ] Add a deterministic ordered transform pipeline between acquisition and writers. A failure in an optional transform must not corrupt unrelated streams.
+- [ ] Implement Orientation AHRS/filter variants, including input requirements, calibration/reset behavior, output replacement/append semantics and quaternion conventions.
+- [ ] Implement both StepWindow algorithms (Adaptive and Windowed Peak) with exact capacity arithmetic, ring overwrite, startup gate, signal conditioning, cooldown and timing semantics.
+- [ ] Implement Sensor Zoo compass as a separate tilt-compensated algorithm; test cardinal directions, quadrants, zero/invalid vectors and missing gravity/magnetometer.
+- [ ] Implement Location route filtering/linear-referencing integration and the additional distance/marker/offset fields.
+- [ ] Implement Location Cloaking in the recording transform pipeline, not only as a stored setting/helper.
+- [ ] Implement Orientation Set Zero and its one-shot baseline/reset annotation.
+- [ ] Implement Standardise Units & Frames only for source families where the 1.72 side-effect trace establishes a real data-transform effect; do not invent conversions for a setting that has no local Android transform callsite.
+- [ ] Add deterministic numerical fixtures (normal vectors, NaN, infinity, missing optional inputs, invalid dt, sensor reset, timestamp reversal) and original-output comparisons.
+
+### P1-F — Local Rule Engine and geofence
+
+Evidence: [Rule Engine runtime/UI contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RULE_ENGINE_RUNTIME_AND_UI_1.72.md), [geofence and Map Selector](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/GEOFENCE_MAP_SELECTOR_AND_RULE_EVALUATION_1.72.md).
+
+- [ ] Add typed Rule/Condition/Action models and local persistence.
+- [ ] Implement the recovered local condition families, source namespaces, operators, On Change/Every Time transition state, per-source event cache and freshness behavior.
+- [ ] Implement ordered local actions: sampling, tag, annotation, notification, tone, pause, resume and end.
+- [ ] Implement event-driven evaluation plus periodic evaluation when no new sensor events arrive.
+- [ ] Implement circle/polygon geofences, Haversine distance, even-odd polygon containment, location accuracy/provider loss and the recovered cached-location semantics.
+- [ ] Serialize rule actions with manual stop, checkpoint, microphone lifecycle and recording state transitions; avoid action deadlocks/reentrant stop.
+- [ ] Implement local Rule logs/Rules.csv semantics and Console display.
+- [ ] Exclude MQTT triggers, HTTP/remote actions, Study/account guards and product-imposed rule/condition/action count limits.
+- [ ] Test action ordering, stale cache, notification/audio permissions, timezone/DST, geofence boundaries and process death.
+
+### P1-G — Route Editor, GeoJSON and linear referencing
+
+Evidence: [Route Editor/linear referencing](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md), [DocumentPicker asset size trace](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md).
+
+- [ ] Implement route point models, ordered geometry, numeric/categorical labels, save/discard and Undo.
+- [ ] Implement GeoJSON import for FeatureCollection, Feature, LineString, MultiLineString, Point and GeometryCollection, with explicit invalid geometry/coordinate handling.
+- [ ] Consume the native asset size as a nullable value correctly; distinguish positive size, SQL NULL and absent column without reproducing the original closure-slot alert defect.
+- [ ] Implement export and import without arbitrary 5,000-point, 32-character label or file-size product caps. Enforce only real resource/path/platform limits.
+- [ ] Implement route projection/interpolation for along-route distance, marker and cross-track offset; cover loops, endpoints, categorical labels, GPS offset and stale/backwards timestamps.
+- [ ] Add deterministic geometry/codec fixtures and Android file-picker/map interaction tests.
+
+## 7. P1 — Records, annotations, tags and naming
+
+Evidence: [Tags semantics](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/TAGS_SCREEN_AND_RECORDING_TAG_SEMANTICS_1.72.md), [Smart Name/cache](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/SMART_NAME_AND_CACHED_LOCATION_NAMING_1.72.md), [recording end/catalogue order](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RECORDING_END_CATALOGUE_COMMIT_ORDER_1.72.md).
+
+- [ ] Make the Records catalogue segment-aware and recovery-aware, preserving stable path/session identity and correct duration/source/file summaries.
+- [ ] Complete sort, metadata/tag filter, multi-select, batch export/delete, nested media deletion and cache cleanup. Await filesystem operations and report failures; do not report deletion success before it succeeds.
+- [ ] Complete Annotation.csv: press-in/press-out duration, empty-text bookmark events, automatic Orientation reset annotation, timestamp ordering and CSV round-trip. Decide and document the original comma-normalization quirk rather than losing user text.
+- [ ] Keep recording tags in the rebuild-local catalogue model, but materialize the required Tags.csv sidecar for compatible export workflows. Do not claim the service already writes Tags.csv.
+- [ ] Complete Tags editor behavior: duplicate normalization, bulk add/remove, partial/full selection and long Unicode/delimiter-safe persistence without arbitrary text-length caps.
+- [ ] Implement Smart Name with the recovered location priority and clear fallback to date when geocoding is unavailable.
+- [ ] Implement cached-name lookup/storage with explicit cache policy; do not reproduce arbitrary product-side entry caps.
+- [ ] Implement filename token resolution at export time, including UTC/local/device/session fields. Keep segment display titles separate from stable UTC/path identity.
+- [ ] Add round-trip tests for Unicode, commas, quotes, CR/LF, duplicate tags, timezone/DST, geocoder failure, missing location and nested segment paths.
+
+## 8. P2 — local Camera and Microphone
+
+Evidence: [native capture/media adapters](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/NATIVE_CAPTURE_ADAPTERS_AND_MEDIA_1.71_1.72.md), [media file persistence](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/MEDIA_FILE_PERSISTENCE_1.72.md), [microphone checkpoint persistence](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/MICROPHONE_CHECKPOINT_PERSISTENCE_1.72.md).
+
+- [ ] Implement local Camera photo/video capture, permission/device/format/mode/FPS settings, flash behavior, cancellation and output file finalization.
+- [ ] Implement local Microphone MediaRecorder lifecycle, temporary-file staging, audio/level CSV behavior and final media move.
+- [ ] Integrate camera/microphone with P0-B segments. Finalize media under the segment being closed before advancing the session directory; avoid same-destination replacement.
+- [ ] Ensure every media stop/move/unlink/dispose is attempted and awaited during normal stop, failure, checkpoint and service destruction.
+- [ ] Keep camera/microphone local even though their original code has remote transport branches. No HTTP/MQTT/photo upload behavior.
+- [ ] Test Android permission denial/revocation, background policy, device variants, interrupted recording, failed move/unlink, media hashes, duration and actual playback.
+
+## 9. P2 — full local export subsystem (seven formats)
+
+**Static export contracts are already documented.** See [format matrix](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/EXPORT_FORMAT_MATRIX_1.71_1.72.md), [preferences/worker handoff](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/EXPORT_PREFERENCES_AND_HANDOFF_1.72.md), [Parquet implementation analysis](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/EXPORT_UPDATE_ANALYSIS_1.72.md) and [Combined CSV reducers](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/COMBINED_CSV_RESAMPLING_AND_AGGREGATION_1.71.md).
+
+### Shared export infrastructure
+
+- [ ] Introduce typed ExportRequest/ExportResult and an exporter interface per format.
+- [ ] Implement a FIFO single-worker export queue; do not run multiple large exports concurrently against shared mutable state.
+- [ ] Preflight free space using a documented estimate; stage to a temporary file/directory; only publish with a successful final move; clean staging on every failure/cancellation.
+- [ ] Add local destination selection (Storage Access Framework/document tree) and permission/reopen behavior. Do not require cloud/share integrations.
+- [ ] Materialize Tags.csv when required by the original export pipeline without mutating unrelated source CSV data.
+- [ ] Implement filename token/preset resolution from the 1.72 contract, including local time at export time. Do not implement format/filename Pro gates or rejection rules.
+- [ ] Use a quote-aware CSV parser for the rebuild even where original serializers split literal commas; add large-file/streaming behavior with real resource-aware handling.
+- [ ] Keep source recording files unchanged. Cache only when source identity and all relevant options make the cached artifact valid.
+
+### Format implementations
+
+- [ ] **ZIP:** include original-compatible recording files and media; implement staging/final move/cleanup, collision-safe behavior, timestamps, hidden files and nested paths. Verify that Manifest.csv and rebuild-only catalogue state are handled intentionally.
+- [ ] **JSON:** flat sensor-tagged rows, exact field conversion rules, metadata/tags/annotation inclusion and deterministic handling of null/missing/extra columns.
+- [ ] **Combined CSV:** implement left-closed/right-open time bins, configured interval, numeric reducers (min/max/average/median), categorical reducers (first/mode/last), tie handling, forward-fill and up/down-sampling options. This is not a naive timestamp join.
+- [ ] **SQLite:** per-source tables and required metadata/tags representation; safe identifier/value binding, consistent type inference and completion before returning the database.
+- [ ] **XLSX:** generate a real `.xlsx` workbook with one sheet per source, 1.72 Results/Metadata ordering, unique safe sheet names and no copied 10,000-row app-imposed cap. Do not ship XML SpreadsheetML with a misleading extension.
+- [ ] **KML:** export the Location route with correct coordinate/time fields, XML escaping, encoding and malformed/missing-location handling.
+- [ ] **Parquet-in-ZIP:** implement as a conversion/export stage over a completed recording, not as the live recording format. Convert eligible CSV streams individually; preserve Metadata.csv, Tags.csv, Manifest.csv and non-CSV media/assets; retain unconvertible CSVs and report them explicitly.
+- [ ] **Parquet settings:** Full and Balanced defaults; Compact is float32 only for eligible numeric columns; keep time, seconds_elapsed, timestamp, latitude and longitude at full precision; Zstandard Balanced=3 and Smallest=9.
+- [ ] **Parquet schema:** implement the recovered string-column whitelist and first-data-row type inference (strict signed 64-bit integer, then floating-point, otherwise text), with nulls for missing trailing values and explicit CSV fallback for incompatible rows.
+- [ ] **Parquet native/library choice:** select an Android-compatible Parquet writer and Zstandard implementation after a dependency/ABI/proguard/size review. The original 1.72 ARM64 `libsensorlogger-parquet.so` is valuable reference evidence, not an instruction to copy its binary. Preserve a clear error/result contract rather than the original ambiguous null-on-native-error path.
+- [ ] **Parquet validation:** cover zero-byte, header-only, quoted-comma, malformed, mixed-type, overflow, null, fallback and large files; validate output with an independent Parquet reader and inspect Zstandard compatibility.
+- [ ] Add golden input/output fixtures for every format, plus cancellation, destination failure, existing-file collision, failed final move and cache invalidation.
+
+## 10. P2 — Settings, navigation and native UI parity
+
+- [ ] Replace unavailable placeholders with working local backends or explicit, accurate unavailable states. A visible menu item is not functional parity.
+- [ ] Implement per-source sampling/config editors, calibration, Additional Data, unit/frame options, BLE/GATT settings, annotations, checkpoint, timestamp/NTP, export settings and the settings controls traced in 1.72.
+- [ ] Implement configuration backup/restore with the recovered JSON allowlist, validation/merge behavior and Zstandard envelope; test actual clipboard payload round-trip and corrupt/malformed input.
+- [ ] Implement local navigation, save/discard, RESET semantics, editor draft persistence and back-button/gesture paths for in-scope screens.
+- [ ] Complete Logger/Records/Settings/Details/Route/Rule/Export interactions: taps, long press, drag/reorder, swipes, disabled state, confirm/cancel, errors and empty states.
+- [ ] Capture rebuild screenshots on target devices and compare layout/geometry against original 1.72 screenshots. Do not attempt to reproduce account/paywall screens or cloud backends.
+- [ ] Keep Android Live Activity absent; implement actual foreground notification, Keep Awake and Proximity Lock behavior separately.
+
+## 11. P3 — Android lifecycle, device integration and release
+
+- [ ] Implement and validate Record-on-Boot using Android receiver/permission/lifecycle constraints. Start a new session only when the persisted setting and boot marker authorize it; prevent duplicate starts.
+- [ ] Validate foreground service types/permissions on supported Android versions, background restrictions, wake locks, notification denial and OEM process management.
+- [ ] Validate screen-off, proximity behavior, Keep Awake restoration and cleanup after all stop/failure paths.
+- [ ] Add device compatibility matrix for Android API level, available hardware, location providers, Wi-Fi scan limits, Bluetooth/GATT, camera and microphone.
+- [ ] Add release build/signing/versioning, install/upgrade data migration and recovery regression gates.
+- [ ] Keep MCP/remote integrations out of scope unless the local-only rebuild is complete and scope is explicitly changed.
+
+## 12. Separate original-app runtime validation lane
+
+These fixtures validate the source contract. They do **not** replace rebuild tests and should be recorded separately in `inspect-original-apks/analysis`.
+
+- [ ] **RT-01 Start/admission/stop:** capture normal first native start, first event, immediate/duplicate start, final batch, stop cleanup and native/provider handoff.
+- [ ] **RT-02 Checkpoint:** exercise Relative and Time-of-Day transitions, active Microphone branch, segment directories, media hashes/playability and DST/timezone behavior.
+- [ ] **RT-03 Recovery/metadata:** orphan folder variants, Metadata bytes, start/checkpoint writes, timezone rewrite and process death.
+- [ ] **RT-04 Failures/durability:** open/write/close, checkpoint and stop failures; keep process death distinct from power loss.
+- [ ] **RT-05 Sensors/Location:** rate/timestamp, sleep/resume, hardware fallback, GPS/network cadence, permission and provider behavior.
+- [ ] **RT-06 Network/Bluetooth:** connectivity variants, Wi-Fi scan rejection/throttle/timeout, BLE advertisements/GATT/decoder behavior and OEM differences.
+- [ ] **RT-07 Media:** camera/microphone permission, output, stop, checkpoint, failed move and interrupted media.
+- [ ] **RT-08 Algorithms:** Sensor Zoo, StepWindow and transform output vectors on actual recorded artifacts.
+- [ ] **RT-09 Rule Engine/geofence:** condition transitions, freshness, action ordering, notifications/audio and conflicts with stop/checkpoint.
+- [ ] **RT-10 Route Editor:** file import, GeoJSON geometry, point editing, route projection and GPS behavior.
+- [ ] **Export fixtures:** exact bytes, file inventory, independent readers and fallback behavior for all seven formats, especially Parquet.
+
+## 13. Recommended execution order
+
+1. **P0-A:** establish writer ownership, serialized event admission, producer quiescence and failure-safe stop.
+2. **P0-D host-test foundation:** build the fakeable test seams while P0-A is being implemented; do not wait until the end to add tests.
+3. **P0-B:** add stable sessions/segments and checkpoint rotation using the P0-A coordinator.
+4. **P0-C:** metadata lifecycle, orphan discovery, truthful incomplete status and segment-aware repository.
+5. **P0-D Android/failure fixtures:** complete instrumentation and process-death tests; only then call the recording core trustworthy.
+6. **P1-A/B:** correct sensor schema/configuration and Location/time/device-state paths.
+7. **P1-C/D:** ordinary Network/Wi-Fi and Bluetooth/GATT/decoders.
+8. **P1-E/F/G:** processing/Sensor Zoo, Rule Engine/geofence and Route Editor/linear referencing.
+9. **P1 Records:** annotations, tags, Smart Name/cache, segment-aware catalogue and delete/export actions.
+10. **P2 media:** Camera/Microphone with checkpoint integration.
+11. **P2 exports:** shared worker/staging first, then CSV/JSON/SQLite/XLSX/KML/ZIP and Parquet-in-ZIP.
+12. **P2 UI/settings:** complete local controls and interaction parity against the already mapped screen inventory.
+13. **P3:** boot/device lifecycle, release validation and compatibility matrix.
+
+The order is dependency-aware: export polish and UI cosmetics must not outrun reliable recording and persistence. Work may proceed in parallel only where it does not violate these dependencies (for example, pure format writers can be fixture-tested independently while the recording coordinator is being built).
+
+## 14. Definition of done
+
+A feature is complete only when all applicable checks pass:
+
+- Its source-derived behavior and any intentional deviation are linked in this document or the corresponding focused report.
+- Its implementation is present in the Kotlin branch; a screen or placeholder alone does not count.
+- Pure logic has deterministic JVM tests and filesystem behavior has failure tests.
+- Android API/permission/lifecycle behavior has instrumentation or a recorded device fixture.
+- Its output is validated against original 1.72 artifacts where file compatibility matters.
+- Errors, partial completion, cancellation and recovery are explicit; no silent data loss or false "completed" status.
+- CI builds the app and runs the relevant host test suite.
+- User-facing documentation accurately describes what the app currently writes and exports.
+
+## 15. Primary evidence links
+
+- [Analysis status](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ANALYSIS_STATUS.md)
+- [Analysis TODO / runtime validation lane](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ANALYSIS_TODO.md)
+- [Static coverage gap audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md)
+- [Original-to-rebuild recording/persistence gap audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RECORDING_PERSISTENCE_REBUILD_GAP_AUDIT_1.72.md)
+- [Feature skeleton / architecture](FEATURE_SKELETON.md)
+- [Historical 1.71 parity notes](PARITY_TODO.md)
