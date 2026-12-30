@@ -15,7 +15,9 @@ import org.junit.rules.TemporaryFolder
 
 class AtomicFileReplacementTest {
 
-    @Rule\n    @JvmField\n    val temporaryFolder = TemporaryFolder()
+    @Rule
+    @JvmField
+    val temporaryFolder = TemporaryFolder()
 
     @Test
     fun replacesExistingSnapshotWithCompleteSyncedTemporaryFile() {
