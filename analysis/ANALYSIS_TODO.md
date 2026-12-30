@@ -8,7 +8,7 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
-**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-31 against the current source HEAD `e189ad5904b3c140511cf96b6348e70c4fe43cf2`. The 91 commits since the prior audited HEAD were reconciled by changed-file scope; substantive additions include the P0-A/P0-B/P0-D rebuild audits, Settings setter-alias closure and the 1.72 DocumentPicker native asset-size trace. ST-01 through ST-06 remain STATIC CLOSED, and the GeoJSON DocumentPicker size dataflow is now also statically closed. Provider-specific import behavior, shared JS serializer null/omitted representation and all device observations remain runtime-open. The audit filename is retained for link stability.
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) is being refreshed against source HEAD `adea42415080e9c874105ccde5629a4bef20575e` (the current analysis branch immediately before the audit refresh commit). The 91 commits since the prior audited HEAD were reconciled by changed-file scope; substantive additions include the P0-A/P0-B/P0-D rebuild audits, Settings setter-alias closure and the 1.72 DocumentPicker native asset-size trace. ST-01 through ST-06 remain STATIC CLOSED, and the GeoJSON DocumentPicker size dataflow is now also statically closed. Provider-specific import behavior, shared JS serializer null/omitted representation and all device observations remain runtime-open. The audit filename is retained for link stability.
 
 ---
 
