@@ -1,6 +1,6 @@
 # Sensor Logger Android 1.72 — analysis and validation roadmap
 
-**Updated:** 2026-12-30  
+**Updated:** 2026-12-31  
 **Working branch:** inspect-original-apks  
 **Status companion:** [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md)  
 **Static coverage review:** [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md)  
@@ -8,7 +8,7 @@
 
 This is the active work board. It lists unfinished work, preserves evidence needed to avoid reopening completed investigations, and separates original-app runtime validation from rebuild implementation.
 
-**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-30 against source HEAD `9ba01b44b9e670789c82fdb6e7da2491d5c1f17a`. It records ST-01 through ST-06 as STATIC CLOSED and separates original-app runtime fixtures from unfinished static analysis. The audit filename is retained for link stability.
+**Audit freshness:** the linked [Static Coverage Gap Audit](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) was refreshed on 2026-12-31 against the current source HEAD `e189ad5904b3c140511cf96b6348e70c4fe43cf2`. The 91 commits since the prior audited HEAD were reconciled by changed-file scope; substantive additions include the P0-A/P0-B/P0-D rebuild audits, Settings setter-alias closure and the 1.72 DocumentPicker native asset-size trace. ST-01 through ST-06 remain STATIC CLOSED, and the GeoJSON DocumentPicker size dataflow is now also statically closed. Provider-specific import behavior, shared JS serializer null/omitted representation and all device observations remain runtime-open. The audit filename is retained for link stability.
 
 ---
 
@@ -55,7 +55,7 @@ A green GitHub Actions report, static assertion or ShellCheck run is not an Andr
 | Location/GPS and NTP | **STATIC CLOSED / RUNTIME OPEN** | Provider cadence/permission and clock/network fixtures. Location clean-install speed fallback is statically resolved to 0 ms, not a measured callback guarantee. |
 | Local adapters (network, Wi-Fi, Bluetooth, Activity, Brightness, battery, Camera, Microphone) | **STATIC PATHS DOCUMENTED / RUNTIME OPEN** | Permission, payload, hardware, lifecycle and failure fixtures. |
 | Sensor Zoo, StepWindow and local Rule Engine | **STATIC CLOSED / RUNTIME OPEN** | Deterministic algorithm, event ordering, action and geofence fixtures. |
-| Route Editor and linear referencing | **STATIC CLOSED / RUNTIME OPEN** | Import/editor interactions, GPS projection, malformed input and large-data fixtures. Original app caps/validation quirks are not rebuild requirements. |
+| Route Editor and linear referencing | **STATIC CLOSED / RUNTIME OPEN** | GeoJSON parser/format path, Route Editor state-slot size-check defect and native DocumentPicker `_size` population (`m72` → nullable `DocumentInfo.size` → `k72` `size` property) are statically traced. Runtime fixtures remain for real provider behavior, JS null-versus-omitted serialization, visible alerts/parse outcomes, editor interactions, GPS projection, malformed input and large data. Original app caps/validation quirks are not rebuild requirements. |
 | Records, filters, tags and naming | **STATIC SUBSTANTIALLY CLOSED / RUNTIME OPEN** | Long-value/serialization fixtures, geocoder/locale behavior, complete dialogs and visual states. |
 | Export formats and worker handoff | **STATIC PATHS DOCUMENTED / RUNTIME OPEN** | Exact output bytes, destination-picker behavior, ZIP failure/collision behavior and Parquet interoperability. |
 | Local Settings and configuration semantics | **STATIC CLOSED / RUNTIME OPEN** | ST-01 JavaScript configuration semantics, Android TurboModule bridge, exact ABI library, compression/decompression JNI paths and exception mapping are documented. ST-02–ST-06 control-to-effect joins are STATIC CLOSED. Remaining work is original payload round-trip, durable-persistence and control-specific runtime verification. |
@@ -199,6 +199,7 @@ Runtime drag behavior, dialog presentation and persistence across app restart re
 ### Static paths explicitly closed — do not reopen without contradictory evidence
 
 - **ST-02 GATT Device Info, ST-03 uncalibrated selection, ST-04 Standardise, ST-05 Location Prewarm/LocationNavigation and ST-06 Annotation Presets reorder/delete:** focused source-to-effect joins are STATIC CLOSED. Original-device behavior remains runtime-open where a meaningful local behavior exists. See [remaining Settings controls static trace](OPEN_SETTINGS_CONTROLS_STATIC_TRACE_1.72.md), [GATT trace](GATT_DEVICE_INFO_MODE_STATIC_TRACE_1.72.md), [uncalibrated selection trace](UNCALIBRATED_SENSOR_SELECTION_STATIC_TRACE_1.72.md) and [Standardise trace](STANDARDISE_UNITS_FRAMES_STATIC_TRACE_1.72.md).
+- **GeoJSON DocumentPicker size path:** the bundled 1.72 `m72` provider query, nullable `DocumentInfo.size`, `k72` record mapping and cache-copy behavior are statically traced and retained. The integrated extractor/assertions/artifact/evidence commit passed [Actions run #204](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52810032812). Provider-specific behavior and shared JS serializer representation remain RT-10 runtime work; see [native picker trace](DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md) and [Route Editor report](ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md).
 - **Normal Logger callsite census:** recovered JS route inspected; unresolved native-start/provider handoff is a runtime trace task.
 - **Clean-install Location state:** base object, AsyncStorage overlay, detected-sensor separation and Location speed getter fallback are resolved. See [Location frequency/default report](LOCATION_FREQUENCY_ADJUSTMENT_AND_MAX_DEFAULT_1.72.md).
 - **Native acquisition:** Llz7 registration/re-registration, sensor map, payloads, throttles, queue/thread, timestamps, Location routing and stop lifecycle are documented. See [native acquisition report](NATIVE_SENSOR_ACQUISITION_LLZ7_1.71_1.72.md). The current [active-recording settings matrix](ACTIVE_RECORDING_SETTINGS_EFFECT_MATRIX_1.72.md) separately classifies persisted settings versus effects on an already-running session.
@@ -371,7 +372,7 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 
 ### RT-10 — Route Editor and linear referencing
 
-- [ ] Validate GeoJSON import/export with positive `_size`, present-but-SQL-null `_size`, absent `_size` column, and imports while a label-point prompt has a selected index. Record native asset construction, JS `asset.size`, too-large alert, parse result and route state; also test small/large files, invalid coordinates and real memory/storage failures.
+- [ ] Exercise original-app GeoJSON imports against separate DocumentsProvider cases: positive `_size`, present-but-SQL-null `_size`, and absent `_size` column. Static expectations are already established: positive values become boxed `Long`; SQL-null remains nullable; an absent column reaches an unguarded `Cursor.isNull(-1)` path and may fail native asset construction. At runtime, record whether the shared JS serializer exposes null or omits `asset.size`, the visible too-large alert, parse result and final route state. Repeat after a label-point prompt has a selected index to confirm the slot-24 collision. Also test small/large files, invalid coordinates and genuine memory/storage failures.
 - [ ] Exercise FeatureCollection, Feature, LineString, MultiLineString, Point and GeometryCollection, including flattened geometry order and malformed data.
 - [ ] Validate mixed numeric/string labels, delimiters, CR/LF and spreadsheet-formula handling. Do not copy the original app's label-length limit.
 - [ ] Confirm the original importer size-check state-slot defect only to guide an explicit rebuild correction; do not reproduce accidental rejection.
@@ -430,12 +431,13 @@ Already statically closed: major Records route/action inventory, Tags route cont
 ## 9. P2 — evidence quality and research maintenance
 
 - [x] Recheck the current `rebuild-v3.1-parity` head against the earlier P0-A source baseline; confirm whether Kotlin implementation files changed and reconcile the writer-close finding. See [the reproducible close/idempotence audit](REBUILD_WRITER_CLOSE_IDEMPOTENCE_AUDIT_2026-12-30.md).
+- [x] Trace and retain the original 1.72 DocumentPicker `_size` path, including cross-package `m72`/`k72` helpers, nullable `Long` semantics, cache-copy behavior and a reproducible extraction workflow; [Actions run #204](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52810032812) passed extraction, assertions, artifact upload and evidence commits.
 - [ ] Verify source anchors in focused reports against checked-in trace output/APK evidence when touching those reports.
 - [ ] Add exact HBC/Smali offsets where a conclusion currently relies only on a broad summary.
 - [ ] Label source basis clearly: 1.72, 1.71 historical baseline or shared behavior.
-- [x] Refresh [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) against current evidence. Content refreshed 2026-12-30; filename retained for link stability.
+- [x] Refresh [STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md](STATIC_COVERAGE_GAP_AUDIT_2026-12-29.md) against current evidence and pin it to current source HEAD `e189ad5904b3c140511cf96b6348e70c4fe43cf2`; filename retained for link stability.
 - [x] Reconcile the ST-01 native-bridge status in [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) with extracted Smali, the arm64 split library and the JNI disassembly. Runtime payload round-trip remains open.
-- [x] Align the evidence index in [analysis README](README.md) with the BLE, Interval Tone, export-route, beforeRemove, Settings-control and Zstandard JNI reports.
+- [x] Align the evidence index in [analysis README](README.md) with BLE, Interval Tone, export-route, beforeRemove, Settings-control, Zstandard JNI and DocumentPicker native-size reports.
 - [ ] Fix stale indexes and broken cross-links when discovered.
 - [ ] Keep decompiler uncertainty visible; pseudo-source line labels are navigation locators, not byte offsets or original JavaScript.
 - [x] Update [ANALYSIS_STATUS.md](ANALYSIS_STATUS.md) for the ST-01 native JNI closure and ST-02–ST-06 static closures; runtime work remains open.
