@@ -48,6 +48,22 @@ def main() -> None:
         re.IGNORECASE,
     )
     hits: list[tuple[str, int, str]] = []
+    global_pattern = re.compile(
+        r"DocumentInfo;->|DocumentPickerResult;->|OpenableColumns|COLUMN_SIZE|"
+        r"getColumnIndex|getLong|ContentResolver;->query|const-string[^\n]*['\"]size['\"]",
+        re.IGNORECASE,
+    )
+    global_hits: list[tuple[str, int, str]] = []
+    for root in decoded.glob("smali*"):
+        for source in sorted(root.rglob("*.smali")):
+            for line_no, line in enumerate(source.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if global_pattern.search(line):
+                    global_hits.append((str(source.relative_to(decoded)), line_no, line.strip()))
+    global_index = output / "DOCUMENT_PICKER_GLOBAL_REFERENCE_INDEX.txt"
+    global_index.write_text(
+        "\n".join(f"{p}:{line_no}: {text}" for p, line_no, text in global_hits) + "\n",
+        encoding="utf-8",
+    )
     descriptors = []
     method_rows = []
     for path in classes:
@@ -81,12 +97,20 @@ def main() -> None:
         "",
         *method_rows,
         "",
-        "## Asset-size and cursor-related source references",
+        "## Asset-size and cursor-related source references inside DocumentInfo models",
         "",
         f"Matching source lines: {len(hits)}",
         "",
     ]
     report.extend(f"- {p}:{line_no}: {text}" for p, line_no, text in hits)
+    report.extend([
+        "",
+        "## Cross-package references across all DEX Smali trees",
+        "",
+        f"Global matching lines: {len(global_hits)}",
+        "",
+    ])
+    report.extend(f"- {p}:{line_no}: {text}" for p, line_no, text in global_hits)
     report.extend([
         "",
         "## Interpretation requirements",
