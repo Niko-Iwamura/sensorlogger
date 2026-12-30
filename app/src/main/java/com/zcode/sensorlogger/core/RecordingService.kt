@@ -748,29 +748,21 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         }
         // The original receives deviceId from its caller; its origin is not yet traced.
         // Keep this local-only rebuild field blank rather than exporting Android_ID by guess.
-        val deviceId = ""
-        val header = listOf(
-            "version", "device name", "recording epoch time", "recording time",
-            "recording timezone", "platform", "appVersion", "device id",
-            "sensors", "sampleRateMs", "standardisation", "platform version",
-        ).joinToString(",")
-        val row = listOf(
-            "3",
-            Build.MODEL.replace(',', '-'),
-            startedAt.toString(),
-            dir.name,
-            TimeZone.getDefault().id,
-            "android",
-            appVersion,
-            deviceId,
-            sensorDefs.joinToString("|") { it.title },
-            sensorDefs.joinToString("|") { sampleFrequencyMs(it) },
-            SelectionStore.flag(this, "standardise", false).toString(),
-            Build.VERSION.SDK_INT.toString(),
-        ).joinToString(",") { metadataCsvCell(it) }
+        val snapshot = MetadataV3Snapshot(
+            deviceName = Build.MODEL.replace(',', '-'),
+            recordingEpochTime = startedAt.toString(),
+            recordingTime = dir.name,
+            recordingTimezone = TimeZone.getDefault().id,
+            appVersion = appVersion,
+            deviceId = "",
+            sensors = sensorDefs.joinToString("|") { it.title },
+            sampleRateMs = sensorDefs.joinToString("|") { sampleFrequencyMs(it) },
+            standardisation = SelectionStore.flag(this, "standardise", false).toString(),
+            platformVersion = Build.VERSION.SDK_INT.toString(),
+        )
 
         // Match the original byte layout: header + one data row, no final newline.
-        File(dir, "Metadata.csv").writeText(header + "\n" + row, Charsets.UTF_8)
+        File(dir, "Metadata.csv").writeText(MetadataV3Codec.encode(snapshot), Charsets.UTF_8)
 
         // Catalogue-only fields are kept separate from the original recording metadata.
         val durationSeconds = (System.currentTimeMillis() - startedAt) / 1000
@@ -810,11 +802,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         } else {
             String.format(Locale.US, "%.3f", milliseconds).trimEnd('0').trimEnd('.')
         }
-    }
-
-    private fun metadataCsvCell(value: String): String {
-        if (value.none { it == ',' || it == '"' || it == '\n' || it == '\r' }) return value
-        return "\"" + value.replace("\"", "\"\"") + "\""
     }
 
     private fun writeManifest(dir: File, ownedWriters: List<Pair<String, RecordingWriter>>) {
