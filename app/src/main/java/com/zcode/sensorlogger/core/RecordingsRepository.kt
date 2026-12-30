@@ -42,7 +42,7 @@ object RecordingsRepository {
         val roots = listOf(context.filesDir, root(context), File(context.filesDir, "Recordings"))
         val dirs = roots.flatMap { base ->
             base.listFiles { child ->
-                child.isDirectory && File(child, "Metadata.csv").isFile
+                isRecordingCandidate(child)
             }?.toList().orEmpty()
         }.distinctBy { dir ->
             try { dir.canonicalPath } catch (_: Exception) { dir.absolutePath }
@@ -61,6 +61,16 @@ object RecordingsRepository {
                 }
             )
     }
+
+    /**
+     * Original interrupted-session discovery scans immediate child files for
+     * any .csv suffix. Metadata.csv-only and source-CSV-only folders qualify;
+     * a CSV found only inside a nested subdirectory does not.
+     */
+    internal fun isRecordingCandidate(dir: File): Boolean =
+        dir.isDirectory && dir.listFiles()?.any { child ->
+            child.isFile && child.name.endsWith(".csv", ignoreCase = true)
+        } == true
 
     fun load(dir: File): Recording {
         val metadata = readMetadata(dir)
