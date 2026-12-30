@@ -371,7 +371,7 @@ The analysis reports define contracts; they are not Kotlin implementation. Keep 
 
 ### RT-10 — Route Editor and linear referencing
 
-- [ ] Validate GeoJSON import/export with small and large files, valid/invalid coordinates and real memory/storage failures.
+- [ ] Validate GeoJSON import/export with positive `_size`, present-but-SQL-null `_size`, absent `_size` column, and imports while a label-point prompt has a selected index. Record native asset construction, JS `asset.size`, too-large alert, parse result and route state; also test small/large files, invalid coordinates and real memory/storage failures.
 - [ ] Exercise FeatureCollection, Feature, LineString, MultiLineString, Point and GeometryCollection, including flattened geometry order and malformed data.
 - [ ] Validate mixed numeric/string labels, delimiters, CR/LF and spreadsheet-formula handling. Do not copy the original app's label-length limit.
 - [ ] Confirm the original importer size-check state-slot defect only to guide an explicit rebuild correction; do not reproduce accidental rejection.
