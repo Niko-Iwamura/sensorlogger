@@ -225,9 +225,21 @@ JavaScript comparison consequences:
 - **Selected point index:** a normal GeoJSON byte size is also greater than the small selected point index.
 - **After the prompt closes:** the state is null again, so any positive size is still rejected.
 
-Therefore this is not merely a post-label-editor regression: the visible code predicts that a non-empty GeoJSON with a reported size is rejected as “too large” from a fresh editor as well. If the picker omits `size` or reports null, the size comparison is skipped and the file proceeds to the read/parse path. This closure-state reuse is not a meaningful maximum file-size policy. **No independent numeric byte cap was recovered in this path.**
+Therefore this is not merely a post-label-editor regression: the visible code predicts that a non-empty GeoJSON with a reported positive size is rejected as “too large” from a fresh editor as well. Native APK 1.72 confirms that a provider row with an existing `_size` column whose value is SQL-null yields `DocumentInfo.size = null`, so the JS nullish guard skips the comparison in that case. A provider that omits `_size` entirely is different: the native module calls `Cursor.isNull(-1)` without first checking the column index, so asset construction may fail before the JS importer runs. The native size-population and serialization chain is detailed below. This closure-state reuse is not a meaningful maximum file-size policy. **No independent numeric byte cap was recovered in this path.**
 
-This is a strong static defect candidate because the raw component bytecode initializes state slot 24 from a register explicitly loaded with null, the label-button handler writes the selected index through state setter slot 25, the label submit handler clears it to null, and the importer reads the same captured slot for the size comparison. A device fixture should still confirm the picker metadata and observable behavior before labeling it a confirmed runtime bug.
+This is a strong static defect candidate because the raw component bytecode initializes state slot 24 from a register explicitly loaded with null, the label-button handler writes the selected index through state setter slot 25, the label submit handler clears it to null, and the importer reads the same captured slot for the size comparison. The native 1.72 implementation confirms that positive provider-reported sizes reach the JS property as a boxed Long value; SQL-null metadata follows a separate skip path. A device fixture should still confirm which picker/provider behavior is observed and whether the generic record bridge represents nullable `size` as JS null or omits it.
+
+### Native DocumentPicker size path
+
+The bundled Android implementation is retained in [the native DocumentPicker trace](DOCUMENT_PICKER_ASSET_SIZE_NATIVE_TRACE_1.72.md) and its source classes under `original-apk-1.72/native-smali/document-picker/cross-package/`:
+
+- `m72.smali#L530-L616` queries the selected content URI through `ContentResolver`, obtains `_size`, calls `Cursor.isNull(index)`, and, for a non-null row value, reads it with `Cursor.getLong` and boxes it using `Long.valueOf`.
+- If that `_size` value is SQL-null, the method passes a null `java.lang.Long` into `DocumentInfo` (`DocumentInfo.smali#L87-L128`); `getSize()` returns that reference (`DocumentInfo.smali#L2676-L2684`).
+- `k72.smali#L91-L108` registers the `size` field in the DocumentInfo record schema; `k72.smali#L691-L739` maps the property getter to `DocumentInfo.getSize()`. The record bridge therefore reads the nullable value; the shared generic null-to-JavaScript representation is not inferred here.
+- Unlike its `last_modified` branch (`m72.smali#L655-L690`), the `_size` path does not compare the column index with `-1` before `Cursor.isNull`. If `_size` is missing entirely, the native path does not convert it to a null size; it passes the missing-column index into the cursor call and can fail before returning an asset.
+- When the picker copies the file into cache, `m72.smali#L1265` uses `DocumentInfo.copy$default` to replace the URI while defaulting the other metadata values. The code does not calculate a fresh byte length from the copied cache file.
+
+This means the route-import candidate has three distinct native cases: positive `_size` reaches the faulty JS comparison; a present-but-SQL-null `_size` skips it; and a missing `_size` column can fail during native asset construction. Do not collapse the latter two into a single “size absent” case.
 
 **Raw HBC proof:**
 
