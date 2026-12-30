@@ -612,31 +612,40 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         if (onComplete != null) finalizationCallbacks += onComplete
         if (!recordingLifecycle.beginStopping()) {
             if (recordingLifecycle.phase == RecordingPhase.STOPPING) return
-            removeForeground()
+            try {
+                removeForeground()
+            } catch (error: Throwable) {
+                android.util.Log.e("RecordingService", "Could not remove foreground state", error)
+            }
             val callbacks = finalizationCallbacks.toList()
             finalizationCallbacks.clear()
-            callbacks.forEach { it() }
+            callbacks.forEach { callback ->
+                try { callback() } catch (error: Throwable) {
+                    android.util.Log.e("RecordingService", "Stop completion callback failed", error)
+                }
+            }
             return
         }
 
         RecordingState.running = false
-        handler.removeCallbacks(flusher)
+        val failures = RecordingFailureAccumulator(startFailure)
+
+        // Attempt every disposer independently. A failed unregister/cancel must
+        // remain visible in the terminal session result without preventing the
+        // remaining cleanup operations from running.
+        failures.attempt { handler.removeCallbacks(flusher) }
 
         val pt = pollThread
         if (pt != null) {
-            pollHandler?.removeCallbacksAndMessages(null)
-            pt.quitSafely()
+            failures.attempt { pollHandler?.removeCallbacksAndMessages(null) }
+            failures.attempt { pt.quitSafely() }
         }
-        try { sensorManager.unregisterListener(this) } catch (error: Exception) {
-            android.util.Log.w("RecordingService", "Could not unregister sensor listeners", error)
-        }
-        try { locationManager.removeUpdates(this) } catch (error: Exception) {
-            android.util.Log.w("RecordingService", "Could not remove location listeners", error)
-        }
+        failures.attempt { sensorManager.unregisterListener(this) }
+        failures.attempt { locationManager.removeUpdates(this) }
         try {
-            if (wakeLock?.isHeld == true) wakeLock?.release()
-        } catch (error: Exception) {
-            android.util.Log.w("RecordingService", "Could not release recording wakelock", error)
+            failures.attempt {
+                if (wakeLock?.isHeld == true) wakeLock?.release()
+            }
         } finally {
             wakeLock = null
         }
@@ -644,71 +653,43 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         val directory = dir
         val ownedWriters = recordingLifecycle.ownedWriters()
         val finalizer = Thread({
-            var failure: Throwable? = startFailure
-
             // The shared, JVM-testable barrier enforces poller exit → producer
             // quiescence → accepted-event queue drain before any writer is finalized.
             RecordingFinalizationBarrier(recordingLifecycle, pt).await()
             pollThread = null
             pollHandler = null
 
-            recordingLifecycle.eventFailure()?.let { eventError ->
-                if (failure == null) failure = eventError
-                else failure?.addSuppressed(eventError)
-            }
+            recordingLifecycle.eventFailure()?.let(failures::record)
 
             // Close all writers independently. Rejected-source writers remain
             // in the ownership snapshot even though they are absent from writers.
-            ownedWriters.forEach { (_, writer) ->
-                try {
-                    writer.flush()
-                } catch (error: Throwable) {
-                    if (failure == null) failure = error else failure?.addSuppressed(error)
-                }
-            }
-            ownedWriters.forEach { (_, writer) ->
-                try {
-                    writer.close()
-                } catch (error: Throwable) {
-                    if (failure == null) failure = error else failure?.addSuppressed(error)
-                }
-            }
+            ownedWriters.forEach { (_, writer) -> failures.attempt { writer.flush() } }
+            ownedWriters.forEach { (_, writer) -> failures.attempt { writer.close() } }
 
             if (directory != null) {
-                try {
-                    writeMetadata(directory)
-                } catch (error: Throwable) {
-                    if (failure == null) failure = error else failure?.addSuppressed(error)
-                    android.util.Log.e("RecordingService", "Could not write final Metadata.csv", error)
-                }
-                try {
-                    writeManifest(directory, ownedWriters)
-                } catch (error: Throwable) {
-                    if (failure == null) failure = error else failure?.addSuppressed(error)
-                    android.util.Log.e("RecordingService", "Could not write final Manifest.csv", error)
-                }
+                failures.attempt { writeMetadata(directory) }
+                failures.attempt { writeManifest(directory, ownedWriters) }
             }
 
             val writerFailure = ownedWriters.firstNotNullOfOrNull { it.second.ioFailure }
-            if (writerFailure != null) {
-                if (failure == null) failure = writerFailure
-                else if (failure !== writerFailure) failure?.addSuppressed(writerFailure)
-            }
-            if (failure != null) {
-                val detail = "Recording is incomplete: ${failure!!.javaClass.simpleName}: ${failure!!.message ?: "recording finalization failure"}"
-                RecordingState.outputError = detail
-                if (directory != null) {
-                    try {
-                        File(directory, "RECORDING_INCOMPLETE.txt").writeText(detail + "\n")
-                    } catch (markerError: Exception) {
-                        android.util.Log.e("RecordingService", "Could not write incomplete-recording marker", markerError)
-                    }
-                }
-            }
+            if (writerFailure != null) failures.record(writerFailure)
 
-            val succeeded = directory != null && failure == null
+            fun persistIncompleteMarker(failure: Throwable?) {
+                if (failure == null || directory == null) return
+                val detail = "Recording is incomplete: ${failure.javaClass.simpleName}: ${failure.message ?: "recording finalization failure"}"
+                RecordingState.outputError = detail
+                failures.attempt { File(directory, "RECORDING_INCOMPLETE.txt").writeText(detail + "\\n") }
+            }
+            persistIncompleteMarker(failures.failure())
+
             handler.post {
-                recordingLifecycle.finish(success = succeeded)
+                // Foreground removal is also a disposer. Include its failure in
+                // the final status, then refresh the marker if it changed success.
+                failures.attempt { removeForeground() }
+                val failure = failures.failure()
+                persistIncompleteMarker(failure)
+
+                recordingLifecycle.finish(success = directory != null && failure == null)
                 writers.clear()
                 defs.clear()
                 sampleRatesUs.clear()
@@ -725,7 +706,6 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 startedAt = 0L
                 startedElapsedNs = 0L
                 epochOffsetNs = 0L
-                removeForeground()
 
                 val callbacks = finalizationCallbacks.toList()
                 finalizationCallbacks.clear()
