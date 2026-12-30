@@ -105,7 +105,7 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 **Required vertical slice before checkpoint work:** demonstrate one source end to end: create a session → create its source file/header → persist the first accepted event under the defined barrier → stop and drain → close/finalize → reopen through the local Records repository, then repeat on a real Android source/device.
 - [x] Host file-backed slice: `RecordingPipelineTest.oneSourceCanStartPersistStopCloseAndReopenCsv` creates a real `RecordingWriter`, dispatches its first sample through the lifecycle queue, closes admission, runs the shared finalization barrier, closes the writer and reopens the CSV to verify header/row bytes. [Android debug build + JVM tests #197](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52821741517) passed on commit `aa408cc45cb579223986205c8c0e2b5c90d968a4`.
-- [ ] Extend the host slice through initial `Metadata.csv` and `RecordingsRepository` catalogue discovery/reopen.
+- [x] Extend the host slice through initial `Metadata.csv`, immediate-child catalogue discovery, Metadata v3 readback, source CSV reopen and stale-RECORDING/COMPLETED status resolution in `RecordingPipelineTest.oneSourceSessionIncludesInitialMetadataCatalogueDiscoveryAndRecoveryReadback`.
 - [ ] Run the same one-source path with a real Android sensor on a device/emulator, and preserve the recording folder/output as a fixture.
 Do not start P0-B while the remaining repository/device slices or a writer-ownership/stop-ordering defect remain open.
 
@@ -232,12 +232,12 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [x] Metadata.csv-only, nested-only CSV and media-only folders follow the documented predicate (Metadata-only accepted; nested-only and media-only rejected).
 - [x] Existing catalogue paths are not duplicated; canonical-path deduplication is covered by the focused duplicate-root test in #211.
 - [ ] Metadata initial/checkpoint/final writes preserve the schema and surface write errors (initial/final are covered; checkpoint metadata rewrite remains open until P0-B).
-- [ ] Process death before stop leaves a discoverable UNVERIFIED recording, with a retained fixture from an Android process-death test.
+- [ ] Process death before stop leaves a discoverable UNVERIFIED recording, with a retained fixture from an Android process-death test. The host pipeline now verifies the discovery/status policy, but it does not simulate an OS process kill.
 ### P0-D — Deterministic failure, process-death and persistence test suite
 
 Source plan: [P0-D failure/crash fixture audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md) and [first-event flush audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md).
 
-- [ ] Build host-side JVM fixtures for writer ownership, fake clocks, state transitions, metadata bytes, CSV parsing/escaping, recovery predicates, checkpoint math and injected failures.
+- [ ] Build host-side JVM fixtures for writer ownership, fake clocks, state transitions, metadata bytes, CSV parsing/escaping, recovery predicates, checkpoint math and injected failures. The combined initial-metadata → source CSV → finalization → repository discovery/readback host slice is implemented; `RecordingsRepository.list(Context)` and Android process-death integration remain open.
 - [ ] Add Android instrumentation tests for SensorManager/LocationManager registration, permission revocation, foreground service lifetime, wakelock and actual file-descriptor cleanup.
 - [ ] Add deterministic fake writer/source/media interfaces; do not make all tests depend on Robolectric if the coordinator can be pure Kotlin.
 - [ ] Test open/write/flush/close failure, disk full, partial file, rejected source, duplicate stop, stop/poll race, checkpoint/stop race and process death at every state transition.
