@@ -3,18 +3,21 @@
 **Authoritative implementation branch:** `rebuild-v3.1-parity`  
 **Original-app evidence branch:** `inspect-original-apks`  
 **Target:** local Android functionality of Sensor Logger 1.72, rebuilt in native Kotlin / Android Views.  
-**Plan created:** 2026-12-31
+**Created:** 2026-12-31  
+**Last reviewed:** 2026-12-31
 
 ## 0. Baseline and purpose
 
 This is the implementation work board. It supersedes the older 1.71-oriented `docs/PARITY_TODO.md` for current implementation ordering. Keep that file and the `docs/ORIGINAL_*.md` reports as historical/evidence material; do not treat their unchecked boxes as the current priority list.
 
-Audit snapshots used to prepare this plan:
+Current reviewed branch snapshots (2026-12-31):
 
-- Original-app analysis: `inspect-original-apks` at `fd3a3e74b90369bb3bac432b7e128781c73cc2de` (2026-12-30).
-- Rebuild: `rebuild-v3.1-parity` at `6d2154ee39f67e37ae20701d7e043df747308a6b` (2026-12-29).
-- Latest rebuild CI at that head: [Android debug build #162](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52471438406) passed `clean testDebugUnitTest assembleDebug` and uploaded a debug APK.
-- The rebuild tree has 25 application Kotlin files, one JVM test source (`LocationCloakingTest.kt`, five tests), and no `app/src/androidTest` suite. A successful build is not proof of device capture, persistence integrity or format compatibility.
+- Original-app evidence branch `inspect-original-apks`: `e2da9cb6b138caf21c7991a8ee14f2b089370b55`.
+- The detailed static coverage audit is pinned to source snapshot `adea42415080e9c874105ccde5629a4bef20575e`. The three commits from that snapshot to the current analysis head update only `ANALYSIS_STATUS.md`, `ANALYSIS_TODO.md` and the audit summary; they do not add new APK-source findings. Keep the audit's pinned snapshot visible rather than implying it was rerun against the latest HEAD.
+- Rebuild branch `rebuild-v3.1-parity`: `2a6eb0497a211b5eff28cc7f77b18bc05a6d2655`. Commits after the earlier implementation inventory are documentation/README updates; no Kotlin implementation change is present at this head.
+- [Android debug build #165](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52806551067) passed on the current rebuild head and uploaded the normal CI build output. This proves build/test tasks only, not Android recording behavior.
+- The current P0-B inventory [run #8](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424204), writer close audit [run #22](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424194), and RT-01 ADB helper validation [run #35](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424283) passed against the current rebuild head. These are audits/helper validation, not device recording fixtures.
+- The rebuild inventory still reports 25 application Kotlin files, one JVM test source (`LocationCloakingTest.kt`, five tests), and no `app/src/androidTest` suite. A successful build is not proof of device capture, persistence integrity or format compatibility.
 
 **Purpose:** turn the completed source research into an ordered implementation backlog. Keep three states separate:
 
@@ -51,7 +54,8 @@ These are not reasons to repeat broad static reverse engineering:
 - The normal Logger start path still has a runtime-only provider/native-start handoff boundary. The source census is closed; the unresolved part needs an original-device trace.
 - Original-app device fixtures RT-01 through RT-10 have not been executed. Hardware timing, permission/OEM behavior, output bytes, media playability and failure behavior therefore remain unverified.
 - Export serializers, including Parquet, have static contracts; exact generated outputs and independent-reader compatibility still need fixtures.
-- The 1.72 analysis branch's latest integrated native-acquisition workflow runs #198/#199 failed in the DocumentPicker extraction assertion after integration. The standalone DocumentPicker extraction workflow passed, and the recovered size-path report is committed. Treat this as a workflow/parser integration cleanup, not as evidence that the original APK lacks the size path.
+- The integrated native-acquisition workflow was subsequently rerun successfully as [run #204](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52810032812): all 12 steps passed, including native helper retention, DocumentPicker extraction/assertions and evidence commits. Earlier failed runs #198/#199 and cancelled run #203 are superseded, not outstanding blockers. Run #204 tested analysis commit `d85baa688dc1bfe16d771a58df3f15448e9572f6`; its resulting evidence commit is `e189ad5904b3c140511cf96b6348e70c4fe43cf2`.
+- The DocumentPicker native size path is statically traced and committed. Remaining boundaries are provider-specific runtime behavior and the generic Expo serializer's nullable-Long representation (JavaScript `null` versus an omitted property); neither blocks beginning rebuild implementation.
 
 The static coverage audit found no identified open control-to-effect static-analysis gap in the in-scope 1.72 local feature set. Focus effort on implementation and targeted runtime validation.
 
@@ -97,7 +101,9 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 ## 4. P0 — trustworthy recording and persistence
 
-**P0 exit gate:** ordinary start/sample/stop, failed start, immediate stop, concurrent stop, storage failure, checkpoint transition and process-death recovery have deterministic outcomes. Finalized files and catalogue state must agree; every failure must remain visible.
+**P0 exit gate:** ordinary start/sample/stop, failed start, immediate stop, concurrent stop, storage failure, checkpoint transition and process-death recovery have deterministic outcomes. The first accepted header/event must cross an explicit persistence barrier; finalized files and catalogue state must agree; every failure must remain visible.
+
+**Required vertical slice before checkpoint work:** after P0-A, demonstrate one source end to end: create a session → create its source file/header → persist the first accepted event under the defined barrier → stop and drain → close/finalize → reopen through the local repository. Cover this first with deterministic host fixtures and then with at least one real Android source/device smoke test. Do not start P0-B while this slice still has a writer-ownership or stop-ordering defect.
 
 ### P0-A — Recording ownership, event serialization and stop
 
@@ -119,7 +125,7 @@ The static coverage audit found no identified open control-to-effect static-anal
 - [ ] Attempt all source/media/timer/keep-awake/proximity disposers in failure-safe cleanup; await asynchronous finalizers where applicable.
 - [ ] Keep source-registration failures visible in session diagnostics and the UI instead of silently dropping a source.
 
-**First-event persistence window (also required before P0 is considered complete):**
+**First-event persistence window (required for the P0-A vertical slice and before P0 is considered complete):**
 
 - [ ] Ensure the first accepted event/header for every source reaches a defined persistence barrier immediately or within a documented bounded guarantee. Do not rely solely on the first one-second periodic flush.
 - [ ] Keep disk I/O off high-frequency sensor callbacks by submitting the first-flush operation to the serialized writer executor.
@@ -391,21 +397,24 @@ These fixtures validate the source contract. They do **not** replace rebuild tes
 
 ## 13. Recommended execution order
 
-1. **P0-A:** establish writer ownership, serialized event admission, producer quiescence and failure-safe stop.
-2. **P0-D host-test foundation:** build the fakeable test seams while P0-A is being implemented; do not wait until the end to add tests.
-3. **P0-B:** add stable sessions/segments and checkpoint rotation using the P0-A coordinator.
-4. **P0-C:** metadata lifecycle, orphan discovery, truthful incomplete status and segment-aware repository.
-5. **P0-D Android/failure fixtures:** complete instrumentation and process-death tests; only then call the recording core trustworthy.
-6. **P1-A/B:** correct sensor schema/configuration and Location/time/device-state paths.
-7. **P1-C/D:** ordinary Network/Wi-Fi and Bluetooth/GATT/decoders.
-8. **P1-E/F/G:** processing/Sensor Zoo, Rule Engine/geofence and Route Editor/linear referencing.
-9. **P1 Records:** annotations, tags, Smart Name/cache, segment-aware catalogue and delete/export actions.
-10. **P2 media:** Camera/Microphone with checkpoint integration.
-11. **P2 exports:** shared worker/staging first, then CSV/JSON/SQLite/XLSX/KML/ZIP and Parquet-in-ZIP.
-12. **P2 UI/settings:** complete local controls and interaction parity against the already mapped screen inventory.
-13. **P3:** boot/device lifecycle, release validation and compatibility matrix.
+1. **P0-A.1 — ownership and state machine:** establish the JVM-testable coordinator, explicit writer ownership, idempotent close and transactional startup rollback.
+2. **P0-A.2 — ordered admission and stop:** serialize callbacks/writes, add the STOPPING admission gate, quiesce producers, drain accepted events and make concurrent stop calls share one finalization result.
+3. **P0-A.3 — first-event durability and cleanup:** implement the first-event persistence barrier, aggregate cleanup failures, and make all terminal outcomes explicit.
+4. **P0-D host-test foundation in parallel:** add fake sources/writers/clocks and deterministic failure injection with P0-A; tests must be introduced alongside each behavior, not after implementation.
+5. **P0-A vertical slice gate:** prove one-source start → first persisted event → stop/drain/close → repository reopen, first on the host and then with one real Android source/device smoke test.
+6. **P0-B:** add stable sessions/segments and checkpoint rotation on the proven P0-A coordinator.
+7. **P0-C:** implement initial/checkpoint metadata lifecycle, orphan discovery, truthful incomplete status and segment-aware repository behavior.
+8. **P0-D completion:** finish Android instrumentation, process-death and failure fixtures; only then call the recording core trustworthy.
+9. **P1-A/B:** correct sensor schema/configuration and Location/time/device-state paths.
+10. **P1-C/D:** ordinary Network/Wi-Fi and Bluetooth/GATT/decoders.
+11. **P1-E/F/G:** processing/Sensor Zoo, Rule Engine/geofence and Route Editor/linear referencing.
+12. **P1 Records:** annotations, tags, Smart Name/cache, segment-aware catalogue and delete/export actions.
+13. **P2 media:** Camera/Microphone with checkpoint integration.
+14. **P2 exports:** shared worker/staging first, then CSV/JSON/SQLite/XLSX/KML/ZIP and Parquet-in-ZIP.
+15. **P2 UI/settings:** complete local controls and interaction parity against the already mapped screen inventory.
+16. **P3:** boot/device lifecycle, release validation and compatibility matrix.
 
-The order is dependency-aware: export polish and UI cosmetics must not outrun reliable recording and persistence. Work may proceed in parallel only where it does not violate these dependencies (for example, pure format writers can be fixture-tested independently while the recording coordinator is being built).
+The order is dependency-aware: **recording correctness is the immediate critical path**. Do not expand source adapters, media, export implementation or UI polish ahead of the P0-A vertical slice and the P0-B/P0-C persistence gates. Independent pure-format fixtures or dependency research may proceed in parallel when they do not change the recording architecture or divert the critical-path work.
 
 ## 14. Definition of done
 
