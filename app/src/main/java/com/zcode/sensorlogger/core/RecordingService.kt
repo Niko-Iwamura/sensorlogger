@@ -395,20 +395,32 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
         }
 
-        // Location.
+        // Location provider registration can partially succeed (for example GPS
+        // registers, then Network throws after permission revocation). Keep the
+        // rollback ordering in a JVM-testable seam.
         val locDef = locationDef
         if (locDef != null) {
-            try {
-                locationManager.getProvider(LocationManager.GPS_PROVIDER)?.let {
-                    locationManager.requestLocationUpdates(it.name, 0, 0f, this)
-                }
-                locationManager.getProvider(LocationManager.NETWORK_PROVIDER)?.let {
-                    locationManager.requestLocationUpdates(it.name, 0, 0f, this)
-                }
-            } catch (_: SecurityException) {
-                // Roll back a provider that may have registered before the next request failed.
-                try { locationManager.removeUpdates(this) } catch (_: Exception) {}
-                rejectWriter(locDef.key, "Location permission was unavailable or revoked during provider registration")
+            val locationResult = LocationProviderRegistration.register(
+                registerGps = {
+                    locationManager.getProvider(LocationManager.GPS_PROVIDER)?.let {
+                        locationManager.requestLocationUpdates(it.name, 0, 0f, this)
+                    }
+                },
+                registerNetwork = {
+                    locationManager.getProvider(LocationManager.NETWORK_PROVIDER)?.let {
+                        locationManager.requestLocationUpdates(it.name, 0, 0f, this)
+                    }
+                },
+                rollback = { locationManager.removeUpdates(this) },
+            )
+            if (locationResult is LocationProviderRegistrationResult.Rejected) {
+                val rollbackDetail = locationResult.rollbackFailure?.let {
+                    "; provider rollback also failed: ${it.javaClass.simpleName}: ${it.message ?: "cleanup failure"}"
+                }.orEmpty()
+                rejectWriter(
+                    locDef.key,
+                    "Location permission was unavailable or revoked during provider registration$rollbackDetail",
+                )
                 locationDef = null
                 sampleRatesUs.remove(locDef.key)
                 samplePeriodsNs.remove(locDef.key)
