@@ -41,11 +41,17 @@ def main() -> None:
             shutil.copy2(source, dest)
             classes.append(dest)
 
-    model_path = output / "smali_classes2/expo/modules/documentpicker/DocumentInfo.smali"
-    m72_path = output / "cross-package/smali_classes2/m72.smali"
-    k72_path = output / "cross-package/smali_classes2/k72.smali"
-    if not model_path.is_file() or not m72_path.is_file() or not k72_path.is_file():
-        raise AssertionError("DocumentInfo model or native constructor/serializer callsite was not retained.")
+    model_candidates = list(output.rglob("DocumentInfo.smali"))
+    m72_candidates = list(output.rglob("m72.smali"))
+    k72_candidates = list(output.rglob("k72.smali"))
+    if not model_candidates or not m72_candidates or not k72_candidates:
+        raise AssertionError(
+            "DocumentPicker source retention incomplete: "
+            f"DocumentInfo={model_candidates}, m72={m72_candidates}, k72={k72_candidates}"
+        )
+    model_path = model_candidates[0]
+    m72_path = m72_candidates[0]
+    k72_path = k72_candidates[0]
     model_text = model_path.read_text(encoding="utf-8", errors="replace")
     m72_text = m72_path.read_text(encoding="utf-8", errors="replace")
     k72_text = k72_path.read_text(encoding="utf-8", errors="replace")
