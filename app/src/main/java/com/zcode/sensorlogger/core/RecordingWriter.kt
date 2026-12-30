@@ -32,6 +32,7 @@ class RecordingWriter private constructor(
         private set
 
     @Volatile private var closed = false
+    private var firstAcceptedRowFlushed = false
 
     private fun rememberFailure(error: IOException) {
         if (ioFailure == null) ioFailure = error
@@ -66,6 +67,13 @@ class RecordingWriter private constructor(
         try {
             writer.write(sb.toString())
             rows++
+            if (!firstAcceptedRowFlushed) {
+                // writeRow is called on the serialized recording-writer executor.
+                // Flush the first accepted sample so the initial data row does not
+                // remain only in BufferedWriter memory until the periodic flush.
+                writer.flush()
+                firstAcceptedRowFlushed = true
+            }
         } catch (error: IOException) {
             rememberFailure(error)
         }
@@ -139,6 +147,9 @@ class RecordingWriter private constructor(
                 stream.write("time,seconds_elapsed")
                 columns.forEach { stream.write(",${csvCell(it)}") }
                 stream.write("\n")
+                // Flush the header before the caller registers a source producer.
+                // This is startup I/O, not sensor-callback I/O.
+                stream.flush()
                 return RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
             } catch (error: Throwable) {
                 try {
