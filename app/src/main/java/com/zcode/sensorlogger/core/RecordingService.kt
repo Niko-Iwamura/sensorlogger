@@ -367,6 +367,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             ),
         )
 
+        // Write the initial Metadata.csv after all source headers exist but before
+        // any producer can emit samples. Records can now discover an interrupted
+        // session after process death; this does not imply the data files are complete.
+        writeMetadata(dir!!)
+
         // Register each physical sensor once. Derived streams (such as Compass)
         // share the magnetic-field event source but keep independent sample periods.
         val hardwareGroups = defs.values.groupBy { it.sensorType!! }
