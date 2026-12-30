@@ -39,6 +39,7 @@ import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Live state the UI polls, like the original's logger screen. */
 object RecordingState {
@@ -97,6 +98,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     private var pollThread: HandlerThread? = null
     private var pollHandler: Handler? = null
     private val finalizationCallbacks = mutableListOf<() -> Unit>()
+    private val eventFailureStopPosted = AtomicBoolean(false)
     private val rowTotal: Long get() = RecordingState.rows.values.sum()
 
     /**
@@ -130,21 +132,28 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
      */
     private fun dispatchRecordingEvent(event: () -> Unit): Boolean {
         val accepted = recordingLifecycle.dispatchEvent(event)
-        if (!accepted && (recordingLifecycle.phase == RecordingPhase.STARTING ||
-                recordingLifecycle.phase == RecordingPhase.RECORDING)
+        if (!accepted &&
+            (recordingLifecycle.phase == RecordingPhase.STARTING ||
+                recordingLifecycle.phase == RecordingPhase.RECORDING) &&
+            eventFailureStopPosted.compareAndSet(false, true)
         ) {
-            handler.post {
-                if (recordingLifecycle.phase == RecordingPhase.STARTING ||
-                    recordingLifecycle.phase == RecordingPhase.RECORDING
-                ) {
-                    Toast.makeText(
-                        this,
-                        "Recording stopped: writer queue failed or was saturated; partial data retained.",
-                        Toast.LENGTH_LONG,
-                    ).show()
-                    stopRecording { stopSelf() }
+            val posted = handler.post {
+                try {
+                    if (recordingLifecycle.phase == RecordingPhase.STARTING ||
+                        recordingLifecycle.phase == RecordingPhase.RECORDING
+                    ) {
+                        Toast.makeText(
+                            this,
+                            "Recording stopped: writer queue failed or was saturated; partial data retained.",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                        stopRecording { stopSelf() }
+                    }
+                } finally {
+                    eventFailureStopPosted.set(false)
                 }
             }
+            if (!posted) eventFailureStopPosted.set(false)
         }
         return accepted
     }
@@ -261,6 +270,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private fun startRecording(): Boolean {
         if (!recordingLifecycle.beginStart()) return false
+        eventFailureStopPosted.set(false)
         pollDefKeys = emptyList()
         rootDefKeys = emptyList()
         rootChecked = false
