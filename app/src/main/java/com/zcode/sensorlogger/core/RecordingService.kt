@@ -685,9 +685,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     private fun writeManifest(dir: File, ownedWriters: List<Pair<String, RecordingWriter>>) {
-        val sb = StringBuilder("file,rows,bytes\\n")
+        val sb = StringBuilder("file,rows,bytes\n")
         ownedWriters.map { it.second }.sortedBy { it.file.name }.forEach {
-            sb.append(it.file.name).append(',').append(it.rows).append(',').append(it.bytes).append('\\n')
+            sb.append(it.file.name).append(',').append(it.rows).append(',').append(it.bytes).append('\n')
         }
         File(dir, "Manifest.csv").writeText(sb.toString())
     }
