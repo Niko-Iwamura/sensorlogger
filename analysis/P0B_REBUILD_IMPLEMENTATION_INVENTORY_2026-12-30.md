@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 **Rebuild branch:** rebuild-v3.1-parity
-**Rebuild HEAD:** 6d2154ee39f67e37ae20701d7e043df747308a6b (2026-12-29T14:17:09+07:00)
+**Rebuild HEAD:** 2a6eb0497a211b5eff28cc7f77b18bc05a6d2655 (2026-12-31T00:50:41+07:00)
 **Previous comparison baseline:** d28b7652ba46206b1055bdd71fa0a075ecd77a9b
 **Audit type:** recursive Git tree inventory and textual/static-shape assertions; no Kotlin implementation patch or Android runtime test.
 
@@ -45,6 +45,7 @@ Changed paths since the comparison baseline:
 
 - `README.md`
 - `docs/FEATURE_SKELETON.md`
+- `docs/IMPLEMENTATION_TODO.md`
 
 Kotlin implementation changes since baseline: 0
 
