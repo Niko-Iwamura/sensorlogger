@@ -656,15 +656,27 @@ Referenced Smali source files retained: 6
 - smali/zsa.smali:21439: invoke-virtual {v9, v5, v13, v14}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
 - smali/zu3.smali:92: const-string v0, "size"
 
-## Interpretation requirements
+## Resolved native size-population contract
 
-Do not conclude that every picker result has a positive numeric size merely because the JS wrapper reads asset.size. Confirm whether the native module:
+The actual 1.72 Expo DocumentPicker module is smali_classes2/m72.smali. Its b(Uri) method queries ContentResolver with a null projection (all provider columns), finds _display_name and _size, and constructs DocumentInfo from those values.
 
-1. Queries ContentResolver / OpenableColumns.SIZE, and how it handles a missing column or null cursor.
-2. Emits the size key unconditionally, emits null, or omits the key when metadata is unavailable.
-3. Converts the cursor value to a JavaScript number or string.
-4. Uses a separate file-length fallback for local/content URIs.
+- If the _size column exists and Cursor.isNull(index) is true, the native method leaves the boxed Long as null and passes that null into DocumentInfo.
+- If the _size column exists and is non-null, it calls Cursor.getLong(index), boxes the result with Long.valueOf, and passes that Long into DocumentInfo.
+- Unlike the last_modified path in the same method, the _size path does not check whether getColumnIndex returned -1 before calling isNull(index). If a provider omits _size altogether, the native code passes the missing-column index into Cursor.isNull; it does not normalize that case to null. The resulting exception/behavior depends on the Cursor implementation and should be treated as a provider-compatibility failure edge.
+- DocumentInfo stores size as java.lang.Long and its getter returns that reference. The k72 record schema exposes a field named size, and its property getter returns DocumentInfo.getSize(); the native bridge does not replace null with zero.
+- When copyToCacheDirectory is enabled, m72 copies the selected stream into its cache file and uses DocumentInfo.copy$default to replace the URI while defaulting the other metadata properties. It does not recompute the size from the copied file length; the original nullable/provider size is retained.
 
-The RouteEditor comparison is against the captured closure state slot 24, whose initial value and point-label writes are established in ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md. This native trace determines whether normal Android picker metadata usually supplies a value that reaches that comparison; actual providers can still vary.
+The same m72 method treats last_modified differently: it checks for a missing column and then falls back to File(uri.path).lastModified(), or currentTimeMillis when no file timestamp is available. There is no analogous fallback for _size.
 
-**Static result:** extracted the exact Expo DocumentPicker native code bundled in APK 1.72. Whether an individual Android content provider exposes a usable size remains provider/runtime dependent.
+## Route Editor implication
+
+The RouteEditor HBC path in ROUTE_EDITOR_AND_LINEAR_REFERENCING_1.72.md first tests asset.size for nullishness, then compares a non-null value against captured slot 24. That slot is initialized to null and reused for the selected label-point index.
+
+- A provider-supplied positive _size is non-null and therefore reaches the faulty comparison; the fresh-editor null state compares numerically as zero, so a positive size is routed to the too-large warning.
+- A provider result whose _size column exists but whose row value is SQL-null becomes DocumentInfo.size = null; the RouteEditor size guard is skipped and the importer can proceed to read/parse.
+- A provider that omits _size entirely is not shown to produce a null-size asset; the native code invokes Cursor.isNull(-1) without a guard, creating a separate picker failure edge.
+- The optional cache-copy path preserves the provider-reported size instead of obtaining a new size from the cached copy.
+
+This closes the static JS-to-native data-flow question. The exact behavior of individual DocumentsProviders, Cursor implementations, null/unsupported metadata and visible picker errors still needs a device fixture. The generic record mapper exposes getSize as the size property, but this report does not claim whether a nullable value is represented to JavaScript as null versus an omitted property without tracing the shared record-to-JS serializer runtime.
+
+**Static result:** native size retrieval and the nullable-data path are traced through the actual bundled APK 1.72 classes; provider-specific runtime behavior remains open.
