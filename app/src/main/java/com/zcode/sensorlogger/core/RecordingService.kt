@@ -794,7 +794,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         )
 
         // Match the original byte layout: header + one data row, no final newline.
-        File(dir, "Metadata.csv").writeText(MetadataV3Codec.encode(snapshot), Charsets.UTF_8)
+        AtomicFileReplacement.write(File(dir, "Metadata.csv"), MetadataV3Codec.encode(snapshot))
 
         // Catalogue-only fields are kept separate from the original recording metadata.
         val durationSeconds = (System.currentTimeMillis() - startedAt) / 1000
