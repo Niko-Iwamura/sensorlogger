@@ -41,7 +41,10 @@ def main() -> None:
             shutil.copy2(source, dest)
             classes.append(dest)
 
-    # Retain cross-package callers before validating the helper classes below.\n    # The DocumentPicker models live under expo/modules/documentpicker, but R8\n    # places the provider-query and JS record-mapping helpers elsewhere in DEX.\n    global_pattern = re.compile(
+    # Retain cross-package callers before validating the helper classes below.
+    # The DocumentPicker models live under expo/modules/documentpicker, but R8
+    # places the provider-query and JS record-mapping helpers elsewhere in DEX.
+    global_pattern = re.compile(
         r"DocumentInfo;->|DocumentPickerResult;->|OpenableColumns|COLUMN_SIZE|"
         r"getColumnIndex|getLong|ContentResolver;->query|const-string[^\n]*['\"]size['\"]",
         re.IGNORECASE,
