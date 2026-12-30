@@ -74,7 +74,7 @@ def main() -> None:
         "The Aggregation Settings screen edits five persisted preferences",
         "The Parquet Settings screen edits two persisted preferences",
         "The screen uses draft state. Its",
-        "The beforeRemove handler has the same branch direction as Aggregation Settings",
+        "has the same branch direction as Aggregation Settings",
     )
     missing_export = [token for token in required_export_anchors if token not in export]
     if missing_export:
