@@ -92,6 +92,16 @@ Matching source lines: 15
 ## Cross-package references across all DEX Smali trees
 
 Global matching lines: 552
+Referenced Smali source files retained: 6
+
+- smali_classes2/expo/modules/documentpicker/DocumentInfo.smali
+- smali_classes2/expo/modules/documentpicker/DocumentPickerResult.smali
+- smali_classes2/k72.smali
+- smali_classes2/l72.smali
+- smali_classes2/m72.smali
+- smali_classes2/p72.smali
+
+### Reference lines
 
 - smali_classes2/ajb.smali:443: invoke-virtual/range {v1 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
 - smali_classes2/at.smali:186: const-string v1, "size"
