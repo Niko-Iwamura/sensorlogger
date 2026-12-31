@@ -1,0 +1,27 @@
+name: Run laptop Kimfetch
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/run-laptop-kimfetch.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kimfetch:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 3
+    steps:
+      - name: Run read-only Kimfetch4 system summary
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          script=/kimfetch4.sh
+          test -f "$script"
+          bash -n "$script"
+          echo "Executing: bash $script"
+          bash "$script"
