@@ -14,10 +14,10 @@ Current reviewed branch snapshots (2026-12-31):
 
 - Original-app evidence branch `inspect-original-apks`: `e2da9cb6b138caf21c7991a8ee14f2b089370b55`.
 - The detailed static coverage audit is pinned to source snapshot `adea42415080e9c874105ccde5629a4bef20575e`. The three commits from that snapshot to the current analysis head update only `ANALYSIS_STATUS.md`, `ANALYSIS_TODO.md` and the audit summary; they do not add new APK-source findings. Keep the audit's pinned snapshot visible rather than implying it was rerun against the latest HEAD.
-- Rebuild branch `rebuild-v3.1-parity`: `2a6eb0497a211b5eff28cc7f77b18bc05a6d2655`. Commits after the earlier implementation inventory are documentation/README updates; no Kotlin implementation change is present at this head.
+- Rebuild branch `rebuild-v3.1-parity`: `77a730f889faa0ad2ba286d3eb043354fc05bb09`. The branch now contains the P0-A recording coordinator/finalization work and P0-C initial/final metadata, atomic replacement and recovery/catalogue work described below; latest host/build validation is [Android debug build + JVM tests #225](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52901730115). This is not Android device/runtime validation.
 - [Android debug build #165](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52806551067) passed on the current rebuild head and uploaded the normal CI build output. This proves build/test tasks only, not Android recording behavior.
 - The current P0-B inventory [run #8](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424204), writer close audit [run #22](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424194), and RT-01 ADB helper validation [run #35](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52812424283) passed against the current rebuild head. These are audits/helper validation, not device recording fixtures.
-- The rebuild inventory still reports 25 application Kotlin files, one JVM test source (`LocationCloakingTest.kt`, five tests), and no `app/src/androidTest` suite. A successful build is not proof of device capture, persistence integrity or format compatibility.
+- The earlier rebuild inventory counted 25 application Kotlin files and one five-test JVM source before the P0 implementation expansion. The current branch has a much broader host-JVM suite, but still has no `app/src/androidTest` suite. A successful build is not proof of device capture, persistence integrity or format compatibility.
 
 **Purpose:** turn the completed source research into an ordered implementation backlog. Keep three states separate:
 
@@ -65,26 +65,27 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 - Native Android app shell, five top-level tabs and child-screen stack navigation.
 - Logger groups, sensor catalogue, source selection, live preview and a basic sampling-rate preference.
-- Foreground RecordingService with partial permission handling.
+- Foreground RecordingService with a JVM-testable lifecycle/ownership coordinator, serialized event queue, producer-quiescence and finalization barriers, cleanup failure aggregation and explicit incomplete outcomes.
 - Implemented local samples for linear acceleration, gravity, gyroscope, legacy orientation, magnetic field, compass, barometer, location, light, step counter, battery, battery temperature and brightness.
 - Optional root-only Cellular/Wi-Fi/Bluetooth/Thermal diagnostic channels. These are **not** equivalents of normal Android Network.csv, WiFi.csv or Bluetooth beacon capture.
-- Per-source CSV writer, monotonic-to-epoch timestamp conversion, elapsed-time column and periodic flush.
+- Per-source CSV writer, monotonic-to-epoch timestamp conversion, elapsed-time column, flushed headers/first accepted row and periodic flush.
+- Initial Metadata.csv is written before source writers/producers start; final metadata is written after producer/event quiescence and writer close. Metadata replacement uses a sibling temporary file and same-directory atomic rename.
+- Immediate-child CSV recovery discovery, explicit RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED catalogue status, canonical-path deduplication and per-directory load isolation.
 - Basic Annotation.csv, Metadata.csv, Manifest.csv, local catalogue sidecar, tag filtering/editing, manual rename, sort, detail view and deletion.
 - Location Cloaking transform and five export-related UI/format foundations: ZIP, JSON, SQLite, SpreadsheetML `.xls`, and KML.
 
-### Confirmed gaps in the current code
+### Remaining implementation and validation gaps
 
-- P0 writer ownership and stop barriers are not fixed. The attempted serialization/idempotence commits were reverted.
-- There is no checkpoint scheduler, segment model, directory rotation or segment-aware catalogue.
-- Metadata.csv is written at stop only. The repository excludes a candidate recording unless Metadata.csv already exists.
-- First source rows are not explicitly flushed; the 64 KiB BufferedWriter can retain header/first row until the first one-second flush callback.
-- There are no recording-specific JVM tests or Android instrumentation tests.
+- P0-A host-side ownership, ordered-event and finalization mechanisms are implemented and covered by JVM tests, but Android service/device failure injection, real SensorManager/LocationManager behavior, root-denial integration, concurrent-stop device behavior and abrupt process-death fixtures remain open.
+- P0-B checkpoint scheduling, stable session/segment models, segment rotation, writer replacement and checkpoint/Microphone continuation are not implemented yet.
+- P0-C initial/final metadata, atomic replacement, immediate-child discovery and recovery-status policy are implemented. Checkpoint-specific metadata rewrite depends on P0-B; real Android process-death and unreadable-filesystem integration remain open. The JVM root-discovery fixture covers private and legacy roots, but does not instantiate the Android Context adapter.
+- Source-registration warnings are recorded in the sidecar and shown in the Logger banner; dedicated sidecar round-trip and Logger warning-display tests remain open.
 - Several visible Logger sources are placeholders; ordinary Network/Wi-Fi/BLE are absent.
 - Existing phone sensor descriptors/fields are not yet original-compatible: for example, the current “Accelerometer” uses `TYPE_LINEAR_ACCELERATION`, Orientation uses the legacy degree-based `TYPE_ORIENTATION`, Pedometer is cumulative since boot, Barometer omits relative altitude, and Battery charging current is in amperes rather than the original milliamps.
-- Sensor Zoo, StepWindow, the local Rule Engine, route processing/editor and media capture are absent.
+- Sensor Zoo, StepWindow, the local Rule Engine, route processing/editor and local Camera/Microphone capture are absent.
 - Tags are held in `.sensorlogger-local.json`; a real Tags.csv/export-sidecar lifecycle is not implemented. The current README and a RecordingService comment overstate this by saying Tags.csv is written during recording.
 - Current Excel output is SpreadsheetML with a `.xls` extension, not a real `.xlsx` workbook.
-- Combined CSV and Parquet are absent.
+- Combined CSV and Parquet are absent; export serializers still need independent output fixtures, including Parquet reader/Zstandard compatibility checks.
 - The Settings screen is mostly a hierarchy with a few local controls, not the original local-settings backend.
 - Visual and interaction parity has not been validated on-device.
 
@@ -215,7 +216,7 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [ ] At checkpoint, write/rewrite metadata only at the defined successful segment transition point. Make the active-Microphone continuation join the same shared rotation path.
 - [x] Define final-stop behavior explicitly. The original direct stop does not call rewriteMetadata; the rebuild writes a final snapshot after producer quiescence and writer close as an intentional safety improvement.
 - [x] Make Metadata.csv write failures part of the terminal recording result through the P0-A failure accumulator.
-- [x] Write metadata through a sibling temporary snapshot, flush and `FileDescriptor.sync()` it, then replace `Metadata.csv` with same-directory POSIX `rename` (`android.system.Os.rename`). A failed temp write or rename leaves the previous snapshot untouched; temp cleanup failures are suppressed onto the primary failure. Host failure/replace fixtures are in `AtomicFileReplacementTest`; CI validation is pending.
+- [x] Write metadata through a sibling temporary snapshot, flush and `FileDescriptor.sync()` it, then replace `Metadata.csv` with same-directory POSIX `rename` (`android.system.Os.rename`). A failed temp write or rename leaves the previous snapshot untouched; temp cleanup failures are suppressed onto the primary failure. Host failure/replace fixtures are in `AtomicFileReplacementTest`; [Android debug build + JVM tests #221](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52831956593) passed. This syncs the temporary file; directory-entry durability across sudden power loss has not been demonstrated.
 - [x] Change orphan discovery to inspect immediate child files and admit a candidate when an immediate filename ends in `.csv`, even when Metadata.csv is absent. Metadata.csv-only and source-CSV-only folders qualify.
 - [x] Do not use a recursive-only CSV search for the original immediate-child recovery contract. A nested-only CSV does not satisfy that predicate.
 - [x] Recovered folders have explicit catalogue status. Persisted `RECORDING` after process restart resolves to `UNVERIFIED`; sidecar `INCOMPLETE` or `RECORDING_INCOMPLETE.txt` resolves to `INCOMPLETE`; only an explicit successful terminal status resolves to `COMPLETED`. No writers are resumed or tails repaired.
@@ -224,7 +225,7 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [x] Keep media-only recovery distinct from CSV-based recording recovery; media-only folders do not satisfy the CSV candidate predicate.
 - [x] Align Manifest.csv generation with P0-A writer quiescence. It is generated only after poller/producer/queue barriers and writer close attempts; it is not evidence that rows survived a process death.
 
-**P0-C implementation evidence (2026-12-31):** [Android build/JVM tests #201–#208](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52824299734) passed. #204 covers immediate-child CSV discovery and Metadata v3 readback; #205 validates the corrected initial-Metadata-before-writer-open order; #206 validates the persisted RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED model and Records list/Details UI; #207 tests zero-byte CSV candidate behavior; #208 tests media-only exclusion. [#211](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52825189381) passed the focused canonical-path deduplication and per-directory failure-isolation fixtures; the Android debug build and APK upload also succeeded.
+**P0-C implementation evidence (2026-12-31):** [Android build/JVM tests #201–#208](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52824299734) passed. #204 covers immediate-child CSV discovery and Metadata v3 readback; #205 validates the corrected initial-Metadata-before-writer-open order; #206 validates the persisted RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED model and Records list/Details UI; #207 tests zero-byte CSV candidate behavior; #208 tests media-only exclusion. [#211](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52825189381) passed the focused canonical-path deduplication and per-directory failure-isolation fixtures. [#221](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52831956593) passed atomic metadata replacement failure/replace tests. [#225](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52901730115) passed the pure-JVM discovery fixture for the app-private root, both legacy roots, null-external-path fallback and overlapping-root deduplication. These are host/CI validations, not Android device or process-death fixtures.
 
 **Atomic metadata replacement fixtures:**
 - [x] Verify complete replacement, previous-snapshot preservation on temp write/sync failure and rename failure, temporary-file cleanup, and primary/suppressed cleanup error ordering. Android debug build/JVM CI validation is pending.
@@ -234,13 +235,14 @@ Host tests in [`RecordingFailureAccumulatorTest.kt`](https://github.com/Niko-Iwa
 - [x] Zero-byte immediate CSV satisfies the presence predicate and is not reported as verified data.
 - [x] Metadata.csv-only, nested-only CSV and media-only folders follow the documented predicate (Metadata-only accepted; nested-only and media-only rejected).
 - [x] Existing catalogue paths are not duplicated; canonical-path deduplication is covered by the focused duplicate-root test in #211.
+- [x] `discoverRecordingDirectories` scans app-private `filesDir`, external `Recordings/` and private `Recordings/`, applies the immediate-child CSV predicate and deduplicates overlapping roots including the null-external-directory fallback. The focused host fixture passed in [#225](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52901730115).
 - [ ] Metadata initial/checkpoint/final writes preserve the schema and surface write errors (initial/final are covered; checkpoint metadata rewrite remains open until P0-B).
 - [ ] Process death before stop leaves a discoverable UNVERIFIED recording, with a retained fixture from an Android process-death test. The host pipeline now verifies the discovery/status policy, but it does not simulate an OS process kill.
 ### P0-D — Deterministic failure, process-death and persistence test suite
 
 Source plan: [P0-D failure/crash fixture audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0D_DETERMINISTIC_FAILURE_AND_CRASH_FIXTURE_AUDIT_2026-12-29.md) and [first-event flush audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/REBUILD_FIRST_EVENT_FLUSH_WINDOW_AUDIT_2026-12-30.md).
 
-- [ ] Build host-side JVM fixtures for writer ownership, fake clocks, state transitions, metadata bytes, CSV parsing/escaping, recovery predicates, checkpoint math and injected failures. The combined initial-metadata → source CSV → finalization → repository discovery/readback host slice is implemented; `RecordingsRepository.list(Context)` and Android process-death integration remain open.
+- [ ] Build host-side JVM fixtures for writer ownership, fake clocks, state transitions, metadata bytes, CSV parsing/escaping, recovery predicates, checkpoint math and injected failures. The combined initial-metadata → source CSV → finalization → repository discovery/readback host slice is implemented. Pure-JVM root discovery now covers the private and legacy roots plus overlap/fallback behavior; the Android `Context` adapter, full Android catalogue integration and process-death integration remain open.
 - [ ] Add Android instrumentation tests for SensorManager/LocationManager registration, permission revocation, foreground service lifetime, wakelock and actual file-descriptor cleanup.
 - [ ] Add deterministic fake writer/source/media interfaces; do not make all tests depend on Robolectric if the coordinator can be pure Kotlin.
 - [ ] Test open/write/flush/close failure, disk full, partial file, rejected source, duplicate stop, stop/poll race, checkpoint/stop race and process death at every state transition.
