@@ -1,0 +1,93 @@
+name: Original Sensor Logger UI automation probe
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/original-app-ui-automation-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-probe:
+    name: Launch original app and inspect accessible controls
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 8
+    steps:
+      - name: Verify APK, launch app, and capture UI hierarchy
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          expected="19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87"
+          output="/tmp/sensorlogger-ui-probe-${{ github.run_id }}"
+          mkdir -p "$output"
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one authorized ADB device; found ${#devices[@]}."
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+
+          mapfile -t apks < <(adb -s "$device" shell pm path "$package" | tr -d '\r' | sed -n 's/^package://p')
+          base=""
+          for p in "${apks[@]}"; do [[ "$p" == */base.apk ]] && base="$p"; done
+          [ -n "$base" ] || { echo "::error::Original app base.apk not found"; exit 3; }
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          adb -s "$device" pull "$base" "$tmp/base.apk" >/dev/null
+          installed="$(sha256sum "$tmp/base.apk" | awk '{print $1}')"
+          printf 'device=%s\nmodel=%s\nandroid=%s\napi=%s\ninstalled_base_sha256=%s\n' \
+            "$device" \
+            "$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')" \
+            "$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')" \
+            "$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')" \
+            "$installed" | tee "$output/device-and-apk.txt"
+          [ "$installed" = "$expected" ] || { echo "::error::Installed APK is not exact 1.72"; exit 4; }
+
+          echo "Launching $package/.MainActivity"
+          adb -s "$device" shell am start -W -n "$package/.MainActivity" | tee "$output/launch.txt"
+          sleep 8
+          adb -s "$device" shell dumpsys activity activities > "$output/activity.txt"
+          adb -s "$device" shell dumpsys window windows > "$output/windows.txt"
+          adb -s "$device" shell pidof "$package" > "$output/app-pid.txt" 2>&1 || true
+          adb -s "$device" exec-out screencap -p > "$output/screen.png"
+          adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$output/uiautomator-dump.txt" 2>&1 || true
+          adb -s "$device" pull /sdcard/sensorlogger-window.xml "$output/window.xml" >/dev/null 2>&1 || true
+          adb -s "$device" shell dumpsys sensorservice > "$output/sensorservice.txt"
+
+          if [ ! -s "$output/window.xml" ]; then
+            echo "::warning::UIAutomator hierarchy was unavailable; screenshot and activity dumps were retained."
+          else
+            python3 - "$output/window.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1]).getroot()
+          print("ACCESSIBLE UI NODES")
+          for node in root.iter("node"):
+              text = node.attrib.get("text", "")
+              desc = node.attrib.get("content-desc", "")
+              rid = node.attrib.get("resource-id", "")
+              clickable = node.attrib.get("clickable", "")
+              bounds = node.attrib.get("bounds", "")
+              if text or desc or rid or clickable == "true":
+                  print(f"text={text!r} desc={desc!r} id={rid!r} clickable={clickable} bounds={bounds}")
+          PY
+          fi
+
+          echo "Probe complete. This job launched the original app but did not tap controls, change permissions/settings, clear data, or alter recordings."
+          (
+            cd "$output"
+            find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum
+          ) > "$output/SHA256SUMS.txt"
+
+      - name: Upload UI probe evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-app-ui-probe-${{ github.run_number }}
+          path: /tmp/sensorlogger-ui-probe-${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 7
