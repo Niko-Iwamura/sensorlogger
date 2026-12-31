@@ -1,0 +1,123 @@
+name: Original Sensor Logger RT-01 staged capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Action just performed on the original phone"
+        required: true
+        type: choice
+        options:
+          - 00-baseline
+          - 01-A-start-tap
+          - 01-A-first-live-sample
+          - 01-A-stable
+          - 01-A-stop-tap
+          - 01-A-finalized
+          - 01-B-immediate-start-stop
+          - 01-B-finalized
+          - 01-C-duplicate-start
+          - 01-C-first-live-sample
+          - 01-C-stop-tap
+          - 01-C-finalized
+          - 01-D-start-tap
+          - 01-D-stop-under-load
+          - 01-D-finalized
+          - 01-E-start-tap
+          - 01-E-background-screen-off
+          - 01-E-foreground-resume
+          - 01-E-stop-tap
+          - 01-E-finalized
+      note:
+        description: "Optional short observation (no personal data)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture original APK runtime stage on ASUS runner
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 8
+    steps:
+      - name: Capture stage snapshot without changing app state
+        shell: bash
+        env:
+          STAGE: ${{ inputs.stage }}
+          NOTE: ${{ inputs.note }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          output="/tmp/sensorlogger-rt01-stage-${RUN_ID}"
+          mkdir -p "$output"
+          command -v adb >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one authorized ADB device; found ${#devices[@]}."
+            adb devices | awk 'NR == 1 {print; next} NF >= 2 {printf "<serial hidden>\\t%s\\n", $2}'
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+          mapfile -t apk_paths < <(adb -s "$device" shell pm path "$package" | tr -d '\r' | sed -n 's/^package://p')
+          if [ "${#apk_paths[@]}" -eq 0 ]; then
+            echo "::error::Original Sensor Logger package is not installed."
+            exit 3
+          fi
+
+          {
+            echo "fixture=RT-01-original-app-stage"
+            echo "stage=$STAGE"
+            echo "run_id=$RUN_ID"
+            echo "host_time_utc=$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
+            echo "device_model=$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')"
+            echo "android_release=$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+            echo "android_api=$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "device_time=$(adb -s "$device" shell date -Iseconds | tr -d '\r')"
+            echo "device_uptime=$(adb -s "$device" shell cat /proc/uptime | tr -d '\r')"
+            echo "app_pid=$(adb -s "$device" shell pidof "$package" | tr -d '\r' || true)"
+            echo "note=$NOTE"
+            echo "installed_apk_paths:"
+            printf '%s\\n' "${apk_paths[@]}" | sed 's#^.*/#/#'
+          } | tee "$output/stage.txt"
+
+          adb -s "$device" shell log -t RT01_MARK "$STAGE run=$RUN_ID note=$NOTE" >/dev/null 2>&1 || true
+          adb -s "$device" shell dumpsys sensorservice > "$output/sensorservice.txt" 2>&1
+          adb -s "$device" shell dumpsys activity activities > "$output/activity-activities.txt" 2>&1
+          adb -s "$device" shell dumpsys activity services > "$output/activity-services.txt" 2>&1
+          adb -s "$device" shell dumpsys package "$package" > "$output/package.txt" 2>&1
+          adb -s "$device" shell cmd appops get "$package" > "$output/appops.txt" 2>&1 || true
+          adb -s "$device" shell dumpsys battery > "$output/battery.txt" 2>&1
+          adb -s "$device" shell df -h /data > "$output/data-filesystem.txt" 2>&1
+          adb -s "$device" exec-out screencap -p > "$output/screen.png"
+          adb -s "$device" logcat -d -b all -v threadtime > "$output/logcat-buffer.txt" 2>&1
+
+          if [[ "$STAGE" == "00-baseline" ]]; then
+            base=""
+            for p in "${apk_paths[@]}"; do
+              if [[ "$p" == */base.apk ]]; then base="$p"; break; fi
+            done
+            if [[ -n "$base" ]]; then
+              tmp="$(mktemp)"
+              adb -s "$device" pull "$base" "$tmp" >/dev/null
+              sha256sum "$tmp" > "$output/installed-base-apk.sha256"
+              rm -f "$tmp"
+            fi
+          fi
+
+          (
+            cd "$output"
+            find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum
+          ) > "$output/SHA256SUMS.txt"
+          echo "Captured $STAGE. No app controls, permissions, settings, app data or recordings were changed."
+
+      - name: Upload stage evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-rt01-${{ inputs.stage }}-run-${{ github.run_number }}
+          path: /tmp/sensorlogger-rt01-stage-${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 7
