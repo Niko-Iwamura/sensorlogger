@@ -18,22 +18,91 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
-      - name: Check out analysis branch
-        uses: actions/checkout@v4
-
       - name: Run read-only original-app preflight
         shell: bash
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          expected="19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87"
           output="/tmp/sensorlogger-original-app-preflight-${{ github.run_id }}"
+          mkdir -p "$output"
           echo "PRIVATE_FIXTURE_DIR=$output"
-          bash analysis/scripts/preflight_original_sensorlogger.sh "$output"
-          echo "PREFLIGHT_RESULT=$output/preflight.txt"
 
-      - name: Upload non-sensitive preflight summary
-        uses: actions/upload-artifact@v4
-        with:
-          name: original-app-preflight-${{ github.run_number }}
-          path: /tmp/sensorlogger-original-app-preflight-${{ github.run_id }}/preflight.txt
-          if-no-files-found: error
-          retention-days: 7
+          command -v adb >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            adb devices | awk 'NR == 1 {print; next} NF >= 2 {printf "<serial hidden>\t%s\n", $2}'
+            echo "::error::Expected exactly one authorized device; found ${#devices[@]}."
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+
+          mapfile -t apk_paths < <(adb -s "$device" shell pm path "$package" | tr -d '\r' | sed -n 's/^package://p')
+          if [ "${#apk_paths[@]}" -eq 0 ]; then
+            echo "::error::Original Sensor Logger package $package is not installed."
+            exit 3
+          fi
+          base_path=""
+          for path in "${apk_paths[@]}"; do
+            if [[ "$path" == */base.apk ]]; then base_path="$path"; break; fi
+          done
+          if [ -z "$base_path" ]; then
+            echo "::error::Could not identify installed base.apk."
+            exit 4
+          fi
+
+          {
+            echo "fixture=original-sensorlogger-runtime-preflight"
+            echo "package=$package"
+            echo "capture_utc=$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
+            echo "device_model=$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')"
+            echo "device_manufacturer=$(adb -s "$device" shell getprop ro.product.manufacturer | tr -d '\r')"
+            echo "android_release=$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+            echo "android_api=$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "build_fingerprint=$(adb -s "$device" shell getprop ro.build.fingerprint | tr -d '\r')"
+            echo "security_patch=$(adb -s "$device" shell getprop ro.build.version.security_patch | tr -d '\r')"
+            echo
+            echo "[installed package]"
+            adb -s "$device" shell dumpsys package "$package" |
+              grep -E 'versionCode=|versionName=|firstInstallTime=|lastUpdateTime=|installerPackageName=|codePath=|userId=' || true
+            echo
+            echo "[installed APK splits]"
+            printf '%s\n' "${apk_paths[@]}" | sed 's#^.*/#/#'
+          } > "$output/preflight.txt"
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          adb -s "$device" pull "$base_path" "$tmp/base.apk" >/dev/null
+          installed="$(sha256sum "$tmp/base.apk" | awk '{print $1}')"
+          {
+            echo
+            echo "[base APK SHA-256]"
+            echo "installed=$installed"
+            echo "reference_1_72=$expected"
+            if [ "$installed" = "$expected" ]; then echo "base_apk_match=EXACT"; else echo "base_apk_match=DIFFERENT"; fi
+          } >> "$output/preflight.txt"
+
+          # Detailed device state stays on the ASUS runner under /tmp.
+          adb -s "$device" shell dumpsys package "$package" > "$output/package-dump.txt" 2>&1
+          adb -s "$device" shell cmd appops get "$package" > "$output/appops.txt" 2>&1 || true
+          adb -s "$device" shell dumpsys sensorservice > "$output/sensorservice.txt" 2>&1
+          adb -s "$device" shell dumpsys activity activities > "$output/activity-activities.txt" 2>&1
+          adb -s "$device" shell dumpsys activity services > "$output/activity-services.txt" 2>&1
+          adb -s "$device" shell dumpsys battery > "$output/battery.txt" 2>&1
+          adb -s "$device" shell dumpsys power > "$output/power.txt" 2>&1
+          adb -s "$device" shell df -h /data > "$output/data-filesystem.txt" 2>&1
+
+          {
+            echo
+            echo "[foreground activity]"
+            grep -E 'topResumedActivity|mResumedActivity|ResumedActivity' "$output/activity-activities.txt" | tail -n 10 || true
+            echo
+            echo "[app service state]"
+            grep -F "$package" "$output/activity-services.txt" | head -n 30 || true
+          } >> "$output/preflight.txt"
+
+          cat "$output/preflight.txt"
+          echo
+          echo "Full snapshots saved locally on the ASUS runner: $output"
+          echo "No app launch/stop, permissions, settings, app data or recordings were modified."
