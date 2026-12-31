@@ -1,0 +1,62 @@
+name: Self-hosted runner probe
+
+on:
+  push:
+    branches:
+      - rebuild-v3.1-parity
+    paths:
+      - .github/workflows/self-hosted-runner-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Probe Linux runner and ADB
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 5
+    steps:
+      - name: Report runner platform
+        shell: bash
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_ARCH=$RUNNER_ARCH"
+          uname -srm
+
+      - name: Check ADB and connected-device states
+        shell: bash
+        run: |
+          if ! command -v adb >/dev/null 2>&1; then
+            echo "ADB_INSTALLED=no"
+            exit 0
+          fi
+
+          echo "ADB_INSTALLED=yes"
+          adb version
+          adb start-server >/dev/null
+          adb devices | awk '
+            NR > 1 && NF >= 2 { count[$2]++ }
+            END {
+              found = 0
+              for (state in count) {
+                printf "ADB_%s=%d\n", toupper(state), count[state]
+                found = 1
+              }
+              if (!found) print "ADB_NO_DEVICES=1"
+            }
+          '
+
+      - name: Check Android SDK availability
+        shell: bash
+        run: |
+          if [ -n "${ANDROID_HOME:-}" ]; then
+            echo "ANDROID_HOME=set"
+          else
+            echo "ANDROID_HOME=unset"
+          fi
+          if [ -n "${ANDROID_SDK_ROOT:-}" ]; then
+            echo "ANDROID_SDK_ROOT=set"
+          else
+            echo "ANDROID_SDK_ROOT=unset"
+          fi
