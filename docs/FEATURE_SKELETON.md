@@ -23,6 +23,7 @@ This is the feature and component blueprint for the rebuild. It is not a claim t
 
 - Account, subscription, plan/entitlement and quota logic.
 - Cloud sync, MQTT/HTTP upload, remote sharing, cross-device collaboration and cloud-backed Studies/Stories.
+- Studies/Stories screens, Watch (Wear OS) sensors, and About Upgrades/Support/Info sections (removed 2026-12-31).
 - Artificial product limits: fixed maximum numbers of tags/rules/annotations, arbitrary text-length caps, preset-only choices, premium-format gates, or subscription-based feature restrictions.
 
 Keep genuine Android permission, API, hardware, process, storage and resource constraints. Do not copy product restrictions from the original app into this rebuild.

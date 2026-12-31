@@ -9,13 +9,10 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.zcode.sensorlogger.ui.AboutFragment
 import com.zcode.sensorlogger.ui.LoggerFragment
 import com.zcode.sensorlogger.ui.RecordingsFragment
-import com.zcode.sensorlogger.ui.StudiesFragment
-import com.zcode.sensorlogger.ui.StoriesFragment
 import com.zcode.sensorlogger.util.ThemeStore
 
 /**
- * Five-tab shell like the original's TopLevelTabBar (Logger, Recordings,
- * Studies, Stories, About), with stack navigation on top: child screens
+ * Three-tab shell (Logger, Recordings, About), with stack navigation on top: child screens
  * (View Sensor, Details, Console, Health Check...) are pushed and popped
  * like the original's native stack navigator, with the tab bar staying
  * visible underneath.
@@ -25,8 +22,6 @@ class MainActivity : AppCompatActivity() {
     private val tabs = mapOf(
         R.id.nav_logger to { LoggerFragment() },
         R.id.nav_recordings to { RecordingsFragment() },
-        R.id.nav_studies to { StudiesFragment() },
-        R.id.nav_stories to { StoriesFragment() },
         R.id.nav_about to { AboutFragment() },
     )
 

@@ -63,7 +63,7 @@ The static coverage audit found no identified open control-to-effect static-anal
 
 ### Present foundations
 
-- Native Android app shell, five top-level tabs and child-screen stack navigation.
+- Native Android app shell, three top-level tabs (Logger, Recordings, About) and child-screen stack navigation.
 - Logger groups, sensor catalogue, source selection, live preview and a basic sampling-rate preference.
 - Foreground RecordingService with a JVM-testable lifecycle/ownership coordinator, serialized event queue, producer-quiescence and finalization barriers, cleanup failure aggregation and explicit incomplete outcomes.
 - Implemented local samples for linear acceleration, gravity, gyroscope, legacy orientation, magnetic field, compass, barometer, location, light, step counter, battery, battery temperature and brightness.
@@ -265,9 +265,9 @@ Evidence: [native acquisition bridge](https://github.com/Niko-Iwamura/sensorlogg
 - [ ] Correct Accelerometer versus Linear Acceleration mapping; implement raw/calibrated/uncalibrated selection and explicit fallback warnings.
 - [ ] Implement Additional Location Data (GPS/network) and Total Acceleration fan-out when enabled/required, preserving source-specific rates and output schemas.
 - [ ] Replace legacy TYPE_ORIENTATION values with the original Euler-radian and quaternion output contract; define orientation frame and reset baseline explicitly.
-- [ ] Add Barometer relativeAltitude in metres relative to the recording start.
-- [ ] Convert Android cumulative step-counter values into steps since this recording's start; handle sensor reset/unavailable cases.
-- [ ] Correct Battery chargingCurrent units to milliamps and verify sign/charging-state semantics.
+- [x] Add Barometer relativeAltitude in metres relative to the recording start.
+- [x] Convert Android cumulative step-counter values into steps since this recording's start; handle sensor reset/unavailable cases.
+- [x] Correct Battery chargingCurrent units to milliamps and verify sign/charging-state semantics.
 - [ ] Verify Compass system bearing contract and keep it separate from Sensor Zoo tilt-compensated compass.
 - [ ] Implement exact per-source field names/order/units and event timestamp admission rules.
 - [ ] Add fixtures for maximum provider rate, standard/custom intervals, mid-recording changes, unavailable hardware, timestamp alignment and source registration failure.

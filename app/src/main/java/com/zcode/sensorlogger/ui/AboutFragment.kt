@@ -33,8 +33,6 @@ class AboutFragment : Fragment() {
             R.id.about_theme to { theme() },
             R.id.about_app_icon to { note(R.string.app_icon, R.string.about_not_available) },
             R.id.about_language to { note(R.string.language, R.string.about_not_available) },
-            R.id.about_subscribe to { note(R.string.subscribe, R.string.cloud_not_available) },
-            R.id.about_cloud to { note(R.string.cloud_title, R.string.cloud_not_available) },
             R.id.about_whats_new to { note(R.string.whats_new, R.string.whats_new_body) },
             R.id.about_help to { open("https://www.tszheichoi.com/sensorloggerhelp") },
             R.id.about_health to { (activity as? MainActivity)?.push(HealthCheckFragment(), "health") },
@@ -46,11 +44,6 @@ class AboutFragment : Fragment() {
             R.id.about_skills to { note(R.string.skills, R.string.about_not_available) },
             R.id.about_sandbox to { note(R.string.sandbox, R.string.about_not_available) },
             R.id.about_sensor_zoo to { note(R.string.sensor_zoo, R.string.about_not_available) },
-            R.id.about_feedback to { note(R.string.feedback, R.string.feedback_note) },
-            R.id.about_website to { open("https://www.tszheichoi.com/sensorlogger") },
-            R.id.about_privacy to { note(R.string.privacy, R.string.privacy_body) },
-            R.id.about_terms to { note(R.string.terms, R.string.terms_body) },
-            R.id.about_labs to { note(R.string.logger_labs, R.string.about_not_available) },
         )
         actions.forEach { (id, action) -> view.findViewById<View>(id).setOnClickListener { action() } }
         view.findViewById<View>(R.id.about_more_inspiration).setOnClickListener {

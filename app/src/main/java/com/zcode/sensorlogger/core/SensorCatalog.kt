@@ -22,11 +22,10 @@ object SensorCatalog {
     const val BATTERY_TEMP = "battery_temp"
     const val BRIGHTNESS = "brightness"
 
-    // Seven Logger groups matching the original app's UI tree exactly
+    // Logger groups (the original's Watch group is out of scope)
     const val GROUP_INERTIAL = "inertial"
     const val GROUP_NON_INERTIAL = "non_inertial"
     const val GROUP_VISION = "vision"
-    const val GROUP_WATCH = "watch"
     const val GROUP_OTHER = "other"
     const val GROUP_DEVICE = "device"
     const val GROUP_BLUETOOTH = "bluetooth"
@@ -55,13 +54,6 @@ object SensorCatalog {
                                           // Vision
                                           placeholder("camera", "Camera", "Images or Video · unavailable in this rebuild", GROUP_VISION),
 
-                                          // Watch
-                                          placeholder("watch_heart_rate", "Heart Rate", "Install WearOS App", GROUP_WATCH),
-                                          placeholder("watch_wrist_motion", "Wrist Motion", "Install WearOS App", GROUP_WATCH),
-                                          placeholder("watch_location", "Location", "Install WearOS App", GROUP_WATCH),
-                                          placeholder("watch_barometer", "Barometer", "Install WearOS App", GROUP_WATCH),
-                                          placeholder("watch_magnetometer", "Magnetometer", "Install WearOS App", GROUP_WATCH),
-                                          placeholder("watch_microphone", "Microphone", "Install WearOS App", GROUP_WATCH),
 
                                           // Other
                                           placeholder("microphone", "Microphone", "Audio & Level · unavailable in this rebuild", GROUP_OTHER),
@@ -108,7 +100,6 @@ object SensorCatalog {
                 Triple(GROUP_INERTIAL, R.string.section_inertial, R.string.subtitle_inertial),
                                Triple(GROUP_NON_INERTIAL, R.string.section_non_inertial, R.string.subtitle_non_inertial),
                                Triple(GROUP_VISION, R.string.section_vision, R.string.subtitle_vision),
-                               Triple(GROUP_WATCH, R.string.section_watch, R.string.subtitle_watch),
                                Triple(GROUP_OTHER, R.string.section_other, R.string.subtitle_other),
                                Triple(GROUP_DEVICE, R.string.section_device, R.string.subtitle_device),
                                Triple(GROUP_BLUETOOTH, R.string.section_bluetooth, R.string.subtitle_bluetooth),

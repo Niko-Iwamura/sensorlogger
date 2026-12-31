@@ -12,14 +12,15 @@ A native Kotlin + Android Views rebuild. The implementation began as a UI/local-
 
 ## UI structure
 
-The current app shell contains the five reference top-level tabs:
+The current app shell contains the three top-level tabs:
 
 - **Logger** — seven sensor groups, selection switches, live preview/eye actions, warning state, settings gear and Start/End Recording controls.
 - **View Sensor** — chart-first sensor detail with live values, units and reference information.
 - **All Settings** — a represented settings hierarchy; most controls still need their local backend.
 - **Recordings** — local recording list, sorting, selection, tag filtering, details, export and deletion.
-- **Studies** and **Stories** — visible reference-style shells/placeholders only; cloud/account workflows are out of scope.
-- **About** — app identity, version and reference/support sections.
+- **About** — app identity, version and customise, resources and references sections.
+
+Studies, Stories, Watch (Wear OS) sensors and the About screen's Upgrades, Support and Info sections are deliberately removed.
 
 Root-interface channels are optional diagnostics in Device Properties. They are not substitutes for normal Android Network, Wi-Fi or Bluetooth beacon sources.
 
@@ -48,9 +49,9 @@ Parquet is an export-time conversion over completed recording files, not a live 
 
 ## Deliberate scope limits
 
-The rebuild targets local capture, recording, processing, persistence, browsing and export. It does not implement cloud synchronization, MQTT/HTTP upload, remote sharing, accounts, subscription/Pro gates or cloud-backed Studies/Stories.
+The rebuild targets local capture, recording, processing, persistence, browsing and export. It does not implement cloud synchronization, MQTT/HTTP upload, remote sharing, accounts, subscription/Pro gates or Studies, Stories or Wear OS sensors.
 
-Camera, microphone, activity classification, Wear OS transport, ordinary Wi-Fi scanning, Network.csv, Bluetooth beacon scanning/decoding, Sensor Zoo, Rule Engine and route editing are not all implemented yet. A visible screen or menu item does not mean its data source or backend works.
+Camera, microphone, activity classification, ordinary Wi-Fi scanning, Network.csv, Bluetooth beacon scanning/decoding, Sensor Zoo, Rule Engine and route editing are not all implemented yet. A visible screen or menu item does not mean its data source or backend works.
 
 Do not copy arbitrary product limits from the original app (tag/rule/annotation caps, premium-format restrictions or artificial text-length limits). Keep real Android permissions, API, hardware, process, storage and resource constraints.
 

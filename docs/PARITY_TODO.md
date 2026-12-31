@@ -66,10 +66,10 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Implement uncalibrated selection: Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer; preserve fallback warnings.
 - [ ] Implement Additional Location Data (off by default): the main Logger appends LocationGps and LocationNetwork when Location is enabled and this setting is on; both inherit Location's configured rate.
 - [ ] Implement the native TotalAcceleration companion. The main Logger auto-adds its descriptor whenever Accelerometer is enabled and copies Accelerometer's sampling period; the stream is linear acceleration + gravity and is distinct from Sensor Zoo User Acceleration.
-- [ ] Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
-- [ ] Add Barometer relativeAltitude in metres from recording start; the current stream writes pressure only. Confirm the original relative-altitude baseline against fixtures.
-- [ ] Normalize Pedometer to steps since recording start; current TYPE_STEP_COUNTER value is cumulative from device boot and needs a baseline.
-- [ ] Correct Battery chargingCurrent units: original is milliamps; current conversion from Android microamps divides by 1,000,000 (amperes) and should be /1,000 for mA.
+- [ ] (rotation-vector quaternion and radians recorded on device; column order and angle signs still unverified) Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
+- [x] (unit-tested; test phone has no barometer; baseline and column order unconfirmed against fixtures) Add Barometer relativeAltitude in metres from recording start; the current stream writes pressure only. Confirm the original relative-altitude baseline against fixtures.
+- [x] (step counting with real movement still to be checked) Normalize Pedometer to steps since recording start; current TYPE_STEP_COUNTER value is cumulative from device boot and needs a baseline.
+- [x] Correct Battery chargingCurrent units: original is milliamps; current conversion from Android microamps divides by 1,000,000 (amperes) and should be /1,000 for mA.
 - [ ] Expand applicable hardware source descriptors and availability checks without presenting unsupported hardware as available.
 - [ ] Preserve sensor group/section order and per-sensor units when editing configuration.
 
@@ -138,6 +138,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 ## Parked / out of active scope
 
+- Removed by owner decision (2026-12-31): Studies and Stories tabs, Watch/Wear OS sensors, and the About Upgrades, Support and Info sections.
 - Rule Engine conditions/actions and Rules.csv automation.
 - MQTT/HTTP streaming, cloud sync, studies/stories, Meshtastic and other network relays.
 - External sharing/collaboration, QR/deep links and account/subscription restrictions.
