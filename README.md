@@ -1,6 +1,6 @@
 # Sensor Logger — v3.1 native parity rebuild
 
-A native Kotlin + Android Views rebuild. The implementation began as a UI/local-recording baseline for Sensor Logger 1.71; the active behavior target is Sensor Logger 1.72. This branch is an incomplete rebuild, not full parity. The app package is `com.zcode.sensorlogger`, not the original `com.kelvin.sensorapp`.
+A native Kotlin + Android Views rebuild targeting the local behavior of Sensor Logger 1.72. This is an incomplete rebuild, not a claim of full parity. The app package is `com.zcode.sensorlogger`, not the original `com.kelvin.sensorapp`.
 
 ## Current work boards
 
@@ -8,31 +8,37 @@ A native Kotlin + Android Views rebuild. The implementation began as a UI/local-
 - **[Feature skeleton](docs/FEATURE_SKELETON.md)** — target architecture, local feature inventory, domain boundaries and release gates.
 - **[Original APK analysis](https://github.com/Niko-Iwamura/sensorlogger/tree/inspect-original-apks/analysis)** — source-derived behavior and separate original-app runtime validation.
 
-`docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` are historical 1.71-era investigations. Use them as supporting evidence only where behavior has been rechecked against the 1.72 APK; do not treat their unchecked boxes as the current implementation priority.
+`docs/PARITY_TODO.md` and `docs/ORIGINAL_*.md` are historical 1.71-era investigations. Use them only where behavior has been rechecked against the 1.72 APK.
 
 ## UI structure
 
-The current app shell contains the three top-level tabs:
+The current bottom navigation has three top-level destinations:
 
-- **Logger** — seven sensor groups, selection switches, live preview/eye actions, warning state, settings gear and Start/End Recording controls.
-- **View Sensor** — chart-first sensor detail with live values, units and reference information.
-- **All Settings** — a represented settings hierarchy; most controls still need their local backend.
-- **Recordings** — local recording list, sorting, selection, tag filtering, details, export and deletion.
-- **About** — app identity, version and customise, resources and references sections.
+- **Logger** — sensor groups, source selection, live preview, warning state and recording controls.
+- **Recordings** — local catalogue, sorting, selection, tag filtering, details, export and deletion.
+- **About** — app identity, version and remaining local information sections.
 
-Studies, Stories, Watch (Wear OS) sensors and the About screen's Upgrades, Support and Info sections are deliberately removed.
+**View Sensor** and **All Settings** are child screens, not additional bottom-navigation tabs.
 
-Root-interface channels are optional diagnostics in Device Properties. They are not substitutes for normal Android Network, Wi-Fi or Bluetooth beacon sources.
+Studies, Stories, Watch (Wear OS) sensors and About's Upgrades, Support and Info sections are deliberately removed. Root-interface channels are optional diagnostics in Device Properties; they are not substitutes for normal Android Network, Wi-Fi or Bluetooth beacon sources.
 
 ## Recording implementation baseline
 
-Implemented local source paths currently include linear acceleration (the current Accelerometer descriptor uses `TYPE_LINEAR_ACCELERATION`), gravity, gyroscope, legacy orientation, magnetic field, compass, barometer, location, ambient light, step counter, battery, battery temperature, brightness and optional root-interface channels. Several of these still differ from the original 1.72 schema or transformation contract; see the [implementation TODO](docs/IMPLEMENTATION_TODO.md).
+The foreground `RecordingService` owns the active recording. A JVM-testable lifecycle coordinator tracks writer ownership and session phases; accepted sensor, Location, polled, root-channel, annotation and flush work is serialized through an ordered event queue. Stop closes admission, stops producers, waits for poller/producer quiescence, drains accepted events, then flushes/closes writers and finalizes metadata/status. Cleanup failures are retained and can leave an explicit INCOMPLETE result.
 
-The current service creates a UTC `yyyy-MM-dd_HH-mm-ss` directory under app-private `filesDir`. It opens one CSV writer per selected implemented source and creates `Annotation.csv`. On stop it writes `Metadata.csv` and `Manifest.csv`. Recording-level tags, display name, duration and derived catalogue fields are currently stored in `.sensorlogger-local.json`.
+The service creates one UTC-named session directory under app-private `filesDir`. It opens one CSV writer per selected implemented source and an `Annotation.csv` writer. It writes the initial `Metadata.csv` before source writers/producers start, then writes the final metadata snapshot after queue drain and writer close. Metadata replacement uses a sibling temporary file and same-directory atomic rename. The Records repository discovers immediate-child CSV candidates, applies explicit RECORDING/COMPLETED/INCOMPLETE/UNVERIFIED status, deduplicates roots and isolates per-directory load failures.
 
-**Important current limitations:** Metadata.csv is written at stop rather than at recording start; orphan discovery requires Metadata.csv; the first row is not guaranteed to be flushed before the first one-second flush callback; writer ownership/stop serialization is not yet safe; checkpoints and segments are not implemented. The current service does **not** create `Tags.csv`, despite an older service comment and previous README wording. A compatible Tags.csv export-sidecar lifecycle remains to be implemented.
+**Checkpointing and segments are not implemented.** The current service still has one active output directory and one writer per selected source for the whole session. Relative/Time-of-Day checkpoint scheduling, segment identity/catalogue, writer rotation, segment-specific metadata rewrite and Microphone continuation remain P0-B work. The original 1.72 checkpoint source contract is documented in the analysis branch; see [IMPLEMENTATION_TODO.md](docs/IMPLEMENTATION_TODO.md).
 
-The writer converts Android monotonic measurement timestamps to Unix epoch nanoseconds and computes `seconds_elapsed` from the recording start anchor. This is a starting implementation, not yet validated for exact 1.72 output or failure behavior.
+### Current source coverage and known differences
+
+Implemented local paths include linear acceleration (the current **Accelerometer** descriptor still maps to `TYPE_LINEAR_ACCELERATION`), gravity, gyroscope, rotation-vector-based Orientation (quaternion plus Euler angles in radians), magnetic field, compass, barometer (pressure plus altitude relative to the first sample), Location, ambient light, Pedometer (steps relative to the first recording sample), battery (charging current converted to milliamps), battery temperature, brightness and optional root-interface channels.
+
+The sensor transformations now have focused JVM tests, but original-output/device compatibility is not yet proven. In particular, Accelerometer versus Linear Acceleration mapping, Orientation frame/sign/order, Compass behavior, per-source field schemas and real sensor timestamps still need parity fixtures. Camera, Microphone, Activity, ordinary Network/Wi-Fi/BLE capture and several other visible sources remain unavailable or placeholders.
+
+Recording-level tags, display name, duration and derived catalogue fields are currently stored in `.sensorlogger-local.json`. A compatible `Tags.csv` export-sidecar lifecycle is **not** implemented. Do not rely on the older `RecordingService` KDoc that claims Tags.csv is written at stop.
+
+The writer converts Android monotonic measurement timestamps to Unix epoch nanoseconds and computes `seconds_elapsed` from the recording start anchor. This is a starting implementation; exact 1.72 output and Android failure behavior still need fixtures.
 
 ## Export implementation baseline
 
@@ -51,9 +57,7 @@ Parquet is an export-time conversion over completed recording files, not a live 
 
 The rebuild targets local capture, recording, processing, persistence, browsing and export. It does not implement cloud synchronization, MQTT/HTTP upload, remote sharing, accounts, subscription/Pro gates or Studies, Stories or Wear OS sensors.
 
-Camera, microphone, activity classification, ordinary Wi-Fi scanning, Network.csv, Bluetooth beacon scanning/decoding, Sensor Zoo, Rule Engine and route editing are not all implemented yet. A visible screen or menu item does not mean its data source or backend works.
-
-Do not copy arbitrary product limits from the original app (tag/rule/annotation caps, premium-format restrictions or artificial text-length limits). Keep real Android permissions, API, hardware, process, storage and resource constraints.
+Do not copy arbitrary product limits from the original app (tag/rule/annotation caps, premium-format restrictions or artificial text-length limits). Keep real Android permissions, API, hardware, process, filesystem and resource constraints.
 
 ## Build and tests
 
@@ -68,12 +72,12 @@ Linux/macOS:
 Windows:
 
 ```powershell
-.\gradlew.bat --no-daemon clean testDebugUnitTest assembleDebug
+.\\gradlew.bat --no-daemon clean testDebugUnitTest assembleDebug
 ```
 
 The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always build from the current source before installing; a committed APK may be stale.
 
-The current tree has one JVM test class (five Location Cloaking tests) and no Android instrumentation suite. [Android debug build #162](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52471438406) passed the build and current unit-test task, but does not validate recording integrity or device behavior.
+The current branch has a broad host-JVM test suite and **no Android instrumentation (`androidTest`) suite yet**. The latest rebuild commit is [`c1514c9`](https://github.com/Niko-Iwamura/sensorlogger/commit/c1514c96376fe520d514efdcd412f93651022b58); [Android debug build + JVM tests #232](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52906218716) passed, including APK artifact upload. CI proves buildability and host tests, not Android device capture, checkpoint behavior, process-death recovery or exact output compatibility.
 
 ## Reference material
 
