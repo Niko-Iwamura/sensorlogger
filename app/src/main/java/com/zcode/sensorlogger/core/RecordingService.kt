@@ -881,6 +881,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 "pedometer" -> valueTransforms.steps(event.values[0].toDouble())
                 else -> SensorCatalog.eventValues(def, event.values).toList()
             }
+            // On-change sensors replay their last reading; it only serves as the step baseline.
+            if (def.key == "pedometer" && event.timestamp < startedElapsedNs) continue
             eventWrites += Triple(def.key, values, event.timestamp)
         }
         if (eventWrites.isNotEmpty()) {
