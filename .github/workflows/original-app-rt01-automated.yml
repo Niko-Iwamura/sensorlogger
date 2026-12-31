@@ -64,7 +64,7 @@ jobs:
             adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1 || true
             adb -s "$device" pull /sdcard/sensorlogger-window.xml "$dir/window.xml" >/dev/null 2>&1 || true
           }
-          assert_foreground() {
+          # Every tap is derived from one fresh, enabled, clickable accessibility node.\n          assert_foreground() {
             local state
             state="$(adb -s "$device" shell dumpsys activity activities | tr -d '\r')"
             printf '%s\n' "$state" > "$output/last-activity-check.txt"
