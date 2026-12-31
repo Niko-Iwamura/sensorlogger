@@ -1,0 +1,77 @@
+name: Original Sensor Logger runtime baseline
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/original-app-runtime-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: Capture original app foreground and Android runtime state
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 10
+    steps:
+      - name: Capture read-only device baseline
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          output="/tmp/sensorlogger-original-runtime-baseline-${{ github.run_id }}"
+          mkdir -p "$output"
+          command -v adb >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one authorized ADB device; found ${#devices[@]}."
+            adb devices | awk 'NR == 1 {print; next} NF >= 2 {printf "<serial hidden>\t%s\n", $2}'
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+          if ! adb -s "$device" shell pm path "$package" >/dev/null 2>&1; then
+            echo "::error::Original package $package is not installed."
+            exit 3
+          fi
+
+          {
+            echo "capture_utc=$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
+            echo "model=$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')"
+            echo "android=$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+            echo "api=$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "uptime=$(adb -s "$device" shell cat /proc/uptime | tr -d '\r')"
+            echo "top_activity:"
+            adb -s "$device" shell dumpsys activity activities |
+              grep -E 'topResumedActivity|mResumedActivity|ResumedActivity' | tail -n 8 || true
+            echo "app_process:"
+            adb -s "$device" shell pidof "$package" || true
+          } | tee "$output/summary.txt"
+
+          adb -s "$device" shell dumpsys activity activities > "$output/activity-activities.txt" 2>&1
+          adb -s "$device" shell dumpsys activity services > "$output/activity-services.txt" 2>&1
+          adb -s "$device" shell dumpsys sensorservice > "$output/sensorservice.txt" 2>&1
+          adb -s "$device" shell dumpsys package "$package" > "$output/package.txt" 2>&1
+          adb -s "$device" shell cmd appops get "$package" > "$output/appops.txt" 2>&1 || true
+          adb -s "$device" logcat -d -v threadtime > "$output/logcat-current-buffer.txt" 2>&1
+
+          if grep -Fq "$package" "$output/activity-activities.txt"; then
+            adb -s "$device" exec-out screencap -p > "$output/screen.png"
+            adb -s "$device" shell uiautomator dump /dev/tty > "$output/ui-hierarchy.txt" 2>&1 || true
+          else
+            echo "Original app is not present in the activity dump; no screenshot taken." > "$output/screen-not-captured.txt"
+          fi
+
+          echo "BASELINE_OUTPUT=$output"
+          echo "No app launch/stop, settings, permissions, app data or recordings were modified."
+
+      - name: Upload runtime baseline fixture
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-app-runtime-baseline-${{ github.run_number }}
+          path: /tmp/sensorlogger-original-runtime-baseline-${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 3
