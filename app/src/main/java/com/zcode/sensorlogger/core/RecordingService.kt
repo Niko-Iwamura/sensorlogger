@@ -56,8 +56,9 @@ object RecordingState {
  * Foreground service that reproduces the original's write path:
  * a folder named by UTC start time, one CSV per enabled sensor with the
  * header time,seconds_elapsed,fields, written through buffered streams
- * flushed about once a second, and finalised with Metadata.csv,
- * Manifest.csv and Tags.csv when the recording stops.
+ * flushed about once a second, and finalised with Metadata.csv and
+ * Manifest.csv when the recording stops. Recording-level tags currently
+ * live in the local catalogue sidecar; this service does not write Tags.csv.
  *
  * Root-interface channels (cellular / Wi-Fi / Bluetooth / thermal) are
  * sampled through su on a background poll thread, not on the UI thread,
