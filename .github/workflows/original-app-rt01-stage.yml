@@ -81,7 +81,7 @@ jobs:
             echo "app_pid=$(adb -s "$device" shell pidof "$package" | tr -d '\r' || true)"
             echo "note=$NOTE"
             echo "installed_apk_paths:"
-            printf '%s\\n' "${apk_paths[@]}" | sed 's#^.*/#/#'
+            printf '%s\n' "${apk_paths[@]}" | sed 's#^.*/#/#'
           } | tee "$output/stage.txt"
 
           adb -s "$device" shell log -t RT01_MARK "$STAGE run=$RUN_ID note=$NOTE" >/dev/null 2>&1 || true
