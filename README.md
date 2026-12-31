@@ -77,7 +77,7 @@ Windows:
 
 The generated APK is at `app/build/outputs/apk/debug/app-debug.apk`. Always build from the current source before installing; a committed APK may be stale.
 
-The current branch has a broad host-JVM test suite and **no Android instrumentation (`androidTest`) suite yet**. The latest rebuild commit is [`c1514c9`](https://github.com/Niko-Iwamura/sensorlogger/commit/c1514c96376fe520d514efdcd412f93651022b58); [Android debug build + JVM tests #232](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52906218716) passed, including APK artifact upload. CI proves buildability and host tests, not Android device capture, checkpoint behavior, process-death recovery or exact output compatibility.
+The current branch has a broad host-JVM test suite and **no Android instrumentation (`androidTest`) suite yet**. The sensor-transform/scope-removal implementation is [`c1514c9`](https://github.com/Niko-Iwamura/sensorlogger/commit/c1514c96376fe520d514efdcd412f93651022b58); the isolated checkpoint schedule foundation is [`b2c3116`](https://github.com/Niko-Iwamura/sensorlogger/commit/b2c31160af8d8f1f29dc48f10743e763b3f4bf86). [Android debug build + JVM tests #237](https://github.com/Niko-Iwamura/sensorlogger/actions/runs/52914974698) passed, including DST/time-zone schedule tests and APK artifact upload. A subsequent KDoc-only correction removes an inaccurate Tags.csv claim. CI proves buildability and host tests, not Android device capture, live checkpoint rotation, process-death recovery or exact output compatibility.
 
 ## Reference material
 
