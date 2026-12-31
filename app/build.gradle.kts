@@ -18,6 +18,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Keep the installed original app and its private data untouched during device tests.
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
