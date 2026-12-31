@@ -1,7 +1,5 @@
 package com.zcode.sensorlogger.core
 
-import android.content.Context
-import android.content.ContextWrapper
 import java.io.File
 import java.nio.file.Files
 import org.junit.Assert.assertEquals
@@ -11,38 +9,47 @@ import org.junit.Test
 class RecordingsRepositoryListTest {
 
     @Test
-    fun listScansPrivateAndLegacyRootsAndDeduplicatesOverlappingRoots() {
+    fun listScansPrivateAndBothLegacyRootsAndDeduplicatesOverlappingRoots() {
         val filesDir = Files.createTempDirectory("sensorlogger-list-files").toFile()
+        val externalFilesDir = Files.createTempDirectory("sensorlogger-list-external").toFile()
         try {
             val privateRecording = File(filesDir, "private-session").apply { mkdirs() }
             writeMetadata(privateRecording, "Private session", "1700000001000")
 
-            val legacyRoot = File(filesDir, "Recordings")
-            val legacyRecording = File(legacyRoot, "legacy-session").apply { mkdirs() }
-            writeMetadata(legacyRecording, "Legacy session", "1700000002000")
+            val privateLegacyRoot = File(filesDir, "Recordings")
+            val privateLegacyRecording = File(privateLegacyRoot, "private-legacy-session").apply { mkdirs() }
+            writeMetadata(privateLegacyRecording, "Private legacy session", "1700000002000")
 
-            // getExternalFilesDir() deliberately resolves to filesDir in this fixture.
-            // Therefore root(context) and filesDir/Recordings are the same root;
-            // the production list() must not emit the same session twice.
-            val context = object : ContextWrapper(null) {
-                override fun getFilesDir(): File = filesDir
-                override fun getExternalFilesDir(type: String?): File = filesDir
-            }
+            val externalLegacyRoot = File(externalFilesDir, "Recordings")
+            val externalLegacyRecording = File(externalLegacyRoot, "external-legacy-session").apply { mkdirs() }
+            writeMetadata(externalLegacyRecording, "External legacy session", "1700000003000")
 
-            val recordings = RecordingsRepository.list(context)
+            // Exercise the same listing implementation used by list(Context), without
+            // constructing Android framework classes in a plain JVM unit test.
+            val recordings = RecordingsRepository.list(filesDir, externalFilesDir)
 
-            assertEquals(2, recordings.size)
+            assertEquals(3, recordings.size)
             assertEquals(
-                setOf("Private session", "Legacy session"),
+                setOf("Private session", "Private legacy session", "External legacy session"),
                 recordings.map { it.name }.toSet(),
             )
             assertEquals(
                 1,
-                recordings.count { it.dir.canonicalFile == legacyRecording.canonicalFile },
+                recordings.count { it.dir.canonicalFile == privateLegacyRecording.canonicalFile },
             )
             assertTrue(recordings.all { it.status == RecordingStatus.UNVERIFIED })
+
+            // When the external-files path aliases filesDir, the two legacy roots
+            // overlap. The shared recording must still appear only once.
+            val overlapping = RecordingsRepository.list(filesDir, filesDir)
+            assertEquals(2, overlapping.size)
+            assertEquals(
+                setOf("Private session", "Private legacy session"),
+                overlapping.map { it.name }.toSet(),
+            )
         } finally {
             filesDir.deleteRecursively()
+            externalFilesDir.deleteRecursively()
         }
     }
 
