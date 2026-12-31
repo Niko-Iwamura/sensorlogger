@@ -80,7 +80,7 @@ jobs:
           kind, path = sys.argv[1:]
           patterns = {
               "start": re.compile(r"^(start|start recording|record|begin recording)$", re.I),
-              "stop": re.compile(r"^(stop|stop recording|finish recording|end recording(?: \\(.*\\))?)$", re.I),
+              "stop": re.compile(r"^(stop|stop recording|finish recording|end recording.*)$", re.I),
           }
           root = ET.parse(path).getroot()
           matches = []
