@@ -83,7 +83,7 @@ The static coverage audit found no identified open control-to-effect static-anal
 - Several visible Logger sources are placeholders; ordinary Network/Wi-Fi/BLE are absent.
 - Sensor parity remains incomplete: the current “Accelerometer” descriptor still maps `TYPE_LINEAR_ACCELERATION`; Orientation now uses `TYPE_ROTATION_VECTOR` and writes quaternion/Euler-radian fields, but its frame/sign/order still needs an original-output fixture. Per-source field names/order/units, Compass behavior, actual sensor timestamps and Accelerometer versus Linear Acceleration selection also remain open.
 - Sensor Zoo, StepWindow, the local Rule Engine, route processing/editor and local Camera/Microphone capture are absent.
-- Tags are held in `.sensorlogger-local.json`; a real Tags.csv/export-sidecar lifecycle is not implemented. The current README and a RecordingService comment overstate this by saying Tags.csv is written during recording.
+- Tags are held in `.sensorlogger-local.json`; a real Tags.csv/export-sidecar lifecycle is not implemented. README and RecordingService KDoc now correctly state that no Tags.csv writer exists.
 - Current Excel output is SpreadsheetML with a `.xls` extension, not a real `.xlsx` workbook.
 - Combined CSV and Parquet are absent; export serializers still need independent output fixtures, including Parquet reader/Zstandard compatibility checks.
 - The Settings screen is mostly a hierarchy with a few local controls, not the original local-settings backend.
