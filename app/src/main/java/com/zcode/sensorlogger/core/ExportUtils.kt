@@ -442,7 +442,7 @@ object ExportUtils {
     }
 
     fun share(context: Context, file: File) {
-        val uri: Uri = FileProvider.getUriForFile(context, "com.zcode.sensorlogger.files", file)
+        val uri: Uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         val mimeType = when (file.extension.lowercase(Locale.US)) {
             "zip" -> "application/zip"
             "json" -> "application/json"
