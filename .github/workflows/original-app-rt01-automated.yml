@@ -54,7 +54,8 @@ jobs:
           [ "$installed" = "$expected" ] || { echo "::error::APK mismatch; refusing to interact"; exit 4; }
 
           capture() {
-            local label="$1" dir="$output/$label"
+            local label="$1"
+            local dir="$output/$label"
             mkdir -p "$dir"
             adb -s "$device" shell dumpsys activity activities > "$dir/activity.txt" 2>&1
             adb -s "$device" shell dumpsys sensorservice > "$dir/sensorservice.txt" 2>&1
@@ -108,7 +109,8 @@ jobs:
           PY
           }
           refresh_and_tap() {
-            local kind="$1" label="$2" dir="$output/$label" coords x y
+            local kind="$1" label="$2" coords x y
+            local dir="$output/$label"
             assert_foreground
             mkdir -p "$dir"
             adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1 || {
