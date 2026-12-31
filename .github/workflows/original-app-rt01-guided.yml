@@ -75,7 +75,8 @@ jobs:
             adb -s "$device" shell log -t RT01_MARK "$label" >/dev/null 2>&1 || true
           }
           snapshot() {
-            local label="$1" dir="$output/snapshots/$label"
+            local label="$1"
+            local dir="$output/snapshots/$label"
             mkdir -p "$dir"
             adb -s "$device" shell dumpsys sensorservice > "$dir/sensorservice.txt" 2>&1
             adb -s "$device" shell dumpsys activity activities > "$dir/activity.txt" 2>&1
