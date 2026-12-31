@@ -64,7 +64,7 @@ jobs:
             adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1 || true
             adb -s "$device" pull /sdcard/sensorlogger-window.xml "$dir/window.xml" >/dev/null 2>&1 || true
           }
-          # Every tap is derived from one fresh, enabled, clickable accessibility node.\n          assert_foreground() {
+          assert_foreground() {
             local state
             state="$(adb -s "$device" shell dumpsys activity activities | tr -d '\r')"
             printf '%s\n' "$state" > "$output/last-activity-check.txt"
@@ -80,7 +80,7 @@ jobs:
           kind, path = sys.argv[1:]
           patterns = {
               "start": re.compile(r"^(start|start recording|record|begin recording)$", re.I),
-              "stop": re.compile(r"^(stop|stop recording|finish recording|end recording)$", re.I),
+              "stop": re.compile(r"^(stop|stop recording|finish recording|end recording(?: \\(.*\\))?)$", re.I),
           }
           root = ET.parse(path).getroot()
           matches = []
@@ -108,6 +108,71 @@ jobs:
           print(f"Resolved {kind}: labels={labels!r}, bounds={bounds}", file=sys.stderr)
           PY
           }
+          ensure_accelerometer() {
+            local dir="$output/00-sensor-setup" xml="$output/00-sensor-setup/window.xml"
+            mkdir -p "$dir"
+            assert_foreground
+            adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1
+            adb -s "$device" pull /sdcard/sensorlogger-window.xml "$xml" >/dev/null
+            local result
+            result="$(python3 - "$xml" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1]).getroot()
+          labels = []
+          switches = []
+          for n in root.iter("node"):
+              a = n.attrib
+              m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", a.get("bounds", ""))
+              if not m: continue
+              x1,y1,x2,y2 = map(int,m.groups())
+              if a.get("text", "").strip() == "Accelerometer":
+                  labels.append((y1,y2))
+              if a.get("class") == "android.widget.Switch" and a.get("clickable") == "true" and a.get("enabled") == "true":
+                  switches.append((y1,y2,a.get("checked","false"),(x1+x2)//2,(y1+y2)//2))
+          if len(labels) != 1:
+              raise SystemExit(f"Expected one Accelerometer label; found {len(labels)}")
+          y1,y2 = labels[0]
+          candidates = [s for s in switches if min(y2,s[1])-max(y1,s[0]) > 0]
+          if len(candidates) != 1:
+              raise SystemExit(f"Expected one switch aligned with Accelerometer; found {len(candidates)}")
+          _,_,checked,x,y = candidates[0]
+          print("ALREADY" if checked == "true" else f"TAP {x} {y}")
+          PY
+            )"
+            local action x y
+            read -r action x y <<< "$result"
+            if [ "$action" = "TAP" ]; then
+              assert_foreground
+              adb -s "$device" shell input tap "$x" "$y"
+              sleep 2
+              adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator-after.txt" 2>&1
+              adb -s "$device" pull /sdcard/sensorlogger-window.xml "$dir/window-after.xml" >/dev/null
+              python3 - "$dir/window-after.xml" <<'PY'
+          import re,sys,xml.etree.ElementTree as ET
+          root=ET.parse(sys.argv[1]).getroot()
+          labels=[]; switches=[]
+          for n in root.iter("node"):
+              a=n.attrib
+              m=re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",a.get("bounds",""))
+              if not m: continue
+              x1,y1,x2,y2=map(int,m.groups())
+              if a.get("text","").strip()=="Accelerometer": labels.append((y1,y2))
+              if a.get("class")=="android.widget.Switch" and a.get("clickable")=="true":
+                  switches.append((y1,y2,a.get("checked","false")))
+          if len(labels)!=1: raise SystemExit("Accelerometer label missing after toggle")
+          y1,y2=labels[0]
+          matches=[s for s in switches if min(y2,s[1])-max(y1,s[0])>0]
+          if len(matches)!=1 or matches[0][2]!="true":
+              raise SystemExit(f"Accelerometer switch did not become checked: {matches}")
+          print("Accelerometer enabled and verified.")
+          PY
+            else
+              [ "$action" = "ALREADY" ] || { echo "::error::Could not determine Accelerometer switch state"; exit 13; }
+              echo "Accelerometer already enabled."
+            fi
+            capture "00-sensor-setup"
+          }
+
           refresh_and_tap() {
             local kind="$1" label="$2" coords x y
             local dir="$output/$label"
@@ -141,11 +206,22 @@ jobs:
             capture "$label-final"
           }
 
-          adb -s "$device" shell am force-stop "$package"
           adb -s "$device" shell am start -W -n "$package/.MainActivity" | tee "$output/launch.txt"
           sleep 8
           assert_foreground
           capture "00-launched"
+          # Recover an earlier interrupted test without deleting its data.
+          if python3 - "$output/00-launched/window.xml" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          root=ET.parse(sys.argv[1]).getroot()
+          active=any(n.attrib.get("clickable")=="true" and (n.attrib.get("content-desc","").startswith("End Recording") or n.attrib.get("text","").startswith("End Recording")) for n in root.iter("node"))
+          sys.exit(0 if active else 1)
+          PY
+          then
+            echo "An earlier recording is still active; finalizing it before the test matrix."
+            refresh_and_tap stop "00-recover-prior-recording-stop"
+          fi
+          ensure_accelerometer
           echo "RT-01-A: normal start, sustained acquisition, stop"
           start_case "01-A"
           sleep 15
