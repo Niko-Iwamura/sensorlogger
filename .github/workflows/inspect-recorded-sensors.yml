@@ -1,4 +1,4 @@
-name: Inspect exported sensor recordings (metadata only)
+name: Analyze exported sensor recordings
 
 on:
   push:
@@ -12,83 +12,144 @@ permissions:
   contents: read
 
 jobs:
-  inspect:
+  analyze:
     runs-on: [self-hosted, linux, x64]
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - name: Identify recorded sensor types and row counts
+      - name: Analyze timestamps, sampling and acceleration streams
         shell: bash
         run: |
           set -Eeuo pipefail
-          out="/tmp/sensorlogger-recorded-sensors-${{ github.run_id }}"
+          out="/tmp/sensorlogger-recorded-analysis-${{ github.run_id }}"
           mkdir -p "$out"
           src="$HOME/Загрузки"
           [ -d "$src" ] || src="$HOME/Downloads"
           [ -d "$src" ] || { echo "Downloads directory not found"; exit 2; }
-          report="$out/sensor-report.txt"
+          report="$out/recording-analysis.txt"
           : > "$report"
-          echo "Source directory: $src" >> "$report"
-          echo "Inspection time: $(date --iso-8601=seconds)" >> "$report"
-          echo "Only sensor labels, schema, file names and counts are reported; raw values/coordinates are excluded." >> "$report"
-          mapfile -t files < <(find "$src" -maxdepth 2 -type f \( -name 'Ulitsa_Tankistov-2026-12-31_14-44-47.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-48-42.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-50-28.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-51-19.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-51-55.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-52-50.json' \) -print | sort)
+          {
+            echo "Inspection time: $(date --iso-8601=seconds)"
+            echo "Source directory: $src"
+            echo "Privacy: no GPS coordinates, location values, raw timestamps or raw sensor rows are emitted."
+            echo
+          } >> "$report"
+          mapfile -t files < <(find "$src" -maxdepth 2 -type f -name 'Ulitsa_*-2026-12-31_*.json' -print | sort)
           printf 'JSON files found: %s\n' "${#files[@]}" >> "$report"
           for f in "${files[@]}"; do
             echo >> "$report"
             echo "===== $(basename "$f") ($(stat -c%s "$f") bytes) =====" >> "$report"
             python3 - "$f" >> "$report" <<'PY'
-          import json,sys,collections
-          with open(sys.argv[1],encoding="utf-8-sig") as f: obj=json.load(f)
-          print("root_type:",type(obj).__name__)
-          if not isinstance(obj,list):
-              print("root_keys:",list(obj) if isinstance(obj,dict) else "n/a")
-              rows=obj if isinstance(obj,list) else []
-          else: rows=obj
-          print("record_count:",len(rows))
-          if rows and isinstance(rows[0],dict):
-              print("record_fields:",", ".join(map(str,rows[0].keys())))
-          sensor_counts=collections.Counter()
-          sensor_meta=collections.Counter()
+          import json,sys,math,statistics,collections,datetime,itertools
+          path=sys.argv[1]
+          with open(path,encoding="utf-8-sig") as fh: root=json.load(fh)
+          rows=root if isinstance(root,list) else [root]
+          print("root_type:",type(root).__name__,"top_level_records:",len(rows))
+          groups=collections.defaultdict(list)
+          metadata=[]
           def walk(x):
               if isinstance(x,dict):
+                  s=x.get("sensor")
+                  if isinstance(s,str):
+                      groups[s].append(x)
+                      if s.lower()=="metadata": metadata.append(x)
+                  # Nested record arrays are unusual but traverse them too.
                   for k,v in x.items():
-                      kl=str(k).lower()
-                      if kl=="sensor" or kl.endswith("_sensor") or kl=="sensortype":
-                          if isinstance(v,(str,int,float)): sensor_counts[str(v)]+=1
-                      if kl=="sensors":
-                          if isinstance(v,str): sensor_meta[v]+=1
-                          elif isinstance(v,list):
-                              for item in v: sensor_meta[str(item)]+=1
-                      walk(v)
+                      if isinstance(v,(dict,list)): walk(v)
               elif isinstance(x,list):
-                  for v in x: walk(v)
-          walk(obj)
-          print("sensor_value_counts:")
-          if sensor_counts:
-              for name,n in sensor_counts.most_common(): print(f"  {name}: {n}")
-          else: print("  no scalar sensor fields found")
-          if sensor_meta:
-              print("sensors_metadata_values:")
-              for name,n in sensor_meta.most_common(): print(f"  {name}: {n}")
-          # Identify per-record event/type fields and their distributions.
-          for field in ("type","name","event","sensorName","sensor_type"):
-              vals=collections.Counter(str(r[field]) for r in rows if isinstance(r,dict) and field in r)
-              if vals:
-                  print(f"{field}_counts:")
-                  for name,n in vals.most_common(): print(f"  {name}: {n}")
+                  for v in x: 
+                      if isinstance(v,(dict,list)): walk(v)
+          walk(root)
+          print("sensor_counts:")
+          for name,items in sorted(groups.items(),key=lambda kv:(-len(kv[1]),kv[0])):
+              print(f"  {name}: {len(items)}")
+          if metadata:
+              m=metadata[0]
+              print("metadata:")
+              for key in ("version","appVersion","platform","platform version","sampleRateMs","standardisation","recording timezone"):
+                  if key in m: print(f"  {key}: {m[key]}")
+              sensors=m.get("sensors")
+              if isinstance(sensors,(list,str)): print("  declared_sensors:",sensors)
+          def num(v):
+              if isinstance(v,bool) or v is None: return None
+              try:
+                  z=float(v)
+                  return z if math.isfinite(z) else None
+              except (ValueError,TypeError): return None
+          def get_time(r):
+              # Prefer monotonic elapsed time; fall back to numeric epoch time.
+              for key in ("seconds_elapsed","secondsElapsed","elapsed","time","timestamp"):
+                  z=num(r.get(key))
+                  if z is not None: return z,key
+              return None,None
+          def quant(v):
+              if not v:return "n/a"
+              a=sorted(v)
+              def q(p): return a[min(len(a)-1,round((len(a)-1)*p))]
+              return f"min={a[0]:.6g} p50={q(.5):.6g} p95={q(.95):.6g} max={a[-1]:.6g}"
+          def describe(name,items):
+              ts=[]; timekeys=collections.Counter(); axes={k:[] for k in ("x","y","z")}
+              for r in items:
+                  t,k=get_time(r)
+                  if t is not None: ts.append(t); timekeys[k]+=1
+                  for k in axes:
+                      z=num(r.get(k))
+                      if z is not None: axes[k].append(z)
+              print(f"  [{name}] rows={len(items)} timed={len(ts)} time_fields={dict(timekeys)}")
+              if len(ts)>1:
+                  ds=[b-a for a,b in zip(ts,ts[1:])]
+                  positive=[d for d in ds if d>0]
+                  print(f"    order: duplicate_or_zero_deltas={sum(d==0 for d in ds)} negative_deltas={sum(d<0 for d in ds)}")
+                  print(f"    positive_interval_seconds: {quant(positive)}")
+                  print(f"    span_seconds={max(ts)-min(ts):.6g}")
+                  if positive:
+                      med=statistics.median(positive)
+                      print(f"    intervals_over_2x_median={sum(d>2*med for d in positive)} over_5x={sum(d>5*med for d in positive)} median={med:.6g}")
+              for axis,vals in axes.items():
+                  if vals:
+                      mean=statistics.fmean(vals)
+                      sd=statistics.pstdev(vals) if len(vals)>1 else 0
+                      print(f"    {axis}: n={len(vals)} {quant(vals)} mean={mean:.6g} sd={sd:.6g}")
+              return ts,axes
+          summaries={}
+          print("stream_details:")
+          for name,items in groups.items():
+              if name.lower() in ("metadata","annotation"): continue
+              summaries[name]=describe(name,items)
+          accel=[n for n in groups if n.lower() in ("accelerometer","totalacceleration","accelerometeruncalibrated")]
+          print("acceleration_stream_comparison:")
+          for a,b in itertools.combinations(accel,2):
+              ra=groups[a]; rb=groups[b]
+              def index(rows):
+                  out={}
+                  for r in rows:
+                      t=num(r.get("seconds_elapsed"))
+                      if t is not None: out[round(t,6)]=r
+                  return out
+              ia,ib=index(ra),index(rb)
+              common=sorted(set(ia)&set(ib))
+              print(f"  {a} vs {b}: aligned_seconds_elapsed={len(common)} only_{a}={len(set(ia)-set(ib))} only_{b}={len(set(ib)-set(ia))}")
+              for axis in ("x","y","z"):
+                  dif=[]
+                  for t in common:
+                      x,y=num(ia[t].get(axis)),num(ib[t].get(axis))
+                      if x is not None and y is not None: dif.append(x-y)
+                  if dif:
+                      print(f"    {axis}_difference({a}-{b}): n={len(dif)} {quant(dif)} mean={statistics.fmean(dif):.6g}")
+          print("non_acceleration_schemas:")
+          for name,items in groups.items():
+              if name.lower() in ("metadata","annotation","accelerometer","totalacceleration","accelerometeruncalibrated"): continue
+              keys=collections.Counter()
+              for r in items:
+                  keys.update(k for k in r.keys() if k not in ("latitude","longitude","altitude","altitudeAboveMeanSeaLevel","bearing"))
+              print(f"  {name}: rows={len(items)} non_location_fields={sorted(keys)}")
           PY
           done
-          echo >> "$report"
-          echo "===== ZIP archive contents =====" >> "$report"
-          find "$src" -maxdepth 2 -type f -name 'Ulitsa_*_2026-12-31_*.zip' -print0 | while IFS= read -r -d '' z; do
-            echo "-- $(basename "$z") --" >> "$report"
-            unzip -Z1 "$z" 2>/dev/null | head -100 >> "$report" || true
-          done
           cat "$report"
-      - name: Upload sensor metadata report
+      - name: Upload analysis report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: recorded-sensor-metadata-${{ github.run_number }}
-          path: /tmp/sensorlogger-recorded-sensors-${{ github.run_id }}/
+          name: recorded-sensor-analysis-${{ github.run_number }}
+          path: /tmp/sensorlogger-recorded-analysis-${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 7
