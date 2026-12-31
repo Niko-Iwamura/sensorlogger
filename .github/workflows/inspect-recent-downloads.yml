@@ -1,0 +1,67 @@
+name: Inspect recent Downloads files (read-only)
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/inspect-recent-downloads.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 5
+    steps:
+      - name: Collect files modified in the last five minutes
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          out="/tmp/sensorlogger-downloads-inspect-${{ github.run_id }}"
+          mkdir -p "$out/files"
+          home_dir="$HOME"
+          candidates=("$home_dir/Загрузки" "$home_dir/Downloads")
+          source_dir=""
+          for d in "${candidates[@]}"; do
+            if [ -d "$d" ]; then source_dir="$d"; break; fi
+          done
+          {
+            echo "runner_user=$(id -un)"
+            echo "home=$home_dir"
+            echo "checked_at=$(date --iso-8601=seconds)"
+            echo "window=last 5 minutes at collection time"
+            echo "source_dir=${source_dir:-NOT_FOUND}"
+          } | tee "$out/summary.txt"
+          if [ -z "$source_dir" ]; then
+            echo "No ~/Загрузки or ~/Downloads directory found." | tee -a "$out/summary.txt"
+            exit 0
+          fi
+          find "$source_dir" -type f -mmin -5 -printf '%T@\t%s\t%p\n' 2>/dev/null | sort -nr > "$out/recent-files.tsv"
+          count=$(wc -l < "$out/recent-files.tsv")
+          echo "recent_file_count=$count" | tee -a "$out/summary.txt"
+          if [ "$count" -eq 0 ]; then
+            echo "No regular files modified within the last five minutes." | tee -a "$out/summary.txt"
+            exit 0
+          fi
+          while IFS=$'\t' read -r epoch size path; do
+            rel="${path#"$source_dir"/}"
+            dest="$out/files/$rel"
+            mkdir -p "$(dirname "$dest")"
+            cp -- "$path" "$dest"
+          done < "$out/recent-files.tsv"
+          (
+            cd "$out"
+            find files -type f -print0 | sort -z | xargs -0 -r sha256sum
+          ) > "$out/SHA256SUMS.txt"
+          echo "Collected read-only copies of all matching regular files."
+      - name: Upload inspection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recent-downloads-inspection-${{ github.run_number }}
+          path: /tmp/sensorlogger-downloads-inspect-${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 3
