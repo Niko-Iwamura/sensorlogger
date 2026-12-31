@@ -3,10 +3,10 @@ package com.zcode.sensorlogger
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
+import androidx.core.content.ContextCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.core.content.ContextCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.zcode.sensorlogger.core.RecordingService
 import com.zcode.sensorlogger.core.RecordingState
@@ -63,43 +63,43 @@ class DeviceSmokeTest {
         var outputDirectory: File? = null
         try {
             // Keep the Activity visible so Android permits a foreground-service start.
-            ActivityScenario.launch(MainActivity::class.java).use {
+            ActivityScenario.launch(MainActivity::class.java).use { _ ->
                 // Isolate this test to one available hardware sensor and restore the
                 // user's saved selection even when an assertion fails.
                 SelectionStore.setSelected(context, setOf(source.key))
                 ContextCompat.startForegroundService(context, startIntent)
                 requestedStart = true
 
-            awaitCondition("recording service to enter RECORDING", 15_000L) {
-                RecordingState.running && !RecordingState.folderName.isNullOrBlank()
-            }
+                awaitCondition("recording service to enter RECORDING", 15_000L) {
+                    RecordingState.running && !RecordingState.folderName.isNullOrBlank()
+                }
 
-            val folderName = requireNotNull(RecordingState.folderName)
-            outputDirectory = File(context.filesDir, folderName)
-            val sourceFile = File(outputDirectory, source.csvName)
+                val folderName = requireNotNull(RecordingState.folderName)
+                val directory = File(context.filesDir, folderName)
+                outputDirectory = directory
+                val sourceFile = File(directory, source.csvName)
 
-            awaitCondition("the selected hardware sensor to persist its first row", 12_000L) {
-                (RecordingState.rows[source.key] ?: 0L) > 0L
-            }
+                awaitCondition("the selected hardware sensor to persist its first row", 12_000L) {
+                    (RecordingState.rows[source.key] ?: 0L) > 0L
+                }
 
-            // Stop through the same explicit service action used by the app UI.
-            context.startService(stopIntent)
-            awaitCondition("recording finalization to finish", 20_000L) {
-                !RecordingState.running && RecordingState.folderName == null
-            }
+                // Stop through the same explicit service action used by the app UI.
+                context.startService(stopIntent)
+                awaitCondition("recording finalization to finish", 20_000L) {
+                    !RecordingState.running && RecordingState.folderName == null
+                }
 
-            val directory = requireNotNull(outputDirectory)
-            assertTrue("Recording directory was not created", directory.isDirectory)
-            assertTrue("Selected source CSV is missing", sourceFile.isFile)
-            val rows = sourceFile.readLines(Charsets.UTF_8)
-            assertTrue("Source CSV must contain a header and at least one sample", rows.size >= 2)
-            assertTrue("Metadata.csv is missing", File(directory, "Metadata.csv").isFile)
-            assertTrue("Manifest.csv is missing", File(directory, "Manifest.csv").isFile)
-            assertTrue("Annotation.csv is missing", File(directory, "Annotation.csv").isFile)
-            assertFalse(
-                "Successful recording unexpectedly has an incomplete marker",
-                File(directory, "RECORDING_INCOMPLETE.txt").exists(),
-            )
+                assertTrue("Recording directory was not created", directory.isDirectory)
+                assertTrue("Selected source CSV is missing", sourceFile.isFile)
+                val rows = sourceFile.readLines(Charsets.UTF_8)
+                assertTrue("Source CSV must contain a header and at least one sample", rows.size >= 2)
+                assertTrue("Metadata.csv is missing", File(directory, "Metadata.csv").isFile)
+                assertTrue("Manifest.csv is missing", File(directory, "Manifest.csv").isFile)
+                assertTrue("Annotation.csv is missing", File(directory, "Annotation.csv").isFile)
+                assertFalse(
+                    "Successful recording unexpectedly has an incomplete marker",
+                    File(directory, "RECORDING_INCOMPLETE.txt").exists(),
+                )
                 assertNull("Recording finalization reported an output error", RecordingState.outputError)
             }
         } finally {
