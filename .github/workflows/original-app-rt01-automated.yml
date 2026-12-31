@@ -1,0 +1,196 @@
+name: Original Sensor Logger RT-01 automated UI runtime
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/original-app-rt01-automated.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rt01-automated:
+    name: Selector-driven original-app recording checks
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 18
+    steps:
+      - name: Verify original APK and automate safe Start/Stop scenarios
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          expected="19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87"
+          output="/tmp/sensorlogger-rt01-auto-${{ github.run_id }}"
+          mkdir -p "$output"
+          command -v adb >/dev/null
+          command -v python3 >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one authorized ADB device; found ${#devices[@]}."
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+
+          mapfile -t apks < <(adb -s "$device" shell pm path "$package" | tr -d '\r' | sed -n 's/^package://p')
+          base=""
+          for p in "${apks[@]}"; do [[ "$p" == */base.apk ]] && base="$p"; done
+          [ -n "$base" ] || { echo "::error::Original app base.apk not found"; exit 3; }
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          adb -s "$device" pull "$base" "$tmp/base.apk" >/dev/null
+          installed="$(sha256sum "$tmp/base.apk" | awk '{print $1}')"
+          {
+            echo "device=$device"
+            echo "model=$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')"
+            echo "android=$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+            echo "api=$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "installed_base_sha256=$installed"
+            echo "reference_base_sha256=$expected"
+          } | tee "$output/identity.txt"
+          [ "$installed" = "$expected" ] || { echo "::error::APK mismatch; refusing to interact"; exit 4; }
+
+          capture() {
+            local label="$1" dir="$output/$label"
+            mkdir -p "$dir"
+            adb -s "$device" shell dumpsys activity activities > "$dir/activity.txt" 2>&1
+            adb -s "$device" shell dumpsys sensorservice > "$dir/sensorservice.txt" 2>&1
+            adb -s "$device" shell dumpsys battery > "$dir/battery.txt" 2>&1
+            adb -s "$device" exec-out screencap -p > "$dir/screen.png" 2>/dev/null || true
+            adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1 || true
+            adb -s "$device" pull /sdcard/sensorlogger-window.xml "$dir/window.xml" >/dev/null 2>&1 || true
+          }
+          assert_foreground() {
+            local state
+            state="$(adb -s "$device" shell dumpsys activity activities | tr -d '\r')"
+            printf '%s\n' "$state" > "$output/last-activity-check.txt"
+            if ! printf '%s\n' "$state" | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity' | grep -Fq "$package"; then
+              echo "::error::Sensor Logger is not the resumed foreground app; refusing tap."
+              exit 10
+            fi
+          }
+          locate_control() {
+            local kind="$1" xml="$2"
+            python3 - "$kind" "$xml" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          kind, path = sys.argv[1:]
+          patterns = {
+              "start": re.compile(r"^(start|start recording|record|begin recording)$", re.I),
+              "stop": re.compile(r"^(stop|stop recording|finish recording|end recording)$", re.I),
+          }
+          root = ET.parse(path).getroot()
+          matches = []
+          for node in root.iter("node"):
+              if node.attrib.get("clickable") != "true" or node.attrib.get("enabled", "true") != "true":
+                  continue
+              labels = [node.attrib.get("text", "").strip(), node.attrib.get("content-desc", "").strip()]
+              if not any(patterns[kind].fullmatch(label) for label in labels if label):
+                  continue
+              bounds = node.attrib.get("bounds", "")
+              m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
+              if not m:
+                  continue
+              x1, y1, x2, y2 = map(int, m.groups())
+              if x2 <= x1 or y2 <= y1:
+                  continue
+              matches.append(((x1+x2)//2, (y1+y2)//2, labels, bounds))
+          if len(matches) != 1:
+              print(f"Expected exactly one enabled clickable {kind} control; found {len(matches)}", file=sys.stderr)
+              for item in matches:
+                  print(item, file=sys.stderr)
+              sys.exit(20)
+          x, y, labels, bounds = matches[0]
+          print(f"{x} {y}")
+          print(f"Resolved {kind}: labels={labels!r}, bounds={bounds}", file=sys.stderr)
+          PY
+          }
+          refresh_and_tap() {
+            local kind="$1" label="$2" dir="$output/$label" coords x y
+            assert_foreground
+            mkdir -p "$dir"
+            adb -s "$device" shell uiautomator dump --compressed /sdcard/sensorlogger-window.xml > "$dir/uiautomator.txt" 2>&1 || {
+              echo "::error::Could not dump accessibility hierarchy; refusing coordinate guessing."
+              exit 11
+            }
+            adb -s "$device" pull /sdcard/sensorlogger-window.xml "$dir/window.xml" >/dev/null
+            coords="$(locate_control "$kind" "$dir/window.xml")" || {
+              echo "::error::Could not uniquely resolve $kind control. No tap was sent."
+              exit 12
+            }
+            read -r x y <<< "$coords"
+            assert_foreground
+            echo "Tapping uniquely resolved $kind control at $x,$y"
+            adb -s "$device" shell input tap "$x" "$y"
+            sleep 2
+            capture "$label-after"
+          }
+          start_case() {
+            local label="$1"
+            capture "$label-before"
+            refresh_and_tap start "$label-start"
+          }
+          stop_case() {
+            local label="$1"
+            refresh_and_tap stop "$label-stop"
+            sleep 3
+            capture "$label-final"
+          }
+
+          adb -s "$device" shell am force-stop "$package"
+          adb -s "$device" shell am start -W -n "$package/.MainActivity" | tee "$output/launch.txt"
+          sleep 8
+          assert_foreground
+          capture "00-launched"
+          echo "RT-01-A: normal start, sustained acquisition, stop"
+          start_case "01-A"
+          sleep 15
+          stop_case "01-A"
+
+          echo "RT-01-B: immediate start then stop"
+          start_case "01-B"
+          stop_case "01-B"
+
+          echo "RT-01-D: sustained acquisition under load, then stop"
+          start_case "01-D"
+          sleep 20
+          stop_case "01-D"
+
+          echo "RT-01-E: background and resume while recording"
+          start_case "01-E"
+          adb -s "$device" shell input keyevent 3
+          sleep 10
+          adb -s "$device" shell am start -W -n "$package/.MainActivity" | tee "$output/01-E-resume-launch.txt"
+          sleep 5
+          assert_foreground
+          capture "01-E-resumed"
+          stop_case "01-E"
+
+          cat > "$output/coverage.txt" <<'EOF'
+          01-A normal start/stop: AUTOMATED; inspect evidence before pass/fail.
+          01-B immediate start/stop: AUTOMATED; inspect evidence before pass/fail.
+          01-C duplicate start: NOT RUN. A blind second tap could hit Stop after the UI changes; requires a verified duplicate-start affordance or app-level instrumentation.
+          01-D sustained acquisition then stop: AUTOMATED; inspect evidence before pass/fail.
+          01-E HOME/background then foreground resume and stop: AUTOMATED; screen-off intentionally omitted to avoid power-key toggle ambiguity.
+          01-F registerListener false/throw: NOT RUN; requires fault injection.
+          01-G writer close rejection: NOT RUN; requires fault injection.
+          01-H native/JS callback ordering injection: NOT RUN; requires instrumentation.
+          This workflow does not clear app data, change permissions/settings, export or delete recordings.
+          A successful workflow is not itself proof of correct persisted sensor rows; correlate screenshots, SensorService snapshots, logcat and exported recordings.
+          EOF
+          (
+            cd "$output"
+            find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum
+          ) > "$output/SHA256SUMS.txt"
+          echo "RT01 automated capture complete: $output"
+
+      - name: Upload automated runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-app-rt01-automated-${{ github.run_number }}
+          path: /tmp/sensorlogger-rt01-auto-${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 7
