@@ -1,0 +1,93 @@
+name: Inspect exported sensor recordings (metadata only)
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/inspect-recorded-sensors.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 8
+    steps:
+      - name: Identify recorded sensor types and row counts
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          out="/tmp/sensorlogger-recorded-sensors-${{ github.run_id }}"
+          mkdir -p "$out"
+          src="$HOME/Загрузки"
+          [ -d "$src" ] || src="$HOME/Downloads"
+          [ -d "$src" ] || { echo "Downloads directory not found"; exit 2; }
+          report="$out/sensor-report.txt"
+          : > "$report"
+          echo "Source directory: $src" >> "$report"
+          echo "Inspection time: $(date --iso-8601=seconds)" >> "$report"
+          echo "Only schema, sensor names, file names, and row counts are reported; coordinate/value payloads are not printed." >> "$report"
+          mapfile -t files < <(find "$src" -maxdepth 2 -type f \( -name 'Ulitsa_Tankistov-2026-12-31_14-44-47.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-48-42.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-50-28.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-51-19.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-51-55.json' -o -name 'Ulitsa_Zenitnaya-2026-12-31_14-52-50.json' \) -print | sort)
+          printf 'JSON files found: %s\n' "${#files[@]}" >> "$report"
+          for f in "${files[@]}"; do
+            echo >> "$report"
+            echo "===== $(basename "$f") ($(stat -c%s "$f") bytes) =====" >> "$report"
+            python3 - "$f" >> "$report" <<'PY'
+          import json,sys,collections,os
+          p=sys.argv[1]
+          with open(p,encoding="utf-8-sig") as f: obj=json.load(f)
+          print("root_type:",type(obj).__name__)
+          if isinstance(obj,dict): print("root_keys:",", ".join(map(str,obj.keys())))
+          elif isinstance(obj,list): print("root_items:",len(obj))
+          counts=collections.Counter()
+          samples=collections.defaultdict(list)
+          def walk(x,path="$"):
+              if isinstance(x,dict):
+                  for k,v in x.items():
+                      ks=str(k)
+                      low=ks.lower()
+                      if any(t in low for t in ("accelerometer","gyroscope","magnetometer","gravity","linear_acceleration","rotation","pressure","barometer","proximity","light","humidity","temperature","location","gps","sensor","orientation","step","heart","wifi","bluetooth")):
+                          counts[ks]+=1
+                          if len(samples[ks])<2:
+                              samples[ks].append(type(v).__name__ + (f"(len={len(v)})" if isinstance(v,(list,dict,str)) else ""))
+                      walk(v,path+"."+ks)
+              elif isinstance(x,list):
+                  for i,v in enumerate(x[:10000]): walk(v,path+"[]")
+          walk(obj)
+          print("sensor_related_keys:")
+          if counts:
+              for k,n in counts.most_common():
+                  print(f"  {k}: occurrences={n}, value_shapes={';'.join(samples[k])}")
+          else: print("  none matched common sensor/location terms")
+          # Summarize likely row containers without printing their contents.
+          def summarize(x,path="$"):
+              if isinstance(x,dict):
+                  for k,v in x.items():
+                      q=path+"."+str(k)
+                      if isinstance(v,list):
+                          print(f"array {q}: {len(v)} items; first_item_type={type(v[0]).__name__ if v else 'empty'}")
+                      summarize(v,q)
+              elif isinstance(x,list) and x and isinstance(x[0],dict):
+                  # avoid expanding each row
+                  return
+          summarize(obj)
+          PY
+          done
+          echo >> "$report"
+          echo "===== ZIP archive contents =====" >> "$report"
+          find "$src" -maxdepth 2 -type f -name 'Ulitsa_*_2026-12-31_*.zip' -print0 | while IFS= read -r -d '' z; do
+            echo "-- $(basename "$z") --" >> "$report"
+            unzip -Z1 "$z" 2>/dev/null | head -100 >> "$report" || true
+          done
+          cat "$report"
+      - name: Upload sensor metadata report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorded-sensor-metadata-${{ github.run_number }}
+          path: /tmp/sensorlogger-recorded-sensors-${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 7
