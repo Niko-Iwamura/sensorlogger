@@ -6,7 +6,7 @@ import org.json.JSONObject
 import java.io.File
 import java.util.Locale
 
-/** One recording folder, with the metadata the Recordings tab shows. */
+/** One recording folder, with the metadata the Records tab shows. */
 data class Recording(
     val dir: File,
     val name: String,
@@ -56,6 +56,29 @@ internal fun deduplicateRecordingDirectories(directories: List<File>): List<File
     }
 
 /**
+ * Resolve the three local catalogue roots and collect their immediate recording
+ * directories. Kept free of Android Context so the actual filesystem discovery
+ * can be exercised by ordinary JVM tests.
+ */
+internal fun discoverRecordingDirectories(
+    filesDir: File,
+    externalFilesDir: File?,
+): List<File> {
+    val roots = listOf(
+        filesDir,
+        File(externalFilesDir ?: filesDir, "Recordings"),
+        File(filesDir, "Recordings"),
+    )
+    return deduplicateRecordingDirectories(
+        roots.flatMap { base ->
+            base.listFiles { child -> RecordingsRepository.isRecordingCandidate(child) }
+                ?.toList()
+                .orEmpty()
+        },
+    )
+}
+
+/**
  * Load independently so one unreadable/corrupt folder does not hide every other
  * recording from the Records screen. Callers receive each per-folder error.
  */
@@ -92,16 +115,17 @@ object RecordingsRepository {
         context: Context,
         mode: SortMode = SortMode.NEWEST,
         tagFilter: String? = null,
+    ): List<Recording> =
+        list(context.filesDir, context.getExternalFilesDir(null), mode, tagFilter)
+
+    /** JVM-testable implementation behind the Android Context adapter above. */
+    internal fun list(
+        filesDir: File,
+        externalFilesDir: File?,
+        mode: SortMode = SortMode.NEWEST,
+        tagFilter: String? = null,
     ): List<Recording> {
-        // New parity recordings are stored directly in app-private files/.
-        // Also scan the previous external-files/Recordings location so upgrades
-        // do not make recordings created by earlier rebuilds disappear.
-        val roots = listOf(context.filesDir, root(context), File(context.filesDir, "Recordings"))
-        val dirs = deduplicateRecordingDirectories(
-            roots.flatMap { base ->
-                base.listFiles { child -> isRecordingCandidate(child) }?.toList().orEmpty()
-            },
-        )
+        val dirs = discoverRecordingDirectories(filesDir, externalFilesDir)
         val recordings = loadRecordingDirectoriesIndependently(
             directories = dirs,
             loader = ::load,
@@ -121,7 +145,7 @@ object RecordingsRepository {
                     SortMode.NEWEST -> compareByDescending<Recording> { it.startedAt }
                     SortMode.OLDEST -> compareBy { it.startedAt }
                     SortMode.LONGEST -> compareByDescending<Recording> { it.durationSec }
-                    SortMode.SHORTEST -> compareBy { it.durationSec }
+                    SortMode.SHORTEST -> compareBy<Recording> { it.durationSec }
                     SortMode.NAME_AZ -> compareBy<Recording> { it.name.lowercase(Locale.ROOT) }
                     SortMode.NAME_ZA -> compareByDescending<Recording> { it.name.lowercase(Locale.ROOT) }
                 }
