@@ -1,0 +1,162 @@
+name: Original Sensor Logger RT-01 guided runtime capture
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/original-app-rt01-guided.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rt01:
+    name: Timed original-app interaction and ADB capture
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 20
+    steps:
+      - name: Capture guided RT-01 matrix
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          package="com.kelvin.sensorapp"
+          expected="19e2c78bd4cfef3128c5523745ff69a3f0079ac9bf9541547af08116bedd3f87"
+          output="/tmp/sensorlogger-original-rt01-${{ github.run_id }}"
+          mkdir -p "$output/snapshots" "$output/markers"
+          command -v adb >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
+          if [ "${#devices[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one authorized ADB device; found ${#devices[@]}."
+            exit 2
+          fi
+          device="${devices[0]}"
+          adb -s "$device" get-state >/dev/null
+          mapfile -t apks < <(adb -s "$device" shell pm path "$package" | tr -d '\r' | sed -n 's/^package://p')
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "::error::Original app $package is not installed."
+            exit 3
+          fi
+          base=""
+          for p in "${apks[@]}"; do [[ "$p" == */base.apk ]] && base="$p"; done
+          [ -n "$base" ] || { echo "::error::base.apk missing"; exit 4; }
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          adb -s "$device" pull "$base" "$tmp/base.apk" >/dev/null
+          installed="$(sha256sum "$tmp/base.apk" | awk '{print $1}')"
+          {
+            echo "package=$package"
+            echo "device_model=$(adb -s "$device" shell getprop ro.product.model | tr -d '\r')"
+            echo "android=$(adb -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+            echo "api=$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "installed_base_sha256=$installed"
+            echo "reference_base_sha256=$expected"
+            if [ "$installed" = "$expected" ]; then echo "apk_identity=EXACT_1.72"; else echo "apk_identity=MISMATCH"; fi
+          } | tee "$output/identity.txt"
+          if [ "$installed" != "$expected" ]; then
+            echo "::error::Installed APK is not the archived 1.72 reference. Refusing runtime matrix."
+            exit 5
+          fi
+
+          adb -s "$device" logcat -b all -v threadtime > "$output/logcat-threadtime.txt" 2>&1 &
+          logpid=$!
+          finish() { kill "$logpid" 2>/dev/null || true; wait "$logpid" 2>/dev/null || true; }
+          trap 'finish; rm -rf "$tmp"' EXIT
+
+          mark() {
+            local label="$1"
+            {
+              echo "host_utc=$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
+              echo "device_time=$(adb -s "$device" shell date -Iseconds | tr -d '\r')"
+              echo "device_uptime=$(adb -s "$device" shell cat /proc/uptime | tr -d '\r')"
+              echo "label=$label"
+            } | tee "$output/markers/$label.txt"
+            adb -s "$device" shell log -t RT01_MARK "$label" >/dev/null 2>&1 || true
+          }
+          snapshot() {
+            local label="$1" dir="$output/snapshots/$label"
+            mkdir -p "$dir"
+            adb -s "$device" shell dumpsys sensorservice > "$dir/sensorservice.txt" 2>&1
+            adb -s "$device" shell dumpsys activity activities > "$dir/activity.txt" 2>&1
+            adb -s "$device" shell dumpsys activity services > "$dir/services.txt" 2>&1
+            adb -s "$device" shell dumpsys package "$package" > "$dir/package.txt" 2>&1
+            adb -s "$device" shell dumpsys battery > "$dir/battery.txt" 2>&1
+            adb -s "$device" shell df -h /data > "$dir/data-filesystem.txt" 2>&1
+            adb -s "$device" exec-out screencap -p > "$dir/screen.png" 2>/dev/null || true
+          }
+          action_window() {
+            local label="$1" instruction="$2" seconds="${3:-25}"
+            echo
+            echo "::notice title=RT-01 $label::$instruction"
+            echo "ACTION WINDOW: $seconds seconds. Perform the action now; do not wait for this step to finish."
+            mark "$label-window-open"
+            sleep "$seconds"
+            mark "$label-window-close"
+            snapshot "$label"
+          }
+
+          echo "::notice title=RT-01 preparation::Put the original Sensor Logger on its idle LoggerScreen. Disable Microphone, Camera and checkpointing; use Accelerometer as the fast source. Do not start recording yet."
+          echo "PREPARATION WINDOW: 60 seconds. Confirm the original app is foreground and idle."
+          sleep 60
+          snapshot "00-baseline"
+          mark "matrix-begin"
+
+          echo "::notice title=01-A normal recording::Tap Start once now. Let data run during the following windows; stop only when instructed."
+          action_window "01-A-start" "Tap Start exactly once." 20
+          echo "Wait until the first live sample appears, then let the recording continue."
+          sleep 10
+          mark "01-A-first-live-sample-observed-window"
+          snapshot "01-A-live"
+          echo "::notice title=01-A stop::Tap Stop once now."
+          action_window "01-A-stop" "Tap Stop once." 20
+          sleep 5
+          snapshot "01-A-finalized"
+
+          echo "::notice title=01-B immediate stop::Return to idle. Tap Start then immediately tap Stop during this 20-second window."
+          action_window "01-B-immediate-start-stop" "Tap Start then immediately tap Stop." 20
+          sleep 5
+          snapshot "01-B-finalized"
+
+          echo "::notice title=01-C duplicate start::Return to idle. Tap Start, then quickly tap Start again while the first transition is in progress. Do not tap Stop yet."
+          action_window "01-C-duplicate-start" "Tap Start, then quickly repeat Start." 20
+          sleep 10
+          snapshot "01-C-live"
+          echo "::notice title=01-C stop::Tap Stop once."
+          action_window "01-C-stop" "Tap Stop once." 20
+          sleep 5
+          snapshot "01-C-finalized"
+
+          echo "::notice title=01-D stop under load::Return to idle. Tap Start once, wait for multiple rows, then stop during this window."
+          action_window "01-D-start-and-stop-under-load" "Start; wait until multiple live rows appear; tap Stop while data is flowing." 35
+          sleep 5
+          snapshot "01-D-finalized"
+
+          echo "::notice title=01-E background/resume::Return to idle. Tap Start once, press Home, turn screen off for about 10 seconds, wake and return to app, then Stop."
+          action_window "01-E-background-resume" "Start, background/screen-off ~10s, resume, then Stop." 50
+          sleep 5
+          snapshot "01-E-finalized"
+
+          mark "matrix-end"
+          cat > "$output/fixture-notes.txt" <<'EOF'
+          RT-01 original Sensor Logger 1.72 timed ADB fixture.
+          Operator actions were prompted in GitHub Actions logs and performed manually.
+          Action windows are coarse host-time windows, not tap instrumentation.
+          Export each case's recording folder separately from the original app before interpreting persisted CSV rows.
+          Cases 01-F (registerListener false/throw), 01-G (writer close rejection), and 01-H (native/JS callback ordering injection) were NOT RUN.
+          Review screenshots, logs and exports for private information before sharing.
+          EOF
+          (
+            cd "$output"
+            find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum
+          ) > "$output/SHA256SUMS.txt"
+          echo "RT01_CAPTURE_DIR=$output"
+          echo "Capture complete. This workflow did not tap controls, change permissions/settings, clear app data, or export/delete recordings."
+
+      - name: Upload original-app RT-01 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-app-rt01-${{ github.run_number }}
+          path: /tmp/sensorlogger-original-rt01-${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 7
