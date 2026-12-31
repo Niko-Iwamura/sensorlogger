@@ -1,0 +1,39 @@
+name: Original Sensor Logger runtime preflight
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/original-app-runtime-preflight.yml
+      - analysis/scripts/preflight_original_sensorlogger.sh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-app-preflight:
+    name: Identify installed original 1.72 app and device
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 10
+    steps:
+      - name: Check out analysis branch
+        uses: actions/checkout@v4
+
+      - name: Run read-only original-app preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="/tmp/sensorlogger-original-app-preflight-${{ github.run_id }}"
+          echo "PRIVATE_FIXTURE_DIR=$output"
+          bash analysis/scripts/preflight_original_sensorlogger.sh "$output"
+          echo "PREFLIGHT_RESULT=$output/preflight.txt"
+
+      - name: Upload non-sensitive preflight summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-app-preflight-${{ github.run_number }}
+          path: /tmp/sensorlogger-original-app-preflight-${{ github.run_id }}/preflight.txt
+          if-no-files-found: error
+          retention-days: 7
