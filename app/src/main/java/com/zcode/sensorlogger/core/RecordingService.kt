@@ -329,6 +329,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         RecordingState.outputError = null
         RecordingState.sourceWarnings.clear()
         RecordingState.rows.clear()
+        valueTransforms.reset()
 
         // Normalize source descriptors and effective rates before opening files.
         // Metadata.csv is the first persisted session snapshot and must exist even
@@ -563,7 +564,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                         enqueueRow(key, listOf(
                             (level.toDouble() / scale).toString(), state, powerSave.toString(),
                             String.format(java.util.Locale.US, "%.3f", voltageMv / 1000.0),
-                            if (currentUa == Long.MIN_VALUE) "" else String.format(java.util.Locale.US, "%.3f", currentUa / 1_000_000.0),
+                            if (currentUa == Long.MIN_VALUE) "" else String.format(java.util.Locale.US, "%.3f", SensorValueTransforms.chargingCurrentMilliamps(currentUa)),
                             health))
                     }
                 }
@@ -862,6 +863,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     // ---- SensorEventListener ----
 
+    private val valueTransforms = SensorValueTransforms()
+
     override fun onSensorChanged(event: SensorEvent) {
         // Copy values before leaving the Android callback: SensorEvent.values is
         // owned/reused by the framework. Accepted samples are then written FIFO.
@@ -873,7 +876,12 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             val previous = lastSampleElapsedNs[def.key]
             if (periodNs > 0L && previous != null && event.timestamp - previous < periodNs) continue
             lastSampleElapsedNs[def.key] = event.timestamp
-            eventWrites += Triple(def.key, SensorCatalog.eventValues(def, event.values).toList(), event.timestamp)
+            val values = when (def.key) {
+                "barometer" -> valueTransforms.barometer(event.values[0].toDouble())
+                "pedometer" -> valueTransforms.steps(event.values[0].toDouble())
+                else -> SensorCatalog.eventValues(def, event.values).toList()
+            }
+            eventWrites += Triple(def.key, values, event.timestamp)
         }
         if (eventWrites.isNotEmpty()) {
             dispatchRecordingEvent {

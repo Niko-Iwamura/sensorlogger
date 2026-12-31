@@ -44,12 +44,12 @@ object SensorCatalog {
             SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("x", "y", "z"), Sensor.TYPE_LINEAR_ACCELERATION, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
                                           SensorDef("gravity", "Gravity", "Gravity.csv", listOf("x", "y", "z"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
                                           SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("x", "y", "z"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
-                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("azimuth", "pitch", "roll"), Sensor.TYPE_ORIENTATION, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
+                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("qx", "qy", "qz", "qw", "roll", "pitch", "yaw"), Sensor.TYPE_ROTATION_VECTOR, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
 
                                           // Non-inertial
                                           SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
                                           SensorDef("compass", "Compass", "Compass.csv", listOf("magneticBearing"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing · hold flat"),
-                                          SensorDef("barometer", "Barometer", "Barometer.csv", listOf("pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
+                                          SensorDef("barometer", "Barometer", "Barometer.csv", listOf("relativeAltitude", "pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
                                           SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "horizontalAccuracy", "speed", "speedAccuracy", "bearing", "bearingAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
                                           // Vision
@@ -121,6 +121,7 @@ object SensorCatalog {
 
         /** Original Compass transform: magnetic-vector bearing, with no tilt compensation. */
         fun eventValues(def: SensorDef, values: FloatArray): List<Double> {
+            if (def.key == "orientation" && values.size >= 3) return SensorValueTransforms.orientation(values)
             if (def.key != "compass") return values.map { it.toDouble() }
             if (values.size < 3) return listOf(0.0)
             val x = values[0].toDouble()
@@ -137,9 +138,9 @@ object SensorCatalog {
             "accelerometer", "gravity", "linear_acceleration" -> "m/s² (x, y, z)"
             "gyroscope" -> "rad/s (x, y, z)"
             "magnetometer" -> "µT (x, y, z)"
-            "orientation" -> "degrees (azimuth, pitch, roll)"
+            "orientation" -> "quaternion; rad (roll, pitch, yaw)"
             "compass" -> "° from magnetic north"
-            "barometer" -> "hPa"
+            "barometer" -> "m, hPa"
             "proximity" -> "cm"
             "battery" -> "%"
             "battery_temp" -> "°C"
