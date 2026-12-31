@@ -1,0 +1,39 @@
+name: Inspect laptop Kimfetch script
+
+on:
+  push:
+    branches:
+      - inspect-original-apks
+    paths:
+      - .github/workflows/inspect-laptop-kimfetch.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 5
+    steps:
+      - name: Locate and inspect Kimfetch candidates
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          echo "HOST=$(hostname)"
+          echo "USER=$(id -un)"
+          echo "PWD=$PWD"
+          echo "HOME=$HOME"
+          echo "CANDIDATES:"
+          find /home/niko /root /tmp / -maxdepth 3 -type f -name 'kimfetch*.sh' -print 2>/dev/null | sort -u | head -n 40 || true
+          for candidate in /kimfetch.sh /kimfetch4.sh "$HOME/kimfetch.sh" "$HOME/kimfetch4.sh" /home/niko/kimfetch.sh /home/niko/kimfetch4.sh; do
+            if [[ -f "$candidate" ]]; then
+              echo
+              echo "===== FILE: $candidate ====="
+              stat -c 'mode=%A owner=%U:%G size=%s modified=%y' "$candidate"
+              echo "===== bash syntax check ====="
+              bash -n "$candidate" && echo "bash -n: PASS"
+              echo "===== first 240 lines ====="
+              sed -n '1,240p' "$candidate"
+            fi
+          done
