@@ -3,12 +3,9 @@ package com.zcode.sensorlogger
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
-import android.view.View
-import android.widget.FrameLayout
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
 import androidx.core.content.ContextCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.zcode.sensorlogger.core.RecordingService
@@ -18,7 +15,6 @@ import com.zcode.sensorlogger.core.SensorCatalog
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,9 +32,9 @@ class DeviceSmokeTest {
     fun loggerActivityLaunchesWithLoggerTabSelected() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
-                assertNotNull(activity.findViewById<FrameLayout>(R.id.container))
+                assertTrue(activity.findViewById<android.view.View>(R.id.container) != null)
                 val navigation = activity.findViewById<BottomNavigationView>(R.id.bottom_nav)
-                assertNotNull(navigation)
+                assertTrue(navigation != null)
                 assertEquals(R.id.nav_logger, navigation.selectedItemId)
             }
         }
@@ -56,8 +52,7 @@ class DeviceSmokeTest {
         val available = SensorCatalog.available(context)
         val source = available.firstOrNull { it.key == "magnetometer" && it.sensorType != null }
             ?: available.firstOrNull { it.sensorType != null }
-        assertNotNull("No usable Android hardware sensor is available", source)
-        source ?: return
+            ?: error("No usable Android hardware sensor is available")
 
         val startIntent = Intent(context, RecordingService::class.java)
             .setAction(RecordingService.ACTION_START)
@@ -67,11 +62,13 @@ class DeviceSmokeTest {
         var requestedStart = false
         var outputDirectory: File? = null
         try {
-            // Isolate this test to one available hardware sensor and restore the
-            // user's saved selection even when an assertion fails.
-            SelectionStore.setSelected(context, setOf(source.key))
-            ContextCompat.startForegroundService(context, startIntent)
-            requestedStart = true
+            // Keep the Activity visible so Android permits a foreground-service start.
+            ActivityScenario.launch(MainActivity::class.java).use {
+                // Isolate this test to one available hardware sensor and restore the
+                // user's saved selection even when an assertion fails.
+                SelectionStore.setSelected(context, setOf(source.key))
+                ContextCompat.startForegroundService(context, startIntent)
+                requestedStart = true
 
             awaitCondition("recording service to enter RECORDING", 15_000L) {
                 RecordingState.running && !RecordingState.folderName.isNullOrBlank()
@@ -103,7 +100,8 @@ class DeviceSmokeTest {
                 "Successful recording unexpectedly has an incomplete marker",
                 File(directory, "RECORDING_INCOMPLETE.txt").exists(),
             )
-            assertNull("Recording finalization reported an output error", RecordingState.outputError)
+                assertNull("Recording finalization reported an output error", RecordingState.outputError)
+            }
         } finally {
             // Best-effort cleanup makes a failed assertion less likely to leave a
             // foreground recording running on the user's phone.
