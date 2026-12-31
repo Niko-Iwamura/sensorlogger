@@ -16,14 +16,14 @@ else
   mapfile -t DEVICES < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" {print $1}')
   if [[ ${#DEVICES[@]} -ne 1 ]]; then
     echo "ERROR: expected exactly one authorized ADB device; found ${#DEVICES[@]}." >&2
-    adb devices | awk 'NR == 1 {print; next} NF >= 2 {printf "<serial hidden>\\t%s\\n", $2}' >&2
+    adb devices | awk 'NR == 1 {print; next} NF >= 2 {printf "<serial hidden>\t%s\n", $2}' >&2
     exit 2
   fi
   ADB=(adb -s "${DEVICES[0]}")
 fi
 "${ADB[@]}" get-state >/dev/null
 
-mapfile -t APK_PATHS < <("${ADB[@]}" shell pm path "$PACKAGE" 2>/dev/null | tr -d '\\r' | sed -n 's/^package://p')
+mapfile -t APK_PATHS < <("${ADB[@]}" shell pm path "$PACKAGE" 2>/dev/null | tr -d '\r' | sed -n 's/^package://p')
 if [[ ${#APK_PATHS[@]} -eq 0 ]]; then
   echo "ERROR: original package '$PACKAGE' is not installed." >&2
   echo "No package was installed, launched or modified by this script." >&2
@@ -38,22 +38,22 @@ REPORT="$OUTPUT_DIR/preflight.txt"
   echo "fixture=original-sensorlogger-runtime-preflight"
   echo "package=$PACKAGE"
   echo "capture_utc=$(date -u '+%Y-%m-%dT%H:%M:%S.%NZ')"
-  echo "device_model=$("${ADB[@]}" shell getprop ro.product.model | tr -d '\\r')"
-  echo "device_manufacturer=$("${ADB[@]}" shell getprop ro.product.manufacturer | tr -d '\\r')"
-  echo "android_release=$("${ADB[@]}" shell getprop ro.build.version.release | tr -d '\\r')"
-  echo "android_api=$("${ADB[@]}" shell getprop ro.build.version.sdk | tr -d '\\r')"
-  echo "build_fingerprint=$("${ADB[@]}" shell getprop ro.build.fingerprint | tr -d '\\r')"
-  echo "security_patch=$("${ADB[@]}" shell getprop ro.build.version.security_patch | tr -d '\\r')"
-  echo "device_time=$("${ADB[@]}" shell date -Iseconds | tr -d '\\r')"
-  echo "device_uptime=$("${ADB[@]}" shell cat /proc/uptime | tr -d '\\r')"
-  echo "package_process_pid=$("${ADB[@]}" shell pidof "$PACKAGE" 2>/dev/null | tr -d '\\r' || true)"
+  echo "device_model=$("${ADB[@]}" shell getprop ro.product.model | tr -d '\r')"
+  echo "device_manufacturer=$("${ADB[@]}" shell getprop ro.product.manufacturer | tr -d '\r')"
+  echo "android_release=$("${ADB[@]}" shell getprop ro.build.version.release | tr -d '\r')"
+  echo "android_api=$("${ADB[@]}" shell getprop ro.build.version.sdk | tr -d '\r')"
+  echo "build_fingerprint=$("${ADB[@]}" shell getprop ro.build.fingerprint | tr -d '\r')"
+  echo "security_patch=$("${ADB[@]}" shell getprop ro.build.version.security_patch | tr -d '\r')"
+  echo "device_time=$("${ADB[@]}" shell date -Iseconds | tr -d '\r')"
+  echo "device_uptime=$("${ADB[@]}" shell cat /proc/uptime | tr -d '\r')"
+  echo "package_process_pid=$("${ADB[@]}" shell pidof "$PACKAGE" 2>/dev/null | tr -d '\r' || true)"
   echo
   echo "[package version and install metadata]"
   "${ADB[@]}" shell dumpsys package "$PACKAGE" |
     grep -E 'versionCode=|versionName=|firstInstallTime=|lastUpdateTime=|installerPackageName=|codePath=|userId=' || true
   echo
   echo "[installed APK paths]"
-  printf '%s\\n' "${APK_PATHS[@]}" | sed 's#^.*/#/#'
+  printf '%s\n' "${APK_PATHS[@]}" | sed 's#^.*/#/#'
 } > "$REPORT"
 
 BASE_PATH=""
