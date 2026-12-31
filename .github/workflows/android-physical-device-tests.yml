@@ -1,0 +1,93 @@
+name: Android physical-device instrumentation
+
+on:
+  # Deliberately manual: this installs the debug build on the attached phone
+  # and creates one short test recording in the app-private files directory.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sensorlogger-android-device-\${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  instrumentation:
+    name: Build and test on attached Android device
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+
+      - name: Verify the attached device and SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -d "\${ANDROID_HOME}/platforms/android-36" || {
+            echo "::error::Android SDK platform 36 is missing."
+            exit 1
+          }
+          test -d "\${ANDROID_HOME}/build-tools/35.0.0" || {
+            echo "::error::Android Build Tools 35.0.0 are missing."
+            exit 1
+          }
+
+          adb start-server >/dev/null
+          mapfile -t devices < <(adb devices | awk 'NR > 1 && NF >= 2 && $2 == "device" { print $1 }')
+          if [ "\${#devices[@]}" -ne 1 ]; then
+            adb devices | awk 'NR == 1 { print; next } NF >= 2 { printf "<serial hidden>\\t%s\\n", $2 }'
+            echo "::error::Expected exactly one authorized ADB device; found \${#devices[@]}."
+            exit 1
+          fi
+
+          device="\${devices[0]}"
+          api_level="$(adb -s "$device" shell getprop ro.build.version.sdk | tr -d '\\r')"
+          case "$api_level" in
+            ''|*[!0-9]*)
+              echo "::error::Could not read the Android API level from the attached device."
+              exit 1
+              ;;
+          esac
+          if [ "$api_level" -lt 24 ]; then
+            echo "::error::The attached device is below the app minSdk (24)."
+            exit 1
+          fi
+
+          model="$(adb -s "$device" shell getprop ro.product.model | tr -d '\\r' | tr -cd '[:alnum:] _.-')"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "DEVICE_MODEL=$model"
+          echo "DEVICE_API_LEVEL=$api_level"
+          echo "AUTHORIZED_DEVICE_COUNT=1"
+
+      - name: Run Android instrumentation tests
+        shell: bash
+        run: ./gradlew --no-daemon --stacktrace :app:connectedDebugAndroidTest
+
+      - name: Upload instrumentation reports and APKs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-device-test-results-\${{ github.run_number }}
+          path: |
+            app/build/reports/androidTests/connected/debug/
+            app/build/outputs/androidTest-results/connected/debug/
+            app/build/outputs/apk/debug/
+            app/build/outputs/apk/androidTest/debug/
+          if-no-files-found: warn
+          retention-days: 7
