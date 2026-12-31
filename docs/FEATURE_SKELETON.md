@@ -44,16 +44,16 @@ Status meanings:
 | Sensor catalogue | Enumerate device-supported sources; expose units, fields, capability and unavailable state | **Foundation exists** — catalogue exists; source coverage and descriptors need parity work |
 | Per-source configuration | Independent enablement, sample period/frequency, custom values, calibration choice and source-specific settings | **Partial** — selection/rate foundation exists; settings and descriptor parity remain |
 | Live preview | Current values, recent history and sensor detail/chart screen | **Partial** — View Sensor and chart UI exist; not every source is wired |
-| Recording lifecycle | Start, active, stop, completed/incomplete states; one owner for source and writer lifecycle | **Partial** — foreground RecordingService exists; serialized startup/shutdown and error cases need hardening |
+| Recording lifecycle | Start, active, stop, completed/incomplete states; one owner for source and writer lifecycle | **Foundation exists** — RecordingService uses a JVM-testable ownership/state coordinator, ordered event queue, producer-quiescence/finalization barrier and aggregated cleanup failures; Android service/device failure fixtures remain open |
 | Sensor acquisition | Native sensors, location, platform-polled values, network, Wi-Fi and BLE sources | **Partial** — several phone sensors/location/polled/root sources exist; ordinary Network/Wi-Fi/BLE parity is missing |
-| Recording files | Per-source CSV with stable headers, monotonic sample timestamps and elapsed time | **Foundation exists** — RecordingWriter writes timestamped CSV; source schema and alignment need fixtures |
-| Metadata and manifest | Original Metadata.csv schema plus a correct inventory/manifest | **Partial** — Metadata.csv and Manifest.csv paths exist; exact 1.72 bytes/values and segment accounting need verification |
+| Recording files | Per-source CSV with stable headers, monotonic sample timestamps and elapsed time | **Foundation exists** — headers and first accepted rows cross explicit flush barriers; per-source schemas, timestamp alignment and device behavior still need fixtures |
+| Metadata and manifest | Original Metadata.csv schema plus a correct inventory/manifest | **Foundation exists** — initial Metadata.csv precedes producer startup; final snapshot follows queue drain/writer close and uses atomic replacement; checkpoint rewrites and segment inventory depend on P0-B |
 | Checkpointing | Relative and local Time-of-Day schedules; close current segment and rotate without losing samples | **Not implemented** |
 | Recovery | Find incomplete folders after process death; restore catalogue entries without claiming damaged files are repaired | **Partial** — repository scanning exists; robust orphan/segment recovery and crash fixtures remain |
 | Annotations | Manual timestamped notes, press duration/bookmark behavior, presets and automatic event annotations | **Partial** — basic annotation writer/UI exists; original event semantics remain |
 | Tags | Recording-level tags, duplicate handling, editing and filtering | **Foundation exists** — local sidecar and tag filtering exist |
 | Naming | Manual name, Smart Name location priority and reusable cached names | **Partial** — manual rename exists; Smart Name and cached-name workflow remain |
-| Processing | Location cloaking, compass, orientation zeroing, sample throttling, supported unit/frame conversions | **Partial** — LocationCloaking and compass foundation exist; the rest need implementation/fixtures |
+| Processing | Location cloaking, compass, orientation zeroing, sample throttling, supported unit/frame conversions | **Partial** — LocationCloaking, compass, rotation-vector quaternion/Euler conversion, relative barometer altitude, recording-relative steps and battery current units exist; original-output fixtures and remaining transforms are open |
 | Sensor Zoo | Derived orientation/AHRS, step counting, tilt-compensated compass and route filters | **Not implemented** |
 | BLE decoding | Discover/configure peripherals, RSSI selection, raw/metadata/decoded streams and custom decoders | **Not implemented** — scan timing contract is statically understood |
 | Camera and microphone | Local media capture, segment/file lifecycle and metadata references | **Not implemented** |
@@ -61,7 +61,7 @@ Status meanings:
 | Exports | ZIP, JSON, Combined CSV, XLSX, KML, SQLite and Parquet-in-ZIP with local save | **Partial** — ZIP/JSON/SQLite/KML/SpreadsheetML foundations exist; Combined CSV, real XLSX, Parquet and output validation remain |
 | Export configuration | Aggregation, filename tokens/presets, local destination, temporary staging and cache management | **Partial** |
 | Local automation | Optional rules evaluated against current recording data; local actions only | **Not implemented** — keep separate from the capture/write pipeline |
-| Boot and device behavior | Start-on-boot handoff, Keep Awake, proximity/display behaviors and Android notifications | **Evidence-only / partial** — 1.72 boot chain is statically mapped; physical device behavior is untested |
+| Boot and device behavior | Start-on-boot handoff, Keep Awake, proximity/display behaviors and Android notifications | **Evidence-only / partial** — the 1.72 receiver/marker/URI/Logger autoStart chain and Settings-helper closure are statically traced; actual Android broadcast, launch and recording remain runtime-unverified |
 | Settings and navigation | Settings groups, editor flows, return/discard behavior and all local options | **Partial** — screen hierarchy exists; route interactions and backend coverage need validation |
 
 A present screen, menu item, or source file is not proof that its underlying feature works. Placeholders must be labeled as unavailable until their complete data path exists.
@@ -256,14 +256,15 @@ All exports should use a serialized queue, temporary output, final move only aft
 
 ### P0 — Make recording trustworthy
 
-1. Extract/establish the session coordinator and explicit lifecycle states.
-2. Fix producer ownership, startup rollback, poller/listener shutdown and writer close serialization.
-3. Add deterministic writer and session failure tests.
-4. Lock down Metadata.csv, sensor CSV schemas, clocks and annotation file bytes with original fixtures.
-5. Implement checkpoint rotation and segment inventory.
-6. Implement orphan discovery and incomplete-session recovery.
+1. Complete Android service/device validation of the implemented coordinator, producer shutdown, wake-lock cleanup and failure outcomes.
+2. Implement stable session/segment models and checkpoint scheduling (Relative and local Time-of-Day).
+3. Implement ordered segment boundaries, per-source writer rotation and idempotent segment catalogue commits.
+4. Add checkpoint/stop overlap, per-source close/open failure, Microphone continuation and process-death fixtures.
+5. Complete checkpoint-aware Metadata.csv/manifest updates and segment recovery.
 
-**Exit condition:** normal start/sample/stop, failed start, immediate stop, storage failure, process death and recovery all have deterministic, tested outcomes.
+**Current state:** the P0-A host-side ownership/queue/finalization mechanisms and P0-C initial/final metadata/recovery foundations exist. P0-B checkpoint/segment production code is still absent. The Android service/device gate remains open; pure-JVM scheduler/model work can be developed independently, but must not be wired into the live service until the P0-A device gate is satisfied.
+
+**Exit condition:** normal start/sample/stop, failed start, immediate stop, storage failure, checkpoint transition, process death and recovery all have deterministic, tested outcomes.
 
 ### P1 — Complete the local capture surface
 
@@ -311,6 +312,10 @@ The active original-APK analysis is maintained on the `inspect-original-apks` br
 - [Analysis status](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/ANALYSIS_STATUS.md)
 - [RT-01 start/event/stop validation](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RT01_START_EVENT_STOP_VALIDATION_1.72.md)
 - [P0-A writer cleanup and serialization audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0A_REBUILD_WRITER_CLEANUP_AND_SERIALIZATION_AUDIT_2026-12-29.md)
+- [Checkpoint/segment rebuild contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/P0B_CHECKPOINT_SEGMENT_REBUILD_CONTRACT_2026-12-29.md)
+- [Android background lifecycle and wake-lock contract](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/LOCAL_ANDROID_BACKGROUND_LIFECYCLE_AND_WAKELOCK_1.72.md)
+- [Android Start Recording on Boot trace](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/LOCAL_ANDROID_BOOT_START_TRACE_1.72.md)
+- [Record-on-Boot Settings closure proof](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md)
 - [Checkpoint/Record-on-Boot source analysis](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/RECORD_ON_BOOT_CLOSURE_CHAIN_1.72.md)
 - [BLE scan duration audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/BLE_SCAN_DURATION_RAW_HBC_ALIAS_AUDIT_1.72.md)
 - [Interval Tone stop cleanup audit](https://github.com/Niko-Iwamura/sensorlogger/blob/inspect-original-apks/analysis/INTERVAL_TONE_STOP_CLEANUP_RAW_HBC_AUDIT_1.72.md)
