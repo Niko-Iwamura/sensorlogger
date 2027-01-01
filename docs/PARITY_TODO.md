@@ -140,7 +140,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 
 - [x] Orientation columns qz,qy,qx,qw,roll,pitch,yaw.
 - [x] Accelerometer also records TotalAcceleration.csv and AccelerometerUncalibrated.csv; all three z,y,x.
-- [x] Orientation reset button writes "Orientation has been reset." (duration 0). Composition order of the reference quaternion is not confirmed against the original.
+- [x] Orientation reset button writes "Orientation has been reset." (duration 0). Math follows the static source trace (q times conj(baseline), angles subtracted, baseline from the next sample); not compared with a rotated-device export.
 - [x] Annotation press duration; Annotation.csv is 0 bytes when nothing was annotated.
 - [x] Gravity, Gyroscope and Magnetometer are z,y,x; the last two also record Uncalibrated files.
 - [x] Location.csv has the original's eleven value columns in order.

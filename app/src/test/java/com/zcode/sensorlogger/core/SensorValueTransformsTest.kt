@@ -29,7 +29,6 @@ class SensorValueTransformsTest {
     @Test fun resetZeroesOrientation() {
         val t = SensorValueTransforms()
         val v = floatArrayOf(0.1f, -0.2f, 0.25f, 0.94207f)
-        t.relativeOrientation(v)
         t.resetOrientation()
         val out = t.relativeOrientation(v)
         assertEquals(1.0, out[3], 1e-3)

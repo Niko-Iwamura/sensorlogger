@@ -10,36 +10,43 @@ class SensorValueTransforms {
     private var firstPressure: Double? = null
     private var firstStepCount: Double? = null
 
-    private var lastRotation: DoubleArray? = null
-    private var reference: DoubleArray? = null
+    private var zeroPending = false
+    private var baseline: List<Double>? = null
 
-    /** Makes the latest orientation the new zero; false before the first sample. */
-    fun resetOrientation(): Boolean {
-        reference = lastRotation ?: return false
-        return true
+    /** "Set Zero": the next orientation sample becomes the baseline. */
+    fun resetOrientation() {
+        zeroPending = true
     }
 
-    /** Orientation relative to the last reset. */
-    fun relativeOrientation(v: FloatArray): List<Double> {
-        val raw = orientation(v) // qz, qy, qx, qw, ...
-        val q = doubleArrayOf(raw[2], raw[1], raw[0], raw[3])
-        lastRotation = q
-        val r = reference ?: return raw
-        val (ax, ay, az) = Triple(-r[0], -r[1], -r[2])
-        val aw = r[3]
-        return orientation(
-            floatArrayOf(
-                (aw * q[0] + ax * q[3] + ay * q[2] - az * q[1]).toFloat(),
-                (aw * q[1] - ax * q[2] + ay * q[3] + az * q[0]).toFloat(),
-                (aw * q[2] + ax * q[1] - ay * q[0] + az * q[3]).toFloat(),
-                (aw * q[3] - ax * q[0] - ay * q[1] - az * q[2]).toFloat(),
-            ),
+    /**
+     * Orientation after Set Zero, as the original computes it: angles minus the
+     * baseline angles, quaternion times the conjugate of the baseline.
+     * [onZeroed] runs when the baseline is captured.
+     */
+    fun relativeOrientation(v: FloatArray, onZeroed: () -> Unit = {}): List<Double> {
+        val raw = orientation(v) // qz, qy, qx, qw, roll, pitch, yaw
+        if (zeroPending) {
+            zeroPending = false
+            baseline = raw
+            onZeroed()
+        }
+        val r = baseline ?: return raw
+        val (z, y, x, w) = raw
+        val (bz, by, bx, bw) = r
+        return listOf(
+            -w * bz - x * by + y * bx + z * bw,
+            -w * by + x * bz + y * bw - z * bx,
+            -w * bx + x * bw - y * bz + z * by,
+            w * bw + x * bx + y * by + z * bz,
+            raw[4] - r[4],
+            raw[5] - r[5],
+            raw[6] - r[6],
         )
     }
 
     fun reset() {
-        lastRotation = null
-        reference = null
+        zeroPending = false
+        baseline = null
         firstPressure = null
         firstStepCount = null
     }

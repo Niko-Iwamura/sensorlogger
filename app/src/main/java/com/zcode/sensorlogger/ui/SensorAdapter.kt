@@ -107,11 +107,19 @@ class SensorAdapter(
                 h.warning.visibility = if (def.warning || def.key in warningKeys) View.VISIBLE else View.GONE
                 h.sw.visibility = if (def.selectable) View.VISIBLE else View.GONE
                 h.reset.visibility = if (def.key == "orientation" && com.zcode.sensorlogger.core.RecordingState.running && def.key in selectedKeys) View.VISIBLE else View.GONE
-                h.reset.setOnClickListener {
-                    it.context.startService(
-                        android.content.Intent(it.context, com.zcode.sensorlogger.core.RecordingService::class.java)
-                            .setAction(com.zcode.sensorlogger.core.RecordingService.ACTION_RESET_ORIENTATION),
-                    )
+                h.reset.setOnClickListener { button ->
+                    val context = button.context
+                    com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+                        .setTitle("Set Zero")
+                        .setMessage("Zero the orientation angles until the end of this recording? Other sensors and earlier readings are not changed.")
+                        .setPositiveButton("Set Zero") { _, _ ->
+                            context.startService(
+                                android.content.Intent(context, com.zcode.sensorlogger.core.RecordingService::class.java)
+                                    .setAction(com.zcode.sensorlogger.core.RecordingService.ACTION_RESET_ORIENTATION),
+                            )
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
                 }
                 h.sw.setOnCheckedChangeListener(null)
                 h.sw.isChecked = def.key in selectedKeys

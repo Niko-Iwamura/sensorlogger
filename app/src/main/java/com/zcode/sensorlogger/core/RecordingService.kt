@@ -471,7 +471,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     /** Timestamped annotation event; recording-level tags live in the catalogue. */
     private fun resetOrientation() {
-        if (valueTransforms.resetOrientation()) annotate("Orientation has been reset.")
+        valueTransforms.resetOrientation()
     }
 
     private fun annotate(tag: String?, pressMs: Double = 0.0) {
@@ -895,7 +895,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             lastSampleElapsedNs[def.key] = event.timestamp
             val values = when (def.key) {
                 "barometer" -> valueTransforms.barometer(event.values[0].toDouble())
-                "orientation" -> valueTransforms.relativeOrientation(event.values)
+                "orientation" -> valueTransforms.relativeOrientation(event.values) { annotate("Orientation has been reset.") }
                 "pedometer" -> valueTransforms.steps(event.values[0].toDouble())
                 else -> SensorCatalog.eventValues(def, event.values).toList()
             }
