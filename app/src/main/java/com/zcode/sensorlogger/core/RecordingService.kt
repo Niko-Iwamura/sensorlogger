@@ -788,7 +788,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
 
     private fun writeMetadata(
         dir: File,
-        metadataDefinitions: List<SensorDef> = SensorCatalog.ALL.filter { it.key in writers.keys },
+        metadataDefinitions: List<SensorDef> = (SensorCatalog.ALL + SensorCatalog.COMPANIONS.values.flatten())
+            .filter { it.key in writers.keys },
     ) {
         val sensorDefs = metadataDefinitions
         val appVersion = try {
@@ -805,8 +806,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             recordingTimezone = TimeZone.getDefault().id,
             appVersion = appVersion,
             deviceId = "",
-            sensors = sensorDefs.joinToString("|") { it.title },
-            sampleRateMs = sensorDefs.joinToString("|") { sampleFrequencyMs(it) },
+            sensors = MetadataSensorOrder.arrange(sensorDefs.map { it.title to sampleFrequencyMs(it) })
+                .joinToString("|") { it.first },
+            sampleRateMs = MetadataSensorOrder.arrange(sensorDefs.map { it.title to sampleFrequencyMs(it) })
+                .joinToString("|") { it.second },
             standardisation = SelectionStore.flag(this, "standardise", false).toString(),
             platformVersion = Build.VERSION.SDK_INT.toString(),
         )
