@@ -61,6 +61,7 @@ class SensorAdapter(
         val value: TextView = v.findViewById(R.id.sensor_value)
         val warning: ImageView = v.findViewById(R.id.sensor_warning)
         val preview: ImageButton = v.findViewById(R.id.sensor_preview)
+        val reset: ImageButton = v.findViewById(R.id.sensor_reset)
         val sw: MaterialSwitch = v.findViewById(R.id.sensor_switch)
     }
     override fun getItemViewType(position: Int) = if (rows[position] is Row.Header) 0 else 1
@@ -105,6 +106,13 @@ class SensorAdapter(
                 }
                 h.warning.visibility = if (def.warning || def.key in warningKeys) View.VISIBLE else View.GONE
                 h.sw.visibility = if (def.selectable) View.VISIBLE else View.GONE
+                h.reset.visibility = if (def.key == "orientation" && com.zcode.sensorlogger.core.RecordingState.running && def.key in selectedKeys) View.VISIBLE else View.GONE
+                h.reset.setOnClickListener {
+                    it.context.startService(
+                        android.content.Intent(it.context, com.zcode.sensorlogger.core.RecordingService::class.java)
+                            .setAction(com.zcode.sensorlogger.core.RecordingService.ACTION_RESET_ORIENTATION),
+                    )
+                }
                 h.sw.setOnCheckedChangeListener(null)
                 h.sw.isChecked = def.key in selectedKeys
                 h.sw.setOnCheckedChangeListener { _, checked -> if (def.selectable) onToggle(def.key, checked) }

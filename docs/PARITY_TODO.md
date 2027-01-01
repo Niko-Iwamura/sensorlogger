@@ -66,7 +66,7 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Implement uncalibrated selection: Calibrated Only / Both / Uncalibrated Only for accelerometer, gyroscope and magnetometer; preserve fallback warnings.
 - [ ] Implement Additional Location Data (off by default): the main Logger appends LocationGps and LocationNetwork when Location is enabled and this setting is on; both inherit Location's configured rate.
 - [ ] Implement the native TotalAcceleration companion. The main Logger auto-adds its descriptor whenever Accelerometer is enabled and copies Accelerometer's sampling period; the stream is linear acceleration + gravity and is distinct from Sensor Zoo User Acceleration.
-- [ ] (rotation-vector quaternion and radians recorded on device; column order and angle signs still unverified) Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
+- [x] (column order and angle formulas checked against an original 1.72 export with standardisation on) Correct Orientation source/format: original pitch/roll/yaw are radians and quaternion qx/qy/qz/qw are recorded; current TYPE_ORIENTATION azimuth/pitch/roll in degrees is not equivalent.
 - [x] (unit-tested; test phone has no barometer; baseline and column order unconfirmed against fixtures) Add Barometer relativeAltitude in metres from recording start; the current stream writes pressure only. Confirm the original relative-altitude baseline against fixtures.
 - [x] (step counting with real movement still to be checked) Normalize Pedometer to steps since recording start; current TYPE_STEP_COUNTER value is cumulative from device boot and needs a baseline.
 - [x] Correct Battery chargingCurrent units: original is milliamps; current conversion from Android microamps divides by 1,000,000 (amperes) and should be /1,000 for mA.
@@ -135,6 +135,15 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [ ] Verify Excel output is a valid .xlsx workbook, not SpreadsheetML XML renamed as .xls.
 - [ ] Run clean JVM tests and Android assemble; verify on a physical Android device with WiFi, cellular and Bluetooth, plus permission-denied and radio-disabled states.
 - [ ] Publish APK and test reports from GitHub Actions.
+
+## Original 1.72 export checks (2027-01-01, SM-G991B, standardisation on)
+
+- [x] Orientation columns qz,qy,qx,qw,roll,pitch,yaw.
+- [x] Accelerometer also records TotalAcceleration.csv and AccelerometerUncalibrated.csv; all three z,y,x.
+- [x] Orientation reset button writes "Orientation has been reset." (duration 0). Composition order of the reference quaternion is not confirmed against the original.
+- [x] Annotation press duration; Annotation.csv is 0 bytes when nothing was annotated.
+- [ ] Check column order of Gyroscope, Gravity and Magnetometer against an original export.
+- [ ] Location.csv: original has eleven value columns in a different order and can include a pre-start fix.
 
 ## Parked / out of active scope
 

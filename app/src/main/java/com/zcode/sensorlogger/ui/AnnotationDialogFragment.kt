@@ -31,11 +31,13 @@ class AnnotationDialogFragment : BottomSheetDialogFragment() {
         for (preset in presets) {
             val chip = layoutInflater.inflate(R.layout.item_preset_chip, chips, false) as Chip
             chip.text = preset
+            trackPress(chip)
             chip.setOnClickListener { submit(preset) }
             chips.addView(chip)
         }
         val custom = view.findViewById<EditText>(R.id.annotation_custom)
         custom.inputType = InputType.TYPE_CLASS_TEXT
+        trackPress(view.findViewById(R.id.annotation_add))
         view.findViewById<MaterialButton>(R.id.annotation_add).setOnClickListener {
             val text = custom.text.toString().trim()
             if (text.isEmpty()) {
@@ -44,9 +46,21 @@ class AnnotationDialogFragment : BottomSheetDialogFragment() {
         }
     }
 
+    private var pressStartNs = 0L
+    private var pressMs = 0.0
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun trackPress(button: View) = button.setOnTouchListener { _, event ->
+        when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> pressStartNs = System.nanoTime()
+            android.view.MotionEvent.ACTION_UP -> pressMs = (System.nanoTime() - pressStartNs) / 1_000_000.0
+        }
+        false
+    }
+
     private fun submit(tag: String) {
         parentFragmentManager.setFragmentResult(
-            RESULT_KEY, Bundle().apply { putString(RESULT_TAG, tag) }
+            RESULT_KEY, Bundle().apply { putString(RESULT_TAG, tag); putDouble(RESULT_PRESS_MS, pressMs) }
         )
         dismiss()
     }
@@ -54,5 +68,6 @@ class AnnotationDialogFragment : BottomSheetDialogFragment() {
     companion object {
         const val RESULT_KEY = "annotate"
         const val RESULT_TAG = "tag"
+        const val RESULT_PRESS_MS = "press_ms"
     }
 }

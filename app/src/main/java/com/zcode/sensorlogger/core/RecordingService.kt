@@ -71,6 +71,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
         const val ACTION_STOP = "com.zcode.sensorlogger.STOP"
         const val ACTION_ANNOTATE = "com.zcode.sensorlogger.ANNOTATE"
         const val EXTRA_TAG = "tag"
+        const val EXTRA_PRESS_MS = "press_ms"
+        const val ACTION_RESET_ORIENTATION = "com.zcode.sensorlogger.RESET_ORIENTATION"
         private const val ANNOTATION = "annotation"
         private const val CHANNEL_ID = "recording"
         private const val NOTIF_ID = 1
@@ -247,8 +249,11 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                 return START_NOT_STICKY
             }
             ACTION_ANNOTATE -> {
-                if (dir != null) annotate(intent.getStringExtra(EXTRA_TAG))
+                if (dir != null) annotate(intent.getStringExtra(EXTRA_TAG), intent.getDoubleExtra(EXTRA_PRESS_MS, 0.0))
                 else stopSelf(startId)
+            }
+            ACTION_RESET_ORIENTATION -> {
+                if (dir != null) resetOrientation() else stopSelf(startId)
             }
             ACTION_START -> {
                 // The service, not the Activity, owns the recording state.
@@ -295,6 +300,9 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
         }
         selected.sortBy { SensorCatalog.ALL.indexOf(it) }
+        if (selected.any { it.key == "accelerometer" }) {
+            selected.addAll(SensorCatalog.ACCELEROMETER_COMPANIONS.filter { sensorManager.getDefaultSensor(it.sensorType!!) != null })
+        }
         if (selected.isEmpty()) return false
         defs.clear()
         sampleRatesUs.clear()
@@ -341,6 +349,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     defs[def.key] = def
                     val configuredRate = if (compassNeedsMagDriver && def.key == "magnetometer") {
                         SelectionStore.rate(this, "compass")
+                    } else if (def in SensorCatalog.ACCELEROMETER_COMPANIONS) {
+                        SelectionStore.rate(this, "accelerometer")
                     } else SelectionStore.rate(this, def.key)
                     sampleRatesUs[def.key] = configuredRate
                     // Original JS throttle releases samples 5% before the configured period.
@@ -373,6 +383,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             RecordingWriter.create(
                 dir!!, "Annotation.csv", listOf("text", "millisecond_press_duration"),
                 startedElapsedNs, epochOffsetNs,
+                headerWithFirstRow = true,
             ),
         )
 
@@ -458,11 +469,15 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
     }
 
     /** Timestamped annotation event; recording-level tags live in the catalogue. */
-    private fun annotate(tag: String?) {
+    private fun resetOrientation() {
+        if (valueTransforms.resetOrientation()) annotate("Orientation has been reset.")
+    }
+
+    private fun annotate(tag: String?, pressMs: Double = 0.0) {
         val text = tag?.trim().orEmpty()
         if (text.isEmpty()) return
         val target = annotationWriter ?: return
-        val values = listOf(text.replace('\n', ' ').replace('\r', ' '), "0")
+        val values = listOf(text.replace('\n', ' ').replace('\r', ' '), if (pressMs > 0) pressMs.toString() else "0")
         val timestamp = SystemClock.elapsedRealtimeNanos()
         dispatchRecordingEvent { target.writeRow(values, timestamp) }
     }
@@ -879,6 +894,7 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             lastSampleElapsedNs[def.key] = event.timestamp
             val values = when (def.key) {
                 "barometer" -> valueTransforms.barometer(event.values[0].toDouble())
+                "orientation" -> valueTransforms.relativeOrientation(event.values)
                 "pedometer" -> valueTransforms.steps(event.values[0].toDouble())
                 else -> SensorCatalog.eventValues(def, event.values).toList()
             }

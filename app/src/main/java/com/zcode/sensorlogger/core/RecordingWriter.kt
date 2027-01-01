@@ -33,6 +33,7 @@ class RecordingWriter internal constructor(
 
     @Volatile private var closed = false
     private var firstAcceptedRowFlushed = false
+    private var pendingHeader: String? = null
 
     private fun rememberFailure(error: IOException) {
         if (ioFailure == null) ioFailure = error
@@ -65,6 +66,7 @@ class RecordingWriter internal constructor(
         }
         sb.append('\n')
         try {
+            pendingHeader?.let { writer.write(it); pendingHeader = null }
             writer.write(sb.toString())
             rows++
             if (!firstAcceptedRowFlushed) {
@@ -137,6 +139,7 @@ class RecordingWriter internal constructor(
             columns: List<String>,
             startedElapsedNs: Long,
             epochOffsetNs: Long,
+            headerWithFirstRow: Boolean = false,
         ): RecordingWriter {
             val file = File(dir, csvName)
             val stream = BufferedWriter(
@@ -144,13 +147,17 @@ class RecordingWriter internal constructor(
                 1 shl 16,
             )
             try {
-                stream.write("time,seconds_elapsed")
-                columns.forEach { stream.write(",${csvCell(it)}") }
-                stream.write("\n")
-                // Flush the header before the caller registers a source producer.
-                // This is startup I/O, not sensor-callback I/O.
-                stream.flush()
-                return RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
+                val header = "time,seconds_elapsed" + columns.joinToString("") { ",${csvCell(it)}" } + "\n"
+                val result = RecordingWriter(file, stream, startedElapsedNs, epochOffsetNs)
+                if (headerWithFirstRow) {
+                    result.pendingHeader = header
+                } else {
+                    // Flush the header before the caller registers a source producer.
+                    // This is startup I/O, not sensor-callback I/O.
+                    stream.write(header)
+                    stream.flush()
+                }
+                return result
             } catch (error: Throwable) {
                 try {
                     stream.close()

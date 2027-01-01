@@ -38,12 +38,22 @@ object SensorCatalog {
                                                                                                      group = group, subtitle = subtitle, selectable = false, isPlaceholder = true,
     )
 
+    private val ACCELERATION_KEYS = setOf("accelerometer", "total_acceleration", "accelerometer_uncalibrated")
+
+    /** Recorded alongside Accelerometer, as the original does; never listed in the Logger. */
+    val ACCELEROMETER_COMPANIONS by lazy {
+        listOf(
+            SensorDef("total_acceleration", "TotalAcceleration", "TotalAcceleration.csv", listOf("z", "y", "x"), Sensor.TYPE_ACCELEROMETER, group = GROUP_INERTIAL),
+            SensorDef("accelerometer_uncalibrated", "AccelerometerUncalibrated", "AccelerometerUncalibrated.csv", listOf("z", "y", "x"), Sensor.TYPE_ACCELEROMETER_UNCALIBRATED, group = GROUP_INERTIAL),
+        )
+    }
+
         val ALL: List<SensorDef> = listOf(
             // Inertial
-            SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("x", "y", "z"), Sensor.TYPE_LINEAR_ACCELERATION, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
+            SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("z", "y", "x"), Sensor.TYPE_LINEAR_ACCELERATION, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
                                           SensorDef("gravity", "Gravity", "Gravity.csv", listOf("x", "y", "z"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
                                           SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("x", "y", "z"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
-                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("qx", "qy", "qz", "qw", "roll", "pitch", "yaw"), Sensor.TYPE_ROTATION_VECTOR, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
+                                          SensorDef("orientation", "Orientation", "Orientation.csv", listOf("qz", "qy", "qx", "qw", "roll", "pitch", "yaw"), Sensor.TYPE_ROTATION_VECTOR, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
 
                                           // Non-inertial
                                           SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
@@ -112,6 +122,7 @@ object SensorCatalog {
 
         /** Original Compass transform: magnetic-vector bearing, with no tilt compensation. */
         fun eventValues(def: SensorDef, values: FloatArray): List<Double> {
+            if (def.key in ACCELERATION_KEYS && values.size >= 3) return doubleArrayOf(values[2].toDouble(), values[1].toDouble(), values[0].toDouble()).toList()
             if (def.key == "orientation" && values.size >= 3) return SensorValueTransforms.orientation(values)
             if (def.key != "compass") return values.map { it.toDouble() }
             if (values.size < 3) return listOf(0.0)

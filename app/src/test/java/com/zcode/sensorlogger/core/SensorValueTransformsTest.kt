@@ -25,4 +25,14 @@ class SensorValueTransformsTest {
         val h = Math.sqrt(0.5).toFloat()
         assertEquals(-Math.PI / 2, SensorValueTransforms.orientation(floatArrayOf(0f, 0f, h, h))[6], 1e-6)
     }
+
+    @Test fun resetZeroesOrientation() {
+        val t = SensorValueTransforms()
+        val v = floatArrayOf(0.1f, -0.2f, 0.25f, 0.94207f)
+        t.relativeOrientation(v)
+        t.resetOrientation()
+        val out = t.relativeOrientation(v)
+        assertEquals(1.0, out[3], 1e-3)
+        assertEquals(0.0, out[6], 1e-3)
+    }
 }

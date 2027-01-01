@@ -164,6 +164,7 @@ class LoggerFragment : Fragment(), SensorEventListener {
                 Intent(requireContext(), RecordingService::class.java)
                     .setAction(RecordingService.ACTION_ANNOTATE)
                     .putExtra(RecordingService.EXTRA_TAG, tag)
+                    .putExtra(RecordingService.EXTRA_PRESS_MS, bundle.getDouble(AnnotationDialogFragment.RESULT_PRESS_MS))
             )
         }
     }
