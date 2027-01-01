@@ -142,8 +142,9 @@ Evidence levels: [H] explicit fields/options/formulas; [M] reconstructed control
 - [x] Accelerometer also records TotalAcceleration.csv and AccelerometerUncalibrated.csv; all three z,y,x.
 - [x] Orientation reset button writes "Orientation has been reset." (duration 0). Composition order of the reference quaternion is not confirmed against the original.
 - [x] Annotation press duration; Annotation.csv is 0 bytes when nothing was annotated.
-- [ ] Check column order of Gyroscope, Gravity and Magnetometer against an original export.
-- [ ] Location.csv: original has eleven value columns in a different order and can include a pre-start fix.
+- [x] Gravity, Gyroscope and Magnetometer are z,y,x; the last two also record Uncalibrated files.
+- [x] Location.csv has the original's eleven value columns in order.
+- [ ] The original can include a pre-start location fix; not checked in the rebuild.
 
 ## Parked / out of active scope
 

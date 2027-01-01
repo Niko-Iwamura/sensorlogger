@@ -300,9 +300,10 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             }
         }
         selected.sortBy { SensorCatalog.ALL.indexOf(it) }
-        if (selected.any { it.key == "accelerometer" }) {
-            selected.addAll(SensorCatalog.ACCELEROMETER_COMPANIONS.filter { sensorManager.getDefaultSensor(it.sensorType!!) != null })
-        }
+        val companionOf = selected.flatMap { parent ->
+            SensorCatalog.COMPANIONS[parent.key].orEmpty().map { it to parent.key }
+        }.filter { (def, _) -> sensorManager.getDefaultSensor(def.sensorType!!) != null }.toMap()
+        selected.addAll(companionOf.keys)
         if (selected.isEmpty()) return false
         defs.clear()
         sampleRatesUs.clear()
@@ -349,8 +350,8 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
                     defs[def.key] = def
                     val configuredRate = if (compassNeedsMagDriver && def.key == "magnetometer") {
                         SelectionStore.rate(this, "compass")
-                    } else if (def in SensorCatalog.ACCELEROMETER_COMPANIONS) {
-                        SelectionStore.rate(this, "accelerometer")
+                    } else if (def in companionOf) {
+                        SelectionStore.rate(this, companionOf.getValue(def))
                     } else SelectionStore.rate(this, def.key)
                     sampleRatesUs[def.key] = configuredRate
                     // Original JS throttle releases samples 5% before the configured period.
@@ -941,16 +942,19 @@ class RecordingService : Service(), SensorEventListener, LocationListener {
             location.longitude,
             SelectionStore.locationCloakingMode(this),
         )
+        val msl = Build.VERSION.SDK_INT >= 34
         val values = listOf(
-            coordinates.latitude?.toString().orEmpty(),
-            coordinates.longitude?.toString().orEmpty(),
-            location.altitude.toString(),
+            if (msl && location.hasMslAltitudeAccuracy()) location.mslAltitudeAccuracyMeters.toString() else "",
+            bAcc.toString(),
+            sAcc.toString(),
             vAcc.toString(),
             hAcc.toString(),
             location.speed.toString(),
-            sAcc.toString(),
+            if (msl && location.hasMslAltitude()) location.mslAltitudeMeters.toString() else "",
             location.bearing.toString(),
-            bAcc.toString(),
+            location.altitude.toString(),
+            coordinates.longitude?.toString().orEmpty(),
+            coordinates.latitude?.toString().orEmpty(),
         )
         val timestamp = location.elapsedRealtimeNanos
         dispatchRecordingEvent {

@@ -38,28 +38,39 @@ object SensorCatalog {
                                                                                                      group = group, subtitle = subtitle, selectable = false, isPlaceholder = true,
     )
 
-    private val ACCELERATION_KEYS = setOf("accelerometer", "total_acceleration", "accelerometer_uncalibrated")
+    private val REVERSED_AXIS_KEYS = setOf(
+        "accelerometer", "total_acceleration", "accelerometer_uncalibrated", "gravity",
+        "gyroscope", "gyroscope_uncalibrated", "magnetometer", "magnetometer_uncalibrated",
+    )
 
-    /** Recorded alongside Accelerometer, as the original does; never listed in the Logger. */
-    val ACCELEROMETER_COMPANIONS by lazy {
-        listOf(
+    /** Streams the original records alongside a selected sensor; never listed in the Logger. */
+    val COMPANIONS: Map<String, List<SensorDef>> by lazy {
+        mapOf(
+            "accelerometer" to listOf(
             SensorDef("total_acceleration", "TotalAcceleration", "TotalAcceleration.csv", listOf("z", "y", "x"), Sensor.TYPE_ACCELEROMETER, group = GROUP_INERTIAL),
             SensorDef("accelerometer_uncalibrated", "AccelerometerUncalibrated", "AccelerometerUncalibrated.csv", listOf("z", "y", "x"), Sensor.TYPE_ACCELEROMETER_UNCALIBRATED, group = GROUP_INERTIAL),
+            ),
+            "gyroscope" to listOf(
+            SensorDef("gyroscope_uncalibrated", "GyroscopeUncalibrated", "GyroscopeUncalibrated.csv", listOf("z", "y", "x"), Sensor.TYPE_GYROSCOPE_UNCALIBRATED, group = GROUP_INERTIAL),
+            ),
+            "magnetometer" to listOf(
+            SensorDef("magnetometer_uncalibrated", "MagnetometerUncalibrated", "MagnetometerUncalibrated.csv", listOf("z", "y", "x"), Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED, group = GROUP_NON_INERTIAL),
+            ),
         )
     }
 
-        val ALL: List<SensorDef> = listOf(
+    val ALL: List<SensorDef> = listOf(
             // Inertial
             SensorDef("accelerometer", "Accelerometer", "Accelerometer.csv", listOf("z", "y", "x"), Sensor.TYPE_LINEAR_ACCELERATION, group = GROUP_INERTIAL, subtitle = "Linear Acceleration"),
-                                          SensorDef("gravity", "Gravity", "Gravity.csv", listOf("x", "y", "z"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
-                                          SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("x", "y", "z"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
+                                          SensorDef("gravity", "Gravity", "Gravity.csv", listOf("z", "y", "x"), Sensor.TYPE_GRAVITY, group = GROUP_INERTIAL, subtitle = "Gravity Vector"),
+                                          SensorDef("gyroscope", "Gyroscope", "Gyroscope.csv", listOf("z", "y", "x"), Sensor.TYPE_GYROSCOPE, group = GROUP_INERTIAL, subtitle = "Rotation Rate"),
                                           SensorDef("orientation", "Orientation", "Orientation.csv", listOf("qz", "qy", "qx", "qw", "roll", "pitch", "yaw"), Sensor.TYPE_ROTATION_VECTOR, group = GROUP_INERTIAL, subtitle = "Device Orientation"),
 
                                           // Non-inertial
-                                          SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("x", "y", "z"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
+                                          SensorDef("magnetometer", "Magnetometer", "Magnetometer.csv", listOf("z", "y", "x"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Field"),
                                           SensorDef("compass", "Compass", "Compass.csv", listOf("magneticBearing"), Sensor.TYPE_MAGNETIC_FIELD, group = GROUP_NON_INERTIAL, subtitle = "Magnetic Bearing · hold flat"),
                                           SensorDef("barometer", "Barometer", "Barometer.csv", listOf("relativeAltitude", "pressure"), Sensor.TYPE_PRESSURE, group = GROUP_NON_INERTIAL, subtitle = "Altitude & Pressure"),
-                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("latitude", "longitude", "altitude", "verticalAccuracy", "horizontalAccuracy", "speed", "speedAccuracy", "bearing", "bearingAccuracy"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
+                                          SensorDef(LOCATION, "Location", "Location.csv", listOf("mslAltitudeAccuracy", "bearingAccuracy", "speedAccuracy", "verticalAccuracy", "horizontalAccuracy", "speed", "altitudeAboveMeanSeaLevel", "bearing", "altitude", "longitude", "latitude"), isLocation = true, needsLocationPermission = true, group = GROUP_NON_INERTIAL, subtitle = "GPS Coordinates"),
 
                                           // Vision
                                           placeholder("camera", "Camera", "Images or Video · unavailable in this rebuild", GROUP_VISION),
@@ -122,7 +133,7 @@ object SensorCatalog {
 
         /** Original Compass transform: magnetic-vector bearing, with no tilt compensation. */
         fun eventValues(def: SensorDef, values: FloatArray): List<Double> {
-            if (def.key in ACCELERATION_KEYS && values.size >= 3) return doubleArrayOf(values[2].toDouble(), values[1].toDouble(), values[0].toDouble()).toList()
+            if (def.key in REVERSED_AXIS_KEYS && values.size >= 3) return doubleArrayOf(values[2].toDouble(), values[1].toDouble(), values[0].toDouble()).toList()
             if (def.key == "orientation" && values.size >= 3) return SensorValueTransforms.orientation(values)
             if (def.key != "compass") return values.map { it.toDouble() }
             if (values.size < 3) return listOf(0.0)
@@ -137,9 +148,9 @@ object SensorCatalog {
         }
 
         fun units(def: SensorDef): String = when (def.key) {
-            "accelerometer", "gravity", "linear_acceleration" -> "m/s² (x, y, z)"
-            "gyroscope" -> "rad/s (x, y, z)"
-            "magnetometer" -> "µT (x, y, z)"
+            "accelerometer", "gravity", "linear_acceleration" -> "m/s² (z, y, x)"
+            "gyroscope" -> "rad/s (z, y, x)"
+            "magnetometer" -> "µT (z, y, x)"
             "orientation" -> "quaternion; rad (roll, pitch, yaw)"
             "compass" -> "° from magnetic north"
             "barometer" -> "m, hPa"
@@ -147,7 +158,7 @@ object SensorCatalog {
             "battery" -> "%"
             "battery_temp" -> "°C"
             "brightness" -> "0–1 (fraction)"
-            "location" -> "deg, deg, m, m, m, m/s, m/s, deg, deg"
+            "location" -> "m, deg, m/s, m, m, m/s, m, deg, m, deg, deg"
             "light" -> "lx"
             "pedometer" -> "steps"
             RootChannels.CELLULAR -> "dBm, asu, -, -"
